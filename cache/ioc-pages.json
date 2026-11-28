@@ -419,11 +419,11 @@
 },
 "https://www.ic3.gov/CSA/2026/260810.pdf": {
 "iocs": [],
-"read": "2026-11-17"
+"read": "2026-11-28"
 },
 "https://www.ic3.gov/CSA/2026/260818.pdf": {
 "iocs": [],
-"read": "2026-11-17"
+"read": "2026-11-28"
 },
 "https://www.ic3.gov/CSA/2026/260826.pdf": {
 "iocs": [],
@@ -2450,7 +2450,7 @@
 "IOC table: Download source associated with the x86-64 file below"
 ]
 ],
-"read": "2026-11-20"
+"read": "2026-11-28"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/11/13/sckit-abuses-screenconnect-deploy-remote-access-target-technician-sessions/": {
 "iocs": [
