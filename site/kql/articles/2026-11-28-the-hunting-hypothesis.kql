@@ -1,0 +1,26 @@
+// title: The hunting hypothesis
+// date: 2026-11-28
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: From the article: When an IP Address Looks Like a Number
+// source: https://detect.fyi/when-an-ip-address-looks-like-a-number-a2aac799ebca?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: Rohitashokgowd · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+DeviceProcessEvents
+| where Timestamp > ago(14d)
+| where ActionType == "ProcessCreated"
+| where FileName in~ ("curl.exe", "curl")
+| where not(ProcessCommandLine has "example.com" or ProcessCommandLine has "example2.com") //Exclude known automation script domains
+| extend Words = split(replace_regex(ProcessCommandLine, @'[\t\r\n]', ' '),' ')
+| mv-expand with_itemindex=TokenIndex Token = Words to typeof(string)
+| extend Previous = iff(TokenIndex > 0,trim(@'[\x22\x27]', tostring(Words[TokenIndex - 1])),'')
+| extend Token = trim(@'[\x22\x27]', Token)
+| extend Token = trim( @'[\x22\x27]',replace_regex(Token, @'(?i)^--url=', ''))
+| where not(Previous startswith '-') or Previous =~ '--url'
+| where Token matches regex @'(?i)^https?://[1-9][0-9]{0,9}(?::[0-9]{1,5})?(?:[/?#]|$)' or Token matches regex @'^[1-9][0-9]{0,9}(?::[0-9]{1,5})?/'
+| extend DecimalHost = extract(@'(?i)^(?:https?://)?([1-9][0-9]{0,9})',1,Token)
+| extend NumericIP = tolong(DecimalHost)
+| where NumericIP between (1 .. 4294967295)
+| extend DecodedIP = format_ipv4(NumericIP)
+| project Timestamp, ReportId, DeviceId, DeviceName,FileName, ProcessId,ProcessUniqueId,ProcessCommandLine, DecimalHost, DecodedIP,InitiatingProcessFileName,InitiatingProcessParentFileName, AccountName

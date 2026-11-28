@@ -1,0 +1,22 @@
+// title: 4.Decimal IPv4 connections from other tools (Hypothesis)
+// date: 2026-11-28
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents
+// purpose: From the article: When an IP Address Looks Like a Number
+// source: https://detect.fyi/when-an-ip-address-looks-like-a-number-a2aac799ebca?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: Rohitashokgowd · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+DeviceNetworkEvents
+| where Timestamp > ago(14d)
+| where ActionType == "ConnectionSuccess"
+| where InitiatingProcessFileName in~ ("powershell.exe", "pwsh.exe", "mshta.exe", "wscript.exe","cscript.exe", "certutil.exe", "bitsadmin.exe", "wget.exe")
+| mv-expand Token = split(replace_regex(InitiatingProcessCommandLine, @'[\t\r\n]', ' '),' ') to typeof(string)
+| extend Token = trim(@'[\x22\x27]', Token)
+| extend Token = trim(@'[\x22\x27]',replace_regex(Token, @'(?i)^--url=', ''))
+| extend DecimalHost = extract(@'(?i)^(?:https?://)?([1-9][0-9]{0,9})(?::[0-9]{1,5})?(?:[/?#]|$)',1,Token)
+| extend NumericIP = tolong(DecimalHost)
+| where NumericIP between (1 .. 4294967295)
+| extend DecodedIP = format_ipv4(NumericIP)
+| where RemoteIP == DecodedIP
+| project Timestamp, ReportId, DeviceId, DeviceName,DecimalHost, DecodedIP, RemoteIP, RemotePort, RemoteUrl,InitiatingProcessFileName,InitiatingProcessId,InitiatingProcessUniqueId = tostring(InitiatingProcessUniqueId),InitiatingProcessCommandLine,InitiatingProcessParentFileName,InitiatingProcessAccountName

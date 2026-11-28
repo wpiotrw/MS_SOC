@@ -60,6 +60,76 @@
   "repo": "Microsoft Sentinel (Azure-Sentinel) - recent hunting queries and detections"
  },
  {
+  "file": "articles/2026-11-28-the-hunting-hypothesis.kql",
+  "title": "The hunting hypothesis",
+  "date": "2026-11-28",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: When an IP Address Looks Like a Number",
+  "source": "https://detect.fyi/when-an-ip-address-looks-like-a-number-a2aac799ebca?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Rohitashokgowd · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/when-an-ip-address-looks-like-a-number-a2aac799ebca?source=rss----d5fd8f494f6a---4"
+ },
+ {
+  "file": "articles/2026-11-28-5-hexadecimal-ipv4-connections-from-curl.kql",
+  "title": "5.Hexadecimal IPv4 connections from curl",
+  "date": "2026-11-28",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "From the article: When an IP Address Looks Like a Number",
+  "source": "https://detect.fyi/when-an-ip-address-looks-like-a-number-a2aac799ebca?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Rohitashokgowd · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/when-an-ip-address-looks-like-a-number-a2aac799ebca?source=rss----d5fd8f494f6a---4"
+ },
+ {
+  "file": "articles/2026-11-28-4-decimal-ipv4-connections-from-other-tools-hypothesis.kql",
+  "title": "4.Decimal IPv4 connections from other tools (Hypothesis)",
+  "date": "2026-11-28",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "From the article: When an IP Address Looks Like a Number",
+  "source": "https://detect.fyi/when-an-ip-address-looks-like-a-number-a2aac799ebca?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Rohitashokgowd · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/when-an-ip-address-looks-like-a-number-a2aac799ebca?source=rss----d5fd8f494f6a---4"
+ },
+ {
+  "file": "articles/2026-11-28-3-hunt-for-possible-run-key-persistence.kql",
+  "title": "3.Hunt for possible Run-key persistence",
+  "date": "2026-11-28",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceRegistryEvents"
+  ],
+  "purpose": "From the article: When an IP Address Looks Like a Number",
+  "source": "https://detect.fyi/when-an-ip-address-looks-like-a-number-a2aac799ebca?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Rohitashokgowd · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/when-an-ip-address-looks-like-a-number-a2aac799ebca?source=rss----d5fd8f494f6a---4"
+ },
+ {
+  "file": "articles/2026-11-28-2-confirm-the-decoded-ip-in-network-telemetry.kql",
+  "title": "2.Confirm the decoded IP in network telemetry",
+  "date": "2026-11-28",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "From the article: When an IP Address Looks Like a Number",
+  "source": "https://detect.fyi/when-an-ip-address-looks-like-a-number-a2aac799ebca?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Rohitashokgowd · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/when-an-ip-address-looks-like-a-number-a2aac799ebca?source=rss----d5fd8f494f6a---4"
+ },
+ {
   "file": "2026-11-28-nation-state-notification-alerts-from-microsoft-threat-intel.kql",
   "title": "Nation-State Notification alerts from Microsoft Threat Intelligence in the last 180 days, with their entities - what an analyst without the new RBAC data source",
   "date": "2026-11-28",
