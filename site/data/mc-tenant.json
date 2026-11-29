@@ -1,7 +1,7 @@
 {
  "read": "2026-11-29",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 731,
+ "count": 730,
  "note": null,
  "messages": [
   {
@@ -14602,36 +14602,6 @@
    "rm": []
   },
   {
-   "id": "MC1509799",
-   "title": "Microsoft 365 Copilot: Legal plugins in Word and Cowork",
-   "services": [
-    "Microsoft 365 apps"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-10-15",
-   "end": "2026-11-29",
-   "modified": "2026-11-09",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "User impact"
-   ],
-   "summary": "[What and why] Microsoft 365 Copilot is introducing legal plugins in Word and Cowork . These plugins provide purpose-built skills to help legal professionals summarize, draft, review, and redline legal documents. They can use work context from Microsoft 365 and connect to supported third-party legal sources, helping legal professionals complete legal work in the Microsoft 365 experiences they alre…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Public Preview (Worldwide): Rollout began in late April 2026 and is expected to complete by mid-December 2026.",
-    "General Availability (Worldwide): We will begin rolling out in mid-October 2026 and expect to complete by mid-December 2026."
-   ],
-   "bodyHash": "f8be3adbbc9c0a2f",
-   "rm": [
-    "571884"
-   ]
-  },
-  {
    "id": "MC1509800",
    "title": "Microsoft Outlook for Android: Multi-select and bulk actions in search results",
    "services": [
@@ -25976,6 +25946,13 @@
    "id": "MC1529467",
    "type": "removed",
    "title": "(Updated) Microsoft Windows: Updates to address compromised eMudhra certificate authority keys",
+   "fields": {}
+  },
+  {
+   "date": "2026-11-29",
+   "id": "MC1509799",
+   "type": "removed",
+   "title": "Microsoft 365 Copilot: Legal plugins in Word and Cowork",
    "fields": {}
   }
  ]
