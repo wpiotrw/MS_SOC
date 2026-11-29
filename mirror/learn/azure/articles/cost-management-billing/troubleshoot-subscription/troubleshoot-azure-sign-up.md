@@ -25,7 +25,7 @@ ms.service: cost-management-billing
 ms.subservice: billing
 ms.topic: troubleshooting
 ms.date: 2026-11-18T00:00:00.0000000Z
-ms.author: jecru
+ms.author: diberry
 ms.custom:
 - build-2025
 locale: en-us

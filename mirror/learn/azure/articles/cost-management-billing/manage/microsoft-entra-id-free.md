@@ -24,7 +24,7 @@ ms.service: cost-management-billing
 ms.subservice: billing
 ms.topic: concept-article
 ms.date: 2026-10-05T00:00:00.0000000Z
-ms.author: zainzaigham
+ms.author: diberry
 ms.custom:
 - build-2025
 locale: en-us

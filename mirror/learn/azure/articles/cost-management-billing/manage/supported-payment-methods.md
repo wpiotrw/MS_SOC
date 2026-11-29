@@ -24,7 +24,7 @@ ms.service: cost-management-billing
 ms.subservice: billing
 ms.topic: reference
 ms.date: 2026-09-23T00:00:00.0000000Z
-ms.author: souchak
+ms.author: diberry
 ms.custom:
 - references_regions
 - build-2025

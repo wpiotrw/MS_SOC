@@ -20,7 +20,7 @@ learn_banner_products:
 description: Learn how to pay your bill in the Azure portal. You must be a billing profile owner, contributor, or invoice manager to pay in the portal.
 keywords: billing, past due, balance, pay now,
 author: diberry
-ms.author: souchak
+ms.author: diberry
 ms.reviewer: souchak
 ms.service: cost-management-billing
 ms.subservice: billing

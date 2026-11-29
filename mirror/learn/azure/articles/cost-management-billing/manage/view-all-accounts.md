@@ -24,7 +24,7 @@ ms.service: cost-management-billing
 ms.subservice: billing
 ms.topic: concept-article
 ms.date: 2026-11-18T00:00:00.0000000Z
-ms.author: jkinma
+ms.author: diberry
 service.tree.id: 95459a4b-434c-4f83-879b-aa5f509fc7fa
 locale: en-us
 document_id: 23040d03-c7f5-1213-6146-8fb6a3d2c8fb

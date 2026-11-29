@@ -23,7 +23,7 @@ ms.service: cost-management-billing
 ms.subservice: billing
 ms.topic: reference
 ms.date: 2026-11-19T00:00:00.0000000Z
-ms.author: jkinma
+ms.author: diberry
 ms.reviewer: jkinma
 ms.custom:
 - build-2025

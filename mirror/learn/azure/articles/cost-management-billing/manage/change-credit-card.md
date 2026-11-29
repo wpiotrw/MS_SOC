@@ -24,7 +24,7 @@ ms.service: cost-management-billing
 ms.subservice: billing
 ms.topic: how-to
 ms.date: 2026-09-16T00:00:00.0000000Z
-ms.author: souchak
+ms.author: diberry
 ms.custom:
 - references_regions
 - sfi-image-nochange

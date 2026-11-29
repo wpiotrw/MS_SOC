@@ -15,7 +15,7 @@ recommendation_types:
 uhfHeaderId: azure
 ms.suite: office
 adobe-target: true
-author: halkazwini
+author: gunjanj
 learn_banner_products:
 - azure
 manager: kumud
