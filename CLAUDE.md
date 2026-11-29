@@ -26608,6 +26608,21 @@ MC; window.__socOpenRoadmap(id), adres #rm=575283. About i swiezosc (TABS) znaja
 Deadlines "expected", przelacznik "Show related Roadmap" w Ctrl K i RM na karcie MC. Test: kopia strony, komputer jasny/ciemny,
 telefon, 0 bledow JS, szyna boczna 1 / 2 przy danych testowych; gate bez nowych BRAK.
 
+**§5hz (29 XI 2026)** — "WHAT'S NEW IN GUARDZILLA": OKNO, NIEBIESKI PASEK I PORTAL UPDATES. Piotr: okno po otwarciu z nowosciami
+portalu od ostatniej aktualizacji + zakladka ze wszystkimi zmianami; "Na desktop wybieram A ... ale tez niebieski banner z innego
+wariantu; telefony spojne z desktopem; czy po zamknieciu strony i ponownym otwarciu banner i okno sie pojawia? 'nie pokazuj
+wiecej' i mozliwosc przywrocenia". Dane: `site/data/portal-updates.json` — lista zmian PORTALU (nie Microsoftu), najnowsze pierwsze,
+pola id (sekcja §), date (dzien wejscia na zywo), type new|updated|fixed, title, text (dla czytelnika, po angielsku), open
+(id zakladki, "roadmap", "indev", "about", "updates" albo pusto). ZASADA: kazda zmiana widoczna dla czytelnika dopisuje wpis.
+Zachowanie (localStorage tej przegladarki): nieprzeczytane = nowsze niz `soc.pu.seen` (pierwsza wizyta: ostatnie 14 dni, do 6);
+okno (wariant A, na telefonie arkusz od dolu z tymi samymi grupami i przyciskami) otwiera sie samo RAZ na zestaw nowosci
+(`soc.pu.shown`); × lub Esc nie oznacza przeczytania — niebieski pasek nad zakladka zostaje do "Got it" albo × na pasku;
+"Don't open this window by itself" → `soc.pu.popup=off` (pasek dalej informuje); About › Portal updates (sekcja na gorze About,
+pozycja "Portal updates" w szynie z licznikiem, opcja w menu telefonu, `#tab=about&updates`): liczniki New / Updated /
+Fixed, dwa przelaczniki (okno, pasek) przywracaja opcje, przycisk "Show the latest updates window", filtr, nieprzeczytane
+wyrozniane. Okno nie otwiera sie samo przy wejsciu z linku do pozycji (#rm=, #indev, #tab=). Kod: IIFE §5hz po IIFE About
+(SCRIPT 17), `window.__socPortalUpdates`, `window.__socOpenAbout(focus)`, `window.__socRoadmapSource(src)`.
+
 **§5hy (29 XI 2026)** — STRONY "IN DEVELOPMENT" W ZAKLADCE M365 ROADMAP. Piotr: "Czy nasze narzedzie sledzi strony MS takie jak
 in development ... Wewnatrz zakladki m365 ... jakies info na gorze zakladki, ze mamy teraz to zbierane? I jakie jeszcze strony in
 development Microsoft publikuje?" Stan przed: strona Intune "In development" tylko jako CALA strona (Sources, Microsoft Learn,
@@ -42035,6 +42050,7 @@ odtad CZTERNASCIE (4-17).**
     var head = el("div", "s5ca-head"); head.appendChild(el("span", "s5ca-crumb", "About")); head.appendChild(el("h2", "s5ca-title", "About this portal"));
     var f = el("div", "s5ca-facts"); f.appendChild(el("div", "s5ca-line", "GuardZilla · Microsoft SOC Brief — what changed in the Microsoft security world, every day")); head.appendChild(f);
     head.insertBefore(backBtn(), head.firstChild); p.appendChild(head);
+    if (window.__socPortalUpdates) try { p.appendChild(window.__socPortalUpdates.section()); } catch (e) {}   /* §5hz: Portal updates on top of About */
     var g = el("div", "s5cz-grid");
     var c1 = card("What it is", "s5cz-wide");
     c1.appendChild(ul(["A daily brief for a security operations team working with Microsoft 365, Entra, Intune, Defender, Purview and Azure.",
@@ -42178,8 +42194,8 @@ odtad CZTERNASCIE (4-17).**
       if (!p.hidden) { p.hidden = true; bt.setAttribute("aria-selected", "false"); railMark(false); }
     }, true);
     rail(); phone();
-    if (/(^|[#&])tab=about\b/.test(location.hash)) setTimeout(function () { openAbout(); }, 300);
-    window.addEventListener("hashchange", function () { if (/(^|[#&])tab=about\b/.test(location.hash)) openAbout(); });
+    if (/(^|[#&])tab=about\b/.test(location.hash)) setTimeout(function () { openAbout(/updates/.test(location.hash) ? "updates" : undefined); }, 300);
+    window.addEventListener("hashchange", function () { if (/(^|[#&])tab=about\b/.test(location.hash)) openAbout(/updates/.test(location.hash) ? "updates" : undefined); });
   }
   function railMark(on) {
     [].forEach.call(document.querySelectorAll(".s5ca-it"), function (x) { var me = x.getAttribute("data-pid") === "tab-about"; if (on) x.setAttribute("aria-current", String(me)); else if (me) x.setAttribute("aria-current", "false"); });
@@ -42190,13 +42206,16 @@ odtad CZTERNASCIE (4-17).**
     var it = el("button", "s5ca-it"); it.type = "button"; it.setAttribute("data-pid", "tab-about"); it.setAttribute("aria-current", "false");
     it.title = "About this portal — what it is, every tab, data freshness, version, author";
     it.appendChild(el("span", "s5ca-nm", "About")); it.addEventListener("click", function () { openAbout(); }); box.appendChild(it);
-    r.appendChild(box); return true;
+    var pu = el("button", "s5ca-it"); pu.type = "button"; pu.setAttribute("data-pid", "tab-updates"); pu.setAttribute("data-about", "1"); pu.setAttribute("aria-current", "false");   /* §5hz */
+    pu.title = "Portal updates — what changed in this portal itself"; pu.appendChild(el("span", "s5ca-nm", "Portal updates")); pu.addEventListener("click", function () { openAbout("updates"); }); box.appendChild(pu);
+    r.appendChild(box); if (window.__socPortalUpdates) window.__socPortalUpdates.badges(); return true;
   }
   function phone() {
     var sel = document.querySelector("select.s5bi-more");
     if (sel && !sel.querySelector('option[value="about"]')) {
-      var og = document.createElement("optgroup"); og.label = "About"; var o = el("option", null, "About"); o.value = "about"; og.appendChild(o); sel.appendChild(og);
-      sel.addEventListener("change", function () { if (sel.value === "about") { openAbout(); sel.value = ""; } });
+      var og = document.createElement("optgroup"); og.label = "About"; var o = el("option", null, "About"); o.value = "about"; og.appendChild(o);
+      var o2 = el("option", null, "Portal updates"); o2.value = "updates"; og.appendChild(o2); sel.appendChild(og);   /* §5hz */
+      sel.addEventListener("change", function () { if (sel.value === "about") { openAbout(); sel.value = ""; } else if (sel.value === "updates") { openAbout("updates"); sel.value = ""; } });
     }
   }
   function openAbout(focus) {
@@ -42206,11 +42225,12 @@ odtad CZTERNASCIE (4-17).**
     [].forEach.call(document.querySelectorAll(".tabpanel"), function (x) { if (x !== p) x.hidden = true; });
     [].forEach.call(document.querySelectorAll("button.tab[role=tab]"), function (x) { x.setAttribute("aria-selected", String(x === bt)); });
     p.hidden = false; railMark(true);
-    try { history.replaceState(null, "", "#tab=about"); } catch (e) {}
-    var tgt = focus === "fresh" ? p.querySelector(".s5cz-ft") : focus === "howto" ? (p.querySelector("#s5cz-howto") || p) : p;
+    try { history.replaceState(null, "", focus === "updates" ? "#tab=about&updates" : "#tab=about"); } catch (e) {}
+    var tgt = focus === "fresh" ? p.querySelector(".s5cz-ft") : focus === "howto" ? (p.querySelector("#s5cz-howto") || p) : focus === "updates" ? (p.querySelector("#s5hz-sec") || p) : p;
     try { window.scrollTo(0, Math.max(0, (tgt.getBoundingClientRect().top + window.scrollY) - ((document.querySelector("header.top") || { offsetHeight: 0 }).offsetHeight) - 12)); } catch (e) {}
   }
 
+  window.__socOpenAbout = openAbout;   /* §5hz */
   /* ---------- boot ---------- */
   function boot() {
     try { aboutTab(); } catch (e) { if (window.console) console.error("[5cz about]", e); }
@@ -42230,6 +42250,159 @@ odtad CZTERNASCIE (4-17).**
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(boot, 2800); });
   else setTimeout(boot, 2800);
+})();
+
+/* §5hz (29 XI 2026, owner: "a popup right after opening Guardzilla that shows what is new in the portal since its last
+   update - professional and clear on desktop and phone; plus a tab or menu with all changes, as the popup shows only the
+   newest" ... "desktop: variant A (most readable) and also the blue bar from the other variant; phone consistent with it;
+   after closing the page and opening it again - do the bar and the window come back? 'Don't show again' in the window, and
+   a way to bring that option back"): data/portal-updates.json lists the portal's own changes (newest first). Unseen = newer
+   than the last entry this browser acknowledged (Got it, or × on the bar). The window opens by itself once per set of new
+   entries (closing it with × or Esc does not mark them read - the bar stays until Got it); "Don't show this window
+   automatically" stops that, the bar still tells. About › Portal updates lists every entry and has both switches back.
+   On a phone the same window is a sheet from the bottom. */
+(function () {
+  "use strict";
+  if (window.__s5hz) return; window.__s5hz = 1;
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function btn(t, c, fn) { var b = el("button", c, t); b.type = "button"; b.addEventListener("click", function (e) { e.preventDefault(); fn(e); }); return b; }
+  function dmy(d) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ""); return m ? m[3] + "/" + m[2] + "/" + m[1] : (d || ""); }
+  function onSite() { var top = true; try { top = window.top === window.self; } catch (e) { top = false; } return top && /^https?:$/.test(location.protocol) && !/claude\.ai$|claudeusercontent|claude\.site/.test(location.hostname); }
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function set(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+  var K = { seen: "soc.pu.seen", shown: "soc.pu.shown", popup: "soc.pu.popup", bar: "soc.pu.bar", first: "soc.pu.first" };
+  var U = [], OV = null, BAR = null;
+  var TY = { "new": ["New", "s5hz-new"], updated: ["Updated", "s5hz-upd"], fixed: ["Fixed", "s5hz-fix"] };
+  function unseen() {
+    var s = get(K.seen);
+    if (!s) { var f = get(K.first); if (!f) { f = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10); set(K.first, f); }
+      return U.filter(function (u) { return u.date >= f; }).slice(0, 6); }
+    var out = []; for (var i = 0; i < U.length && U[i].id !== s; i++) out.push(U[i]); return out;
+  }
+  function since() { var s = get(K.seen), u = s && U.filter(function (x) { return x.id === s; })[0]; return u ? dmy(u.date) : ""; }
+  function newest() { return U.length ? U[0].id : ""; }
+  function ack() { set(K.seen, newest()); set(K.shown, newest()); if (BAR) { BAR.remove(); BAR = null; } paintBadges(); }
+  function go(u) {
+    close(false);
+    var o = u.open || "";
+    if (o === "updates") { openList(); return; }
+    if (o === "about") { if (window.__socOpenAbout) window.__socOpenAbout(); return; }
+    if (o === "indev" || o === "roadmap") { if (window.__socRoadmapSource) { window.__socRoadmapSource(o === "indev" ? "indev" : "rm"); return; } o = "roadmap"; }
+    var b = document.getElementById("tabbtn-tab-" + o); if (b) { b.click(); window.scrollTo(0, 0); }
+  }
+  /* ---- the window (variant A; a bottom sheet on a phone) ---- */
+  function close(markShown) { if (!OV) return; OV.hidden = true; document.documentElement.classList.remove("s5hz-lock"); if (markShown !== false) set(K.shown, newest()); }
+  function openWin(list, auto) {
+    if (!OV) {
+      OV = el("div", "s5hz-ov"); OV.hidden = true;
+      OV.addEventListener("click", function (e) { if (e.target === OV) close(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && OV && !OV.hidden) close(); });
+      document.body.appendChild(OV);
+    }
+    OV.textContent = "";
+    var c = el("div", "s5hz-win"); c.setAttribute("role", "dialog"); c.setAttribute("aria-modal", "true"); c.setAttribute("aria-labelledby", "s5hz-t"); OV.appendChild(c);
+    c.appendChild(el("div", "s5hz-grab"));
+    var h = el("div", "s5hz-h"); var t = el("h2", "s5hz-t", "What's new in Guardzilla"); t.id = "s5hz-t"; h.appendChild(t);
+    var x = btn("×", "s5hz-x", function () { close(); }); x.setAttribute("aria-label", "Close"); h.appendChild(x); c.appendChild(h);
+    var sv = since();
+    c.appendChild(el("p", "s5hz-sub", list.length + " update" + (list.length === 1 ? "" : "s") + (sv ? " since your last visit (" + sv + ")" : " in the last two weeks")));
+    var sc = el("div", "s5hz-body");
+    ["new", "updated", "fixed"].forEach(function (ty) {
+      var L = list.filter(function (u) { return u.type === ty; }); if (!L.length) return;
+      sc.appendChild(el("h3", "s5hz-g", TY[ty][0] + " · " + L.length));
+      L.forEach(function (u) { sc.appendChild(rowOf(u, true)); });
+    });
+    c.appendChild(sc);
+    var f = el("div", "s5hz-f");
+    var lb = el("label", "s5hz-chk"), cb = el("input"); cb.type = "checkbox"; cb.checked = get(K.popup) === "off";
+    cb.addEventListener("change", function () { set(K.popup, cb.checked ? "off" : null); syncSwitches(); });
+    lb.appendChild(cb); lb.appendChild(el("span", null, "Don't open this window by itself")); f.appendChild(lb);
+    var bs = el("div", "s5hz-bs");
+    bs.appendChild(btn("All portal updates", "s5hz-b2", function () { close(); openList(); }));
+    var ok = btn("Got it", "s5hz-b1", function () { ack(); close(); }); bs.appendChild(ok); f.appendChild(bs);
+    c.appendChild(f);
+    c.appendChild(el("p", "s5hz-hint", "You can turn this window and the blue bar on or off any time in About › Portal updates."));
+    OV.hidden = false; document.documentElement.classList.add("s5hz-lock");
+    if (auto) set(K.shown, newest());
+    setTimeout(function () { ok.focus(); }, 30);
+  }
+  function rowOf(u, compact) {
+    var r = el("div", "s5hz-row");
+    r.appendChild(el("span", "s5hz-pill " + TY[u.type][1], TY[u.type][0]));
+    var m = el("div", "s5hz-m"); m.appendChild(el("b", null, u.title)); m.appendChild(el("span", "s5hz-d", u.text));
+    if (!compact) m.appendChild(el("span", "s5hz-dt", dmy(u.date)));
+    r.appendChild(m);
+    if (u.open && u.open !== "updates") r.appendChild(btn("Open →", "s5hz-go", function () { go(u); }));
+    return r;
+  }
+  /* ---- the blue bar under the header ---- */
+  function bar(list) {
+    if (BAR || !list.length || get(K.bar) === "off") return;
+    var host = document.querySelector(".wrap"); if (!host) return;
+    BAR = el("div", "s5hz-bar"); BAR.setAttribute("role", "status");
+    BAR.appendChild(el("span", "s5hz-bi", "✦"));
+    var tx = el("span", "s5hz-bt"); tx.appendChild(el("b", null, list.length + " portal update" + (list.length === 1 ? "" : "s") + " since your last visit"));
+    tx.appendChild(el("span", "s5hz-bl", " · " + list.slice(0, 2).map(function (u) { return u.title; }).join(", ") + (list.length > 2 ? " and " + (list.length - 2) + " more" : "")));
+    BAR.appendChild(tx);
+    BAR.appendChild(btn("Show", "s5hz-bshow", function () { openWin(unseen(), false); }));
+    var bx = btn("×", "s5hz-bx", function () { ack(); }); bx.setAttribute("aria-label", "Mark as read and hide"); bx.title = "Mark as read and hide"; BAR.appendChild(bx);
+    host.insertBefore(BAR, host.firstChild);
+  }
+  /* ---- About › Portal updates: everything, the counts, both switches ---- */
+  var F = "";
+  function section() {
+    var s = el("section", "s5hz-sec"); s.id = "s5hz-sec";
+    var hd = el("div", "s5hz-sh"); hd.appendChild(el("h2", null, "Portal updates"));
+    hd.appendChild(el("span", "s5hz-sub", U.length + " updates since " + (U.length ? dmy(U[U.length - 1].date) : "—") + " · what changed in this portal itself (Microsoft's changes are in the other tabs)"));
+    s.appendChild(hd);
+    var k = el("div", "s5hz-k"), c = { "new": 0, updated: 0, fixed: 0 }; U.forEach(function (u) { c[u.type]++; });
+    [["new", "New features"], ["updated", "Updated"], ["fixed", "Fixed"]].forEach(function (v) { var t = el("div", "s5hz-kt"); t.appendChild(el("span", null, v[1])); t.appendChild(el("b", null, String(c[v[0]]))); k.appendChild(t); });
+    s.appendChild(k);
+    var sw = el("div", "s5hz-sw");
+    sw.appendChild(toggle(K.popup, "Open the What's new window by itself when there is something new"));
+    sw.appendChild(toggle(K.bar, "Show the blue bar under the header when there is something new"));
+    sw.appendChild(btn("Show the latest updates window", "s5hz-b2", function () { var l = unseen(); openWin(l.length ? l : U.slice(0, 5), false); }));
+    s.appendChild(sw);
+    var fl = el("div", "mcb-views s5hz-fl"), host = el("div", "s5hz-list");
+    function draw() {
+      fl.textContent = ""; host.textContent = "";
+      [["", "All", U.length], ["new", "New", c["new"]], ["updated", "Updated", c.updated], ["fixed", "Fixed", c.fixed]].forEach(function (v) {
+        var b = btn("", "mcb-view" + (F === v[0] ? " on" : ""), function () { F = v[0]; draw(); }); b.appendChild(document.createTextNode(v[1])); b.appendChild(el("span", "mcb-cn", String(v[2]))); fl.appendChild(b); });
+      var un = {}; unseen().forEach(function (u) { un[u.id] = 1; });
+      U.filter(function (u) { return !F || u.type === F; }).forEach(function (u) { var r = rowOf(u, false); if (un[u.id]) r.classList.add("s5hz-unread"); host.appendChild(r); });
+    }
+    draw(); s.appendChild(fl); s.appendChild(host);
+    return s;
+  }
+  function toggle(key, label) {
+    var lb = el("label", "s5hz-tg"), cb = el("input"); cb.type = "checkbox"; cb.setAttribute("data-k", key); cb.checked = get(key) !== "off";
+    cb.addEventListener("change", function () { set(key, cb.checked ? null : "off"); if (key === K.bar) { if (!cb.checked && BAR) { BAR.remove(); BAR = null; } else bar(unseen()); } });
+    lb.appendChild(cb); lb.appendChild(el("span", "s5hz-tk")); lb.appendChild(el("span", null, label)); return lb;
+  }
+  function syncSwitches() { [].forEach.call(document.querySelectorAll(".s5hz-tg input"), function (cb) { cb.checked = get(cb.getAttribute("data-k")) !== "off"; }); }
+  function openList() {
+    if (window.__socOpenAbout) window.__socOpenAbout("updates");
+  }
+  function paintBadges() {
+    var n0 = unseen().length;
+    [].forEach.call(document.querySelectorAll('[data-pid="tab-updates"], option[value="updates"]'), function (x) {
+      var b = x.querySelector && x.querySelector(".s5hz-nb"); if (x.tagName === "OPTION") { x.textContent = "Portal updates" + (n0 ? " · " + n0 + " new" : ""); return; }
+      if (!b && n0) { b = el("span", "s5hz-nb"); x.appendChild(b); } if (b) { if (n0) b.textContent = String(n0); else b.remove(); }
+    });
+  }
+  window.__socPortalUpdates = { section: function () { return U.length ? section() : el("p", "s5dv-note", "Loading portal updates…"); }, open: function () { openWin(unseen().length ? unseen() : U.slice(0, 5), false); }, badges: paintBadges };
+  function start() {
+    if (!onSite() || !window.fetch) return;
+    fetch("data/portal-updates.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || !j.updates || !j.updates.length) return;
+      U = j.updates.slice().sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+      var L = unseen(); paintBadges();
+      if (!L.length) return;
+      bar(L);
+      if (get(K.popup) !== "off" && get(K.shown) !== newest() && !/[#&](rm|indev|tab)=?/.test(location.hash || "")) setTimeout(function () { openWin(L, true); }, 600);
+    }).catch(function () {});
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(start, 3200); }); else setTimeout(start, 3200);
 })();
 
 /* §5cz-b (10 X 2026, owner 12:25: "the hints should look nicer in the whole portal; a round ? shows there is a hint").
@@ -48584,6 +48757,7 @@ odtad CZTERNASCIE (4-17).**
     if (ID) setTimeout(go, 150); else loadIndev(go);
   }
   window.__socOpenIndev = openIndev;
+  window.__socRoadmapSource = function (src) { S.src = src === "indev" ? "indev" : "rm"; goTab(); var f = function () { render(); window.scrollTo(0, 0); }; if (D) setTimeout(f, 150); else load(f); };   /* §5hz */
   (window.__socSearchAdd = window.__socSearchAdd || []).push(function () {
     if (!ID) return [];
     return (ID.items || []).concat(ID.gone || []).map(function (i) { var t = i.title + " · " + (i.kind === "shipped" ? "shipped" : i.kind === "removed" ? "removed from the page" : "in development") + " · " + (IPN[i.page] || i.product) + " · " + (i.area || "");
@@ -50057,6 +50231,56 @@ details.s5ei-day[data-kf="new"] .s5ei-tile:not(.s5ei-new),details.s5ei-day[data-
 .s5hy-strip{margin-top:10px}.s5hy-sh{margin:0 0 6px;font:700 13px/1.4 var(--sans);color:var(--muted)}
 .s5hy-ship{padding:8px 10px;border-left:4px solid #15803d;background:rgba(21,128,61,.08);border-radius:0}
 @media (max-width:640px){.s5hy-sw{grid-template-columns:1fr}}
+.s5hz-lock{overflow:hidden}
+.s5hz-ov{position:fixed;inset:0;z-index:2000;background:rgba(15,23,42,.55);display:flex;align-items:flex-start;justify-content:center;padding:8vh 16px 16px}
+.s5hz-ov[hidden]{display:none}
+.s5hz-win{width:min(600px,100%);max-height:84vh;display:flex;flex-direction:column;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.35);padding:18px 22px 14px}
+.s5hz-grab{display:none}
+.s5hz-h{display:flex;align-items:center;gap:10px}.s5hz-t{margin:0;font:800 20px/1.3 var(--sans)}
+.s5hz-x{margin-left:auto;border:1px solid var(--border);background:transparent;color:var(--text);width:34px;height:34px;border-radius:999px;font-size:20px;line-height:1;cursor:pointer}
+.s5hz-sub{margin:2px 0 8px;color:var(--muted);font-size:14px}
+.s5hz-body{overflow:auto;margin:0 -4px;padding:0 4px}
+.s5hz-g{margin:12px 0 2px;font:800 12px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.s5hz-row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--border)}
+.s5hz-m{flex:1;min-width:0}.s5hz-m b{display:block;font:700 15px/1.35 var(--sans)}.s5hz-d{display:block;color:var(--muted);font-size:14px;line-height:1.5}
+.s5hz-dt{display:inline-block;margin-top:3px;font:600 12.5px/1.4 var(--mono);color:var(--muted)}
+.s5hz-pill{flex:none;min-width:70px;text-align:center;font:800 12px/1.7 var(--sans);border-radius:999px;padding:0 9px;color:#fff}
+.s5hz-new{background:#15803d}.s5hz-upd{background:#1d4ed8}.s5hz-fix{background:#b45309}
+.s5hz-go{flex:none;border:0;background:transparent;color:var(--accent);font:700 14px/1.4 var(--sans);cursor:pointer;padding:2px 0;white-space:nowrap}
+.s5hz-f{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--border);margin-top:8px;padding-top:12px}
+.s5hz-chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);cursor:pointer}.s5hz-chk input{width:18px;height:18px}
+.s5hz-bs{display:flex;gap:8px;margin-left:auto}
+.s5hz-b1,.s5hz-b2{font:700 14px/1 var(--sans);border-radius:10px;padding:10px 16px;cursor:pointer}
+.s5hz-b1{background:#1d4ed8;color:#fff;border:1px solid #1d4ed8}.s5hz-b2{background:transparent;color:var(--text);border:1px solid var(--border)}
+.s5hz-hint{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+.s5hz-bar{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:9px 12px;border:1px solid #93c5fd;border-radius:10px;background:#eff6ff;color:#1e3a8a}
+.s5hz-bi{font-size:16px;color:#1d4ed8}.s5hz-bt{flex:1;min-width:0;font-size:14.5px;line-height:1.45}.s5hz-bt b{font-weight:800}
+.s5hz-bshow{border:1px solid #1d4ed8;background:#1d4ed8;color:#fff;font:700 13.5px/1 var(--sans);border-radius:8px;padding:8px 14px;cursor:pointer}
+.s5hz-bx{border:0;background:transparent;color:#1e3a8a;font-size:20px;line-height:1;cursor:pointer;padding:0 4px}
+:root[data-theme="dark"] .s5hz-bar{background:rgba(57,135,229,.16);border-color:#3b5b9a;color:#dbeafe}
+:root[data-theme="dark"] .s5hz-bx,:root[data-theme="dark"] .s5hz-bi{color:#bfdbfe}
+.s5hz-sec{margin:0 0 18px;padding:16px 18px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+.s5hz-sh h2{margin:0;font:800 20px/1.3 var(--sans)}
+.s5hz-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.s5hz-kt{border:1px solid var(--border);border-radius:10px;padding:8px 12px}.s5hz-kt span{display:block;color:var(--muted);font-size:13px}.s5hz-kt b{font:800 22px/1.2 var(--sans)}
+.s5hz-sw{display:flex;flex-direction:column;gap:8px;align-items:flex-start;margin:0 0 12px}
+.s5hz-tg{position:relative;display:flex;gap:10px;align-items:center;cursor:pointer;font-size:14.5px}
+.s5hz-tg input{position:absolute;opacity:0;width:1px;height:1px}
+.s5hz-tk{flex:none;width:38px;height:22px;border-radius:999px;background:#94a3b8;position:relative;transition:background .15s}
+.s5hz-tk::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+.s5hz-tg input:checked+.s5hz-tk{background:#1d4ed8}.s5hz-tg input:checked+.s5hz-tk::after{left:19px}
+.s5hz-tg input:focus-visible+.s5hz-tk{outline:2px solid #1d4ed8;outline-offset:2px}
+.s5hz-unread{background:rgba(29,78,216,.06);box-shadow:inset 4px 0 0 #1d4ed8;padding-left:10px}
+.s5hz-nb{margin-left:auto;font:800 11.5px/1.6 var(--sans);border-radius:999px;padding:0 7px;background:#1d4ed8;color:#fff}
+@media (max-width:640px){
+ .s5hz-ov{align-items:flex-end;padding:0}
+ .s5hz-win{width:100%;max-height:88vh;border-radius:18px 18px 0 0;padding:8px 16px calc(14px + env(safe-area-inset-bottom))}
+ .s5hz-grab{display:block;width:40px;height:4px;border-radius:2px;background:var(--border);margin:2px auto 10px}
+ .s5hz-t{font-size:18px}
+ .s5hz-bs{width:100%}.s5hz-bs button{flex:1}
+ .s5hz-bar{flex-wrap:wrap}.s5hz-bl{display:none}
+}
+
 .s5hw-st{display:inline-block;font:700 12px/1.6 var(--sans);border-radius:999px;padding:1px 9px;border:1px solid var(--border);color:var(--text);white-space:nowrap}
 .s5hw-st.s5hw-dev{background:color-mix(in srgb,#1d4ed8 14%,transparent);border-color:#1d4ed8}
 .s5hw-st.s5hw-roll{background:color-mix(in srgb,#b45309 16%,transparent);border-color:#b45309}
