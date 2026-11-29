@@ -1,21 +1,141 @@
 {
  "about": "What changed in the Guardzilla portal itself - written for its readers, newest first. CLAUDE.md 5hz: every change of the portal that a reader can see adds one entry here (id = the section, date = the day it went live).",
  "updates": [
-  {"id": "5hz", "date": "2026-11-30", "type": "new", "title": "What's new in the portal", "text": "This window and the blue bar under the header list what changed in the portal since your last visit. Every update stays in About › Portal updates, where you can also turn the window or the bar off and back on.", "open": "updates"},
-  {"id": "5hy", "date": "2026-11-30", "type": "new", "title": "In development: Intune and Windows 365", "text": "Microsoft's In development pages, feature by feature, inside the M365 Roadmap tab: what is new, what changed and what shipped (with the link to What's new).", "open": "indev"},
-  {"id": "5hw-b", "date": "2026-11-28", "type": "updated", "title": "Roadmap across the portal", "text": "Roadmap items in Overview, Today and Deadlines (Expected this month and next), in each Message Center post that names them, and a Show related Roadmap switch in Ctrl K. Checked against Microsoft's RSS feed and DeltaPulse on every read.", "open": "roadmap"},
-  {"id": "5hw", "date": "2026-11-28", "type": "new", "title": "M365 Roadmap tab", "text": "Microsoft 365 Roadmap items for the technologies this portal tracks: new items, status moves, planned months that slip or come earlier, and the MC posts that name them.", "open": "roadmap"},
-  {"id": "5hx", "date": "2026-11-28", "type": "fixed", "title": "Tab counters", "text": "M365 Roadmap, Graph API Radar and M365 endpoints show their number in the menu, on the phone too.", "open": ""},
-  {"id": "5hv", "date": "2026-11-24", "type": "fixed", "title": "Readable hover", "text": "Hovering a row no longer covers its text with a blue bar, in light and dark mode. In Ctrl K, related MC posts and KQL queries sit in coloured frames marked RELATED.", "open": ""},
-  {"id": "5hu", "date": "2026-11-24", "type": "updated", "title": "Find KQL by what is inside the query", "text": "Ctrl K and the KQL library find a query by a phrase from its code, for example a table or a column name.", "open": "hunting"},
-  {"id": "5hs", "date": "2026-11-24", "type": "updated", "title": "Threat Research incident card", "text": "An incident opens as a card with tabs: Overview, Attacker and IOCs, What to do, KQL (official, community and written by us), Apps involved, Sources.", "open": "threats"},
-  {"id": "5hq", "date": "2026-11-24", "type": "updated", "title": "KQL linked from articles", "text": "Threat Research follows the links in an article one step and collects the hunting queries researchers publish there; Azure services that store credentials are matched too.", "open": "threats"},
-  {"id": "5hn", "date": "2026-11-24", "type": "updated", "title": "What Microsoft changed in Graph and roles", "text": "The panel counts the tenant read every 3 hours as well, and the last-3-days list shows changed permission descriptions.", "open": "graph"},
-  {"id": "5hm", "date": "2026-11-24", "type": "updated", "title": "Site security", "text": "HSTS for one year, a Content Security Policy and a Permissions Policy; the About tab has a Site security card.", "open": "about"},
-  {"id": "5hk", "date": "2026-11-23", "type": "updated", "title": "Cybernews in Threat Research", "text": "Cybernews articles are read through Google News, as cybernews.com blocks automated readers.", "open": "threats"},
-  {"id": "5gr", "date": "2026-11-13", "type": "new", "title": "Microsoft 365 and Azure status", "text": "Status badges under the logo from Microsoft's public status feeds; a click opens the key facts: user impact, scope and the next update in Warsaw time.", "open": ""},
-  {"id": "5gi", "date": "2026-11-10", "type": "updated", "title": "MC posts that must be described", "text": "Major posts, action deadlines, retirements and plans for change without a sentence in the brief are flagged until they get one.", "open": "mc"},
-  {"id": "5gf", "date": "2026-11-03", "type": "new", "title": "Message Center cross-check", "text": "Each MC chip shows the dates of other posts about the same change, also in /diff and /week.", "open": "mc"},
-  {"id": "5ge", "date": "2026-11-02", "type": "new", "title": "DISA STIG in Security baselines", "text": "The STIG catalogue for Microsoft products, read twice a day, next to CIS, CISA SCuBA, Maester and CIPP.", "open": "baselines"}
+  {
+   "id": "5ia",
+   "date": "2026-11-30",
+   "type": "fixed",
+   "title": "Smoother scrolling on phones",
+   "text": "Hidden tabs are now prepared only while you are not scrolling, and the page-wide checks run once instead of after every tab, so scrolling leaves fewer black areas while the page loads.",
+   "open": ""
+  },
+  {
+   "id": "5hz",
+   "date": "2026-11-30",
+   "type": "new",
+   "title": "What's new in the portal",
+   "text": "This window and the blue bar under the header list what changed in the portal since your last visit. Every update stays in About › Portal updates, where you can also turn the window or the bar off and back on.",
+   "open": "updates"
+  },
+  {
+   "id": "5hy",
+   "date": "2026-11-30",
+   "type": "new",
+   "title": "In development: Intune and Windows 365",
+   "text": "Microsoft's In development pages, feature by feature, inside the M365 Roadmap tab: what is new, what changed and what shipped (with the link to What's new).",
+   "open": "indev"
+  },
+  {
+   "id": "5hw-b",
+   "date": "2026-11-28",
+   "type": "updated",
+   "title": "Roadmap across the portal",
+   "text": "Roadmap items in Overview, Today and Deadlines (Expected this month and next), in each Message Center post that names them, and a Show related Roadmap switch in Ctrl K. Checked against Microsoft's RSS feed and DeltaPulse on every read.",
+   "open": "roadmap"
+  },
+  {
+   "id": "5hw",
+   "date": "2026-11-28",
+   "type": "new",
+   "title": "M365 Roadmap tab",
+   "text": "Microsoft 365 Roadmap items for the technologies this portal tracks: new items, status moves, planned months that slip or come earlier, and the MC posts that name them.",
+   "open": "roadmap"
+  },
+  {
+   "id": "5hx",
+   "date": "2026-11-28",
+   "type": "fixed",
+   "title": "Tab counters",
+   "text": "M365 Roadmap, Graph API Radar and M365 endpoints show their number in the menu, on the phone too.",
+   "open": ""
+  },
+  {
+   "id": "5hv",
+   "date": "2026-11-24",
+   "type": "fixed",
+   "title": "Readable hover",
+   "text": "Hovering a row no longer covers its text with a blue bar, in light and dark mode. In Ctrl K, related MC posts and KQL queries sit in coloured frames marked RELATED.",
+   "open": ""
+  },
+  {
+   "id": "5hu",
+   "date": "2026-11-24",
+   "type": "updated",
+   "title": "Find KQL by what is inside the query",
+   "text": "Ctrl K and the KQL library find a query by a phrase from its code, for example a table or a column name.",
+   "open": "hunting"
+  },
+  {
+   "id": "5hs",
+   "date": "2026-11-24",
+   "type": "updated",
+   "title": "Threat Research incident card",
+   "text": "An incident opens as a card with tabs: Overview, Attacker and IOCs, What to do, KQL (official, community and written by us), Apps involved, Sources.",
+   "open": "threats"
+  },
+  {
+   "id": "5hq",
+   "date": "2026-11-24",
+   "type": "updated",
+   "title": "KQL linked from articles",
+   "text": "Threat Research follows the links in an article one step and collects the hunting queries researchers publish there; Azure services that store credentials are matched too.",
+   "open": "threats"
+  },
+  {
+   "id": "5hn",
+   "date": "2026-11-24",
+   "type": "updated",
+   "title": "What Microsoft changed in Graph and roles",
+   "text": "The panel counts the tenant read every 3 hours as well, and the last-3-days list shows changed permission descriptions.",
+   "open": "graph"
+  },
+  {
+   "id": "5hm",
+   "date": "2026-11-24",
+   "type": "updated",
+   "title": "Site security",
+   "text": "HSTS for one year, a Content Security Policy and a Permissions Policy; the About tab has a Site security card.",
+   "open": "about"
+  },
+  {
+   "id": "5hk",
+   "date": "2026-11-23",
+   "type": "updated",
+   "title": "Cybernews in Threat Research",
+   "text": "Cybernews articles are read through Google News, as cybernews.com blocks automated readers.",
+   "open": "threats"
+  },
+  {
+   "id": "5gr",
+   "date": "2026-11-13",
+   "type": "new",
+   "title": "Microsoft 365 and Azure status",
+   "text": "Status badges under the logo from Microsoft's public status feeds; a click opens the key facts: user impact, scope and the next update in Warsaw time.",
+   "open": ""
+  },
+  {
+   "id": "5gi",
+   "date": "2026-11-10",
+   "type": "updated",
+   "title": "MC posts that must be described",
+   "text": "Major posts, action deadlines, retirements and plans for change without a sentence in the brief are flagged until they get one.",
+   "open": "mc"
+  },
+  {
+   "id": "5gf",
+   "date": "2026-11-03",
+   "type": "new",
+   "title": "Message Center cross-check",
+   "text": "Each MC chip shows the dates of other posts about the same change, also in /diff and /week.",
+   "open": "mc"
+  },
+  {
+   "id": "5ge",
+   "date": "2026-11-02",
+   "type": "new",
+   "title": "DISA STIG in Security baselines",
+   "text": "The STIG catalogue for Microsoft products, read twice a day, next to CIS, CISA SCuBA, Maester and CIPP.",
+   "open": "baselines"
+  }
  ]
 }

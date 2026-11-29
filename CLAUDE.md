@@ -11642,6 +11642,38 @@ jak trzy skrypty powloki:
    ?eager=1 in the address (or localStorage soc-eager=1) turns the mechanism off: every builder runs at once, as before. */
 (function () {
   if (window.__socLazy) return;
+  /* §5ia (29 XI 2026, owner from an iPhone: "slow loading on the phone is back - black areas; are these the limits of the
+     technology?"). Measured on the live page (phone emulation, CPU 4x slower): 10.1 s of main-thread work in the first
+     15 s, 80 102 elements. Most of it: every background wake of a hidden tab (every 1.2 s on a phone) fires "soc:woke",
+     and nine listeners answer each one with a pass over the WHOLE page (infoize + a11y, histButtons + csv, run x4, scan,
+     soon). Safari does not paint while the thread is busy - the black areas. Here every "soc:woke" listener that takes
+     no argument (a whole-page pass) runs ONCE after the wakes go quiet (700 ms), and never while a finger scrolls or
+     touches (waits until 600 ms after the last scroll/touch). Listeners that read the event (function (e) - they check
+     which tab woke) still get every event at once. ?eager=1 keeps the old behaviour. */
+  (function () {
+    var eagerW = false; try { eagerW = /[?&]eager=1\b/.test(location.search); } catch (e) {}
+    if (eagerW || window.__socWoke) return;
+    /* on Document.prototype, not on document: the deferred-script runner (deploy_prep, §5ds) sets its own
+       document.addEventListener for DOMContentLoaded, calls the prototype through it and deletes it at the end */
+    var DP = Document.prototype, pael = DP.addEventListener, prel = DP.removeEventListener, G = [], timer = 0, touched = 0, st = { events: 0, flushes: 0, coalesced: 0 };
+    window.__socWoke = st; st.touched = function () { return touched; };
+    ["scroll", "touchstart", "touchmove", "wheel"].forEach(function (t) { EventTarget.prototype.addEventListener.call(window, t, function () { touched = Date.now(); }, { passive: true, capture: true }); });
+    function flush() {
+      timer = 0;
+      var wait = touched + 600 - Date.now(); if (wait > 0) { timer = setTimeout(flush, wait + 50); return; }
+      st.flushes++;
+      G.slice().forEach(function (fn) { try { fn.call(document); } catch (e) { if (window.console) console.error("[5ia woke]", e); } });
+    }
+    pael.call(document, "soc:woke", function () { st.events++; if (timer) clearTimeout(timer); timer = setTimeout(flush, 700); });
+    DP.addEventListener = function (type, fn, opt) {
+      if (this === document && type === "soc:woke" && typeof fn === "function" && fn.length === 0) { if (G.indexOf(fn) < 0) { G.push(fn); st.coalesced = G.length; } return; }
+      return pael.call(this, type, fn, opt);
+    };
+    DP.removeEventListener = function (type, fn, opt) {
+      if (this === document && type === "soc:woke") { var i = G.indexOf(fn); if (i >= 0) { G.splice(i, 1); return; } }
+      return prel.call(this, type, fn, opt);
+    };
+  })();
   var eager = false;
   try { eager = /[?&]eager=1\b/.test(location.search) || localStorage.getItem("soc-eager") === "1"; } catch (e) {}
   var awake = {}, queue = {}, order = [];
@@ -11683,11 +11715,16 @@ jak trzy skrypty powloki:
   function next() {
     var ids = order.filter(function (k) { return (queue[k] || []).length; });
     if (!ids.length) { if (Date.now() - t0 < 60000) setTimeout(next, 2000); return; }
-    wake(ids[0]); setTimeout(next, narrow ? 1200 : 300);
+    /* §5ia: on a phone a hidden tab is built only when the finger has rested 1.5 s, in the browser's idle time -
+       building it while the page scrolls is what left the black areas */
+    var tw = window.__socWoke && window.__socWoke.touched ? window.__socWoke.touched() : 0;
+    if (narrow && Date.now() - tw < 1500) { setTimeout(next, 700); return; }
+    var go = function () { wake(ids[0]); setTimeout(next, narrow ? 2000 : 300); };
+    if (narrow && window.requestIdleCallback) window.requestIdleCallback(go, { timeout: 2500 }); else go();
   }
   (function idle() {
     var ready = document.querySelector("#tab-overview .s5ci-ten .s5bk-3 > li") || (!visible("tab-overview") && document.readyState === "complete");
-    if (ready || Date.now() - t0 > 25000) setTimeout(next, ready ? (narrow ? 2500 : 800) : 0); else setTimeout(idle, 400);
+    if (ready || Date.now() - t0 > 25000) setTimeout(next, ready ? (narrow ? 4000 : 800) : 0); else setTimeout(idle, 400);
   })();
 })();
 /* §5dk (11 X 2026, owner on an iPhone: "the page loads very slowly; after a refresh in Safari it loads or it does not;
@@ -26607,6 +26644,21 @@ MC; window.__socOpenRoadmap(id), adres #rm=575283. About i swiezosc (TABS) znaja
 (Windows 63, Windows 365 5, Edge w tytule 26). Etap 2 (osobno): zdania Overview / Today, /diff, /week, sekcja ROADMAP w mailu,
 Deadlines "expected", przelacznik "Show related Roadmap" w Ctrl K i RM na karcie MC. Test: kopia strony, komputer jasny/ciemny,
 telefon, 0 bledow JS, szyna boczna 1 / 2 przy danych testowych; gate bez nowych BRAK.
+
+**§5ia (29 XI 2026)** — TELEFON: CZARNE POLA PRZY PRZEWIJANIU (ETAP 1). Piotr z iPhone'a: "wrocilo powolne ladowanie na mobilnych
+... moze to ograniczenia technologii?" Pomiar na zywej stronie (emulacja telefonu, CPU 4x wolniej): HTML 3,3 MB (860 KB gzip),
+80 102 elementy (ok. 77 tys. w ukrytych zakladkach), 10,1 s pracy watku w pierwszych 15 s (78 dlugich zadan). Przyczyna: kazde
+budowanie ukrytej zakladki w tle (§5ec, na telefonie co 1,2 s) wysyla "soc:woke", a 9 sluchaczy odpowiada przebiegiem po CALEJ
+stronie; Safari nie maluje, gdy watek jest zajety. To nie ograniczenie technologii (statyczny HTML + JS), tylko jeden dokument z
+calym portalem. Zmiana (SKRYPT 4, §5ec): (1) sluchacze "soc:woke" bez argumentu (przebiegi po calej stronie) wolane RAZ po
+uspokojeniu sie wybudzen (700 ms) i nigdy w trakcie przewijania/dotyku (600 ms po ostatnim) — przechwycenie na
+`Document.prototype.addEventListener`, bo biegacz §5ds ustawia i usuwa wlasne `document.addEventListener`; sluchacze z
+argumentem (sprawdzaja, ktora zakladka) dostaja kazde zdarzenie; (2) na telefonie zakladka w tle budowana tylko, gdy palec
+odpoczywa 1,5 s, w `requestIdleCallback`, co 2 s, start po 4 s. `?eager=1` = stare zachowanie; `window.__socWoke` = liczniki.
+Wynik (ta sama kopia, 12 s przewijania od zaladowania, 2 pomiary): praca watku W TRAKCIE przewijania 4,8 i 5,8 s → 3,6 i 3,7 s
+(ok. -30%); suma dlugich zadan bez zmian (~9 s, ta sama praca przesunieta poza przewijanie). Etap 2 (do zrobienia): ukryte
+zakladki budowane dopiero przy pierwszym otwarciu (`<template>`), cel ~5 tys. elementow na starcie; etap 3: powloka + plik danych
+na zakladke.
 
 **§5hz (29 XI 2026)** — "WHAT'S NEW IN GUARDZILLA": OKNO, NIEBIESKI PASEK I PORTAL UPDATES. Piotr: okno po otwarciu z nowosciami
 portalu od ostatniej aktualizacji + zakladka ze wszystkimi zmianami; "Na desktop wybieram A ... ale tez niebieski banner z innego
