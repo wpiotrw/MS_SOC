@@ -183,6 +183,51 @@
   "repo": "SlimKQL Detections.AI (Steven Lim)"
  },
  {
+  "file": "articles/2026-11-29-detection-3-artex-accelerated-web-application-exploitation-h.kql",
+  "title": "Detection 3: ARTEX-Accelerated Web Application Exploitation - High-Rate HTTP Error Bursts from Single Source",
+  "date": "2026-11-29",
+  "product": "Sentinel",
+  "tables": [
+   "CommonSecurityLog"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Sunday, November 29, 2026",
+  "source": "https://devsecopsdadattack.com/2026-11-29-detection-engineering-brief-sunday-november-29-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-11-29-detection-engineering-brief-sunday-november-29-2026/",
+  "incident": "storm-0940-artex-connectwise-2026-10"
+ },
+ {
+  "file": "articles/2026-11-29-detection-2-artex-accelerated-credential-attack-high-volume.kql",
+  "title": "Detection 2: ARTEX-Accelerated Credential Attack - High-Volume Failed Sign-ins Followed by Successful Authentication",
+  "date": "2026-11-29",
+  "product": "Entra",
+  "tables": [
+   "SigninLogs"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Sunday, November 29, 2026",
+  "source": "https://devsecopsdadattack.com/2026-11-29-detection-engineering-brief-sunday-november-29-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-11-29-detection-engineering-brief-sunday-november-29-2026/",
+  "incident": "storm-0940-artex-connectwise-2026-10"
+ },
+ {
+  "file": "articles/2026-11-29-detection-1-vmware-vmdir-ldap-access-from-untrusted.kql",
+  "title": "Detection 1: VMware vmdir LDAP Access from Untrusted External IP - CVE-2026-123903",
+  "date": "2026-11-29",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "CommonSecurityLog",
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Sunday, November 29, 2026",
+  "source": "https://devsecopsdadattack.com/2026-11-29-detection-engineering-brief-sunday-november-29-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-11-29-detection-engineering-brief-sunday-november-29-2026/"
+ },
+ {
   "file": "community/2026-11-28-entra-id-security-defaults-disabled.kql",
   "title": "Entra ID security defaults disabled",
   "date": "2026-11-28",
