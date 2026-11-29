@@ -64,6 +64,13 @@ M365 ROADMAP (tracked technologies only; from site/data/roadmap.json, its "event
 - Source check: <"sources" in roadmap.json — api ok / rss check: N differences / deltapulse check: N missing in ours, N status differs>;
   an api error or "rss used: true" is a RUN NOTES line too
 
+IN DEVELOPMENT (Intune, Windows 365; from site/data/indev.json, its "events" since the last brief)
+- <Intune | Windows 365 Enterprise | Business | for Agents> — <feature title> — <new | shipped (now on What's new, <week>) | removed | description changed | moved to another area>
+  Source: <the feature's Learn link, item "url"; for shipped also "shipped.url">
+  Portal: https://guardzilla.azureme.pl/#indev
+- (none: "No change on Microsoft's In development pages since the last brief")
+- A page with "state": "failed" in "pages" is a RUN NOTES line
+
 DEADLINES IN THE NEXT 14 DAYS
 - <DD Mon> — <what> — Source: https://…
 

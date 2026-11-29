@@ -26608,6 +26608,25 @@ MC; window.__socOpenRoadmap(id), adres #rm=575283. About i swiezosc (TABS) znaja
 Deadlines "expected", przelacznik "Show related Roadmap" w Ctrl K i RM na karcie MC. Test: kopia strony, komputer jasny/ciemny,
 telefon, 0 bledow JS, szyna boczna 1 / 2 przy danych testowych; gate bez nowych BRAK.
 
+**§5hy (29 XI 2026)** — STRONY "IN DEVELOPMENT" W ZAKLADCE M365 ROADMAP. Piotr: "Czy nasze narzedzie sledzi strony MS takie jak
+in development ... Wewnatrz zakladki m365 ... jakies info na gorze zakladki, ze mamy teraz to zbierane? I jakie jeszcze strony in
+development Microsoft publikuje?" Stan przed: strona Intune "In development" tylko jako CALA strona (Sources, Microsoft Learn,
+kopia `mirror/learn`), pojedyncze funkcje trafialy do New/Deadlines recznie; adres w `collect_pages.py` byl stary
+(`intune-service/fundamentals/...`, link `moved`) — poprawiony na `intune/whats-new/in-development`. Strony Microsoftu "In
+development" (Microsoft Learn, 29 XI): Intune, Windows 365 Enterprise i Flex, Windows 365 Business, Windows 365 for Agents
+(czytane); Intune for Education (poza zakresem, dzis pusta). Nowy kolektor `tools/collect_indev.py` (krok w `roadmap.yml`, ten sam
+harmonogram): HTML z learn.microsoft.com, pozycja = H3 pod obszarem H2 (kotwica H3 = id i link), tekst do nastepnego H2/H3, numer
+zadania Microsoftu z komentarza `<!-- 30483698 -->`. Zdarzenia: new, text, title, area, shipped (pozycja zniknela i jest na
+stronie What's new produktu — dopasowanie tytulu >= 0.86, z linkiem do kotwicy), removed (nie ma na What's new). Strona
+nieprzeczytana zachowuje pozycje (state failed), nigdy "removed". Wynik `site/data/indev.json`, pamiec `data/indev/` (ta sama
+poprawka dnia bazowego co §5hx). Pierwszy odczyt 29 XI: 53 funkcje (Intune 30, W365 Enterprise 21, Business 1, Agents 1).
+Interfejs (IIFE Roadmap, SCRIPT 17): notatka na gorze zakladki (do zamkniecia, `soc.indev.note`), przelacznik zrodla
+"Microsoft 365 Roadmap | In development" z liczba zmian, widoki Changes / In development now / Shipped or removed, filtr stron,
+szukajka, karta (Overview / What changed / Sources); szyna + ~ − liczy oba zrodla; zdanie Overview `li.s5hy-sen`; Today
+`#s5hy-today`; Ctrl K (tn "In development"); `#indev` w adresie; `window.__socOpenIndev(id)`. E-mail: sekcja IN DEVELOPMENT.
+Sprawdzenie pokrycia What's new (29 XI): Intune 30/30 naglowkow od 12 X jest w stanie (w tym "Group exclusions and built-in
+group targeting for PowerShell scripts" — `collect_nt.py`, 16 XI); Entra, W365, AVD, Sentinel, MDI, MDO, Defender XDR — 0 brakow.
+
 **§5hx (28 XI 2026)** — LICZNIK ZAKLADKI ROADMAP I BLAD DNIA BAZOWEGO. Piotr: "dlaczego zakladka roadmap nie ma z prawej strony
 liczby w zaokraglonej ramce ... na mobile tez nie ma tego indykatora". Przyczyny: (1) Roadmap (dane ladowane z JSON) nie stemplowala
 `.navcount` na `#tabbtn-tab-roadmap`; pasek telefonu `s5br` czyta ten sam `.navcount` — teraz `stampCount()` po wczytaniu (liczba
@@ -27972,7 +27991,7 @@ RAW = "https://raw.githubusercontent.com/wpiotrw/MS_SOC/main/mirror/learn/"
 # key (as in the Sources tab) -> name, file in mirror/learn, public page, product, kind
 PAGES = [
     ("intune-in-development", "Microsoft Intune - in development", "intune/intune/whats-new/in-development.md",
-     "https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/in-development", "Intune", "learn-release"),
+     "https://learn.microsoft.com/en-us/intune/whats-new/in-development", "Intune", "learn-release"),
     ("windows-message-center", "Windows message center (release health)", "windows/windows/release-information/windows-message-center.md",
      "https://learn.microsoft.com/en-us/windows/release-health/windows-message-center", "Windows", "learn-release"),
     ("windows-release-health", "Windows 11 25H2 known issues and notifications (release health)", "windows/windows/release-information/status-windows-11-25H2.md",
@@ -48251,7 +48270,8 @@ odtad CZTERNASCIE (4-17).**
   function onSite() { var top = true; try { top = window.top === window.self; } catch (e) { top = false; } return top && /^https?:$/.test(location.protocol) && !/claude\.ai$|claudeusercontent|claude\.site/.test(location.hostname); }
   function btn(t, c, fn) { var b = el("button", c, t); b.type = "button"; b.addEventListener("click", function (e) { e.preventDefault(); fn(e); }); return b; }
   function state() { var s = document.getElementById("soc-brief-state"); try { return s ? JSON.parse(s.textContent) : {}; } catch (e) { return {}; } }
-  var D = null, S = { view: "chg", tech: "", st: "", q: "" }, built = false, BY = {}, EV = {};
+  var D = null, S = { view: "chg", tech: "", st: "", q: "", src: "rm", iv: "chg", ip: "" }, built = false, BY = {}, EV = {};
+  var ID = null, IBY = {}, IEV = {};   /* §5hy: Microsoft's "In development" pages (data/indev.json) */
   var KIND = { "new": ["NEW", "added"], status: ["STATUS", "changed"], date: ["DATE", "changed"], preview: ["PREVIEW", "changed"], phase: ["PHASE", "changed"], title: ["TITLE", "changed"], removed: ["REMOVED", "removed"] };
   var STC = { "In development": "s5hw-dev", "Rolling out": "s5hw-roll", "Launched": "s5hw-done", "Cancelled": "s5hw-canc" };
 
@@ -48326,12 +48346,14 @@ odtad CZTERNASCIE (4-17).**
 
   /* ---- the strip: what moved since the previous brief (the rail reads it) ---- */
   function strip() {
-    var box = el("div", "s5bn"), h = el("div", "s5bn-h"), E = since(), p = prevBrief();
+    var box = el("div", "s5bn"), h = el("div", "s5bn-h"), E = since(), p = prevBrief(), IE = isince();
     var cnt = { added: 0, changed: 0, removed: 0 }; E.forEach(function (e) { cnt[(KIND[e.kind] || ["", "changed"])[1]]++; });
+    IE.forEach(function (e) { cnt[(IKIND[e.kind] || ["", "changed"])[1]]++; });   /* §5hy: In development counts in the same rail numbers */
     h.appendChild(el("span", "s5bn-t", "Since the " + (p.prev ? dmy(p.prev) + " " : "previous ") + "brief"));
     [["added", "+", "new"], ["changed", "~", "changed"], ["removed", "−", "removed"]].forEach(function (k) { var b = el("span", "s5bn-n s5bn-" + k[0], k[1] + cnt[k[0]] + " " + k[2]); if (!cnt[k[0]]) b.classList.add("zero"); h.appendChild(b); });
     box.appendChild(h);
-    if (!E.length) box.appendChild(el("p", "s5bn-empty", "Nothing moved on the Roadmap of the tracked technologies since the previous brief. Read " + dmy(String(D.read).slice(0, 10)) + " " + String(D.read).slice(11, 16) + " UTC."));
+    if (!E.length && !IE.length) box.appendChild(el("p", "s5bn-empty", "Nothing moved on the Roadmap of the tracked technologies or on Microsoft's In development pages since the previous brief. Read " + dmy(String(D.read).slice(0, 10)) + " " + String(D.read).slice(11, 16) + " UTC."));
+    else if (!E.length) box.appendChild(itiles(IE));
     else {
       var grid = el("div", "s5do-grid");
       E.slice(0, 12).forEach(function (e) {
@@ -48345,6 +48367,7 @@ odtad CZTERNASCIE (4-17).**
       });
       box.appendChild(grid);
       if (E.length > 12) box.appendChild(el("p", "s5bn-empty", "+" + (E.length - 12) + " more in the Changes view below."));
+      if (IE.length) box.appendChild(itiles(IE));
     }
     return box;
   }
@@ -48371,6 +48394,8 @@ odtad CZTERNASCIE (4-17).**
     if (!body || !D) return; built = true; body.textContent = "";
     var old = panel.querySelector(":scope > .s5bn"); if (old) old.remove();
     panel.insertBefore(strip(), panel.firstChild);
+    head();
+    if (S.src === "indev") { renderIndev(); return; }
     var I = D.items || [], open = I.filter(function (i) { return i.status === "In development" || i.status === "Rolling out"; });
     body.appendChild(el("p", "s5hw-lead", n(D.inScope) + " of Microsoft's " + n(D.total) + " Roadmap items belong to the technologies this portal tracks; " + n(open.length) +
       " are open (In development or Rolling out). Launched and Cancelled items stay here " + (D.doneDays || 60) + " days after Microsoft's last edit. Out of scope: Dynamics 365, Power Platform, Viva, Word, Excel, PowerPoint, Planner …"));
@@ -48418,7 +48443,201 @@ odtad CZTERNASCIE (4-17).**
     if (ck.length) body.appendChild(el("p", "s5dv-fn", "Cross-check · " + ck.join(" · ") + "."));
     panel.setAttribute("data-units", n(D.inScope) + " items tracked · " + n(open.length) + " open");
   }
-  function openRm(id) { id = String(id).replace(/^RM/i, ""); goTab(); var go = function () { if (!built) render(); if (BY[id]) card(BY[id]); }; if (D) setTimeout(go, 150); else load(go); }
+
+  /* ===== §5hy (29 XI 2026, owner: "do we track pages such as Intune 'In development'? ... inside the M365 Roadmap tab,
+     placed so it is visible - maybe a note on top that we collect it now; which other In development pages does
+     Microsoft publish?"): tools/collect_indev.py reads Microsoft's In development pages item by item (Intune, Windows 365
+     Enterprise and Flex, Business, for Agents) into data/indev.json. The Roadmap tab gets a source switch (Microsoft 365
+     Roadmap | In development) and a note on top; the rail numbers, Overview, Today and Ctrl K count both. ===== */
+  var IKIND = { "new": ["NEW", "added"], text: ["TEXT", "changed"], title: ["TITLE", "changed"], area: ["MOVED", "changed"], shipped: ["SHIPPED", "changed"], removed: ["REMOVED", "removed"] };
+  var IPN = { intune: "Intune", "w365-enterprise": "Windows 365 Enterprise", "w365-business": "Windows 365 Business", "w365-agents": "Windows 365 for Agents" };
+  function isince() { if (!ID) return []; var p = prevBrief(); return (ID.events || []).filter(function (e) { return p.prev ? e.day > p.prev : e.day >= (p.day || ""); }); }
+  function ikindTxt(e) {
+    if (e.kind === "new") return "new on the page · " + (e.area || "");
+    if (e.kind === "shipped") return "left the page - now on What's new" + (e.shipped && e.shipped.section ? " (" + e.shipped.section + ")" : "");
+    if (e.kind === "removed") return "left the page - not found on What's new";
+    if (e.kind === "area") return "moved: " + (e.before || "—") + " → " + (e.after || "—");
+    if (e.kind === "title") return "renamed: " + (e.before || "—") + " → " + (e.after || "—");
+    return "description changed";
+  }
+  function igone(id) { return ID ? (ID.gone || []).filter(function (g) { return g.id === id; })[0] : null; }
+  function itiles(IE) {
+    var wrap0 = el("div", "s5hy-strip"); wrap0.appendChild(el("p", "s5hy-sh", "In development pages · " + IE.length + " change" + (IE.length === 1 ? "" : "s")));
+    var grid = el("div", "s5do-grid");
+    IE.slice(0, 8).forEach(function (e) {
+      var k = (IKIND[e.kind] || ["", "changed"])[1], t = el("article", "s5do-tile s5do-" + k); t.tabIndex = 0; t.setAttribute("role", "button");
+      t.appendChild(el("div", "s5do-name", e.title)); t.appendChild(el("div", "s5do-id", (IPN[e.page] || e.product) + " · " + (e.area || "")));
+      var pl = el("div", "s5do-pills"); pl.appendChild(el("span", "s5hw-kn s5hw-" + k, (IKIND[e.kind] || [e.kind])[0])); pl.appendChild(el("span", "s5do-chs", ikindTxt(e))); t.appendChild(pl);
+      var ft = el("div", "s5do-foot"); ft.appendChild(el("span", "s5do-open", "Open ›")); t.appendChild(ft);
+      var go = function () { openIndev(e.id); };
+      t.addEventListener("click", go); t.addEventListener("keydown", function (x) { if (x.key === "Enter" || x.key === " ") { x.preventDefault(); go(); } });
+      grid.appendChild(t);
+    });
+    wrap0.appendChild(grid);
+    if (IE.length > 8) wrap0.appendChild(el("p", "s5bn-empty", "+" + (IE.length - 8) + " more under In development › Changes."));
+    return wrap0;
+  }
+  /* the note on top and the source switch - both views */
+  function head() {
+    var seen = false; try { seen = localStorage.getItem("soc.indev.note") === "1"; } catch (x) {}
+    if (!seen) {
+      var nt = el("div", "s5hy-note"); nt.setAttribute("role", "note");
+      var tx = el("div", "s5hy-nt");
+      tx.appendChild(el("b", null, "New since 29/11/2026 · Microsoft's In development pages are collected here, feature by feature"));
+      tx.appendChild(el("span", null, "Intune, Windows 365 Enterprise and Flex, Windows 365 Business and Windows 365 for Agents - read twice a day with the Roadmap. Every feature gets the day we first saw it; when it leaves the page we look it up on the product's What's new: Shipped (with the link) or Removed."));
+      nt.appendChild(tx);
+      var x0 = btn("×", "s5hy-nx", function () { try { localStorage.setItem("soc.indev.note", "1"); } catch (x) {} nt.remove(); }); x0.setAttribute("aria-label", "Hide this note"); nt.appendChild(x0);
+      body.appendChild(nt);
+    }
+    var sw = el("div", "s5hy-sw"); sw.setAttribute("role", "tablist"); sw.setAttribute("aria-label", "Source");
+    [["rm", "Microsoft 365 Roadmap", n(D.inScope) + " items"], ["indev", "In development", ID ? n((ID.items || []).length) + " features · 4 pages" : "loading…"]].forEach(function (v) {
+      var b = btn("", "s5hy-swb", function () { S.src = v[0]; render(); try { history.replaceState(null, "", v[0] === "indev" ? "#indev" : "#roadmap"); } catch (x) {} });
+      b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(S.src === v[0]));
+      b.appendChild(el("span", "s5hy-swt", v[1])); b.appendChild(el("span", "s5hy-sws", v[2]));
+      var ne = v[0] === "indev" ? isince().length : since().length; if (ne) b.appendChild(el("span", "s5hy-swn", String(ne)));
+      sw.appendChild(b);
+    });
+    body.appendChild(sw);
+  }
+  function ihay(it) { return [it.title, it.text, it.area, it.product, IPN[it.page], it.ado].join(" ").toLowerCase(); }
+  function irow(it, e) {
+    var r = el("div", "s5hw-row s5hy-row"); r.tabIndex = 0; r.setAttribute("role", "button");
+    var top = el("div", "s5hw-rt");
+    top.appendChild(el("span", "s5hw-st " + (it.kind === "shipped" ? "s5hw-done" : it.kind === "removed" ? "s5hw-canc" : "s5hw-dev"), it.kind === "shipped" ? "Shipped" : it.kind === "removed" ? "Removed" : it.notice ? "Notice" : "In development"));
+    if (e) top.appendChild(el("span", "s5hw-kn s5hw-" + (IKIND[e.kind] || ["", "changed"])[1], (IKIND[e.kind] || [e.kind])[0]));
+    top.appendChild(el("span", "s5hw-ti", it.title)); r.appendChild(top);
+    var m = el("div", "s5hw-rm");
+    m.appendChild(el("span", "s5hw-id", IPN[it.page] || it.product)); m.appendChild(el("span", null, it.area || ""));
+    m.appendChild(el("span", null, (it.kind ? "left the page " + dmy(it.day) : "first seen " + dmy(it.first))));
+    if (e) m.appendChild(el("span", "s5hw-chg", dmy(e.day) + " · " + ikindTxt(e)));
+    r.appendChild(m);
+    var go = function () { icard(it); };
+    r.addEventListener("click", go); r.addEventListener("keydown", function (x) { if (x.key === "Enter" || x.key === " ") { x.preventDefault(); go(); } });
+    return r;
+  }
+  function icard(it) {
+    card({ id: "", title: "", tech: [] });   /* builds the overlay once; refilled below */
+    var c = OV.querySelector(".s5fo-card"); c.textContent = "";
+    var x = btn("×", "s5fo-x", close); x.setAttribute("aria-label", "Close"); c.appendChild(x);
+    var ch = el("div", "s5fo-chips");
+    ch.appendChild(el("span", "s5hw-st " + (it.kind === "shipped" ? "s5hw-done" : it.kind === "removed" ? "s5hw-canc" : "s5hw-dev"), it.kind === "shipped" ? "Shipped" : it.kind === "removed" ? "Removed from the page" : "In development"));
+    ch.appendChild(el("span", "s5fo-chip", IPN[it.page] || it.product)); if (it.area) ch.appendChild(el("span", "s5fo-chip", it.area)); if (it.notice) ch.appendChild(el("span", "s5fo-chip", "Notice"));
+    c.appendChild(ch);
+    c.appendChild(el("h2", "s5fo-t", it.title));
+    c.appendChild(el("p", "s5hs-meta", "First seen " + dmy(it.first) + (it.kind ? " · left the page " + dmy(it.day) : "") + " · page updated by Microsoft " + dmy(((ID.pages || []).filter(function (p) { return p.key === it.page; })[0] || {}).msDate) + (it.ado ? " · Microsoft work item " + it.ado : "")));
+    var ov = el("div", "s5hw-pane"); String(it.text || "").split(/\n/).forEach(function (l) { if (l.trim()) ov.appendChild(el("p", "s5hw-txt", l)); });
+    if (it.kind === "shipped" && it.shipped) { var sp = el("p", "s5hy-ship"); sp.appendChild(document.createTextNode("Now on What's new" + (it.shipped.section ? " · " + it.shipped.section : "") + ": ")); var a0 = el("a", null, it.shipped.title + " ↗"); a0.href = it.shipped.url; a0.target = "_blank"; a0.rel = "noopener"; sp.appendChild(a0); ov.insertBefore(sp, ov.firstChild); }
+    var ev = IEV[it.id] || [], chw = el("div", "s5hw-pane");
+    if (ev.length) ev.forEach(function (e) { var r = el("div", "s5hw-ev"); r.appendChild(el("span", "s5hw-evd", dmy(e.day))); r.appendChild(el("span", "s5hw-kn s5hw-" + (IKIND[e.kind] || ["", "changed"])[1], (IKIND[e.kind] || [e.kind])[0])); r.appendChild(el("span", null, ikindTxt(e))); chw.appendChild(r); });
+    else chw.appendChild(el("p", "s5hw-txt", "No change seen since this portal started reading the page on " + dmy(ID.baseline) + "."));
+    var src = el("div", "s5hw-pane"), pg = (ID.pages || []).filter(function (p) { return p.key === it.page; })[0] || {};
+    [["This feature on Microsoft Learn", it.url], ["What's new - " + (IPN[it.page] || it.product), it.shipped ? it.shipped.url : pg.whatsnew], ["The whole In development page", pg.url]].forEach(function (s0) {
+      if (!s0[1]) return; var a = el("a", "s5hw-src", s0[0] + " ↗"); a.href = s0[1]; a.target = "_blank"; a.rel = "noopener"; src.appendChild(a); });
+    var panes = [{ key: "ov", label: "Overview", els: [ov] }, { key: "chg", label: "What changed", n: ev.length, els: [chw] }, { key: "src", label: "Sources", els: [src] }];
+    if (window.__socCardTabs) window.__socCardTabs.build(c, panes); else panes.forEach(function (p) { p.els.forEach(function (e2) { c.appendChild(e2); }); });
+    OV.hidden = false; document.documentElement.classList.add("s5hs-lock"); x.focus();
+  }
+  function renderIndev() {
+    if (!ID) { body.appendChild(el("p", "s5dv-note", "Loading Microsoft's In development pages…")); return; }
+    var I = ID.items || [], G = ID.gone || [];
+    body.appendChild(el("p", "s5hw-lead", n(I.length) + " features Microsoft lists as in development for the tracked technologies (" + n((ID.counts || {}).notices) + " of them notices of a coming change). Microsoft: dates and features might change, and the pages do not list everything in development - an MC post or the Roadmap gives the date."));
+    var bar = el("div", "s5cd-bar");
+    [["chg", "Changes"], ["now", "In development now"], ["gone", "Shipped or removed"]].forEach(function (v) {
+      var b = btn(v[1], "", function () { S.iv = v[0]; render(); }); b.setAttribute("aria-selected", String(S.iv === v[0])); bar.appendChild(b); });
+    body.appendChild(bar);
+    var base = S.iv === "gone" ? G : I, pc = {};
+    base.forEach(function (i) { pc[i.page] = (pc[i.page] || 0) + 1; });
+    var fl = el("div", "mcb-views s5hw-f");
+    [""].concat(Object.keys(IPN).filter(function (k) { return pc[k]; })).forEach(function (k) {
+      var b = btn("", "mcb-view" + (S.ip === k ? " on" : ""), function () { S.ip = S.ip === k ? "" : k; render(); });
+      b.appendChild(document.createTextNode(k ? IPN[k] : "All pages")); b.appendChild(el("span", "mcb-cn", n(k ? pc[k] : base.length))); fl.appendChild(b); });
+    body.appendChild(fl);
+    var qw = el("div", "s5hw-qw"), q = el("input", "mcb-q"); q.type = "search"; q.placeholder = "Find a feature, area, Windows 365, macOS, EPM…"; q.value = S.q;
+    q.addEventListener("input", function () { S.q = q.value; draw(); }); qw.appendChild(q); body.appendChild(qw);
+    var host = el("div", "s5hw-list"); body.appendChild(host);
+    function ok(i) { return (!S.ip || i.page === S.ip) && (!S.q || S.q.toLowerCase().split(/\s+/).every(function (w) { return !w || ihay(i).indexOf(w) >= 0; })); }
+    function draw() {
+      host.textContent = "";
+      if (S.iv === "chg") {
+        var E = (ID.events || []).filter(function (e) { var i = IBY[e.id] || igone(e.id) || e; return ok(i); });
+        if (!E.length) host.appendChild(el("p", "s5hw-txt", (ID.events || []).length ? "No change matches the filter." : "The first read on " + dmy(ID.baseline) + " recorded " + n(I.length) + " features as the starting point; changes appear from the next read (twice a day, with the Roadmap)."));
+        var lastDay = "";
+        E.slice(0, 300).forEach(function (e) { if (e.day !== lastDay) { lastDay = e.day; host.appendChild(el("h3", "s5hw-day", dmy(e.day))); } host.appendChild(irow(IBY[e.id] || igone(e.id) || e, e)); });
+      } else if (S.iv === "gone") {
+        var L0 = G.filter(ok);
+        host.appendChild(el("p", "s5hw-cnt", L0.length ? n(L0.length) + " feature" + (L0.length === 1 ? "" : "s") + " left the pages in the last 90 days" : "No feature has left the pages since " + dmy(ID.baseline) + "."));
+        L0.forEach(function (g) { host.appendChild(irow(g, null)); });
+      } else {
+        var L = I.filter(ok), lastA = "";
+        host.appendChild(el("p", "s5hw-cnt", n(L.length) + " feature" + (L.length === 1 ? "" : "s")));
+        L.forEach(function (i) { var a = (IPN[i.page] || i.product) + " · " + (i.area || ""); if (a !== lastA) { lastA = a; host.appendChild(el("h3", "s5hw-day", a)); } host.appendChild(irow(i, null)); });
+      }
+    }
+    draw();
+    body.appendChild(el("p", "s5dv-fn", "Read " + dmy(String(ID.read).slice(0, 10)) + " " + String(ID.read).slice(11, 16) + " UTC from Microsoft Learn (tools/collect_indev.py), twice a day; compared since " + dmy(ID.baseline) + ". Pages: " +
+      (ID.pages || []).map(function (p) { return (IPN[p.key] || p.name) + " " + (p.state === "ok" ? n(p.items) + " (updated " + dmy(p.msDate) + ")" : "not read - " + (p.error || "?")); }).join(" · ") + "."));
+    panel.setAttribute("data-units", n(D.inScope) + " Roadmap items · " + n(I.length) + " features in development");
+  }
+  function openIndev(id) {
+    S.src = "indev"; goTab();
+    var go = function () { render(); var it = IBY[id] || igone(id); if (it) icard(it); };
+    if (ID) setTimeout(go, 150); else loadIndev(go);
+  }
+  window.__socOpenIndev = openIndev;
+  (window.__socSearchAdd = window.__socSearchAdd || []).push(function () {
+    if (!ID) return [];
+    return (ID.items || []).concat(ID.gone || []).map(function (i) { var t = i.title + " · " + (i.kind === "shipped" ? "shipped" : i.kind === "removed" ? "removed from the page" : "in development") + " · " + (IPN[i.page] || i.product) + " · " + (i.area || "");
+      return { t: t, l: (t + " " + (i.text || "")).toLowerCase(), tn: "In development", fn: function () { openIndev(i.id); } }; });
+  });
+  var iloading = null;
+  function loadIndev(cb) {
+    if (ID) { if (cb) cb(); return; }
+    if (!onSite() || !window.fetch) return;
+    (iloading = iloading || fetch("data/indev.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; })).then(function (j) {
+      if (!j || !j.items) return;
+      if (!ID) { ID = j; ID.items.forEach(function (i) { IBY[i.id] = i; }); (ID.events || []).forEach(function (e) { (IEV[e.id] = IEV[e.id] || []).push(e); }); istage(); }
+      if (D && panel) { if (built && !panel.hidden) render(); else { var s0 = panel.querySelector(":scope > .s5bn"); if (s0) s0.remove(); panel.insertBefore(strip(), panel.firstChild); } }
+      try { document.dispatchEvent(new CustomEvent("soc:woke", { detail: { id: "tab-roadmap", from: "s5hw" } })); } catch (e) {}
+      if (cb) cb();
+    }).catch(function () {});
+  }
+  /* Overview sentence and Today block for In development */
+  function isentence(k) {
+    var ol = document.querySelector("#tab-overview .s5bk-3");
+    if (!ol || !ol.querySelector(".s5hw-sen")) { if (k < 40) setTimeout(function () { isentence(k + 1); }, 400); return; }
+    if (ol.querySelector(".s5hy-sen")) return;
+    var E = isince(), c = { "new": 0, shipped: 0, removed: 0, other: 0 }; E.forEach(function (e) { if (c[e.kind] != null) c[e.kind]++; else c.other++; });
+    var li = el("li", "s5hy-sen"); li.appendChild(el("b", "s5bk-k k-tech", "In development"));
+    var b = el("span", "s5bk-it s5bk-idl");
+    b.appendChild(el("span", "s5bk-itt", E.length ? "Microsoft's In development pages (Intune, Windows 365) since the last brief: " + [c["new"] ? c["new"] + " new" : "", c.shipped ? c.shipped + " shipped" : "", c.removed ? c.removed + " removed" : "", c.other ? c.other + " changed" : ""].filter(Boolean).join(" · ")
+      : "No change on Microsoft's In development pages (Intune, Windows 365) since the last brief · " + n((ID.items || []).length) + " features listed"));
+    var g = el("span", "s5bk-idg");
+    function tile(lab, num, sub) { var x = el("button", "s5bk-idtile" + (num ? " s5bk-idhot" : "")); x.type = "button"; x.title = "Open " + lab;
+      x.appendChild(el("span", "s5bk-idl1", lab)); x.appendChild(el("span", "s5bk-idn", String(num))); x.appendChild(el("span", "s5bk-idl2", "since the last brief")); x.appendChild(el("span", "s5bk-idl3", sub));
+      x.addEventListener("click", function (e2) { e2.stopPropagation(); S.src = "indev"; S.iv = "chg"; goTab(); setTimeout(render, 120); }); g.appendChild(x); }
+    tile("New", c["new"], "features in development"); tile("Shipped", c.shipped, "moved to What's new");
+    b.appendChild(g); li.appendChild(b);
+    var at = ol.querySelector(".s5hw-sen"); ol.insertBefore(li, at.nextSibling);
+    var sh = ol.parentNode && ol.parentNode.querySelector(".s5bk-h");
+    if (sh && window.__socRenum) { sh.textContent = "Today in " + window.__socWords(window.__socRenum(ol)) + " sentences"; if (ol.parentNode.setAttribute) ol.parentNode.setAttribute("aria-label", sh.textContent); }
+  }
+  function itoday() {
+    var p = document.getElementById("tab-today"); if (!p || document.getElementById("s5hy-today")) return;
+    var E = isince(); if (!E.length) return;
+    var box = el("section", "gd-today s5ft-tday"); box.id = "s5hy-today";
+    box.appendChild(el("h3", "gd-th", "In development (Intune, Windows 365): " + E.length + " change" + (E.length === 1 ? "" : "s") + " since the last brief"));
+    var ul = el("ul", "gd-trows");
+    E.slice(0, 8).forEach(function (e) { var li = el("li"); li.appendChild(el("span", "s5hw-kn s5hw-" + (IKIND[e.kind] || ["", "changed"])[1], (IKIND[e.kind] || [e.kind])[0]));
+      li.appendChild(btn((IPN[e.page] || e.product) + " · " + (e.title || "") + " — " + ikindTxt(e), "gd-name", function () { openIndev(e.id); })); ul.appendChild(li); });
+    box.appendChild(ul); box.appendChild(btn("Open In development →", "gd-all", function () { S.src = "indev"; S.iv = "chg"; goTab(); setTimeout(render, 120); }));
+    var after = document.getElementById("s5hw-today") || document.getElementById("s5fu-today") || document.getElementById("s5ft-today") || document.getElementById("gd-today") || p.querySelector(":scope > .s5bn");
+    if (after && after.parentNode === p) p.insertBefore(box, after.nextSibling); else p.insertBefore(box, p.firstChild);
+  }
+  function istage() {
+    setTimeout(function () { try { isentence(0); } catch (e) { if (window.console) console.error("[5hy sentence]", e); } }, 600);
+    var k = 0; (function w() { if ((!document.getElementById("tab-today") || !document.getElementById("s5ft-today")) && ++k < 30) setTimeout(w, 500); else setTimeout(function () { try { itoday(); } catch (e) { if (window.console) console.error("[5hy today]", e); } }, 300); })();
+  }
+  function openRm(id) { id = String(id).replace(/^RM/i, ""); S.src = "rm"; goTab(); var go = function () { if (!built) render(); if (BY[id]) card(BY[id]); }; if (D) setTimeout(go, 150); else load(go); }
   window.__socOpenRoadmap = openRm;
   (window.__socSearchAdd = window.__socSearchAdd || []).push(function () {   /* §5fv: found by the portal-wide search */
     if (!D) return [];
@@ -48520,7 +48739,8 @@ odtad CZTERNASCIE (4-17).**
     }).catch(function () {});
   }
   function start() {
-    load();
+    load(); setTimeout(loadIndev, 400);
+    if (/[#&]indev\b/.test(location.hash || "")) { S.src = "indev"; }
     document.addEventListener("click", function (ev) { var t = ev.target.closest && ev.target.closest('#tabbtn-tab-roadmap, nav.anchors .tab[aria-controls="tab-roadmap"], .s5ca-it[data-pid="tab-roadmap"]'); if (t) setTimeout(function () { if (D && !built) render(); else load(); }, 60); });
     document.addEventListener("soc:woke", function (e) { if (e && e.detail && e.detail.id === "tab-roadmap" && e.detail.from !== "s5hw" && D && !built && panel && !panel.hidden) render(); });
     var h = /[#&]rm=(?:RM)?(\d{5,7})/i.exec(location.hash || ""); if (h) openRm(h[1]);
@@ -49826,6 +50046,17 @@ details.s5ei-day[data-kf="new"] .s5ei-tile:not(.s5ei-new),details.s5ei-day[data-
 .s5bi-rel-rm .s5bi-relb{background:#0f766e}
 /* §5hw: M365 Roadmap tab - status pills, change badges, rows like the Message Center list */
 .s5hw-lead{margin:0 0 10px;color:var(--text)}
+.s5hy-note{display:flex;gap:12px;align-items:flex-start;margin:0 0 12px;padding:10px 12px 10px 14px;border:1px solid #93c5fd;border-left:4px solid #1d4ed8;border-radius:0 10px 10px 0;background:rgba(29,78,216,.07)}
+.s5hy-nt{flex:1;min-width:0}.s5hy-nt b{display:block;margin:0 0 2px;color:var(--text)}.s5hy-nt span{color:var(--muted);font-size:14px;line-height:1.5}
+.s5hy-nx{border:0;background:transparent;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;padding:0 4px}
+.s5hy-sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.s5hy-swb{position:relative;text-align:left;border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:9px 14px;cursor:pointer;color:var(--text)}
+.s5hy-swb[aria-selected="true"]{border-color:#1d4ed8;box-shadow:inset 0 0 0 1px #1d4ed8;background:rgba(29,78,216,.07)}
+.s5hy-swt{display:block;font:700 15px/1.3 var(--sans)}.s5hy-sws{display:block;font-size:13px;color:var(--muted)}
+.s5hy-swn{position:absolute;top:8px;right:10px;font:700 12px/1.6 var(--sans);border-radius:999px;padding:0 8px;background:#b45309;color:#fff}
+.s5hy-strip{margin-top:10px}.s5hy-sh{margin:0 0 6px;font:700 13px/1.4 var(--sans);color:var(--muted)}
+.s5hy-ship{padding:8px 10px;border-left:4px solid #15803d;background:rgba(21,128,61,.08);border-radius:0}
+@media (max-width:640px){.s5hy-sw{grid-template-columns:1fr}}
 .s5hw-st{display:inline-block;font:700 12px/1.6 var(--sans);border-radius:999px;padding:1px 9px;border:1px solid var(--border);color:var(--text);white-space:nowrap}
 .s5hw-st.s5hw-dev{background:color-mix(in srgb,#1d4ed8 14%,transparent);border-color:#1d4ed8}
 .s5hw-st.s5hw-roll{background:color-mix(in srgb,#b45309 16%,transparent);border-color:#b45309}
@@ -56483,7 +56714,7 @@ If `mcp__remote-devices__entra-news-mcp__*` tools are available (load via ToolSe
 
 ### Microsoft Intune
 - https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/whats-new
-- In development: https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/in-development
+- In development: https://learn.microsoft.com/en-us/intune/whats-new/in-development
 - Blog: https://techcommunity.microsoft.com/category/microsoft-intune/blog/microsoftintuneblog
 - **Intune Customer Success** — INNY blog niz powyzszy, nie mylic: https://techcommunity.microsoft.com/blog/intunecustomersuccess
 
