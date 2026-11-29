@@ -1,5 +1,188 @@
 [
  {
+  "file": "community/2026-11-29-the-hunt-for-internet-facing-apache-http-servers.kql",
+  "title": "the hunt for internet facing apache http servers vulnerable to cve 2026 119618",
+  "date": "2026-11-29",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents",
+   "DeviceTvmSoftwareVulnerabilities"
+  ],
+  "purpose": "the hunt for internet facing apache http servers vulnerable to cve 2026 119618",
+  "source": "https://github.com/SlimKQL/Detections.AI/blob/3aeeab25dfe1e865911bf910bf0b902eceb77ad3/KQL/the-hunt-for-internet-facing-apache-http-servers-vulnerable-to-cve-2026-119618.kql",
+  "kind": "repo",
+  "author": "Steven Lim",
+  "link": "https://github.com/SlimKQL/Detections.AI/blob/3aeeab25dfe1e865911bf910bf0b902eceb77ad3/KQL/the-hunt-for-internet-facing-apache-http-servers-vulnerable-to-cve-2026-119618.kql",
+  "license": "not stated",
+  "repo": "SlimKQL Detections.AI (Steven Lim)"
+ },
+ {
+  "file": "community/2026-11-29-sshole-checker.kql",
+  "title": "sshole checker",
+  "date": "2026-11-29",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceInfo",
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "sshole checker",
+  "source": "https://github.com/SlimKQL/Detections.AI/blob/3aeeab25dfe1e865911bf910bf0b902eceb77ad3/KQL/sshole-checker.kql",
+  "kind": "repo",
+  "author": "Steven Lim",
+  "link": "https://github.com/SlimKQL/Detections.AI/blob/3aeeab25dfe1e865911bf910bf0b902eceb77ad3/KQL/sshole-checker.kql",
+  "license": "not stated",
+  "repo": "SlimKQL Detections.AI (Steven Lim)"
+ },
+ {
+  "file": "community/2026-11-29-php-critical-vulnerability-rce-detection.kql",
+  "title": "php critical vulnerability rce detection",
+  "date": "2026-11-29",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "php critical vulnerability rce detection",
+  "source": "https://github.com/SlimKQL/Detections.AI/blob/3aeeab25dfe1e865911bf910bf0b902eceb77ad3/KQL/php-critical-vulnerability-rce-detection.kql",
+  "kind": "repo",
+  "author": "Steven Lim",
+  "link": "https://github.com/SlimKQL/Detections.AI/blob/3aeeab25dfe1e865911bf910bf0b902eceb77ad3/KQL/php-critical-vulnerability-rce-detection.kql",
+  "license": "not stated",
+  "repo": "SlimKQL Detections.AI (Steven Lim)"
+ },
+ {
+  "file": "community/2026-11-29-optimizely-exposure-check.kql",
+  "title": "optimizely exposure check",
+  "date": "2026-11-29",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents"
+  ],
+  "purpose": "optimizely exposure check",
+  "source": "https://github.com/SlimKQL/Detections.AI/blob/3aeeab25dfe1e865911bf910bf0b902eceb77ad3/KQL/optimizely-exposure-check.kql",
+  "kind": "repo",
+  "author": "Steven Lim",
+  "link": "https://github.com/SlimKQL/Detections.AI/blob/3aeeab25dfe1e865911bf910bf0b902eceb77ad3/KQL/optimizely-exposure-check.kql",
+  "license": "not stated",
+  "repo": "SlimKQL Detections.AI (Steven Lim)"
+ },
+ {
+  "file": "community/2026-11-29-nginx-http2-rce-detection.kql",
+  "title": "nginx http2 rce detection",
+  "date": "2026-11-29",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "nginx http2 rce detection",
+  "source": "https://github.com/SlimKQL/Detections.AI/blob/3aeeab25dfe1e865911bf910bf0b902eceb77ad3/KQL/nginx-http2-rce-detection.kql",
+  "kind": "repo",
+  "author": "Steven Lim",
+  "link": "https://github.com/SlimKQL/Detections.AI/blob/3aeeab25dfe1e865911bf910bf0b902eceb77ad3/KQL/nginx-http2-rce-detection.kql",
+  "license": "not stated",
+  "repo": "SlimKQL Detections.AI (Steven Lim)"
+ },
+ {
+  "file": "community/2026-11-29-matching-ip-redirectors-from-urlclickevents-table-with-urlha.kql",
+  "title": "Matching IP redirectors from UrlClickEvents table with URLHaus external threat intel source · Microsoft Defender XDR",
+  "date": "2026-11-29",
+  "product": "Defender for Office 365",
+  "tables": [
+   "UrlClickEvents"
+  ],
+  "purpose": "The following query leverages UrlClickEvents and more specifically the UrlChain column to unfold redirectors identified from user's clicks at Emails, Teams messages and Office 365 apps, and matches the IP-hosted redirector URLs against the URLhaus (abuse.ch) online malware URL threat intelligence fe",
+  "source": "https://github.com/cyb3rmik3/KQL-threat-hunting-queries/blob/9cb67aee300a18de189b0fe6c0d804fc7307dcb8/Defender%20for%20Office365/matching-ip-redirectors-from-urlclickevents-table-with-urlhaus-external-threat-intel-source.md",
+  "kind": "repo",
+  "author": "Michalis Michalos",
+  "link": "https://github.com/cyb3rmik3/KQL-threat-hunting-queries/blob/9cb67aee300a18de189b0fe6c0d804fc7307dcb8/Defender%20for%20Office365/matching-ip-redirectors-from-urlclickevents-table-with-urlhaus-external-threat-intel-source.md",
+  "license": "MIT",
+  "repo": "cyb3rmik3 KQL threat hunting queries"
+ },
+ {
+  "file": "community/2026-11-29-matching-domain-redirectors-from-urlclickevents-table-with-n.kql",
+  "title": "Matching domain redirectors from UrlClickEvents table with NetAPI external threat intel source · Microsoft Defender XDR",
+  "date": "2026-11-29",
+  "product": "Defender for Office 365",
+  "tables": [
+   "UrlClickEvents"
+  ],
+  "purpose": "The following query leverages UrlClickEvents and more specifically the UrlChain column to unfold redirectors identified from user's clicks at Emails, Teams messages and Office 365 apps, and matches the host of each redirector URL, as well as its parent domains, against the [NetAPI](https://netapi.co",
+  "source": "https://github.com/cyb3rmik3/KQL-threat-hunting-queries/blob/9cb67aee300a18de189b0fe6c0d804fc7307dcb8/Defender%20for%20Office365/matching-domain-redirectors-from-urlclickevents-table-with-netapi-external-threat-intel-source.md",
+  "kind": "repo",
+  "author": "Michalis Michalos",
+  "link": "https://github.com/cyb3rmik3/KQL-threat-hunting-queries/blob/9cb67aee300a18de189b0fe6c0d804fc7307dcb8/Defender%20for%20Office365/matching-domain-redirectors-from-urlclickevents-table-with-netapi-external-threat-intel-source.md",
+  "license": "MIT",
+  "repo": "cyb3rmik3 KQL threat hunting queries"
+ },
+ {
+  "file": "community/2026-11-29-java4shell-hunting.kql",
+  "title": "java4shell hunting",
+  "date": "2026-11-29",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "java4shell hunting",
+  "source": "https://github.com/SlimKQL/Detections.AI/blob/3aeeab25dfe1e865911bf910bf0b902eceb77ad3/KQL/java4shell-hunting.kql",
+  "kind": "repo",
+  "author": "Steven Lim",
+  "link": "https://github.com/SlimKQL/Detections.AI/blob/3aeeab25dfe1e865911bf910bf0b902eceb77ad3/KQL/java4shell-hunting.kql",
+  "license": "not stated",
+  "repo": "SlimKQL Detections.AI (Steven Lim)"
+ },
+ {
+  "file": "community/2026-11-29-hunting-suspicious-activity-on-azure-apim-classic-tiers.kql",
+  "title": "hunting suspicious activity on azure apim classic tiers",
+  "date": "2026-11-29",
+  "product": "Sentinel",
+  "tables": [
+   "AzureActivity"
+  ],
+  "purpose": "hunting suspicious activity on azure apim classic tiers",
+  "source": "https://github.com/SlimKQL/Detections.AI/blob/3aeeab25dfe1e865911bf910bf0b902eceb77ad3/KQL/hunting-suspicious-activity-on-azure-apim-classic-tiers.kql",
+  "kind": "repo",
+  "author": "Steven Lim",
+  "link": "https://github.com/SlimKQL/Detections.AI/blob/3aeeab25dfe1e865911bf910bf0b902eceb77ad3/KQL/hunting-suspicious-activity-on-azure-apim-classic-tiers.kql",
+  "license": "not stated",
+  "repo": "SlimKQL Detections.AI (Steven Lim)"
+ },
+ {
+  "file": "community/2026-11-29-high-fidelity-outlook-zero-day-detection.kql",
+  "title": "high fidelity outlook zero day detection",
+  "date": "2026-11-29",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents",
+   "DeviceTvmSoftwareVulnerabilities",
+   "ExposureGraphEdges"
+  ],
+  "purpose": "high fidelity outlook zero day detection",
+  "source": "https://github.com/SlimKQL/Detections.AI/blob/3aeeab25dfe1e865911bf910bf0b902eceb77ad3/KQL/high-fidelity-outlook-zero-day-detection.kql",
+  "kind": "repo",
+  "author": "Steven Lim",
+  "link": "https://github.com/SlimKQL/Detections.AI/blob/3aeeab25dfe1e865911bf910bf0b902eceb77ad3/KQL/high-fidelity-outlook-zero-day-detection.kql",
+  "license": "not stated",
+  "repo": "SlimKQL Detections.AI (Steven Lim)"
+ },
+ {
+  "file": "community/2026-11-29-defending-against-artex-and-cyberstrikeai.kql",
+  "title": "defending against artex and cyberstrikeai",
+  "date": "2026-11-29",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "defending against artex and cyberstrikeai",
+  "source": "https://github.com/SlimKQL/Detections.AI/blob/3aeeab25dfe1e865911bf910bf0b902eceb77ad3/KQL/defending-against-artex-and-cyberstrikeai.kql",
+  "kind": "repo",
+  "author": "Steven Lim",
+  "link": "https://github.com/SlimKQL/Detections.AI/blob/3aeeab25dfe1e865911bf910bf0b902eceb77ad3/KQL/defending-against-artex-and-cyberstrikeai.kql",
+  "license": "not stated",
+  "repo": "SlimKQL Detections.AI (Steven Lim)"
+ },
+ {
   "file": "community/2026-11-28-entra-id-security-defaults-disabled.kql",
   "title": "Entra ID security defaults disabled",
   "date": "2026-11-28",

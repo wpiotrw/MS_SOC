@@ -1,0 +1,27 @@
+// title: defending against artex and cyberstrikeai
+// date: 2026-11-29
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents
+// purpose: defending against artex and cyberstrikeai
+// source: https://github.com/SlimKQL/Detections.AI/blob/3aeeab25dfe1e865911bf910bf0b902eceb77ad3/KQL/defending-against-artex-and-cyberstrikeai.kql
+// kind: repo
+// author: Steven Lim
+// license: not stated (as stated by the repository)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let Artex=externaldata(Domain:string) 
+[h'https://threatbook.io/hubfs/Feeds/ARTEX.txt']
+with (format='csv', ignoreFirstRecord=true)
+| extend IPAddress = tostring(split(Domain, ":")[0])
+| distinct IPAddress;
+let CyberStrikeAI=externaldata(Domain:string) 
+[h'https://threatbook.io/hubfs/Feeds/CSAI.txt']
+with (format='csv', ignoreFirstRecord=true)
+| extend IPAddress = tostring(split(Domain, ":")[0])
+| distinct IPAddress;
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where ActionType == "InboundConnectionAccepted"
+| where RemoteIP has_any(Artex) or RemoteIP has_any(CyberStrikeAI)
+| summarize ContactCount = count() by DeviceName, RemoteIP
+//| where ContactCount > 1 // Fine tune to omit discovery hits
+| sort by ContactCount desc

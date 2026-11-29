@@ -1,0 +1,26 @@
+// title: Matching domain redirectors from UrlClickEvents table with NetAPI external threat intel source · Microsoft Defender XDR
+// date: 2026-11-29
+// product: Defender for Office 365
+// tables: UrlClickEvents
+// purpose: The following query leverages UrlClickEvents and more specifically the UrlChain column to unfold redirectors identified from user's clicks at Emails, Teams messages and Office 365 apps, and matches the host of each redirector URL, as well as its parent domains, against the [NetAPI](https://netapi.co
+// source: https://github.com/cyb3rmik3/KQL-threat-hunting-queries/blob/9cb67aee300a18de189b0fe6c0d804fc7307dcb8/Defender%20for%20Office365/matching-domain-redirectors-from-urlclickevents-table-with-netapi-external-threat-intel-source.md
+// kind: repo
+// author: Michalis Michalos
+// license: MIT (as stated by the repository)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let NetAPIDomains = externaldata (Domain:string) ["https://netapi.com/api2/netapi-compromised-domains.txt"] with (format="txt")
+| where isnotempty(Domain) and Domain !startswith "#"
+| distinct Domain;
+UrlClickEvents
+| where ActionType == "ClickAllowed" // Click has been allowed by SafeLinks
+| extend UrlChain = todynamic(UrlChain)
+| mv-expand UrlChain
+| extend UrlString = tostring(UrlChain)
+| extend Host = tolower(extract(@"^(?:[A-Za-z][A-Za-z0-9+.-]*://)?(?:[^@/?#]*@)?([^/:?#\s]+)", 1, UrlString))
+| where isnotempty(Host)
+| extend Labels = split(Host, ".")
+| mv-expand Start = range(0, array_length(Labels) - 2) to typeof(int) // the host and each parent domain
+| extend Domain = strcat_array(array_slice(Labels, Start, -1), ".")
+| join kind=inner NetAPIDomains on Domain
+| project-away Domain1
+| summarize arg_min(Start, *) by ReportId, UrlString // one row per URL, the longest listed match

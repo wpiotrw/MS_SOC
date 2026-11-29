@@ -1,0 +1,39 @@
+// title: hunting suspicious activity on azure apim classic tiers
+// date: 2026-11-29
+// product: Sentinel
+// tables: AzureActivity
+// purpose: hunting suspicious activity on azure apim classic tiers
+// source: https://github.com/SlimKQL/Detections.AI/blob/3aeeab25dfe1e865911bf910bf0b902eceb77ad3/KQL/hunting-suspicious-activity-on-azure-apim-classic-tiers.kql
+// kind: repo
+// author: Steven Lim
+// license: not stated (as stated by the repository)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let APIMClassicTierServiceName =
+AzureActivity
+| where TimeGenerated > ago(90d)
+| where ResourceProviderValue =~ "MICROSOFT.APIMANAGEMENT"
+| extend ServiceName = tostring(split(_ResourceId, "/")[8])
+| extend SKU = tostring(parse_json(Properties).SKU)
+| where SKU !endswith "V2" and SKU != "Consumption" and isnotempty(SKU)
+| distinct ServiceName;
+let BurstWindow = 5m;
+let BurstThreshold = 25;
+AzureActivity
+| where TimeGenerated > ago(90d)
+| where ResourceProviderValue =~ "MICROSOFT.APIMANAGEMENT"
+| extend ServiceName = tostring(split(_ResourceId, "/")[8])
+| where _ResourceId has_any(APIMClassicTierServiceName)
+| where isnotempty(CallerIpAddress)
+| extend TimeWindow = bin(TimeGenerated, BurstWindow)
+| summarize
+    EventCount = count(),
+    DistinctOperations = dcount(OperationNameValue),
+    Operations = make_set(OperationNameValue, 25),
+    Services = make_set(ServiceName, 25),
+    FirstSeen = min(TimeGenerated),
+    LastSeen = max(TimeGenerated)
+  by CallerIpAddress, TimeWindow
+| where EventCount >= BurstThreshold
+| project TimeWindow, FirstSeen, LastSeen, CallerIpAddress,
+EventCount, DistinctOperations, Operations, Services
+| order by EventCount desc, TimeWindow desc
