@@ -6898,7 +6898,10 @@ html.s5hs-lock{overflow:hidden}
 .s5ic-row{padding:9px 0;border-top:1px solid var(--border)}.s5ic-row:first-of-type{border-top:0}
 .s5ic-t{font-weight:700;font-size:15px;color:var(--accent);text-decoration:none}.s5ic-t:hover{text-decoration:underline}
 .s5ic-d{margin:3px 0 2px;font-size:14px;line-height:1.5;color:var(--text)}.s5ic-m{margin:0;font-size:13px}
-.s5ic-box{margin-top:14px}.s5ic-list{margin-top:6px}
+.s5ic-box{margin-top:14px}.s5ic-list{margin-top:6px}.s5ic-sh{margin-top:14px}
+.s5id-cve{margin:10px 0 0;padding:8px 12px;border:1px solid var(--border);border-radius:10px}
+.s5id-ioc{margin:6px 0;padding:8px 12px;border-left:4px solid #64748b;border-radius:0}.s5id-hit{border-left-color:#b45309;background:rgba(180,83,9,.08)}
+.s5id-rep{margin:4px 0 6px 18px;padding:0}.s5id-leads{margin-top:14px}.s5id-lt{color:var(--text)}
 .s5ht-tab{font:600 14px/1.2 var(--sans);color:var(--text);background:var(--surface-3);border:1px solid var(--border);border-radius:999px;padding:6px 14px;cursor:pointer}
 .s5ht-tab:hover{border-color:#64748b}
 .s5ht-tab[aria-selected="true"]{color:#fff;border-color:transparent}
@@ -22605,7 +22608,7 @@ Usage
           /* §5eb: a row naming a CVE gets the MSRC Security Update Guide facts (weakness, released, last updated,
              severity, CVSS, exploited) from data/msrc-cves.json, written by tools/msrc_cves.py in Code refresh */
           var cveM = /\bCVE-\d{4}-\d{4,7}\b/.exec(r.title + " " + (r.link || ""));
-          if (cveM) { var mbox = el("div", "s5eb-msrc"); d.appendChild(mbox); msrcPanel(cveM[0], mbox); }
+          if (cveM) { var mbox = el("div", "s5eb-msrc"); d.appendChild(mbox); msrcPanel(cveM[0], mbox); if (window.__socDACve) try { window.__socDACve(cveM[0], d); } catch (e) {} }   /* §5id */
           var monthOnly = r.kind === "wn" && r.date && r.date.slice(8) === "01";
           d.appendChild(el("p", "mcb-none", [r.meta, monthOnly ? "Microsoft gives the month only, no day" + (r.pageDate ? " · what's-new page stamped " + dmy(r.pageDate) : "")
             : (r.date ? dmy(r.date) : "")].filter(Boolean).join(" · ")));
@@ -26682,7 +26685,46 @@ Usage
     box.appendChild(el("p", "s5el-note", "Queries that detection engineers published on detections.ai for Entra ID, Microsoft 365, Defender and Sentinel. Each title opens the query on detections.ai: its description is public and the KQL shows after signing in. This portal links to them and does not copy the queries; credit goes to the authors named. Incident queries are in each Threat Research card, KQL › detections.ai."));
     var list = el("div", "s5ic-list"); L.forEach(function (q) { list.appendChild(row(q)); }); box.appendChild(list);
     if (!L.length) box.appendChild(el("p", "s5el-mut", "No new query in the last read."));
+    /* §5id: what the community copies most - popularity as a signal of what others hunt for */
+    var P = DA.popular || [];
+    if (P.length) { box.appendChild(el("p", "s5ez-bh s5ic-sh", "Most copied in the last two weeks · " + P.length));
+      var pl = el("div", "s5ic-list"); P.forEach(function (q) { pl.appendChild(row(q)); }); box.appendChild(pl); }
     h.insertBefore(box, lib.nextSibling);
+    return true;
+  }
+  /* ===== §5id (30 XI 2026, owner: "can you do the next-stage proposals too?") ===== */
+  /* (1) a CVE row of the brief (MSRC panel): the KQL that detections.ai has for that CVE */
+  window.__socDACve = function (cve, host) {
+    var go = function () { var L = ((DA && DA.cves) || {})[cve] || []; if (!L.length || host.querySelector(".s5id-cve")) return;
+      var b = el("div", "s5id-cve"); b.appendChild(el("p", "mcb-k", "Hunting queries on detections.ai · " + L.length));
+      L.forEach(function (q) { b.appendChild(row(q)); }); host.appendChild(b); };
+    if (DA) go(); else setTimeout(go, 2500);
+  };
+  /* (2) an incident's indicators that other intel on detections.ai also names - a second, independent source; report
+     titles only (an intel page there needs signing in, so no link) */
+  window.__socDAIoc = function (id) {
+    var x = ((DA && DA.iocs) || {})[id]; if (!x || !x.checked) return null;
+    var sec = el("section"); var ch = el("div", "s5et-ch"); ch.appendChild(el("span", null, "Indicators of compromise in other intel (detections.ai)")); sec.appendChild(ch);
+    sec.appendChild(el("p", "s5id-ioc " + (x.found ? "s5id-hit" : "s5id-none"), x.found
+      ? x.found + " of the " + x.checked + " indicators checked are also named in intel on detections.ai - an independent confirmation that this infrastructure belongs to the campaign."
+      : "None of the " + x.checked + " indicators checked is named in intel on detections.ai yet - that does not make them harmless."));
+    if ((x.reports || []).length) { var ul = el("ul", "s5id-rep"); x.reports.forEach(function (t) { ul.appendChild(el("li", null, t)); }); sec.appendChild(ul);
+      sec.appendChild(el("p", "s5el-mut", "Report titles as detections.ai names them; the reports open there after signing in.")); }
+    return sec;
+  };
+  /* (3) early warning: intel about Microsoft 365 / Entra / Azure that Threat Research does not carry yet */
+  function leads() {
+    var inc = document.getElementById("s5el-inc"), h = inc && inc.parentNode;
+    if (!h || !DA || document.getElementById("s5id-leads")) return !!document.getElementById("s5id-leads");
+    var L = DA.leads || []; if (!L.length) return true;
+    var box = el("details", "s5el-box s5id-leads"); box.id = "s5id-leads"; box.open = true;
+    var sm = el("summary"); sm.appendChild(el("span", "s5el-bt", "Leads from detections.ai · " + L.length));
+    sm.appendChild(el("span", "s5el-bs", "intel about Microsoft cloud not yet among the incidents above - to check, not confirmed by this portal")); box.appendChild(sm);
+    L.forEach(function (x) { var r = el("div", "s5ic-row"); r.appendChild(el("span", "s5ic-t s5id-lt", x.title));
+      r.appendChild(el("p", "s5ic-d", x.summary || ""));
+      r.appendChild(el("p", "s5el-mut s5ic-m", ["reported on detections.ai " + dmy(x.created), x.source || "", (x.keywords || []).length ? "search: " + x.keywords.join(", ") : ""].filter(Boolean).join(" · ")));
+      box.appendChild(r); });
+    h.insertBefore(box, inc.nextSibling);
     return true;
   }
   function start() {
@@ -26690,12 +26732,13 @@ Usage
     fetch("data/detectionsai.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j) return; DA = window.__socDAData = j;
       var k = 0; (function w() { if (!hunting() && ++k < 120) setTimeout(w, 1000); })();
+      var k2 = 0; (function w2() { if (!leads() && ++k2 < 120) setTimeout(w2, 1000); })();
     }).catch(function () {});
   }
   (window.__socSearchAdd = window.__socSearchAdd || []).push(function () {
     if (!DA) return [];
     var out = [], seen = {};
-    (DA.daily || []).concat([].concat.apply([], Object.keys(DA.stories || {}).map(function (k) { return DA.stories[k]; }))).forEach(function (q) {
+    (DA.daily || []).concat(DA.popular || [], [].concat.apply([], Object.keys(DA.stories || {}).map(function (k) { return DA.stories[k]; })), [].concat.apply([], Object.keys(DA.cves || {}).map(function (k) { return DA.cves[k]; }))).forEach(function (q) {
       var u = safe(q.url); if (!u || seen[u]) return; seen[u] = 1;
       var t = q.title + " · " + (q.author || "detections.ai") + " · " + dmy(q.created);
       out.push({ t: t, l: (t + " " + (q.desc || "") + " " + (q.platforms || []).join(" ")).toLowerCase(), tn: "KQL · detections.ai", fn: function () { window.open(u, "_blank", "noopener"); } });
@@ -30883,6 +30926,7 @@ Usage
       else if (ch.tagName === "SECTION") put(ch);
       else P.ov.push(ch);   /* facts, Microsoft's response, government advisory */
     });
+    if (window.__socDAIoc) try { var dsec = window.__socDAIoc(s.id); if (dsec) { if (P.att[0]) dsec.className = P.att[0].className; put(dsec); } } catch (e) {}   /* §5id: the incident's indicators in other intel */
     function wrap(L) { var w = el("div", "s5el-det s5hs-det"); L.forEach(function (n) { w.appendChild(n); }); return [w]; }
     var nRem = N && N.remediation ? N.remediation.length : 0, nApps = N && N.apps ? N.apps.length : 0;
     var panes = [{ key: "ov", label: "Overview", els: wrap(P.ov) }, { key: "att", label: "Attacker & IOCs", els: P.att.length ? wrap(P.att) : [] },
