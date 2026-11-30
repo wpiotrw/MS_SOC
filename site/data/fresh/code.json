@@ -1,9 +1,9 @@
 {
  "key": "code",
- "at": "2026-11-28T10:08Z",
+ "at": "2026-11-30T12:03Z",
  "workflow": "Code refresh (CLAUDE.md -> published page)",
- "run": "46133695707",
- "sha": "ec26cbd",
+ "run": "46414759243",
+ "sha": "0697b6c",
  "note": "",
- "spec": "5hx"
+ "spec": "5ib"
 }
