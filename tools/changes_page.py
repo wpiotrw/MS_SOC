@@ -189,6 +189,57 @@ def extras(site, state, lo, hi):
                   "t": clip("RM%s · %s" % (e.get("id"), e.get("title") or it.get("title") or ""), 220),
                   "u": it.get("url") or "https://www.microsoft.com/microsoft-365/roadmap?id=%s" % e.get("id"),
                   "p": ", ".join(e.get("tech") or it.get("tech") or []) or "Microsoft 365", "w": None, "t0": False, "f": f})
+    # 5ie (30 XI 2026, owner: "are all tabs and functions detected and reported in the afternoon diff?"): the sources
+    # added after the diff was built - In development (indev.json, 5hy), the KQL library (kql/index.json) with
+    # detections.ai (detectionsai.json, 5ic: links only) and the portal's own updates (portal-updates.json, 5hz)
+    ivd = load(os.path.join(site, "data", "indev.json"), {}) or {}
+    IK = {"new": "added", "removed": "removed"}
+    IL = {"text": "description changed", "title": "renamed", "area": "moved to another area", "shipped": "left the page - now on What's new"}
+    ipn = {"intune": "Intune", "w365-enterprise": "Windows 365 Enterprise", "w365-business": "Windows 365 Business", "w365-agents": "Windows 365 for Agents"}
+    iby = {i.get("id"): i for i in (ivd.get("items") or []) + (ivd.get("gone") or [])}
+    for e in ivd.get("events") or []:
+        d = str(e.get("day") or "")[:10]
+        if not (lo <= d <= hi):
+            continue
+        it = iby.get(e.get("id")) or {}
+        if e.get("kind") == "new":
+            f = [["new on the page", "", e.get("area") or "", ""]]
+        elif e.get("kind") == "removed":
+            f = [["left the page", "", "", "not found on What's new"]]
+        elif e.get("kind") in ("area", "title"):
+            f = [[IL[e["kind"]], e.get("before") or "", e.get("after") or "", ""]]
+        else:
+            f = [[IL.get(e.get("kind"), e.get("kind")), "", (e.get("shipped") or {}).get("section", ""), ""]]
+        X.append({"d": d, "tab": "In development", "k": IK.get(e.get("kind"), "changed"), "id": e.get("id"),
+                  "t": clip("%s · %s" % (ipn.get(e.get("page"), e.get("product") or ""), e.get("title") or it.get("title") or ""), 220),
+                  "u": ((e.get("shipped") or {}).get("url") if e.get("kind") == "shipped" else it.get("url")) or "",
+                  "p": e.get("product") or "", "w": None, "t0": False, "f": f})
+    kix = load(os.path.join(site, "kql", "index.json"), []) or []
+    for q in kix if isinstance(kix, list) else []:
+        d = str(q.get("date") or "")[:10]
+        if not (lo <= d <= hi):
+            continue
+        X.append({"d": d, "tab": "KQL", "k": "added", "id": q.get("file"), "t": clip(q.get("title") or q.get("file"), 220),
+                  "u": q.get("link") or "", "p": q.get("product") or "", "w": None, "t0": False,
+                  "f": [["new query in the KQL library", "", {"brief": "from the brief", "incident-note": "our incident analysis", "article": "from an article", "repo": "community repository"}.get(q.get("kind"), q.get("kind") or ""), q.get("author") or ""]]})
+    dai = load(os.path.join(site, "data", "detectionsai.json"), {}) or {}
+    seen = set()
+    for q in (dai.get("daily") or []):
+        d = str(q.get("created") or "")[:10]
+        if not (lo <= d <= hi) or q.get("url") in seen:
+            continue
+        seen.add(q.get("url"))
+        X.append({"d": d, "tab": "KQL", "k": "added", "id": q.get("id"), "t": clip(q.get("title"), 220), "u": q.get("url") or "",
+                  "p": ", ".join(q.get("platforms") or []), "w": None, "t0": False,
+                  "f": [["new on detections.ai (link only)", "", q.get("author") or "", "%s copies" % q.get("copies", 0)]]})
+    pud = load(os.path.join(site, "data", "portal-updates.json"), {}) or {}
+    for u in pud.get("updates") or []:
+        d = str(u.get("date") or "")[:10]
+        if not (lo <= d <= hi):
+            continue
+        X.append({"d": d, "tab": "Portal", "k": {"new": "added", "fixed": "changed"}.get(u.get("type"), "changed"), "id": u.get("id"),
+                  "t": clip(u.get("title"), 220), "u": "", "p": "Guardzilla portal", "w": None, "t0": False,
+                  "f": [[u.get("type") or "", "", clip(u.get("text") or "", 200), ""]]})
     thr = load(os.path.join(site, "data", "threats.json"), {}) or {}
     arts = {a["id"]: a for a in thr.get("articles") or []}
     for s in thr.get("stories") or []:

@@ -2,6 +2,14 @@
  "about": "What changed in the Guardzilla portal itself - written for its readers, newest first. CLAUDE.md 5hz: every change of the portal that a reader can see adds one entry here (id = the section, date = the day it went live).",
  "updates": [
   {
+   "id": "5ie",
+   "date": "2026-11-30",
+   "type": "updated",
+   "title": "More in the changes page",
+   "text": "/diff and /week now also list In development changes, new queries in the KQL library and on detections.ai, and the portal's own updates (Portal).",
+   "open": ""
+  },
+  {
    "id": "5id",
    "date": "2026-11-30",
    "type": "new",

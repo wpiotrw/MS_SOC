@@ -26645,6 +26645,13 @@ MC; window.__socOpenRoadmap(id), adres #rm=575283. About i swiezosc (TABS) znaja
 Deadlines "expected", przelacznik "Show related Roadmap" w Ctrl K i RM na karcie MC. Test: kopia strony, komputer jasny/ciemny,
 telefon, 0 bledow JS, szyna boczna 1 / 2 przy danych testowych; gate bez nowych BRAK.
 
+**§5ie (30 XI 2026)** — /DIFF I /WEEK: BRAKUJACE ZRODLA. Piotr: "czy wszystkie zakladki, funkcje sa wykrywane i raportowane w diff
+popoludniowym?" Porownanie zakladek nawigacji z TABS w `changes_app.html`: brakowalo In development (§5hy), biblioteki KQL
+(`kql/index.json`) i detections.ai (§5ic) oraz zmian samego portalu (§5hz). `changes_page.py` extras(): zakladki "In development",
+"KQL" (nowe zapytania biblioteki wg daty + `daily` detections.ai, tylko link) i "Portal" (portal-updates.json); stare kotwice
+`#indev`, `#kql`, `#portal`. Test 30 XI: 88 KQL, 15 Portal, 3 In development. Poza diff zostaja: Overview i Today (zbiorcze),
+Sources (stan linkow - szum), Products, About.
+
 **§5id (30 XI 2026)** — DETECTIONS.AI, ETAP 2. Piotr dodal konektor Detections-AI do obu zadan "MS SOC BRIEF" (sprawdzone
 list_triggers 30 XI) i: "co do propozycji na kolejny etap - mozesz robic?" + "dopisz wszystko w What's new". Cztery dodatki, wszystkie
 bez tresci zapytan i bez linkow do stron intel (wymagaja logowania): (1) CVE - panel MSRC wiersza z CVE: "Hunting queries on
