@@ -98,15 +98,6 @@
 {
 "date":"2026-11-23",
 "id":"MC1446796",
-"what":"Microsoft revised the post",
-"before":"2026-11-09",
-"after":"2026-11-23",
-"title":"Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
-"link":"https://mc.merill.net/message/MC1446796"
-},
-{
-"date":"2026-11-23",
-"id":"MC1446796",
 "what":"Message Center end date",
 "before":"2026-12-28",
 "after":"2027-01-11",
@@ -128,6 +119,15 @@
 "what":"Date moved",
 "before":"late Nov 2026",
 "after":"early Dec 2026",
+"title":"Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
+"link":"https://mc.merill.net/message/MC1446796"
+},
+{
+"date":"2026-11-23",
+"id":"MC1446796",
+"what":"Microsoft revised the post",
+"before":"2026-11-09",
+"after":"2026-11-23",
 "title":"Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
 "link":"https://mc.merill.net/message/MC1446796"
 },
@@ -915,6 +915,14 @@
 "date":"2026-11-20",
 "group":"microsoft",
 "found":"2026-11-20"
+},
+"https://www.bleepingcomputer.com/news/security/webzio-launches-self-service-dark-web-apis-with-free-monthly-credits/":{
+"title":"Webz.io launches self-service dark web APIs with free monthly credits",
+"link":"https://www.bleepingcomputer.com/news/security/webzio-launches-self-service-dark-web-apis-with-free-monthly-credits/",
+"source":"BleepingComputer",
+"date":"2026-11-29",
+"group":"community",
+"found":"2026-11-30"
 }
 },
 "final":"2027-07-05",
@@ -1964,77 +1972,6 @@
 "MC1540345"
 ]
 },
-"c-mc1450127":{
-"firstSeen":"2026-10-22",
-"lastSeen":"2026-11-30",
-"name":"End-of-support Android devices may not be manageable through the Pro Management Portal",
-"status":"No date",
-"members":[
-"MC1450127"
-],
-"log":[
-{
-"date":"2026-10-30",
-"id":"MC1450127",
-"what":"Microsoft revised the post",
-"before":"2026-10-22",
-"after":"2026-10-29",
-"title":"End-of-support Android devices may not be manageable through the Pro Management Portal",
-"link":"https://mc.merill.net/message/MC1450127"
-},
-{
-"date":"2026-10-22",
-"id":"MC1450127",
-"what":"Entered the brief (Message Center)",
-"before":"",
-"after":"End-of-support Android devices may not be manageable through the Pro Management Portal",
-"title":"End-of-support Android devices may not be manageable through the Pro Management Portal",
-"link":"https://mc.merill.net/message/MC1450127"
-}
-],
-"milestones":{
-"MC1450127|posted":{
-"date":"2026-08-07",
-"label":"7 Aug 2026",
-"text":"Posted: End-of-support Android devices may not be manageable through the Pro Management Portal"
-}
-},
-"moves":[],
-"materials":{
-"https://mc.merill.net/message/MC1450127":{
-"title":"End-of-support Android devices may not be manageable through the Pro Management Portal",
-"link":"https://mc.merill.net/message/MC1450127",
-"source":"Message Center",
-"id":"MC1450127",
-"date":"2026-08-07",
-"updated":"2026-10-22",
-"group":"microsoft",
-"found":"2026-10-22"
-},
-"https://techcommunity.microsoft.com/t5/microsoft-foundry-blog/introducing-kimi-k3-1-pro-through-fireworks-on-microsoft-foundry/ba-p/4571875":{
-"title":"Introducing Kimi K3.1 Pro through Fireworks on Microsoft Foundry",
-"link":"https://techcommunity.microsoft.com/t5/microsoft-foundry-blog/introducing-kimi-k3-1-pro-through-fireworks-on-microsoft-foundry/ba-p/4571875",
-"source":"Azure AI Foundry Blog",
-"date":"2026-11-10",
-"group":"microsoft",
-"found":"2026-11-11"
-},
-"https://mc.merill.net/message/MC1448373":{
-"title":"MC1448373: Teams device management transition from Teams admin center to Teams Rooms Pro management portal",
-"link":"https://mc.merill.net/message/MC1448373",
-"source":"MC - Merill",
-"date":"2026-11-19",
-"group":"community",
-"found":"2026-11-22"
-}
-},
-"final":null,
-"type":"Retirement",
-"tech":"Teams",
-"posts":[
-"MC1450127"
-]
-},
 "c-mc1488834":{
 "firstSeen":"2026-10-09",
 "lastSeen":"2026-11-30",
@@ -2993,6 +2930,14 @@
 "date":"2026-11-17",
 "group":"community",
 "found":"2026-11-19"
+},
+"https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/whats-new":{
+"title":"Require Managed Home Screen authentication for protected app activities",
+"link":"https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/whats-new",
+"source":"Microsoft Learn · What's new · Microsoft Intune",
+"date":"2026-09-28",
+"group":"microsoft",
+"found":"2026-11-30"
 }
 },
 "final":null,
@@ -4843,14 +4788,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-11-27",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-11-28",
 "text":"August 1, 2026."
 },
@@ -4940,6 +4877,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-11-29",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-11-30",
 "text":"August 1, 2026."
 },
 {
@@ -5068,6 +5013,22 @@
 "date":"2026-11-05",
 "group":"microsoft",
 "found":"2026-11-06"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-84015":{
+"title":"CVE-2026-84015 Remote Access Point-to-Point Protocol (PPP) EAP-TLS Remote Code Execution Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-84015",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-19",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html":{
+"title":"Critical Erlang/OTP TLS Flaw Could Let Attackers Impersonate Servers and Intercept Encrypted Traffic",
+"link":"https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html",
+"source":"Hacker News",
+"date":"2026-11-30",
+"group":"community",
+"found":"2026-11-30"
 }
 },
 "final":"2026-12-31",
@@ -5572,22 +5533,6 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-11-28",
-"text":"early February 2026."
-},
-{
-"src":"MC1182696",
-"key":"#0",
-"was":"Jul 2027",
-"now":"Feb 2027",
-"seen":"2026-11-28",
-"text":"February 2027."
-},
-{
-"src":"MC1182696",
-"key":"early#0",
-"was":"early Dec 2026",
-"now":"early Feb 2026",
 "seen":"2026-11-29",
 "text":"early February 2026."
 },
@@ -5677,6 +5622,22 @@
 "was":"Jul 2027",
 "now":"Feb 2027",
 "seen":"2026-11-29",
+"text":"February 2027."
+},
+{
+"src":"MC1182696",
+"key":"early#0",
+"was":"early Dec 2026",
+"now":"early Feb 2026",
+"seen":"2026-11-30",
+"text":"early February 2026."
+},
+{
+"src":"MC1182696",
+"key":"#0",
+"was":"Jul 2027",
+"now":"Feb 2027",
+"seen":"2026-11-30",
 "text":"February 2027."
 },
 {
@@ -9306,22 +9267,6 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-11-28",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#1",
-"was":"late Jun 2026",
-"now":"late Mar 2026",
-"seen":"2026-11-28",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#0",
-"was":"early May 2026",
-"now":"early Mar 2026",
 "seen":"2026-11-29",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
@@ -9411,6 +9356,22 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "seen":"2026-11-29",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#0",
+"was":"early May 2026",
+"now":"early Mar 2026",
+"seen":"2026-11-30",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#1",
+"was":"late Jun 2026",
+"now":"late Mar 2026",
+"seen":"2026-11-30",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -21154,6 +21115,416 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc676299",
+"type":"material",
+"name":"Exchange Web Services (EWS) retirement update",
+"group":"community",
+"title":"Webz.io launches self-service dark web APIs with free monthly credits",
+"source":"BleepingComputer",
+"link":"https://www.bleepingcomputer.com/news/security/webzio-launches-self-service-dark-web-apis-with-free-monthly-credits/"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-105584 Windows Inventory Backup Information Disclosure Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105584"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-95874 Xbox Gaming Services Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-95874"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-95989 vhdmp.sys Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-95989"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-96082 Windows Kerberos Denial of Service Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-96082"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-113817 Windows Devices Human Interface Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-113817"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-121669 PowerShell Information Disclosure Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-121669"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-69370 Visual Studio Code Remote Code Execution Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69370"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-69918 Windows Core Messaging Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69918"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-70223 Windows Console Driver Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70223"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-83722 Microsoft Local Security Authority (LSA) Server Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-83722"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-83753 Windows Camera Frame Server Monitor Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-83753"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-83760 Microsoft Bluetooth Driver Information Disclosure Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-83760"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-84015 Remote Access Point-to-Point Protocol (PPP) EAP-TLS Remote Code Execution Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-84015"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-84016 Windows EAPHost Service Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-84016"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-84020 Windows Routing and Remote Access Service (RRAS) Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-84020"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-85794 Windows Routing and Remote Access Service (RRAS) Information Disclosure Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85794"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-85846 Web Account Manager Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85846"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-70174 .NET Remote Code Execution Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70174"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-85910 Windows StateRepository API Information Disclosure Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85910"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-87698 Windows Remote Access Service Infrastructure Information Disclosure Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87698"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-88130 Role: DNS Server Denial of Service Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-88130"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-70007 .NET Framework Remote Code Execution Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70007"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-70035 .NET Framework Remote Code Execution Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70035"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-111497 Google: CVE-2026-111497 Buffer overflow vulnerability in the Brotli decoder",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-111497"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-69544 Windows SMB Client Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69544"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-58649 .NET Information Disclosure Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-58649"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-78455 Xbox Information Disclosure Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-78455"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-81957 Microsoft Excel Remote Code Execution Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-81957"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-69381 Windows Storage Port Driver Information Disclosure Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69381"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-118148 Active Directory Domain Services Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118148"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-121680 Windows NTLM Spoofing Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-121680"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-119961 Windows Internet Information Services Remote Code Execution Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119961"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-119914 Windows Setup and Deployment Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119914"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-96251 Microsoft PowerShell Remote Code Execution Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-96251"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-70278 Microsoft Windows Media Foundation Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70278"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-40400 Windows PowerShell Remote Code Execution Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-40400"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-105544 .NET VSTest Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105544"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE exceptions",
+"source":"Microsoft Learn · What's new · Defender for Endpoint",
+"link":"https://learn.microsoft.com/en-us/defender-endpoint/whats-new-in-microsoft-defender-endpoint"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1293480",
+"type":"material",
+"name":"Retirement of legacy TLS versions for POP and IMAP connections",
+"group":"microsoft",
+"title":"CVE-2026-84015 Remote Access Point-to-Point Protocol (PPP) EAP-TLS Remote Code Execution Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-84015"
+},
+{
+"day":"2026-11-30",
+"cid":"c-mc1293480",
+"type":"material",
+"name":"Retirement of legacy TLS versions for POP and IMAP connections",
+"group":"community",
+"title":"Critical Erlang/OTP TLS Flaw Could Let Attackers Impersonate Servers and Intercept Encrypted Traffic",
+"source":"Hacker News",
+"link":"https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html"
 }
 ],
 "archive":{
@@ -27893,6 +28264,310 @@
 "date":"2026-11-27",
 "group":"microsoft",
 "found":"2026-11-27"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105584":{
+"title":"CVE-2026-105584 Windows Inventory Backup Information Disclosure Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105584",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-19",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-95874":{
+"title":"CVE-2026-95874 Xbox Gaming Services Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-95874",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-19",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-95989":{
+"title":"CVE-2026-95989 vhdmp.sys Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-95989",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-19",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-96082":{
+"title":"CVE-2026-96082 Windows Kerberos Denial of Service Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-96082",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-19",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-113817":{
+"title":"CVE-2026-113817 Windows Devices Human Interface Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-113817",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-19",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-121669":{
+"title":"CVE-2026-121669 PowerShell Information Disclosure Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-121669",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-19",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69370":{
+"title":"CVE-2026-69370 Visual Studio Code Remote Code Execution Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69370",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-19",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69918":{
+"title":"CVE-2026-69918 Windows Core Messaging Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69918",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-19",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70223":{
+"title":"CVE-2026-70223 Windows Console Driver Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70223",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-19",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-83722":{
+"title":"CVE-2026-83722 Microsoft Local Security Authority (LSA) Server Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-83722",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-19",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-83753":{
+"title":"CVE-2026-83753 Windows Camera Frame Server Monitor Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-83753",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-19",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-83760":{
+"title":"CVE-2026-83760 Microsoft Bluetooth Driver Information Disclosure Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-83760",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-19",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-84015":{
+"title":"CVE-2026-84015 Remote Access Point-to-Point Protocol (PPP) EAP-TLS Remote Code Execution Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-84015",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-19",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-84016":{
+"title":"CVE-2026-84016 Windows EAPHost Service Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-84016",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-19",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-84020":{
+"title":"CVE-2026-84020 Windows Routing and Remote Access Service (RRAS) Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-84020",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-19",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85794":{
+"title":"CVE-2026-85794 Windows Routing and Remote Access Service (RRAS) Information Disclosure Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85794",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-19",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85846":{
+"title":"CVE-2026-85846 Web Account Manager Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85846",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-19",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70174":{
+"title":"CVE-2026-70174 .NET Remote Code Execution Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70174",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-19",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85910":{
+"title":"CVE-2026-85910 Windows StateRepository API Information Disclosure Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85910",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-19",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87698":{
+"title":"CVE-2026-87698 Windows Remote Access Service Infrastructure Information Disclosure Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87698",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-19",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-88130":{
+"title":"CVE-2026-88130 Role: DNS Server Denial of Service Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-88130",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-19",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70007":{
+"title":"CVE-2026-70007 .NET Framework Remote Code Execution Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70007",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-19",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70035":{
+"title":"CVE-2026-70035 .NET Framework Remote Code Execution Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70035",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-19",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-111497":{
+"title":"CVE-2026-111497 Google: CVE-2026-111497 Buffer overflow vulnerability in the Brotli decoder",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-111497",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-19",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69544":{
+"title":"CVE-2026-69544 Windows SMB Client Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69544",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-19",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-58649":{
+"title":"CVE-2026-58649 .NET Information Disclosure Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-58649",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-19",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-78455":{
+"title":"CVE-2026-78455 Xbox Information Disclosure Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-78455",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-19",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-81957":{
+"title":"CVE-2026-81957 Microsoft Excel Remote Code Execution Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-81957",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-19",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69381":{
+"title":"CVE-2026-69381 Windows Storage Port Driver Information Disclosure Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69381",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-19",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118148":{
+"title":"CVE-2026-118148 Active Directory Domain Services Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118148",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-18",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-121680":{
+"title":"CVE-2026-121680 Windows NTLM Spoofing Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-121680",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-17",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119961":{
+"title":"CVE-2026-119961 Windows Internet Information Services Remote Code Execution Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119961",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-17",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119914":{
+"title":"CVE-2026-119914 Windows Setup and Deployment Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119914",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-17",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-96251":{
+"title":"CVE-2026-96251 Microsoft PowerShell Remote Code Execution Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-96251",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-17",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70278":{
+"title":"CVE-2026-70278 Microsoft Windows Media Foundation Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70278",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-17",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-40400":{
+"title":"CVE-2026-40400 Windows PowerShell Remote Code Execution Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-40400",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-17",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105544":{
+"title":"CVE-2026-105544 .NET VSTest Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105544",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-16",
+"group":"microsoft",
+"found":"2026-11-30"
+},
+"https://learn.microsoft.com/en-us/defender-endpoint/whats-new-in-microsoft-defender-endpoint":{
+"title":"CVE exceptions",
+"link":"https://learn.microsoft.com/en-us/defender-endpoint/whats-new-in-microsoft-defender-endpoint",
+"source":"Microsoft Learn · What's new · Defender for Endpoint",
+"date":"2026-11-16T00:00:00.0000000Z",
+"group":"microsoft",
+"found":"2026-11-30"
 }
 },
 "final":"2026-10-13",
@@ -27987,6 +28662,87 @@
 "MC1458474"
 ],
 "archivedOn":"2026-11-29"
+},
+"c-mc1450127":{
+"firstSeen":"2026-10-22",
+"lastSeen":"2026-11-30",
+"name":"End-of-support Android devices may not be manageable through the Pro Management Portal",
+"status":"Archive",
+"members":[
+"MC1450127"
+],
+"log":[
+{
+"date":"2026-11-29",
+"id":"MC1450127",
+"what":"Microsoft revised the post",
+"before":"2026-10-29",
+"after":"2026-08-07",
+"title":"End-of-support Android devices may not be manageable through the Pro Management Portal",
+"link":"https://mc.merill.net/message/MC1450127"
+},
+{
+"date":"2026-10-30",
+"id":"MC1450127",
+"what":"Microsoft revised the post",
+"before":"2026-10-22",
+"after":"2026-10-29",
+"title":"End-of-support Android devices may not be manageable through the Pro Management Portal",
+"link":"https://mc.merill.net/message/MC1450127"
+},
+{
+"date":"2026-10-22",
+"id":"MC1450127",
+"what":"Entered the brief (Message Center)",
+"before":"",
+"after":"End-of-support Android devices may not be manageable through the Pro Management Portal",
+"title":"End-of-support Android devices may not be manageable through the Pro Management Portal",
+"link":"https://mc.merill.net/message/MC1450127"
+}
+],
+"milestones":{
+"MC1450127|posted":{
+"date":"2026-08-07",
+"label":"7 Aug 2026",
+"text":"Posted: End-of-support Android devices may not be manageable through the Pro Management Portal"
+}
+},
+"moves":[],
+"materials":{
+"https://mc.merill.net/message/MC1450127":{
+"title":"End-of-support Android devices may not be manageable through the Pro Management Portal",
+"link":"https://mc.merill.net/message/MC1450127",
+"source":"Message Center",
+"id":"MC1450127",
+"date":"2026-08-07",
+"updated":"2026-10-22",
+"group":"microsoft",
+"found":"2026-10-22"
+},
+"https://techcommunity.microsoft.com/t5/microsoft-foundry-blog/introducing-kimi-k3-1-pro-through-fireworks-on-microsoft-foundry/ba-p/4571875":{
+"title":"Introducing Kimi K3.1 Pro through Fireworks on Microsoft Foundry",
+"link":"https://techcommunity.microsoft.com/t5/microsoft-foundry-blog/introducing-kimi-k3-1-pro-through-fireworks-on-microsoft-foundry/ba-p/4571875",
+"source":"Azure AI Foundry Blog",
+"date":"2026-11-10",
+"group":"microsoft",
+"found":"2026-11-11"
+},
+"https://mc.merill.net/message/MC1448373":{
+"title":"MC1448373: Teams device management transition from Teams admin center to Teams Rooms Pro management portal",
+"link":"https://mc.merill.net/message/MC1448373",
+"source":"MC - Merill",
+"date":"2026-11-19",
+"group":"community",
+"found":"2026-11-22"
+}
+},
+"final":null,
+"type":"Retirement",
+"tech":"Teams",
+"posts":[
+"MC1450127"
+],
+"archivedOn":"2026-11-30"
 }
 }
 }
