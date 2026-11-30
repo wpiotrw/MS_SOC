@@ -23,7 +23,7 @@ ms.collection: ce-skilling-ai-copilot
 ms.update-cycle: 90-days
 ms.service: microsoft-foundry
 description: Deploy a Microsoft Foundry hosted agent from an authenticated container registry outside Azure by using a project connection.
-ms.date: 2026-09-03T00:00:00.0000000Z
+ms.date: 2026-11-30T00:00:00.0000000Z
 ms.manager: mcleans
 ms.topic: how-to
 ms.subservice: foundry-agent-service
@@ -305,6 +305,25 @@ The Foundry account must also include hosted-agent virtual network injection whe
 
 ---
 
+## Trust a registry that uses a private certificate authority
+
+If your registry uses a TLS certificate issued by a private certificate authority (CA), register the CA on the Foundry resource. Foundry then trusts the CA for the token exchange and the image pull. Public CAs stay trusted.
+
+This configuration requires the **With VNet isolation** setup. Without it, Foundry trusts only public CAs and the deployment fails with a TLS error.
+
+1. From the Foundry virtual network, verify the registry certificate against your root CA certificate file, `root-ca.pem`. This file is the PEM-encoded root CA certificate that you store in Key Vault in the next step. The registry certificate must match the registry hostname and include intermediate certificates.
+
+    ```bash
+    openssl s_client -connect <registry-host>:443 \
+      -servername <registry-host> \
+      -CAfile root-ca.pem \
+      -verify_return_error </dev/null
+    ```
+
+    The output includes `Verify return code: 0 (ok)`.
+2. Register the root CA on the Foundry resource. Store it as a Key Vault secret, grant the Foundry resource managed identity access, and set `trustedCertificateSources`. See [Connect agents to services that use a private certificate authority](private-certificate-authority).
+3. Use the private-CA hostname in both the connection `target` and the image reference.
+
 ## Create and deploy the agent
 
 Create and deploy the hosted agent from the prebuilt private registry image.
@@ -477,3 +496,4 @@ A successful deployment confirms that Foundry exchanged the identity token, retr
 | A Docker Distribution registry returns `401` after token exchange | The adapter-issued credential doesn't satisfy the registry's bearer-token requirements. | Verify the registry `service`, repository `scope`, token issuer, signing key, and trust configuration. |
 | The registry connection can't be found | The connection exists in a different Foundry project, or the name doesn't match. | Create the connection in the selected project and set `registryConnectionId` to its exact name or resource ID. |
 | The request times out | Foundry can't resolve or reach the registry or token endpoint. | Verify private DNS, private endpoint approval, routes, firewalls, and outbound TCP 443 for both endpoints. |
+| Token exchange or image pull fails with a TLS error | The private CA isn't registered, the project doesn't use VNet isolation, or the certificate chain is invalid. | See Trust a registry that uses a private certificate authority. |

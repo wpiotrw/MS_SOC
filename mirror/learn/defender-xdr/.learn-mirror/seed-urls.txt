@@ -27,8 +27,10 @@ https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-disruptionandres
 https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-emailattachmentinfo-table
 https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-emailevents-table
 https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-emailpostdeliveryevents-table
+https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-emailurlinfo-table
 https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-entraidsigninevents-table
 https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-entraidspnsigninevents-table
+https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-exposuregraphnodes-table
 https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-filemaliciouscontentinfo-table
 https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-graph
 https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-graph-mapping-best-practices
