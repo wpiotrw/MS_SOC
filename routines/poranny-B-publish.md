@@ -146,6 +146,8 @@ say so in the reply and stop the step; the page stays published.
    `git commit -m "content: threat notes <YYYY-MM-DD>"`, push the same way as the brief, and prove it on `origin/main`
    (`BEFORE != AFTER`). The notes reach the page with the next `fpa-tenant.yml` run (every 3 hours), which rebuilds
    `site/data/threats.json`; you do not run `tools/threats.py` yourself.
+5a. **detections.ai links (`CLAUDE.md` §5ic)** — after point 5, follow `routines/detectionsai.md` (only when the
+   `Detections_AI` MCP tools are in this session; links and metadata only, never the query text).
 6. In the reply, one block "Threat Research": each note as `<new|update|enrich|backlog> <id> — <title>` with its first
    source link, the number of `apps` (with app IDs) and of `kqlPublished` entries it carries, how many `todo` stories
    were left for tomorrow, any `ownerNotes`, and the commit `BEFORE`/`AFTER`.

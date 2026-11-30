@@ -1,0 +1,359 @@
+{
+ "about": "Detections (KQL) found on detections.ai for the portal: titles, authors, short descriptions and links only - the query text stays on detections.ai (its licence is not known). Written by the morning/evening routine through the Detections_AI MCP server (routines/detectionsai.md). CLAUDE.md 5ic.",
+ "read": "2026-11-30T17:20Z",
+ "by": "seeded by hand from the Detections_AI MCP server (Claude session)",
+ "source": "https://detections.ai",
+ "stories": {
+  "azure-apim-classic-secrets-2026-11": [
+   {
+    "id": "01a20c79-dfbe-7538-a28d-2cf37c65e8aa",
+    "title": "Azure API Management Secrets Read From New Source IPs",
+    "author": "Göksel Atakan",
+    "ws": "Community",
+    "created": "2026-11-24",
+    "copies": 50,
+    "platforms": [
+     "azure"
+    ],
+    "desc": "Lists callers that read secret values from Azure API Management instances in the last 7 days from an IP address that did not read secrets in the 23 days before.",
+    "url": "https://detections.ai/detections/01a20c79-dfbe-7538-a28d-2cf37c65e8aa"
+   },
+   {
+    "id": "cedcc18e-6656-53b6-9f96-32457d5d096f",
+    "title": "Azure API Management Secret and Credential Exposing Operations",
+    "author": "detections.ai",
+    "ws": "Hunt Packages",
+    "created": "2026-11-23",
+    "copies": 3,
+    "platforms": [
+     "azure"
+    ],
+    "desc": "Detects successful execution of sensitive management-plane operations on Azure API Management that expose secrets, tokens, or configuration values by…",
+    "url": "https://detections.ai/detections/cedcc18e-6656-53b6-9f96-32457d5d096f"
+   },
+   {
+    "id": "59ec4d44-9f7b-528e-8065-6c3016ddec60",
+    "title": "Azure API Management Management API Direct Access",
+    "author": "detections.ai",
+    "ws": "Hunt Packages",
+    "created": "2026-11-23",
+    "copies": 4,
+    "platforms": [
+     "azure",
+     "windows"
+    ],
+    "desc": "Detects direct access to the Azure API Management Management API endpoint (management.azure-api.net) across network, DNS, and proxy events.",
+    "url": "https://detections.ai/detections/59ec4d44-9f7b-528e-8065-6c3016ddec60"
+   }
+  ],
+  "gsocket-linux-web-c2-2026-11": [
+   {
+    "id": "01a1cfd6-a8f2-71ab-9432-d424f09b3f83",
+    "title": "GSocket Activity and Web Server Script Download on Linux",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-11-12",
+    "copies": 14,
+    "platforms": [
+     "linux"
+    ],
+    "desc": "Finds GSocket activity on Linux endpoints.",
+    "url": "https://detections.ai/detections/01a1cfd6-a8f2-71ab-9432-d424f09b3f83"
+   },
+   {
+    "id": "01a0b52e-03c2-7729-8b2b-dcf29eaba1b0",
+    "title": "GSocket masquerading as kernel thread via exec -a in container",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-09-18",
+    "copies": 1,
+    "platforms": [
+     "linux"
+    ],
+    "desc": "Detects execution of processes masquerading as system threads that use 'exec -a' with gs-dbus indicators.",
+    "url": "https://detections.ai/detections/01a0b52e-03c2-7729-8b2b-dcf29eaba1b0"
+   }
+  ],
+  "entra-connect-health-api-metadata-2026-11": [
+   {
+    "id": "01a205da-1126-7632-90a9-593ff5ac65b7",
+    "title": "Entra Connect Health configuration changes by non-user or unattributed actor",
+    "author": "Arnold Chan",
+    "ws": "Hunters",
+    "created": "2026-11-23",
+    "copies": 1,
+    "platforms": [
+     "azure",
+     "office_365"
+    ],
+    "desc": "Detects configuration changes to Microsoft Entra Connect Health recorded in Entra audit logs where the initiator is a non-user actor or has no user…",
+    "url": "https://detections.ai/detections/01a205da-1126-7632-90a9-593ff5ac65b7"
+   }
+  ],
+  "m365-token-spray-replay-1337-services-2026": [
+   {
+    "id": "01a16d9d-e131-71fc-a88c-95c5f8a0c038",
+    "title": "M365 token replay: scripted client, new-IP device registration, session IP hop (Huntress)",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-10-24",
+    "copies": 14,
+    "platforms": [
+     "azure",
+     "office_365"
+    ],
+    "desc": "Detects Microsoft 365 token replay from the Huntress token spray and replay campaign.",
+    "url": "https://detections.ai/detections/01a16d9d-e131-71fc-a88c-95c5f8a0c038"
+   },
+   {
+    "id": "01a16d76-b770-734e-b93d-80594eedf7ab",
+    "title": "M365 Token Replay Hunt: Campaign Addresses, Scripted Office Clients, Device Registration and Session Changes",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-10-24",
+    "copies": 12,
+    "platforms": [
+     "Microsoft Defender XDR"
+    ],
+    "desc": "Detects Microsoft 365 session token replay as described in the Huntress token spray research.",
+    "url": "https://detections.ai/detections/01a16d76-b770-734e-b93d-80594eedf7ab"
+   }
+  ],
+  "agtabackup-rat-rmm-lure-2026": [
+   {
+    "id": "01a1be62-b6b0-74fb-a4ea-f855b6d3e235",
+    "title": "AgtaBackup service or Credential Guard.exe spawning shell or PowerShell",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-11-09",
+    "copies": 1,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Detects the AgtaBackup implant executing command shells or PowerShell sessions from a masqueraded Credential Guard.exe or AgtaBackup service paths.",
+    "url": "https://detections.ai/detections/01a1be62-b6b0-74fb-a4ea-f855b6d3e235"
+   },
+   {
+    "id": "01a1be61-98dc-72ec-932e-d6aa6b6fe3a1",
+    "title": "AgtaBackup Credential Guard.exe accessing browser credential and cookie stores",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-11-09",
+    "copies": 1,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Detects the disguised binary 'Credential Guard.exe' accessing browser credential and cookie stores.",
+    "url": "https://detections.ai/detections/01a1be61-98dc-72ec-932e-d6aa6b6fe3a1"
+   }
+  ],
+  "optimizely-web-experimentation-supply-chain-2026-11": [
+   {
+    "id": "01a1e8d6-84d2-742f-8acf-32914f0ecc3d",
+    "title": "Optimizely Exposure Check",
+    "author": "Steven Lim",
+    "ws": "SlimKQL 2026",
+    "created": "2026-11-17",
+    "copies": 296,
+    "platforms": [],
+    "desc": "Exposure check for the Optimizely supply-chain attack reported by Report URI.",
+    "url": "https://detections.ai/detections/01a1e8d6-84d2-742f-8acf-32914f0ecc3d"
+   },
+   {
+    "id": "01a1ebab-7916-7023-b32d-1967b3a55bbd",
+    "title": "Optimizely supply chain Coruna/DarkSword IOC sweep",
+    "author": "Arnold Chan",
+    "ws": "SlimKQL",
+    "created": "2026-11-17",
+    "copies": 0,
+    "platforms": [
+     "windows",
+     "linux",
+     "network_generic"
+    ],
+    "desc": "IOC sweep across device, DNS and proxy telemetry for the Optimizely supply chain attack distributing Coruna/DarkSword.",
+    "url": "https://detections.ai/detections/01a1ebab-7916-7023-b32d-1967b3a55bbd"
+   },
+   {
+    "id": "79f3c78b-8b58-59bc-95b5-d4b8829708d1",
+    "title": "OPTIMJACK Loader Markers and Tampered Optimizely Scripts Hunt",
+    "author": "detections.ai",
+    "ws": "Hunt Packages",
+    "created": "2026-11-22",
+    "copies": 2,
+    "platforms": [
+     "windows",
+     "linux",
+     "macos",
+     "network_generic"
+    ],
+    "desc": "Detects requests with OPTIMJACK loader markers or to reported tampered Optimizely project scripts.",
+    "url": "https://detections.ai/detections/79f3c78b-8b58-59bc-95b5-d4b8829708d1"
+   }
+  ],
+  "teams-booking-device-code-phishing-2026-11": [
+   {
+    "id": "01a17010-5a65-740d-91c9-f16ab845e9cb",
+    "title": "Entra ID first-time device code flow sign-in (device code phishing)",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-10-24",
+    "copies": 15,
+    "platforms": [
+     "azure",
+     "office_365"
+    ],
+    "desc": "Detects successful Entra ID sign-ins using the device code flow by users with no prior device code sign-in in a 30-day baseline.",
+    "url": "https://detections.ai/detections/01a17010-5a65-740d-91c9-f16ab845e9cb"
+   },
+   {
+    "id": "019ae8dc-a2ad-74bb-8bed-d3bd0136c14c",
+    "title": "Device Code Phishing: Unusual Device Code Flow Detected",
+    "author": "Will Shaw",
+    "ws": "Community",
+    "created": "2025-12-04",
+    "copies": 80,
+    "platforms": [
+     "azure"
+    ],
+    "desc": "Finds device-code sessions with interactive and non-interactive sign-ins that differ in user agent or country for the same session.",
+    "url": "https://detections.ai/detections/019ae8dc-a2ad-74bb-8bed-d3bd0136c14c"
+   }
+  ],
+  "eviltokens-device-code-2026-09": [
+   {
+    "id": "01a17010-5a65-740d-91c9-f16ab845e9cb",
+    "title": "Entra ID first-time device code flow sign-in (device code phishing)",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-10-24",
+    "copies": 15,
+    "platforms": [
+     "azure",
+     "office_365"
+    ],
+    "desc": "Detects successful Entra ID sign-ins using the device code flow by users with no prior device code sign-in in a 30-day baseline.",
+    "url": "https://detections.ai/detections/01a17010-5a65-740d-91c9-f16ab845e9cb"
+   },
+   {
+    "id": "019ae8dc-a2ad-74bb-8bed-d3bd0136c14c",
+    "title": "Device Code Phishing: Unusual Device Code Flow Detected",
+    "author": "Will Shaw",
+    "ws": "Community",
+    "created": "2025-12-04",
+    "copies": 80,
+    "platforms": [
+     "azure"
+    ],
+    "desc": "Finds device-code sessions with interactive and non-interactive sign-ins that differ in user agent or country for the same session.",
+    "url": "https://detections.ai/detections/019ae8dc-a2ad-74bb-8bed-d3bd0136c14c"
+   }
+  ]
+ },
+ "daily": [
+  {
+   "id": "01a22c17-765f-761b-ac7c-2c49696ca902",
+   "title": "Copilot - User accesses far more sensitivity-labelled files through Copilot than their own baseline",
+   "author": "Syed Ishrar Ali",
+   "ws": "Community",
+   "created": "2026-11-30",
+   "copies": 5,
+   "platforms": [
+    "azure",
+    "office_365"
+   ],
+   "desc": "Identifies users whose Microsoft 365 Copilot interactions read far more sensitivity-labelled files in a day than their own 14-day baseline.",
+   "url": "https://detections.ai/detections/01a22c17-765f-761b-ac7c-2c49696ca902"
+  },
+  {
+   "id": "01a21c4b-7925-72aa-b3c6-f27b0edcc876",
+   "title": "Entra ID Service Principal Credential Spraying / Brute Force from Single IP",
+   "author": "",
+   "ws": "Community",
+   "created": "2026-11-27",
+   "copies": 10,
+   "platforms": [
+    "office_365",
+    "azure"
+   ],
+   "desc": "Detects a single source IP failing to authenticate as one or more Entra ID service principals with an invalid client secret or assertion.",
+   "url": "https://detections.ai/detections/01a21c4b-7925-72aa-b3c6-f27b0edcc876"
+  },
+  {
+   "id": "01a21a9d-3ccb-77fa-93ab-0c329e191cfa",
+   "title": "Sentinel - Rapid Sharepoint downloads after Sign-in",
+   "author": "Dylan Evans",
+   "ws": "Community",
+   "created": "2026-11-27",
+   "copies": 7,
+   "platforms": [
+    "office_365"
+   ],
+   "desc": "Detects bulk SharePoint downloads shortly after a sign-in from an unregistered device.",
+   "url": "https://detections.ai/detections/01a21a9d-3ccb-77fa-93ab-0c329e191cfa"
+  },
+  {
+   "id": "01a21a9e-4bf4-754d-8cf8-b53f6437dd23",
+   "title": "Unusual User Activity from an Unusual Location",
+   "author": "Dylan Evans",
+   "ws": "Community",
+   "created": "2026-11-27",
+   "copies": 7,
+   "platforms": [
+    "azure",
+    "office_365",
+    "windows"
+   ],
+   "desc": "Identifies activity from locations not previously observed for a user, using Entra ID behavior analytics and sign-in logs.",
+   "url": "https://detections.ai/detections/01a21a9e-4bf4-754d-8cf8-b53f6437dd23"
+  },
+  {
+   "id": "01a21a9c-febf-769d-9821-8cc02e0b3446",
+   "title": "Detecting Scattered Spider Clicks",
+   "author": "Dylan Evans",
+   "ws": "Community",
+   "created": "2026-11-27",
+   "copies": 11,
+   "platforms": [
+    "windows",
+    "office_365"
+   ],
+   "desc": "Detects connections, email, URL clicks and Teams messages involving domain patterns commonly used by Scattered Spider.",
+   "url": "https://detections.ai/detections/01a21a9c-febf-769d-9821-8cc02e0b3446"
+  },
+  {
+   "id": "01a21a9c-65ea-74df-8f0b-04aa782a9b8d",
+   "title": "Hunting - Email Actions Threat Hunting",
+   "author": "Dylan Evans",
+   "ws": "Community",
+   "created": "2026-11-27",
+   "copies": 9,
+   "platforms": [
+    "windows",
+    "office_365"
+   ],
+   "desc": "Tracks a suspect email by subject through delivery, post-delivery actions, URL clicks, file drops and execution.",
+   "url": "https://detections.ai/detections/01a21a9c-65ea-74df-8f0b-04aa782a9b8d"
+  },
+  {
+   "id": "01a21a9c-cdd9-7556-a033-170c501e7174",
+   "title": "Suspicious AI activity related to PromptLock Ransomware Activity",
+   "author": "Dylan Evans",
+   "ws": "Community",
+   "created": "2026-11-27",
+   "copies": 7,
+   "platforms": [
+    "windows",
+    "azure",
+    "network_generic"
+   ],
+   "desc": "Detects connections to the Ollama service and related process executions linked to PromptLock ransomware.",
+   "url": "https://detections.ai/detections/01a21a9c-cdd9-7556-a033-170c501e7174"
+  }
+ ],
+ "counts": {
+  "stories": 8,
+  "storyDetections": 17,
+  "daily": 7
+ }
+}

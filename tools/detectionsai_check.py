@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""detectionsai_check.py - guard for site/data/detectionsai.json (CLAUDE.md 5ic).
+
+Links and metadata only: refuses any query text, links that are not https://detections.ai/detections/<id>,
+descriptions over 160 characters and untrusted-data markers. Exit 1 = do not commit.
+"""
+import json, os, re, sys
+
+P = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "site", "data", "detectionsai.json")
+KEYS = {"id", "title", "author", "ws", "created", "copies", "platforms", "desc", "url"}
+KQL = re.compile(r"\|\s*(where|summarize|project|extend|join|union)\b|\bago\(\d|\blet\s+\w+\s*=", re.I)
+
+
+def main():
+    try:
+        d = json.load(open(P, encoding="utf-8"))
+    except Exception as e:
+        print("FAIL cannot read:", e); return 1
+    bad = []
+    items = list(d.get("daily", [])) + [x for v in (d.get("stories") or {}).values() for x in v]
+    for it in items:
+        extra = set(it) - KEYS
+        if extra: bad.append("%s: fields not allowed %s" % (it.get("id"), sorted(extra)))
+        if not re.fullmatch(r"https://detections\.ai/detections/[A-Za-z0-9-]+", it.get("url", "")): bad.append("%s: bad url" % it.get("id"))
+        for f in ("title", "desc", "author", "ws"):
+            v = str(it.get(f) or "")
+            if "untrusted_data" in v: bad.append("%s: %s keeps <untrusted_data> markers" % (it.get("id"), f))
+            if KQL.search(v): bad.append("%s: %s looks like query text" % (it.get("id"), f))
+        if len(str(it.get("desc") or "")) > 160: bad.append("%s: desc over 160 characters" % it.get("id"))
+    for b in bad: print("FAIL", b)
+    print("detectionsai_check: %d items, %d problems" % (len(items), len(bad)))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
