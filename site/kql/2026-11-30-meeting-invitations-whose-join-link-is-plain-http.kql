@@ -1,0 +1,16 @@
+// title: Meeting invitations whose join link is plain HTTP, last 30 days - the meetings that lose Outlook's Join button from the week of 30 November
+// date: 2026-11-30
+// product: Defender for Office 365
+// tables: EmailEvents, EmailUrlInfo
+// purpose: EmailUrlInfo rows whose Url starts with http:// on a common conferencing domain, joined to EmailEvents for sender and subject, counted per domain and sender domain over 30 days. The domain list is a starting set chosen here, not Microsoft's (inferred). Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-emailurlinfo-table
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 30 Nov 2026 - meeting links served over plain HTTP (MC1528007)
+// Conferencing domain list chosen here (inferred). Not run against a tenant in this pass.
+let Conf = dynamic(["teams.microsoft.com", "teams.live.com", "zoom.us", "webex.com", "gotomeeting.com", "bluejeans.com"]);
+EmailUrlInfo
+| where Timestamp > ago(30d)
+| where Url startswith "http://" and UrlDomain has_any (Conf)
+| join kind=inner (EmailEvents | where Timestamp > ago(30d) | project NetworkMessageId, SenderFromDomain, Subject) on NetworkMessageId
+| summarize Messages = dcount(NetworkMessageId), Example = any(Subject) by UrlDomain, SenderFromDomain
+| order by Messages desc

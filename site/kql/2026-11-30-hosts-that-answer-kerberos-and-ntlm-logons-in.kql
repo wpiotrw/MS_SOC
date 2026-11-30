@@ -1,0 +1,18 @@
+// title: Hosts that answer Kerberos and NTLM logons in Defender for Identity but have no onboarded Defender for Endpoint record - where pass-the-hash goes unalerted afte
+// date: 2026-11-30
+// product: Defender for Endpoint
+// tables: DeviceInfo, IdentityLogonEvents
+// purpose: Destination devices of Kerberos and NTLM logons in IdentityLogonEvents over 7 days (a domain controller is approximated as such a destination device, inferred), left-anti-joined with DeviceInfo rows whose OnboardingStatus is Onboarded. Device names are compared in lower case without the domain suffi
+// source: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-identitylogonevents-table
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 30 Nov 2026 - logon targets with no onboarded MDE record (MC1552387)
+// DC approximated as a Kerberos/NTLM destination device (inferred). Not run against a tenant in this pass.
+let Onboarded = DeviceInfo
+    | where Timestamp > ago(7d) and OnboardingStatus == "Onboarded"
+    | summarize by Host = tolower(tostring(split(DeviceName, ".")[0]));
+IdentityLogonEvents
+| where Timestamp > ago(7d)
+| where Protocol in ("Kerberos", "Ntlm") and isnotempty(DestinationDeviceName)
+| summarize Logons = count(), Accounts = dcount(AccountUpn) by Host = tolower(tostring(split(DestinationDeviceName, ".")[0]))
+| join kind=leftanti Onboarded on Host
+| order by Logons desc

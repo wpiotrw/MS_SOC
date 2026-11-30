@@ -1,0 +1,15 @@
+// title: Function Apps and App Service sites exposed to the internet in the exposure graph - the exposure the Perception run against ARTEX ranked near the top of its fix
+// date: 2026-11-29
+// product: Defender XDR
+// tables: ExposureGraphNodes
+// purpose: ExposureGraphNodes rows whose NodeLabel names an App Service or Function App resource (microsoft.web/sites), with the internet-exposure flag read from NodeProperties.rawData. The label string and the property name exposedToInternet are taken from the general node-properties reference and are not sta
+// source: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-exposuregraphnodes-table
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 29 Nov 2026 - web apps and Function Apps in the exposure graph (msblog-perception-artex-2026-11-29)
+// Label and property names inferred from the node-properties reference. Not run against a tenant in this pass.
+ExposureGraphNodes
+| where NodeLabel has "microsoft.web/sites"
+| extend Raw = parse_json(NodeProperties).rawData
+| extend ExposedToInternet = tobool(Raw.exposedToInternet)
+| project NodeName, NodeLabel, ExposedToInternet, Categories, EntityIds
+| order by ExposedToInternet desc, NodeName asc
