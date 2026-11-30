@@ -1,5 +1,98 @@
 [
  {
+  "file": "community/2026-11-30-nltest-discovery-activities-sentinel.kql",
+  "title": "Nltest Discovery Activities · Sentinel",
+  "date": "2026-11-30",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "The windows utility Nltest is known to be used by adversaries to enumerate domain trusts. This detection is based on the *DeviceProcessEvents* table and triggers if more than 3 nltest queries are executed by a user on the same computer within 30 minutes. You can alter the variables yourself to tailo",
+  "source": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/00ed98ca0b61e0165934b1f09218dbcf984165a6/Defender%20For%20Endpoint/NltestDiscovery.md",
+  "kind": "repo",
+  "author": "Bert-Jan Pals",
+  "link": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/00ed98ca0b61e0165934b1f09218dbcf984165a6/Defender%20For%20Endpoint/NltestDiscovery.md",
+  "license": "BSD-3-Clause",
+  "mitre": [
+   "T1482"
+  ],
+  "repo": "Bert-JanP Hunting Queries & Detection Rules"
+ },
+ {
+  "file": "community/2026-11-30-nltest-discovery-activities-defender-xdr.kql",
+  "title": "Nltest Discovery Activities · Defender XDR",
+  "date": "2026-11-30",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "The windows utility Nltest is known to be used by adversaries to enumerate domain trusts. This detection is based on the *DeviceProcessEvents* table and triggers if more than 3 nltest queries are executed by a user on the same computer within 30 minutes. You can alter the variables yourself to tailo",
+  "source": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/00ed98ca0b61e0165934b1f09218dbcf984165a6/Defender%20For%20Endpoint/NltestDiscovery.md",
+  "kind": "repo",
+  "author": "Bert-Jan Pals",
+  "link": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/00ed98ca0b61e0165934b1f09218dbcf984165a6/Defender%20For%20Endpoint/NltestDiscovery.md",
+  "license": "BSD-3-Clause",
+  "mitre": [
+   "T1482"
+  ],
+  "repo": "Bert-JanP Hunting Queries & Detection Rules"
+ },
+ {
+  "file": "community/2026-11-30-list-activities-compromised-device-can-perform-as-source.kql",
+  "title": "List Activities Compromised Device Can Perform as Source · Sentinel",
+  "date": "2026-11-30",
+  "product": "Defender XDR",
+  "tables": [
+   "ExposureGraphEdges"
+  ],
+  "purpose": "List Activities Compromised Device Can Perform as Source · Sentinel",
+  "source": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/00ed98ca0b61e0165934b1f09218dbcf984165a6/DFIR/ExposureManagement%20-%20DeviceActivities.md",
+  "kind": "repo",
+  "author": "Bert-Jan Pals",
+  "link": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/00ed98ca0b61e0165934b1f09218dbcf984165a6/DFIR/ExposureManagement%20-%20DeviceActivities.md",
+  "license": "BSD-3-Clause",
+  "repo": "Bert-JanP Hunting Queries & Detection Rules"
+ },
+ {
+  "file": "community/2026-11-30-known-rat-rmm-process-patterns-sentinel.kql",
+  "title": "*Known RAT/RMM process patterns* · Sentinel",
+  "date": "2026-11-30",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "Hypothesis: Attackers will eventually leverage legitimate desktop support and remote access tools (RATs) to establish an interactive command and control channel to target systems within networks. The patterns were based on this excelent resource and might need an update upon usage given that more pa",
+  "source": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/00ed98ca0b61e0165934b1f09218dbcf984165a6/Defender%20For%20Endpoint/Detect_Known_RAT_RMM_Process_Patterns.md",
+  "kind": "repo",
+  "author": "Bert-Jan Pals",
+  "link": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/00ed98ca0b61e0165934b1f09218dbcf984165a6/Defender%20For%20Endpoint/Detect_Known_RAT_RMM_Process_Patterns.md",
+  "license": "BSD-3-Clause",
+  "mitre": [
+   "T1219"
+  ],
+  "repo": "Bert-JanP Hunting Queries & Detection Rules"
+ },
+ {
+  "file": "community/2026-11-30-hunt-for-rare-iso-files-on-devices-defender.kql",
+  "title": "Hunt for rare ISO files on devices · Defender XDR",
+  "date": "2026-11-30",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents"
+  ],
+  "purpose": "Adversaries may use ISO files to obfuscate their malicious intentions and gain initail access. Those files may be send via mail. A common Actor that sends ISO attachments is Lokibot. To reduce the attack surface consider disabling auto mounting of disk images. This hunting query lets you search for ",
+  "source": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/00ed98ca0b61e0165934b1f09218dbcf984165a6/Defender%20For%20Endpoint/RareISOFile.md",
+  "kind": "repo",
+  "author": "Bert-Jan Pals",
+  "link": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/00ed98ca0b61e0165934b1f09218dbcf984165a6/Defender%20For%20Endpoint/RareISOFile.md",
+  "license": "BSD-3-Clause",
+  "mitre": [
+   "T1553",
+   "T1553.005"
+  ],
+  "repo": "Bert-JanP Hunting Queries & Detection Rules"
+ },
+ {
   "file": "community/2026-11-29-the-hunt-for-internet-facing-apache-http-servers.kql",
   "title": "the hunt for internet facing apache http servers vulnerable to cve 2026 119618",
   "date": "2026-11-29",
