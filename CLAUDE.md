@@ -26645,6 +26645,11 @@ MC; window.__socOpenRoadmap(id), adres #rm=575283. About i swiezosc (TABS) znaja
 Deadlines "expected", przelacznik "Show related Roadmap" w Ctrl K i RM na karcie MC. Test: kopia strony, komputer jasny/ciemny,
 telefon, 0 bledow JS, szyna boczna 1 / 2 przy danych testowych; gate bez nowych BRAK.
 
+**§5ib (30 XI 2026)** — Piotr: "czemu ta mala opcja do zaznaczenia w oknie What's new nie jest toggle jak ta dla pokazywania KQL i MC
+w glownej wyszukiwarce?" Pole wyboru "Don't open this window by itself" zastapione przelacznikiem Ctrl K (`.mcb-reltog`,
+`aria-pressed`) "Open this window by itself" (wlaczony = okno otwiera sie samo); te same przelaczniki w About › Portal updates
+(dawne `.s5hz-tg/.s5hz-tk/.s5hz-chk` usuniete). Klucze localStorage bez zmian (`soc.pu.popup`, `soc.pu.bar` = "off").
+
 **§5ia (29 XI 2026)** — TELEFON: CZARNE POLA PRZY PRZEWIJANIU (ETAP 1). Piotr z iPhone'a: "wrocilo powolne ladowanie na mobilnych
 ... moze to ograniczenia technologii?" Pomiar na zywej stronie (emulacja telefonu, CPU 4x wolniej): HTML 3,3 MB (860 KB gzip),
 80 102 elementy (ok. 77 tys. w ukrytych zakladkach), 10,1 s pracy watku w pierwszych 15 s (78 dlugich zadan). Przyczyna: kazde
@@ -42366,9 +42371,7 @@ odtad CZTERNASCIE (4-17).**
     });
     c.appendChild(sc);
     var f = el("div", "s5hz-f");
-    var lb = el("label", "s5hz-chk"), cb = el("input"); cb.type = "checkbox"; cb.checked = get(K.popup) === "off";
-    cb.addEventListener("change", function () { set(K.popup, cb.checked ? "off" : null); syncSwitches(); });
-    lb.appendChild(cb); lb.appendChild(el("span", null, "Don't open this window by itself")); f.appendChild(lb);
+    f.appendChild(toggle(K.popup, "Open this window by itself", "When on, this window opens by itself when the portal has something new"));   /* §5ib: the same switch as Ctrl K's "Show related MC" */
     var bs = el("div", "s5hz-bs");
     bs.appendChild(btn("All portal updates", "s5hz-b2", function () { close(); openList(); }));
     var ok = btn("Got it", "s5hz-b1", function () { ack(); close(); }); bs.appendChild(ok); f.appendChild(bs);
@@ -42411,8 +42414,8 @@ odtad CZTERNASCIE (4-17).**
     [["new", "New features"], ["updated", "Updated"], ["fixed", "Fixed"]].forEach(function (v) { var t = el("div", "s5hz-kt"); t.appendChild(el("span", null, v[1])); t.appendChild(el("b", null, String(c[v[0]]))); k.appendChild(t); });
     s.appendChild(k);
     var sw = el("div", "s5hz-sw");
-    sw.appendChild(toggle(K.popup, "Open the What's new window by itself when there is something new"));
-    sw.appendChild(toggle(K.bar, "Show the blue bar under the header when there is something new"));
+    sw.appendChild(toggle(K.popup, "Open the What's new window by itself", "When there is something new in the portal"));
+    sw.appendChild(toggle(K.bar, "Show the blue bar under the header", "When there is something new in the portal"));
     sw.appendChild(btn("Show the latest updates window", "s5hz-b2", function () { var l = unseen(); openWin(l.length ? l : U.slice(0, 5), false); }));
     s.appendChild(sw);
     var fl = el("div", "mcb-views s5hz-fl"), host = el("div", "s5hz-list");
@@ -42426,12 +42429,18 @@ odtad CZTERNASCIE (4-17).**
     draw(); s.appendChild(fl); s.appendChild(host);
     return s;
   }
-  function toggle(key, label) {
-    var lb = el("label", "s5hz-tg"), cb = el("input"); cb.type = "checkbox"; cb.setAttribute("data-k", key); cb.checked = get(key) !== "off";
-    cb.addEventListener("change", function () { set(key, cb.checked ? null : "off"); if (key === K.bar) { if (!cb.checked && BAR) { BAR.remove(); BAR = null; } else bar(unseen()); } });
-    lb.appendChild(cb); lb.appendChild(el("span", "s5hz-tk")); lb.appendChild(el("span", null, label)); return lb;
+  /* §5ib (30 XI 2026, owner: "why is the small option in the What's new window not a toggle like the one for showing KQL
+     and MC in the main search?"): one switch for both places - the pill toggle of Ctrl K (.mcb-reltog), aria-pressed */
+  function toggle(key, label, tip) {
+    var b = el("button", "mcb-reltog s5hz-rt"); b.type = "button"; b.setAttribute("data-k", key); if (tip) b.title = tip;
+    b.appendChild(el("i")); b.appendChild(el("span", null, label)); b.setAttribute("aria-pressed", String(get(key) !== "off"));
+    b.addEventListener("click", function () {
+      var on = b.getAttribute("aria-pressed") !== "true"; set(key, on ? null : "off"); syncSwitches();
+      if (key === K.bar) { if (!on && BAR) { BAR.remove(); BAR = null; } else bar(unseen()); }
+    });
+    return b;
   }
-  function syncSwitches() { [].forEach.call(document.querySelectorAll(".s5hz-tg input"), function (cb) { cb.checked = get(cb.getAttribute("data-k")) !== "off"; }); }
+  function syncSwitches() { [].forEach.call(document.querySelectorAll(".s5hz-rt"), function (b) { b.setAttribute("aria-pressed", String(get(b.getAttribute("data-k")) !== "off")); }); }
   function openList() {
     if (window.__socOpenAbout) window.__socOpenAbout("updates");
   }
@@ -50300,8 +50309,8 @@ details.s5ei-day[data-kf="new"] .s5ei-tile:not(.s5ei-new),details.s5ei-day[data-
 .s5hz-new{background:#15803d}.s5hz-upd{background:#1d4ed8}.s5hz-fix{background:#b45309}
 .s5hz-go{flex:none;border:0;background:transparent;color:var(--accent);font:700 14px/1.4 var(--sans);cursor:pointer;padding:2px 0;white-space:nowrap}
 .s5hz-f{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--border);margin-top:8px;padding-top:12px}
-.s5hz-chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);cursor:pointer}.s5hz-chk input{width:18px;height:18px}
 .s5hz-bs{display:flex;gap:8px;margin-left:auto}
+.s5hz-rt{white-space:normal;text-align:left}
 .s5hz-b1,.s5hz-b2{font:700 14px/1 var(--sans);border-radius:10px;padding:10px 16px;cursor:pointer}
 .s5hz-b1{background:#1d4ed8;color:#fff;border:1px solid #1d4ed8}.s5hz-b2{background:transparent;color:var(--text);border:1px solid var(--border)}
 .s5hz-hint{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
@@ -50316,12 +50325,6 @@ details.s5ei-day[data-kf="new"] .s5ei-tile:not(.s5ei-new),details.s5ei-day[data-
 .s5hz-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
 .s5hz-kt{border:1px solid var(--border);border-radius:10px;padding:8px 12px}.s5hz-kt span{display:block;color:var(--muted);font-size:13px}.s5hz-kt b{font:800 22px/1.2 var(--sans)}
 .s5hz-sw{display:flex;flex-direction:column;gap:8px;align-items:flex-start;margin:0 0 12px}
-.s5hz-tg{position:relative;display:flex;gap:10px;align-items:center;cursor:pointer;font-size:14.5px}
-.s5hz-tg input{position:absolute;opacity:0;width:1px;height:1px}
-.s5hz-tk{flex:none;width:38px;height:22px;border-radius:999px;background:#94a3b8;position:relative;transition:background .15s}
-.s5hz-tk::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
-.s5hz-tg input:checked+.s5hz-tk{background:#1d4ed8}.s5hz-tg input:checked+.s5hz-tk::after{left:19px}
-.s5hz-tg input:focus-visible+.s5hz-tk{outline:2px solid #1d4ed8;outline-offset:2px}
 .s5hz-unread{background:rgba(29,78,216,.06);box-shadow:inset 4px 0 0 #1d4ed8;padding-left:10px}
 .s5hz-nb{margin-left:auto;font:800 11.5px/1.6 var(--sans);border-radius:999px;padding:0 7px;background:#1d4ed8;color:#fff}
 @media (max-width:640px){
