@@ -937,6 +937,194 @@
 "MC1485116"
 ]
 },
+"c-mc1448373":{
+"firstSeen":"2026-10-09",
+"lastSeen":"2026-11-30",
+"name":"Teams device management transition from Teams admin center to Teams Rooms Pro management portal",
+"status":"No date",
+"members":[
+"MC1448373",
+"MC1469551"
+],
+"log":[
+{
+"date":"2026-11-19",
+"id":"MC1448373",
+"what":"Microsoft revised the post",
+"before":"2026-10-29",
+"after":"2026-11-19",
+"title":"Teams device management transition from Teams admin center to Teams Rooms Pro management portal",
+"link":"https://mc.merill.net/message/MC1448373"
+},
+{
+"date":"2026-11-02",
+"id":"MC1469551",
+"what":"Microsoft revised the post",
+"before":"2026-10-02",
+"after":"2026-09-09",
+"title":"Teams admin center device state rules and health alerts retire; use Teams Rooms Pro Management portal",
+"link":"https://mc.merill.net/message/MC1469551"
+},
+{
+"date":"2026-10-30",
+"id":"MC1448373",
+"what":"Microsoft revised the post",
+"before":"2026-10-07",
+"after":"2026-10-29",
+"title":"Teams device management transition from Teams admin center to Teams Rooms Pro management portal",
+"link":"https://mc.merill.net/message/MC1448373"
+},
+{
+"date":"2026-10-07",
+"id":"MC1448373",
+"what":"Microsoft revised the post",
+"before":"2026-10-01",
+"after":"2026-10-07",
+"title":"Teams device management begins transitioning from Teams admin center to Teams Rooms Pro management portal",
+"link":"https://mc.merill.net/message/MC1448373"
+},
+{
+"date":"2026-10-02",
+"id":"MC1469551",
+"what":"Microsoft's update note",
+"before":"",
+"after":"We have updated the timeline.",
+"title":"Teams admin center device state rules and health alerts retire; use Teams Rooms Pro Management portal",
+"link":"https://mc.merill.net/message/MC1469551"
+},
+{
+"date":"2026-10-02",
+"id":"MC1469551",
+"what":"Title",
+"before":"Teams admin center device state rules and health alerts retire; use Teams Rooms Pro Management portal",
+"after":"(Updated) Teams admin center device state rules and health alerts retire; use Teams Rooms Pro Management portal",
+"title":"Teams admin center device state rules and health alerts retire; use Teams Rooms Pro Management portal",
+"link":"https://mc.merill.net/message/MC1469551"
+},
+{
+"date":"2026-10-02",
+"id":"MC1469551",
+"what":"Microsoft edited the post text",
+"before":"",
+"after":"see the post",
+"title":"Teams admin center device state rules and health alerts retire; use Teams Rooms Pro Management portal",
+"link":"https://mc.merill.net/message/MC1469551"
+},
+{
+"date":"2026-10-02",
+"id":"MC1469551",
+"what":"Microsoft revised the post",
+"before":"2026-09-09",
+"after":"2026-10-02",
+"title":"Teams admin center device state rules and health alerts: retirement slips from late September to late October",
+"link":"https://deltapulse.app/item/MC1469551"
+},
+{
+"date":"2026-10-01",
+"id":"MC1448373",
+"what":"Entered the brief (Message Center)",
+"before":"",
+"after":"2 weeks until Teams device management begins transitioning from Teams admin center to Teams Rooms Pro management portal",
+"title":"Teams device management begins transitioning from Teams admin center to Teams Rooms Pro management portal",
+"link":"https://mc.merill.net/message/MC1448373"
+},
+{
+"date":"2026-09-28",
+"id":"MC1469551",
+"what":"Entered the brief (Message Center)",
+"before":"",
+"after":"Teams admin center device state rules and health alerts retire; use Teams Rooms Pro Management portal",
+"title":"Teams admin center device state rules and health alerts: retirement slips from late September to late October",
+"link":"https://deltapulse.app/item/MC1469551"
+},
+{
+"date":"2026-09-09",
+"id":"MC1469551",
+"what":"Microsoft moved the date",
+"before":"late Sep 2026",
+"after":"late Oct 2026",
+"title":"Teams admin center device state rules and health alerts retire; use Teams Rooms Pro Management portal",
+"link":"https://mc.merill.net/message/MC1469551"
+}
+],
+"milestones":{
+"MC1448373|posted":{
+"date":"2026-08-05",
+"label":"5 Aug 2026",
+"text":"Posted: Teams device management transition from Teams admin center to Teams Rooms Pro management portal"
+},
+"MC1469551|posted":{
+"date":"2026-09-09",
+"label":"9 Sep 2026",
+"text":"Posted: Teams admin center device state rules and health alerts retire; use Teams Rooms Pro Management portal"
+}
+},
+"moves":[],
+"materials":{
+"https://deltapulse.app/item/MC1448373":{
+"title":"Teams device management begins transitioning from Teams admin center to Teams Rooms Pro management portal",
+"link":"https://deltapulse.app/item/MC1448373",
+"source":"Message Center",
+"id":"MC1448373",
+"date":"2026-08-05",
+"updated":"2026-10-07",
+"group":"microsoft",
+"found":"2026-10-09"
+},
+"https://mc.merill.net/message/MC1469551":{
+"title":"Teams admin center device state rules and health alerts retire; use Teams Rooms Pro Management portal",
+"link":"https://mc.merill.net/message/MC1469551",
+"source":"Message Center",
+"id":"MC1469551",
+"date":"2026-09-09",
+"updated":"2026-10-02",
+"group":"microsoft",
+"found":"2026-10-09"
+},
+"https://deltapulse.app/item/MC1469551":{
+"title":"Teams admin center device state rules and health alerts retire; use Teams Rooms Pro Management portal",
+"link":"https://deltapulse.app/item/MC1469551",
+"source":"Main list source",
+"id":"MC1469551",
+"date":"2026-09-09",
+"group":"microsoft",
+"found":"2026-10-09"
+},
+"https://mc.merill.net/message/MC1448373":{
+"title":"Teams device management begins transitioning from Teams admin center to Teams Rooms Pro management portal",
+"link":"https://mc.merill.net/message/MC1448373",
+"source":"Message Center",
+"id":"MC1448373",
+"date":"2026-08-05",
+"updated":"2026-10-07",
+"group":"microsoft",
+"found":"2026-10-12"
+},
+"https://mc.merill.net/message/MC1227622":{
+"title":"MC1227622: Transitioning Teams Android Device Management from Teams admin Center to the Teams Rooms Pro Management portal",
+"link":"https://mc.merill.net/message/MC1227622",
+"source":"MC - Merill",
+"date":"2026-10-29",
+"group":"community",
+"found":"2026-10-30"
+},
+"https://learn.microsoft.com/en-us/defender-xdr/whats-new":{
+"title":"Alert grouping for custom detection rules",
+"link":"https://learn.microsoft.com/en-us/defender-xdr/whats-new",
+"source":"Microsoft Learn · What's new · Defender XDR",
+"date":"2026-11-16",
+"group":"microsoft",
+"found":"2026-11-23"
+}
+},
+"final":null,
+"type":"Retirement",
+"tech":"Teams",
+"posts":[
+"MC1448373",
+"MC1469551"
+]
+},
 "c-mc1556088":{
 "firstSeen":"2026-11-17",
 "lastSeen":"2026-11-30",
@@ -3735,6 +3923,61 @@
 "MC1479516"
 ]
 },
+"c-mc1478463":{
+"firstSeen":"2026-10-09",
+"lastSeen":"2026-11-30",
+"name":"Teams user reporting enabled by default",
+"status":"No date",
+"members":[
+"MC1478463"
+],
+"log":[
+{
+"date":"2026-10-26",
+"id":"MC1478463",
+"what":"Microsoft revised the post",
+"before":"2026-09-25",
+"after":"2026-09-24",
+"title":"Teams user reporting switches on by default unless you opt out before 25 October",
+"link":"https://deltapulse.app/item/MC1478463"
+}
+],
+"milestones":{
+"MC1478463|posted":{
+"date":"2026-09-24",
+"label":"24 Sep 2026",
+"text":"Posted: Microsoft Defender for Office 365: Teams user reporting enabled by default"
+}
+},
+"moves":[],
+"materials":{
+"https://mc.merill.net/message/MC1478463":{
+"title":"Microsoft Defender for Office 365: Teams user reporting enabled by default",
+"link":"https://mc.merill.net/message/MC1478463",
+"source":"Message Center",
+"id":"MC1478463",
+"date":"2026-09-24",
+"updated":"2026-09-25",
+"group":"microsoft",
+"found":"2026-10-09"
+},
+"https://deltapulse.app/item/MC1478463":{
+"title":"Microsoft Defender for Office 365: Teams user reporting enabled by default",
+"link":"https://deltapulse.app/item/MC1478463",
+"source":"Main list source",
+"id":"MC1478463",
+"date":"2026-09-24",
+"group":"microsoft",
+"found":"2026-10-09"
+}
+},
+"final":null,
+"type":"Rollout",
+"tech":"Defender",
+"posts":[
+"MC1478463"
+]
+},
 "c-mc1474124":{
 "firstSeen":"2026-10-09",
 "lastSeen":"2026-11-30",
@@ -4780,14 +5023,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-11-27",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-11-28",
 "text":"August 1, 2026."
 },
@@ -4877,6 +5112,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-11-29",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-11-30",
 "text":"August 1, 2026."
 },
 {
@@ -5517,22 +5760,6 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-11-28",
-"text":"early February 2026."
-},
-{
-"src":"MC1182696",
-"key":"#0",
-"was":"Jul 2027",
-"now":"Feb 2027",
-"seen":"2026-11-28",
-"text":"February 2027."
-},
-{
-"src":"MC1182696",
-"key":"early#0",
-"was":"early Dec 2026",
-"now":"early Feb 2026",
 "seen":"2026-11-29",
 "text":"early February 2026."
 },
@@ -5622,6 +5849,22 @@
 "was":"Jul 2027",
 "now":"Feb 2027",
 "seen":"2026-11-29",
+"text":"February 2027."
+},
+{
+"src":"MC1182696",
+"key":"early#0",
+"was":"early Dec 2026",
+"now":"early Feb 2026",
+"seen":"2026-11-30",
+"text":"early February 2026."
+},
+{
+"src":"MC1182696",
+"key":"#0",
+"was":"Jul 2027",
+"now":"Feb 2027",
+"seen":"2026-11-30",
 "text":"February 2027."
 },
 {
@@ -9251,22 +9494,6 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-11-28",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#1",
-"was":"late Jun 2026",
-"now":"late Mar 2026",
-"seen":"2026-11-28",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#0",
-"was":"early May 2026",
-"now":"early Mar 2026",
 "seen":"2026-11-29",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
@@ -9356,6 +9583,22 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "seen":"2026-11-29",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#0",
+"was":"early May 2026",
+"now":"early Mar 2026",
+"seen":"2026-11-30",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#1",
+"was":"late Jun 2026",
+"now":"late Mar 2026",
+"seen":"2026-11-30",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -27504,271 +27747,6 @@
 "type":"Enforcement",
 "tech":"Azure",
 "posts":[]
-},
-"c-mc1448373":{
-"firstSeen":"2026-10-09",
-"lastSeen":"2026-11-30",
-"name":"Teams device management transition from Teams admin center to Teams Rooms Pro management portal",
-"status":"Archive",
-"members":[
-"MC1448373",
-"MC1469551"
-],
-"log":[
-{
-"date":"2026-11-19",
-"id":"MC1448373",
-"what":"Microsoft revised the post",
-"before":"2026-10-29",
-"after":"2026-11-19",
-"title":"Teams device management transition from Teams admin center to Teams Rooms Pro management portal",
-"link":"https://mc.merill.net/message/MC1448373"
-},
-{
-"date":"2026-11-02",
-"id":"MC1469551",
-"what":"Microsoft revised the post",
-"before":"2026-10-02",
-"after":"2026-09-09",
-"title":"Teams admin center device state rules and health alerts retire; use Teams Rooms Pro Management portal",
-"link":"https://mc.merill.net/message/MC1469551"
-},
-{
-"date":"2026-10-30",
-"id":"MC1448373",
-"what":"Microsoft revised the post",
-"before":"2026-10-07",
-"after":"2026-10-29",
-"title":"Teams device management transition from Teams admin center to Teams Rooms Pro management portal",
-"link":"https://mc.merill.net/message/MC1448373"
-},
-{
-"date":"2026-10-07",
-"id":"MC1448373",
-"what":"Microsoft revised the post",
-"before":"2026-10-01",
-"after":"2026-10-07",
-"title":"Teams device management begins transitioning from Teams admin center to Teams Rooms Pro management portal",
-"link":"https://mc.merill.net/message/MC1448373"
-},
-{
-"date":"2026-10-02",
-"id":"MC1469551",
-"what":"Microsoft's update note",
-"before":"",
-"after":"We have updated the timeline.",
-"title":"Teams admin center device state rules and health alerts retire; use Teams Rooms Pro Management portal",
-"link":"https://mc.merill.net/message/MC1469551"
-},
-{
-"date":"2026-10-02",
-"id":"MC1469551",
-"what":"Title",
-"before":"Teams admin center device state rules and health alerts retire; use Teams Rooms Pro Management portal",
-"after":"(Updated) Teams admin center device state rules and health alerts retire; use Teams Rooms Pro Management portal",
-"title":"Teams admin center device state rules and health alerts retire; use Teams Rooms Pro Management portal",
-"link":"https://mc.merill.net/message/MC1469551"
-},
-{
-"date":"2026-10-02",
-"id":"MC1469551",
-"what":"Microsoft edited the post text",
-"before":"",
-"after":"see the post",
-"title":"Teams admin center device state rules and health alerts retire; use Teams Rooms Pro Management portal",
-"link":"https://mc.merill.net/message/MC1469551"
-},
-{
-"date":"2026-10-02",
-"id":"MC1469551",
-"what":"Microsoft revised the post",
-"before":"2026-09-09",
-"after":"2026-10-02",
-"title":"Teams admin center device state rules and health alerts: retirement slips from late September to late October",
-"link":"https://deltapulse.app/item/MC1469551"
-},
-{
-"date":"2026-10-01",
-"id":"MC1448373",
-"what":"Entered the brief (Message Center)",
-"before":"",
-"after":"2 weeks until Teams device management begins transitioning from Teams admin center to Teams Rooms Pro management portal",
-"title":"Teams device management begins transitioning from Teams admin center to Teams Rooms Pro management portal",
-"link":"https://mc.merill.net/message/MC1448373"
-},
-{
-"date":"2026-09-28",
-"id":"MC1469551",
-"what":"Entered the brief (Message Center)",
-"before":"",
-"after":"Teams admin center device state rules and health alerts retire; use Teams Rooms Pro Management portal",
-"title":"Teams admin center device state rules and health alerts: retirement slips from late September to late October",
-"link":"https://deltapulse.app/item/MC1469551"
-},
-{
-"date":"2026-09-09",
-"id":"MC1469551",
-"what":"Microsoft moved the date",
-"before":"late Sep 2026",
-"after":"late Oct 2026",
-"title":"Teams admin center device state rules and health alerts retire; use Teams Rooms Pro Management portal",
-"link":"https://mc.merill.net/message/MC1469551"
-}
-],
-"milestones":{
-"MC1448373|posted":{
-"date":"2026-08-05",
-"label":"5 Aug 2026",
-"text":"Posted: Teams device management transition from Teams admin center to Teams Rooms Pro management portal"
-},
-"MC1469551|posted":{
-"date":"2026-09-09",
-"label":"9 Sep 2026",
-"text":"Posted: Teams admin center device state rules and health alerts retire; use Teams Rooms Pro Management portal"
-},
-"MC1469551|we will begin rolling out late previously late and expect to#0":{
-"date":"2026-10-25",
-"label":"late Oct 2026",
-"text":"We will begin rolling out late October 2026 (previously late September) and expect to complete by late October 2026 (previously late September)."
-}
-},
-"moves":[],
-"materials":{
-"https://deltapulse.app/item/MC1448373":{
-"title":"Teams device management begins transitioning from Teams admin center to Teams Rooms Pro management portal",
-"link":"https://deltapulse.app/item/MC1448373",
-"source":"Message Center",
-"id":"MC1448373",
-"date":"2026-08-05",
-"updated":"2026-10-07",
-"group":"microsoft",
-"found":"2026-10-09"
-},
-"https://mc.merill.net/message/MC1469551":{
-"title":"Teams admin center device state rules and health alerts retire; use Teams Rooms Pro Management portal",
-"link":"https://mc.merill.net/message/MC1469551",
-"source":"Message Center",
-"id":"MC1469551",
-"date":"2026-09-09",
-"updated":"2026-10-02",
-"group":"microsoft",
-"found":"2026-10-09"
-},
-"https://deltapulse.app/item/MC1469551":{
-"title":"Teams admin center device state rules and health alerts retire; use Teams Rooms Pro Management portal",
-"link":"https://deltapulse.app/item/MC1469551",
-"source":"Main list source",
-"id":"MC1469551",
-"date":"2026-09-09",
-"group":"microsoft",
-"found":"2026-10-09"
-},
-"https://mc.merill.net/message/MC1448373":{
-"title":"Teams device management begins transitioning from Teams admin center to Teams Rooms Pro management portal",
-"link":"https://mc.merill.net/message/MC1448373",
-"source":"Message Center",
-"id":"MC1448373",
-"date":"2026-08-05",
-"updated":"2026-10-07",
-"group":"microsoft",
-"found":"2026-10-12"
-},
-"https://mc.merill.net/message/MC1227622":{
-"title":"MC1227622: Transitioning Teams Android Device Management from Teams admin Center to the Teams Rooms Pro Management portal",
-"link":"https://mc.merill.net/message/MC1227622",
-"source":"MC - Merill",
-"date":"2026-10-29",
-"group":"community",
-"found":"2026-10-30"
-},
-"https://learn.microsoft.com/en-us/defender-xdr/whats-new":{
-"title":"Alert grouping for custom detection rules",
-"link":"https://learn.microsoft.com/en-us/defender-xdr/whats-new",
-"source":"Microsoft Learn · What's new · Defender XDR",
-"date":"2026-11-16",
-"group":"microsoft",
-"found":"2026-11-23"
-}
-},
-"final":"2026-10-25",
-"type":"Retirement",
-"tech":"Teams",
-"posts":[
-"MC1448373",
-"MC1469551"
-],
-"archivedOn":"2026-11-25"
-},
-"c-mc1478463":{
-"firstSeen":"2026-10-09",
-"lastSeen":"2026-11-30",
-"name":"Teams user reporting enabled by default",
-"status":"Archive",
-"members":[
-"MC1478463"
-],
-"log":[
-{
-"date":"2026-10-26",
-"id":"MC1478463",
-"what":"Microsoft revised the post",
-"before":"2026-09-25",
-"after":"2026-09-24",
-"title":"Teams user reporting switches on by default unless you opt out before 25 October",
-"link":"https://deltapulse.app/item/MC1478463"
-}
-],
-"milestones":{
-"MC1478463|posted":{
-"date":"2026-09-24",
-"label":"24 Sep 2026",
-"text":"Posted: Microsoft Defender for Office 365: Teams user reporting enabled by default"
-},
-"MC1478463|beginning teams user reported settings will be managed on a #0":{
-"date":"2026-10-07",
-"label":"7 Oct 2026",
-"text":"Beginning October 7, 2026 , Teams user-reported settings will be managed on a dedicated page in the Microsoft Defender portal."
-},
-"MC1478463|changes made after migration not be reflected until the week#0":{
-"date":"2026-10-15",
-"label":"15 Oct 2026",
-"text":"Changes made after migration may not be reflected until the week of October 15, 2026."
-},
-"MC1478463|beginning in late and expected to complete by late#0":{
-"date":"2026-10-25",
-"label":"late Oct 2026",
-"text":"Beginning in late October 2026 and expected to complete by late October 2026."
-}
-},
-"moves":[],
-"materials":{
-"https://mc.merill.net/message/MC1478463":{
-"title":"Microsoft Defender for Office 365: Teams user reporting enabled by default",
-"link":"https://mc.merill.net/message/MC1478463",
-"source":"Message Center",
-"id":"MC1478463",
-"date":"2026-09-24",
-"updated":"2026-09-25",
-"group":"microsoft",
-"found":"2026-10-09"
-},
-"https://deltapulse.app/item/MC1478463":{
-"title":"Microsoft Defender for Office 365: Teams user reporting enabled by default",
-"link":"https://deltapulse.app/item/MC1478463",
-"source":"Main list source",
-"id":"MC1478463",
-"date":"2026-09-24",
-"group":"microsoft",
-"found":"2026-10-09"
-}
-},
-"final":"2026-10-25",
-"type":"Rollout",
-"tech":"Defender",
-"posts":[
-"MC1478463"
-],
-"archivedOn":"2026-11-25"
 },
 "c-mc1470881":{
 "firstSeen":"2026-10-09",
