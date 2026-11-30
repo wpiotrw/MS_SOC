@@ -6895,6 +6895,10 @@ html.s5hs-lock{overflow:hidden}
 @media (max-width:760px){.s5hs-card .s5ft-tabs{flex-wrap:nowrap;overflow-x:auto}.s5hs-card .s5ft-tab{white-space:nowrap}}
 /* §5ht: the KQL groups as inner tabs - smaller than the card's tabs, the same grey family, each with its group colour */
 .s5ht-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.s5ic-row{padding:9px 0;border-top:1px solid var(--border)}.s5ic-row:first-of-type{border-top:0}
+.s5ic-t{font-weight:700;font-size:15px;color:var(--accent);text-decoration:none}.s5ic-t:hover{text-decoration:underline}
+.s5ic-d{margin:3px 0 2px;font-size:14px;line-height:1.5;color:var(--text)}.s5ic-m{margin:0;font-size:13px}
+.s5ic-box{margin-top:14px}.s5ic-list{margin-top:6px}
 .s5ht-tab{font:600 14px/1.2 var(--sans);color:var(--text);background:var(--surface-3);border:1px solid var(--border);border-radius:999px;padding:6px 14px;cursor:pointer}
 .s5ht-tab:hover{border-color:#64748b}
 .s5ht-tab[aria-selected="true"]{color:#fff;border-color:transparent}
@@ -26640,6 +26644,66 @@ Usage
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
 })();
 
+/* §5ic (30 XI 2026, owner: "we have a new MCP server, detections.ai - a goldmine of KQL. Enrich our tool with KQL found
+   there ... a new tab in the incident card ... and where else?" + "do the KQL have their own links? Then instead of
+   pasting KQL - we do not know the licence - we put a hyperlink"). site/data/detectionsai.json (written by the routines
+   through the Detections_AI MCP server, routines/detectionsai.md) holds per incident and per day: title, author, the
+   group it is published in, date, copies, platforms, one short sentence and the link - never the query. Shown in: the
+   incident card (KQL › detections.ai, last tab), Hunting › "New on detections.ai" under the KQL library, and Ctrl K
+   (under the same "Show related KQL" switch: hits are labelled "KQL · detections.ai"). */
+(function () {
+  "use strict";
+  if (window.__s5ic) return; window.__s5ic = 1;
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function dmy(d) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ""); return m ? m[3] + "/" + m[2] + "/" + m[1] : (d || ""); }
+  function onSite() { var top = true; try { top = window.top === window.self; } catch (e) { top = false; } return top && /^https?:$/.test(location.protocol) && !/claude\.ai$|claudeusercontent|claude\.site/.test(location.hostname); }
+  function safe(u) { return /^https:\/\/detections\.ai\/detections\/[A-Za-z0-9-]+$/.test(u || "") ? u : ""; }
+  function row(q) {
+    var r = el("div", "s5ic-row");
+    var u = safe(q.url), t = u ? el("a", "s5ic-t", q.title + " ↗") : el("span", "s5ic-t", q.title);
+    if (u) { t.href = u; t.target = "_blank"; t.rel = "noopener noreferrer"; t.title = "Open on detections.ai — the query shows after signing in"; }
+    r.appendChild(t);
+    if (q.desc) r.appendChild(el("p", "s5ic-d", q.desc));
+    var m = el("p", "s5el-mut s5ic-m");
+    m.textContent = [q.author ? "by " + q.author : "", q.ws === "Hunt Packages" ? "detections.ai hunt package" : q.ws ? "group: " + q.ws : "", q.created ? dmy(q.created) : "", (q.platforms || []).length ? q.platforms.join(", ") : "", q.copies ? q.copies + " cop" + (q.copies === 1 ? "y" : "ies") : ""].filter(Boolean).join(" · ");
+    r.appendChild(m);
+    return r;
+  }
+  window.__socDARow = row;
+  var DA = null;
+  function hunting() {
+    var lib = document.getElementById("s5eu-lib"), h = lib && lib.parentNode;
+    if (!h || !DA || document.getElementById("s5ic-box")) return !!document.getElementById("s5ic-box");
+    var L = DA.daily || [], S = DA.stories || {}, inc = Object.keys(S).filter(function (k) { return (S[k] || []).length; }).length;
+    var box = el("details", "s5el-box s5ic-box"); box.id = "s5ic-box"; box.open = true;
+    var sm = el("summary"); sm.appendChild(el("span", "s5el-bt", "New on detections.ai"));
+    sm.appendChild(el("span", "s5el-bs", L.length + " new Azure and Microsoft 365 queries · " + inc + " incidents with queries there · read " + dmy(String(DA.read || "").slice(0, 10))));
+    box.appendChild(sm);
+    box.appendChild(el("p", "s5el-note", "Queries that detection engineers published on detections.ai for Entra ID, Microsoft 365, Defender and Sentinel. Each title opens the query on detections.ai: its description is public and the KQL shows after signing in. This portal links to them and does not copy the queries; credit goes to the authors named. Incident queries are in each Threat Research card, KQL › detections.ai."));
+    var list = el("div", "s5ic-list"); L.forEach(function (q) { list.appendChild(row(q)); }); box.appendChild(list);
+    if (!L.length) box.appendChild(el("p", "s5el-mut", "No new query in the last read."));
+    h.insertBefore(box, lib.nextSibling);
+    return true;
+  }
+  function start() {
+    if (!onSite() || !window.fetch) return;
+    fetch("data/detectionsai.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j) return; DA = window.__socDAData = j;
+      var k = 0; (function w() { if (!hunting() && ++k < 120) setTimeout(w, 1000); })();
+    }).catch(function () {});
+  }
+  (window.__socSearchAdd = window.__socSearchAdd || []).push(function () {
+    if (!DA) return [];
+    var out = [], seen = {};
+    (DA.daily || []).concat([].concat.apply([], Object.keys(DA.stories || {}).map(function (k) { return DA.stories[k]; }))).forEach(function (q) {
+      var u = safe(q.url); if (!u || seen[u]) return; seen[u] = 1;
+      var t = q.title + " · " + (q.author || "detections.ai") + " · " + dmy(q.created);
+      out.push({ t: t, l: (t + " " + (q.desc || "") + " " + (q.platforms || []).join(" ")).toLowerCase(), tn: "KQL · detections.ai", fn: function () { window.open(u, "_blank", "noopener"); } });
+    });
+    return out;
+  });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(start, 2500); }); else setTimeout(start, 2500);
+})();
 /* §5eu (21 X 2026, owner: "the tab where we collect KQL - make sure it is updated and the queries are written to JSON;
    save the KQL that incidents give as a way to analyse them; collect the community's KQL - full text and the link").
    "KQL library" at the top of Hunting & actions: every query of the archive (site/kql/index.json, tools/kql_archive.py)
@@ -30667,11 +30731,13 @@ Usage
       var k = String(q.query || "").replace(/\s+/g, "").slice(0, 400), t = String(q.title || "").toLowerCase().replace(/\W+/g, "");
       if (seen[k] || (t.length > 15 && seen["t:" + t])) return false; seen[k] = 1; if (t.length > 15) seen["t:" + t] = 1; return true; }); }
     own = dedup(own); vend = dedup(vend); comm = dedup(comm);
-    var total = own.length + vend.length + comm.length;
+    /* §5ic: detections.ai - links only (title, author, short description); the query text stays there */
+    var dai = (((window.__socDAData || {}).stories || {})[s.id] || []).slice();
+    var total = own.length + vend.length + comm.length + dai.length;
     if (!total) return;
     var ck = card(d, "Hunting queries (KQL)", total + " · copy into Sentinel or Defender Advanced hunting — check the tables exist in your workspace", "s5et-wide s5ez-kq");
     var sum = el("div", "s5ez-ksum");
-    [[own.length, "ours"], [vend.length, "Microsoft"], [comm.length, "community"]].forEach(function (x) { if (x[0]) sum.appendChild(zchip(x[0] + " " + x[1], "s5ez-k-" + x[1])); });
+    [[own.length, "ours"], [vend.length, "Microsoft"], [comm.length, "community"], [dai.length, "detections.ai"]].forEach(function (x) { if (x[0]) sum.appendChild(zchip(x[0] + " " + x[1], "s5ez-k-" + x[1])); });
     if (relN.length) sum.appendChild(el("span", "s5el-mut s5ez-ks", "including the related incident: " + relN.join("; ")));
     /* §5hh: the same queries as files of the KQL library - search them, filter them, open the file */
     var kb = el("button", "s5el-lnk s5hh-tolib", "Open this incident's queries in the KQL library \u203a"); kb.type = "button";
@@ -30704,6 +30770,14 @@ Usage
     group("Published by Microsoft", "Microsoft Threat Intelligence, Security blog, Sentinel and Defender XDR blogs", vend, "s5ez-kg-ms", byline, "Official (Microsoft)");
     group("Published by the community", "articles, detection-engineering digests and public query repositories — starting points, check them against your tables", comm, "s5ez-kg-comm", byline, "Community");
     group("Our analysis", "written by this portal, tables checked on Microsoft Learn", own, "s5ez-kg-ours", ownline, "Written by us");
+    /* §5ic (30 XI 2026, owner: "a separate detections.ai tab in the incident card - first or last?"): last, after our own -
+       these are links out; the description is public, the query opens after signing in to detections.ai */
+    if (dai.length) {
+      var g = el("div", "s5ez-kg s5ic-kg"); g.appendChild(el("p", "s5ez-bh", "On detections.ai · " + dai.length));
+      g.appendChild(el("p", "s5el-mut s5ez-ks", "Detection engineers' queries for this incident on detections.ai. The title opens the query there: the description is public, the KQL shows after signing in (free, by invitation). We link to it and do not copy the query."));
+      dai.forEach(function (q) { g.appendChild(window.__socDARow ? window.__socDARow(q) : el("p", null, q.title)); });
+      KG.push({ g: g, tab: "detections.ai · " + dai.length, cls: "s5ic-kg" });
+    }
     if (KG.length < 2) { KG.forEach(function (x) { ck.appendChild(x.g); }); return; }
     [].slice.call(sum.children).forEach(function (ch) { if (ch !== kb && !ch.classList.contains("s5ez-ks")) ch.remove(); });   /* the tabs carry the counts now */
     var kbar = el("div", "s5ht-tabs"); kbar.setAttribute("role", "tablist"); ck.appendChild(kbar);
