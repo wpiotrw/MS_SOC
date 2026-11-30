@@ -32,3 +32,20 @@ hunt group, `"Community"`, or the group's name.
 `python3 tools/detectionsai_check.py` — exit 1 = do not commit (it refuses query text, wrong links, long descriptions).
 Then `git add site/data/detectionsai.json`, `git commit -m "content: detections.ai links <YYYY-MM-DD>"`, push the same way
 as the brief and prove it on `origin/main`. In the reply, one line: `detections.ai: <n> daily, <m> incidents with links`.
+
+## More (CLAUDE.md §5id) — within the same budget of 15 calls
+4. **popular** — `search_detections(language="kql", platforms="azure,office_365", created_after=<today−14 days>,
+   sort="most_copied", limit=8)`; keep 6, the same item rules as `daily`.
+5. **cves** — the CVE ids of the brief's rows and of `site/data/msrc-cves.json` released in the last 60 days with
+   severity Critical or Important (not Chrome): `search_detections(cve_ids=<up to 150, comma-separated>, limit=25)` in at most
+   two calls; keep `language == "kql"` only; `cves: {CVE: [item…]}` where the item's title or description names that CVE.
+6. **iocs** — for the stories of step 2, up to 20 indicators in one `search_iocs` call (domains, IPs, hashes from
+   `site/data/ioc-watch.json`, newest first, at most 4 per story). Per story write
+   `{checked, found, reports: [<report titles, at most 3>]}` — titles only, NO links (intel pages need sign-in),
+   `not_found` is not "harmless" and is written as found 0.
+7. **leads** — `search_intel_reports(keywords="Microsoft Entra Azure", created_after=<today−7 days>, sort="recently_created",
+   limit=12)`, and the same with `"Microsoft 365 Teams"`. A report is a lead only when no story of `site/data/threats.json`
+   names its campaign, tool or actor (grep). Keep at most 5:
+   `{title, created, summary (your own words, ≤ 220 characters, no IOCs), keywords: [2–3 search words], source (the
+   publisher the report names, if any), related (a story id when it extends one)}`. No links. A lead is a hint for
+   Threat Research, not a finding — never copy it into a story without reading its public source.

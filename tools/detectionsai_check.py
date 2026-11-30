@@ -17,7 +17,14 @@ def main():
     except Exception as e:
         print("FAIL cannot read:", e); return 1
     bad = []
-    items = list(d.get("daily", [])) + [x for v in (d.get("stories") or {}).values() for x in v]
+    items = list(d.get("daily", [])) + list(d.get("popular", [])) + [x for v in (d.get("stories") or {}).values() for x in v] + [x for v in (d.get("cves") or {}).values() for x in v]
+    # 5id: leads and iocs carry no link at all (intel pages need sign-in) and no query text
+    for ld in d.get("leads", []):
+        if set(ld) - {"title", "created", "summary", "keywords", "source", "related"}: bad.append("lead %s: fields not allowed" % ld.get("title"))
+        if "http" in json.dumps(ld) or KQL.search(json.dumps(ld)): bad.append("lead %s: a link or query text" % ld.get("title"))
+        if len(ld.get("summary", "")) > 220: bad.append("lead %s: summary over 220 characters" % ld.get("title"))
+    for k, v in (d.get("iocs") or {}).items():
+        if set(v) - {"checked", "found", "reports"} or "http" in json.dumps(v): bad.append("iocs %s: fields not allowed or a link" % k)
     for it in items:
         extra = set(it) - KEYS
         if extra: bad.append("%s: fields not allowed %s" % (it.get("id"), sorted(extra)))

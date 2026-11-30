@@ -1,6 +1,6 @@
 {
- "about": "Detections (KQL) found on detections.ai for the portal: titles, authors, short descriptions and links only - the query text stays on detections.ai (its licence is not known). Written by the morning/evening routine through the Detections_AI MCP server (routines/detectionsai.md). CLAUDE.md 5ic.",
- "read": "2026-11-30T17:20Z",
+ "about": "Detections (KQL) found on detections.ai for the portal: titles, authors, short descriptions and links only - the query text stays on detections.ai (its licence is not known). Written by the morning/evening routine through the Detections_AI MCP server (routines/detectionsai.md). CLAUDE.md 5ic, 5id: also cves (KQL by CVE id), iocs (how many of an incident's indicators other intel names - report titles only, intel pages need sign-in), leads (reports about Microsoft not yet in Threat Research), popular (most copied).",
+ "read": "2026-11-30T21:55Z",
  "by": "seeded by hand from the Detections_AI MCP server (Claude session)",
  "source": "https://detections.ai",
  "stories": {
@@ -17,6 +17,19 @@
     ],
     "desc": "Lists callers that read secret values from Azure API Management instances in the last 7 days from an IP address that did not read secrets in the 23 days before.",
     "url": "https://detections.ai/detections/01a20c79-dfbe-7538-a28d-2cf37c65e8aa"
+   },
+   {
+    "id": "01a20ca1-a516-756c-bf7f-80ce0b41d48c",
+    "title": "Azure API Management Classic SKU Instances Detected",
+    "author": "",
+    "ws": "Community",
+    "created": "2026-11-24",
+    "copies": 39,
+    "platforms": [
+     "azure"
+    ],
+    "desc": "Lists Azure API Management instances running on Classic SKUs through Azure Resource Graph.",
+    "url": "https://detections.ai/detections/01a20ca1-a516-756c-bf7f-80ce0b41d48c"
    },
    {
     "id": "cedcc18e-6656-53b6-9f96-32457d5d096f",
@@ -76,18 +89,44 @@
   ],
   "entra-connect-health-api-metadata-2026-11": [
    {
-    "id": "01a205da-1126-7632-90a9-593ff5ac65b7",
+    "id": "01a205d9-bec1-7439-b22e-548e6d90c490",
     "title": "Entra Connect Health configuration changes by non-user or unattributed actor",
     "author": "Arnold Chan",
-    "ws": "Hunters",
+    "ws": "Community",
     "created": "2026-11-23",
-    "copies": 1,
+    "copies": 72,
     "platforms": [
      "azure",
      "office_365"
     ],
-    "desc": "Detects configuration changes to Microsoft Entra Connect Health recorded in Entra audit logs where the initiator is a non-user actor or has no user…",
-    "url": "https://detections.ai/detections/01a205da-1126-7632-90a9-593ff5ac65b7"
+    "desc": "Detects Connect Health configuration changes in Entra audit logs by an app, service principal or an actor without a user principal name.",
+    "url": "https://detections.ai/detections/01a205d9-bec1-7439-b22e-548e6d90c490"
+   },
+   {
+    "id": "01a205d9-9821-721a-bf92-0fa5dc827a29",
+    "title": "Entra Connect Health configuration changes by user from new IP",
+    "author": "Arnold Chan",
+    "ws": "Community",
+    "created": "2026-11-23",
+    "copies": 60,
+    "platforms": [
+     "azure"
+    ],
+    "desc": "Detects Connect Health configuration changes by a user from an IP address not seen for that user in the prior 30 days.",
+    "url": "https://detections.ai/detections/01a205d9-9821-721a-bf92-0fa5dc827a29"
+   },
+   {
+    "id": "01a205d9-ae20-73e5-933d-cf972b531e0c",
+    "title": "Entra Connect Health sign-ins from users/IPs not seen in prior 30 days",
+    "author": "Arnold Chan",
+    "ws": "Community",
+    "created": "2026-11-23",
+    "copies": 36,
+    "platforms": [
+     "azure"
+    ],
+    "desc": "Detects sign-ins to the Entra Connect Health service by user and IP pairs not seen in the prior 30 days.",
+    "url": "https://detections.ai/detections/01a205d9-ae20-73e5-933d-cf972b531e0c"
    }
   ],
   "m365-token-spray-replay-1337-services-2026": [
@@ -248,6 +287,21 @@
     "desc": "Finds device-code sessions with interactive and non-interactive sign-ins that differ in user agent or country for the same session.",
     "url": "https://detections.ai/detections/019ae8dc-a2ad-74bb-8bed-d3bd0136c14c"
    }
+  ],
+  "artex-agentic-secret-abuse-2026-11": [
+   {
+    "id": "fd39e7e4-106c-510e-ae82-b2d9a5333254",
+    "title": "Artex Known Malicious IP Signins",
+    "author": "detections.ai",
+    "ws": "Hunt Packages",
+    "created": "2026-11-23",
+    "copies": 11,
+    "platforms": [
+     "azure"
+    ],
+    "desc": "Detects user and service principal sign-ins from IP addresses linked to Artex infrastructure.",
+    "url": "https://detections.ai/detections/fd39e7e4-106c-510e-ae82-b2d9a5333254"
+   }
   ]
  },
  "daily": [
@@ -352,8 +406,215 @@
   }
  ],
  "counts": {
-  "stories": 8,
-  "storyDetections": 17,
-  "daily": 7
- }
+  "stories": 9,
+  "storyDetections": 21,
+  "daily": 7,
+  "cves": 1,
+  "iocStories": 7,
+  "leads": 2,
+  "popular": 6
+ },
+ "popular": [
+  {
+   "id": "01a205d9-bec1-7439-b22e-548e6d90c490",
+   "title": "Entra Connect Health configuration changes by non-user or unattributed actor",
+   "author": "Arnold Chan",
+   "ws": "Community",
+   "created": "2026-11-23",
+   "copies": 72,
+   "platforms": [
+    "azure",
+    "office_365"
+   ],
+   "desc": "Detects Connect Health configuration changes in Entra audit logs by an app, service principal or an actor without a user principal name.",
+   "url": "https://detections.ai/detections/01a205d9-bec1-7439-b22e-548e6d90c490"
+  },
+  {
+   "id": "01a205d9-9821-721a-bf92-0fa5dc827a29",
+   "title": "Entra Connect Health configuration changes by user from new IP",
+   "author": "Arnold Chan",
+   "ws": "Community",
+   "created": "2026-11-23",
+   "copies": 60,
+   "platforms": [
+    "azure"
+   ],
+   "desc": "Detects Connect Health configuration changes by a user from an IP address not seen for that user in the prior 30 days.",
+   "url": "https://detections.ai/detections/01a205d9-9821-721a-bf92-0fa5dc827a29"
+  },
+  {
+   "id": "01a20c79-dfbe-7538-a28d-2cf37c65e8aa",
+   "title": "Azure API Management Secrets Read From New Source IPs",
+   "author": "Göksel Atakan",
+   "ws": "Community",
+   "created": "2026-11-24",
+   "copies": 50,
+   "platforms": [
+    "azure"
+   ],
+   "desc": "Lists callers that read secret values from Azure API Management instances in the last 7 days from an IP address that did not read secrets in the 23 days before.",
+   "url": "https://detections.ai/detections/01a20c79-dfbe-7538-a28d-2cf37c65e8aa"
+  },
+  {
+   "id": "01a20ca1-a516-756c-bf7f-80ce0b41d48c",
+   "title": "Azure API Management Classic SKU Instances Detected",
+   "author": "",
+   "ws": "Community",
+   "created": "2026-11-24",
+   "copies": 39,
+   "platforms": [
+    "azure"
+   ],
+   "desc": "Lists Azure API Management instances running on Classic SKUs through Azure Resource Graph.",
+   "url": "https://detections.ai/detections/01a20ca1-a516-756c-bf7f-80ce0b41d48c"
+  },
+  {
+   "id": "01a205d9-ae20-73e5-933d-cf972b531e0c",
+   "title": "Entra Connect Health sign-ins from users/IPs not seen in prior 30 days",
+   "author": "Arnold Chan",
+   "ws": "Community",
+   "created": "2026-11-23",
+   "copies": 36,
+   "platforms": [
+    "azure"
+   ],
+   "desc": "Detects sign-ins to the Entra Connect Health service by user and IP pairs not seen in the prior 30 days.",
+   "url": "https://detections.ai/detections/01a205d9-ae20-73e5-933d-cf972b531e0c"
+  },
+  {
+   "id": "01a21a9c-febf-769d-9821-8cc02e0b3446",
+   "title": "Detecting Scattered Spider Clicks",
+   "author": "Dylan Evans",
+   "ws": "Community",
+   "created": "2026-11-27",
+   "copies": 12,
+   "platforms": [
+    "windows",
+    "office_365"
+   ],
+   "desc": "Detects connections, email, URL clicks and Teams messages involving domain patterns commonly used by Scattered Spider.",
+   "url": "https://detections.ai/detections/01a21a9c-febf-769d-9821-8cc02e0b3446"
+  }
+ ],
+ "cves": {
+  "CVE-2026-111497": [
+   {
+    "id": "01a177fd-14b7-7608-acf8-d8e2e8fac9a6",
+    "title": "Node.js Brotli RCE (CVE-2026-111497) Hunt: Node Processes Spawning Shells or Download Tools",
+    "author": "Göksel Atakan",
+    "ws": "Community",
+    "created": "2026-10-26",
+    "copies": 105,
+    "platforms": [
+     "Microsoft Defender XDR"
+    ],
+    "desc": "Detects Node.js processes spawning shells, script hosts or download tools after exploitation of CVE-2026-111497.",
+    "url": "https://detections.ai/detections/01a177fd-14b7-7608-acf8-d8e2e8fac9a6"
+   },
+   {
+    "id": "01a16bc6-035f-758e-b569-c630c122fc39",
+    "title": "Node.js process spawning shell or utilities (Node2Shell CVE-2026-111497 post-exp)",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-10-24",
+    "copies": 82,
+    "platforms": [
+     "windows",
+     "linux",
+     "macos"
+    ],
+    "desc": "Detects a Node.js process spawning a shell, interpreter or utility, a sign of remote code execution.",
+    "url": "https://detections.ai/detections/01a16bc6-035f-758e-b569-c630c122fc39"
+   },
+   {
+    "id": "01a16bc6-1e80-713c-979e-9a74817c9981",
+    "title": "Node.js hosts affected by CVE-2026-111497 (Node2Shell) inventory hunt",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-10-24",
+    "copies": 43,
+    "platforms": [
+     "windows",
+     "linux",
+     "macos"
+    ],
+    "desc": "Finds vulnerable Node.js builds, Express and body-parser libraries through Defender vulnerability and software inventory.",
+    "url": "https://detections.ai/detections/01a16bc6-1e80-713c-979e-9a74817c9981"
+   }
+  ]
+ },
+ "iocs": {
+  "huntress-m365-token-replay-spray-2026-10": {
+   "checked": 3,
+   "found": 3,
+   "reports": [
+    "M365 Token Spray and Replay Campaign",
+    "Microsoft 365 Token-Replay Attacks Compromise 79 Organizations"
+   ]
+  },
+  "fake-download-inno-offerloader-proxyware-2026-11": {
+   "checked": 3,
+   "found": 3,
+   "reports": [
+    "Fake-Download Campaign Delivers Multiple Monetization Payloads"
+   ]
+  },
+  "gsocket-linux-web-c2-2026-11": {
+   "checked": 1,
+   "found": 1,
+   "reports": [
+    "Threat Actors Weaponizing GSocket for Stealthy C2"
+   ]
+  },
+  "m365-outage-lure-phishing-2026-11": {
+   "checked": 2,
+   "found": 2,
+   "reports": [
+    "Microsoft 365 Outage Phishing Campaign"
+   ]
+  },
+  "optimizely-web-experimentation-supply-chain-2026-11": {
+   "checked": 3,
+   "found": 2,
+   "reports": [
+    "OPTIMJACK Supply Chain Attack via Optimizely Scripts",
+    "OPTIMJACK: Optimizely Supply Chain Attack Analysis",
+    "Optimizely Supply Chain Attack Distributing iOS Malware"
+   ]
+  },
+  "teams-booking-device-code-phishing-2026-11": {
+   "checked": 1,
+   "found": 0,
+   "reports": []
+  },
+  "msp360-screenconnect-rmm-phishing-2026-07": {
+   "checked": 5,
+   "found": 0,
+   "reports": []
+  }
+ },
+ "leads": [
+  {
+   "title": "BrokerSiphon Data Theft Linked to Gentlemen Ransomware",
+   "created": "2026-11-25",
+   "summary": "Teams vishing and Quick Assist lead to a RAT and a tool that steals Entra ID tokens from the Windows token broker cache to take OneDrive, SharePoint and Teams data.",
+   "keywords": [
+    "BrokerSiphon",
+    "Gentlemen ransomware",
+    "token broker"
+   ],
+   "source": "TENEX.AI (named in the report)"
+  },
+  {
+   "title": "M365 Session-Theft Intrusion and Automated Email Hiding",
+   "created": "2026-11-24",
+   "summary": "Stolen Microsoft 365 sessions replayed within seconds: inbox rules with short names hide alerts, then bulk SharePoint sharing and outbound phishing.",
+   "keywords": [
+    "session theft",
+    "inbox rules",
+    "ARTEX"
+   ],
+   "related": "artex-agentic-secret-abuse-2026-11"
+  }
+ ]
 }
