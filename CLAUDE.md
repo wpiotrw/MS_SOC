@@ -26652,6 +26652,30 @@ popoludniowym?" Porownanie zakladek nawigacji z TABS w `changes_app.html`: brako
 `#indev`, `#kql`, `#portal`. Test 30 XI: 88 KQL, 15 Portal, 3 In development. Poza diff zostaja: Overview i Today (zbiorcze),
 Sources (stan linkow - szum), Products, About.
 
+**§5if (30 XI 2026)** — ZAKLADKA MSRC. Piotr: "a moze zrobmy tez oddzielna zakladke w pionowym menu na samo msrc? I tam tez
+bedziemy przenoszeni z innych zakladek?" + "tak zaczynaj i pamietaj o whats new". (1) `tools/collect_msrc.py` - publiczne API MSRC
+Security Update Guide (`api.msrc.microsoft.com/sug/v2.0`, bez kluczy), wydanie biezace i poprzednie (`releaseNumber eq 'YYYY-Mon'`,
+stronicowanie `@odata.nextLink`, po 500), bez Azure Linux (`isMariner eq false`) i Edge/Chromium (osobne strumienie). Na CVE:
+produkt, severity, impact, CVSS, exploited, publicly disclosed, KB, CWE, CNA, opis (280 zn.), liczba rewizji; znacznik "our" dla
+technologii portalu (tozsamosc, AD/AD FS, Kerberos, NTLM, LSA, certyfikaty, Windows Hello, MDM/Intune, Defender, BitLocker,
+Remote Desktop, Exchange, SharePoint, Teams, OneDrive, Office/M365, Copilot M365, Purview, Power Platform; bez jadra Windows i
+sterownikow). Zdarzenia miedzy odczytami: new, exploited, disclosed, severity, revised (90 dni); pamiec `data/msrc/` (snapshot,
+snapshot.prev - poprawka dnia bazowego z §5hx), wynik `site/data/msrc.json`; wydanie nieodczytane zachowuje CVE z ostatniego
+odczytu. Krok w `roadmap.yml` (03:40, 15:40 UTC) + cron wtorek 19:40 UTC (Patch Tuesday). 30 XI: 2 576 CVE (XI 1 114, X 1 462),
+nasze 616, exploited 2, Critical 175, nasze Critical 77. (2) SKRYPT 17: zakladka `tab-msrc` "MSRC" w grupie Act po Threat Research
+(GROUPS x3), TABS (About), swiezosc, units; pasek .s5bn (+ ~ − w szynie); widoki Changes / Exploited or disclosed / Critical /
+Our technologies / All, filtr wydania, wyszukiwarka (CVE, produkt, KB, tekst), lista do 400 wierszy (exploited, disclosed,
+Critical, CVSS); karta (__socCardTabs): Overview · Where we mention it (zakladki portalu z tym CVE, klik przenosi) · Hunting
+(detections.ai `cves`, tylko linki) · Sources (MSRC, CVE.org, KB). (3) Kazdy numer CVE w portalu, ktory jest w msrc.json, staje sie
+przyciskiem `button.s5if-cve` otwierajacym karte - tylko na ogladanej zakladce, w czasie bezczynnosci (requestIdleCallback),
+ponownie gdy zakladka urosla (licznik elementow); pomija a, button, pre, code, input. Panel MSRC w Learn/Blogs/Community ma
+"Open in the MSRC tab". `window.__socOpenCve(id)`, `#cve=CVE-…`, Ctrl K (CVE nasze, exploited lub Critical). (4) Zdanie w
+Overview (kafelki Exploited / Critical · ours / New · ours), blok w Today (zmiany naszych CVE, exploited pierwsze), /diff i /week
+zakladka "MSRC" (nowe CVE naszych technologii, kazde exploited / disclosed / severity / revised; `#msrc`), sekcja MSRC w
+`routines/reply-email.md`, wpis What's new 5if. Stary panel (§5eb, msrc-cves.json) zostaje - opisuje takze starsze CVE z briefow.
+Test 30 XI: kopia strony z danymi testowymi (5 zdarzen), komputer jasny/ciemny, telefon, 0 bledow JS; Blogs: 14 z 97 wzmianek CVE
+to CVE z dwoch ostatnich wydan (reszta starsza lub spoza Microsoftu - bez linku); gate bez nowych BRAK (81a/b/d/e, 57 jak przed).
+
 **§5id (30 XI 2026)** — DETECTIONS.AI, ETAP 2. Piotr dodal konektor Detections-AI do obu zadan "MS SOC BRIEF" (sprawdzone
 list_triggers 30 XI) i: "co do propozycji na kolejny etap - mozesz robic?" + "dopisz wszystko w What's new". Cztery dodatki, wszystkie
 bez tresci zapytan i bez linkow do stron intel (wymagaja logowania): (1) CVE - panel MSRC wiersza z CVE: "Hunting queries on
@@ -32194,7 +32218,7 @@ odtad CZTERNASCIE (4-17).**
     ["Today", ["overview", "today", "deadlines", "mc", "roadmap"]],
     ["Changes", ["new", "graph", "radar", "m365ep", "roles", "fpa", "components", "campaigns"]],
     ["Sources", ["learn", "blogs", "community", "sources"]],
-    ["Act", ["hunting", "threats", "products", "baselines"]]
+    ["Act", ["hunting", "threats", "msrc", "products", "baselines"]]
   ];
   function tabGroups() {
     var navs = document.querySelectorAll(".navrow nav.anchors");
@@ -35273,7 +35297,7 @@ odtad CZTERNASCIE (4-17).**
   var GROUPS = [["Today", ["overview", "today", "deadlines", "mc", "roadmap"]],
                 ["Changes", ["new", "graph", "radar", "m365ep", "roles", "fpa", "components", "campaigns"]],
                 ["Sources", ["learn", "blogs", "community", "sources"]],
-                ["Act", ["hunting", "threats", "products", "baselines"]]];
+                ["Act", ["hunting", "threats", "msrc", "products", "baselines"]]];
   function el(t, c, x) { var n = document.createElement(t); if (c) n.className = c; if (x !== undefined && x !== null) n.textContent = x; return n; }
   function tabs() { return [].slice.call(document.querySelectorAll("nav.anchors .tab[aria-controls]")); }
   function idOf(b) { return String(b.getAttribute("aria-controls") || "").replace(/^tab-/, ""); }
@@ -36324,6 +36348,7 @@ odtad CZTERNASCIE (4-17).**
       var x = ((j || {}).cves || {})[cve];
       var h = el("div", "s5eb-h"); h.appendChild(el("span", "mcb-k", "MSRC Security Update Guide"));
       var a = el("a", "ab-lnk", cve + " \u2197"); a.href = "https://msrc.microsoft.com/update-guide/vulnerability/" + cve; a.target = "_blank"; a.rel = "noopener"; h.appendChild(a);
+      if (window.__socOpenCve) { var mt = el("button", "s5hw-mc", "Open in the MSRC tab \u2192"); mt.type = "button"; mt.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); window.__socOpenCve(cve); }); h.appendChild(mt); }   /* §5if */
       box.appendChild(h);
       if (!x) { box.appendChild(el("p", "mcb-none", "No MSRC details for " + cve + " in this build yet (they are read every few hours) - open it at MSRC.")); return; }
       var g = el("dl", "s5eb-kv");
@@ -37377,7 +37402,7 @@ odtad CZTERNASCIE (4-17).**
     ["Today", ["overview", "today", "deadlines", "mc", "roadmap"]],
     ["Changes", ["new", "graph", "radar", "m365ep", "roles", "fpa", "components", "campaigns"]],
     ["Sources", ["learn", "blogs", "community", "sources"]],
-    ["Act", ["hunting", "threats", "products", "baselines"]]
+    ["Act", ["hunting", "threats", "msrc", "products", "baselines"]]
   ];
   function buttons() {
     var all = [].slice.call(document.querySelectorAll("nav.anchors .tab[aria-controls]")), out = [], seen = {};
@@ -37452,6 +37477,7 @@ odtad CZTERNASCIE (4-17).**
       case "tab-radar": var rdp = document.getElementById("tab-radar"); return rdp ? rdp.getAttribute("data-units") || "" : "";
       case "tab-m365ep": var mep = document.getElementById("tab-m365ep"); return mep ? mep.getAttribute("data-units") || "" : "";   /* §5fu */
       case "tab-roadmap": var rmp = document.getElementById("tab-roadmap"); return rmp ? rmp.getAttribute("data-units") || "" : "";   /* §5hw */
+      case "tab-msrc": var msp = document.getElementById("tab-msrc"); return msp ? msp.getAttribute("data-units") || "" : "";   /* §5if */
       case "tab-learn": n = navNum(pid); return n ? fmt(n) + " entries in the list" : "";
       case "tab-blogs": n = navNum(pid); return n ? fmt(n) + " posts in the list" : "";
       case "tab-community": n = navNum(pid); return n ? fmt(n) + " articles in the list" : "";
@@ -42126,7 +42152,8 @@ odtad CZTERNASCIE (4-17).**
     threats: { by: "an automated job every 3 h (Threat Research sources); infrastructure watch twice a day", keys: ["tenant", "iocwatch"], every: 3 },
     radar: { by: "an automated job twice a day (Microsoft Graph metadata)", keys: [], every: 12 },
     m365ep: { by: "an automated job twice a day (Microsoft's endpoints web service, 05:25 and 15:25 UTC)", keys: [], every: 12 },
-    roadmap: { by: "an automated job twice a day (Microsoft's Roadmap API, 03:40 and 15:40 UTC)", keys: [], every: 12 }
+    roadmap: { by: "an automated job twice a day (Microsoft's Roadmap API, 03:40 and 15:40 UTC)", keys: [], every: 12 },
+    msrc: { by: "an automated job twice a day and on Patch Tuesday evening (the public MSRC Security Update Guide API)", keys: [], every: 12 }   /* §5if */
   };
   function newest(keys) { var best = null; (keys || []).forEach(function (k) { if (tsAt(k) && (!best || tsAt(k) > tsAt(best))) best = k; }); return best; }
 
@@ -42228,6 +42255,7 @@ odtad CZTERNASCIE (4-17).**
     ["Sources", "sources", "Every source the brief reads, when it was read and whether its link works."],
     ["Hunting & actions", "hunting", "KQL queries and actions for the items of the day. The KQL library holds every query ever published — the briefs', the incidents' and the community's (articles and repositories) — as files of this site, searchable by title, table, CVE, author and the text of the query itself."],
     ["Threat Research", "threats", "Security incidents, attacks and vulnerabilities around what this portal tracks (Entra, Microsoft 365, Azure, AI, Windows), from Microsoft, security vendors, government advisories and the community: one card per incident with timeline, our analysis, remediation, Microsoft's response and KQL (published and our own). Infrastructure watch checks the incidents' domains and IP addresses in VirusTotal, URLhaus, ThreatFox, GreyNoise and crt.sh, with a lookup box. Read every 3 hours."],
+    ["MSRC", "msrc", "Every CVE of the current and the previous Patch Tuesday release from the public MSRC Security Update Guide (without Azure Linux and Edge/Chromium): severity, CVSS, exploited and publicly disclosed, KB numbers, what changed between reads, where this portal mentions each CVE and hunting queries on detections.ai. Any CVE number in the portal opens its card here."],
     ["Graph API Radar", "radar", "What Microsoft added to Microsoft Graph before it is documented: new types, properties and endpoints from Microsoft's metadata, grouped by technology, each with its documentation status, permissions and Graph Explorer / PowerShell to try it. Read twice a day."],
     ["M365 endpoints", "m365ep", "Microsoft 365 network endpoints (URLs and IP ranges) from Microsoft's web service: what each version added or removed, its impact and what to do. Read twice a day."],
     ["Products", "products", "The same items grouped by product."],
@@ -49128,6 +49156,255 @@ odtad CZTERNASCIE (4-17).**
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(start, 900); }); else setTimeout(start, 900);
 })();
 
+/* §5if (30 XI 2026, owner: "a separate tab in the vertical menu just for MSRC? and the other tabs take us there? what do
+   you think" ... "yes, start, and remember What's new"). "MSRC" reads data/msrc.json (tools/collect_msrc.py, the public
+   MSRC Security Update Guide API, the current and the previous release, without Azure Linux and Edge/Chromium) - every
+   CVE with product, severity, CVSS, exploited / publicly disclosed, KB numbers, and what changed between reads (new,
+   exploited, disclosed, severity, revised). A CVE number anywhere else in the portal becomes a button that opens its
+   card here (linked on the tab you look at, in the browser's idle time - never a pass over the whole page); the card
+   shows the MSRC facts, where this portal mentions the CVE, hunting queries on detections.ai and the sources.
+   window.__socOpenCve(id); #cve=CVE-…; Ctrl K; the rail; Overview; Today; /diff. */
+(function () {
+  "use strict";
+  if (window.__s5if) return; window.__s5if = 1;
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function dmy(d) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ""); return m ? m[3] + "/" + m[2] + "/" + m[1] : (d || ""); }
+  function n(x) { return String(x == null ? 0 : x).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function onSite() { var top = true; try { top = window.top === window.self; } catch (e) { top = false; } return top && /^https?:$/.test(location.protocol) && !/claude\.ai$|claudeusercontent|claude\.site/.test(location.hostname); }
+  function btn(t, c, fn) { var b = el("button", c, t); b.type = "button"; b.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); fn(e); }); return b; }
+  function state() { var s = document.getElementById("soc-brief-state"); try { return s ? JSON.parse(s.textContent) : {}; } catch (e) { return {}; } }
+  var D = null, BY = {}, EV = {}, built = false, S = { view: "ours", rel: "", prod: "", q: "" };
+  var KIND = { "new": ["NEW", "added"], exploited: ["EXPLOITED", "changed"], disclosed: ["DISCLOSED", "changed"], severity: ["SEVERITY", "changed"], revised: ["REVISED", "changed"] };
+  var wrap = document.querySelector(".wrap"), panel = null, body = null;
+  if (wrap && !document.getElementById("tab-msrc")) {
+    panel = el("div", "tabpanel"); panel.id = "tab-msrc"; panel.setAttribute("data-tab", "MSRC"); panel.hidden = true;
+    var sec0 = el("section"); sec0.id = "msrc"; sec0.setAttribute("data-nav", "MSRC");
+    var sh0 = el("div", "sec-head"); sh0.appendChild(el("h2", null, "MSRC - Microsoft security updates"));
+    sh0.appendChild(el("p", "sec-title", "Every CVE of the current and the previous Patch Tuesday release from the MSRC Security Update Guide - exploited and publicly disclosed first, the products this portal tracks, what changed since the last brief, and where else this portal mentions each CVE."));
+    sec0.appendChild(sh0);
+    body = el("div", "sec-body s5if"); body.appendChild(el("p", "s5dv-note", "Loading the MSRC Security Update Guide…")); sec0.appendChild(body);
+    panel.appendChild(sec0);
+    var after = document.getElementById("tab-threats");
+    if (after && after.parentNode === wrap) wrap.insertBefore(panel, after.nextSibling); else wrap.appendChild(panel);
+  }
+  function goTab() { var b = document.getElementById("tabbtn-tab-msrc") || document.querySelector('nav.anchors .tab[aria-controls="tab-msrc"]'); if (b && b.getAttribute("aria-selected") !== "true") b.click(); }
+  function prevBrief() { var st = state(), cw = st.comparedWith || ""; return { day: st.briefDate || "", prev: typeof cw === "string" ? cw : (cw.date || "") }; }
+  var PRI = { exploited: 0, disclosed: 1, severity: 2, revised: 3, "new": 4 };
+  function since() { if (!D) return []; var p = prevBrief(); return (D.events || []).filter(function (e) { return p.prev ? e.day > p.prev : e.day >= (p.day || ""); })
+    .sort(function (a, b) { return (PRI[a.kind] - PRI[b.kind]) || ((b.our ? 1 : 0) - (a.our ? 1 : 0)); }); }   /* exploited first */
+  function kindTxt(e) { return e.kind === "new" ? "new in the " + ((BY[e.id] || {}).release || "") + " release" : e.kind === "exploited" ? "now marked Exploited: Yes" : e.kind === "disclosed" ? "now publicly disclosed" : e.kind === "severity" ? "severity " + (e.before || "—") + " → " + (e.after || "—") : "revised " + dmy(e.after); }
+  function sevCls(s) { return "s5if-sev s5if-" + String(s || "none").toLowerCase(); }
+  function pills(c, host) {
+    host.appendChild(el("span", sevCls(c.severity), c.severity || "No rating"));
+    if (c.exploited === "Yes") host.appendChild(el("span", "s5if-pill s5if-exp", "EXPLOITED"));
+    if (c.disclosed === "Yes") host.appendChild(el("span", "s5if-pill s5if-dis", "PUBLICLY DISCLOSED"));
+  }
+  function row(c, e) {
+    var r = el("div", "s5hw-row s5if-row"); r.tabIndex = 0; r.setAttribute("role", "button");
+    var top = el("div", "s5hw-rt"); pills(c, top);
+    if (e) top.appendChild(el("span", "s5hw-kn s5hw-" + (KIND[e.kind] || ["", "changed"])[1], (KIND[e.kind] || [e.kind])[0]));
+    top.appendChild(el("span", "s5hw-ti", c.id + " · " + c.title)); r.appendChild(top);
+    var m = el("div", "s5hw-rm"); m.appendChild(el("span", "s5hw-id", c.product || "—"));
+    if (c.cvss) m.appendChild(el("span", null, "CVSS " + c.cvss)); if (c.impact) m.appendChild(el("span", null, c.impact));
+    m.appendChild(el("span", null, c.release + " · released " + dmy(c.released) + (c.updated && c.updated !== c.released ? " · updated " + dmy(c.updated) : "")));
+    if (e) m.appendChild(el("span", "s5hw-chg", dmy(e.day) + " · " + kindTxt(e)));
+    r.appendChild(m);
+    var go = function () { card(c); };
+    r.addEventListener("click", go); r.addEventListener("keydown", function (x) { if (x.key === "Enter" || x.key === " ") { x.preventDefault(); go(); } });
+    return r;
+  }
+  /* where this portal mentions a CVE - the tabs whose text names it, found when the card opens */
+  function mentions(id) {
+    var out = [];
+    [].forEach.call(document.querySelectorAll(".wrap > .tabpanel"), function (p) {
+      if (p.id === "tab-msrc" || p.id === "tab-about") return;
+      if ((p.textContent || "").indexOf(id) >= 0) out.push({ id: p.id, name: p.getAttribute("data-tab") || p.id.replace(/^tab-/, "") });
+    });
+    return out;
+  }
+  var OV = null;
+  function close() { if (OV) { OV.hidden = true; document.documentElement.classList.remove("s5hs-lock"); } }
+  function card(c) {
+    if (!OV) { OV = el("div", "s5fo-ov s5hs-ov"); OV.hidden = true; OV.setAttribute("role", "dialog"); OV.setAttribute("aria-modal", "true");
+      OV.addEventListener("click", function (ev) { if (ev.target === OV) close(); });
+      document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && OV && !OV.hidden) close(); });
+      (panel || document.body).appendChild(OV); }
+    OV.textContent = "";
+    var k = el("div", "s5fo-card s5ft-wide s5hs-card"); OV.appendChild(k);
+    var x = btn("×", "s5fo-x", close); x.setAttribute("aria-label", "Close"); k.appendChild(x);
+    var ch = el("div", "s5fo-chips"); pills(c, ch); ch.appendChild(el("span", "s5fo-chip", c.product || "—")); if (c.our) ch.appendChild(el("span", "s5fo-chip", "Tracked technology")); k.appendChild(ch);
+    k.appendChild(el("h2", "s5fo-t", c.id + " · " + c.title));
+    k.appendChild(el("p", "s5hs-meta", c.release + " release · released " + dmy(c.released) + " · last updated " + dmy(c.updated) + (c.revisions > 1 ? " · " + c.revisions + " revisions" : "")));
+    var ov = el("div", "s5hw-pane"), dl = el("dl", "s5eb-kv");
+    function kv(a, b) { if (!b) return; dl.appendChild(el("dt", null, a)); dl.appendChild(el("dd", null, b)); }
+    kv("Severity", c.severity); kv("Impact", c.impact); kv("CVSS 3.1", c.cvss); kv("Exploited", c.exploited); kv("Publicly disclosed", c.disclosed);
+    kv("Customer action required", c.action ? "Yes" : "No"); kv("Weakness", (c.cwe || []).join(" · ")); kv("Product", c.product); kv("Assigned by", c.cna);
+    ov.appendChild(dl); if (c.desc) ov.appendChild(el("p", "s5hw-txt", c.desc));
+    var evs = EV[c.id] || []; if (evs.length) { var ce = el("div", "s5hw-ev-l"); evs.forEach(function (e) { var r2 = el("div", "s5hw-ev"); r2.appendChild(el("span", "s5hw-evd", dmy(e.day))); r2.appendChild(el("span", null, kindTxt(e))); ce.appendChild(r2); }); ov.appendChild(ce); }
+    var wm = el("div", "s5hw-pane"), M = mentions(c.id);
+    if (M.length) M.forEach(function (t) { wm.appendChild(btn(t.name + " →", "s5hw-mc", function () { close(); var b = document.getElementById("tabbtn-" + t.id); if (b) b.click(); setTimeout(function () { if (window.find) try { window.find(c.id); } catch (e) {} }, 500); })); });
+    else wm.appendChild(el("p", "s5hw-txt", "No other tab of this portal names " + c.id + " today."));
+    var hu = el("div", "s5hw-pane"), Q = (((window.__socDAData || {}).cves || {})[c.id]) || [];
+    if (Q.length && window.__socDARow) { hu.appendChild(el("p", "s5el-mut", "Hunting queries on detections.ai - the title opens the query there (sign-in needed for the KQL).")); Q.forEach(function (q) { hu.appendChild(window.__socDARow(q)); }); }
+    else hu.appendChild(el("p", "s5hw-txt", "No hunting query for " + c.id + " on detections.ai in the last read. Ctrl K also searches this portal's KQL library."));
+    var src = el("div", "s5hw-pane");
+    [["MSRC Security Update Guide", "https://msrc.microsoft.com/update-guide/vulnerability/" + c.id], ["CVE.org record", "https://www.cve.org/CVERecord?id=" + c.id]].concat((c.kb || []).map(function (kb) { return ["KB" + kb, "https://support.microsoft.com/help/" + kb]; }))
+      .forEach(function (s0) { var a = el("a", "s5hw-src", s0[0] + " ↗"); a.href = s0[1]; a.target = "_blank"; a.rel = "noopener"; src.appendChild(a); });
+    var panes = [{ key: "ov", label: "Overview", els: [ov] }, { key: "wm", label: "Where we mention it", n: M.length, els: [wm] }, { key: "hu", label: "Hunting", n: Q.length, els: [hu] }, { key: "src", label: "Sources", els: [src] }];
+    if (window.__socCardTabs) window.__socCardTabs.build(k, panes); else panes.forEach(function (p) { p.els.forEach(function (e2) { k.appendChild(e2); }); });
+    OV.hidden = false; document.documentElement.classList.add("s5hs-lock"); x.focus();
+    try { history.replaceState(null, "", "#cve=" + c.id); } catch (e) {}
+  }
+  function strip() {
+    var box = el("div", "s5bn"), h = el("div", "s5bn-h"), E = since(), p = prevBrief(), cnt = { added: 0, changed: 0, removed: 0 };
+    E.forEach(function (e) { cnt[(KIND[e.kind] || ["", "changed"])[1]]++; });
+    h.appendChild(el("span", "s5bn-t", p.prev ? "Since the " + dmy(p.prev) + " brief" : "Since the last brief"));
+    [["added", "+", " new"], ["changed", "~", " changed"], ["removed", "−", " removed"]].forEach(function (x) { var s = el("span", "s5bn-n s5bn-" + x[0], x[1] + cnt[x[0]] + x[2]); h.appendChild(s); });
+    box.appendChild(h);
+    if (!E.length) box.appendChild(el("p", "s5bn-empty", "No new CVE and no change in the MSRC releases since the previous brief. Read " + dmy(String(D.read).slice(0, 10)) + " " + String(D.read).slice(11, 16) + " UTC."));
+    else { var g = el("div", "s5do-grid"); E.slice(0, 9).forEach(function (e) { var c = BY[e.id] || e, t = el("article", "s5do-tile s5do-" + (KIND[e.kind] || ["", "changed"])[1]); t.tabIndex = 0; t.setAttribute("role", "button");
+      t.appendChild(el("div", "s5do-name", e.id + " · " + (c.title || ""))); t.appendChild(el("div", "s5do-id", (c.product || "") + " · " + (c.severity || "")));
+      var pl = el("div", "s5do-pills"); pl.appendChild(el("span", "s5hw-kn s5hw-" + (KIND[e.kind] || ["", "changed"])[1], (KIND[e.kind] || [e.kind])[0])); pl.appendChild(el("span", "s5do-chs", kindTxt(e))); t.appendChild(pl);
+      t.addEventListener("click", function () { if (BY[e.id]) card(BY[e.id]); }); g.appendChild(t); }); box.appendChild(g);
+      if (E.length > 9) box.appendChild(el("p", "s5bn-empty", "+" + (E.length - 9) + " more in the Changes view below.")); }
+    return box;
+  }
+  var VIEWS = [["chg", "Changes"], ["hot", "Exploited or disclosed"], ["crit", "Critical"], ["ours", "Our technologies"], ["all", "All"]];
+  function inView(c) {
+    if (S.view === "hot") return c.exploited === "Yes" || c.disclosed === "Yes";
+    if (S.view === "crit") return c.severity === "Critical";
+    if (S.view === "ours") return c.our;
+    return true;
+  }
+  function render() {
+    if (!body || !D) return; built = true; body.textContent = "";
+    var old = panel.querySelector(":scope > .s5bn"); if (old) old.remove(); panel.insertBefore(strip(), panel.firstChild);
+    var C = D.counts || {}, rels = (D.releases || []).map(function (r) { return r.release; });
+    if (!S.rel) S.rel = rels[0] || "";
+    body.appendChild(el("p", "s5hw-lead", n(C.cves) + " CVEs in the " + rels.join(" and ") + " releases (Azure Linux and Edge/Chromium have their own streams and are left out) · " + n(C.our) + " in the technologies this portal tracks · " + n(C.exploited) + " exploited · " + n(C.disclosed) + " publicly disclosed · " + n(C.critical) + " Critical."));
+    var bar = el("div", "s5cd-bar");
+    VIEWS.forEach(function (v) { var k = v[0] === "chg" ? (D.events || []).length : (D.items || []).filter(function (c) { var s0 = S.view; S.view = v[0]; var r = inView(c) && (!S.rel || c.release === S.rel); S.view = s0; return r; }).length;
+      var b = btn(v[1] + " · " + n(k), "", function () { S.view = v[0]; render(); }); b.setAttribute("aria-selected", String(S.view === v[0])); bar.appendChild(b); });
+    body.appendChild(bar);
+    var fl = el("div", "mcb-views s5hw-f");
+    rels.concat([""]).forEach(function (r) { var b = btn("", "mcb-view" + (S.rel === r ? " on" : ""), function () { S.rel = r; render(); }); b.appendChild(document.createTextNode(r || "Both releases")); fl.appendChild(b); });
+    body.appendChild(fl);
+    var qw = el("div", "s5hw-qw"), q = el("input", "mcb-q"); q.type = "search"; q.placeholder = "Find a CVE, product, KB, Kerberos, SharePoint, elevation of privilege…"; q.value = S.q;
+    q.addEventListener("input", function () { S.q = q.value; draw(); }); qw.appendChild(q); body.appendChild(qw);
+    var host = el("div", "s5hw-list"); body.appendChild(host);
+    function hay(c) { return [c.id, c.title, c.product, c.impact, c.severity, (c.kb || []).join(" "), c.desc].join(" ").toLowerCase(); }
+    function ok(c) { return (!S.q || S.q.toLowerCase().split(/\s+/).every(function (w) { return !w || hay(c).indexOf(w) >= 0; })); }
+    function draw() {
+      host.textContent = "";
+      if (S.view === "chg") {
+        var E = (D.events || []).filter(function (e) { return ok(BY[e.id] || e); });
+        if (!E.length) host.appendChild(el("p", "s5hw-txt", (D.events || []).length ? "No change matches the search." : "The first read on " + dmy(D.baseline) + " is the starting point; new CVEs, exploited and disclosed flags, severity changes and revisions appear from the next read (twice a day, and on Patch Tuesday evening)."));
+        var lastDay = ""; E.slice(0, 300).forEach(function (e) { if (e.day !== lastDay) { lastDay = e.day; host.appendChild(el("h3", "s5hw-day", dmy(e.day))); } if (BY[e.id]) host.appendChild(row(BY[e.id], e)); });
+        return;
+      }
+      var L = (D.items || []).filter(function (c) { return inView(c) && (!S.rel || c.release === S.rel) && ok(c); });
+      L.sort(function (a, b) { var r = function (c) { return (c.exploited === "Yes" ? 0 : c.disclosed === "Yes" ? 1 : c.severity === "Critical" ? 2 : 3); }; return r(a) - r(b) || (parseFloat(b.cvss) || 0) - (parseFloat(a.cvss) || 0) || (a.id < b.id ? 1 : -1); });
+      host.appendChild(el("p", "s5hw-cnt", n(L.length) + " CVE" + (L.length === 1 ? "" : "s") + (L.length > 400 ? " · the first 400 shown - search to narrow" : "")));
+      L.slice(0, 400).forEach(function (c) { host.appendChild(row(c, null)); });
+    }
+    draw();
+    body.appendChild(el("p", "s5dv-fn", "Read " + dmy(String(D.read).slice(0, 10)) + " " + String(D.read).slice(11, 16) + " UTC from the public MSRC Security Update Guide API (tools/collect_msrc.py) twice a day and on Patch Tuesday evening; compared since " + dmy(D.baseline) + ". " +
+      (D.releases || []).map(function (r) { return r.release + ": " + (r.state === "ok" ? n(r.cves) + " CVEs" : "not read - " + r.error); }).join(" · ") + "."));
+    panel.setAttribute("data-units", n(C.cves) + " CVEs · " + n(C.exploited) + " exploited");
+  }
+  /* a CVE number elsewhere becomes a button - on the tab being looked at, once, in idle time */
+  var RX = /\bCVE-\d{4}-\d{4,7}\b/g;
+  function linkify(root) {
+    if (!D || !root || root.id === "tab-msrc") return;
+    var nEl = String(root.getElementsByTagName("*").length); if (root.getAttribute("data-s5if") === nEl) return; root.setAttribute("data-s5if", nEl);   /* again only when the tab grew (built on first open) */
+    var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (t) {
+      if (t.nodeValue.indexOf("CVE-") < 0) return NodeFilter.FILTER_REJECT;
+      var p = t.parentNode; if (!p || p.closest("a, button, input, textarea, select, option, pre, code, script, style, svg, [contenteditable], .s5if-cve")) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT; } }), L = [], t;
+    while ((t = tw.nextNode())) L.push(t);
+    L.forEach(function (tn) {
+      var s = tn.nodeValue, last = 0, m, frag = null; RX.lastIndex = 0;
+      while ((m = RX.exec(s))) { if (!BY[m[0]]) continue; frag = frag || document.createDocumentFragment();
+        frag.appendChild(document.createTextNode(s.slice(last, m.index)));
+        var id = m[0], b = btn(id, "s5if-cve", function () { openCve(id); }); b.title = "Open " + id + " in this portal's MSRC tab"; frag.appendChild(b); last = m.index + id.length; }
+      if (frag) { frag.appendChild(document.createTextNode(s.slice(last))); tn.parentNode.replaceChild(frag, tn); }
+    });
+  }
+  function linkVisible() { var p = document.querySelector(".wrap > .tabpanel:not([hidden])"); if (!p) return; var f = function () { try { linkify(p); } catch (e) {} }; if (window.requestIdleCallback) window.requestIdleCallback(f, { timeout: 3000 }); else setTimeout(f, 300); }
+  function openCve(id) {
+    goTab(); var go = function () { if (!built) render(); var c = BY[id]; if (c) card(c); };
+    if (D) setTimeout(go, 150); else load(go);
+  }
+  window.__socOpenCve = openCve;
+  window.__socCveHas = function (id) { return !!BY[id]; };
+  (window.__socSearchAdd = window.__socSearchAdd || []).push(function () {
+    if (!D) return [];
+    return (D.items || []).filter(function (c) { return c.our || c.exploited === "Yes" || c.severity === "Critical"; }).map(function (c) { var t = c.id + " · " + c.title + " · " + (c.severity || "") + (c.exploited === "Yes" ? " · EXPLOITED" : "");
+      return { t: t, l: (t + " " + c.product + " " + (c.kb || []).join(" ")).toLowerCase(), tn: "MSRC", fn: function () { openCve(c.id); } }; });
+  });
+  function stampCount() {
+    var tb = document.getElementById("tabbtn-tab-msrc"), k = ((D.counts || {}).exploited || 0); if (!tb) return;
+    var nc = tb.querySelector(".navcount"); if (!nc) { nc = el("span", "navcount"); tb.appendChild(nc); }
+    nc.textContent = n((D.counts || {}).cves); tb.setAttribute("data-count-of", "CVEs in the last two releases (" + k + " exploited)");
+  }
+  function sentence(k) {
+    var ol = document.querySelector("#tab-overview .s5bk-3");
+    if (!ol) { if (k < 30) setTimeout(function () { sentence(k + 1); }, 400); return; }
+    if (ol.querySelector(".s5if-sen")) return;
+    var E = since(), nw = E.filter(function (e) { return e.kind === "new" && e.our; }).length, ex = E.filter(function (e) { return e.kind === "exploited"; }).length, C = D.counts || {};
+    var li = el("li", "s5if-sen"); li.appendChild(el("b", "s5bk-k k-tech", "MSRC"));
+    var b = el("span", "s5bk-it s5bk-idl");
+    b.appendChild(el("span", "s5bk-itt", E.length ? "MSRC since the last brief: " + [nw ? nw + " new CVEs in our technologies" : "", ex ? ex + " newly exploited" : "", (E.length - nw - ex) > 0 ? (E.length - nw - ex) + " other change" + ((E.length - nw - ex) === 1 ? "" : "s") : ""].filter(Boolean).join(" · ")
+      : "No change in the MSRC releases since the last brief · " + n(C.exploited) + " exploited, " + n(C.ourCritical) + " Critical in our technologies"));
+    var g = el("span", "s5bk-idg");
+    [["Exploited", C.exploited, "in the last two releases", "hot"], ["Critical · ours", C.ourCritical, "tracked technologies", "crit"], ["New · ours", nw, "since the last brief", "chg"]].forEach(function (x) {
+      var t = el("button", "s5bk-idtile" + (x[1] ? " s5bk-idhot" : "")); t.type = "button"; t.appendChild(el("span", "s5bk-idl1", x[0])); t.appendChild(el("span", "s5bk-idn", n(x[1]))); t.appendChild(el("span", "s5bk-idl3", x[2]));
+      t.addEventListener("click", function (e2) { e2.stopPropagation(); S.view = x[3]; goTab(); setTimeout(render, 120); }); g.appendChild(t); });
+    b.appendChild(g); li.appendChild(b);
+    var at = ol.querySelector(".s5hy-sen") || ol.querySelector(".s5hw-sen"); if (at) ol.insertBefore(li, at.nextSibling); else ol.appendChild(li);
+    var sh = ol.parentNode && ol.parentNode.querySelector(".s5bk-h");
+    if (sh && window.__socRenum) { sh.textContent = "Today in " + window.__socWords(window.__socRenum(ol)) + " sentences"; }
+  }
+  function today() {
+    var p = document.getElementById("tab-today"); if (!p || document.getElementById("s5if-today")) return;
+    var E = since().filter(function (e) { return e.our || e.kind === "exploited" || e.kind === "disclosed"; }); if (!E.length) return;
+    var box = el("section", "gd-today s5ft-tday"); box.id = "s5if-today";
+    box.appendChild(el("h3", "gd-th", "MSRC: " + E.length + " change" + (E.length === 1 ? "" : "s") + " in our technologies since the last brief"));
+    var ul = el("ul", "gd-trows"); E.slice(0, 8).forEach(function (e) { var li = el("li"); li.appendChild(el("span", "s5hw-kn s5hw-" + (KIND[e.kind] || ["", "changed"])[1], (KIND[e.kind] || [e.kind])[0]));
+      li.appendChild(btn(e.id + " · " + (e.title || "") + " — " + kindTxt(e), "gd-name", function () { openCve(e.id); })); ul.appendChild(li); });
+    box.appendChild(ul); box.appendChild(btn("Open MSRC →", "gd-all", function () { S.view = "chg"; goTab(); setTimeout(render, 120); }));
+    var after = document.getElementById("s5hy-today") || document.getElementById("s5hw-today") || p.querySelector(":scope > .s5bn");
+    if (after && after.parentNode === p) p.insertBefore(box, after.nextSibling); else p.insertBefore(box, p.firstChild);
+  }
+  var loading = null;
+  function load(cb) {
+    if (D) { if (cb) cb(); return; }
+    if (!onSite() || !window.fetch) return;
+    (loading = loading || fetch("data/msrc.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; })).then(function (j) {
+      if (!j || !j.items) return;
+      if (!D) { D = j; D.items.forEach(function (c) { BY[c.id] = c; }); (D.events || []).forEach(function (e) { (EV[e.id] = EV[e.id] || []).push(e); });
+        stampCount(); setTimeout(function () { try { sentence(0); } catch (e) {} }, 300);
+        var k = 0; (function w() { if ((!document.getElementById("tab-today")) && ++k < 30) setTimeout(w, 500); else try { today(); } catch (e) {} })();
+        linkVisible(); }
+      if (panel && !panel.querySelector(":scope > .s5bn")) panel.insertBefore(strip(), panel.firstChild);
+      if (panel && !panel.hidden && !built) render();
+      try { document.dispatchEvent(new CustomEvent("soc:woke", { detail: { id: "tab-msrc", from: "s5if" } })); } catch (e) {}
+      if (cb) cb();
+    }).catch(function () {});
+  }
+  function start() {
+    setTimeout(load, 2500);
+    document.addEventListener("click", function (ev) {
+      var t = ev.target.closest && ev.target.closest('#tabbtn-tab-msrc, nav.anchors .tab[aria-controls="tab-msrc"], .s5ca-it[data-pid="tab-msrc"]');
+      if (t) setTimeout(function () { if (D && !built) render(); else load(); }, 60);
+      if (ev.target.closest && ev.target.closest("nav.anchors .tab, .s5ca-it, .s5br-item")) setTimeout(linkVisible, 600);
+    }, true);
+    var lt = 0; document.addEventListener("soc:woke", function (e) { if (e && e.detail && e.detail.from === "s5if") return; clearTimeout(lt); lt = setTimeout(linkVisible, 900); });
+    var h = /[#&]cve=(CVE-\d{4}-\d{4,7})/i.exec(location.hash || ""); if (h) openCve(h[1].toUpperCase());
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(start, 1000); }); else setTimeout(start, 1000);
+})();
+
 /* §5ft-f (31 X 2026, owner: "the other tabs that open such separate windows on a click - give them the same view; it is
    ok"): one helper turns any §5fo card into the wide card with tabs of Graph API Radar (§5ft-e). The head (chips, title,
    name, where it came from) stays on top; the blocks go to tabs by what they are - Overview (what and why, the facts
@@ -50424,6 +50701,16 @@ details.s5ei-day[data-kf="new"] .s5ei-tile:not(.s5ei-new),details.s5ei-day[data-
 .s5bi-skr li.s5bi-relhit.s5bi-rel-rm.on,.s5bi-skr li.s5bi-relhit.s5bi-rel-rm:hover{background:rgba(15,118,110,.24)}
 .s5bi-skr li.s5bi-relpar-rm{box-shadow:inset 4px 0 0 #0f766e}
 .s5bi-rel-rm .s5bi-relb{background:#0f766e}
+/* §5if: MSRC tab - severity pills, exploited / disclosed flags, CVE numbers as buttons across the portal */
+.s5if-sev,.s5if-pill{display:inline-block;font:700 12px/1.6 var(--sans);border:1px solid var(--border);border-radius:999px;padding:0 9px;margin-right:6px;color:var(--text);white-space:nowrap}
+.s5if-sev.s5if-critical{background:color-mix(in srgb,#b91c1c 16%,transparent);border-color:#b91c1c}
+.s5if-sev.s5if-important{background:color-mix(in srgb,#b45309 16%,transparent);border-color:#b45309}
+.s5if-sev.s5if-moderate{background:color-mix(in srgb,#1d4ed8 12%,transparent);border-color:#1d4ed8}
+.s5if-sev.s5if-low{background:color-mix(in srgb,#64748b 12%,transparent);border-color:#64748b}
+.s5if-pill.s5if-exp{background:#b91c1c;border-color:#b91c1c;color:#fff}
+.s5if-pill.s5if-dis{background:color-mix(in srgb,#7c3aed 16%,transparent);border-color:#7c3aed}
+button.s5if-cve{all:unset;cursor:pointer;color:var(--accent,#1d4ed8);text-decoration:underline dotted;text-underline-offset:3px;font:inherit;white-space:nowrap}
+button.s5if-cve:hover,button.s5if-cve:focus-visible{text-decoration-style:solid;outline:2px solid color-mix(in srgb,var(--accent,#1d4ed8) 40%,transparent);outline-offset:1px;border-radius:3px}
 /* §5hw: M365 Roadmap tab - status pills, change badges, rows like the Message Center list */
 .s5hw-lead{margin:0 0 10px;color:var(--text)}
 .s5hy-note{display:flex;gap:12px;align-items:flex-start;margin:0 0 12px;padding:10px 12px 10px 14px;border:1px solid #93c5fd;border-left:4px solid #1d4ed8;border-radius:0 10px 10px 0;background:rgba(29,78,216,.07)}

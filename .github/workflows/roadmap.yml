@@ -7,14 +7,18 @@ name: M365 Roadmap
 # deploys after it (workflow_run).
 # 5hy (29 XI 2026): the same run reads Microsoft's "In development" pages (Intune, Windows 365 Enterprise, Business,
 # Agents) item by item - tools/collect_indev.py, site/data/indev.json and data/indev/.
+# 5if (30 XI 2026): and every CVE of the current and previous MSRC release - tools/collect_msrc.py, site/data/msrc.json,
+# data/msrc/ - plus a Tuesday 19:40 UTC run for Patch Tuesday.
 on:
   schedule:
     - cron: "40 3,15 * * *"
+    - cron: "40 19 * * 2"     # 5if: Patch Tuesday evening (MSRC publishes about 17:00 UTC)
   push:
     branches: [main]
     paths:
       - 'tools/collect_roadmap.py'
       - 'tools/collect_indev.py'
+      - 'tools/collect_msrc.py'
       - '.github/workflows/roadmap.yml'
   workflow_dispatch:
 
@@ -38,12 +42,14 @@ jobs:
         run: python3 tools/collect_roadmap.py
       - name: Read Microsoft's In development pages (CLAUDE.md 5hy)
         run: python3 tools/collect_indev.py || echo "::warning::In development pages not read"
+      - name: Read the MSRC Security Update Guide (CLAUDE.md 5if)
+        run: python3 tools/collect_msrc.py || echo "::warning::MSRC not read"
       - name: Commit when it changed
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/data/roadmap.json data/roadmap site/data/indev.json data/indev
+          git add site/data/roadmap.json data/roadmap site/data/indev.json data/indev site/data/msrc.json data/msrc
           if git diff --cached --quiet; then echo "No change."; else
             git commit -m "data: M365 Roadmap and In development $(date -u +%F' '%H:%M) UTC"
             for i in 1 2 3; do git pull --rebase -q origin main && git push origin main && break; sleep 10; done

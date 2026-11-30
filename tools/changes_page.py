@@ -232,6 +232,25 @@ def extras(site, state, lo, hi):
         X.append({"d": d, "tab": "KQL", "k": "added", "id": q.get("id"), "t": clip(q.get("title"), 220), "u": q.get("url") or "",
                   "p": ", ".join(q.get("platforms") or []), "w": None, "t0": False,
                   "f": [["new on detections.ai (link only)", "", q.get("author") or "", "%s copies" % q.get("copies", 0)]]})
+    # 5if (30 XI 2026): the MSRC tab - new CVEs of the tracked technologies, every exploited / publicly disclosed flag,
+    # severity change and revision (msrc.json); a new CVE outside the tracked products is left to the tab itself
+    msd = load(os.path.join(site, "data", "msrc.json"), {}) or {}
+    mby = {c.get("id"): c for c in msd.get("items") or []}
+    MK = {"new": "added"}
+    ML = {"new": "new CVE", "exploited": "exploited", "disclosed": "publicly disclosed", "severity": "severity", "revised": "revised"}
+    for e in msd.get("events") or []:
+        d = str(e.get("day") or "")[:10]
+        c = mby.get(e.get("id")) or {}
+        if not (lo <= d <= hi) or (e.get("kind") == "new" and not e.get("our") and c.get("exploited") != "Yes"):
+            continue
+        k = e.get("kind")
+        f = [[ML.get(k, k), e.get("before") or ("No" if k in ("exploited", "disclosed") else ""),
+              e.get("after") or ("Yes" if k in ("exploited", "disclosed") else c.get("release") or ""),
+              "%s · CVSS %s" % (c.get("severity") or e.get("severity") or "", c.get("cvss") or "—")]]
+        X.append({"d": d, "tab": "MSRC", "k": MK.get(k, "changed"), "id": e.get("id"),
+                  "t": clip("%s · %s" % (e.get("id"), e.get("title") or c.get("title") or ""), 220),
+                  "u": "https://msrc.microsoft.com/update-guide/vulnerability/%s" % e.get("id"), "p": e.get("product") or c.get("product") or "",
+                  "w": None, "t0": k == "exploited", "f": f})
     pud = load(os.path.join(site, "data", "portal-updates.json"), {}) or {}
     for u in pud.get("updates") or []:
         d = str(u.get("date") or "")[:10]

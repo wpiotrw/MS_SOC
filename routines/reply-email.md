@@ -71,6 +71,15 @@ IN DEVELOPMENT (Intune, Windows 365; from site/data/indev.json, its "events" sin
 - (none: "No change on Microsoft's In development pages since the last brief")
 - A page with "state": "failed" in "pages" is a RUN NOTES line
 
+MSRC (Microsoft security updates; from site/data/msrc.json, its "events" since the last brief - CLAUDE.md 5if)
+- Exploited / publicly disclosed first: CVE-<id> — <title> — <product> — <exploited | publicly disclosed | severity before → after | revised DD-MM-YYYY>
+  Source: https://msrc.microsoft.com/update-guide/vulnerability/CVE-<id>
+  Portal: https://guardzilla.azureme.pl/#cve=CVE-<id>
+- New CVEs: only those with "our": true, at most 10, then "+N more in the MSRC tab"; on Patch Tuesday one line of
+  "counts" (CVEs, ours, exploited, Critical) is enough before the list
+- (none: "No MSRC change since the last brief")
+- A release with "state": "failed" in "releases" is a RUN NOTES line
+
 DEADLINES IN THE NEXT 14 DAYS
 - <DD Mon> — <what> — Source: https://…
 

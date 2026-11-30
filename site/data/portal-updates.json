@@ -2,6 +2,14 @@
  "about": "What changed in the Guardzilla portal itself - written for its readers, newest first. CLAUDE.md 5hz: every change of the portal that a reader can see adds one entry here (id = the section, date = the day it went live).",
  "updates": [
   {
+   "id": "5if",
+   "date": "2026-11-30",
+   "type": "new",
+   "title": "MSRC tab",
+   "text": "A new MSRC tab (Act group): every CVE of the last two Patch Tuesday releases - exploited and publicly disclosed first, Critical, the technologies this portal tracks, and what changed since the last brief. A CVE number anywhere in the portal now opens its card: MSRC facts, where else we mention it, hunting queries on detections.ai.",
+   "open": "msrc"
+  },
+  {
    "id": "5ie",
    "date": "2026-11-30",
    "type": "updated",
