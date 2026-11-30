@@ -1,0 +1,19 @@
+// title: Defender alerts that name ARTEX, Storm-0940 or Storm-3358 in the last 90 days, with their evidence
+// date: 2026-11-29
+// product: Defender XDR
+// tables: AlertEvidence, AlertInfo
+// purpose: AlertInfo rows whose Title mentions ARTEX, Storm-0940 or Storm-3358, joined to AlertEvidence for the entities. Microsoft does not state which alert titles these actors raise, so this is a phrase match (inferred) and an empty result is not proof of absence. Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-alertinfo-table
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 29 Nov 2026 - alerts naming ARTEX or the actors that abused it (msblog-perception-artex-2026-11-29)
+// Columns as on the AlertInfo and AlertEvidence references. Title match is a phrase match (inferred). Not run against a tenant in this pass.
+AlertInfo
+| where Timestamp > ago(90d)
+| where Title has_any ("ARTEX", "Storm-0940", "Storm-3358")
+| join kind=leftouter (
+    AlertEvidence
+    | where Timestamp > ago(90d)
+    | summarize Entities = make_set(coalesce(AccountUpn, DeviceName, RemoteUrl, FileName), 20) by AlertId
+  ) on AlertId
+| project Timestamp, AlertId, Title, Severity, Category, ServiceSource, DetectionSource, Entities
+| order by Timestamp desc

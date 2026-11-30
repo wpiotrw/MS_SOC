@@ -1,0 +1,15 @@
+// title: Configuration writes on App Service and Function App sites in the last 30 days, by caller - who changed authentication or settings on the resources ARTEX target
+// date: 2026-11-29
+// product: Sentinel
+// tables: AzureActivity
+// purpose: AzureActivity rows for the operation MICROSOFT.WEB/SITES/CONFIG/WRITE, counted per resource, caller and IP over 30 days. The operation covers every site configuration write, not only authentication, so read the Properties of each row before acting. Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azureactivity
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 29 Nov 2026 - site configuration writes (msblog-perception-artex-2026-11-29)
+// Columns as on the AzureActivity reference. Not run against a tenant in this pass.
+AzureActivity
+| where TimeGenerated > ago(30d)
+| where OperationNameValue =~ "MICROSOFT.WEB/SITES/CONFIG/WRITE"
+| where ActivityStatusValue in~ ("Success", "Succeeded")
+| summarize Writes = count(), First = min(TimeGenerated), Last = max(TimeGenerated) by _ResourceId, Caller, CallerIpAddress
+| order by Last desc
