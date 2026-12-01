@@ -1,0 +1,15 @@
+// title: Sign-ins that Kerberos channel binding would block in report-only mode, per user, device and IP, last 7 days
+// date: 2026-12-01
+// product: Entra
+// tables: SigninLogs
+// purpose: SigninLogs rows whose AuthenticationDetails text carries the report-only channel-binding message, summarised per user, device, IP address and client app with the first and last hit. The message string is the one Microsoft prints in MC1574657; until the policy is in report-only mode the query returns
+// source: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 1 Dec 2026 - Seamless SSO Kerberos channel binding, report-only hits (MC1574657)
+// Not run against a tenant in this pass.
+SigninLogs
+| where TimeGenerated > ago(7d)
+| where AuthenticationDetails has "Kerberos channel binding"
+| extend Device = tostring(DeviceDetail.displayName), Browser = tostring(DeviceDetail.browser)
+| summarize Hits = count(), First = min(TimeGenerated), Last = max(TimeGenerated) by UserPrincipalName, Device, Browser, IPAddress, ClientAppUsed
+| order by Hits desc

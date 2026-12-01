@@ -1,0 +1,35 @@
+// title: Detection 2: ARTEX-Driven Automated Port Sweep - High-Rate Outbound Connections to Diverse Destinations
+// date: 2026-11-30
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents
+// purpose: From the article: Detection Engineering Brief - Monday, November 30, 2026
+// source: https://devsecopsdadattack.com/2026-11-30-detection-engineering-brief-monday-november-30-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let lookback = 10m;
+let distinctIPThreshold = 50;
+let distinctPortThreshold = 10;
+let knownScannerProcesses = dynamic(["nmap.exe", "masscan.exe", "zmap.exe", "nessus.exe", "openvas.exe"]);
+DeviceNetworkEvents
+| where TimeGenerated >= ago(lookback)
+| where ActionType in ("ConnectionAttempted", "ConnectionSuccess", "ConnectionFailed")
+| where isnotempty(RemoteIP)
+| where isnotempty(InitiatingProcessFileName)
+| where not(ipv4_is_private(RemoteIP))
+| where InitiatingProcessFileName !in~ (knownScannerProcesses)
+| summarize
+    DistinctRemoteIPs = dcount(RemoteIP),
+    DistinctRemotePorts = dcount(RemotePort),
+    TotalConnections = count(),
+    TopPorts = make_set(RemotePort, 20),
+    LocalIP = take_any(LocalIP),
+    InitiatingProcessCommandLine = take_any(InitiatingProcessCommandLine),
+    FirstSeen = min(TimeGenerated),
+    LastSeen = max(TimeGenerated)
+    by DeviceName, InitiatingProcessFileName
+| where DistinctRemoteIPs >= distinctIPThreshold
+    and DistinctRemotePorts >= distinctPortThreshold
+| extend ScanDurationMinutes = datetime_diff('minute', LastSeen, FirstSeen)
+| project-reorder DeviceName, LocalIP, InitiatingProcessFileName, InitiatingProcessCommandLine, DistinctRemoteIPs, DistinctRemotePorts, TotalConnections, ScanDurationMinutes, TopPorts, FirstSeen, LastSeen
+| sort by DistinctRemoteIPs desc

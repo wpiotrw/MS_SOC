@@ -1,0 +1,14 @@
+// title: Devices and processes that reach the Seamless SSO endpoint, and through which remote IPs, last 14 days
+// date: 2026-12-01
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents
+// purpose: DeviceNetworkEvents connections whose RemoteUrl is the Seamless SSO endpoint autologon.microsoftazuread-sso.com, summarised per device, initiating process and remote IP; a remote IP that is your own proxy rather than Microsoft's points at TLS interception (inferred). Not run against a tenant in this
+// source: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicenetworkevents-table
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 1 Dec 2026 - who uses Seamless SSO, before channel-binding enforcement (MC1574657)
+// Not run against a tenant in this pass.
+DeviceNetworkEvents
+| where Timestamp > ago(14d)
+| where RemoteUrl has "autologon.microsoftazuread-sso.com"
+| summarize Connections = count(), Devices = dcount(DeviceId), Last = max(Timestamp) by InitiatingProcessFileName, RemoteIP, RemotePort
+| order by Connections desc

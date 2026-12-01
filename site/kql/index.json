@@ -1,5 +1,41 @@
 [
  {
+  "file": "2026-12-01-users-who-deleted-and-re-registered-security-info.kql",
+  "title": "Users who deleted and re-registered security info within a day, last 30 days - phone migrations and help-desk recoveries",
+  "date": "2026-12-01",
+  "product": "Entra",
+  "tables": [
+   "AuditLogs"
+  ],
+  "purpose": "AuditLogs security-info deletions and registrations per target user, keeping users with both inside 24 hours, with who initiated each step. Operation names are the audit activities Microsoft lists for security info; not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-01-sign-ins-that-kerberos-channel-binding-would-block.kql",
+  "title": "Sign-ins that Kerberos channel binding would block in report-only mode, per user, device and IP, last 7 days",
+  "date": "2026-12-01",
+  "product": "Entra",
+  "tables": [
+   "SigninLogs"
+  ],
+  "purpose": "SigninLogs rows whose AuthenticationDetails text carries the report-only channel-binding message, summarised per user, device, IP address and client app with the first and last hit. The message string is the one Microsoft prints in MC1574657; until the policy is in report-only mode the query returns",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-01-devices-and-processes-that-reach-the-seamless-sso.kql",
+  "title": "Devices and processes that reach the Seamless SSO endpoint, and through which remote IPs, last 14 days",
+  "date": "2026-12-01",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "DeviceNetworkEvents connections whose RemoteUrl is the Seamless SSO endpoint autologon.microsoftazuread-sso.com, summarised per device, initiating process and remote IP; a remote IP that is your own proxy rather than Microsoft's points at TLS interception (inferred). Not run against a tenant in this",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicenetworkevents-table",
+  "kind": "brief"
+ },
+ {
   "file": "community/2026-11-30-nltest-discovery-activities-sentinel.kql",
   "title": "Nltest Discovery Activities · Sentinel",
   "date": "2026-11-30",
@@ -93,6 +129,52 @@
   "repo": "Bert-JanP Hunting Queries & Detection Rules"
  },
  {
+  "file": "articles/2026-11-30-detection-3-artex-accelerated-web-exploitation-repeated-waf.kql",
+  "title": "Detection 3: ARTEX-Accelerated Web Exploitation - Repeated WAF Block Events from Single Source IP",
+  "date": "2026-11-30",
+  "product": "Sentinel",
+  "tables": [
+   "CommonSecurityLog"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Monday, November 30, 2026",
+  "source": "https://devsecopsdadattack.com/2026-11-30-detection-engineering-brief-monday-november-30-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-11-30-detection-engineering-brief-monday-november-30-2026/",
+  "incident": "storm-0940-artex-connectwise-2026-10"
+ },
+ {
+  "file": "articles/2026-11-30-detection-2-artex-driven-automated-port-sweep-high.kql",
+  "title": "Detection 2: ARTEX-Driven Automated Port Sweep - High-Rate Outbound Connections to Diverse Destinations",
+  "date": "2026-11-30",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Monday, November 30, 2026",
+  "source": "https://devsecopsdadattack.com/2026-11-30-detection-engineering-brief-monday-november-30-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-11-30-detection-engineering-brief-monday-november-30-2026/",
+  "incident": "storm-0940-artex-connectwise-2026-10"
+ },
+ {
+  "file": "articles/2026-11-30-detection-1-artex-accelerated-password-spray-multiple-accoun.kql",
+  "title": "Detection 1: ARTEX-Accelerated Password Spray - Multiple Account Failures from Single IP",
+  "date": "2026-11-30",
+  "product": "Entra",
+  "tables": [
+   "SecurityEvent",
+   "SigninLogs"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Monday, November 30, 2026",
+  "source": "https://devsecopsdadattack.com/2026-11-30-detection-engineering-brief-monday-november-30-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-11-30-detection-engineering-brief-monday-november-30-2026/",
+  "incident": "storm-0940-artex-connectwise-2026-10"
+ },
+ {
   "file": "2026-11-30-meeting-invitations-whose-join-link-is-plain-http.kql",
   "title": "Meeting invitations whose join link is plain HTTP, last 30 days - the meetings that lose Outlook's Join button from the week of 30 November",
   "date": "2026-11-30",
@@ -103,7 +185,10 @@
   ],
   "purpose": "EmailUrlInfo rows whose Url starts with http:// on a common conferencing domain, joined to EmailEvents for sender and subject, counted per domain and sender domain over 30 days. The domain list is a starting set chosen here, not Microsoft's (inferred). Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-emailurlinfo-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-01"
+  ]
  },
  {
   "file": "2026-11-30-hosts-that-answer-kerberos-and-ntlm-logons-in.kql",
@@ -116,7 +201,10 @@
   ],
   "purpose": "Destination devices of Kerberos and NTLM logons in IdentityLogonEvents over 7 days (a domain controller is approximated as such a destination device, inferred), left-anti-joined with DeviceInfo rows whose OnboardingStatus is Onboarded. Device names are compared in lower case without the domain suffi",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-identitylogonevents-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-01"
+  ]
  },
  {
   "file": "2026-11-30-defender-for-identity-alerts-with-the-two-classic.kql",
@@ -128,7 +216,10 @@
   ],
   "purpose": "AlertInfo rows from Microsoft Defender for Identity whose Title matches either retiring alert, summarised per title and severity over 90 days with the first and last occurrence. The title strings are Microsoft's names in MC1552387; a tenant whose alerts carry a localised title will not match (inferr",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-alertinfo-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-01"
+  ]
  },
  {
   "file": "community/2026-11-29-the-hunt-for-internet-facing-apache-http-servers.kql",
@@ -370,7 +461,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-exposuregraphnodes-table",
   "kind": "brief",
   "reused": [
-   "2026-11-30"
+   "2026-11-30",
+   "2026-12-01"
   ]
  },
  {
@@ -386,7 +478,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-alertinfo-table",
   "kind": "brief",
   "reused": [
-   "2026-11-30"
+   "2026-11-30",
+   "2026-12-01"
   ]
  },
  {
@@ -401,7 +494,8 @@
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azureactivity",
   "kind": "brief",
   "reused": [
-   "2026-11-30"
+   "2026-11-30",
+   "2026-12-01"
   ]
  },
  {
@@ -547,7 +641,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-alertinfo-table",
   "kind": "brief",
   "reused": [
-   "2026-11-30"
+   "2026-11-30",
+   "2026-12-01"
   ]
  },
  {
@@ -562,7 +657,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-alertevidence-table",
   "kind": "brief",
   "reused": [
-   "2026-11-30"
+   "2026-11-30",
+   "2026-12-01"
   ]
  },
  {
@@ -577,7 +673,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-alertinfo-table",
   "kind": "brief",
   "reused": [
-   "2026-11-30"
+   "2026-11-30",
+   "2026-12-01"
   ]
  },
  {
@@ -594,7 +691,8 @@
   "kind": "brief",
   "reused": [
    "2026-11-28",
-   "2026-11-30"
+   "2026-11-30",
+   "2026-12-01"
   ]
  },
  {
@@ -610,7 +708,8 @@
   "kind": "brief",
   "reused": [
    "2026-11-28",
-   "2026-11-30"
+   "2026-11-30",
+   "2026-12-01"
   ]
  },
  {
@@ -626,7 +725,8 @@
   "kind": "brief",
   "reused": [
    "2026-11-28",
-   "2026-11-30"
+   "2026-11-30",
+   "2026-12-01"
   ]
  },
  {

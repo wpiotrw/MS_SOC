@@ -1,0 +1,16 @@
+// title: Users who deleted and re-registered security info within a day, last 30 days - phone migrations and help-desk recoveries
+// date: 2026-12-01
+// product: Entra
+// tables: AuditLogs
+// purpose: AuditLogs security-info deletions and registrations per target user, keeping users with both inside 24 hours, with who initiated each step. Operation names are the audit activities Microsoft lists for security info; not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 1 Dec 2026 - security info deleted and re-registered within a day (MC1574656)
+// Not run against a tenant in this pass.
+AuditLogs
+| where TimeGenerated > ago(30d)
+| where OperationName in ("User deleted security info", "User registered security info", "Admin deleted security info", "Admin registered security info")
+| extend Target = tostring(TargetResources[0].userPrincipalName), Initiator = coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName))
+| summarize Deleted = minif(TimeGenerated, OperationName has "deleted"), Registered = maxif(TimeGenerated, OperationName has "registered"), Initiators = make_set(Initiator, 5) by Target
+| where isnotempty(Deleted) and isnotempty(Registered) and Registered between (Deleted .. (Deleted + 1d))
+| order by Registered desc
