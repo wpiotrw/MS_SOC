@@ -14,7 +14,7 @@ breadcrumb_path: /kusto/breadcrumb/toc.json
 uhfHeaderId: MSDocsHeader-Kusto
 feedback_system: Standard
 recommendations: true
-author: spelluru
+author: oronkaiser-MSFT-nonEMU
 ms.author: oronkaiser
 ms.service: kusto
 services: kusto

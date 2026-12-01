@@ -6,10 +6,11 @@ breadcrumb_path: /purview/breadcrumb/toc.json
 feedback_system: Standard
 uhfHeaderId: MSDocsHeader-Purview
 f1.keywords: CSH
-ms.author: kreagle
+ms.author: joibarr
 author: k-reagle
 manager: laurawi
-ms.date: 2025-09-03T00:00:00.0000000Z
+ms.date: 2026-11-30T00:00:00.0000000Z
+ai-usage: ai-assisted
 audience: Admin
 ms.topic: reference
 ms.service: purview
@@ -23,7 +24,7 @@ ms.collection:
 - SPO_Content
 recommendations: false
 description: Learn how to add a policy tip to a data loss prevention (DLP) policy notify a user that they're working with content that conflicts with a DLP policy.
-ms.custom: seo-marvel-apr2021
+ms.custom: seo-marvel-apr2021, msecd-doc-authoring-1032
 locale: en-us
 document_id: df40ebef-197d-85f5-7ef6-53cd6eaf106f
 document_version_independent_id: df40ebef-197d-85f5-7ef6-53cd6eaf106f
@@ -79,7 +80,9 @@ This short table highlights some common DLP support for policy tips across Outlo
 | [Microsoft provided sensitive information types (SIT)](sit-sensitive-information-type-learn-about) | Yes | Yes | Yes |
 | [Custom SITs](sit-create-a-custom-sensitive-information-type) | Yes | Yes | Yes |
 | [Exact data match SITs](sit-learn-about-exact-data-match-based-sits) | Yes | Yes | Yes |
-| [Custom compliance URL to further educate end users](dlp-policy-reference#policy-tips-and-user-notifications-configuration-options) | Yes | No | No |
+| [Custom compliance URL to further educate end users](dlp-policy-reference#policy-tips-and-user-notifications-configuration-options) | Yes^1^ | No | No |
+
+^1^ Configure the URL with the **NotifyPolicyTipUrl** parameter on the DLP rule. The rule-specific URL is shown only in the policy tip popup dialog. Set **NotifyPolicyTipDisplayOption** to **Dialog** to enable the popup dialog. Outlook on the web shows the organization-wide URL set with `Set-PolicyConfig -ComplianceUrl`.
 
 ## Support Matrix for DLP policy tips across Microsoft apps
 

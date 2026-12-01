@@ -114,7 +114,7 @@ Watermarks embed machine-readable provenance signals directly into the content w
 
 Microsoft provides free tools to verify and inspect provenance information.
 
-- [Detection website](https://ai.azure.com/nextgen/validate): Use the Content Provenance Detection website to upload and analyze image, audio, and video files for supported provenance signals, including C2PA Content Credentials and Microsoft watermarking technologies.
+- [Detection website](https://ai.azure.com/nextgen/validate): Use the Content Provenance Detection website to upload and analyze image, audio, video, and text files for supported provenance signals, including C2PA Content Credentials and Microsoft watermarking technologies.
 - [API](/en-us/azure/ai-services/content-safety/how-to/how-to-provenance-detection): Use the Content Provenance Detection API to programmatically verify and process provenance information at scale.
 
 ## What is currently covered?
@@ -155,7 +155,7 @@ The following table lists current and planned invisible watermarking support for
 | Model provider | Models |
 | --- | --- |
 | Anthropic | See [Claude watermarking guidance](../../foundry-models/concepts/claude-models#available-claude-models) for supported models. |
-| Azure OpenAI | Models that have text watermarking support:gpt-6.2-solgpt-6.2-astraPlanned support for:gpt-4.1-minigpt-5-minigpt-5-chat-minigpt-5.1gpt-5.1-chatgpt-5.2gpt-5.2-chatgpt-5.4gpt-5.4-minigpt-5.4-nanogpt-5.5gpt-5.5-chatgpt-5.6-solgpt-5.6-chatgpt-5.6-lunagpt-5.6-terragpt-6-solgpt-6-sol-chatgpt-6-lunagpt-6-astragpt-6.1-solgpt-6.1-terra |
+| Azure OpenAI | Models that have text watermarking support:gpt-4.1-minigpt-5-minigpt-5-chat-minigpt-5.1gpt-5.1-chatgpt-5.2gpt-5.2-chatgpt-5.4gpt-5.4-minigpt-5.4-nanogpt-5.5gpt-5.5-chatgpt-5.6-solgpt-5.6-chatgpt-5.6-lunagpt-5.6-terragpt-6-solgpt-6-sol-chatgpt-6-lunagpt-6.2-solgpt-6.2-astraPlanned support for:gpt-4.1-nanogpt-6-astragpt-6.1-solgpt-6.1-terra |
 
 ## What are the limitations?
 

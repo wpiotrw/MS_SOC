@@ -14,11 +14,11 @@ recommendation_types:
 - Certification
 uhfHeaderId: azure-ai-foundry
 ms.suite: office
-author: haileytap
+author: gmndrg
 learn_banner_products:
 - azure
 manager: mcleans
-ms.author: haileytapia
+ms.author: gimondra
 ms.collection: ce-skilling-ai-copilot
 ms.update-cycle: 90-days
 description: Learn how to configure Foundry IQ (Azure AI Search) indexers for ingesting Access Control Lists (ACLs) from SharePoint in Microsoft 365 files.

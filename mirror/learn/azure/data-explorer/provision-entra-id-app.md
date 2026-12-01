@@ -9,8 +9,8 @@ feedback_product_url: https://feedback.azure.com/d365community/forum/a952add5-eb
 feedback_help_link_url: https://learn.microsoft.com/answers/topics/azure-data-explorer.html
 feedback_help_link_type: get-help-at-qna
 recommendations: true
-author: spelluru
-ms.author: spelluru
+author: vplauzon
+ms.author: vilauzon
 ms.service: azure-data-explorer
 services: data-explorer
 description: Learn how to create a Microsoft Entra application in Azure Data Explorer.
@@ -34,11 +34,11 @@ source_path: data-explorer/provision-entra-id-app.md
 cmProducts:
 - https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57eae307-c3a1-4cac-b645-1a899934bac8
 - https://authoring-docs-microsoft.poolparty.biz/devrel/26e1a60c-4ce1-41de-b2d1-e5f3b7e68e6e
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1433a524-c01f-4b87-beab-670c040dea4f
+- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
 spProducts:
 - https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ee561821-1ac7-45a8-9409-6ba5eb7a5b97
 - https://authoring-docs-microsoft.poolparty.biz/devrel/ad3bd485-5ca9-4865-afde-baec02586899
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/312f1f05-a431-4193-8a4d-e6245d5966de
+- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
 platformId: d5265097-ff98-5849-59b1-8efe859fdc89
 ---
 

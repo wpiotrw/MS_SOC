@@ -22,7 +22,7 @@ services: container-apps
 author: craigshoemaker
 ms.service: azure-container-apps
 ms.topic: how-to
-ms.date: 2026-09-04T00:00:00.0000000Z
+ms.date: 2026-11-11T00:00:00.0000000Z
 ms.author: cshoe
 ms.custom:
 - devx-track-azurecli
@@ -139,6 +139,9 @@ Note
 Avoid specifying the value of a secret directly in a production environment. Instead, use a reference to a secret stored in Azure Key Vault, as described in the Store secret value in Container Apps section.
 
 ### Store secret value in Container Apps
+
+> 
+> The maximum allowed size of a secret value stored is 1 MiB.
 
 The following is used when you define secrets through the portal, or via different command line options.
 

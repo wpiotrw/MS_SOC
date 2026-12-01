@@ -7,10 +7,12 @@ feedback_system: None
 uhfHeaderId: MSDocsHeader-Purview
 f1.keywords:
 - CSH
-ms.author: kreagle
+ms.author: joibarr
 author: k-reagle
 manager: laurawi
-ms.date: 2026-08-04T00:00:00.0000000Z
+ms.date: 2026-11-30T00:00:00.0000000Z
+ai-usage: ai-assisted
+ms.custom: msecd-doc-authoring-1032
 audience: Admin
 search.appverid: MET150
 ms.topic: reference
@@ -757,6 +759,10 @@ For more information on sensitivity labels, see [Learn about sensitivity labels]
 ## Oversharing dialog for Outlook for Microsoft 365
 
 The oversharing dialog is available in DLP for Outlook desktop for E5 users. When enabled in a DLP rule, this feature displays popups for warning, override, or block actions to end users who are sharing labeled or sensitive emails in Outlook desktop.
+
+Note
+
+**Custom compliance URL**: To show a rule-specific "Learn more" link in the oversharing dialog, set **NotifyPolicyTipUrl** on the DLP rule. Also set **NotifyPolicyTipDisplayOption** to **Dialog**. Without **Dialog**, users see the organization-wide URL from `Set-PolicyConfig -ComplianceUrl`.
 
 For information about legacy AIP Add-in, see [admin guide for the AIP client](/en-us/azure/information-protection/rms-client/clientv2-admin-guide-customizations#implement-pop-up-messages-in-outlook-that-warn-justify-or-block-emails-being-sent).
 

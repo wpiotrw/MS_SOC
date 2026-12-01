@@ -10,8 +10,8 @@ feedback_help_link_url: https://community.fabric.microsoft.com/datafactory
 feedback_help_link_type: ask-the-community
 feedback_product_url: https://ideas.fabric.microsoft.com/?forum=ea587140-44f9-ed11-8849-000d3a4ef41d
 ms.service: fabric
-author: whhender
-ms.author: whhender
+author: conxu-ms
+ms.author: conxu
 ms.subservice: data-factory
 search.app:
 - fabric-datafactory-docs
@@ -35,12 +35,12 @@ monikers: []
 item_type: Content
 source_path: docs/data-factory/kql-activity.md
 cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/26e1a60c-4ce1-41de-b2d1-e5f3b7e68e6e
 - https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/e7cd09c2-9e9a-4f0d-b160-c15783f45b1f
+- https://authoring-docs-microsoft.poolparty.biz/devrel/26e1a60c-4ce1-41de-b2d1-e5f3b7e68e6e
 - https://authoring-docs-microsoft.poolparty.biz/devrel/655f39c4-21c5-49d3-8367-a1f9c1a0b930
 spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ad3bd485-5ca9-4865-afde-baec02586899
 - https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1d337399-0ca4-4b4c-acef-8df37820e018
+- https://authoring-docs-microsoft.poolparty.biz/devrel/ad3bd485-5ca9-4865-afde-baec02586899
 - https://authoring-docs-microsoft.poolparty.biz/devrel/d30b39f7-a405-488d-84ef-d6d5296ad372
 platformId: fa166f67-2e70-f0ef-e19a-11f396ae614f
 ---

@@ -12,8 +12,8 @@ breadcrumb_path: /kusto/breadcrumb/toc.json
 uhfHeaderId: MSDocsHeader-Kusto
 feedback_system: Standard
 recommendations: true
-author: spelluru
-ms.author: spelluru
+author: oronkaiser-MSFT-nonEMU
+ms.author: oronkaiser
 ms.service: kusto
 services: kusto
 description: Run a GQL query against a Microsoft Fabric graph and process the returned table with Kusto Query Language operators.

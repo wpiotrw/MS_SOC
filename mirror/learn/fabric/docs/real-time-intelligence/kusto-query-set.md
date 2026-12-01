@@ -10,8 +10,8 @@ feedback_help_link_url: https://community.fabric.microsoft.com/t5/Real-Time-Inte
 feedback_help_link_type: ask-the-community
 feedback_product_url: https://ideas.fabric.microsoft.com/?forum=f2a1a698-503e-ed11-bba2-000d3a8b12b6&category=f4e6a6b3-6748-ed11-bba3-000d3a8b12b6
 ms.service: fabric
-author: spelluru
-ms.author: spelluru
+author: oronkaiser-MSFT-nonEMU
+ms.author: oronkaiser
 ms.subservice: rti-kql-query
 search.app:
 - fabric-realtimeanalytics-docs

@@ -14,7 +14,7 @@ recommendation_types:
 - Certification
 uhfHeaderId: azure
 ms.suite: office
-author: timiadebisi-ml
+author: Timileyin5
 learn_banner_products:
 - azure-virtual-machines
 manager: rayoflores

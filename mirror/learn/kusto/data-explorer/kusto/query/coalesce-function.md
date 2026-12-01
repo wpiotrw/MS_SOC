@@ -14,8 +14,8 @@ breadcrumb_path: /kusto/breadcrumb/toc.json
 uhfHeaderId: MSDocsHeader-Kusto
 feedback_system: Standard
 recommendations: true
-author: spelluru
-ms.author: spelluru
+author: oronkaiser-MSFT-nonEMU
+ms.author: oronkaiser
 ms.service: kusto
 services: kusto
 description: Learn how to use the coalesce() function to evaluate a list of expressions to return the first non-null expression.
@@ -47,11 +47,11 @@ source_path: data-explorer/kusto/query/coalesce-function.md
 cmProducts:
 - https://authoring-docs-microsoft.poolparty.biz/devrel/8b896464-3b7d-4e1f-84b0-9bb45aeb5f64
 - https://authoring-docs-microsoft.poolparty.biz/devrel/26e1a60c-4ce1-41de-b2d1-e5f3b7e68e6e
-- https://authoring-docs-microsoft.poolparty.biz/devrel/540ac133-a371-4dbb-8f94-28d6cc77a70b
+- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/e7cd09c2-9e9a-4f0d-b160-c15783f45b1f
 spProducts:
 - https://authoring-docs-microsoft.poolparty.biz/devrel/b1d2d671-9549-46e8-918c-24349120dbf5
 - https://authoring-docs-microsoft.poolparty.biz/devrel/ad3bd485-5ca9-4865-afde-baec02586899
-- https://authoring-docs-microsoft.poolparty.biz/devrel/60bfc045-f127-4841-9d00-ea35495a5800
+- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1d337399-0ca4-4b4c-acef-8df37820e018
 platformId: 08958235-5662-79de-0143-a8bd6d938f18
 ---
 

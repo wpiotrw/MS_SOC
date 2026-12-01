@@ -10,8 +10,8 @@ feedback_help_link_url: https://community.fabric.microsoft.com/powerbi
 feedback_help_link_type: ask-the-community
 feedback_product_url: https://ideas.fabric.microsoft.com/
 ms.service: fabric
-author: whhender
-ms.author: whhender
+author: MichaelaIsaacs
+ms.author: misaacs
 ms.subservice: mirroring
 description: Learn about mirrored databases in Microsoft Fabric.
 ms.reviewer: sbahadur, maprycem, tinglee

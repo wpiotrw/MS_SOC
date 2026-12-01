@@ -14,11 +14,11 @@ recommendation_types:
 - Certification
 uhfHeaderId: azure
 ms.suite: office
-author: austinmccollum
+author: corrinnems
 learn_banner_products:
 - azure
 manager: tedhudek
-ms.author: austinmc
+ms.author: comartin
 ms.service: azure-monitor
 description: Reference for IntuneDevices table in Azure Monitor Logs.
 ms.topic: generated-reference

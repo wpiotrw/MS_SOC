@@ -14,8 +14,8 @@ breadcrumb_path: /kusto/breadcrumb/toc.json
 uhfHeaderId: MSDocsHeader-Kusto
 feedback_system: Standard
 recommendations: true
-author: spelluru
-ms.author: spelluru
+author: oronkaiser-MSFT-nonEMU
+ms.author: oronkaiser
 ms.service: kusto
 services: kusto
 description: Learn how to use Kusto Query Language (KQL) to explore data, discover patterns, identify anomalies, and create statistical models.

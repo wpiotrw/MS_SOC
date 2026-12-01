@@ -15,7 +15,7 @@ ms.service: windows
 ms.topic: hub-page
 author: WindowsCommunications
 ms.author: direek
-ms.date: 2026-11-25T00:00:00.0000000Z
+ms.date: 2026-11-30T00:00:00.0000000Z
 ms.localizationpriority: medium
 locale: en-us
 document_id: 3105e4c0-7e83-7f42-7f1a-e0504b23afc9
@@ -81,9 +81,9 @@ Overview
 
 ### Message center
 
+- [Maintenance windows for cloud-managed systems](https://techcommunity.microsoft.com/blog/windows-itpro-blog/maintenance-windows-for-cloud-managed-systems/4508203)
 - [Configure security key sign-in experience for display-based NFC readers](/en-us/windows/configuration/custom-logon/?tabs=GPO#configure-the-nfc-tap-location-indicator-on-the-lock-screen)
 - [Out-of-band hotpatch update addresses stop error 0x139 on Windows Server 2025](https://support.microsoft.com/help/5138318)
-- [Windows Server 2028 is now available in public preview](https://techcommunity.microsoft.com/blog/windowsservernewsandbestpractices/windows-server-2028-a-trusted-foundation-for-an-evolving-enterprise/4574112)
 - [See more](/en-us/windows/release-information/windows-message-center)
 
 ### Windows 11, version 26H2

@@ -10,8 +10,8 @@ feedback_help_link_url: https://community.fabric.microsoft.com/datafactory
 feedback_help_link_type: ask-the-community
 feedback_product_url: https://ideas.fabric.microsoft.com/?forum=ea587140-44f9-ed11-8849-000d3a4ef41d
 ms.service: fabric
-author: whhender
-ms.author: whhender
+author: conxu-ms
+ms.author: conxu
 ms.subservice: data-factory
 search.app:
 - fabric-datafactory-docs

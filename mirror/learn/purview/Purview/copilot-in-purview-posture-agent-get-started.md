@@ -41,11 +41,9 @@ source_path: Purview/copilot-in-purview-posture-agent-get-started.md
 cmProducts:
 - https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
 - https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/03921bea-3752-4ddc-98c2-5aa70db91565
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
 spProducts:
 - https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
 - https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/09911d3e-3eb9-4c8d-ab86-ce80d8d36bbd
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
 platformId: 51d08a71-a569-560a-f61e-6e623fd724aa
 ---
 
@@ -88,6 +86,10 @@ We recommend that you deploy the agent using an *agent identity*. The account us
 If you enable and deploy the agent with your organizational user account, see Permissions for deploying the Posture Agent.
 
 There are different permissions and roles needed to perform different functions with the agent. For more information, see [Permissions in the Microsoft Purview portal](purview-permissions), and [Roles and role groups in the Microsoft Purview portals](/en-us/microsoft-365/security/office-365-security/permissions-in-the-security-and-compliance-center).
+
+Note
+
+While in use, the Microsoft Purview Data Security Posture Agent may create investigations in Data Security Investigations or cases in eDiscovery which are hidden from view.
 
 #### Permissions for deploying the Posture Agent
 
