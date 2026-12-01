@@ -26652,6 +26652,25 @@ popoludniowym?" Porownanie zakladek nawigacji z TABS w `changes_app.html`: brako
 `#indev`, `#kql`, `#portal`. Test 30 XI: 88 KQL, 15 Portal, 3 In development. Poza diff zostaja: Overview i Today (zbiorcze),
 Sources (stan linkow - szum), Products, About.
 
+**§5ig (1 XII 2026)** — DETECTIONS.AI NAPRAWDE DZIALA + OSOBNE ZADANIE "ANALIZY PO PORANNYM". Piotr: "jak oceniasz
+wykorzystanie detections ai? ma realny wplyw?" -> ocena: na 1 XII wplyw prawie zerowy - detectionsai.json mial tylko reczne
+wypelnienie z 30 XI, a poranna rutyna od 26 XI publikowala brief i konczyla bez STEP -1b/-1c/-1d i 5a (ostatnie
+`content: threat notes` 25 XI, `graph radar notes` 25 XI), bez slowa w odpowiedzi ani w gate. Piotr: "tak zaczynaj".
+(1) Nowe zadanie zaplanowane "MS SOC BRIEF - analizy po porannym" (trig_013eFS2K3yUXEQHL2A98dKqy, 09:40 Warszawa, Opus,
+konektory m.in. Detections_AI, Microsoft_Learn, KQL_Search, github; tryb auto) wg `routines/po-porannym.md`: krok 1
+detections.ai (`routines/detectionsai.md`, do 25 wywolan MCP), 2 notatki Threat Research (STEP -1b), 3 Graph radar
+(STEP -1c), 4 MC "use it" (STEP -1d); kazdy krok osobno commituje, porazka jednego nie zatrzymuje nastepnego; odpowiedz
+OK / NOTHING TO DO / FAILED na krok. `poranny-B-publish.md` pkt 7: rano tych krokow sie NIE robi. (2) `detectionsai.md`:
+krok 5 (cves) najpierw CVE z zakladki MSRC (msrc.json: exploited, disclosed, Critical "our", nowe zdarzenia), krok 8
+werdykt leadu `verdict: {on, kind covered|noted|open, text, story?}` (bez linkow), krok 9 `coverage` {stories, withQueries,
+cves, cvesWithQueries}. (3) `tools/detectionsai_check.py`: przyjmuje verdict i coverage, WARN gdy `read` starszy niz 36 h,
+wypisuje linie coverage. (4) SKRYPT 17: w Hunting › New on detections.ai znacznik `.s5ig-stale` "not refreshed for N days"
+gdy lista > 36 h; w Leads from detections.ai linia werdyktu (covered -> przycisk do historii przez __socOpenThreat).
+(5) Odswiezenie 1 XII recznie (ostatni raz): daily 2 (ARTEX IOC, Copilot + etykiety), CVE-2026-124194 (Outlook, exploited)
+- 3 zapytania KQL; dla pozostalych 80 Critical/exploited CVE z dwoch wydan detections.ai nie ma nic; werdykty: BrokerSiphon
+open (brak publicznego zrodla; The Gentlemen = Storm-2697), M365 session theft noted (Reco, 18 XI); coverage 4/10 historii,
+1/81 CVE. Wpis What's new 5ig. Test: kopia strony (Hunting z kql/, karta MSRC Hunting · 3, wymuszony stary `read`), 0 bledow JS.
+
 **§5if (30 XI 2026)** — ZAKLADKA MSRC. Piotr: "a moze zrobmy tez oddzielna zakladke w pionowym menu na samo msrc? I tam tez
 bedziemy przenoszeni z innych zakladek?" + "tak zaczynaj i pamietaj o whats new". (1) `tools/collect_msrc.py` - publiczne API MSRC
 Security Update Guide (`api.msrc.microsoft.com/sug/v2.0`, bez kluczy), wydanie biezace i poprzednie (`releaseNumber eq 'YYYY-Mon'`,
@@ -40847,6 +40866,8 @@ odtad CZTERNASCIE (4-17).**
     var box = el("details", "s5el-box s5ic-box"); box.id = "s5ic-box"; box.open = true;
     var sm = el("summary"); sm.appendChild(el("span", "s5el-bt", "New on detections.ai"));
     sm.appendChild(el("span", "s5el-bs", L.length + " new Azure and Microsoft 365 queries · " + inc + " incidents with queries there · read " + dmy(String(DA.read || "").slice(0, 10))));
+    var age = (Date.now() - new Date(String(DA.read || "").replace(/Z$/, ":00Z")).getTime()) / 36e5;   /* §5ig: say it when the list is old */
+    if (age > 36) sm.appendChild(el("span", "s5ig-stale", "not refreshed for " + Math.round(age / 24) + " day" + (Math.round(age / 24) === 1 ? "" : "s")));
     box.appendChild(sm);
     box.appendChild(el("p", "s5el-note", "Queries that detection engineers published on detections.ai for Entra ID, Microsoft 365, Defender and Sentinel. Each title opens the query on detections.ai: its description is public and the KQL shows after signing in. This portal links to them and does not copy the queries; credit goes to the authors named. Incident queries are in each Threat Research card, KQL › detections.ai."));
     var list = el("div", "s5ic-list"); L.forEach(function (q) { list.appendChild(row(q)); }); box.appendChild(list);
@@ -40889,6 +40910,9 @@ odtad CZTERNASCIE (4-17).**
     L.forEach(function (x) { var r = el("div", "s5ic-row"); r.appendChild(el("span", "s5ic-t s5id-lt", x.title));
       r.appendChild(el("p", "s5ic-d", x.summary || ""));
       r.appendChild(el("p", "s5el-mut s5ic-m", ["reported on detections.ai " + dmy(x.created), x.source || "", (x.keywords || []).length ? "search: " + x.keywords.join(", ") : ""].filter(Boolean).join(" · ")));
+      if (x.verdict) { var vd = el("p", "s5ig-vd s5ig-" + (x.verdict.kind || "open")); vd.appendChild(el("b", null, x.verdict.kind === "covered" ? "In Threat Research: " : x.verdict.kind === "noted" ? "Analysed: " : "Checked " + dmy(x.verdict.on) + ": "));   /* §5ig: what the morning analysis decided */
+        if (x.verdict.story) { var gb = el("button", "s5ig-go", x.verdict.text || x.verdict.story); gb.type = "button"; gb.addEventListener("click", function () { if (window.__socOpenThreat) window.__socOpenThreat(x.verdict.story); }); vd.appendChild(gb); } else vd.appendChild(document.createTextNode(x.verdict.text || ""));
+        r.appendChild(vd); }
       box.appendChild(r); });
     h.insertBefore(box, inc.nextSibling);
     return true;
@@ -50701,6 +50725,11 @@ details.s5ei-day[data-kf="new"] .s5ei-tile:not(.s5ei-new),details.s5ei-day[data-
 .s5bi-skr li.s5bi-relhit.s5bi-rel-rm.on,.s5bi-skr li.s5bi-relhit.s5bi-rel-rm:hover{background:rgba(15,118,110,.24)}
 .s5bi-skr li.s5bi-relpar-rm{box-shadow:inset 4px 0 0 #0f766e}
 .s5bi-rel-rm .s5bi-relb{background:#0f766e}
+/* §5ig: detections.ai - a list older than 36 h says so; what the morning analysis decided about a lead */
+.s5ig-stale{display:inline-block;margin-left:8px;font:700 12px/1.6 var(--sans);border:1px solid #b45309;border-radius:999px;padding:0 9px;background:color-mix(in srgb,#b45309 14%,transparent);color:var(--text)}
+.s5ig-vd{margin:4px 0 0;font-size:13px;color:var(--text)}.s5ig-vd b{font-weight:700}
+.s5ig-covered{border-left:3px solid #15803d;padding-left:8px}.s5ig-noted{border-left:3px solid #1d4ed8;padding-left:8px}.s5ig-open{border-left:3px solid #b45309;padding-left:8px}
+button.s5ig-go{all:unset;cursor:pointer;color:var(--accent,#1d4ed8);text-decoration:underline;text-underline-offset:3px}
 /* §5if: MSRC tab - severity pills, exploited / disclosed flags, CVE numbers as buttons across the portal */
 .s5if-sev,.s5if-pill{display:inline-block;font:700 12px/1.6 var(--sans);border:1px solid var(--border);border-radius:999px;padding:0 9px;margin-right:6px;color:var(--text);white-space:nowrap}
 .s5if-sev.s5if-critical{background:color-mix(in srgb,#b91c1c 16%,transparent);border-color:#b91c1c}

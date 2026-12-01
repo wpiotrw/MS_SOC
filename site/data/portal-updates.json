@@ -2,6 +2,14 @@
  "about": "What changed in the Guardzilla portal itself - written for its readers, newest first. CLAUDE.md 5hz: every change of the portal that a reader can see adds one entry here (id = the section, date = the day it went live).",
  "updates": [
   {
+   "id": "5ig",
+   "date": "2026-12-01",
+   "type": "updated",
+   "title": "detections.ai: refreshed every morning, hunting for MSRC CVEs",
+   "text": "detections.ai is now read by its own morning analysis, so the hunting links no longer go stale: a list older than 36 hours says so. The CVE cards of the MSRC tab ask detections.ai for queries first for the exploited and Critical CVEs (today: the exploited Outlook CVE-2026-124194 has three). Each lead shows what was decided: already in Threat Research, analysed, or still without a public source.",
+   "open": "msrc"
+  },
+  {
    "id": "5if",
    "date": "2026-11-30",
    "type": "new",

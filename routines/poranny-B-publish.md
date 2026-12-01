@@ -61,15 +61,15 @@ source is usable. The push goes straight to `main`, which is what Azure Static W
 
    When class B items come back `BRAK`, you **publish** and you **say so in the FIRST paragraph of the reply**: which items, why, and the name of the scheduled task that built the artifact (`Microsoft SOC Brief <today>`). Silence there is the same failure as silence on a `BRAK`.
 6. Move the previous version to `site/history/YYYY-MM-DD-poranny.html`, then `git pull --rebase origin main`, commit **`site/index.html`, `site/data/<today>.json`, `site/data/changelog.json` and `site/data/changelog.prev.json` together**, push, and prove `BEFORE != AFTER`.
-7. **Then do STEP -1b (Threat Research notes), STEP -1c (Graph radar community examples) and STEP -1d (MC "use it" notes), and only after them end the run.** Reply with: the page URL, the artifact URL, the pill figures, **and below that the full `CLAUDE.md` §0 checklist — 96 items (0-33, 35-61, 63-77, 79-98) as `OK` / `BRAK <reason>`** (STEP 4 point 6), plus one line saying how many ledger entries today added and how many days of the 14-day window carried a run — and **name every day that carried none, and every day that carried runs but no `morning` one, with what the page was serving then** (§0g, gate item 98; it never blocks). You are the run whose absence is invisible: on 16 Sep 2026 everything else ran and this mirror did not, so `site/index.html` served 14 September content for three days. On the mirror path, report items NOT marked **[L]** in the spec map as inherited from the artifact, with the gate result as the evidence — never as unchecked.
+7. **STEP -1b, -1c, -1d and detections.ai (point 5a) are NOT done in this run since 1 XII 2026** (`CLAUDE.md` §5ig): the scheduled task "MS SOC BRIEF - analizy po porannym" (`routines/po-porannym.md`, 09:40 Warsaw) does them. They stay described below because that task reads them from here. **End the run after point 6.** Reply with: the page URL, the artifact URL, the pill figures, **and below that the full `CLAUDE.md` §0 checklist — 96 items (0-33, 35-61, 63-77, 79-98) as `OK` / `BRAK <reason>`** (STEP 4 point 6), plus one line saying how many ledger entries today added and how many days of the 14-day window carried a run — and **name every day that carried none, and every day that carried runs but no `morning` one, with what the page was serving then** (§0g, gate item 98; it never blocks). You are the run whose absence is invisible: on 16 Sep 2026 everything else ran and this mirror did not, so `site/index.html` served 14 September content for three days. On the mirror path, report items NOT marked **[L]** in the spec map as inherited from the artifact, with the gate result as the evidence — never as unchecked.
 
 **The fallback opens ONLY** when today's artifact does not exist, its `briefDate` is not today, or **`mirror_artifact.py` (step 3)** returned exit code 1. **Exit code 1 from the §0b gate (step 4) does NOT open the fallback** — it means today's artifact has a gap, and building your own page hides that gap instead of showing it. Then you do not publish, and you report. In the fallback you build the page yourself per STEP 0-4 below, and `CLAUDE.md` §0 and §0a-§5aj are binding in full — including the spec map below, where in the fallback EVERY row applies, not only the **[L]** ones — **and you say in the reply that the mirror failed and why**. Falling back to building your own page in silence is what made the two pages drift apart.
 
 # STEP -1b — THREAT RESEARCH NOTES (`CLAUDE.md` §5el-b is binding) — AFTER THE PAGE IS PUBLISHED
 
 The owner, 19 Oct 2026: new incidents on the Threat Research tab get an analysis every morning — what happened, when,
-why, what the attacker did, what to do — without waiting for a person. This step runs on BOTH paths (mirror and
-fallback), **after** the brief is on `origin/main`. **It never blocks or delays the brief**: if anything here fails,
+why, what the attacker did, what to do — without waiting for a person. Since 1 XII 2026 (§5ig) this step is run by the scheduled task "MS SOC BRIEF - analizy po porannym"
+(`routines/po-porannym.md`), not by the morning routine. It reads the files the brief left on `origin/main`. **It never blocks or delays the brief**: if anything here fails,
 say so in the reply and stop the step; the page stays published.
 
 1. `git pull --rebase origin main`, then `python3 tools/threat_todo.py todo` (defaults: `--days 3 --backlog 30
@@ -146,8 +146,8 @@ say so in the reply and stop the step; the page stays published.
    `git commit -m "content: threat notes <YYYY-MM-DD>"`, push the same way as the brief, and prove it on `origin/main`
    (`BEFORE != AFTER`). The notes reach the page with the next `fpa-tenant.yml` run (every 3 hours), which rebuilds
    `site/data/threats.json`; you do not run `tools/threats.py` yourself.
-5a. **detections.ai links (`CLAUDE.md` §5ic)** — after point 5, follow `routines/detectionsai.md` (only when the
-   `Detections_AI` MCP tools are in this session; links and metadata only, never the query text).
+5a. **detections.ai links (`CLAUDE.md` §5ic)** — since 1 XII 2026 (§5ig) the FIRST step of `routines/po-porannym.md`, run
+   before these notes; nothing to do here.
 6. In the reply, one block "Threat Research": each note as `<new|update|enrich|backlog> <id> — <title>` with its first
    source link, the number of `apps` (with app IDs) and of `kqlPublished` entries it carries, how many `todo` stories
    were left for tomorrow, any `ownerNotes`, and the commit `BEFORE`/`AFTER`.

@@ -1,8 +1,9 @@
 # detections.ai — KQL links for the portal (CLAUDE.md §5ic)
 
-Run by the MORNING routine, PART B, after the Threat Research notes. Only when this session has the
+Run by the scheduled task "MS SOC BRIEF - analizy po porannym" (`routines/po-porannym.md`, CLAUDE.md §5ig) as its FIRST
+step, before the Threat Research notes (until 1 XII 2026 it ran after them and was skipped with them from 26 XI). Only when this session has the
 `Detections_AI` MCP tools (`search_detections`, `search_hunt_packages`). Without them: write nothing and add the line
-`detections.ai: connector not in this session` to the reply. Budget: at most 15 MCP calls.
+`detections.ai: connector not in this session` to the reply. Budget: at most 25 MCP calls (steps 1-9).
 
 ## The licence rule — binding
 detections.ai is invite-only and its terms for re-publishing are not known. The portal and this PUBLIC repository
@@ -31,14 +32,15 @@ hunt group, `"Community"`, or the group's name.
 ## Check and commit
 `python3 tools/detectionsai_check.py` — exit 1 = do not commit (it refuses query text, wrong links, long descriptions).
 Then `git add site/data/detectionsai.json`, `git commit -m "content: detections.ai links <YYYY-MM-DD>"`, push the same way
-as the brief and prove it on `origin/main`. In the reply, one line: `detections.ai: <n> daily, <m> incidents with links`.
+as the brief and prove it on `origin/main`. In the reply, one line: `detections.ai: <n> daily, <m> incidents with links, <k> CVEs with queries, leads <covered/noted/open>`.
 
-## More (CLAUDE.md §5id) — within the same budget of 15 calls
+## More (CLAUDE.md §5id, §5ig) — within the same budget
 4. **popular** — `search_detections(language="kql", platforms="azure,office_365", created_after=<today−14 days>,
    sort="most_copied", limit=8)`; keep 6, the same item rules as `daily`.
-5. **cves** — the CVE ids of the brief's rows and of `site/data/msrc-cves.json` released in the last 60 days with
-   severity Critical or Important (not Chrome): `search_detections(cve_ids=<up to 150, comma-separated>, limit=25)` in at most
-   two calls; keep `language == "kql"` only; `cves: {CVE: [item…]}` where the item's title or description names that CVE.
+5. **cves** — FIRST the CVEs of the MSRC tab (`site/data/msrc.json`, §5ig): every `exploited == "Yes"` or
+   `disclosed == "Yes"`, then `our == true` with severity Critical, then the CVEs of the newest `events`; THEN the CVE ids
+   of the brief's rows and of `site/data/msrc-cves.json` released in the last 60 days with severity Critical or Important
+   (not Chrome): `search_detections(cve_ids=<up to 150, comma-separated>, limit=25)` in at most three calls; keep `language == "kql"` only; `cves: {CVE: [item…]}` where the item's title or description names that CVE.
 6. **iocs** — for the stories of step 2, up to 20 indicators in one `search_iocs` call (domains, IPs, hashes from
    `site/data/ioc-watch.json`, newest first, at most 4 per story). Per story write
    `{checked, found, reports: [<report titles, at most 3>]}` — titles only, NO links (intel pages need sign-in),
@@ -49,3 +51,14 @@ as the brief and prove it on `origin/main`. In the reply, one line: `detections.
    `{title, created, summary (your own words, ≤ 220 characters, no IOCs), keywords: [2–3 search words], source (the
    publisher the report names, if any), related (a story id when it extends one)}`. No links. A lead is a hint for
    Threat Research, not a finding — never copy it into a story without reading its public source.
+8. **lead verdicts (§5ig)** — every lead gets `verdict: {on: <today>, kind, text, story?}`; a lead already carrying a
+   verdict from an earlier day keeps it unless the situation changed:
+   - `covered` — a story of `site/data/threats.json` now carries the same campaign, tool or actor (grep its title,
+     `match`, articles): `story` = that story id, `text` = the story's title (shortened to ≤ 120 characters);
+   - `noted` — Threat Research has no story, but a public source (the publisher the report names) was found with ONE
+     WebSearch and confirms it: `text` = one sentence of what it adds for a Microsoft 365 / Entra tenant + the publisher;
+   - `open` — neither: `text` = "no public source found yet" or why it is not relevant (then drop it the next day).
+   No links in `verdict` (the guard refuses them). A lead older than 21 days with `covered` or `open` is removed.
+9. **coverage** — set `coverage: {stories: <active stories of threat-notes.json updated in 30 days>, withQueries: <of
+   them, how many have ≥ 1 item in stories>, cves: <CVEs of msrc.json asked>, cvesWithQueries: <CVEs with ≥ 1 item>}`.
+   `python3 tools/detectionsai_check.py` prints it; put that line in the reply.

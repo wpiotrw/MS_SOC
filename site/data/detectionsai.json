@@ -1,7 +1,7 @@
 {
- "about": "Detections (KQL) found on detections.ai for the portal: titles, authors, short descriptions and links only - the query text stays on detections.ai (its licence is not known). Written by the morning/evening routine through the Detections_AI MCP server (routines/detectionsai.md). CLAUDE.md 5ic, 5id: also cves (KQL by CVE id), iocs (how many of an incident's indicators other intel names - report titles only, intel pages need sign-in), leads (reports about Microsoft not yet in Threat Research), popular (most copied).",
- "read": "2026-11-30T21:55Z",
- "by": "seeded by hand from the Detections_AI MCP server (Claude session)",
+ "about": "Detections (KQL) found on detections.ai for the portal: titles, authors, short descriptions and links only - the query text stays on detections.ai (its licence is not known). Written by the scheduled task \"MS SOC BRIEF - analizy po porannym\" (routines/po-porannym.md, 5ig) through the Detections_AI MCP server (routines/detectionsai.md). CLAUDE.md 5ic, 5id: also cves (KQL by CVE id), iocs (how many of an incident's indicators other intel names - report titles only, intel pages need sign-in), leads (reports about Microsoft not yet in Threat Research), popular (most copied).",
+ "read": "2026-12-01T17:40Z",
+ "by": "Claude session 1 XII 2026 (the routine po-porannym takes over from 2 XII)",
  "source": "https://detections.ai",
  "stories": {
   "azure-apim-classic-secrets-2026-11": [
@@ -306,110 +306,42 @@
  },
  "daily": [
   {
+   "id": "01a22e70-63b4-770f-beb2-c45351dae3e0",
+   "title": "Suspicious IP Detected in Critical Logs Source (Malicious AI Agents - ARTEX, CyberStrikeAI)",
+   "author": "",
+   "ws": "Community",
+   "created": "2026-11-30",
+   "copies": 28,
+   "platforms": [
+    "aws",
+    "azure",
+    "gcp",
+    "saas_application",
+    "network_generic"
+   ],
+   "desc": "This rule detects network connections, authentications, and API activities originating from IP addresses matching threat intelligence indicators (IOCs)…",
+   "url": "https://detections.ai/detections/01a22e70-63b4-770f-beb2-c45351dae3e0"
+  },
+  {
    "id": "01a22c17-765f-761b-ac7c-2c49696ca902",
    "title": "Copilot - User accesses far more sensitivity-labelled files through Copilot than their own baseline",
    "author": "Syed Ishrar Ali",
    "ws": "Community",
    "created": "2026-11-30",
-   "copies": 5,
+   "copies": 11,
    "platforms": [
     "azure",
     "office_365"
    ],
    "desc": "Identifies users whose Microsoft 365 Copilot interactions read far more sensitivity-labelled files in a day than their own 14-day baseline.",
    "url": "https://detections.ai/detections/01a22c17-765f-761b-ac7c-2c49696ca902"
-  },
-  {
-   "id": "01a21c4b-7925-72aa-b3c6-f27b0edcc876",
-   "title": "Entra ID Service Principal Credential Spraying / Brute Force from Single IP",
-   "author": "",
-   "ws": "Community",
-   "created": "2026-11-27",
-   "copies": 10,
-   "platforms": [
-    "office_365",
-    "azure"
-   ],
-   "desc": "Detects a single source IP failing to authenticate as one or more Entra ID service principals with an invalid client secret or assertion.",
-   "url": "https://detections.ai/detections/01a21c4b-7925-72aa-b3c6-f27b0edcc876"
-  },
-  {
-   "id": "01a21a9d-3ccb-77fa-93ab-0c329e191cfa",
-   "title": "Sentinel - Rapid Sharepoint downloads after Sign-in",
-   "author": "Dylan Evans",
-   "ws": "Community",
-   "created": "2026-11-27",
-   "copies": 7,
-   "platforms": [
-    "office_365"
-   ],
-   "desc": "Detects bulk SharePoint downloads shortly after a sign-in from an unregistered device.",
-   "url": "https://detections.ai/detections/01a21a9d-3ccb-77fa-93ab-0c329e191cfa"
-  },
-  {
-   "id": "01a21a9e-4bf4-754d-8cf8-b53f6437dd23",
-   "title": "Unusual User Activity from an Unusual Location",
-   "author": "Dylan Evans",
-   "ws": "Community",
-   "created": "2026-11-27",
-   "copies": 7,
-   "platforms": [
-    "azure",
-    "office_365",
-    "windows"
-   ],
-   "desc": "Identifies activity from locations not previously observed for a user, using Entra ID behavior analytics and sign-in logs.",
-   "url": "https://detections.ai/detections/01a21a9e-4bf4-754d-8cf8-b53f6437dd23"
-  },
-  {
-   "id": "01a21a9c-febf-769d-9821-8cc02e0b3446",
-   "title": "Detecting Scattered Spider Clicks",
-   "author": "Dylan Evans",
-   "ws": "Community",
-   "created": "2026-11-27",
-   "copies": 11,
-   "platforms": [
-    "windows",
-    "office_365"
-   ],
-   "desc": "Detects connections, email, URL clicks and Teams messages involving domain patterns commonly used by Scattered Spider.",
-   "url": "https://detections.ai/detections/01a21a9c-febf-769d-9821-8cc02e0b3446"
-  },
-  {
-   "id": "01a21a9c-65ea-74df-8f0b-04aa782a9b8d",
-   "title": "Hunting - Email Actions Threat Hunting",
-   "author": "Dylan Evans",
-   "ws": "Community",
-   "created": "2026-11-27",
-   "copies": 9,
-   "platforms": [
-    "windows",
-    "office_365"
-   ],
-   "desc": "Tracks a suspect email by subject through delivery, post-delivery actions, URL clicks, file drops and execution.",
-   "url": "https://detections.ai/detections/01a21a9c-65ea-74df-8f0b-04aa782a9b8d"
-  },
-  {
-   "id": "01a21a9c-cdd9-7556-a033-170c501e7174",
-   "title": "Suspicious AI activity related to PromptLock Ransomware Activity",
-   "author": "Dylan Evans",
-   "ws": "Community",
-   "created": "2026-11-27",
-   "copies": 7,
-   "platforms": [
-    "windows",
-    "azure",
-    "network_generic"
-   ],
-   "desc": "Detects connections to the Ollama service and related process executions linked to PromptLock ransomware.",
-   "url": "https://detections.ai/detections/01a21a9c-cdd9-7556-a033-170c501e7174"
   }
  ],
  "counts": {
   "stories": 9,
   "storyDetections": 21,
-  "daily": 7,
-  "cves": 1,
+  "daily": 2,
+  "cves": 2,
   "iocStories": 7,
   "leads": 2,
   "popular": 6
@@ -497,6 +429,45 @@
   }
  ],
  "cves": {
+  "CVE-2026-124194": [
+   {
+    "id": "01a232aa-a9a0-73fb-8c99-f02f21eb7ccd",
+    "title": "Outbound TCP 445 to Public IP from Outlook or Kernel Process",
+    "author": "Göksel Atakan",
+    "ws": "Community",
+    "created": "2026-12-01",
+    "copies": 0,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Hunts outbound TCP 445 (SMB) connections to public IP addresses from Outlook, the path a crafted message file uses to leak the user's NTLMv2 hash.",
+    "url": "https://detections.ai/detections/01a232aa-a9a0-73fb-8c99-f02f21eb7ccd"
+   },
+   {
+    "id": "01a1c9c7-c1b2-74d7-a902-4c26ecacb7fd",
+    "title": "Outlook NTLM leak: OUTLOOK.EXE outbound SMB to public IP (CVE-2026-124194)",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-11-11",
+    "copies": 115,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Detects OUTLOOK.EXE connecting to public IP addresses over SMB (445/139), which Outlook does not normally do.",
+    "url": "https://detections.ai/detections/01a1c9c7-c1b2-74d7-a902-4c26ecacb7fd"
+   },
+   {
+    "id": "01a1c8d3-7080-732a-b33b-5d3b5cd35ae2",
+    "title": "High Fidelity Outlook Zero-Day Detection",
+    "author": "Steven Lim",
+    "ws": "SlimKQL 2026",
+    "created": "2026-11-11",
+    "copies": 642,
+    "platforms": [],
+    "desc": "KQL query by Steven Lim for the Outlook zero-day (CVE-2026-124194).",
+    "url": "https://detections.ai/detections/01a1c8d3-7080-732a-b33b-5d3b5cd35ae2"
+   }
+  ],
   "CVE-2026-111497": [
    {
     "id": "01a177fd-14b7-7608-acf8-d8e2e8fac9a6",
@@ -603,7 +574,12 @@
     "Gentlemen ransomware",
     "token broker"
    ],
-   "source": "TENEX.AI (named in the report)"
+   "source": "TENEX.AI (named in the report)",
+   "verdict": {
+    "on": "2026-12-01",
+    "kind": "open",
+    "text": "No public source for BrokerSiphon found yet; The Gentlemen ransomware is tracked by Microsoft as Storm-2697."
+   }
   },
   {
    "title": "M365 Session-Theft Intrusion and Automated Email Hiding",
@@ -614,7 +590,18 @@
     "inbox rules",
     "ARTEX"
    ],
-   "related": "artex-agentic-secret-abuse-2026-11"
+   "related": "artex-agentic-secret-abuse-2026-11",
+   "verdict": {
+    "on": "2026-12-01",
+    "kind": "noted",
+    "text": "Reco, 18 Nov 2026: eight Microsoft 365 accounts taken over with stolen sessions; an inbox rule with a 1-3 character name and no conditions appeared 48 s after sign-in."
+   }
   }
- ]
+ ],
+ "coverage": {
+  "stories": 10,
+  "withQueries": 4,
+  "cves": 81,
+  "cvesWithQueries": 1
+ }
 }

@@ -20,7 +20,9 @@ def main():
     items = list(d.get("daily", [])) + list(d.get("popular", [])) + [x for v in (d.get("stories") or {}).values() for x in v] + [x for v in (d.get("cves") or {}).values() for x in v]
     # 5id: leads and iocs carry no link at all (intel pages need sign-in) and no query text
     for ld in d.get("leads", []):
-        if set(ld) - {"title", "created", "summary", "keywords", "source", "related"}: bad.append("lead %s: fields not allowed" % ld.get("title"))
+        if set(ld) - {"title", "created", "summary", "keywords", "source", "related", "verdict"}: bad.append("lead %s: fields not allowed" % ld.get("title"))
+        vd = ld.get("verdict")   # 5ig: what the morning analysis decided about the lead
+        if vd is not None and (set(vd) - {"on", "kind", "text", "story"} or vd.get("kind") not in ("covered", "noted", "open") or len(str(vd.get("text") or "")) > 240): bad.append("lead %s: verdict not {on, kind covered|noted|open, text <= 240, story}" % ld.get("title"))
         if "http" in json.dumps(ld) or KQL.search(json.dumps(ld)): bad.append("lead %s: a link or query text" % ld.get("title"))
         if len(ld.get("summary", "")) > 220: bad.append("lead %s: summary over 220 characters" % ld.get("title"))
     for k, v in (d.get("iocs") or {}).items():
@@ -34,7 +36,17 @@ def main():
             if "untrusted_data" in v: bad.append("%s: %s keeps <untrusted_data> markers" % (it.get("id"), f))
             if KQL.search(v): bad.append("%s: %s looks like query text" % (it.get("id"), f))
         if len(str(it.get("desc") or "")) > 160: bad.append("%s: desc over 160 characters" % it.get("id"))
+    cv = d.get("coverage") or {}
+    if set(cv) - {"stories", "withQueries", "cves", "cvesWithQueries"}: bad.append("coverage: fields not allowed")
     for b in bad: print("FAIL", b)
+    # 5ig: an old list is not an error here (the routine may be about to refresh it) but it is said out loud
+    try:
+        import datetime as dt
+        age = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(str(d.get("read")).replace("Z", "+00:00"))).total_seconds() / 3600
+        if age > 36: print("WARN read %s is %.0f h old - the morning analysis did not refresh detections.ai" % (d.get("read"), age))
+    except Exception:
+        print("WARN read missing or not a time:", d.get("read"))
+    if cv: print("coverage: %s of %s active stories with queries, %s of %s MSRC CVEs with queries" % (cv.get("withQueries"), cv.get("stories"), cv.get("cvesWithQueries"), cv.get("cves")))
     print("detectionsai_check: %d items, %d problems" % (len(items), len(bad)))
     return 1 if bad else 0
 
