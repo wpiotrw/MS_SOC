@@ -2719,6 +2719,16 @@ details.s5ei-day[data-kf="new"] .s5ei-tile:not(.s5ei-new),details.s5ei-day[data-
 .s5bi-skr li.s5bi-relhit.s5bi-rel-rm.on,.s5bi-skr li.s5bi-relhit.s5bi-rel-rm:hover{background:rgba(15,118,110,.24)}
 .s5bi-skr li.s5bi-relpar-rm{box-shadow:inset 4px 0 0 #0f766e}
 .s5bi-rel-rm .s5bi-relb{background:#0f766e}
+/* §5if: MSRC tab - severity pills, exploited / disclosed flags, CVE numbers as buttons across the portal */
+.s5if-sev,.s5if-pill{display:inline-block;font:700 12px/1.6 var(--sans);border:1px solid var(--border);border-radius:999px;padding:0 9px;margin-right:6px;color:var(--text);white-space:nowrap}
+.s5if-sev.s5if-critical{background:color-mix(in srgb,#b91c1c 16%,transparent);border-color:#b91c1c}
+.s5if-sev.s5if-important{background:color-mix(in srgb,#b45309 16%,transparent);border-color:#b45309}
+.s5if-sev.s5if-moderate{background:color-mix(in srgb,#1d4ed8 12%,transparent);border-color:#1d4ed8}
+.s5if-sev.s5if-low{background:color-mix(in srgb,#64748b 12%,transparent);border-color:#64748b}
+.s5if-pill.s5if-exp{background:#b91c1c;border-color:#b91c1c;color:#fff}
+.s5if-pill.s5if-dis{background:color-mix(in srgb,#7c3aed 16%,transparent);border-color:#7c3aed}
+button.s5if-cve{all:unset;cursor:pointer;color:var(--accent,#1d4ed8);text-decoration:underline dotted;text-underline-offset:3px;font:inherit;white-space:nowrap}
+button.s5if-cve:hover,button.s5if-cve:focus-visible{text-decoration-style:solid;outline:2px solid color-mix(in srgb,var(--accent,#1d4ed8) 40%,transparent);outline-offset:1px;border-radius:3px}
 /* §5hw: M365 Roadmap tab - status pills, change badges, rows like the Message Center list */
 .s5hw-lead{margin:0 0 10px;color:var(--text)}
 .s5hy-note{display:flex;gap:12px;align-items:flex-start;margin:0 0 12px;padding:10px 12px 10px 14px;border:1px solid #93c5fd;border-left:4px solid #1d4ed8;border-radius:0 10px 10px 0;background:rgba(29,78,216,.07)}
@@ -2749,8 +2759,8 @@ details.s5ei-day[data-kf="new"] .s5ei-tile:not(.s5ei-new),details.s5ei-day[data-
 .s5hz-new{background:#15803d}.s5hz-upd{background:#1d4ed8}.s5hz-fix{background:#b45309}
 .s5hz-go{flex:none;border:0;background:transparent;color:var(--accent);font:700 14px/1.4 var(--sans);cursor:pointer;padding:2px 0;white-space:nowrap}
 .s5hz-f{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--border);margin-top:8px;padding-top:12px}
-.s5hz-chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);cursor:pointer}.s5hz-chk input{width:18px;height:18px}
 .s5hz-bs{display:flex;gap:8px;margin-left:auto}
+.s5hz-rt{white-space:normal;text-align:left}
 .s5hz-b1,.s5hz-b2{font:700 14px/1 var(--sans);border-radius:10px;padding:10px 16px;cursor:pointer}
 .s5hz-b1{background:#1d4ed8;color:#fff;border:1px solid #1d4ed8}.s5hz-b2{background:transparent;color:var(--text);border:1px solid var(--border)}
 .s5hz-hint{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
@@ -2765,12 +2775,6 @@ details.s5ei-day[data-kf="new"] .s5ei-tile:not(.s5ei-new),details.s5ei-day[data-
 .s5hz-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
 .s5hz-kt{border:1px solid var(--border);border-radius:10px;padding:8px 12px}.s5hz-kt span{display:block;color:var(--muted);font-size:13px}.s5hz-kt b{font:800 22px/1.2 var(--sans)}
 .s5hz-sw{display:flex;flex-direction:column;gap:8px;align-items:flex-start;margin:0 0 12px}
-.s5hz-tg{position:relative;display:flex;gap:10px;align-items:center;cursor:pointer;font-size:14.5px}
-.s5hz-tg input{position:absolute;opacity:0;width:1px;height:1px}
-.s5hz-tk{flex:none;width:38px;height:22px;border-radius:999px;background:#94a3b8;position:relative;transition:background .15s}
-.s5hz-tk::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
-.s5hz-tg input:checked+.s5hz-tk{background:#1d4ed8}.s5hz-tg input:checked+.s5hz-tk::after{left:19px}
-.s5hz-tg input:focus-visible+.s5hz-tk{outline:2px solid #1d4ed8;outline-offset:2px}
 .s5hz-unread{background:rgba(29,78,216,.06);box-shadow:inset 4px 0 0 #1d4ed8;padding-left:10px}
 .s5hz-nb{margin-left:auto;font:800 11.5px/1.6 var(--sans);border-radius:999px;padding:0 7px;background:#1d4ed8;color:#fff}
 @media (max-width:640px){
@@ -6664,6 +6668,13 @@ html.s5hs-lock{overflow:hidden}
 @media (max-width:760px){.s5hs-card .s5ft-tabs{flex-wrap:nowrap;overflow-x:auto}.s5hs-card .s5ft-tab{white-space:nowrap}}
 /* §5ht: the KQL groups as inner tabs - smaller than the card's tabs, the same grey family, each with its group colour */
 .s5ht-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.s5ic-row{padding:9px 0;border-top:1px solid var(--border)}.s5ic-row:first-of-type{border-top:0}
+.s5ic-t{font-weight:700;font-size:15px;color:var(--accent);text-decoration:none}.s5ic-t:hover{text-decoration:underline}
+.s5ic-d{margin:3px 0 2px;font-size:14px;line-height:1.5;color:var(--text)}.s5ic-m{margin:0;font-size:13px}
+.s5ic-box{margin-top:14px}.s5ic-list{margin-top:6px}.s5ic-sh{margin-top:14px}
+.s5id-cve{margin:10px 0 0;padding:8px 12px;border:1px solid var(--border);border-radius:10px}
+.s5id-ioc{margin:6px 0;padding:8px 12px;border-left:4px solid #64748b;border-radius:0}.s5id-hit{border-left-color:#b45309;background:rgba(180,83,9,.08)}
+.s5id-rep{margin:4px 0 6px 18px;padding:0}.s5id-leads{margin-top:14px}.s5id-lt{color:var(--text)}
 .s5ht-tab{font:600 14px/1.2 var(--sans);color:var(--text);background:var(--surface-3);border:1px solid var(--border);border-radius:999px;padding:6px 14px;cursor:pointer}
 .s5ht-tab:hover{border-color:#64748b}
 .s5ht-tab[aria-selected="true"]{color:#fff;border-color:transparent}
@@ -9523,7 +9534,7 @@ html.s5hs-lock{overflow:hidden}
 
 </script>
 <!--SOC-SHELL part=masthead-->
-<header class="top"><div class="top-inner"><div class="title-row"><h1>Microsoft SOC Brief</h1><p class="dateline"><b>Monday 30 November 2026</b> &middot; published 07:50 Warsaw &middot; 16 &ndash; 30 November 2026 &middot; Piotr Wi&#347;niewski &middot; <a href="/diff/">changes since the last brief</a></p><div class="hdr-tools"><button class="themebtn" type="button" onclick="__socToggleTheme()">Theme</button></div></div><div class="counts"><a class="count crit" href="#deadlines"><b>40</b> deadlines in 60 days<span>&middot; 22 inside 30, 10 due today or tomorrow</span></a><a class="count" href="#graph"><b>982</b> undocumented at Microsoft<span>&middot; 982 permissions, 0 roles</span></a><a class="count" href="#graph"><b>341</b> deployed, not in this tenant<span>&middot; read from the deployment map, not from documentation</span></a><a class="count" href="#elapsed"><b>1</b> passed in the last 7 days<span>&middot; every one keeps its row</span></a><a class="count" href="#horizon"><b>125</b> beyond 60 days<span>&middot; every one of them has a row</span></a><a class="count chg" href="#delta"><b>1</b> changes since 29 Nov<span>&middot; 0 at Microsoft, 1 in this report</span></a><a class="count" href="#chg14"><b>1211</b> changes in 7 days<span>&middot; 7 days with a run, 0 with none</span></a></div><div class="navstack"><div class="navrow daily"><span class="rowlab">Daily</span><nav class="anchors"></nav></div><div class="navrow ref"><span class="rowlab">Reference</span><nav class="anchors"></nav></div></div></div></header>
+<header class="top"><div class="top-inner"><div class="title-row"><h1>Microsoft SOC Brief</h1><p class="dateline"><b>Tuesday 1 December 2026</b> &middot; published 07:50 Warsaw &middot; 17 November &ndash; 1 December 2026 &middot; Piotr Wi&#347;niewski &middot; <a href="/diff/">changes since the last brief</a></p><div class="hdr-tools"><button class="themebtn" type="button" onclick="__socToggleTheme()">Theme</button></div></div><div class="counts"><a class="count crit" href="#deadlines"><b>34</b> deadlines in 60 days<span>&middot; 19 inside 30, 6 due today or tomorrow</span></a><a class="count" href="#graph"><b>982</b> undocumented at Microsoft<span>&middot; 982 permissions, 0 roles</span></a><a class="count" href="#graph"><b>341</b> deployed, not in this tenant<span>&middot; read from the deployment map, not from documentation</span></a><a class="count" href="#elapsed"><b>7</b> passed in the last 7 days<span>&middot; every one keeps its row</span></a><a class="count" href="#horizon"><b>124</b> beyond 60 days<span>&middot; every one of them has a row</span></a><a class="count chg" href="#delta"><b>21</b> changes since 30 Nov<span>&middot; 3 at Microsoft, 18 in this report</span></a><a class="count" href="#chg14"><b>1764</b> changes in 7 days<span>&middot; 7 days with a run, 0 with none</span></a></div><div class="navstack"><div class="navrow daily"><span class="rowlab">Daily</span><nav class="anchors"></nav></div><div class="navrow ref"><span class="rowlab">Reference</span><nav class="anchors"></nav></div></div></div></header>
 <!--SOC-SHELL part=contract-->
 <!-- SHELL CONTRACT v1 — the UI rules for this page live here, with the shell they describe.
      The scheduled runs read this block out of yesterday's artifact and obey it verbatim.
@@ -9724,7 +9735,7 @@ does not duplicate the figures, and silent when the state block is absent.
 Its CSS (`.aggwrap`, `.aggbtn`, `.donut-legend`) is appended at the END of `<style>`, before the
 mobile block, which stays last so it wins on order.
 
-CORRECTED 30 November 2026, morning build: this page carries FIFTEEN `.tabpanel` divs (tab-fpa included), THREE shell
+CORRECTED 1 December 2026, morning build: this page carries FIFTEEN `.tabpanel` divs (tab-fpa included), THREE shell
 behaviour scripts taken from the shell snapshot, and FOURTEEN added scripts (SCRIPT 4 through SCRIPT 17) plus the appended CSS blocks, all cut out of CLAUDE.md
 by extract_code.py in this run and never copied from yesterday's page (CLAUDE.md 0c). A morning page carries SEVEN counter pills and no `pmdelta` section;
 an afternoon pass adds that section first in tab-today and an EIGHTH pill, and a later pass the same day extends that section and never replaces it.
