@@ -1,0 +1,26 @@
+// title: Implementing a Levenshtein Distance Function in KQL
+// date: 2026-12-01
+// product: 
+// tables: 
+// purpose: From the article: Implementing a Levenshtein Distance Function in KQL
+// source: https://detect.fyi/implementing-a-levenshtein-distance-function-in-kql-6d289a706d66?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let TestWords = datatable(Variation:string)
+[
+    "plane",
+    "plans",
+    "plan",
+    "planes",
+    "place",
+    "lanes",
+    "lines",
+    "plate",
+    "planet",
+    "panel",
+    "apple"
+];
+TestWords
+| extend Original = "plane"
+| invoke LevenshteinDistance(ColumnA="Original", ColumnB="Variation")

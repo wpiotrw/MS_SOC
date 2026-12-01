@@ -4411,7 +4411,7 @@
 "firstSeen":"2026-10-09",
 "lastSeen":"2026-12-01",
 "name":"Microsoft Purview | Data Lifecycle Management - Graph API Support for archive mailboxes",
-"status":"Active",
+"status":"No date",
 "members":[
 "MC1469565"
 ],
@@ -4449,26 +4449,6 @@
 "date":"2026-09-09",
 "label":"9 Sep 2026",
 "text":"Posted: Microsoft Purview | Data Lifecycle Management - Graph API Support for archive mailboxes"
-},
-"MC1469565|actionBy":{
-"date":"2026-10-01",
-"label":"1 Oct 2026",
-"text":"Act by this date (Message Center)"
-},
-"MC1469565|beginning in late and expected to complete by early#0":{
-"date":"2026-10-25",
-"label":"late Oct 2026",
-"text":"Beginning in late October 2026 and expected to complete by early November 2026."
-},
-"MC1469565|beginning in late and expected to complete by early#1":{
-"date":"2026-11-05",
-"label":"early Nov 2026",
-"text":"Beginning in late October 2026 and expected to complete by early November 2026."
-},
-"MC1469565|exchange web services ews in exchange online will begin to b#1":{
-"date":"2027-04-15",
-"label":"Apr 2027",
-"text":"Exchange Web Services (EWS) in Exchange Online will begin to be disabled globally in October 2026 and is expected to be fully disabled by April 2027."
 }
 },
 "moves":[],
@@ -4508,7 +4488,7 @@
 "found":"2026-11-24"
 }
 },
-"final":"2027-04-15",
+"final":null,
 "type":"Retirement",
 "tech":"Purview",
 "posts":[
@@ -5027,14 +5007,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-11-27",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-11-28",
 "text":"August 1, 2026."
 },
@@ -5172,6 +5144,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-11-30",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-01",
 "text":"August 1, 2026."
 },
 {
@@ -5657,22 +5637,6 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-11-29",
-"text":"early February 2026."
-},
-{
-"src":"MC1182696",
-"key":"#0",
-"was":"Jul 2027",
-"now":"Feb 2027",
-"seen":"2026-11-29",
-"text":"February 2027."
-},
-{
-"src":"MC1182696",
-"key":"early#0",
-"was":"early Dec 2026",
-"now":"early Feb 2026",
 "seen":"2026-11-30",
 "text":"early February 2026."
 },
@@ -5762,6 +5726,22 @@
 "was":"Jul 2027",
 "now":"Feb 2027",
 "seen":"2026-11-30",
+"text":"February 2027."
+},
+{
+"src":"MC1182696",
+"key":"early#0",
+"was":"early Dec 2026",
+"now":"early Feb 2026",
+"seen":"2026-12-01",
+"text":"early February 2026."
+},
+{
+"src":"MC1182696",
+"key":"#0",
+"was":"Jul 2027",
+"now":"Feb 2027",
+"seen":"2026-12-01",
 "text":"February 2027."
 },
 {
@@ -9441,22 +9421,6 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-11-29",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#1",
-"was":"late Jun 2026",
-"now":"late Mar 2026",
-"seen":"2026-11-29",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#0",
-"was":"early May 2026",
-"now":"early Mar 2026",
 "seen":"2026-11-30",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
@@ -9546,6 +9510,22 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "seen":"2026-11-30",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#0",
+"was":"early May 2026",
+"now":"early Mar 2026",
+"seen":"2026-12-01",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#1",
+"was":"late Jun 2026",
+"now":"late Mar 2026",
+"seen":"2026-12-01",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {

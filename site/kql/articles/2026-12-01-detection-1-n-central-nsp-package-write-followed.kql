@@ -1,0 +1,35 @@
+// title: Detection 1: N-central NSP Package Write Followed by Elevated Process Spawn
+// date: 2026-12-01
+// product: Defender for Endpoint
+// tables: DeviceFileEvents, DeviceProcessEvents
+// purpose: From the article: Detection Engineering Brief - Tuesday, December 1, 2026
+// source: https://devsecopsdadattack.com/2026-12-01-detection-engineering-brief-tuesday-december-1-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let nspWrites = DeviceFileEvents
+| where Timestamp > ago(24h)
+| where ActionType in ("FileCreated", "FileModified")
+| where FileName endswith ".nsp"
+    or FolderPath has_any ("ncentral", "n-central", "nable")
+| project DeviceName, FileWriteTime = Timestamp, FileName, FolderPath, FileWriteInitiator = InitiatingProcessAccountName;
+let elevatedSpawns = DeviceProcessEvents
+| where Timestamp > ago(24h)
+| where AccountName in~ ("root", "SYSTEM")
+    or InitiatingProcessAccountName in~ ("root", "SYSTEM")
+| where InitiatingProcessFileName has_any ("ncentral", "nable", "java", "tomcat")
+| project DeviceName, SpawnTime = Timestamp, ProcessCommandLine, AccountName, SpawnParentProcess = InitiatingProcessFileName;
+nspWrites
+| join kind=inner elevatedSpawns on DeviceName
+| where SpawnTime between (FileWriteTime .. (FileWriteTime + 30m))
+| project
+    DeviceName,
+    FileWriteTime,
+    FileName,
+    FolderPath,
+    FileWriteInitiator,
+    SpawnTime,
+    ProcessCommandLine,
+    AccountName,
+    SpawnParentProcess
+| order by FileWriteTime desc

@@ -1,5 +1,97 @@
 [
  {
+  "file": "articles/2026-12-01-the-kql-function.kql",
+  "title": "The KQL Function",
+  "date": "2026-12-01",
+  "product": "",
+  "tables": [],
+  "purpose": "From the article: Implementing a Levenshtein Distance Function in KQL",
+  "source": "https://detect.fyi/implementing-a-levenshtein-distance-function-in-kql-6d289a706d66?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/implementing-a-levenshtein-distance-function-in-kql-6d289a706d66?source=rss----d5fd8f494f6a---4"
+ },
+ {
+  "file": "articles/2026-12-01-implementing-a-levenshtein-distance-function-in-kql.kql",
+  "title": "Implementing a Levenshtein Distance Function in KQL",
+  "date": "2026-12-01",
+  "product": "",
+  "tables": [],
+  "purpose": "From the article: Implementing a Levenshtein Distance Function in KQL",
+  "source": "https://detect.fyi/implementing-a-levenshtein-distance-function-in-kql-6d289a706d66?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/implementing-a-levenshtein-distance-function-in-kql-6d289a706d66?source=rss----d5fd8f494f6a---4"
+ },
+ {
+  "file": "articles/2026-12-01-implementing-a-levenshtein-distance-function-in-kql-3.kql",
+  "title": "Implementing a Levenshtein Distance Function in KQL",
+  "date": "2026-12-01",
+  "product": "",
+  "tables": [],
+  "purpose": "From the article: Implementing a Levenshtein Distance Function in KQL",
+  "source": "https://detect.fyi/implementing-a-levenshtein-distance-function-in-kql-6d289a706d66?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/implementing-a-levenshtein-distance-function-in-kql-6d289a706d66?source=rss----d5fd8f494f6a---4"
+ },
+ {
+  "file": "articles/2026-12-01-implementing-a-levenshtein-distance-function-in-kql-2.kql",
+  "title": "Implementing a Levenshtein Distance Function in KQL",
+  "date": "2026-12-01",
+  "product": "",
+  "tables": [],
+  "purpose": "From the article: Implementing a Levenshtein Distance Function in KQL",
+  "source": "https://detect.fyi/implementing-a-levenshtein-distance-function-in-kql-6d289a706d66?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/implementing-a-levenshtein-distance-function-in-kql-6d289a706d66?source=rss----d5fd8f494f6a---4"
+ },
+ {
+  "file": "articles/2026-12-01-detection-3-web-server-process-spawning-shell-or.kql",
+  "title": "Detection 3: Web Server Process Spawning Shell or Interpreter After PHP Execution",
+  "date": "2026-12-01",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Tuesday, December 1, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-01-detection-engineering-brief-tuesday-december-1-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-01-detection-engineering-brief-tuesday-december-1-2026/"
+ },
+ {
+  "file": "articles/2026-12-01-detection-2-n-central-service-process-spawning-unexpected.kql",
+  "title": "Detection 2: N-central Service Process Spawning Unexpected Shell or Network Tool",
+  "date": "2026-12-01",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Tuesday, December 1, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-01-detection-engineering-brief-tuesday-december-1-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-01-detection-engineering-brief-tuesday-december-1-2026/"
+ },
+ {
+  "file": "articles/2026-12-01-detection-1-n-central-nsp-package-write-followed.kql",
+  "title": "Detection 1: N-central NSP Package Write Followed by Elevated Process Spawn",
+  "date": "2026-12-01",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Tuesday, December 1, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-01-detection-engineering-brief-tuesday-december-1-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-01-detection-engineering-brief-tuesday-december-1-2026/"
+ },
+ {
   "file": "2026-12-01-users-who-deleted-and-re-registered-security-info.kql",
   "title": "Users who deleted and re-registered security info within a day, last 30 days - phone migrations and help-desk recoveries",
   "date": "2026-12-01",
