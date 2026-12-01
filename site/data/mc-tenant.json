@@ -1,7 +1,7 @@
 {
- "read": "2026-11-30",
+ "read": "2026-12-01",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 664,
+ "count": 665,
  "note": null,
  "messages": [
   {
@@ -3119,34 +3119,6 @@
    "rm": []
   },
   {
-   "id": "MC1282571",
-   "title": "Copilot entry point changes in Excel",
-   "services": [
-    "Microsoft 365 Copilot Chat",
-    "Microsoft 365 apps"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-04-16",
-   "end": "2026-12-01",
-   "modified": "2026-04-16",
-   "tags": [
-    "Feature update",
-    "User impact"
-   ],
-   "summary": "[Introduction] We’re updating how users access Copilot in Excel to provide a clearer, more consistent, and more intuitive experience across Microsoft 365 apps. These changes consolidate multiple Copilot entry points into a single, predictable location and establish Excel Edit Mode in the right-side chat pane as the primary Copilot interface. This update improves discoverability, simplifies user wo…",
-   "when": "General Availability (Worldwide): Rollout begins in late April 2026 and is expected to complete by early June 2026 . General Availability (GCC, GCC High, and DoD): Rollout begins in early October 2026 and is expected to complete by late October 2026 .",
-   "prepare": "No action is required. You may optionally: Inform users about the updated Copilot entry points and chat-based experience in Excel. Update internal documentation or training materials if you reference specific Copilot buttons or menus. Notify helpdesk teams to prepare for user questions during rollout.",
-   "dates": [
-    "General Availability (Worldwide): Rollout begins in late April 2026 and is expected to complete by early June 2026 .",
-    "General Availability (GCC, GCC High, and DoD): Rollout begins in early October 2026 and is expected to complete by late October 2026 ."
-   ],
-   "bodyHash": "cd79d4f6501579f4",
-   "rm": []
-  },
-  {
    "id": "MC1283618",
    "title": "Interim guidance for Egypt DST changes 2026",
    "services": [
@@ -4817,39 +4789,6 @@
    "rm": []
   },
   {
-   "id": "MC1392568",
-   "title": "Microsoft Defender for Endpoint: Support for Amazon Linux 2 (ARM64) retiring October 31, 2026",
-   "services": [
-    "Microsoft Defender XDR"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": true,
-   "actionBy": "2026-10-31",
-   "start": "2026-06-15",
-   "end": "2026-12-01",
-   "modified": "2026-09-23",
-   "tags": [
-    "Admin impact",
-    "Retirement",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated September 23, 2026: We have updated this post as a reminder. Thank you for your patience. [What and Why] We are retiring support for Microsoft Defender for Endpoint (MDE) on Amazon Linux 2 (AL2) running on ARM64 architecture, effective October 31, 2026. [Schedule] Retirement effective: October 31, 2026 After this date, support and updates will no longer be available. [Impact on Your Organi…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated September 23, 2026: We have updated this post as a reminder.",
-    "We are retiring support for Microsoft Defender for Endpoint (MDE) on Amazon Linux 2 (AL2) running on ARM64 architecture, effective October 31, 2026.",
-    "Retirement effective: October 31, 2026.",
-    "After October 31, 2026 : No security updates.",
-    "Action required by October 31, 2026.",
-    "Complete migration before October 31, 2026."
-   ],
-   "bodyHash": "c73f0092e5750c01",
-   "rm": []
-  },
-  {
    "id": "MC1392571",
    "title": "(Updated) Connect Teams meeting to existing Planner Plans",
    "services": [
@@ -6097,38 +6036,6 @@
    ]
   },
   {
-   "id": "MC1440980",
-   "title": "(Updated) Microsoft Teams: Update the Teams mobile app to maintain Calendar functionality",
-   "services": [
-    "Microsoft Teams"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": true,
-   "actionBy": "2026-10-01",
-   "start": "2026-07-27",
-   "end": "2026-12-01",
-   "modified": "2026-07-31",
-   "tags": [
-    "Admin impact",
-    "Retirement",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated July 31, 2026: We have updated the timeline and content. Thank you for your patience. [What and why] To ensure continued access to Calendar functionality in Microsoft Teams mobile, users must update the Teams mobile app to the latest version. This change helps maintain a reliable calendar experience on iOS and Android devices and ensures compatibility with ongoing Teams service updates. Te…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated July 31, 2026: We have updated the timeline and content.",
-    "Teams admins can make some policy changes (see below) and extend EWS until April 2027.",
-    "Worldwide, GCC, GCC High, and DoD: Beginning early October 2026 (previously late October) and expected to complete early October 2026 (previously late October).",
-    "Complete the following before October 2026: Confirm that users are running the latest Microsoft Teams mobile app version available in the Apple App Store or Google Play Store.",
-    "Ensure these minimum versions are in place before October 2026: For iOS - Please update to version 8.9.0 (build 8.9.77.2026092302) or higher."
-   ],
-   "bodyHash": "f7b239655a74d7bc",
-   "rm": []
-  },
-  {
    "id": "MC1441670",
    "title": "The July 2026 Windows non-security preview update is now available",
    "services": [
@@ -6574,35 +6481,6 @@
    ]
   },
   {
-   "id": "MC1447673",
-   "title": "Microsoft Teams: Users can report security concerns in group calls",
-   "services": [
-    "Microsoft Defender XDR",
-    "Microsoft Teams"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-08-05",
-   "end": "2026-12-01",
-   "modified": "2026-08-05",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "User impact"
-   ],
-   "summary": "[What and why] We're introducing a new security reporting capability in Microsoft Teams that allows users to report suspicious group calls directly from their call history. This feature helps organizations identify and investigate potential scams, impersonation attempts, unwanted external calls, and other security concerns that occur during group calling experiences. Reported call information can …",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Targeted Release: Beginning in early August 2026.",
-    "General Availability (Worldwide): Beginning in early October 2026."
-   ],
-   "bodyHash": "f0f7067d47b6734f",
-   "rm": []
-  },
-  {
    "id": "MC1447678",
    "title": "(Updated) Microsoft Exchange Online: Prepare for Exchange Web Services retirement with EWSAllowedAppIDs",
    "services": [
@@ -6694,33 +6572,6 @@
     "Impact on your organization: Devices running Windows 10 Enterprise LTSC 2021 will receive a final monthly security update on January 12, 2027."
    ],
    "bodyHash": "ada2c236c0833a52",
-   "rm": []
-  },
-  {
-   "id": "MC1449170",
-   "title": "Microsoft Edge: Retirement of default unload event support",
-   "services": [
-    "Microsoft 365 suite"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": true,
-   "actionBy": "2026-09-05",
-   "start": "2026-08-06",
-   "end": "2026-12-01",
-   "modified": "2026-08-06",
-   "tags": [
-    "Admin impact",
-    "Retirement",
-    "User impact"
-   ],
-   "summary": "If your websites or applications do not use unload event handlers (unload), the impact described below does not apply and no action is required. [What and why] Microsoft Edge is changing the default behavior of the web platform unload event as part of the ongoing retirement of unload event handlers. Today, unload event handlers are allowed by default. As this change rolls out, pages will no longer…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Worldwide, GCC, GCC High, DoD: Beginning in early September 2026 and expected to complete in October 2026."
-   ],
-   "bodyHash": "2a3849d2d51802ff",
    "rm": []
   },
   {
@@ -7009,31 +6860,6 @@
    "prepare": null,
    "dates": [],
    "bodyHash": "b03576cee2a96bda",
-   "rm": []
-  },
-  {
-   "id": "MC1454352",
-   "title": "Dynamics 365 Customer Service - Validate knowledge and process adherence with evaluations",
-   "services": [
-    "Dynamics 365 Apps"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-08-13",
-   "end": "2026-11-30",
-   "modified": "2026-08-13",
-   "tags": [
-    "New feature"
-   ],
-   "summary": "We are announcing the ability to validate knowledge and process adherence with Quality Evaluation Agent knowledge source in Dynamics 365 Customer Service. This feature will reach public preview on October 30, 2026. How does this affect me? This feature allows you to evaluate agent interactions against approved knowledge and business processes. With Quality Evaluation Agent knowledge source adheren…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "This feature will reach public preview on October 30, 2026."
-   ],
-   "bodyHash": "4d5d9ebd4a2457bf",
    "rm": []
   },
   {
@@ -8798,37 +8624,6 @@
    "rm": []
   },
   {
-   "id": "MC1469565",
-   "title": "Microsoft Purview | Data Lifecycle Management - Graph API Support for archive mailboxes",
-   "services": [
-    "Microsoft Purview"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": true,
-   "actionBy": "2026-10-01",
-   "start": "2026-09-09",
-   "end": "2026-12-01",
-   "modified": "2026-10-19",
-   "tags": [
-    "Admin impact",
-    "Retirement",
-    "User impact"
-   ],
-   "summary": "[What and why] As part of the retirement of Exchange Web Services (EWS) in Exchange Online , Microsoft is expanding support for archive mailbox scenarios through Microsoft Graph APIs. Organizations that currently use EWS to access archive mailbox data should begin migrating to Microsoft Graph APIs before EWS is disabled. Microsoft Graph now provides API support for importing and exporting mailbox …",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "General Availability (Worldwide): Beginning in late October 2026 and expected to complete by early November 2026.",
-    "Important: Exchange Web Services (EWS) in Exchange Online will begin to be disabled globally in October 2026 and is expected to be fully disabled by April 2027.",
-    "Before October 2026, we recommend that administrators and developers: Identify applications and scripts that use EWS to access archive mailboxes."
-   ],
-   "bodyHash": "e6aadddaaa2f5529",
-   "rm": [
-    "567313"
-   ]
-  },
-  {
    "id": "MC1469811",
    "title": "IT resources to plan, prepare, and deploy Windows",
    "services": [
@@ -9515,35 +9310,6 @@
     "Windows 11, version 25H2 Enterprise and Education editions will continue to receive updates until October 11, 2028."
    ],
    "bodyHash": "52ab01d9a79cdf0f",
-   "rm": []
-  },
-  {
-   "id": "MC1472598",
-   "title": "Microsoft 365: Find more actions in the suite header menu",
-   "services": [
-    "Exchange Online"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-09-15",
-   "end": "2026-12-01",
-   "modified": "2026-09-15",
-   "tags": [
-    "Admin impact",
-    "Feature update",
-    "User impact"
-   ],
-   "summary": "[What and why] To keep the Microsoft 365 suite header organized and reduce visual clutter, some actions currently displayed directly in the suite header will move to the More (...) menu. This update improves discoverability of additional actions while preserving existing functionality. The Settings and My Day actions will continue to be available and can be accessed from the More (...) menu. We ar…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Targeted Release (Worldwide): Began in early September 2026 and expected to complete by mid-September 2026.",
-    "General Availability (Worldwide, GCC High, DoD): Beginning in early October 2026 and expected to complete by late October 2026.",
-    "General Availability (GCC): Beginning in early October 2026 and expected to complete by early November 2026."
-   ],
-   "bodyHash": "731c7f654777dec5",
    "rm": []
   },
   {
@@ -11095,29 +10861,6 @@
    ]
   },
   {
-   "id": "MC1485169",
-   "title": "Dynamics 365 Contact Center - Use role-based enforcement for recording and transcription downloads",
-   "services": [
-    "Dynamics 365 Apps"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-10-02",
-   "end": "2026-12-01",
-   "modified": "2026-11-05",
-   "tags": [
-    "Updated message"
-   ],
-   "summary": "Update: Release of this feature has been postponed; we will announce a new date in the future. We are announcing the ability to use role-based enforcement for recording and transcription downloads in Dynamics 365 Contact Center. How does this affect me? This feature helps organizations better protect sensitive customer communications by separating permissions to view recordings and transcripts fro…",
-   "when": null,
-   "prepare": null,
-   "dates": [],
-   "bodyHash": "3adc1d4163b11da8",
-   "rm": []
-  },
-  {
    "id": "MC1485411",
    "title": "Microsoft Excel: Excel canvas",
    "services": [
@@ -11148,7 +10891,7 @@
   },
   {
    "id": "MC1486289",
-   "title": "Microsoft Purview |Unified Classification Management Experience",
+   "title": "(Updated) Microsoft Purview |Unified Classification Management Experience",
    "services": [
     "Microsoft Purview"
    ],
@@ -11157,20 +10900,22 @@
    "major": false,
    "actionBy": null,
    "start": "2026-10-02",
-   "end": "2026-12-30",
-   "modified": "2026-10-02",
+   "end": "2027-05-03",
+   "modified": "2026-11-30",
    "tags": [
     "Admin impact",
-    "New feature"
+    "New feature",
+    "Updated message"
    ],
-   "summary": "[What and Why:] Microsoft Purview is introducing a unified Classification Management experience that brings classifier management into one consistent experience, helping admins discover and manage their organization's classifiers. This message is associated with Microsoft 365 Roadmap ID 570844 [Rollout Schedule:] General Availability (Worldwide): We will begin rolling out on mid November 2026 and …",
+   "summary": "Updated November 30, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] Microsoft Purview is introducing a unified Classification Management experience that brings classifier management into one consistent experience, helping admins discover and manage their organization's classifiers. This message is associated with Microsoft 365 Roadmap ID 570844 [Rollout Schedule:]…",
    "when": null,
    "prepare": null,
    "dates": [
-    "General Availability (Worldwide): We will begin rolling out on mid November 2026 and expect to complete by late November 2026.",
-    "Public Preview (Worldwide): We will begin rolling out on early October 2026 and expect to complete by mid October 2026."
+    "Updated November 30, 2026: We have updated the timeline.",
+    "General Availability (Worldwide): We will begin rolling out March 2027 (previously mid-November 2026) and expect to complete by end of March 2027 (previously late November 2026).",
+    "Public Preview (Worldwide): We will begin rolling out on early October 2026 and expect to complete by mid-October 2026."
    ],
-   "bodyHash": "f5f26bbdc7b4b8d7",
+   "bodyHash": "bd17598896ccd948",
    "rm": [
     "570844"
    ]
@@ -12818,33 +12563,6 @@
     "Support for Office LTSC 2021 and other affected products ended on October 13, 2026."
    ],
    "bodyHash": "bedf5f0980847ca5",
-   "rm": []
-  },
-  {
-   "id": "MC1509800",
-   "title": "Microsoft Outlook for Android: Multi-select and bulk actions in search results",
-   "services": [
-    "Exchange Online"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-10-15",
-   "end": "2026-12-01",
-   "modified": "2026-10-15",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "User impact"
-   ],
-   "summary": "[What and why] We’re introducing multi-select and bulk mail actions in Outlook search results on Android. Users can select multiple email results and take supported actions on those messages in one step, making it faster to organize and manage email found through search. This capability is already available in Outlook for iOS and is now coming to Android. [Rollout schedule] General Availability (W…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "General Availability (Worldwide): We will begin rolling out in mid-October 2026 and expect to complete by late October 2026 ."
-   ],
-   "bodyHash": "ebc505b7ea9174a9",
    "rm": []
   },
   {
@@ -18645,6 +18363,315 @@
    "rm": []
   },
   {
+   "id": "MC1574655",
+   "title": "Microsoft Purview | Data Lifecycle Management - Support version trimming for retained data in OneDrive and SharePoint",
+   "services": [
+    "Microsoft Purview"
+   ],
+   "category": "planForChange",
+   "severity": "normal",
+   "major": false,
+   "actionBy": "2027-02-15",
+   "start": "2026-12-01",
+   "end": "2027-04-01",
+   "modified": "2026-12-01",
+   "tags": [
+    "Admin impact",
+    "New feature"
+   ],
+   "summary": "[What and Why:] Let tenants trim file-version bloat created by retention, without breaking compliance promises. SharePoint/compliance admins at large, regulated enterprises must cap and reclaim storage consumed by retained file versions, while keeping legal-hold and records promises intact. Admins with appropriate Purview RBAC can enable version cleanup for ODB/SPO content even when retention poli…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "Public Preview: We will begin rolling out early December 2026 and expect to complete by mid-January 2027.",
+    "General Availability (Global): We will begin rolling out mid January 2027 and expect to complete by mid February 2027."
+   ],
+   "bodyHash": "0b0610d5bcc9d15d",
+   "rm": [
+    "575284"
+   ]
+  },
+  {
+   "id": "MC1574656",
+   "title": "Sign in Improvements for Entra accounts using Authenticator App",
+   "services": [
+    "Microsoft Entra"
+   ],
+   "category": "planForChange",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-01",
+   "end": "2027-01-21",
+   "modified": "2026-12-01",
+   "tags": [
+    "New feature",
+    "User impact"
+   ],
+   "summary": "[What and Why:] We're improving the sign-in experience on iOS for users setting up a new iPhone with restored Microsoft Authenticator account names. For work or school accounts, only account names are restored; Authenticator credentials are never restored. Clearer guidance will help users understand how their old phone can help them sign in using their existing Authenticator credentials. This guid…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "General Availability (Worldwide): We will begin rolling out early December 2026 and expect to complete by early December 2026.",
+    "General Availability (GCC): We will begin rolling out early December 2026 and expect to complete by early December 2026.",
+    "General Availability (GCC High): We will begin rolling out early December 2026 and expect to complete by early December 2026.",
+    "General Availability (DoD): We will begin rolling out early December 2026 and expect to complete by early December 2026."
+   ],
+   "bodyHash": "73b9779087c28aa7",
+   "rm": []
+  },
+  {
+   "id": "MC1574657",
+   "title": "Microsoft Entra: Strengthening Seamless SSO security with Kerberos channel binding",
+   "services": [
+    "Microsoft Entra"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-01",
+   "end": "2026-12-30",
+   "modified": "2026-12-01",
+   "tags": [
+    "Admin impact",
+    "New feature",
+    "User impact"
+   ],
+   "summary": "[What and why] Microsoft is strengthening Microsoft Entra Seamless Single Sign-On (SSO) security by introducing Kerberos channel-binding validation . This enhancement helps protect against attacks in which Kerberos authentication exchanges are intercepted and relayed to the Seamless SSO endpoint. Channel binding uses information derived from the HTTPS server certificate to validate that Kerberos a…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "General Availability (Worldwide): Rollout begins in late November 2026 and is expected to complete by late November 2026 .",
+    "By December 1, 2027: The Enable channel binding for Kerberos sign-in policy will be available , allowing organizations to evaluate compatibility and enable enforcement when ready.",
+    "After December 1, 2027 : Channel-binding protection will be enabled by default for newly created tenants ."
+   ],
+   "bodyHash": "1d618a8a4d0719c4",
+   "rm": []
+  },
+  {
+   "id": "MC1574658",
+   "title": "Reactions support for 100,000 person Events",
+   "services": [
+    "Microsoft Teams"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-01",
+   "end": "2027-02-01",
+   "modified": "2026-12-01",
+   "tags": [
+    "New feature",
+    "User impact"
+   ],
+   "summary": "[What and Why:] With this new update, users in events that scale to 100,000 users can send reactions, and see reactions that are sent by others in the Event. This message is associated with Microsoft 365 Roadmap ID 581719. [Rollout Schedule:] General Availability (Worldwide): We will begin rolling out mid January 2026 and expect to complete by late January 2026. [Impact on Your Organization:] User…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "General Availability (Worldwide): We will begin rolling out mid January 2026 and expect to complete by late January 2026."
+   ],
+   "bodyHash": "a6c5620e21d70805",
+   "rm": [
+    "581719"
+   ]
+  },
+  {
+   "id": "MC1574661",
+   "title": "Microsoft Viva Engage: Calendar invitations for events and community settings",
+   "services": [
+    "Microsoft Viva"
+   ],
+   "category": "planForChange",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-01",
+   "end": "2027-01-15",
+   "modified": "2026-12-01",
+   "tags": [
+    "Admin impact",
+    "New feature",
+    "User impact"
+   ],
+   "summary": "[What and why] Microsoft Viva Engage is introducing calendar invitations for events, helping attendees keep track of event details in Outlook. Event organizers can send invitations when creating or editing events. Engage automatically updates invitations when event details change and sends cancellations when events are deleted or recipients are removed. Community admins can manage the Microsoft 36…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "General Availability (Worldwide): We will begin rolling out in early December 2026 and expect to complete by mid-December 2026 ."
+   ],
+   "bodyHash": "84bce5d3b8021359",
+   "rm": []
+  },
+  {
+   "id": "MC1574663",
+   "title": "Facilitator followup mode",
+   "services": [
+    "Microsoft Teams"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-01",
+   "end": "2027-03-15",
+   "modified": "2026-12-01",
+   "tags": [
+    "New feature",
+    "User impact"
+   ],
+   "summary": "[What and Why:] Chat naturally with Facilitator without tagging it each time. Users can continue conversations with Facilitator in Teams meeting chat without repeatedly tagging it. After Facilitator responds, it uses recent conversation context to determine whether subsequent messages are intended as follow-ups. When uncertain, Facilitator remains silent. Users can still explicitly @mention it at …",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "Targeted Release (Worldwide): We will begin rolling out on mid December 2026 and expect to complete by late January 2027.",
+    "General Availability (Worldwide): We will begin rolling out on late January 2027 and expect to complete by late January 2027."
+   ],
+   "bodyHash": "b074494efc059893",
+   "rm": [
+    "566523"
+   ]
+  },
+  {
+   "id": "MC1574664",
+   "title": "eSignature for Microsoft 365 - Recipient groups",
+   "services": [
+    "Microsoft 365 suite",
+    "SharePoint Online"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-01",
+   "end": "2027-02-14",
+   "modified": "2026-12-01",
+   "tags": [
+    "New feature",
+    "User impact"
+   ],
+   "summary": "[What and Why:] Microsoft 365 eSignature introduces recipient groups, available only when initiating signing requests from the Microsoft Word desktop app . Senders can assign up to 10 people to a single recipient slot, with the first person to sign fulfilling the group's signing requirement. Public Preview is scheduled for November 16, 2026, with General Availability (Worldwide) scheduled for Dece…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "Public Preview is scheduled for November 16, 2026, with General Availability (Worldwide) scheduled for December 7, 2026.",
+    "General Availability (Worldwide): We will begin rolling out on early December 2026 and expect to complete by mid December 2026.",
+    "Public Preview (Worldwide): We will begin rolling out on mid November 2026 and expect to complete by early December 2026."
+   ],
+   "bodyHash": "0f532e0feb6bf6d3",
+   "rm": [
+    "560822"
+   ]
+  },
+  {
+   "id": "MC1574667",
+   "title": "Microsoft Word for iPhone and iPad: App update required to access the latest supported Copilot capabilities",
+   "services": [
+    "Microsoft 365 apps"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-01",
+   "end": "2027-01-01",
+   "modified": "2026-12-01",
+   "tags": [
+    "Admin impact",
+    "Feature update",
+    "User impact"
+   ],
+   "summary": "[What and why] We are updating Copilot experiences in Microsoft Word for iPhone and iPad to provide users with the latest supported Copilot capabilities through the Dynamic Action Button (DAB), which replaced legacy in-canvas Copilot experiences as of September 2026. To access the latest DAB Copilot capabilities, users must update to a compatible version ( 2.114.26100837 or later for Public Cloud,…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "We are updating Copilot experiences in Microsoft Word for iPhone and iPad to provide users with the latest supported Copilot capabilities through the Dynamic Action Button (DAB), which replaced legacy in-canvas Copilot experiences as of September 2026.",
+    "In September 2026, the Dynamic Action Button replaced the following legacy in-canvas Copilot experiences: Proactive Start."
+   ],
+   "bodyHash": "84db8cb7194fa522",
+   "rm": []
+  },
+  {
+   "id": "MC1574670",
+   "title": "Microsoft Viva Glint: Enhanced multi-attribute report exports",
+   "services": [
+    "Microsoft Viva"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-01",
+   "end": "2027-03-05",
+   "modified": "2026-12-01",
+   "tags": [
+    "Admin impact",
+    "Feature update",
+    "User impact"
+   ],
+   "summary": "[What and why] We are enhancing multi-attribute report exports in Microsoft Viva Glint to expand access, increase export capacity, and give authorized users more control over the survey questions and employee attributes included in their reports. These enhancements enable richer analysis of aggregated survey results outside Viva Glint. [Rollout schedule] General Availability (Worldwide, GCC): Roll…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "General Availability (Worldwide, GCC): Rollout will begin in mid-January 2027 and is expected to complete by late January 2027."
+   ],
+   "bodyHash": "e6e6ef1e1eb9f7e2",
+   "rm": []
+  },
+  {
+   "id": "MC1574673",
+   "title": "Microsoft Viva Engage: New conversation analytics engagement insights",
+   "services": [
+    "Microsoft Viva"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-01",
+   "end": "2027-01-18",
+   "modified": "2026-12-01",
+   "tags": [
+    "Admin impact",
+    "New feature",
+    "User impact"
+   ],
+   "summary": "[What and why] Microsoft Viva Engage is introducing richer conversation analytics to help communicators better understand how employees engage with posts and announcements. New engagement insights include click-through rate, open rate, dwell time, and video performance signals. These insights provide information about whether employees opened a conversation, spent time with the content, clicked li…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "General Availability (Worldwide): Beginning in December 2026 ."
+   ],
+   "bodyHash": "b07d74eb9f6132ff",
+   "rm": [
+    "576271"
+   ]
+  },
+  {
+   "id": "MC1574674",
+   "title": "Notice - Availability of Microsoft (no Teams) Suites in the EEA",
+   "services": [
+    "Microsoft 365 suite"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-01",
+   "end": "2027-02-28",
+   "modified": "2026-12-01",
+   "tags": [
+    "Admin impact"
+   ],
+   "summary": "This notice applies to customers in the European Economic Area (EEA) who purchase through Microsoft’s commercial licensing programs with a billing account located in the EEA. These customers have the right to purchase suites without Microsoft Teams (“no Teams” Suites). Customers in multi-year agreements may switch to “no Teams” Suites at their next annual order. The price of the “no Teams” Suites …",
+   "when": null,
+   "prepare": null,
+   "dates": [],
+   "bodyHash": "807c03fbd0954bb6",
+   "rm": []
+  },
+  {
    "id": "MC676299",
    "title": "(Updated) Retirement of Exchange Web Services in Exchange Online",
    "services": [
@@ -18903,212 +18930,28 @@
    "major": false,
    "actionBy": null,
    "start": "2025-02-07",
-   "end": "2027-05-03",
-   "modified": "2026-10-13",
+   "end": "2027-05-10",
+   "modified": "2026-12-01",
    "tags": [
     "Admin impact",
     "New feature",
     "Updated message"
    ],
-   "summary": "Updated October 13, 2026: We have updated the timeline. Thank you for your patience. Enable admins to apply retention policy or retention label in OneDrive and SharePoint for files that have not been accessed by anyone in the organization after a period of time. In this release, users will be able to set up delete policies based on Last Accessed Date of Office file types. Non-office file types are…",
-   "when": "Preview: We will begin rolling out mid-January 2027 (previously late November 2026) and expect to complete by late February 2027 (previously end of December 2026). General Availability (Worldwide): We will begin rolling out late February 2027 (previously early January) and expect to complete by late March 2027 (previously early February).",
+   "summary": "Updated November 30, 2026: We have updated the timeline. Thank you for your patience. Enable admins to apply retention policy or retention label in OneDrive and SharePoint for files that have not been accessed by anyone in the organization after a period of time. In this release, users will be able to set up delete policies based on Last Accessed Date of Office file types. Non-office file types ar…",
+   "when": "Preview: We will begin rolling out late January 2027 (previously mid-January) and expect to complete by early March 2027 (previously late February). General Availability (Worldwide): We will begin rolling out early March 2027 (previously late February) and expect to complete by early April 2027 (previously late March).",
    "prepare": "This rollout will happen automatically by the specified date with no admin action required before the rollout. Review your current configuration to determine the impact for your organization. You may want to notify your users about this change and update any relevant documentation. Before rollout, we will update this post with new documentation.",
    "dates": [
-    "Updated October 13, 2026: We have updated the timeline.",
-    "Preview: We will begin rolling out mid-January 2027 (previously late November 2026) and expect to complete by late February 2027 (previously end of December 2026).",
-    "General Availability (Worldwide): We will begin rolling out late February 2027 (previously early January) and expect to complete by late March 2027 (previously early February)."
+    "Updated November 30, 2026: We have updated the timeline.",
+    "Preview: We will begin rolling out late January 2027 (previously mid-January) and expect to complete by early March 2027 (previously late February).",
+    "General Availability (Worldwide): We will begin rolling out early March 2027 (previously late February) and expect to complete by early April 2027 (previously late March)."
    ],
-   "bodyHash": "607aa04fed6a0caa",
+   "bodyHash": "29fa6c29e4c2f69c",
    "rm": [
     "472030"
    ]
   }
  ],
  "changes": [
-  {
-   "date": "2026-10-31",
-   "id": "MC1221452",
-   "type": "changed",
-   "title": "(Update)Microsoft Entra ID: General Availability of passkey profiles and migration for existing Passkeys (FIDO2) tenants",
-   "fields": {
-    "end": [
-     "2026-11-30",
-     "2027-07-02"
-    ],
-    "bodyHash": [
-     "1d424e19ce5dcbf4",
-     "8029bbc715b713a0"
-    ]
-   }
-  },
-  {
-   "date": "2026-10-31",
-   "id": "MC1282568",
-   "type": "changed",
-   "title": "(Updated) General Availability: Microsoft Entra passkeys on Windows",
-   "fields": {
-    "end": [
-     "2026-11-30",
-     "2027-07-02"
-    ],
-    "bodyHash": [
-     "035805e20d5d9cdd",
-     "1f1e9bc36c00374f"
-    ]
-   }
-  },
-  {
-   "date": "2026-10-31",
-   "id": "MC1526697",
-   "type": "changed",
-   "title": "Dynamics 365 apps and Dataverse – Information about the 2026 time zone changes in Canada",
-   "fields": {
-    "bodyHash": [
-     "a484721b7bcd428b",
-     "a5bd5c0bb72a9eac"
-    ]
-   }
-  },
-  {
-   "date": "2026-10-31",
-   "id": "MC1532421",
-   "type": "new",
-   "title": "Power Apps - Formula assistance features in canvas apps are being retired",
-   "fields": {}
-  },
-  {
-   "date": "2026-10-31",
-   "id": "MC1532426",
-   "type": "new",
-   "title": "Power Apps - Information regarding the retirement for the Proactive control rename feature in canvas apps",
-   "fields": {}
-  },
-  {
-   "date": "2026-10-31",
-   "id": "MC1465279",
-   "type": "removed",
-   "title": "Dynamics 365 Human Resources - Streamline benefits enrollment process",
-   "fields": {}
-  },
-  {
-   "date": "2026-10-31",
-   "id": "MC1465307",
-   "type": "removed",
-   "title": "Dynamics 365 Contact Center - Teams Presence Sync",
-   "fields": {}
-  },
-  {
-   "date": "2026-10-31",
-   "id": "MC1465309",
-   "type": "removed",
-   "title": "Dynamics 365 Project Operations - Update key project fields using Copy project",
-   "fields": {}
-  },
-  {
-   "date": "2026-10-31",
-   "id": "MC1465314",
-   "type": "removed",
-   "title": "Dynamics 365 Project Operations - Use what-if analysis on estimates",
-   "fields": {}
-  },
-  {
-   "date": "2026-10-31",
-   "id": "MC1465316",
-   "type": "removed",
-   "title": "Dynamics 365 Project Operations - Use time zone-agnostic fields in resource planning",
-   "fields": {}
-  },
-  {
-   "date": "2026-10-31",
-   "id": "MC1465319",
-   "type": "removed",
-   "title": "Dynamics 365 Contact Center - Use redesigned embedded CSR widget for Contact Center",
-   "fields": {}
-  },
-  {
-   "date": "2026-10-31",
-   "id": "MC1465398",
-   "type": "removed",
-   "title": "Dynamics 365 Sales - Use historical deal patterns to get better insights in Sales Opportunity Agent",
-   "fields": {}
-  },
-  {
-   "date": "2026-10-31",
-   "id": "MC1484007",
-   "type": "removed",
-   "title": "Updated Copilot in Microsoft Edge Experience",
-   "fields": {}
-  },
-  {
-   "date": "2026-10-31",
-   "id": "MC1532259",
-   "type": "removed",
-   "title": "Microsoft Teams: Retirement of Translate slides in PowerPoint Live",
-   "fields": {}
-  },
-  {
-   "date": "2026-10-31",
-   "id": "MC1231437",
-   "type": "removed",
-   "title": "Update PowerPoint to maintain Captions",
-   "fields": {}
-  },
-  {
-   "date": "2026-10-31",
-   "id": "MC1454370",
-   "type": "removed",
-   "title": "Plan for Change: Intune moving to support macOS 15 and higher later this year",
-   "fields": {}
-  },
-  {
-   "date": "2026-10-31",
-   "id": "MC1454371",
-   "type": "removed",
-   "title": "Plan for Change: Intune moving to support iOS/iPadOS 18 and higher later this year",
-   "fields": {}
-  },
-  {
-   "date": "2026-10-31",
-   "id": "MC1465773",
-   "type": "removed",
-   "title": "Microsoft Viva Engage: Microsoft Entra permissions required for community and membership administration",
-   "fields": {}
-  },
-  {
-   "date": "2026-10-31",
-   "id": "MC1476322",
-   "type": "removed",
-   "title": "Customized PowerBI reports behavior after major report updates",
-   "fields": {}
-  },
-  {
-   "date": "2026-10-31",
-   "id": "MC1479512",
-   "type": "removed",
-   "title": "(Updated) Microsoft Teams: Updates to Teams Events licensing for business, frontline, and education customers",
-   "fields": {}
-  },
-  {
-   "date": "2026-10-31",
-   "id": "MC1448890",
-   "type": "removed",
-   "title": "Power Automate - Legacy chatbot retirement",
-   "fields": {}
-  },
-  {
-   "date": "2026-10-31",
-   "id": "MC1464821",
-   "type": "removed",
-   "title": "Dynamics 365 Project Operations - Show accounting currency with the correct label",
-   "fields": {}
-  },
-  {
-   "date": "2026-10-31",
-   "id": "MC1464869",
-   "type": "removed",
-   "title": "Dynamics 365 Contact Center - Platform observability and plug-in performance",
-   "fields": {}
-  },
   {
    "date": "2026-11-01",
    "id": "MC1484511",
@@ -24067,6 +23910,200 @@
    "id": "MC1532248",
    "type": "removed",
    "title": "Activity in other accounts and orgs panel improvements",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-01",
+   "id": "MC1486289",
+   "type": "changed",
+   "title": "(Updated) Microsoft Purview |Unified Classification Management Experience",
+   "fields": {
+    "title": [
+     "Microsoft Purview |Unified Classification Management Experience",
+     "(Updated) Microsoft Purview |Unified Classification Management Experience"
+    ],
+    "end": [
+     "2026-12-30",
+     "2027-05-03"
+    ],
+    "tags": [
+     [
+      "Admin impact",
+      "New feature"
+     ],
+     [
+      "Admin impact",
+      "New feature",
+      "Updated message"
+     ]
+    ],
+    "bodyHash": [
+     "f5f26bbdc7b4b8d7",
+     "bd17598896ccd948"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-01",
+   "id": "MC1574655",
+   "type": "new",
+   "title": "Microsoft Purview | Data Lifecycle Management - Support version trimming for retained data in OneDrive and SharePoint",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-01",
+   "id": "MC1574656",
+   "type": "new",
+   "title": "Sign in Improvements for Entra accounts using Authenticator App",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-01",
+   "id": "MC1574657",
+   "type": "new",
+   "title": "Microsoft Entra: Strengthening Seamless SSO security with Kerberos channel binding",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-01",
+   "id": "MC1574658",
+   "type": "new",
+   "title": "Reactions support for 100,000 person Events",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-01",
+   "id": "MC1574661",
+   "type": "new",
+   "title": "Microsoft Viva Engage: Calendar invitations for events and community settings",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-01",
+   "id": "MC1574663",
+   "type": "new",
+   "title": "Facilitator followup mode",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-01",
+   "id": "MC1574664",
+   "type": "new",
+   "title": "eSignature for Microsoft 365 - Recipient groups",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-01",
+   "id": "MC1574667",
+   "type": "new",
+   "title": "Microsoft Word for iPhone and iPad: App update required to access the latest supported Copilot capabilities",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-01",
+   "id": "MC1574670",
+   "type": "new",
+   "title": "Microsoft Viva Glint: Enhanced multi-attribute report exports",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-01",
+   "id": "MC1574673",
+   "type": "new",
+   "title": "Microsoft Viva Engage: New conversation analytics engagement insights",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-01",
+   "id": "MC1574674",
+   "type": "new",
+   "title": "Notice - Availability of Microsoft (no Teams) Suites in the EEA",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-01",
+   "id": "MC999442",
+   "type": "changed",
+   "title": "Microsoft Purview | Data Lifecycle Management: Retention based on “last accessed” for OneDrive and SharePoint files",
+   "fields": {
+    "end": [
+     "2027-05-03",
+     "2027-05-10"
+    ],
+    "bodyHash": [
+     "607aa04fed6a0caa",
+     "29fa6c29e4c2f69c"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-01",
+   "id": "MC1282571",
+   "type": "removed",
+   "title": "Copilot entry point changes in Excel",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-01",
+   "id": "MC1392568",
+   "type": "removed",
+   "title": "Microsoft Defender for Endpoint: Support for Amazon Linux 2 (ARM64) retiring October 31, 2026",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-01",
+   "id": "MC1440980",
+   "type": "removed",
+   "title": "(Updated) Microsoft Teams: Update the Teams mobile app to maintain Calendar functionality",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-01",
+   "id": "MC1447673",
+   "type": "removed",
+   "title": "Microsoft Teams: Users can report security concerns in group calls",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-01",
+   "id": "MC1449170",
+   "type": "removed",
+   "title": "Microsoft Edge: Retirement of default unload event support",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-01",
+   "id": "MC1454352",
+   "type": "removed",
+   "title": "Dynamics 365 Customer Service - Validate knowledge and process adherence with evaluations",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-01",
+   "id": "MC1469565",
+   "type": "removed",
+   "title": "Microsoft Purview | Data Lifecycle Management - Graph API Support for archive mailboxes",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-01",
+   "id": "MC1472598",
+   "type": "removed",
+   "title": "Microsoft 365: Find more actions in the suite header menu",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-01",
+   "id": "MC1485169",
+   "type": "removed",
+   "title": "Dynamics 365 Contact Center - Use role-based enforcement for recording and transcription downloads",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-01",
+   "id": "MC1509800",
+   "type": "removed",
+   "title": "Microsoft Outlook for Android: Multi-select and bulk actions in search results",
    "fields": {}
   }
  ]
