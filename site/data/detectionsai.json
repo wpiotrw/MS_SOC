@@ -344,7 +344,8 @@
   "cves": 2,
   "iocStories": 7,
   "leads": 2,
-  "popular": 6
+  "popular": 6,
+  "intel": 11
  },
  "popular": [
   {
@@ -519,8 +520,14 @@
    "checked": 3,
    "found": 3,
    "reports": [
-    "M365 Token Spray and Replay Campaign",
-    "Microsoft 365 Token-Replay Attacks Compromise 79 Organizations"
+    {
+     "title": "M365 Token Spray and Replay Campaign",
+     "url": "https://detections.ai/intel-exchange/01a16d69-6153-767d-8f6b-5524e6de091d"
+    },
+    {
+     "title": "Microsoft 365 Token-Replay Attacks Compromise 79 Organizations",
+     "url": "https://detections.ai/intel-exchange/01a17a8e-8abc-71a7-b5bc-4287ef03b9a4"
+    }
    ]
   },
   "fake-download-inno-offerloader-proxyware-2026-11": {
@@ -579,7 +586,8 @@
     "on": "2026-12-01",
     "kind": "open",
     "text": "No public source for BrokerSiphon found yet; The Gentlemen ransomware is tracked by Microsoft as Storm-2697."
-   }
+   },
+   "url": "https://detections.ai/intel-exchange/01a2136d-527d-7673-a2a5-8ece597efb54"
   },
   {
    "title": "M365 Session-Theft Intrusion and Automated Email Hiding",
@@ -595,7 +603,8 @@
     "on": "2026-12-01",
     "kind": "noted",
     "text": "Reco, 18 Nov 2026: eight Microsoft 365 accounts taken over with stolen sessions; an inbox rule with a 1-3 character name and no conditions appeared 48 s after sign-in."
-   }
+   },
+   "url": "https://detections.ai/intel-exchange/01a20f94-b71e-755d-ba3d-11249830fb17"
   }
  ],
  "coverage": {
@@ -603,5 +612,106 @@
   "withQueries": 4,
   "cves": 81,
   "cvesWithQueries": 1
+ },
+ "intel": {
+  "storm-0940-artex-connectwise-2026-10": [
+   {
+    "id": "01a165cb-63d5-7042-9f64-6f8ab2668c62",
+    "title": "Storm-0940 Uses ARTEX AI Framework Against ConnectWise",
+    "ws": "Community",
+    "created": "2026-10-22",
+    "desc": "Storm-0940 used the ARTEX agentic AI framework for reconnaissance, password spraying and OAuth abuse against ConnectWise Cloud Backup and M365 tenants.",
+    "url": "https://detections.ai/intel-exchange/01a165cb-63d5-7042-9f64-6f8ab2668c62"
+   },
+   {
+    "id": "01a1aaf3-9c58-735c-88f5-718260aee799",
+    "title": "Storm-0940 AI-Driven ConnectWise Supply Chain Compromise",
+    "ws": "Community",
+    "created": "2026-11-05",
+    "desc": "Storm-0940 automated a supply-chain compromise of ConnectWise applications and downstream cloud environments with ARTEX.",
+    "url": "https://detections.ai/intel-exchange/01a1aaf3-9c58-735c-88f5-718260aee799"
+   },
+   {
+    "id": "01a1f809-53fd-74ba-ad30-aed697c80878",
+    "title": "Detecting Autonomous AI Attack Frameworks via Behavioral Velocity",
+    "ws": "Community",
+    "created": "2026-11-20",
+    "desc": "Actors such as Storm-0940 use autonomous AI frameworks like ARTEX for high-velocity attack chains against AD and cloud.",
+    "url": "https://detections.ai/intel-exchange/01a1f809-53fd-74ba-ad30-aed697c80878"
+   }
+  ],
+  "connectwise-cloud-backup-2026-10": [
+   {
+    "id": "01a14eaf-915e-74d8-81f7-9be0c6de8b36",
+    "title": "ConnectWise SkyKick Supply Chain Credential Abuse",
+    "ws": "Community",
+    "created": "2026-10-18",
+    "desc": "A compromised ConnectWise Cloud Backup (SkyKick) app credential signed in to customer M365 tenants as the application; over 300 succeeded.",
+    "url": "https://detections.ai/intel-exchange/01a14eaf-915e-74d8-81f7-9be0c6de8b36"
+   },
+   {
+    "id": "01a15301-d26c-724f-b580-a0c64f4c3dbb",
+    "title": "ConnectWise Cloud Backup Microsoft 365 Tenant Compromise",
+    "ws": "Community",
+    "created": "2026-10-19",
+    "desc": "Compromised ConnectWise Cloud Backup application identities gave access to Microsoft 365 tenants across sectors.",
+    "url": "https://detections.ai/intel-exchange/01a15301-d26c-724f-b580-a0c64f4c3dbb"
+   },
+   {
+    "id": "01a165cb-63d5-7042-9f64-6f8ab2668c62",
+    "title": "Storm-0940 Uses ARTEX AI Framework Against ConnectWise",
+    "ws": "Community",
+    "created": "2026-10-22",
+    "desc": "Storm-0940 used the ARTEX agentic AI framework for reconnaissance, password spraying and OAuth abuse against ConnectWise Cloud Backup and M365 tenants.",
+    "url": "https://detections.ai/intel-exchange/01a165cb-63d5-7042-9f64-6f8ab2668c62"
+   }
+  ],
+  "huntress-m365-token-replay-spray-2026-10": [
+   {
+    "id": "01a16d69-6153-767d-8f6b-5524e6de091d",
+    "title": "M365 Token Spray and Replay Campaign",
+    "ws": "Community",
+    "created": "2026-10-24",
+    "desc": "AiTM phishing and device code flows stole M365 session tokens, replayed to register rogue devices and wipe MFA methods at 79 organizations.",
+    "url": "https://detections.ai/intel-exchange/01a16d69-6153-767d-8f6b-5524e6de091d"
+   },
+   {
+    "id": "01a17a8e-8abc-71a7-b5bc-4287ef03b9a4",
+    "title": "Microsoft 365 Token-Replay Attacks Compromise 79 Organizations",
+    "ws": "Community",
+    "created": "2026-10-26",
+    "desc": "AiTM relays stole and replayed Microsoft 365 session tokens; rogue devices and MFA methods registered for persistence.",
+    "url": "https://detections.ai/intel-exchange/01a17a8e-8abc-71a7-b5bc-4287ef03b9a4"
+   }
+  ],
+  "m365-token-spray-replay-1337-services-2026": [
+   {
+    "id": "01a16d69-6153-767d-8f6b-5524e6de091d",
+    "title": "M365 Token Spray and Replay Campaign",
+    "ws": "Community",
+    "created": "2026-10-24",
+    "desc": "AiTM phishing and device code flows stole M365 session tokens, replayed to register rogue devices and wipe MFA methods at 79 organizations.",
+    "url": "https://detections.ai/intel-exchange/01a16d69-6153-767d-8f6b-5524e6de091d"
+   },
+   {
+    "id": "01a17a8e-8abc-71a7-b5bc-4287ef03b9a4",
+    "title": "Microsoft 365 Token-Replay Attacks Compromise 79 Organizations",
+    "ws": "Community",
+    "created": "2026-10-26",
+    "desc": "AiTM relays stole and replayed Microsoft 365 session tokens; rogue devices and MFA methods registered for persistence.",
+    "url": "https://detections.ai/intel-exchange/01a17a8e-8abc-71a7-b5bc-4287ef03b9a4"
+   }
+  ],
+  "CVE-2026-124194": [
+   {
+    "id": "01a1d161-3621-72cf-842d-f8e6836c5e4c",
+    "title": "Microsoft Outlook Zero-Day Spoofing Vulnerability (CVE-2026-124194)",
+    "ws": "Community",
+    "created": "2026-11-12",
+    "desc": "A crafted message file makes Outlook connect out without warning and can expose the user's NTLMv2 hash; on CISA KEV.",
+    "url": "https://detections.ai/intel-exchange/01a1d161-3621-72cf-842d-f8e6836c5e4c",
+    "author": "Mateus Dornelas"
+   }
+  ]
  }
 }

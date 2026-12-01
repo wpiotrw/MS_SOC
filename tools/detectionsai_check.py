@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """detectionsai_check.py - guard for site/data/detectionsai.json (CLAUDE.md 5ic).
 
-Links and metadata only: refuses any query text, links that are not https://detections.ai/detections/<id>,
-descriptions over 160 characters and untrusted-data markers. Exit 1 = do not commit.
+Links and metadata only: refuses any query text, links that are not https://detections.ai/detections/<id> (queries)
+or https://detections.ai/intel-exchange/<id> of the Community group (5ih: public intel reports - a hunt-package report
+is 404 without sign-in), descriptions over 160 characters and untrusted-data markers. Exit 1 = do not commit.
 """
 import json, os, re, sys
 
@@ -18,15 +19,29 @@ def main():
         print("FAIL cannot read:", e); return 1
     bad = []
     items = list(d.get("daily", [])) + list(d.get("popular", [])) + [x for v in (d.get("stories") or {}).values() for x in v] + [x for v in (d.get("cves") or {}).values() for x in v]
-    # 5id: leads and iocs carry no link at all (intel pages need sign-in) and no query text
+    INTEL = re.compile(r"https://detections\.ai/intel-exchange/[A-Za-z0-9-]+")
+    IKEYS = {"id", "title", "author", "ws", "created", "desc", "url"}
+    # 5ih: intel reports - Community only, public page link, short description
+    for k, v in (d.get("intel") or {}).items():
+        for x in v:
+            if set(x) - IKEYS: bad.append("intel %s: fields not allowed" % k)
+            if x.get("ws") != "Community": bad.append("intel %s: %s is not a Community report (not public)" % (k, x.get("id")))
+            if not INTEL.fullmatch(x.get("url", "")): bad.append("intel %s: bad url" % k)
+            if len(str(x.get("desc") or "")) > 160 or "untrusted_data" in json.dumps(x) or KQL.search(json.dumps(x)): bad.append("intel %s: desc too long, markers or query text" % k)
+    # 5id: leads and iocs carry no query text; 5ih: their only link is the public Intel Exchange page
     for ld in d.get("leads", []):
-        if set(ld) - {"title", "created", "summary", "keywords", "source", "related", "verdict"}: bad.append("lead %s: fields not allowed" % ld.get("title"))
+        if set(ld) - {"title", "created", "summary", "keywords", "source", "related", "verdict", "url"}: bad.append("lead %s: fields not allowed" % ld.get("title"))
+        if "url" in ld and not INTEL.fullmatch(ld["url"]): bad.append("lead %s: url is not an Intel Exchange page" % ld.get("title"))
+        ld = {k2: v2 for k2, v2 in ld.items() if k2 != "url"}
         vd = ld.get("verdict")   # 5ig: what the morning analysis decided about the lead
         if vd is not None and (set(vd) - {"on", "kind", "text", "story"} or vd.get("kind") not in ("covered", "noted", "open") or len(str(vd.get("text") or "")) > 240): bad.append("lead %s: verdict not {on, kind covered|noted|open, text <= 240, story}" % ld.get("title"))
         if "http" in json.dumps(ld) or KQL.search(json.dumps(ld)): bad.append("lead %s: a link or query text" % ld.get("title"))
         if len(ld.get("summary", "")) > 220: bad.append("lead %s: summary over 220 characters" % ld.get("title"))
     for k, v in (d.get("iocs") or {}).items():
-        if set(v) - {"checked", "found", "reports"} or "http" in json.dumps(v): bad.append("iocs %s: fields not allowed or a link" % k)
+        if set(v) - {"checked", "found", "reports"}: bad.append("iocs %s: fields not allowed" % k)
+        for r in v.get("reports") or []:
+            if isinstance(r, dict) and (set(r) - {"title", "url"} or not INTEL.fullmatch(r.get("url", ""))): bad.append("iocs %s: report link is not an Intel Exchange page" % k)
+            elif not isinstance(r, dict) and "http" in str(r): bad.append("iocs %s: a link in a title" % k)
     for it in items:
         extra = set(it) - KEYS
         if extra: bad.append("%s: fields not allowed %s" % (it.get("id"), sorted(extra)))

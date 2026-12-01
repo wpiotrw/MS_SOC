@@ -26652,6 +26652,22 @@ popoludniowym?" Porownanie zakladek nawigacji z TABS w `changes_app.html`: brako
 `#indev`, `#kql`, `#portal`. Test 30 XI: 88 KQL, 15 Portal, 3 In development. Poza diff zostaja: Overview i Today (zbiorcze),
 Sources (stan linkow - szum), Products, About.
 
+**§5ih (1 XII 2026)** — INTEL EXCHANGE (detections.ai) PUBLICZNIE. Piotr: "detections ai ma tez strone intel-exchange ...
+logowanie nie jest potrzebne, tez mozemy wykorzystac". Sprawdzone 1 XII (curl, bez logowania): raport grupy Community =
+HTTP 200 (np. 01a1d161… Outlook CVE-2026-124194, 01a20f94… M365 session theft), raport grupy "Detections.ai Hunt Packages"
+= 404 (01a200fe… Puppet) - stara regula "intel-exchange nie jest publiczne" byla prawdziwa tylko dla hunt packages.
+(1) `detectionsai.json`: nowy klucz `intel: {<story id>|<CVE>: [{id, title, author?, ws: "Community", created, desc ≤160,
+url}]}`, `leads[].url`, `iocs.<id>.reports` moze byc `{title, url}`. Stan 1 XII: Storm-0940/ARTEX 3, ConnectWise Cloud
+Backup 3, token replay (2 historie) po 2, CVE-2026-124194 1; leady BrokerSiphon i M365 session theft z linkiem; IOC
+token replay - 2 tytuly z linkiem. (2) SKRYPT 17: `window.__socDAIntel(L)` (blok "Intel reports on detections.ai"),
+w karcie incydentu zakladka "detections.ai · N" liczy zapytania + raporty (widoczna takze bez zapytan, wtedy bez opisu
+zapytan), w karcie MSRC Hunting (licznik Q + QI), tytul leadu i tytuly raportow IOC sa linkami. (3) `detectionsai_check.py`:
+intel tylko `ws == "Community"` i url `https://detections.ai/intel-exchange/<id>`, lead.url i reports.url tylko taki link.
+(4) `routines/detectionsai.md`: regula licencji (Community = publiczne, body/IOC/detekcje raportu nigdy), krok 10 intel
+(≤ 6 wywolan, dopasowanie po tytule i opisie, nie po tagach - raport Outlooka ma liste niezwiazanych produktow i CVE),
+budzet 30. Wpis What's new 5ih. Pomysly z bloga detections.ai (MCP i hunt packages): tygodniowy przeglad intel
+(Community + grupy + hunt packages) dla /week, "behaviours with no matching detection" dla historii Threat Research.
+
 **§5ig (1 XII 2026)** — DETECTIONS.AI NAPRAWDE DZIALA + OSOBNE ZADANIE "ANALIZY PO PORANNYM". Piotr: "jak oceniasz
 wykorzystanie detections ai? ma realny wplyw?" -> ocena: na 1 XII wplyw prawie zerowy - detectionsai.json mial tylko reczne
 wypelnienie z 30 XI, a poranna rutyna od 26 XI publikowala brief i konczyla bez STEP -1b/-1c/-1d i 5a (ostatnie
@@ -40879,6 +40895,18 @@ odtad CZTERNASCIE (4-17).**
     h.insertBefore(box, lib.nextSibling);
     return true;
   }
+  /* §5ih (1 XII 2026, owner: "Intel Exchange pages need no sign-in - use them too"): an intel report of the Community
+     group is a public page (checked: 200 without signing in; a hunt-package report is 404). Title, author, date and
+     detections.ai's one-sentence description - the report itself is read there. */
+  function intelBlock(L) {
+    var b = el("div", "s5ih-intel"); b.appendChild(el("p", "mcb-k", "Intel reports on detections.ai · " + L.length));
+    b.appendChild(el("p", "s5el-mut", "Analyses that detection engineers publish on detections.ai Intel Exchange - public pages, no sign-in needed. A report there can list products or CVEs that are not part of the threat: check against its sources."));
+    L.forEach(function (x) { var r = el("div", "s5ic-row"), a = el("a", "s5ic-t", x.title); a.href = x.url; a.target = "_blank"; a.rel = "noopener"; r.appendChild(a);
+      if (x.desc) r.appendChild(el("p", "s5ic-d", x.desc));
+      r.appendChild(el("p", "s5el-mut s5ic-m", ["Intel Exchange", x.author ? "by " + x.author : "", dmy(x.created)].filter(Boolean).join(" · "))); b.appendChild(r); });
+    return b;
+  }
+  window.__socDAIntel = intelBlock;
   /* ===== §5id (30 XI 2026, owner: "can you do the next-stage proposals too?") ===== */
   /* (1) a CVE row of the brief (MSRC panel): the KQL that detections.ai has for that CVE */
   window.__socDACve = function (cve, host) {
@@ -40895,8 +40923,9 @@ odtad CZTERNASCIE (4-17).**
     sec.appendChild(el("p", "s5id-ioc " + (x.found ? "s5id-hit" : "s5id-none"), x.found
       ? x.found + " of the " + x.checked + " indicators checked are also named in intel on detections.ai - an independent confirmation that this infrastructure belongs to the campaign."
       : "None of the " + x.checked + " indicators checked is named in intel on detections.ai yet - that does not make them harmless."));
-    if ((x.reports || []).length) { var ul = el("ul", "s5id-rep"); x.reports.forEach(function (t) { ul.appendChild(el("li", null, t)); }); sec.appendChild(ul);
-      sec.appendChild(el("p", "s5el-mut", "Report titles as detections.ai names them; the reports open there after signing in.")); }
+    if ((x.reports || []).length) { var ul = el("ul", "s5id-rep"); x.reports.forEach(function (t) { var li = el("li");   /* §5ih: {title, url} opens the public report */
+        if (t && t.url) { var a = el("a", null, t.title); a.href = t.url; a.target = "_blank"; a.rel = "noopener"; li.appendChild(a); } else li.textContent = (t && t.title) || t; ul.appendChild(li); }); sec.appendChild(ul);
+      sec.appendChild(el("p", "s5el-mut", "Report titles as detections.ai names them; a linked title opens the public Intel Exchange page.")); }
     return sec;
   };
   /* (3) early warning: intel about Microsoft 365 / Entra / Azure that Threat Research does not carry yet */
@@ -40907,7 +40936,7 @@ odtad CZTERNASCIE (4-17).**
     var box = el("details", "s5el-box s5id-leads"); box.id = "s5id-leads"; box.open = true;
     var sm = el("summary"); sm.appendChild(el("span", "s5el-bt", "Leads from detections.ai · " + L.length));
     sm.appendChild(el("span", "s5el-bs", "intel about Microsoft cloud not yet among the incidents above - to check, not confirmed by this portal")); box.appendChild(sm);
-    L.forEach(function (x) { var r = el("div", "s5ic-row"); r.appendChild(el("span", "s5ic-t s5id-lt", x.title));
+    L.forEach(function (x) { var r = el("div", "s5ic-row"), lt; if (x.url) { lt = el("a", "s5ic-t s5id-lt", x.title); lt.href = x.url; lt.target = "_blank"; lt.rel = "noopener"; } else lt = el("span", "s5ic-t s5id-lt", x.title); r.appendChild(lt);   /* §5ih: the public Intel Exchange page */
       r.appendChild(el("p", "s5ic-d", x.summary || ""));
       r.appendChild(el("p", "s5el-mut s5ic-m", ["reported on detections.ai " + dmy(x.created), x.source || "", (x.keywords || []).length ? "search: " + x.keywords.join(", ") : ""].filter(Boolean).join(" · ")));
       if (x.verdict) { var vd = el("p", "s5ig-vd s5ig-" + (x.verdict.kind || "open")); vd.appendChild(el("b", null, x.verdict.kind === "covered" ? "In Threat Research: " : x.verdict.kind === "noted" ? "Analysed: " : "Checked " + dmy(x.verdict.on) + ": "));   /* §5ig: what the morning analysis decided */
@@ -45007,11 +45036,13 @@ odtad CZTERNASCIE (4-17).**
     group("Our analysis", "written by this portal, tables checked on Microsoft Learn", own, "s5ez-kg-ours", ownline, "Written by us");
     /* §5ic (30 XI 2026, owner: "a separate detections.ai tab in the incident card - first or last?"): last, after our own -
        these are links out; the description is public, the query opens after signing in to detections.ai */
-    if (dai.length) {
-      var g = el("div", "s5ez-kg s5ic-kg"); g.appendChild(el("p", "s5ez-bh", "On detections.ai · " + dai.length));
-      g.appendChild(el("p", "s5el-mut s5ez-ks", "Detection engineers' queries for this incident on detections.ai. The title opens the query there: the description is public, the KQL shows after signing in (free, by invitation). We link to it and do not copy the query."));
+    var dint = (((window.__socDAData || {}).intel || {})[s.id] || []);   /* §5ih: public Intel Exchange reports */
+    if (dai.length || dint.length) {
+      var g = el("div", "s5ez-kg s5ic-kg"); g.appendChild(el("p", "s5ez-bh", "On detections.ai · " + (dai.length + dint.length)));
+      if (dai.length) g.appendChild(el("p", "s5el-mut s5ez-ks", "Detection engineers' queries for this incident on detections.ai. The title opens the query there: the description is public, the KQL shows after signing in (free, by invitation). We link to it and do not copy the query."));
       dai.forEach(function (q) { g.appendChild(window.__socDARow ? window.__socDARow(q) : el("p", null, q.title)); });
-      KG.push({ g: g, tab: "detections.ai · " + dai.length, cls: "s5ic-kg" });
+      if (dint.length && window.__socDAIntel) g.appendChild(window.__socDAIntel(dint));
+      KG.push({ g: g, tab: "detections.ai · " + (dai.length + dint.length), cls: "s5ic-kg" });
     }
     if (KG.length < 2) { KG.forEach(function (x) { ck.appendChild(x.g); }); return; }
     [].slice.call(sum.children).forEach(function (ch) { if (ch !== kb && !ch.classList.contains("s5ez-ks")) ch.remove(); });   /* the tabs carry the counts now */
@@ -49268,13 +49299,14 @@ odtad CZTERNASCIE (4-17).**
     var wm = el("div", "s5hw-pane"), M = mentions(c.id);
     if (M.length) M.forEach(function (t) { wm.appendChild(btn(t.name + " →", "s5hw-mc", function () { close(); var b = document.getElementById("tabbtn-" + t.id); if (b) b.click(); setTimeout(function () { if (window.find) try { window.find(c.id); } catch (e) {} }, 500); })); });
     else wm.appendChild(el("p", "s5hw-txt", "No other tab of this portal names " + c.id + " today."));
-    var hu = el("div", "s5hw-pane"), Q = (((window.__socDAData || {}).cves || {})[c.id]) || [];
+    var hu = el("div", "s5hw-pane"), Q = (((window.__socDAData || {}).cves || {})[c.id]) || [], QI = (((window.__socDAData || {}).intel || {})[c.id]) || [];   /* §5ih */
     if (Q.length && window.__socDARow) { hu.appendChild(el("p", "s5el-mut", "Hunting queries on detections.ai - the title opens the query there (sign-in needed for the KQL).")); Q.forEach(function (q) { hu.appendChild(window.__socDARow(q)); }); }
     else hu.appendChild(el("p", "s5hw-txt", "No hunting query for " + c.id + " on detections.ai in the last read. Ctrl K also searches this portal's KQL library."));
+    if (QI.length && window.__socDAIntel) hu.appendChild(window.__socDAIntel(QI));
     var src = el("div", "s5hw-pane");
     [["MSRC Security Update Guide", "https://msrc.microsoft.com/update-guide/vulnerability/" + c.id], ["CVE.org record", "https://www.cve.org/CVERecord?id=" + c.id]].concat((c.kb || []).map(function (kb) { return ["KB" + kb, "https://support.microsoft.com/help/" + kb]; }))
       .forEach(function (s0) { var a = el("a", "s5hw-src", s0[0] + " ↗"); a.href = s0[1]; a.target = "_blank"; a.rel = "noopener"; src.appendChild(a); });
-    var panes = [{ key: "ov", label: "Overview", els: [ov] }, { key: "wm", label: "Where we mention it", n: M.length, els: [wm] }, { key: "hu", label: "Hunting", n: Q.length, els: [hu] }, { key: "src", label: "Sources", els: [src] }];
+    var panes = [{ key: "ov", label: "Overview", els: [ov] }, { key: "wm", label: "Where we mention it", n: M.length, els: [wm] }, { key: "hu", label: "Hunting", n: Q.length + QI.length, els: [hu] }, { key: "src", label: "Sources", els: [src] }];
     if (window.__socCardTabs) window.__socCardTabs.build(k, panes); else panes.forEach(function (p) { p.els.forEach(function (e2) { k.appendChild(e2); }); });
     OV.hidden = false; document.documentElement.classList.add("s5hs-lock"); x.focus();
     try { history.replaceState(null, "", "#cve=" + c.id); } catch (e) {}
@@ -50725,6 +50757,10 @@ details.s5ei-day[data-kf="new"] .s5ei-tile:not(.s5ei-new),details.s5ei-day[data-
 .s5bi-skr li.s5bi-relhit.s5bi-rel-rm.on,.s5bi-skr li.s5bi-relhit.s5bi-rel-rm:hover{background:rgba(15,118,110,.24)}
 .s5bi-skr li.s5bi-relpar-rm{box-shadow:inset 4px 0 0 #0f766e}
 .s5bi-rel-rm .s5bi-relb{background:#0f766e}
+/* §5ih: public Intel Exchange reports on detections.ai */
+.s5ih-intel{margin-top:14px;padding-top:10px;border-top:1px solid var(--border)}
+.s5ih-intel a.s5ic-t,a.s5id-lt{color:var(--accent,#1d4ed8);text-decoration:underline;text-underline-offset:3px}
+ul.s5id-rep a{color:var(--accent,#1d4ed8)}
 /* §5ig: detections.ai - a list older than 36 h says so; what the morning analysis decided about a lead */
 .s5ig-stale{display:inline-block;margin-left:8px;font:700 12px/1.6 var(--sans);border:1px solid #b45309;border-radius:999px;padding:0 9px;background:color-mix(in srgb,#b45309 14%,transparent);color:var(--text)}
 .s5ig-vd{margin:4px 0 0;font-size:13px;color:var(--text)}.s5ig-vd b{font-weight:700}
