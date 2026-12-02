@@ -9,7 +9,7 @@ f1.keywords:
 ms.author: kreagle
 author: k-reagle
 manager: laurawi
-ms.date: 2026-01-27T00:00:00.0000000Z
+ms.date: 2026-11-30T00:00:00.0000000Z
 audience: Admin
 ms.topic: install-set-up-deploy
 ms.service: purview
@@ -130,7 +130,7 @@ Deep dive into your content to scan specific repositories for sensitive content.
 
     Note
 
-    SharePoint Server Subscription Edition (SPSE) with a Public Update (PU) in extended support are supported for SharePoint. For more information see the SharePoint Server Support Policy [updated product servicing policy for SharePoint Server SE](/en-us/sharepoint/product-servicing-policy/updated-product-servicing-policy-for-sharepoint-server-se#policy-overview).
+    For supported SharePoint Server versions and configuration, see [SharePoint requirements](deploy-scanner-prereqs#sharepoint-requirements).
 
     To add your first data store, while on the **Repositories** tab:
 
@@ -148,9 +148,9 @@ Deep dive into your content to scan specific repositories for sensitive content.
 
     If you add a SharePoint path for **Shared Documents**:
 
-    - Specify **Shared Documents** in the path when you want to scan all documents and all folders from Shared Documents. For example: `http://sp013/SharedDocuments`
-    - Specify **Documents** in the path when you want to scan all documents and all folders from a subfolder under Shared Documents. For example: `http://sp013/Documents/SalesReports`
-    - Or, specify only the **FQDN** of your SharePoint, for example `http://sp013` to [discover and scan all SharePoint sites and subsites under a specific URL](deploy-scanner-prereqs#discover-and-scan-all-sharepoint-sites-and-subsites-under-a-specific-url) and subtitles under this URL. Grant scanner **Site Collector Auditor** rights to enable this.
+    - Specify **Shared Documents** in the path when you want to scan all documents and all folders from Shared Documents. For example: `http://sharepoint.contoso.com/SharedDocuments`
+    - Specify **Documents** in the path when you want to scan all documents and all folders from a subfolder under Shared Documents. For example: `http://sharepoint.contoso.com/Documents/SalesReports`
+    - Or, specify only the **FQDN** of your SharePoint, for example `http://sharepoint.contoso.com` to [discover and scan all SharePoint sites and subsites under a specific URL](deploy-scanner-prereqs#discover-and-scan-all-sharepoint-sites-and-subsites-under-a-specific-url) and subtitles under this URL. Grant scanner **Site Collector Auditor** rights to enable this.
 
     For the remaining settings on this pane, don't change them for this initial configuration, but keep them as **Content scan job default**. The default setting means that the data repository inherits the settings from the content scan job.
 
@@ -175,9 +175,7 @@ After you've configured the scanner, perform the following steps to install the 
 
     Important
 
-    You must have the information protection client installed on your machine before installing the scanner.
-
-    For more information, see [Prerequisites for installing and deploying the information protection scanner](deploy-scanner-prereqs).
+    Before installing the scanner, meet the [information protection client requirements](deploy-scanner-prereqs#information-protection-client-requirements).
 2. Open a Windows PowerShell session with the **Run as an administrator** option.
 3. Run the [Install-Scanner](/en-us/powershell/module/purviewinformationprotection/install-scanner) cmdlet, specifying your SQL Server instance on which to create a database for the information protection scanner, and the scanner cluster name that you specified in the preceding section:
 
@@ -520,9 +518,9 @@ For more information, see Supported PowerShell cmdlets.
 
     If you add a SharePoint path for **Shared Documents**:
 
-    - Specify **Shared Documents** in the path when you want to scan all documents and all folders from Shared Documents. For example: `http://sp2013/SharedDocuments`
-    - Specify **Documents** in the path when you want to scan all documents and all folders from a subfolder under Shared Documents. For example: `http://sp2013/Documents/SalesReports`
-    - Or, specify only the **FQDN** of your SharePoint, for example `http://sp2013` to [discover and scan all SharePoint sites and subsites under a specific URL](deploy-scanner-prereqs#discover-and-scan-all-sharepoint-sites-and-subsites-under-a-specific-url) and subtitles under this URL. Grant scanner **Site Collector Auditor** rights to enable this.
+    - Specify **Shared Documents** in the path when you want to scan all documents and all folders from Shared Documents. For example: `http://sharepoint.contoso.com/SharedDocuments`
+    - Specify **Documents** in the path when you want to scan all documents and all folders from a subfolder under Shared Documents. For example: `http://sharepoint.contoso.com/Documents/SalesReports`
+    - Or, specify only the **FQDN** of your SharePoint, for example `http://sharepoint.contoso.com` to [discover and scan all SharePoint sites and subsites under a specific URL](deploy-scanner-prereqs#discover-and-scan-all-sharepoint-sites-and-subsites-under-a-specific-url) and subtitles under this URL. Grant scanner **Site Collector Auditor** rights to enable this.
 
     Use the following syntax when adding SharePoint paths:
 

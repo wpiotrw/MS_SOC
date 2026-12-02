@@ -13,7 +13,7 @@ manager: laurawi
 audience: Admin
 ms.service: purview
 ms.subservice: purview-information-protection
-ms.date: 2026-11-13T00:00:00.0000000Z
+ms.date: 2026-12-01T00:00:00.0000000Z
 ms.collection:
 - purview-compliance
 ms.topic: article
@@ -101,8 +101,9 @@ There are two different methods for automatically applying a sensitivity label t
 
 #### Auto-labeling for SharePoint and OneDrive
 
-    - [PDF documents](sensitivity-labels-office-apps#pdf-support)and Office files for Word (.docx), PowerPoint (.pptx), and Excel (.xlsx) are supported.
+    - [PDF documents](sensitivity-labels-office-apps#pdf-support)and Office files for Word (.doc, .docx), PowerPoint (.ppt, .pptx), and Excel (.xls, .xlsx) are supported by Microsoft Purview auto-labeling policies.
         - These files can be auto-labeled at rest before or after the auto-labeling policies are created. Files can't be auto-labeled if they're part of an open session (the file is open).
+        - Auto-labeling policies created before support for legacy Office files (.doc, .ppt, and .xls) was added automatically label new and modified legacy files that match the policy conditions. To label existing legacy files that the policy previously skipped, you **must edit and save the policy** to trigger a new scan of existing files.
         - Currently, attachments to list items aren't supported and won't be auto-labeled.
 
         Important

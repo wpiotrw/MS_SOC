@@ -12,7 +12,7 @@ author: MSFTTracyP
 manager: laurawi
 audience: Admin
 ms.topic: how-to
-ms.date: 2026-10-14T00:00:00.0000000Z
+ms.date: 2026-12-01T00:00:00.0000000Z
 ms.service: purview
 ms.subservice: purview-information-protection
 ms.collection:
@@ -102,6 +102,18 @@ Applying a sensitivity label in Office for the web or in SharePoint:
 - **Word**: .docx, .docm
 - **Excel**: .xlsx, .xlsm, .xlsb
 - **PowerPoint**: .pptx, .ppsx
+
+Applying a sensitivity label by using a Microsoft Purview auto-labeling policy:
+
+- **Word**: .doc, .docx
+- **Excel**: .xls, .xlsx
+- **PowerPoint**: .ppt, .pptx
+
+Important
+
+Auto-labeling policies created before support for legacy Office files (.doc, .ppt, and .xls) was added automatically label new and modified legacy files that match the policy conditions. To label existing legacy files that the policy previously skipped, you **must edit and save the policy** to trigger a new scan of existing files.
+
+For requirements and configuration, see [Auto-labeling for SharePoint and OneDrive](apply-sensitivity-label-automatically#file-extensions).
 
 Uploading a labeled Office document, and then extracting and displaying that sensitivity label:
 

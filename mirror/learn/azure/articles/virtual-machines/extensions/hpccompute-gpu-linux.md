@@ -83,8 +83,8 @@ This extension supports the following OS distros, depending on driver support fo
 
 | Driver | Linux: Ubuntu | Linux: Red Hat Enterprise Linux |
 | --- | --- | --- |
-| CUDA | 22.04 LTS | 7.9 |
-| GRID | 22.04 LTS  24.04 LTS | 8.2 |
+| CUDA | 22.04 LTS  24.04 LTS  26.04 LTS | 10.2  9.8  8.10 |
+| GRID | 22.04 LTS  24.04 LTS  26.04 LTS | 9.8  9.6  9.4  8.10 |
 
 Note
 

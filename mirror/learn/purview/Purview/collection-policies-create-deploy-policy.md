@@ -60,16 +60,16 @@ If you're new to Microsoft Purview collection policies, here's a list of the cor
 - [Collection policies solution overview](collection-policies-solution-overview).
 - [Collection policies policy reference](collection-policies-policy-reference)
 
-### SKU/subscriptions licensing
+### Licensing
 
 For information on licensing, see
 
 - [Microsoft 365 Enterprise Plans](https://aka.ms/M365EnterprisePlans)
 - [Microsoft 365 Service Descriptions](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-365-security-compliance-licensing-guidance)
 
-[Learn about Microsoft Purview billing models](purview-billing-models)
+Collection policies require Purview E5 (or equivalent) per-seat licenses. Without the required licenses, the collection policies feature isn't available in the Purview portal. Additionally, some collection policies capabilities require the pay-as-you-go billing model. [Learn about Microsoft Purview billing models](purview-billing-models)
 
-## Billing for collection policies
+## Pay-as-you-go billing for collection policies
 
 This feature uses pay-as-you-go billing or per-user licensing for Microsoft Purview capabilities or both. To help you understand and manage your usage, Microsoft Purview provides a **Usage center** in the Microsoft Purview portal. For more information, see [Manage pay-as-you-go and per-user licensing usage](purview-billing-usage). To learn more about Purview billing, see [Purview billing models.](purview-billing-models).
 

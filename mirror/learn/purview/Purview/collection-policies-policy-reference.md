@@ -6,7 +6,7 @@ breadcrumb_path: /purview/breadcrumb/toc.json
 feedback_system: Standard
 uhfHeaderId: MSDocsHeader-Purview
 f1.keywords: CSH
-ms.author: kreagle
+ms.author: brenle
 author: k-reagle
 manager: laurawi
 ms.date: 2025-11-12T00:00:00.0000000Z
@@ -43,12 +43,12 @@ item_type: Content
 source_path: Purview/collection-policies-policy-reference.md
 cmProducts:
 - https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
+- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
 - https://authoring-docs-microsoft.poolparty.biz/devrel/5287f575-02f0-405f-92b7-800456526b0c
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
 spProducts:
 - https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
 - https://authoring-docs-microsoft.poolparty.biz/devrel/06e86142-34c2-4b94-ab9c-9477c21f7152
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
 platformId: c7420f63-d166-d06a-8710-0a772b8ebe5c
 ---
 
@@ -63,6 +63,15 @@ If you're new to collection policies, here's a list of the core articles you nee
 1. [Collection Policies solution overview](collection-policies-solution-overview)
 2. [Collection policy reference](collection-policies-policy-reference) - this article that you're reading now introduces all the components of a DLP policy and how each one influences the behavior of a policy
 3. [Create and Deploy collection policies](collection-policies-create-deploy-policy).
+
+## Licensing
+
+For information on licensing, see
+
+- [Microsoft 365 Enterprise Plans](https://aka.ms/M365EnterprisePlans)
+- [Microsoft 365 Service Descriptions](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-365-security-compliance-licensing-guidance)
+
+Collection policies require Purview E5 (or equivalent) per-seat licenses. Without the required licenses, the collection policies feature isn't available in the Purview portal. Additionally, some collection policies capabilities require the pay-as-you-go billing model. [Learn about Microsoft Purview billing models](purview-billing-models)
 
 ## Conditions
 

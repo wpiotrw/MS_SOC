@@ -10,7 +10,7 @@ f1.keywords:
 ms.author: kreagle
 author: k-reagle
 manager: laurawi
-ms.date: 2026-06-26T00:00:00.0000000Z
+ms.date: 2026-11-30T00:00:00.0000000Z
 audience: ITPro
 ms.topic: how-to
 ms.service: purview
@@ -109,9 +109,9 @@ Here's a list of applicable role groups. To learn more, see [Permissions in the 
 
 Before you deploy DLP on-premises repositories, ensure that the following prerequisites are met:
 
-- The Microsoft Purview Information Protection scanner implements DLP policy matching and policy enforcement. The scanner is installed as part of the information protection client, so your installation must meet all the prerequisites for the rights management encryption service, the information protection client, and the information protection scanner.
+- Meet the [scanner deployment prerequisites](deploy-scanner-prereqs).
 - Deploy the client and scanner. For more information, see, [Install or upgrade the information protection client](information-protection-client#install-or-upgrade-the-information-protection-client) and, [Configuring and installing the information protection scanner](deploy-scanner-configure-install).
-- There must be at least one label and policy published in the tenant, even if all your detection rules are based on sensitive information types only.
+- Review [Label configuration requirements](deploy-scanner-prereqs#label-configuration-requirements), even if all your detection rules are based on sensitive information types only.
 
 ## Deploy the DLP on-premises scanner
 
@@ -145,7 +145,7 @@ Perform the following steps to deploy the DLP on-premises scanner:
     - \*\folder1
     - \*secret\*.docx
     - \*secret\*.\*
-    - https:// sp2010.local/sites/HR
+    - `https://sharepoint.contoso.com/sites/HR`
     - https://\*/HR
 
     1. Here are some examples of unacceptable values use:

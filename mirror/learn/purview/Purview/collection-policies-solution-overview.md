@@ -12,7 +12,7 @@ ms.subservice: purview-collection-policies
 ms.topic: article
 f1.keywords:
 - NOCSH
-ms.author: kreagle
+ms.author: brenle
 author: k-reagle
 manager: laurawi
 ms.date: 2025-11-12T00:00:00.0000000Z
@@ -92,6 +92,15 @@ Collection policies are a component of the Microsoft Purview portal **Classifier
 
 - In the Microsoft Purview portal, select **Solutions** &gt; **Data Loss Prevention** &gt; **Classifiers** &gt; **Collection policies**.
 - Alternately, you can access collection policies in the Microsoft Purview portal from **Solutions** &gt; **Information Protection** &gt; **Classifiers** &gt; **Collection policies**.
+
+## Licensing
+
+For information on licensing, see
+
+- [Microsoft 365 Enterprise Plans](https://aka.ms/M365EnterprisePlans)
+- [Microsoft 365 Service Descriptions](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-365-security-compliance-licensing-guidance)
+
+Collection policies require Purview E5 (or equivalent) per-seat licenses. Without the required licenses, the collection policies feature isn't available in the Purview portal. Additionally, some collection policies capabilities require the pay-as-you-go billing model. [Learn about Microsoft Purview billing models](purview-billing-models)
 
 ## Collection policy configuration overview
 

@@ -49,6 +49,9 @@ Microsoft Intune includes [built-in logs](/en-us/intune/governance/integrate-azu
 
 - **Windows 365 Audit Logs** show administrative activities and changes made to Windows 365 resources, including who performed each action and when it occurred.
 - **Windows 365 Connection Logs** show Cloud PC connection attempts and their outcomes, including the user, device, client platform, session host, gateway, transport type, and IP address.
+- **Windows 365 Connection Error Logs** show errors encountered during Cloud PC connections, including the error code, message, affected user, result, and originating component.
+- **Windows 365 Network Logs** show network performance measurements for Cloud PC connections, including estimated round-trip time and available bandwidth.
+- **Windows 365 Checkpoint Logs** show significant events recorded throughout a Cloud PC connection, including connection and disconnection stages, the component that emitted each event, and related diagnostic parameters.
 
 These logs can also be sent to Azure Monitor services, including storage accounts, Event Hubs, and Log Analytics. Specifically, you can:
 

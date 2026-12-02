@@ -10,6 +10,7 @@ https://learn.microsoft.com/en-us/defender-office-365/attack-simulation-training
 https://learn.microsoft.com/en-us/defender-office-365/attack-simulation-training-insights
 https://learn.microsoft.com/en-us/defender-office-365/attack-simulation-training-landing-pages
 https://learn.microsoft.com/en-us/defender-office-365/attack-simulation-training-simulations
+https://learn.microsoft.com/en-us/defender-office-365/campaigns
 https://learn.microsoft.com/en-us/defender-office-365/configuration-analyzer-for-security-policies
 https://learn.microsoft.com/en-us/defender-office-365/connection-filter-policies-configure
 https://learn.microsoft.com/en-us/defender-office-365/defender-for-office-365-whats-new
@@ -52,4 +53,5 @@ https://learn.microsoft.com/en-us/defender-office-365/teams-message-entity-panel
 https://learn.microsoft.com/en-us/defender-office-365/tenant-allow-block-list-email-spoof-configure
 https://learn.microsoft.com/en-us/defender-office-365/tenant-allow-block-list-teams-domains-configure
 https://learn.microsoft.com/en-us/defender-office-365/tenant-allow-block-list-urls-configure
+https://learn.microsoft.com/en-us/defender-office-365/threat-explorer-real-time-detections-about
 https://learn.microsoft.com/en-us/defender-office-365/zero-hour-auto-purge

@@ -48,13 +48,13 @@ Microsoft Copilot Cowork can complete browser automation for you in Microsoft Ed
 
 Note
 
-In GCC, local browsing is governed by the default-off **Local Browsing Allowed** policy. Enabling local browsing doesn't enable built-in web search, web page retrieval, or image search. For government access and feature differences, see [Cowork in GCC](cowork-government). The web address and admin click path below describe the worldwide experience.
+In GCC, local browsing is governed by the default-off **Local Browsing Allowed** policy. Enabling local browsing doesn't enable built-in web search, web page retrieval, or image search. Learn about government access and feature differences in [Cowork in GCC](cowork-government). The web address and admin click path below describe the worldwide experience.
 
 ## How browser use works
 
 When Cowork needs to use a website to complete a task, it opens a hidden tab in Microsoft Edge and works there. You stay in the Cowork conversation and watch progress through chat updates and the side panel.
 
-Because the tab runs in your own copy of Edge, it uses your existing single sign-on, cookies, and sessions. The agent has exactly the same access to sites that you have when you browse by hand—no more and no less. Credentials, cookies, and session tokens stay on your device.
+Because the tab runs in your own copy of Edge, it uses your existing single sign-on, cookies, and sessions. Cowork doesn't gain access to sites beyond your own permissions, and your organization can further restrict which sites it can use. Credentials, cookies, and session tokens stay on your device.
 
 If Cowork needs information from you to keep going—for example, an address or a confirmation code—it asks you in the chat instead of switching you over to the browser. For sensitive requests, such as signing in, Cowork switches to the browser so you can enter the required information.
 
@@ -72,7 +72,7 @@ Browser use is available in Cowork on the web at https://copilot.cloud.microsoft
 
 Before Cowork can use the browser on your behalf, ensure you meet the following requirements:
 
-- Your tenant admin enabled browser use for your organization. For worldwide tenants, this setting is **Cowork Browsing**. For GCC, use the [government browser policy guidance](cowork-government#cowork-capabilities-in-gcc).
+- Your tenant admin enabled browser use for your organization and included you in its scope. Learn about worldwide tenants in [Manage local browser use](cowork-manage-local-browser). For GCC, use the [government browser policy guidance](cowork-government#cowork-capabilities-in-gcc).
 - You're using Cowork in a browser. This feature isn't currently supported in the desktop app or [on mobile](cowork-mobile).
 - Edge is installed on your device. Edge doesn't need to be your default browser.
 - You're using the recommended minimum Edge version 152.0.4191.53 or higher.
@@ -81,6 +81,15 @@ Before Cowork can use the browser on your behalf, ensure you meet the following 
 ### If you're not using Microsoft Edge
 
 Browser tasks currently work only in Microsoft Edge. If you start Cowork from a different browser or if Edge isn't installed, Cowork still completes every step of your request that doesn't need the browser. For example, if you ask it to file an expense report, it can still pull receipts from Outlook and draft the line items, but Cowork doesn't tell you which steps need Edge. It says that it doesn't have access to a browser tool to complete the task.
+
+## Turn on browser use in Edge
+
+If your admin hasn't configured the Edge browser-action policy, you can turn on browser use in Edge settings.
+
+1. In Microsoft Edge, select **Settings** &gt; **Copilot and AI**.
+2. Under **Copilot browser access**, turn on **Allow Copilot to use your Edge browser**.
+
+If your admin hasn't configured the policy, you can turn the preference on or off yourself. If your admin manages it through an Edge policy, you can't change it yourself. Learn about policy behavior in [Control the Edge browser preference](cowork-manage-local-browser#control-the-edge-browser-preference).
 
 ## First-run consent
 
@@ -93,7 +102,7 @@ Your acknowledgment is stored in Microsoft Edge on your device, not in Cowork.
 
 Note
 
-You can assign policies to user groups to enable browser automation through Edge with Edge 152, released the week of August 24, 2026. Tenant admins can use the Edge policy documented in [Microsoft Edge Browser policy documentation](/en-us/deployedge/microsoft-edge-policies/copilotcoworktoolactionsenabled) to control the Edge instances in which Cowork is allowed to use the browser.
+Your admin can manage the Edge browser preference separately from the tenant browser setting. Learn about the policy states and site restrictions in [Manage local browser use](cowork-manage-local-browser).
 
 ## Run a browser task
 
@@ -122,6 +131,8 @@ In each case, Cowork pauses the task and asks you to take over. When you're done
 
 Because Cowork drives your local Edge, it inherits every site restriction your admin already enforces—web filtering, Conditional Access, browser-management policy, and Microsoft Purview data loss prevention (DLP). The agent has the same reach you do, never more.
 
+Your admin can also restrict Cowork browser actions to specific sites without blocking your ordinary browsing on those sites. Being able to open a site yourself doesn't mean Cowork is allowed to interact with it. Learn more in [Limit the sites Cowork can use](cowork-manage-local-browser#limit-the-sites-cowork-can-use).
+
 If a task can't continue because of a DLP restriction, Cowork tells you which step is blocked, explains that your organization's policy doesn't allow that browser action on that site, and suggests manual steps you can take.
 
 ## Resume an interrupted browser task
@@ -145,15 +156,7 @@ Learn more about tenant-level controls and audit logs in [Manage Cowork](cowork-
 
 ## Admin control
 
-Admins can use the following browser features:
-
-- Opt the tenant in to browser use in the Microsoft 365 admin center.
-- Limit the browser use feature to specific security groups or individuals.
-
-For worldwide and GCC tenants, admins enable Cowork browsing by performing the following steps. This feature is disabled by default.
-
-1. From the menu, select **Copilot** &gt; **Settings** &gt; **View All** &gt; **Cowork settings**.
-2. Under **Allow browser access**, select **Allow Cowork to use the Microsoft Edge browser to perform tasks on behalf of users**.
+Admins control tenant browser permission, which users and groups can use it, the Edge browser preference, and the sites Cowork can interact with. Learn about worldwide administration procedures and policy details in [Manage local browser use](cowork-manage-local-browser). Learn about government guidance in [Cowork in GCC](cowork-government).
 
 ## Related information
 
@@ -162,3 +165,4 @@ For worldwide and GCC tenants, admins enable Cowork browsing by performing the f
 - [Best practices for Cowork](best-practices)
 - [Cowork common questions](cowork-faq)
 - [Manage Cowork](cowork-admin-governance)
+- [Manage local browser use](cowork-manage-local-browser)

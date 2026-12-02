@@ -15,7 +15,7 @@ author: brandondombrowsky
 manager: eliotgra
 ms.author: bdombrowsky
 ms.service: azure-virtual-desktop
-description: Learn how to enable enhanced windowing and integration behaviors for RemoteApps (preview).
+description: Learn about RemoteApp enhancements for Azure Virtual Desktop and Windows 365 Cloud Apps, including prerequisites and how to opt in early.
 ms.topic: how-to
 ms.date: 2026-11-13T00:00:00.0000000Z
 locale: en-us
@@ -36,11 +36,11 @@ source_path: virtual-desktop/remoteapp-enhancements.md
 cmProducts:
 - https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/19ec6774-09b8-473e-a17e-b17b518bbad7
 - https://authoring-docs-microsoft.poolparty.biz/devrel/7814ca69-56be-4667-8a46-86327796c328
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
+- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/72cb4d1c-66f7-4281-99d5-e04a64d084fc
 spProducts:
 - https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ade36b61-c646-4bd8-87ee-f3a843461962
 - https://authoring-docs-microsoft.poolparty.biz/devrel/f15dfcd0-2664-48ba-bb88-f1f86eadbfd1
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
+- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d9ebaec0-4879-449e-9781-0afdce99fe0a
 platformId: f86b791a-718e-66b3-6cfe-792e2cb22f5c
 ---
 
@@ -59,13 +59,13 @@ In order to take advantage of these enhancements, you need the following:
 
     | Session host or Cloud PC operating system | Minimum version/required update |
     | --- | --- |
-    | Windows 11 Enterprise, version 26H2 | [26300.9974 (KB5132061)](https://support.microsoft.com/en-us/servicing/os/windows-11/2025/12/december-1-2025-kb5070311-os-builds-26200-7309-and-26100-7309-preview) |
-    | Windows 11 Enterprise, version 24H2 | [26100.7309 (KB5070311)](https://support.microsoft.com/topic/december-1-2025-kb5070311-os-builds-26200-7309-and-26100-7309-preview-5cd455bf-3291-47fa-b0bf-e5f60d0ea7af) |
+    | Windows 11 Enterprise, version 26H2 | [26300.9974 (KB5132061)](https://support.microsoft.com/en-us/servicing/os/windows-11/2026/11/kb5132061-windows-11-24h2-25h2-26h2-security-update) |
     | Windows 11 Enterprise, version 25H2 | [26200.7309 (KB5070311)](https://support.microsoft.com/topic/december-1-2025-kb5070311-os-builds-26200-7309-and-26100-7309-preview-5cd455bf-3291-47fa-b0bf-e5f60d0ea7af) |
     | Windows 11 Enterprise, version 25H2 (Preview) | [26220.7051 (KB5067115)](https://blogs.windows.com/windows-insider/2025/10/31/announcing-windows-11-insider-preview-build-26220-7051-dev-beta-channels/) |
-    | Windows 11 Enterprise multi-session, version 24H2 | [26100.7309 (KB5070311)](https://support.microsoft.com/topic/december-1-2025-kb5070311-os-builds-26200-7309-and-26100-7309-preview-5cd455bf-3291-47fa-b0bf-e5f60d0ea7af) |
     | Windows 11 Enterprise multi-session, version 25H2 | [26200.7309 (KB5070311)](https://support.microsoft.com/topic/december-1-2025-kb5070311-os-builds-26200-7309-and-26100-7309-preview-5cd455bf-3291-47fa-b0bf-e5f60d0ea7af) |
     | Windows 11 Enterprise multi-session, version 25H2 (Preview) | [26220.7051 (KB5067115)](https://blogs.windows.com/windows-insider/2025/10/31/announcing-windows-11-insider-preview-build-26220-7051-dev-beta-channels/) |
+    | Windows 11 Enterprise, version 24H2 | [26100.7309 (KB5070311)](https://support.microsoft.com/topic/december-1-2025-kb5070311-os-builds-26200-7309-and-26100-7309-preview-5cd455bf-3291-47fa-b0bf-e5f60d0ea7af) |
+    | Windows 11 Enterprise multi-session, version 24H2 | [26100.7309 (KB5070311)](https://support.microsoft.com/topic/december-1-2025-kb5070311-os-builds-26200-7309-and-26100-7309-preview-5cd455bf-3291-47fa-b0bf-e5f60d0ea7af) |
 - Session hosts or Cloud PCs with [SxS Network Stack](whats-new-sxs) version 1.0.2608.28600 or newer installed.
 - A local device running one of the following operating systems:
 
@@ -102,7 +102,25 @@ To check that the RemoteApp enhancements are enabled, open the Connection Inform
 4. Check the "Remote session type" value:
 
     - If "Remote session type" has a value of **RemoteAppV2**, then the RemoteApp enhancements are working.
-    - If "Remote session type" has any other value, then the RemoteApp enhancements aren't working (and the RemoteAppV2 has not been flighted to you, yet). Check that your client and host meet all the prerequisites, and check that you've correctly set the enablement registry value on the host.
+    - If "Remote session type" has any other value, then the RemoteApp enhancements aren't working (and the RemoteAppV2 hasn't rolled out to you yet.). Check that your client and host meet all the prerequisites, and check that you've correctly set the enablement registry value on the host.
+
+## Opt in to RemoteApp enhancements
+
+To get RemoteApp enhancements before they roll out to your environment, you can opt in by setting the registry value to `1`. In the validation environment, you can opt out by setting it to `0`.
+
+1. Set the following registry value on the session hosts or Cloud PCs:
+
+    - **Key**: HKLM\Software\Policies\Microsoft\Windows NT\Terminal Services
+    - **Type**: REG\_DWORD
+    - **Value name**: EnableRemoteAppV2
+    - **Value data**: 1
+
+    If you're enabling these enhancements for [Windows 365 Cloud Apps](/en-us/windows-365/enterprise/cloud-apps), you can deploy this registry value to Cloud PCs using [Remediations in Intune](/en-us/mem/intune/fundamentals/remediations).
+2. Ensure that you haven't disabled either of these Group Policies on the session hosts or Cloud PCs:
+
+    - Local Computer Policy &gt; Computer Configuration &gt; Administrative Templates &gt; Windows Components &gt; Remote Desktop Services &gt; Remote Desktop Session Host &gt; Remote Session Environment &gt; **Use advanced RemoteFX graphics for RemoteApp**
+    - Local Computer Policy &gt; Computer Configuration &gt; Administrative Templates &gt; Windows Components &gt; Remote Desktop Services &gt; Remote Desktop Session Host &gt; Remote Session Environment &gt; **Enable enhanced shell experience for RemoteApp**
+3. Restart the session hosts or Cloud PCs.
 
 ## Known issues and limitations
 

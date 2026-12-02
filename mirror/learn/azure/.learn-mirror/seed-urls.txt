@@ -15,6 +15,7 @@ https://learn.microsoft.com/en-us/azure/ai-foundry/voice-agent-telephony-channel
 https://learn.microsoft.com/en-us/azure/ai-foundry/voice-agent-twilio-phone
 https://learn.microsoft.com/en-us/azure/ai-foundry/voice-first-with-hosted-agent
 https://learn.microsoft.com/en-us/azure/ai-foundry/vs-code-agents-workflow-pro-code
+https://learn.microsoft.com/en-us/azure/architecture
 https://learn.microsoft.com/en-us/azure/azure-arc
 https://learn.microsoft.com/en-us/azure/azure-arc/administer-arc-scvmm
 https://learn.microsoft.com/en-us/azure/azure-arc/agent-release-notes
@@ -385,6 +386,7 @@ https://learn.microsoft.com/en-us/azure/defender-for-cloud/workflow-automations
 https://learn.microsoft.com/en-us/azure/devops/cli/entra-tokens
 https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/entra-oauth
 https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/oauth
+https://learn.microsoft.com/en-us/azure/devops/release-notes/features-timeline
 https://learn.microsoft.com/en-us/azure/dms
 https://learn.microsoft.com/en-us/azure/foundry
 https://learn.microsoft.com/en-us/azure/foundry/agents/conce
@@ -712,6 +714,7 @@ https://learn.microsoft.com/en-us/azure/virtual-machines/disks-redundancy
 https://learn.microsoft.com/en-us/azure/virtual-machines/disks-shared
 https://learn.microsoft.com/en-us/azure/virtual-machines/disks-shared-enable
 https://learn.microsoft.com/en-us/azure/virtual-machines/disks-understand-billing
+https://learn.microsoft.com/en-us/azure/virtual-machines/enable-nvme-temp-faqs
 https://learn.microsoft.com/en-us/azure/virtual-machines/estimated-vm-create-cost-card
 https://learn.microsoft.com/en-us/azure/virtual-machines/extensions/agent-linux-fips
 https://learn.microsoft.com/en-us/azure/virtual-machines/extensions/chef
@@ -733,11 +736,14 @@ https://learn.microsoft.com/en-us/azure/virtual-machines/linux/azure-hybrid-bene
 https://learn.microsoft.com/en-us/azure/virtual-machines/linux/azure-n-series-amd-gpu-driver-linux-installation-guide
 https://learn.microsoft.com/en-us/azure/virtual-machines/linux/endorsed-distros
 https://learn.microsoft.com/en-us/azure/virtual-machines/linux/expand-disks
+https://learn.microsoft.com/en-us/azure/virtual-machines/linux/migrate-to-premium-storage-using-azure-site-recovery
 https://learn.microsoft.com/en-us/azure/virtual-machines/linux/n-series-driver-setup
 https://learn.microsoft.com/en-us/azure/virtual-machines/linux/scheduled-events
 https://learn.microsoft.com/en-us/azure/virtual-machines/linux/spot-cli
 https://learn.microsoft.com/en-us/azure/virtual-machines/linux/spot-template
 https://learn.microsoft.com/en-us/azure/virtual-machines/linux/tutorial-disaster-recovery
+https://learn.microsoft.com/en-us/azure/virtual-machines/linux/tutorial-lamp-stack
+https://learn.microsoft.com/en-us/azure/virtual-machines/linux/tutorial-lemp-stack
 https://learn.microsoft.com/en-us/azure/virtual-machines/linux/tutorial-manage-disks
 https://learn.microsoft.com/en-us/azure/virtual-machines/mdsv4-series
 https://learn.microsoft.com/en-us/azure/virtual-machines/migration/sizes/previous-gen-series-capacity-limitations
@@ -829,6 +835,8 @@ https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/
 https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/epsv6-series
 https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/epsv7-series
 https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/esv6-series
+https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/mbdsv4-series
+https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/mbsv4-series
 https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/mdsv4-series
 https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/mpdsv4-series
 https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/msv4-series
@@ -862,6 +870,7 @@ https://learn.microsoft.com/en-us/azure/virtual-machines/windows/spot-powershell
 https://learn.microsoft.com/en-us/azure/virtual-machines/windows/tutorial-disaster-recovery
 https://learn.microsoft.com/en-us/azure/virtual-machines/workloads/canonical/ubuntu-pro-in-place-scale-sets-upgrade
 https://learn.microsoft.com/en-us/azure/virtual-machines/workloads/centos/centos-end-of-life
+https://learn.microsoft.com/en-us/azure/virtual-machines/workloads/oracle
 https://learn.microsoft.com/en-us/azure/virtual-machines/workloads/redhat/byos
 https://learn.microsoft.com/en-us/azure/virtual-machines/workloads/redhat/jboss-eap-azure-vm
 https://learn.microsoft.com/en-us/azure/virtual-machines/zone-resilience

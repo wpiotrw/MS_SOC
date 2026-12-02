@@ -9,7 +9,7 @@ f1.keywords:
 ms.author: kreagle
 author: k-reagle
 manager: laurawi
-ms.date: 2026-10-26T00:00:00.0000000Z
+ms.date: 2026-11-30T00:00:00.0000000Z
 audience: Admin
 ms.topic: get-started
 ms.service: purview
@@ -79,7 +79,7 @@ You must have a Windows Server computer to run the scanner, which has the follow
 | **RAM** | 8 GB |
 | **Disk space** | 10-GB free space (average) for temporary files. The scanner requires sufficient disk space to create temporary files for each file that it scans, four files per core. The recommended disk space of 10 GB allows for 4 core processors scanning 16 files that each have a file size of 625 MB. |
 | **Operating system** | A 64-bit version of Windows Server that is supported under the Microsoft Lifecycle Policy, including versions in extended support. To confirm whether a specific version is supported, see [Windows Server release information](/en-us/windows/release-health/windows-server-release-info). **Note**: For testing or evaluation purposes in a non-production environment, you can also use any Windows operating system that is [supported by the information protection client](information-protection-client#requirements-for-deploying-the-information-protection-client).  Server Core and Nano Server aren't supported. |
-| **- Network connectivity** | Your scanner computer can be a physical or virtual computer with a fast and reliable network connection to the data stores to be scanned.  If internet connectivity is not possible because of your organization policies, see Deploying the scanner with alternative configurations. Otherwise, make sure that this computer has internet connectivity that allows the following URLs over HTTPS (port 443):- \*.aadrm.com - \*.azurerms.com- \*.informationprotection.azure.com  - informationprotection.hosting.portal.azure.net  - \*.aria.microsoft.com - \*.protection.outlook.com - \*.events.data.microsoft.com - config.edge.skype.com |
+| **Network connectivity** | Your scanner computer can be a physical or virtual computer with a fast and reliable network connection to the data stores to be scanned. Configure internet connectivity to meet the [firewall and network infrastructure requirements for the Azure Rights Management service](rights-management-requirements#firewalls-and-network-infrastructure). Use the linked Microsoft 365 endpoint reference for the required destinations and ports for your cloud environment, in addition to the requirements listed in that section. If internet connectivity is not possible because of your organization's policies, see Deploying the scanner with alternative configurations. |
 | **NFS shares** | To support scans on NFS shares, services for NFS must be deployed on the scanner machine. On your machine, navigate to the **Windows Features (Turn Windows features on or off)** settings dialog, and select the following items: **Services for NFS** &gt; **Administrative Tools** and **Client for NFS**. |
 | **Microsoft Office iFilter** | When your scanner is installed on a Windows server machine, you must also install the Microsoft Office iFilter in order to scan .zip files for sensitive information types. For more information, see the [Microsoft download site](https://www.microsoft.com/download/details.aspx?id=17062). |
 
@@ -112,7 +112,9 @@ To store the scanner configuration data, use an SQL server with the following re
 
     If you're working on a shared server, make sure that the recommended number of cores are free for the scanner database to work.
 
-    SQL Server 2016 is the minimum version for the following editions:
+    Your SQL Server version must be in mainstream or extended support, or have active [Extended Security Updates (ESUs)](/en-us/sql/sql-server/end-of-support/sql-server-extended-security-updates) coverage. For lifecycle information, see [SQL Server end of support options](/en-us/sql/sql-server/end-of-support/sql-server-end-of-support-overview).
+
+    The following SQL Server editions are supported:
 
     - SQL Server Enterprise
     - SQL Server Standard
@@ -166,7 +168,7 @@ You must install the full client for the scanner. Do not install the client with
 
 ## Label configuration requirements
 
-You must have at least one sensitivity label configured in the Microsoft Purview portal for the scanner account, to apply classification and, optionally, encryption.
+You must have at least one sensitivity label configured in the Microsoft Purview portal and published in a label policy to the scanner account, to apply classification and, optionally, encryption. This requirement also applies when you use the scanner for data loss prevention (DLP), even if all your detection rules are based on sensitive information types only.
 
 The *scanner account* is the account that you'll specify in the **DelegatedUser** parameter of the [Set-Authentication](/en-us/powershell/module/purviewinformationprotection/set-authentication) cmdlet, run when configuring your scanner.
 
@@ -185,14 +187,14 @@ To scan SharePoint document libraries and folders, ensure that your SharePoint s
 
 | Requirement | Description |
 | --- | --- |
-| **Supported versions** | SharePoint Server Subscription Edition (SPSE) in extended support. For more information see the SharePoint Server Support Policy [updated product servicing policy for SharePoint Server SE](/en-us/sharepoint/product-servicing-policy/updated-product-servicing-policy-for-sharepoint-server-se#policy-overview). |
+| **Supported versions** | A supported build of SharePoint Server Subscription Edition (SPSE). For more information, see [Updated product servicing policy for SharePoint Server Subscription Edition](/en-us/sharepoint/product-servicing-policy/updated-product-servicing-policy-for-sharepoint-server-se#policy-overview). |
 | **Versioning** | When you use [versioning](/en-us/sharepoint/governance/versioning-content-approval-and-check-out-planning), the scanner inspects and labels the last published version. If the scanner labels a file and [content approval](/en-us/sharepoint/governance/versioning-content-approval-and-check-out-planning#plan-content-approval) is required, that labeled file must be approved to be available for users. |
 | **Large SharePoint farms** | For large SharePoint farms, check whether you need to increase the list view threshold (by default, 5,000) for the scanner to access all files. For more information, see [Manage large lists and libraries in SharePoint](https://support.office.com/article/manage-large-lists-and-libraries-in-sharepoint-b8588dae-9387-48c2-9248-c24122f07c59#__bkmkchangelimit&amp;ID0EAABAAA=Server). |
 | **Long file paths** | If you have long file paths in SharePoint, ensure that your SharePoint server's [httpRuntime.maxUrlLength](/en-us/dotnet/api/system.web.configuration.httpruntimesection.maxurllength) value is larger than the default 260 characters. For more information, see the next section, Avoid scanner timeouts in SharePoint. |
 
 ### Avoid scanner timeouts in SharePoint
 
-If you have long file paths in SharePoint version 2013 or higher, ensure that your SharePoint server's [httpRuntime.maxUrlLength](/en-us/dotnet/api/system.web.configuration.httpruntimesection.maxurllength) value is larger than the default 260 characters.
+If you have long file paths in SharePoint, ensure that your SharePoint server's [httpRuntime.maxUrlLength](/en-us/dotnet/api/system.web.configuration.httpruntimesection.maxurllength) value is larger than the default 260 characters.
 
 This value is defined in the **HttpRuntimeSection** class of the `ASP.NET` configuration.
 
@@ -221,13 +223,9 @@ For more information, see [Supported file types](information-protection-client#s
 
 By default, to scan files, your file paths must have a maximum of 260 characters.
 
-To scan files with file paths of more than 260 characters, install the scanner on a computer with one of the following Windows versions, and configure the computer as needed:
+To scan files with file paths of more than 260 characters, configure the scanner computer to support long paths. For supported operating systems, see Windows Server requirements.
 
-| Windows version | Description |
-| --- | --- |
-| **Windows 2016 or later** | Configure the computer to support long paths |
-| **Windows 10 or Windows Server 2016** | Define the following [group policy setting](/en-us/archive/blogs/jeremykuhne/net-4-6-2-and-long-paths-on-windows-10): **Local Computer Policy** &gt; **Computer Configuration** &gt; **Administrative Templates** &gt; **All Settings** &gt; **Enable Win32 long paths**. For more information long file path support in these versions, see the [Maximum Path Length Limitation](/en-us/windows/desktop/FileIO/naming-a-file#maximum-path-length-limitation) section from the Windows 10 developer documentation. |
-| **Windows 10, version 1607 or later** | Opt in for the updated **MAX\_PATH** functionality. For more information, see [Enable Long Paths in Windows 10 versions 1607 and later](/en-us/windows/win32/fileio/naming-a-file#enable-long-paths-in-windows-10-version-1607-and-later). |
+Enable **Computer Configuration** &gt; **Administrative Templates** &gt; **System** &gt; **Filesystem** &gt; **Enable Win32 long paths** in Group Policy. For more information, see [Maximum Path Length Limitation](/en-us/windows/win32/fileio/maximum-file-path-limitation#registry-setting-to-enable-long-paths).
 
 ## Deploying the scanner with alternative configurations
 

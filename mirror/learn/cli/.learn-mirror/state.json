@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "cursor": "https://learn.microsoft.com/en-us/cli/azure/role/assignment",
+  "pages": {
+    "https://learn.microsoft.com/en-us/cli/azure/role/assignment": {"etag":"\"KChMQLqTW8e2fKGwpfei63TR8FE=\"","gitCommitId":"a17ef02d7e47728e14853c99badd2d86204f5408","path":"docs-ref-autogen/Latest-version/latest/role/assignment.md","redirectedTo":"https://learn.microsoft.com/en-us/cli/azure/role/assignment?view=azure-cli-latest","sourcePath":"docs-ref-autogen/Latest-version/latest/role/assignment.yml","updatedAt":"2026-07-07T07:35:00.0000000Z"}
+  }
+}

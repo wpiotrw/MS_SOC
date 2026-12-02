@@ -54,6 +54,7 @@ https://learn.microsoft.com/en-us/graph/api/resources/appmanagementpolicy
 https://learn.microsoft.com/en-us/graph/api/resources/approverdelegate
 https://learn.microsoft.com/en-us/graph/api/resources/authentication
 https://learn.microsoft.com/en-us/graph/api/resources/authenticationbehaviors
+https://learn.microsoft.com/en-us/graph/api/resources/authenticationfeaturetogglepolicy
 https://learn.microsoft.com/en-us/graph/api/resources/authenticationinfo
 https://learn.microsoft.com/en-us/graph/api/resources/authenticationmethod
 https://learn.microsoft.com/en-us/graph/api/resources/chunkoffsets
@@ -62,6 +63,7 @@ https://learn.microsoft.com/en-us/graph/api/resources/classificationgradingjobre
 https://learn.microsoft.com/en-us/graph/api/resources/clientcredentialauthenticationinfo
 https://learn.microsoft.com/en-us/graph/api/resources/cloudpc
 https://learn.microsoft.com/en-us/graph/api/resources/cloudpcprovisioningpolicy
+https://learn.microsoft.com/en-us/graph/api/resources/conditionalaccessgrantcontrols
 https://learn.microsoft.com/en-us/graph/api/resources/conditionalaccesspolicyplan
 https://learn.microsoft.com/en-us/graph/api/resources/contentactivity
 https://learn.microsoft.com/en-us/graph/api/resources/contentmanagementroot

@@ -1,3 +1,4 @@
+https://learn.microsoft.com/en-us/rest/api/compute/resource-skus/list
 https://learn.microsoft.com/en-us/rest/api/power-bi/admin/get-power-bi-encryption-keys
 https://learn.microsoft.com/en-us/rest/api/power-bi/admin/groups-get-groups-as-admin
 https://learn.microsoft.com/en-us/rest/api/power-bi/apps/get-apps

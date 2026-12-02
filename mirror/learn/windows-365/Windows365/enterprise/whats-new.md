@@ -11,7 +11,7 @@ keywords:
 author: hinallur
 ms.author: hinallur
 manager: bobroudebush
-ms.date: 2026-11-17T00:00:00.0000000Z
+ms.date: 2026-12-01T00:00:00.0000000Z
 ms.topic: whats-new
 ms.service: windows-365
 ms.subservice: windows-365-enterprise
@@ -88,7 +88,7 @@ Context-based redirections are now generally available for Windows 365 Enterpris
 
 ### License and utilization report (Public Preview)
 
-A new License and utilization report is now available in public preview for Windows 365. The report helps IT administrators monitor how licenses are allocated and used in their environment. It shows assigned and unassigned licenses by SKU, peak concurrent Cloud PC connections, total usage hours, and usage trends over a selectable period of up to 180 days. For more information, see [License and utilization report](/en-us/windows-365/enterprise/license-utilization).
+A new License and utilization report is now available in public preview for Windows 365. The report helps IT administrators monitor how licenses are allocated and used in their environment. It shows assigned and available licenses by SKU, peak concurrent Cloud PC connections, total usage hours, and usage trends over a selectable period of up to 180 days. For more information, see [License and utilization report](/en-us/windows-365/enterprise/license-utilization).
 
 ### Windows 365 Admin Assistant now available in public preview
 
@@ -101,6 +101,10 @@ Windows 365 Early Release is now rolling out to public preview. IT administrator
 ### Move Cloud PCs to a different region or network (Public Preview)
 
 The new Move device action is rolling out in public preview for Windows 365 Enterprise. Administrators can move one or more selected Cloud PCs to a different supported region or network from a Cloud PC's page, a provisioning policy's Devices tab, or Bulk device actions, without editing the provisioning policy. The policy's settings for new Cloud PCs, and other Cloud PCs in the policy, aren't affected. The rollout is gradual, so the action might not appear in every tenant right away. For more information, see [Move a Cloud PC](/en-us/windows-365/enterprise/move-cloud-pc).
+
+### Display Protection for Windows 365 is now generally available
+
+Display Protection for Windows 365 is now generally available. Display Protection helps protect sensitive content displayed during Cloud PC sessions by securing the display path between the Cloud PC and supported endpoint devices. Administrators can configure the level of display protection in Microsoft Intune, including requiring hardware-based protection on the endpoint. Display Protection is supported with Windows App on physical Windows 11 devices. For more information, see [Display Protection for Windows 365 and Azure Virtual Desktop](/en-us/windows-365/enterprise/display-protection).
 
 ## Week of November 9, 2026
 

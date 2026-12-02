@@ -101,9 +101,9 @@ End-users access published apps through [Windows App](/en-us/windows-365/end-use
 
 If Cloud PCs are running supported versions of Windows (Windows 11 Enterprise, version 24H2, or version 22H2 or 23H2 with the [2024-07 Cumulative Update for Windows 11 (KB5040442)](https://support.microsoft.com/kb/KB5040442) or later installed.), then Cloud Apps automatically launch OneDrive.
 
-## Enable enhanced user experiences in Cloud Apps (preview)
+## Enable enhanced user experiences in Cloud Apps
 
-Enhanced user experiences for Cloud Apps is in [public preview](/en-us/windows-365/public-preview). Enhancements include improved support for Windows Snap and full-screen mode, better DPI handling, and refined visuals like borders, shadows, and theme integration in Windows OS. To learn how to enable for Cloud Apps, see [RemoteApp enhancements (preview)](/en-us/azure/virtual-desktop/remoteapp-enhancements).
+Enhanced user experiences for Cloud Apps is now available. Enhancements include improved support for Windows Snap and full-screen mode, better DPI handling, and refined visuals like borders, shadows, and theme integration in Windows OS. To learn how to enable for Cloud Apps, see [RemoteApp enhancements](/en-us/azure/virtual-desktop/remoteapp-enhancements).
 
 ## Troubleshooting
 

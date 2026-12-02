@@ -42,11 +42,11 @@ source_path: articles/foundry/responsible-ai/content-safety/provenance-disclosur
 cmProducts:
 - https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/de19c5b8-e208-412e-9238-db3f631dea5b
 - https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/cbd33d8f-e9af-440e-8f1e-fc69e07b902b
+- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8a6e4dad-7050-4ce7-83f9-eb4123577a54
 spProducts:
 - https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ea7bf5d6-7154-4ba9-8ebc-59117ccacd49
 - https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3820371b-086e-47fb-9d1f-b215f569127a
+- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/0a5fc323-00ce-4c20-9095-41948f54c83f
 platformId: 7c2ae6bf-1d09-635f-cb58-4754e570c576
 ---
 
@@ -110,13 +110,6 @@ Invisible watermarks are also used to support content provenance signals.
 
 Watermarks embed machine-readable provenance signals directly into the content while remaining imperceptible during normal use. Unlike metadata-based approaches, watermark signals might remain available even when metadata is removed or unavailable. Watermarks are designed to support content provenance and transparency scenarios and might require specialized tools or services for verification.
 
-## How can I detect and interpret provenance information?
-
-Microsoft provides free tools to verify and inspect provenance information.
-
-- [Detection website](https://ai.azure.com/nextgen/validate): Use the Content Provenance Detection website to upload and analyze image, audio, video, and text files for supported provenance signals, including C2PA Content Credentials and Microsoft watermarking technologies.
-- [API](/en-us/azure/ai-services/content-safety/how-to/how-to-provenance-detection): Use the Content Provenance Detection API to programmatically verify and process provenance information at scale.
-
 ## What is currently covered?
 
 Content provenance capabilities are currently available for selected Microsoft Foundry models and Microsoft AI systems. Support varies by modality, model family, deployment type, and output modality.
@@ -148,14 +141,40 @@ For Anthropic models, see [Claude models in Microsoft Foundry](../../foundry-mod
 
 For Azure OpenAI models, the table below will be updated as models with text watermarking become available.
 
-To turn on watermarking for a supported deployment, see [Enable text watermarking for Microsoft Foundry GPT model deployments](enable-text-watermarking-gpt-models).
+To turn on watermarking for a supported deployment, see [Enable text watermarking for Azure OpenAI GPT model deployments](enable-text-watermarking-gpt-models).
 
-The following table lists current and planned invisible watermarking support for models with text output.
+The following table lists current invisible watermarking support for models with text output.
 
 | Model provider | Models |
 | --- | --- |
 | Anthropic | See [Claude watermarking guidance](../../foundry-models/concepts/claude-models#available-claude-models) for supported models. |
-| Azure OpenAI | Models that have text watermarking support:gpt-4.1-minigpt-5-minigpt-5-chat-minigpt-5.1gpt-5.1-chatgpt-5.2gpt-5.2-chatgpt-5.4gpt-5.4-minigpt-5.4-nanogpt-5.5gpt-5.5-chatgpt-5.6-solgpt-5.6-chatgpt-5.6-lunagpt-5.6-terragpt-6-solgpt-6-sol-chatgpt-6-lunagpt-6.2-solgpt-6.2-astraPlanned support for:gpt-4.1-nanogpt-6-astragpt-6.1-solgpt-6.1-terra |
+| Azure OpenAI | gpt-4.1-minigpt-5-minigpt-5-chat-minigpt-5.1gpt-5.1-chatgpt-5.2gpt-5.2-chatgpt-5.4gpt-5.4-minigpt-5.4-nanogpt-5.5gpt-5.5-chatgpt-5.6-solgpt-5.6-chatgpt-5.6-lunagpt-5.6-terragpt-6-solgpt-6-sol-chatgpt-6-astragpt-6-lunagpt-6.1-solgpt-6.1-terragpt-6.2-solgpt-6.2-astra |
+
+## How can I detect and interpret provenance information?
+
+Microsoft provides free tools to verify and inspect provenance information.
+
+- [Detection website](https://ai.azure.com/nextgen/validate): Use the Content Provenance Detection website to upload and analyze image, audio, video, and containerized text files for supported provenance signals, including C2PA Content Credentials and Microsoft watermarking technologies.
+- [API](/en-us/azure/ai-services/content-safety/how-to/how-to-provenance-detection): Use the Content Provenance Detection API to programmatically verify and process provenance information at scale.
+
+### Free-form text detection
+
+For free-form text, Microsoft provides an API to help identify whether text contains supported AI-generated content watermarks. This API is limited to Azure OpenAI models listed as supporting watermark.
+
+Text watermarking and detection remain early technologies with significant limitations. Microsoft is starting with limited access to the detection API, restricted to the use cases required by the EU regulation. As authorized under Section 1 of the Code of Practice on Transparency of AI-Generated Content, to which Microsoft is a signatory, access to free-form text detection is currently limited to verified expert end-user organizations and individuals with a legitimate need, including regulatory, research, and public-interest purposes. Customers responding to inquiries from such verified expert end users may also request access.
+
+To request access, please email provenance-api-access@microsoft.com with the following information:
+
+- Your full name and work email address.
+- Your organization or professional affiliation.
+- Your Azure subscription ID.
+- A brief description of why you need access and how you intend to use the tool.
+
+Tip
+
+Creating a subscription is free of charge. If you do not have an Azure subscription ID, follow these instructions to obtain one: [Create a Microsoft Azure Subscription](/en-us/azure/cost-management-billing/manage/create-subscription) /azure/cost-management-billing/manage/create-subscription If you are a customer requiring access for purposes other than to respond to inquiries from one of the listed entities as required by the EU law (such as internal validation), please reach out to your account team for potential options.
+
+**Why we collect this information.** Microsoft uses the information in this form to verify that you are eligible to request a free-form text watermark check, understand and process your request, prevent misuse, and send you the result. **Third-party processing.** To perform the check, Microsoft must share the free-form text you submit with the third-party model provider that performs the detection. Do not submit text unless you have the right to share it for this purpose. \*\*Result limitations. \*\*Detection is probabilistic. “Not detected” does not mean a person wrote the text. “Detected” does not establish authorship or identify a user, account, product, or service. \*\*Privacy. \*\*Microsoft also collects your contact, organization, and request details. We retain information only as needed to process and document the request, subject to applicable requirements. Learn more in the [Microsoft Privacy Statement](https://www.microsoft.com/privacy/privacystatement). **Scope.** This process does not provide information about Microsoft users or accounts. Microsoft may verify eligibility or decline a request.
 
 ## What are the limitations?
 

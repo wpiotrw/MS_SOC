@@ -9,7 +9,7 @@ f1.keywords:
 ms.author: kreagle
 author: k-reagle
 manager: laurawi
-ms.date: 2026-03-26T00:00:00.0000000Z
+ms.date: 2026-11-30T00:00:00.0000000Z
 audience: Admin
 ms.topic: article
 ms.service: purview
@@ -35,10 +35,10 @@ item_type: Content
 source_path: Purview/deploy-scanner.md
 cmProducts:
 - https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/dc29fde7-b949-4135-9273-ad8e4a53d516
+- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
 spProducts:
 - https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/25d6050c-71f5-4b48-8bc7-575debd6530a
+- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
 platformId: c4710845-2163-a414-7084-65ee027f935c
 ---
 
@@ -53,7 +53,7 @@ Use the information in this section to learn about the Microsoft Purview Informa
 This scanner runs as a service on Windows Server and lets you discover, classify, and protect files on the following data stores:
 
 - **UNC paths** for network shares that use the SMB or NFS (Preview) protocols.
-- **SharePoint document libraries and folder** for SharePoint Server (versions currently in extended support). For more information see the SharePoint Server Support Policy [updated product servicing policy for SharePoint Server SE](/en-us/sharepoint/product-servicing-policy/updated-product-servicing-policy-for-sharepoint-server-se#policy-overview).
+- **SharePoint document libraries and folders** for SharePoint Server. For supported versions and configuration, see [SharePoint requirements](deploy-scanner-prereqs#sharepoint-requirements).
 
 To classify and protect your files, the scanner uses [sensitivity labels](sensitivity-labels) configured in the Microsoft Purview portal.
 
@@ -134,9 +134,7 @@ For more information about how to view the current port range and increase it if
 
 Tip
 
-For large SharePoint farms, you may need to increase the list view threshold, which has a default of **5,000**.
-
-For more information, see the [Manage large lists and libraries in SharePoint](https://support.office.com/article/manage-large-lists-and-libraries-in-sharepoint-b8588dae-9387-48c2-9248-c24122f07c59#__bkmkchangelimit&amp;ID0EAABAAA=Server).
+For large SharePoint farms, review [SharePoint requirements](deploy-scanner-prereqs#sharepoint-requirements).
 
 ### 3. Label files that can't be inspected
 

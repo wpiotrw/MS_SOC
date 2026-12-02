@@ -137,6 +137,7 @@ https://learn.microsoft.com/en-us/entra/global-secure-access/reference-version-h
 https://learn.microsoft.com/en-us/entra/global-secure-access/reference-windows-client-release-history
 https://learn.microsoft.com/en-us/entra/global-secure-access/troubleshoot-global-secure-access-client-diagnostics-health-check
 https://learn.microsoft.com/en-us/entra/global-secure-access/troubleshoot-prompt-injection-protection
+https://learn.microsoft.com/en-us/entra/global-secure-access/tutorial-private-access-connector-setup
 https://learn.microsoft.com/en-us/entra/how-provisioning-to-active-directory-works
 https://learn.microsoft.com/en-us/entra/how-to-attribute-mapping-entra-to-active-directory
 https://learn.microsoft.com/en-us/entra/how-to-configure-entra-to-active-directory
@@ -324,6 +325,7 @@ https://learn.microsoft.com/en-us/entra/identity/conditional-access/controls
 https://learn.microsoft.com/en-us/entra/identity/conditional-access/deployment-guide-token-protection-windows
 https://learn.microsoft.com/en-us/entra/identity/conditional-access/how-to-create-conditional-access-policy-plan
 https://learn.microsoft.com/en-us/entra/identity/conditional-access/how-to-migrate-conditional-access-policy-plan
+https://learn.microsoft.com/en-us/entra/identity/conditional-access/howto-conditional-access-session-lifetime
 https://learn.microsoft.com/en-us/entra/identity/conditional-access/howto-target-agent-identities
 https://learn.microsoft.com/en-us/entra/identity/conditional-access/managed-policies
 https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-agent-user
