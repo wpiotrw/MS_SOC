@@ -1,5 +1,11 @@
 {
  "spec": "5gi",
  "about": "Message Center posts the routine decided NOT to describe, each with its reason (tools/mc_must_cover.py lists every other uncovered post). Author: Piotr Wisniewski.",
- "skip": []
+ "skip": [
+  {
+   "id": "MC1575863",
+   "why": "Power Apps canvas-app UI control (modern table) retires on 1 June 2027; a maker migration with no identity, data-access or detection impact for this SOC.",
+   "day": "2026-12-02"
+  }
+ ]
 }
