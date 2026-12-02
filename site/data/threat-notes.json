@@ -142,7 +142,7 @@
     "Identity attacks"
    ],
    "status": "active",
-   "updated": "2026-10-25",
+   "updated": "2026-12-02",
    "by": "morning routine",
    "summary": "Microsoft investigated malicious Azure activity in one compromised tenant where two service principals were used: one for reconnaissance, the other for discovery, bulk deletion and credential collection. More than 150 destructive or credential-collection operations ran over 35 minutes, hitting storage accounts, a Key Vault, a Function App and an App Service plan; SQL deletions failed on an unsupported API version and some deletions were stopped by resource locks. Microsoft saw no ransom note and did not confirm data exfiltration. The actor is tracked as Storm-3168 and is associated with JADEPUFFER, which Sysdig reported in July 2026 as the first documented agentic ransomware operation.",
    "timeline": [
@@ -227,6 +227,16 @@
      "action": "Rotate or revoke the exposed credentials and review their historical use; Microsoft gives no disable-or-delete guidance.",
      "src": "Microsoft Security blog",
      "link": "https://www.microsoft.com/en-us/security/blog/2026/09/25/storm-3168-agentic-driven-cloud-attacks-using-compromised-service-principals/"
+    }
+   ],
+   "kql": [
+    {
+     "title": "Bursts of Azure delete and key-listing operations by one caller (Microsoft Sentinel)",
+     "query": "// Storm-3168 (JADEPUFFER): bulk destructive and credential-collection operations by a service principal in Azure\n// Microsoft Sentinel; Azure Activity log routed to the workspace (AzureActivity, subscription diagnostic settings)\nlet lookback = 30d;\nAzureActivity\n| where TimeGenerated > ago(lookback)\n| where OperationNameValue endswith \"/DELETE\" or OperationNameValue has_any (\"listKeys\", \"secrets/read\", \"listCredentials\", \"publishxml\")\n| summarize Ops = count(), Deletes = countif(OperationNameValue endswith \"/DELETE\"), Providers = make_set(ResourceProviderValue, 10), IPs = make_set(CallerIpAddress, 10), FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated) by Caller, bin(TimeGenerated, 1h)\n| where Deletes >= 10 or Ops >= 30\n| order by Ops desc"
+    },
+    {
+     "title": "Service principal sign-ins and ARM requests from the published IPs (Microsoft Sentinel)",
+     "query": "// Storm-3168 (JADEPUFFER): service principal sign-ins and Azure operations from the IPs Microsoft published\n// Microsoft Sentinel; diagnostic category ServicePrincipalSignInLogs (AADServicePrincipalSignInLogs) and the Azure Activity log\nlet badIPs = dynamic([\"45.131.66.106\", \"34.153.223.102\", \"64.20.53.230\"]);\nunion isfuzzy=true\n  (AADServicePrincipalSignInLogs\n   | where TimeGenerated > ago(90d) and IPAddress in (badIPs)\n   | project TimeGenerated, Source = \"SP sign-in\", IP = IPAddress, Who = ServicePrincipalName, Id = AppId, What = ResourceDisplayName, Result = ResultType),\n  (AzureActivity\n   | where TimeGenerated > ago(90d) and CallerIpAddress in (badIPs)\n   | project TimeGenerated, Source = \"ARM\", IP = CallerIpAddress, Who = Caller, Id = \"\", What = OperationNameValue, Result = ActivityStatusValue)\n| order by TimeGenerated desc"
     }
    ]
   },
@@ -415,9 +425,9 @@
     "M365 workloads"
    ],
    "status": "active",
-   "updated": "2026-11-07",
+   "updated": "2026-12-02",
    "by": "morning routine",
-   "summary": "On 21 October Microsoft Threat Intelligence published its analysis of a large, AI-automated campaign by Storm-0940, which it describes as a China-state aligned actor active since 2021, using the open-source ARTEX penetration-testing framework. Microsoft says it assesses that Storm-0940 was responsible for the ConnectWise supply-chain compromise of the multi-tenant Cloud Backup application, and that the actor reached privileged cloud access in some cases less than three hours after first targeting. After taking control of ConnectWise application identities, the actor signed in to more than 2,250 downstream tenants through applications those customers had already trusted, and in some tenants moved on to Graph reconnaissance, credential additions to applications and privileged role changes, including one application that gave itself Global Administrator. Microsoft states this was not caused by a vulnerability in or compromise of Microsoft systems, and that a sign-in does not by itself prove data was accessed. The page does not say how the ConnectWise identities were first compromised. On 6 November Microsoft reported a second, unrelated actor (Storm-3358) using the same ARTEX framework against the financial sector, so ARTEX tooling alone does not identify Storm-0940.",
+   "summary": "On 21 October Microsoft Threat Intelligence published its analysis of a large, AI-automated campaign by Storm-0940, which it describes as a China-state aligned actor active since 2021, using the open-source ARTEX penetration-testing framework. Microsoft says it assesses that Storm-0940 was responsible for the ConnectWise supply-chain compromise of the multi-tenant Cloud Backup application, and that the actor reached privileged cloud access in some cases less than three hours after first targeting. After taking control of ConnectWise application identities, the actor signed in to more than 2,250 downstream tenants through applications those customers had already trusted, and in some tenants moved on to Graph reconnaissance, credential additions to applications and privileged role changes, including one application that gave itself Global Administrator. Microsoft states this was not caused by a vulnerability in or compromise of Microsoft systems, and that a sign-in does not by itself prove data was accessed. The page does not say how the ConnectWise identities were first compromised. On 6 November Microsoft reported a second, unrelated actor (Storm-3358) using the same ARTEX framework against the financial sector, so ARTEX tooling alone does not identify Storm-0940. On 25 November Microsoft published a defender guide to ARTEX itself: an AI penetration-testing framework released in July 2026, whose agents use common tools (nmap, sqlmap, hydra, Metasploit, hashcat) and by default do not hide their activity; it names Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon and Salt Typhoon as actors integrating it, and lists the default user agents artex-enrich/* and norma/*.",
    "timeline": [
     {
      "date": "2026-10-10",
@@ -443,6 +453,16 @@
      "date": "2026-11-06",
      "text": "Microsoft Threat Intelligence reports that a different actor, the financially motivated Cambodia-based cluster Storm-3358, has used ARTEX against financial-sector organizations since October 2026 (indicators first seen 19 October to 4 November). Microsoft does not link Storm-3358 to Storm-0940 or to the ConnectWise compromise; it cites the 21 October post only as background on ARTEX.",
      "src": "Microsoft Security blog"
+    },
+    {
+     "date": "2026-11-25",
+     "text": "Microsoft publishes a defender guide to ARTEX: default user agents artex-enrich/* and norma/*, webhook.site used to deliver scripts, Defender Antivirus detection Behavior:Win64/ArtexAI, six advanced hunting and two Sentinel queries, and a list of actors integrating ARTEX (Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon, Salt Typhoon).",
+     "src": "Microsoft Security blog"
+    },
+    {
+     "date": "2026-11-29",
+     "text": "Microsoft shows its Perception 'Protect against a threat' playbook run on ARTEX reports; top exposures it ranked were API Management operations allowing anonymous access, web and Function Apps without platform authentication, internet-reachable VMs with exploitable critical CVEs, and storage allowing public or shared-key access.",
+     "src": "Microsoft Security blog"
     }
    ],
    "rootCause": "Microsoft names no software vulnerability. The contributing factors it lists are compromised multi-tenant application identities holding high privileges, the trust and consent customers had already granted to those applications, password spraying against Microsoft 365 accounts, and machine-speed automation. It does not describe how the ConnectWise identities were initially compromised.",
@@ -459,7 +479,8 @@
     "IP 144.172.64[.]60 (sign-ins and Graph activity)",
     "VPN IPs 187.15.88[.]186, 187.15.90[.]217, 187.15.89[.]186 (transient, relevant for 15-16 Oct)",
     "User agents Python-urllib/3.12, python-requests/2.31.0, python-requests/2.34.2, curl/7.88.1, azure-toolkit/1.0",
-    "ConnectWise application IDs 506e08f9-6e9a-4da4-942b-a099a03644ae (Cloud Backup), 24205314-2b89-4e07-a2a4-579e898a5640 (MS Teams), 0de14c77-b9b0-4137-9360-34878a929827 (MS Graph)"
+    "ConnectWise application IDs 506e08f9-6e9a-4da4-942b-a099a03644ae (Cloud Backup), 24205314-2b89-4e07-a2a4-579e898a5640 (MS Teams), 0de14c77-b9b0-4137-9360-34878a929827 (MS Graph)",
+    "User agents artex-enrich/* and norma/* (ARTEX defaults, Microsoft 25 Nov 2026)"
    ],
    "remediation": [
     {
@@ -508,12 +529,34 @@
      "from": "source",
      "src": "https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/",
      "phase": "detect"
+    },
+    {
+     "text": "Hunt web, App Service and Graph logs for the ARTEX default user agents artex-enrich/* and norma/*, and for one IP signing in as several service principals; Microsoft notes an empty result is not proof of absence when the logs are not collected.",
+     "from": "source",
+     "src": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/",
+     "phase": "detect"
+    },
+    {
+     "text": "Restrict app registration and user consent, use application management policies to limit secrets on apps, and move workloads to managed identities, as Microsoft's ARTEX guidance recommends.",
+     "from": "source",
+     "src": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/",
+     "phase": "harden"
+    },
+    {
+     "text": "Close the exposures Microsoft ranked first against ARTEX: API Management operations with anonymous access, web and Function Apps without platform authentication, and storage accounts allowing public or shared-key access.",
+     "from": "source",
+     "src": "https://www.microsoft.com/en-us/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception/",
+     "phase": "harden"
     }
    ],
    "kql": [
     {
      "title": "Service-principal sign-ins from the published IPs and user agents (Defender XDR advanced hunting)",
      "query": "// Schema: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-entraidspnsigninevents-table\nlet badIPs = dynamic([\"144.172.64.128\",\"144.172.64.99\",\"144.172.64.60\",\"187.15.88.186\",\"187.15.90.217\",\"187.15.89.186\"]);\nlet badApps = dynamic([\"506e08f9-6e9a-4da4-942b-a099a03644ae\",\"24205314-2b89-4e07-a2a4-579e898a5640\",\"0de14c77-b9b0-4137-9360-34878a929827\"]);\nEntraIdSpnSignInEvents\n| where Timestamp >= datetime(2026-10-01)\n| where IPAddress in (badIPs) or ApplicationId in (badApps) or UserAgent has_any (\"Python-urllib/3.12\",\"python-requests/2.31.0\",\"python-requests/2.34.2\",\"curl/7.88.1\",\"azure-toolkit/1.0\")\n| summarize Attempts=count(), Failures=countif(ErrorCode != 0), FirstSeen=min(Timestamp), LastSeen=max(Timestamp) by ServicePrincipalName, ApplicationId, IPAddress, UserAgent\n| order by LastSeen desc"
+    },
+    {
+     "title": "ARTEX default user agents in Graph activity and IIS logs (Microsoft Sentinel)",
+     "query": "// Storm-0940 / ARTEX: default ARTEX user agents named by Microsoft on 25 Nov 2026 (artex-enrich/*, norma/*)\n// Microsoft Sentinel; diagnostic category MicrosoftGraphActivityLogs (Entra ID P1/P2) and the IIS log (W3CIISLog) collection from web servers\nlet lookback = 30d;\nlet artexUA = dynamic([\"artex-enrich/\", \"norma/\"]);\nunion isfuzzy=true\n  (MicrosoftGraphActivityLogs\n   | where TimeGenerated > ago(lookback)\n   | where UserAgent has_any (artexUA)\n   | project TimeGenerated, Source = \"Graph\", ClientIP = IPAddress, UserAgent, AppId, Target = RequestUri, Status = tostring(ResponseStatusCode)),\n  (W3CIISLog\n   | where TimeGenerated > ago(lookback)\n   | where csUserAgent has_any (artexUA)\n   | project TimeGenerated, Source = \"IIS\", ClientIP = cIP, UserAgent = csUserAgent, AppId = \"\", Target = csUriStem, Status = tostring(scStatus))\n| summarize Requests = count(), FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated), Targets = make_set(Target, 20) by Source, ClientIP, UserAgent, AppId\n| order by Requests desc"
     }
    ],
    "microsoft": [
@@ -528,6 +571,18 @@
      "title": "ARTEX abuse expands as cybercriminals target financial sector",
      "link": "https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/",
      "date": "2026-11-06"
+    },
+    {
+     "what": "Microsoft defender guide to the ARTEX framework, actors, user agents, detections and hunting queries",
+     "title": "What defenders need to know about ARTEX, the agentic AI framework threat actors abuse",
+     "link": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/",
+     "date": "2026-11-25"
+    },
+    {
+     "what": "described",
+     "title": "Defending against ARTEX with Microsoft Perception",
+     "link": "https://www.microsoft.com/en-us/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception/",
+     "date": "2026-11-29"
     }
    ],
    "links": [
@@ -545,6 +600,16 @@
      "text": "ARTEX abuse expands as cybercriminals target financial sector (Microsoft Threat Intelligence)",
      "url": "https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/",
      "date": "2026-11-06"
+    },
+    {
+     "text": "What defenders need to know about ARTEX, the agentic AI framework threat actors abuse (Microsoft Threat Intelligence)",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/",
+     "date": "2026-11-25"
+    },
+    {
+     "text": "Defending against ARTEX with Microsoft Perception (Microsoft Security blog)",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception/",
+     "date": "2026-11-29"
     }
    ],
    "apps": [
@@ -605,7 +670,7 @@
     "Vulnerabilities"
    ],
    "status": "active",
-   "updated": "2026-10-23",
+   "updated": "2026-12-02",
    "by": "morning routine",
    "summary": "On 21 October 2026 the PHP project shipped emergency fixes for two critical flaws nicknamed PHP2Shell: CVE-2026-109618 (out-of-memory corruption) and CVE-2026-109619 (stale global state), both rated CVSS 4.0 9.2 by the sources. Every PHP installation serving web requests is affected, including PHP-FPM, mod_php, php-cgi, FrankenPHP and LiteSpeed. A working exploit exists that needs a single unauthenticated request, and Amazon recorded an exploitation attempt on 17 October, four days before disclosure. Sources disagree on in-the-wild exploitation after disclosure, so treat it as exploited. Palo Alto Networks says all PAN-OS and Panorama versions are affected with no fix yet. This is not a Microsoft product flaw; it matters to the SOC for web servers, App Service/IIS-PHP hosts and appliances in the estate.",
    "timeline": [
@@ -668,6 +733,16 @@
      "text": "Detect FYI - PHP2Shell (not fetchable, HTTP 403)",
      "url": "https://detect.fyi/php2shell-two-critical-php-vulnerabilities-cve-2026-109618-and-cve-2026-109619-are-your-3f0a0c08f6ec",
      "date": "2026-10-21"
+    }
+   ],
+   "kql": [
+    {
+     "title": "PHP worker processes starting shells or download tools (Defender XDR advanced hunting)",
+     "query": "// PHP2Shell (CVE-2026-109618, CVE-2026-109619): post-exploitation on hosts that serve PHP\n// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (or Defender for Servers P2) on the web servers\nDeviceProcessEvents\n| where Timestamp > ago(30d)\n| where InitiatingProcessFileName in~ (\"php\", \"php.exe\", \"php-cgi\", \"php-cgi.exe\", \"php-fpm\", \"frankenphp\", \"lsphp\") or InitiatingProcessFileName startswith \"php-fpm\"\n| where FileName in~ (\"sh\", \"bash\", \"dash\", \"cmd.exe\", \"powershell.exe\", \"pwsh\", \"curl\", \"wget\", \"nc\", \"ncat\", \"python3\", \"perl\", \"certutil.exe\")\n| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine, FileName, ProcessCommandLine, AccountName\n| order by Timestamp desc"
+    },
+    {
+     "title": "Devices with PHP installed, by version (Defender XDR advanced hunting)",
+     "query": "// PHP2Shell (CVE-2026-109618, CVE-2026-109619): find PHP installations to patch\n// Defender XDR advanced hunting; Defender Vulnerability Management software inventory (Defender for Endpoint P2)\nDeviceTvmSoftwareInventory\n| where SoftwareName has \"php\"\n| summarize Devices = dcount(DeviceId), DeviceNames = make_set(DeviceName, 50) by SoftwareVendor, SoftwareName, SoftwareVersion\n| order by Devices desc"
     }
    ]
   },
@@ -1241,7 +1316,7 @@
     "M365 workloads"
    ],
    "status": "active",
-   "updated": "2026-10-27",
+   "updated": "2026-12-02",
    "by": "morning routine",
    "summary": "Arctic Wolf Labs (26 October 2026) describes a recurring pattern across hundreds of cases: the victim's inbox is flooded with subscription mail, then an 'IT support' account from a throwaway tenant (30-40% on onmicrosoft.com fallback domains) opens a Teams external chat and talks the user into a remote session through Quick Assist, AnyDesk, ScreenConnect, TeamViewer or another RMM tool. Instead of pasting links, the attacker has the user run PowerShell that pulls an MSI from Azure Blob Storage, which unpacks a Python implant; a second MSI queries Active Directory over LDAP for every computer and user and sends the result out. Follow-on activity includes the GoGRPC backdoor, Level RMM for redundancy, lateral movement to domain controllers, exfiltration and ransomware; the activity aligns with STAC4749, linked by Sophos to Chaos ransomware.",
    "timeline": [
@@ -1331,6 +1406,16 @@
      "text": "The Hacker News: attackers use Microsoft Teams IT support scams",
      "url": "https://thehackernews.com/2026/10/attackers-use-microsoft-teams-it.html",
      "date": "2026-10-26"
+    }
+   ],
+   "kql": [
+    {
+     "title": "Devices reaching the published STAC4749 domains (Defender XDR advanced hunting)",
+     "query": "// STAC4749 fake IT support over Teams external chat: network connections to the domains Arctic Wolf published\n// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (DeviceNetworkEvents)\nlet badDomains = dynamic([\"update-software.top\", \"infoupdate-it.top\", \"soft-program.top\", \"getsysmonitor.top\", \"expertassist.top\", \"sec-check-it.top\", \"techrelay.top\", \"ms-system-check.top\", \"it-assistant.top\", \"get-help.top\"]);\nDeviceNetworkEvents\n| where Timestamp > ago(30d)\n| where RemoteUrl has_any (badDomains)\n| project Timestamp, DeviceName, InitiatingProcessAccountName, InitiatingProcessFileName, InitiatingProcessCommandLine, RemoteUrl, RemoteIP\n| order by Timestamp desc"
+    },
+    {
+     "title": "PowerShell or msiexec pulling an MSI from Azure Blob Storage after a remote-support session (Defender XDR advanced hunting)",
+     "query": "// STAC4749 fake IT support over Teams external chat: user-run PowerShell that fetches an MSI from Azure Blob Storage\n// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (DeviceProcessEvents)\nlet remote = DeviceProcessEvents\n| where Timestamp > ago(30d)\n| where FileName in~ (\"QuickAssist.exe\", \"AnyDesk.exe\", \"ScreenConnect.ClientService.exe\", \"TeamViewer.exe\")\n| summarize RemoteStart = min(Timestamp) by DeviceId;\nDeviceProcessEvents\n| where Timestamp > ago(30d)\n| where FileName in~ (\"powershell.exe\", \"pwsh.exe\", \"msiexec.exe\")\n| where ProcessCommandLine has \"blob.core.windows.net\" and ProcessCommandLine has \".msi\"\n| join kind=inner remote on DeviceId\n| where Timestamp between (RemoteStart .. (RemoteStart + 4h))\n| project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName, RemoteStart"
     }
    ]
   },
@@ -2011,7 +2096,7 @@
     "M365 workloads"
    ],
    "status": "resolved",
-   "updated": "2026-11-08",
+   "updated": "2026-12-02",
    "by": "morning routine",
    "summary": "Microsoft Threat Intelligence and the Defender Security Research Team counted about 7.3 billion email phishing threats from July to September 2026, nearly 3 billion of them in September (+41% on August). QR-code phishing fell 67% on Q2 while CAPTCHA-gated phishing nearly doubled from July to September, with SVG attachments carrying up to 65% of it. Two campaigns are described with indicators: a 19-20 August 'Salary Review' Word lure whose QR code led to a fake OneDrive page using device code phishing against over 10,000 users at 4,800 mostly US legal organizations, and a 21 September Spanish-language purchase-order and payroll campaign that delivered Agent Tesla to over 56,000 users at 8,100 organizations from a domain that passed SPF, DKIM and DMARC. In September tenant-level exception overrides applied to 63% of spoofed business-service messages with a recorded outcome, which Microsoft flags as a reason to review allow-lists.",
    "timeline": [
@@ -2138,6 +2223,16 @@
      "text": "Email threat landscape: Q3 2026 trends and insights",
      "url": "https://www.microsoft.com/en-us/security/blog/2026/11/05/email-threat-landscape-q3-2026-trends-and-insights/",
      "date": "2026-11-05"
+    }
+   ],
+   "kql": [
+    {
+     "title": "Mail from the campaign senders or with the published attachment hashes (Defender XDR advanced hunting)",
+     "query": "// Microsoft Q3 2026 email threat report: 'Salary Review' device-code QR lure and the Agent Tesla payroll campaign\n// Defender XDR advanced hunting; Microsoft Defender for Office 365 Plan 2 (EmailEvents, EmailAttachmentInfo)\nlet senderDomains = dynamic([\"wekash.net\", \"carloxmextos.org\"]);\nlet hashes = dynamic([\"bedd2297739632da8ee470367295fe976e55be74d628dcaee7fa98121ee530f1\", \"ce832350c165522db03db040ca07917976d1a91f97e7016ea36dcc6b53e0eb13\", \"f8b49891d15a578e4de28fecf99d0d78db6b2c3da81cd51c931b8d128e60c187\", \"c438b9a3bb67e2c10eff0d01513422dc17dce7c5508303a680e46f3dcec886ef\", \"72966b30bbd87e42c683d2ac7a42bb62021fc14389d508551432ffd70d62f33a\"]);\nlet bySender = EmailEvents\n| where Timestamp > ago(30d)\n| where SenderFromDomain in~ (senderDomains) or SenderMailFromDomain in~ (senderDomains)\n| project NetworkMessageId;\nlet byFile = EmailAttachmentInfo\n| where Timestamp > ago(30d)\n| where SHA256 in~ (hashes) or FileName in~ (\"Your-Q3-Compensation-Summary.docx\", \"Nomina 21.09.2026.xml.exe\")\n| project NetworkMessageId;\nEmailEvents\n| where Timestamp > ago(30d)\n| where NetworkMessageId in (bySender) or NetworkMessageId in (byFile)\n| project Timestamp, RecipientEmailAddress, SenderFromAddress, SenderMailFromDomain, Subject, DeliveryAction, DeliveryLocation, NetworkMessageId"
+    },
+    {
+     "title": "Clicks or URLs to the fake OneDrive host (Defender XDR advanced hunting)",
+     "query": "// Microsoft Q3 2026 email threat report: fake OneDrive page splace[.]co[.]za used for device code phishing\n// Defender XDR advanced hunting; Microsoft Defender for Office 365 Plan 2 (EmailUrlInfo, UrlClickEvents)\nunion isfuzzy=true\n  (EmailUrlInfo | where Timestamp > ago(30d) | where UrlDomain endswith \"splace.co.za\" | project Timestamp, Source = \"mail URL\", NetworkMessageId, Url, Who = \"\"),\n  (UrlClickEvents | where Timestamp > ago(30d) | where Url has \"splace.co.za\" | project Timestamp, Source = \"click\", NetworkMessageId, Url, Who = AccountUpn)\n| order by Timestamp desc"
     }
    ]
   },
