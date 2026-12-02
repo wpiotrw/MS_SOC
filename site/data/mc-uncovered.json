@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T16:24:46Z",
+ "generated": "2026-12-02T21:39:32Z",
  "day": "2026-12-02",
  "spec": "5gi",
  "window": {
@@ -15,7 +15,7 @@
    "2026-12-02"
   ]
  },
- "mustCover": 11,
+ "mustCover": 12,
  "uncovered": [],
  "skipped": [
   {
