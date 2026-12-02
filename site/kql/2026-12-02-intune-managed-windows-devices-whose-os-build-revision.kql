@@ -1,0 +1,18 @@
+// title: Intune-managed Windows devices whose OS build revision has five digits, and their compliance state
+// date: 2026-12-02
+// product: Intune
+// tables: IntuneDevices
+// purpose: Latest IntuneDevices row per device for Windows, the fourth component of OSVersion parsed as the build revision, kept where it is 10000 or higher, with CompliantState and LastContact. A noncompliant device on a five-digit revision is the symptom Microsoft describes (inferred: other compliance reason
+// source: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/intunedevices
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 2 Dec 2026 - Windows devices on a five-digit build revision and their Intune compliance (MC1575953)
+// Not run against a tenant in this pass.
+IntuneDevices
+| where TimeGenerated > ago(2d)
+| where OS startswith "Windows"
+| summarize arg_max(TimeGenerated, *) by DeviceId
+| extend Parts = split(OSVersion, ".")
+| extend Revision = toint(Parts[3])
+| where Revision >= 10000
+| project DeviceName, UPN, OSVersion, Revision, CompliantState, InGracePeriodUntil, LastContact
+| order by CompliantState asc, Revision desc

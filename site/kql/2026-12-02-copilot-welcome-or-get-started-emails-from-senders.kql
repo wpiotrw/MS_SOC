@@ -1,0 +1,16 @@
+// title: Copilot welcome or get-started emails from senders outside Microsoft's domains, last 14 days
+// date: 2026-12-02
+// product: Defender for Office 365
+// tables: EmailEvents
+// purpose: EmailEvents inbound messages whose Subject names Copilot together with welcome, get started or licence wording, from a SenderFromDomain that is not microsoft.com or a microsoft subdomain, with delivery action and threat types. Microsoft's own sender address is not stated in MC1575964, so the domain 
+// source: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-emailevents-table
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 2 Dec 2026 - Copilot welcome-mail look-alikes from non-Microsoft senders (MC1575964)
+// Not run against a tenant in this pass.
+EmailEvents
+| where Timestamp > ago(14d)
+| where EmailDirection == "Inbound"
+| where Subject has "Copilot" and Subject has_any ("welcome", "get started", "license", "licence", "activate")
+| where not(SenderFromDomain endswith "microsoft.com")
+| summarize Messages = count(), Recipients = dcount(RecipientEmailAddress), Actions = make_set(DeliveryAction), Threats = make_set(ThreatTypes), Subjects = make_set(Subject, 5) by SenderFromDomain, SenderFromAddress
+| order by Recipients desc

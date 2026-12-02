@@ -1,6 +1,133 @@
 {
 "updated":"2026-12-02",
 "campaigns":{
+"c-mc1575964":{
+"firstSeen":"2026-12-02",
+"lastSeen":"2026-12-02",
+"name":"Welcome email option will be removed from Copilot license assignment",
+"status":"Active",
+"members":[
+"MC1575964",
+"item:MC1575964"
+],
+"log":[
+{
+"date":"2026-12-02",
+"id":"MC1575964",
+"what":"Entered the brief (New)",
+"before":"",
+"after":"Assigning a Copilot license in the Microsoft 365 admin center can no longer suppress the welcome emails from early January 2027; users get up to two",
+"title":"Assigning a Copilot license in the Microsoft 365 admin center can no longer suppress the welcome emails from early January 2027; users get up to two",
+"link":"https://deltapulse.app/item/MC1575964"
+}
+],
+"milestones":{
+"MC1575964|posted":{
+"date":"2026-12-02",
+"label":"2 Dec 2026",
+"text":"Posted: Microsoft 365 admin center: Welcome email option will be removed from Copilot license assignment"
+},
+"MC1575964|no calendar day stated by microsoft rollout begins and compl#0":{
+"date":"2027-01-05",
+"label":"early Jan 2027",
+"text":"no calendar day stated by Microsoft; rollout begins and completes in early January 2027"
+}
+},
+"moves":[],
+"materials":{
+"https://msmessagecenter.com/MC1575964":{
+"title":"Microsoft 365 admin center: Welcome email option will be removed from Copilot license assignment",
+"link":"https://msmessagecenter.com/MC1575964",
+"source":"Message Center",
+"id":"MC1575964",
+"date":"2026-12-02",
+"updated":"2026-12-02",
+"group":"microsoft",
+"found":"2026-12-02"
+},
+"https://deltapulse.app/item/MC1575964":{
+"title":"Microsoft 365 admin center: Welcome email option will be removed from Copilot license assignment",
+"link":"https://deltapulse.app/item/MC1575964",
+"source":"Main list source",
+"id":"MC1575964",
+"date":"2026-12-02",
+"group":"microsoft",
+"found":"2026-12-02"
+}
+},
+"final":"2027-01-05",
+"type":"Retirement",
+"tech":"Copilot",
+"posts":[
+"MC1575964"
+]
+},
+"c-mc1575960":{
+"firstSeen":"2026-12-02",
+"lastSeen":"2026-12-02",
+"name":"We’re retiring the legacy Connector Analytics experience in the Search",
+"status":"Active",
+"members":[
+"MC1575960",
+"item:MC1575960"
+],
+"log":[
+{
+"date":"2026-12-02",
+"id":"MC1575960",
+"what":"Entered the brief (Deadlines)",
+"before":"",
+"after":"The legacy Connector Analytics page in the Microsoft 365 admin center retires 25-31 December 2026; Graph connectors keep working",
+"title":"The legacy Connector Analytics page in the Microsoft 365 admin center retires 25-31 December 2026; Graph connectors keep working",
+"link":"https://deltapulse.app/item/MC1575960"
+}
+],
+"milestones":{
+"MC1575960|posted":{
+"date":"2026-12-02",
+"label":"2 Dec 2026",
+"text":"Posted: We’re retiring the legacy Connector Analytics experience in the Search"
+},
+"MC1575960|the legacy connector analytics page begins retiring on and i#0":{
+"date":"2026-12-25",
+"label":"25 Dec 2026",
+"text":"The legacy Connector Analytics page begins retiring on 25 December 2026 and is fully unavailable by 31 December 2026"
+},
+"MC1575960|the legacy connector analytics page begins retiring on and i#1":{
+"date":"2026-12-31",
+"label":"31 Dec 2026",
+"text":"The legacy Connector Analytics page begins retiring on 25 December 2026 and is fully unavailable by 31 December 2026"
+}
+},
+"moves":[],
+"materials":{
+"https://msmessagecenter.com/MC1575960":{
+"title":"We’re retiring the legacy Connector Analytics experience in the Search",
+"link":"https://msmessagecenter.com/MC1575960",
+"source":"Message Center",
+"id":"MC1575960",
+"date":"2026-12-02",
+"updated":"2026-12-02",
+"group":"microsoft",
+"found":"2026-12-02"
+},
+"https://deltapulse.app/item/MC1575960":{
+"title":"We’re retiring the legacy Connector Analytics experience in the Search",
+"link":"https://deltapulse.app/item/MC1575960",
+"source":"Main list source",
+"id":"MC1575960",
+"date":"2026-12-02",
+"group":"microsoft",
+"found":"2026-12-02"
+}
+},
+"final":"2026-12-31",
+"type":"Retirement",
+"tech":"Microsoft 365",
+"posts":[
+"MC1575960"
+]
+},
 "c-mc1481315":{
 "firstSeen":"2026-10-09",
 "lastSeen":"2026-12-02",
@@ -324,6 +451,58 @@
 "MC1545691"
 ]
 },
+"c-mc1567221":{
+"firstSeen":"2026-12-02",
+"lastSeen":"2026-12-02",
+"name":"Power Platform admin center - Inventory data export (preview) stops December 1, 2026",
+"status":"Recently closed",
+"members":[
+"MC1567221",
+"item:MC1567221"
+],
+"log":[
+{
+"date":"2026-11-30",
+"id":"MC1567221",
+"what":"Microsoft revised the post",
+"before":"2026-11-24",
+"after":"2026-11-30",
+"title":"Power Platform admin center stops exporting inventory data to Azure Data Lake on 1 Dec 2026; move to the Power Platform inventory API",
+"link":"https://mc.merill.net/message/MC1567221"
+}
+],
+"milestones":{
+"MC1567221|posted":{
+"date":"2026-11-24",
+"label":"24 Nov 2026",
+"text":"Posted: Power Platform admin center - Inventory data export (preview) stops December 1, 2026"
+},
+"MC1567221|deadline":{
+"date":"2026-12-01",
+"label":"1 Dec 2026",
+"text":"Power Platform admin center stops exporting inventory data to Azure Data Lake on 1 Dec 2026; move to the Power Platform inventory API"
+}
+},
+"moves":[],
+"materials":{
+"https://mc.merill.net/message/MC1567221":{
+"title":"Power Platform admin center - Inventory data export (preview) stops December 1, 2026",
+"link":"https://mc.merill.net/message/MC1567221",
+"source":"Message Center",
+"id":"MC1567221",
+"date":"2026-11-24",
+"updated":"2026-11-30",
+"group":"microsoft",
+"found":"2026-12-02"
+}
+},
+"final":"2026-12-01",
+"type":"Retirement",
+"tech":"Microsoft 365",
+"posts":[
+"MC1567221"
+]
+},
 "c-mc1567258":{
 "firstSeen":"2026-11-25",
 "lastSeen":"2026-12-02",
@@ -399,6 +578,109 @@
 "tech":"Teams",
 "posts":[
 "MC1567258"
+]
+},
+"c-mc1552394":{
+"firstSeen":"2026-12-02",
+"lastSeen":"2026-12-02",
+"name":"Retiring the legacy live event creation option in Engage",
+"status":"Active",
+"members":[
+"MC1552394",
+"item:MC1552394"
+],
+"log":[
+{
+"date":"2026-11-24",
+"id":"MC1552394",
+"what":"Title",
+"before":"Microsoft Viva Engage: Retirement of Teams town hall event creation",
+"after":"(Updated) Microsoft Viva Engage: Retiring the legacy live event creation option in Engage",
+"title":"Viva Engage removes the legacy live event creation option on 7 December 2026; Broadcast, Meeting and Async Engage events are not affected",
+"link":"https://deltapulse.app/item/MC1552394"
+},
+{
+"date":"2026-11-24",
+"id":"MC1552394",
+"what":"Microsoft edited the post text",
+"before":"",
+"after":"see the post",
+"title":"Viva Engage removes the legacy live event creation option on 7 December 2026; Broadcast, Meeting and Async Engage events are not affected",
+"link":"https://deltapulse.app/item/MC1552394"
+},
+{
+"date":"2026-11-23",
+"id":"MC1552394",
+"what":"Microsoft's update note",
+"before":"",
+"after":"We have updated the timeline and content.",
+"title":"Viva Engage removes the legacy live event creation option on 7 December 2026; Broadcast, Meeting and Async Engage events are not affected",
+"link":"https://deltapulse.app/item/MC1552394"
+}
+],
+"milestones":{
+"MC1552394|posted":{
+"date":"2026-11-13",
+"label":"13 Nov 2026",
+"text":"Posted: Microsoft Viva Engage: Retiring the legacy live event creation option in Engage"
+},
+"MC1552394|starting users will no longer be able to create new events w#0":{
+"date":"2026-12-07",
+"label":"7 Dec 2026",
+"text":"Starting December 7, 2026 , users will no longer be able to create new events with the legacy option, which appears as the link \" Want to schedule an event with"
+}
+},
+"moves":[],
+"materials":{
+"https://mc.merill.net/message/MC1552394":{
+"title":"Microsoft Viva Engage: Retiring the legacy live event creation option in Engage",
+"link":"https://mc.merill.net/message/MC1552394",
+"source":"Message Center",
+"id":"MC1552394",
+"date":"2026-11-13",
+"updated":"2026-11-23",
+"group":"microsoft",
+"found":"2026-12-02"
+},
+"https://deltapulse.app/item/MC1552394":{
+"title":"Microsoft Viva Engage: Retiring the legacy live event creation option in Engage",
+"link":"https://deltapulse.app/item/MC1552394",
+"source":"Main list source",
+"id":"MC1552394",
+"date":"2026-11-13",
+"group":"microsoft",
+"found":"2026-12-02"
+},
+"https://mc.merill.net/message/MC1574673":{
+"title":"MC1574673: Microsoft Viva Engage: New conversation analytics engagement insights",
+"link":"https://mc.merill.net/message/MC1574673",
+"source":"MC - Merill",
+"date":"2026-12-01",
+"group":"community",
+"found":"2026-12-02"
+},
+"https://mc.merill.net/message/MC1574661":{
+"title":"MC1574661: Microsoft Viva Engage: Calendar invitations for events and community settings",
+"link":"https://mc.merill.net/message/MC1574661",
+"source":"MC - Merill",
+"date":"2026-12-01",
+"group":"community",
+"found":"2026-12-02"
+},
+"https://mc.merill.net/message/MC1567253":{
+"title":"MC1567253: Microsoft Viva Engage: Minimum operating system requirements changing for iOS and iPadOS",
+"link":"https://mc.merill.net/message/MC1567253",
+"source":"MC - Merill",
+"date":"2026-11-24",
+"group":"community",
+"found":"2026-12-02"
+}
+},
+"final":"2026-12-07",
+"type":"Retirement",
+"tech":"Viva",
+"posts":[
+"MC1552394"
 ]
 },
 "c-mc676299":{
@@ -1253,6 +1535,57 @@
 "MC1469960",
 "MC1477180",
 "MC1485116"
+]
+},
+"c-mc1551122":{
+"firstSeen":"2026-12-02",
+"lastSeen":"2026-12-02",
+"name":"Power Platform - Information regarding the end of support for SharePoint temporary authentication URLs",
+"status":"Active",
+"members":[
+"MC1551122",
+"item:MC1551122"
+],
+"log":[],
+"milestones":{
+"MC1551122|posted":{
+"date":"2026-11-13",
+"label":"13 Nov 2026",
+"text":"Posted: Power Platform - Information regarding the end of support for SharePoint temporary authentication URLs"
+},
+"MC1551122|as stated by microsoft#0":{
+"date":"2027-04-01",
+"label":"1 Apr 2027",
+"text":"1 April 2027, as stated by Microsoft."
+}
+},
+"moves":[],
+"materials":{
+"https://mc.merill.net/message/MC1551122":{
+"title":"Power Platform - Information regarding the end of support for SharePoint temporary authentication URLs",
+"link":"https://mc.merill.net/message/MC1551122",
+"source":"Message Center",
+"id":"MC1551122",
+"date":"2026-11-13",
+"updated":"2026-11-20",
+"group":"microsoft",
+"found":"2026-12-02"
+},
+"https://deltapulse.app/item/MC1551122":{
+"title":"Power Platform - Information regarding the end of support for SharePoint temporary authentication URLs",
+"link":"https://deltapulse.app/item/MC1551122",
+"source":"Main list source",
+"id":"MC1551122",
+"date":"2026-11-13",
+"group":"microsoft",
+"found":"2026-12-02"
+}
+},
+"final":"2027-04-01",
+"type":"Support end",
+"tech":"SharePoint",
+"posts":[
+"MC1551122"
 ]
 },
 "c-mc1448373":{
@@ -2213,6 +2546,191 @@
 "tech":"Exchange",
 "posts":[
 "MC1540345"
+]
+},
+"c-mc1540258":{
+"firstSeen":"2026-12-02",
+"lastSeen":"2026-12-02",
+"name":"Power Automate - Information regarding the end of support for Copilot in the designer for cloud flows or agent flows",
+"status":"Recently closed",
+"members":[
+"MC1540258",
+"item:MC1540258"
+],
+"log":[],
+"milestones":{
+"MC1540258|posted":{
+"date":"2026-11-05",
+"label":"5 Nov 2026",
+"text":"Posted: Power Automate - Information regarding the end of support for Copilot in the designer for cloud flows or agent flows"
+},
+"MC1540258|on copilot in the designer for cloud flows or agent flows wi#0":{
+"date":"2026-11-30",
+"label":"30 Nov 2026",
+"text":"On November 30, 2026, Copilot in the designer for cloud flows or agent flows will have reached end of support."
+}
+},
+"moves":[],
+"materials":{
+"https://mc.merill.net/message/MC1540258":{
+"title":"Power Automate - Information regarding the end of support for Copilot in the designer for cloud flows or agent flows",
+"link":"https://mc.merill.net/message/MC1540258",
+"source":"Message Center",
+"id":"MC1540258",
+"date":"2026-11-05",
+"updated":"2026-11-05",
+"group":"microsoft",
+"found":"2026-12-02"
+},
+"https://www.microsoft.com/microsoft-365/roadmap?id=582057":{
+"title":"Power Automate: Invoke LLM with expanded model and tool support in desktop flows",
+"link":"https://www.microsoft.com/microsoft-365/roadmap?id=582057",
+"source":"Microsoft 365 Roadmap",
+"date":"2026-12-01",
+"group":"community",
+"found":"2026-12-02"
+},
+"https://www.microsoft.com/microsoft-365/roadmap?id=581789":{
+"title":"Power Automate: Find UI elements visually with computer vision in desktop flows",
+"link":"https://www.microsoft.com/microsoft-365/roadmap?id=581789",
+"source":"Microsoft 365 Roadmap",
+"date":"2026-11-30",
+"group":"community",
+"found":"2026-12-02"
+},
+"https://www.microsoft.com/microsoft-365/roadmap?id=581788":{
+"title":"Power Automate: Automatically create and maintain tests for desktop flows with AI assisted testing",
+"link":"https://www.microsoft.com/microsoft-365/roadmap?id=581788",
+"source":"Microsoft 365 Roadmap",
+"date":"2026-11-30",
+"group":"community",
+"found":"2026-12-02"
+},
+"https://www.microsoft.com/microsoft-365/roadmap?id=581787":{
+"title":"Power Automate: Get help while you build desktop flows with AI assisted authoring",
+"link":"https://www.microsoft.com/microsoft-365/roadmap?id=581787",
+"source":"Microsoft 365 Roadmap",
+"date":"2026-11-30",
+"group":"community",
+"found":"2026-12-02"
+}
+},
+"final":"2026-11-30",
+"type":"Support end",
+"tech":"Copilot",
+"posts":[
+"MC1540258"
+]
+},
+"c-mc1540110":{
+"firstSeen":"2026-12-02",
+"lastSeen":"2026-12-02",
+"name":"Power Apps - Information regarding the end of support for AI-generated descriptions for model driven apps",
+"status":"Recently closed",
+"members":[
+"MC1540110",
+"item:MC1540110"
+],
+"log":[],
+"milestones":{
+"MC1540110|posted":{
+"date":"2026-11-05",
+"label":"5 Nov 2026",
+"text":"Posted: Power Apps - Information regarding the end of support for AI-generated descriptions for model driven apps"
+},
+"MC1540110|starting on ai generated descriptions for model driven apps #0":{
+"date":"2026-11-30",
+"label":"30 Nov 2026",
+"text":"Starting on November 30, 2026, AI-generated descriptions for model driven apps will have reached end of support."
+}
+},
+"moves":[],
+"materials":{
+"https://mc.merill.net/message/MC1540110":{
+"title":"Power Apps - Information regarding the end of support for AI-generated descriptions for model driven apps",
+"link":"https://mc.merill.net/message/MC1540110",
+"source":"Message Center",
+"id":"MC1540110",
+"date":"2026-11-05",
+"updated":"2026-11-05",
+"group":"microsoft",
+"found":"2026-12-02"
+}
+},
+"final":"2026-11-30",
+"type":"Support end",
+"tech":"Power Platform",
+"posts":[
+"MC1540110"
+]
+},
+"c-item-mc1539001":{
+"firstSeen":"2026-11-10",
+"lastSeen":"2026-12-02",
+"name":"Project usage report retirement",
+"status":"Active",
+"members":[
+"MC1539001",
+"item:MC1539001"
+],
+"log":[
+{
+"date":"2026-11-05",
+"id":"MC1539001",
+"what":"Entered the brief (Message Center)",
+"before":"",
+"after":"Microsoft 365 admin center: Project usage report retirement",
+"title":"Microsoft 365 admin center retires the Project usage report on 4 December 2026 - export what you need by 20 November",
+"link":"https://mc.merill.net/message/MC1539001"
+}
+],
+"milestones":{
+"MC1539001|posted":{
+"date":"2026-11-05",
+"label":"5 Nov 2026",
+"text":"Posted: Microsoft 365 admin center: Project usage report retirement"
+},
+"MC1539001|export any project usage data you want to keep before if you#0":{
+"date":"2026-11-20",
+"label":"20 Nov 2026",
+"text":"Export any Project usage data you want to keep before November 20, 2026, if you rely on this report."
+},
+"MC1539001|starting the project usage report will no longer be availabl#0":{
+"date":"2026-12-04",
+"label":"4 Dec 2026",
+"text":"Starting December 4, 2026, the Project usage report will no longer be available in the Microsoft 365 admin center, and its historical data will no longer be acc"
+},
+"MC1539001|rollout will begin in early and is expected to complete by e#0":{
+"date":"2026-12-05",
+"label":"early Dec 2026",
+"text":"Rollout will begin in early December 2026 and is expected to complete by early December 2026."
+}
+},
+"moves":[],
+"materials":{
+"https://mc.merill.net/message/MC1539001":{
+"title":"Microsoft 365 admin center: Project usage report retirement",
+"link":"https://mc.merill.net/message/MC1539001",
+"source":"Main list source",
+"id":"MC1539001",
+"date":"2026-11-05",
+"group":"microsoft",
+"found":"2026-11-10"
+},
+"https://www.microsoft.com/microsoft-365/roadmap?id=577854":{
+"title":"Dynamics 365 Finance: Build reports with Project to profit data model",
+"link":"https://www.microsoft.com/microsoft-365/roadmap?id=577854",
+"source":"Microsoft 365 Roadmap",
+"date":"2026-11-13",
+"group":"community",
+"found":"2026-11-14"
+}
+},
+"final":"2026-12-05",
+"type":"Retirement",
+"tech":"Microsoft 365",
+"posts":[
+"MC1539001"
 ]
 },
 "c-mc1488834":{
@@ -4941,14 +5459,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-11-28",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-11-29",
 "text":"August 1, 2026."
 },
@@ -5062,6 +5572,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-01",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-02",
 "text":"August 1, 2026."
 },
 {
@@ -5595,22 +6113,6 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-11-30",
-"text":"early February 2026."
-},
-{
-"src":"MC1182696",
-"key":"#0",
-"was":"Jul 2027",
-"now":"Feb 2027",
-"seen":"2026-11-30",
-"text":"February 2027."
-},
-{
-"src":"MC1182696",
-"key":"early#0",
-"was":"early Dec 2026",
-"now":"early Feb 2026",
 "seen":"2026-12-01",
 "text":"early February 2026."
 },
@@ -5652,6 +6154,22 @@
 "was":"Jul 2027",
 "now":"Feb 2027",
 "seen":"2026-12-01",
+"text":"February 2027."
+},
+{
+"src":"MC1182696",
+"key":"early#0",
+"was":"early Dec 2026",
+"now":"early Feb 2026",
+"seen":"2026-12-02",
+"text":"early February 2026."
+},
+{
+"src":"MC1182696",
+"key":"#0",
+"was":"Jul 2027",
+"now":"Feb 2027",
+"seen":"2026-12-02",
 "text":"February 2027."
 },
 {
@@ -6772,64 +7290,6 @@
 "MC1546438"
 ]
 },
-"c-item-mc1539001":{
-"firstSeen":"2026-11-10",
-"lastSeen":"2026-12-02",
-"name":"Microsoft 365 admin center retires the Project usage report on 4 December 2026 - export what you need by 20…",
-"status":"Active",
-"members":[
-"item:MC1539001"
-],
-"log":[
-{
-"date":"2026-11-05",
-"id":"MC1539001",
-"what":"Entered the brief (Message Center)",
-"before":"",
-"after":"Microsoft 365 admin center: Project usage report retirement",
-"title":"Microsoft 365 admin center retires the Project usage report on 4 December 2026 - export what you need by 20 November",
-"link":"https://mc.merill.net/message/MC1539001"
-}
-],
-"milestones":{
-"MC1539001|is the retirement date and act by date on the post microsoft#1":{
-"date":"2026-11-20",
-"label":"20 Nov 2026",
-"text":"Microsoft recommends exporting data by 20 November 2026."
-},
-"MC1539001|is the retirement date and act by date on the post microsoft#0":{
-"date":"2026-12-04",
-"label":"4 Dec 2026",
-"text":"4 December 2026 is the retirement date and act-by date on the post"
-}
-},
-"moves":[],
-"materials":{
-"https://mc.merill.net/message/MC1539001":{
-"title":"Microsoft 365 admin center: Project usage report retirement",
-"link":"https://mc.merill.net/message/MC1539001",
-"source":"Main list source",
-"id":"MC1539001",
-"date":"2026-11-05",
-"group":"microsoft",
-"found":"2026-11-10"
-},
-"https://www.microsoft.com/microsoft-365/roadmap?id=577854":{
-"title":"Dynamics 365 Finance: Build reports with Project to profit data model",
-"link":"https://www.microsoft.com/microsoft-365/roadmap?id=577854",
-"source":"Microsoft 365 Roadmap",
-"date":"2026-11-13",
-"group":"community",
-"found":"2026-11-14"
-}
-},
-"final":"2026-12-04",
-"type":"Retirement",
-"tech":"Microsoft 365",
-"posts":[
-"MC1539001"
-]
-},
 "c-item-exo-reject-direct-send-ga-2026-11-16":{
 "firstSeen":"2026-11-17",
 "lastSeen":"2026-12-02",
@@ -7114,6 +7574,14 @@
 "date":"2026-11-26",
 "group":"community",
 "found":"2026-11-26"
+},
+"https://dev.to/kling4ai-production/gpt-62-cyber-on-bedrock-and-nemotron-4-super-why-security-routing-is-splitting-from-general-models-52kf":{
+"title":"GPT-6.2 Cyber on Bedrock and Nemotron 4 Super: Why Security Routing Is Splitting From General Models",
+"link":"https://dev.to/kling4ai-production/gpt-62-cyber-on-bedrock-and-nemotron-4-super-why-security-routing-is-splitting-from-general-models-52kf",
+"source":"NeonTiger12",
+"date":"2026-12-02",
+"group":"community",
+"found":"2026-12-02"
 }
 },
 "final":"2027-04-20",
@@ -7193,6 +7661,77 @@
 "tech":"Purview",
 "posts":[
 "MC1574655"
+]
+},
+"c-item-mc1575961":{
+"firstSeen":"2026-12-02",
+"lastSeen":"2026-12-02",
+"name":"Update legacy Silent Test runners to use runner keys",
+"status":"Active",
+"members":[
+"MC1575961",
+"item:MC1575961"
+],
+"log":[
+{
+"date":"2026-12-02",
+"id":"MC1575961",
+"what":"Entered the brief (Deadlines)",
+"before":"",
+"after":"Microsoft eCDN legacy Silent Test runners need a tenant-specific runner key from 18 January 2027; runners configured with the tenant ID alone stop receiving tests",
+"title":"Microsoft eCDN legacy Silent Test runners need a tenant-specific runner key from 18 January 2027; runners configured with the tenant ID alone stop receiving tests",
+"link":"https://deltapulse.app/item/MC1575961"
+}
+],
+"milestones":{
+"MC1575961|posted":{
+"date":"2026-12-02",
+"label":"2 Dec 2026",
+"text":"Posted: Microsoft eCDN: Update legacy Silent Test runners to use runner keys"
+},
+"MC1575961|microsoft s act by date is enforcement begins after a monito#2":{
+"date":"2026-12-07",
+"label":"7 Dec 2026",
+"text":"Enforcement begins 18 January 2027, after a monitoring period from 7 December 2026"
+},
+"MC1575961|deadline":{
+"date":"2027-01-17",
+"label":"17 Jan 2027",
+"text":"Microsoft's act-by date is 17 January 2027; enforcement begins 18 January 2027, after a monitoring period from 7 December 2026"
+},
+"MC1575961|microsoft s act by date is enforcement begins after a monito#1":{
+"date":"2027-01-18",
+"label":"18 Jan 2027",
+"text":"Enforcement begins 18 January 2027, after a monitoring period from 7 December 2026"
+}
+},
+"moves":[],
+"materials":{
+"https://msmessagecenter.com/MC1575961":{
+"title":"Microsoft eCDN: Update legacy Silent Test runners to use runner keys",
+"link":"https://msmessagecenter.com/MC1575961",
+"source":"Message Center",
+"id":"MC1575961",
+"date":"2026-12-02",
+"updated":"2026-12-02",
+"group":"microsoft",
+"found":"2026-12-02"
+},
+"https://deltapulse.app/item/MC1575961":{
+"title":"Microsoft eCDN: Update legacy Silent Test runners to use runner keys",
+"link":"https://deltapulse.app/item/MC1575961",
+"source":"Main list source",
+"id":"MC1575961",
+"date":"2026-12-02",
+"group":"microsoft",
+"found":"2026-12-02"
+}
+},
+"final":"2027-01-18",
+"type":"Enforcement",
+"tech":"Teams",
+"posts":[
+"MC1575961"
 ]
 },
 "c-sms-voice-retirement":{
@@ -8600,6 +9139,22 @@
 "date":"2026-12-01",
 "group":"community",
 "found":"2026-12-01"
+},
+"https://techcommunity.microsoft.com/t5/microsoft-foundry-blog/one-invoice-workflow-three-ways-to-run-it-in-microsoft-foundry/ba-p/4576431":{
+"title":"One Invoice Workflow, Three Ways to Run It in Microsoft Foundry",
+"link":"https://techcommunity.microsoft.com/t5/microsoft-foundry-blog/one-invoice-workflow-three-ways-to-run-it-in-microsoft-foundry/ba-p/4576431",
+"source":"Azure AI Foundry Blog",
+"date":"2026-12-01",
+"group":"microsoft",
+"found":"2026-12-02"
+},
+"https://www.microsoft.com/microsoft-365/roadmap?id=579964":{
+"title":"Dynamics 365 Project Operations: Withhold and release retention on project invoices",
+"link":"https://www.microsoft.com/microsoft-365/roadmap?id=579964",
+"source":"Microsoft 365 Roadmap",
+"date":"2026-12-01",
+"group":"community",
+"found":"2026-12-02"
 }
 },
 "final":"2027-07-01",
@@ -9466,22 +10021,6 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-11-30",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#1",
-"was":"late Jun 2026",
-"now":"late Mar 2026",
-"seen":"2026-11-30",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#0",
-"was":"early May 2026",
-"now":"early Mar 2026",
 "seen":"2026-12-01",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
@@ -9523,6 +10062,22 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "seen":"2026-12-01",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#0",
+"was":"early May 2026",
+"now":"early Mar 2026",
+"seen":"2026-12-02",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#1",
+"was":"late Jun 2026",
+"now":"late Mar 2026",
+"seen":"2026-12-02",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -10229,6 +10784,14 @@
 "date":"2026-12-01",
 "group":"community",
 "found":"2026-12-01"
+},
+"https://daily.entra.news/day/2026-12-02/":{
+"title":"Guest passkey guidance separates internal eligibility from external-user limits — 2 December 2026",
+"link":"https://daily.entra.news/day/2026-12-02/",
+"source":"Daily Entra News",
+"date":"2026-12-02",
+"group":"community",
+"found":"2026-12-02"
 }
 },
 "final":"2027-11-15",
@@ -22016,6 +22579,96 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"day":"2026-12-02",
+"cid":"c-mc1575964",
+"type":"new",
+"name":"Welcome email option will be removed from Copilot license assignment",
+"ctype":"Retirement",
+"tech":"Copilot",
+"next":"early Jan 2027",
+"text":"Assigning a Copilot license in the Microsoft 365 admin center can no longer suppress the welcome emails from early January 2027; users get up to two"
+},
+{
+"day":"2026-12-02",
+"cid":"c-mc1575960",
+"type":"new",
+"name":"We’re retiring the legacy Connector Analytics experience in the Search",
+"ctype":"Retirement",
+"tech":"Microsoft 365",
+"next":"25 Dec 2026",
+"text":"The legacy Connector Analytics page in the Microsoft 365 admin center retires 25-31 December 2026; Graph connectors keep working"
+},
+{
+"day":"2026-12-02",
+"cid":"c-mc1552394",
+"type":"new",
+"name":"Retiring the legacy live event creation option in Engage",
+"ctype":"Retirement",
+"tech":"Viva",
+"next":"7 Dec 2026",
+"text":"We're retiring the legacy live event experience in Engage."
+},
+{
+"day":"2026-12-02",
+"cid":"c-mc1551122",
+"type":"new",
+"name":"Power Platform - Information regarding the end of support for SharePoint temporary authentication URLs",
+"ctype":"Support end",
+"tech":"SharePoint",
+"next":"1 Apr 2027",
+"text":"SharePoint temporary-authentication (tempauth) URLs retire on 1 April 2027; Power Apps and flows that hand out pre-authenticated SharePoint links break"
+},
+{
+"day":"2026-12-02",
+"cid":"c-item-azure-functions-openai-extension-retirement-2027-04-20",
+"type":"material",
+"name":"OpenAI models will soon be available as a subprocessor in Microsoft 365 Copilot",
+"group":"community",
+"title":"GPT-6.2 Cyber on Bedrock and Nemotron 4 Super: Why Security Routing Is Splitting From General Models",
+"source":"NeonTiger12",
+"link":"https://dev.to/kling4ai-production/gpt-62-cyber-on-bedrock-and-nemotron-4-super-why-security-routing-is-splitting-from-general-models-52kf"
+},
+{
+"day":"2026-12-02",
+"cid":"c-item-mc1575961",
+"type":"new",
+"name":"Update legacy Silent Test runners to use runner keys",
+"ctype":"Enforcement",
+"tech":"Teams",
+"next":"7 Dec 2026",
+"text":"Microsoft eCDN legacy Silent Test runners need a tenant-specific runner key from 18 January 2027; runners configured with the tenant ID alone stop receiving tests"
+},
+{
+"day":"2026-12-02",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"microsoft",
+"title":"One Invoice Workflow, Three Ways to Run It in Microsoft Foundry",
+"source":"Azure AI Foundry Blog",
+"link":"https://techcommunity.microsoft.com/t5/microsoft-foundry-blog/one-invoice-workflow-three-ways-to-run-it-in-microsoft-foundry/ba-p/4576431"
+},
+{
+"day":"2026-12-02",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"Dynamics 365 Project Operations: Withhold and release retention on project invoices",
+"source":"Microsoft 365 Roadmap",
+"link":"https://www.microsoft.com/microsoft-365/roadmap?id=579964"
+},
+{
+"day":"2026-12-02",
+"cid":"c-passkeys-by-default",
+"type":"material",
+"name":"Passkeys by default in Microsoft Entra ID",
+"group":"community",
+"title":"Guest passkey guidance separates internal eligibility from external-user limits — 2 December 2026",
+"source":"Daily Entra News",
+"link":"https://daily.entra.news/day/2026-12-02/"
 }
 ],
 "archive":{
