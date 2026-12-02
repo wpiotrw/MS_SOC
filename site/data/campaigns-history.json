@@ -53,6 +53,14 @@
 "date":"2026-12-02",
 "group":"microsoft",
 "found":"2026-12-02"
+},
+"https://mc.merill.net/message/MC1575964":{
+"title":"MC1575964: Microsoft 365 admin center: Welcome email option will be removed from Copilot license assignment",
+"link":"https://mc.merill.net/message/MC1575964",
+"source":"MC - Merill",
+"date":"2026-12-02",
+"group":"community",
+"found":"2026-12-02"
 }
 },
 "final":"2027-01-05",
@@ -118,6 +126,14 @@
 "id":"MC1575960",
 "date":"2026-12-02",
 "group":"microsoft",
+"found":"2026-12-02"
+},
+"https://mc.merill.net/message/MC1575960":{
+"title":"MC1575960: We’re retiring the legacy Connector Analytics experience in the Search",
+"link":"https://mc.merill.net/message/MC1575960",
+"source":"MC - Merill",
+"date":"2026-12-02",
+"group":"community",
 "found":"2026-12-02"
 }
 },
@@ -1583,6 +1599,14 @@
 "date":"2026-11-13",
 "group":"microsoft",
 "found":"2026-12-02"
+},
+"https://mc.merill.net/message/MC1575863":{
+"title":"MC1575863: Power Apps - Information regarding the end of availability for modern table control for canvas apps",
+"link":"https://mc.merill.net/message/MC1575863",
+"source":"MC - Merill",
+"date":"2026-12-01",
+"group":"community",
+"found":"2026-12-02"
 }
 },
 "final":"2027-04-01",
@@ -2617,6 +2641,14 @@
 "date":"2026-11-30",
 "group":"community",
 "found":"2026-12-02"
+},
+"https://mc.merill.net/message/MC1575863":{
+"title":"MC1575863: Power Apps - Information regarding the end of availability for modern table control for canvas apps",
+"link":"https://mc.merill.net/message/MC1575863",
+"source":"MC - Merill",
+"date":"2026-12-01",
+"group":"community",
+"found":"2026-12-02"
 }
 },
 "final":"2026-11-30",
@@ -2658,6 +2690,14 @@
 "date":"2026-11-05",
 "updated":"2026-11-05",
 "group":"microsoft",
+"found":"2026-12-02"
+},
+"https://mc.merill.net/message/MC1575863":{
+"title":"MC1575863: Power Apps - Information regarding the end of availability for modern table control for canvas apps",
+"link":"https://mc.merill.net/message/MC1575863",
+"source":"MC - Merill",
+"date":"2026-12-01",
+"group":"community",
 "found":"2026-12-02"
 }
 },
@@ -3021,6 +3061,14 @@
 "updated":"2026-10-27",
 "group":"microsoft",
 "found":"2026-10-28"
+},
+"https://mc.merill.net/message/MC1575960":{
+"title":"MC1575960: We’re retiring the legacy Connector Analytics experience in the Search",
+"link":"https://mc.merill.net/message/MC1575960",
+"source":"MC - Merill",
+"date":"2026-12-02",
+"group":"community",
+"found":"2026-12-02"
 }
 },
 "final":"2026-12-15",
@@ -5439,14 +5487,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-11-28",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-11-29",
 "text":"August 1, 2026."
 },
@@ -5560,6 +5600,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-01",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-02",
 "text":"August 1, 2026."
 },
 {
@@ -6069,22 +6117,6 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-11-30",
-"text":"early February 2026."
-},
-{
-"src":"MC1182696",
-"key":"#0",
-"was":"Jul 2027",
-"now":"Feb 2027",
-"seen":"2026-11-30",
-"text":"February 2027."
-},
-{
-"src":"MC1182696",
-"key":"early#0",
-"was":"early Dec 2026",
-"now":"early Feb 2026",
 "seen":"2026-12-01",
 "text":"early February 2026."
 },
@@ -6126,6 +6158,22 @@
 "was":"Jul 2027",
 "now":"Feb 2027",
 "seen":"2026-12-01",
+"text":"February 2027."
+},
+{
+"src":"MC1182696",
+"key":"early#0",
+"was":"early Dec 2026",
+"now":"early Feb 2026",
+"seen":"2026-12-02",
+"text":"early February 2026."
+},
+{
+"src":"MC1182696",
+"key":"#0",
+"was":"Jul 2027",
+"now":"Feb 2027",
+"seen":"2026-12-02",
 "text":"February 2027."
 },
 {
@@ -6545,6 +6593,63 @@
 "tech":"Windows",
 "posts":[
 "MC1172447"
+]
+},
+"c-mc1577060":{
+"firstSeen":"2026-12-02",
+"lastSeen":"2026-12-02",
+"name":"Client Broker retirement and optional removal",
+"status":"Active",
+"members":[
+"MC1577060",
+"item:MC1577060"
+],
+"log":[
+{
+"date":"2026-12-02",
+"id":"MC1577060",
+"what":"Entered the brief (New)",
+"before":"",
+"after":"Windows Autopatch retires Client Broker: an optional Intune removal action runs until 1 Feb 2027, then an auto-update removes the agent from devices",
+"title":"Windows Autopatch retires Client Broker: an optional Intune removal action runs until 1 Feb 2027, then an auto-update removes the agent from devices",
+"link":"https://deltapulse.app/item/MC1577060"
+}
+],
+"milestones":{
+"MC1577060|no deadline stated by microsoft the optional intune removal #0":{
+"date":"2026-12-01",
+"label":"1 Dec 2026",
+"text":"The optional Intune removal experience is available from 1 Dec 2026 until 1 Feb 2027, after which an app auto-update removes Client Broker from devices"
+},
+"MC1577060|posted":{
+"date":"2026-12-02",
+"label":"2 Dec 2026",
+"text":"Posted: Windows Autopatch: Client Broker retirement and optional removal"
+},
+"MC1577060|no deadline stated by microsoft the optional intune removal #1":{
+"date":"2027-02-01",
+"label":"1 Feb 2027",
+"text":"The optional Intune removal experience is available from 1 Dec 2026 until 1 Feb 2027, after which an app auto-update removes Client Broker from devices"
+}
+},
+"moves":[],
+"materials":{
+"https://deltapulse.app/item/MC1577060":{
+"title":"Windows Autopatch: Client Broker retirement and optional removal",
+"link":"https://deltapulse.app/item/MC1577060",
+"source":"Message Center",
+"id":"MC1577060",
+"date":"2026-12-02",
+"updated":"2026-12-02",
+"group":"microsoft",
+"found":"2026-12-02"
+}
+},
+"final":"2027-02-01",
+"type":"Retirement",
+"tech":"Windows",
+"posts":[
+"MC1577060"
 ]
 },
 "c-item-defender-cross-tenant-delegated-admin-ga-2026-10-20":{
@@ -7817,6 +7922,14 @@
 "id":"MC1575961",
 "date":"2026-12-02",
 "group":"microsoft",
+"found":"2026-12-02"
+},
+"https://mc.merill.net/message/MC1575961":{
+"title":"MC1575961: Microsoft eCDN: Update legacy Silent Test runners to use runner keys",
+"link":"https://mc.merill.net/message/MC1575961",
+"source":"MC - Merill",
+"date":"2026-12-02",
+"group":"community",
 "found":"2026-12-02"
 }
 },
@@ -9248,6 +9361,38 @@
 "date":"2026-12-01",
 "group":"community",
 "found":"2026-12-02"
+},
+"https://dev.to/ahmedtalbi/how-i-turned-a-phone-into-a-slide-remote-with-a-qr-code-and-no-app-2g6d":{
+"title":"How I turned a phone into a slide remote with a QR code (and no app)",
+"link":"https://dev.to/ahmedtalbi/how-i-turned-a-phone-into-a-slide-remote-with-a-qr-code-and-no-app-2g6d",
+"source":"NeonTiger12",
+"date":"2026-12-02",
+"group":"community",
+"found":"2026-12-02"
+},
+"https://mc.merill.net/message/MC1575962":{
+"title":"MC1575962: Microsoft 365 Copilot: New language preference setting for Voice conversations",
+"link":"https://mc.merill.net/message/MC1575962",
+"source":"MC - Merill",
+"date":"2026-12-02",
+"group":"community",
+"found":"2026-12-02"
+},
+"https://thehackernews.com/2026/12/new-tzrat-android-malware-silently.html":{
+"title":"New TZRat Android Malware Silently Hijacks Phones and Streams Victims' Screens",
+"link":"https://thehackernews.com/2026/12/new-tzrat-android-malware-silently.html",
+"source":"Hacker News",
+"date":"2026-12-02",
+"group":"community",
+"found":"2026-12-02"
+},
+"https://www.bleepingcomputer.com/news/security/whatsapp-blocks-logins-on-iphones-running-older-ios-versions/":{
+"title":"WhatsApp blocks logins on iPhones running older iOS versions",
+"link":"https://www.bleepingcomputer.com/news/security/whatsapp-blocks-logins-on-iphones-running-older-ios-versions/",
+"source":"BleepingComputer",
+"date":"2026-12-02",
+"group":"community",
+"found":"2026-12-02"
 }
 },
 "final":"2027-07-01",
@@ -10066,22 +10211,6 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-11-30",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#1",
-"was":"late Jun 2026",
-"now":"late Mar 2026",
-"seen":"2026-11-30",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#0",
-"was":"early May 2026",
-"now":"early Mar 2026",
 "seen":"2026-12-01",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
@@ -10123,6 +10252,22 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "seen":"2026-12-01",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#0",
+"was":"early May 2026",
+"now":"early Mar 2026",
+"seen":"2026-12-02",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#1",
+"was":"late Jun 2026",
+"now":"late Mar 2026",
+"seen":"2026-12-02",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -22846,6 +22991,126 @@
 "src":"MC1575961",
 "now":"18 Jan 2027",
 "text":"Beginning January 18, 2027 , legacy Silent Test runners without a valid tenant-specifi…"
+},
+{
+"day":"2026-12-02",
+"cid":"c-mc1575964",
+"type":"material",
+"name":"Welcome email option will be removed from Copilot license assignment",
+"group":"community",
+"title":"MC1575964: Microsoft 365 admin center: Welcome email option will be removed from Copilot license assignment",
+"source":"MC - Merill",
+"link":"https://mc.merill.net/message/MC1575964"
+},
+{
+"day":"2026-12-02",
+"cid":"c-mc1575960",
+"type":"material",
+"name":"We’re retiring the legacy Connector Analytics experience in the Search",
+"group":"community",
+"title":"MC1575960: We’re retiring the legacy Connector Analytics experience in the Search",
+"source":"MC - Merill",
+"link":"https://mc.merill.net/message/MC1575960"
+},
+{
+"day":"2026-12-02",
+"cid":"c-mc1551122",
+"type":"material",
+"name":"Power Platform - Information regarding the end of support for SharePoint temporary authentication URLs",
+"group":"community",
+"title":"MC1575863: Power Apps - Information regarding the end of availability for modern table control for canvas apps",
+"source":"MC - Merill",
+"link":"https://mc.merill.net/message/MC1575863"
+},
+{
+"day":"2026-12-02",
+"cid":"c-mc1540258",
+"type":"material",
+"name":"Power Automate - Information regarding the end of support for Copilot in the designer for cloud flows or agent flows",
+"group":"community",
+"title":"MC1575863: Power Apps - Information regarding the end of availability for modern table control for canvas apps",
+"source":"MC - Merill",
+"link":"https://mc.merill.net/message/MC1575863"
+},
+{
+"day":"2026-12-02",
+"cid":"c-mc1540110",
+"type":"material",
+"name":"Power Apps - Information regarding the end of support for AI-generated descriptions for model driven apps",
+"group":"community",
+"title":"MC1575863: Power Apps - Information regarding the end of availability for modern table control for canvas apps",
+"source":"MC - Merill",
+"link":"https://mc.merill.net/message/MC1575863"
+},
+{
+"day":"2026-12-02",
+"cid":"c-mc1528009",
+"type":"material",
+"name":"Retirement of selected Search Analytics capabilities",
+"group":"community",
+"title":"MC1575960: We’re retiring the legacy Connector Analytics experience in the Search",
+"source":"MC - Merill",
+"link":"https://mc.merill.net/message/MC1575960"
+},
+{
+"day":"2026-12-02",
+"cid":"c-mc1577060",
+"type":"new",
+"name":"Client Broker retirement and optional removal",
+"ctype":"Retirement",
+"tech":"Windows",
+"next":"1 Feb 2027",
+"text":"Windows Autopatch retires Client Broker: an optional Intune removal action runs until 1 Feb 2027, then an auto-update removes the agent from devices"
+},
+{
+"day":"2026-12-02",
+"cid":"c-item-mc1575961",
+"type":"material",
+"name":"Update legacy Silent Test runners to use runner keys",
+"group":"community",
+"title":"MC1575961: Microsoft eCDN: Update legacy Silent Test runners to use runner keys",
+"source":"MC - Merill",
+"link":"https://mc.merill.net/message/MC1575961"
+},
+{
+"day":"2026-12-02",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"How I turned a phone into a slide remote with a QR code (and no app)",
+"source":"NeonTiger12",
+"link":"https://dev.to/ahmedtalbi/how-i-turned-a-phone-into-a-slide-remote-with-a-qr-code-and-no-app-2g6d"
+},
+{
+"day":"2026-12-02",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"MC1575962: Microsoft 365 Copilot: New language preference setting for Voice conversations",
+"source":"MC - Merill",
+"link":"https://mc.merill.net/message/MC1575962"
+},
+{
+"day":"2026-12-02",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"New TZRat Android Malware Silently Hijacks Phones and Streams Victims' Screens",
+"source":"Hacker News",
+"link":"https://thehackernews.com/2026/12/new-tzrat-android-malware-silently.html"
+},
+{
+"day":"2026-12-02",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"WhatsApp blocks logins on iPhones running older iOS versions",
+"source":"BleepingComputer",
+"link":"https://www.bleepingcomputer.com/news/security/whatsapp-blocks-logins-on-iphones-running-older-ios-versions/"
 }
 ],
 "archive":{
