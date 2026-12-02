@@ -1,7 +1,7 @@
 {
- "read": "2026-12-01",
+ "read": "2026-12-02",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 665,
+ "count": 671,
  "note": null,
  "messages": [
   {
@@ -522,34 +522,6 @@
     "Retirement begins in mid-October 2027 and is expected to complete by early November 2027."
    ],
    "bodyHash": "71ed7ae746a14395",
-   "rm": []
-  },
-  {
-   "id": "MC1191307",
-   "title": "The November 2025 Windows non-security preview update is now available",
-   "services": [
-    "Windows"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2025-12-01",
-   "end": "2026-12-01",
-   "modified": "2025-12-01",
-   "tags": [
-    "Admin impact"
-   ],
-   "summary": "The November 2025 non-security preview update is now available for Windows 11, versions 25H2 and 24H2. Information about the contents of this update is available from the release notes, which are accessible from the Windows 11 update history page. To learn more about the different types of monthly quality updates, see Windows monthly updates explained . Looking to explore upcoming features and imp…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "The November 2025 non-security preview update is now available for Windows 11, versions 25H2 and 24H2.",
-    "IMPORTANT Because of minimal operations during the Western holidays and the upcoming new year, there will be no December 2025 non-security preview update.",
-    "There will be a monthly security update for December 2025.",
-    "Normal monthly servicing for both security and non-security preview updates will resume in January 2026."
-   ],
-   "bodyHash": "b41d5820df3bf0fa",
    "rm": []
   },
   {
@@ -2455,22 +2427,22 @@
    "major": true,
    "actionBy": null,
    "start": "2026-03-25",
-   "end": "2027-02-22",
-   "modified": "2026-11-23",
+   "end": "2027-03-22",
+   "modified": "2026-12-01",
    "tags": [
     "Admin impact",
     "New feature",
     "Updated message"
    ],
-   "summary": "Updated November 23, 2026: We have updated the timeline. Thank you for your patience. [Introduction] We are introducing a new priority cleanup workflow in Microsoft Purview Data Lifecycle Management that allows administrators to permanently delete (hard delete) specific OneDrive and SharePoint content types , even when retention policies or holds are in place. This capability helps reduce data exp…",
-   "when": "Public Preview: We will begin rolling out mid-August 2026 (previously mid-July) and expect to complete by early December 2026 (previously end of November). General Availability (Worldwide) Rollout begins early December 2026 (previously end of November) and is expected to complete by mid-January 2027 (previously early January).",
+   "summary": "Updated December 1, 2026: We have updated the timeline. Thank you for your patience. [Introduction] We are introducing a new priority cleanup workflow in Microsoft Purview Data Lifecycle Management that allows administrators to permanently delete (hard delete) specific OneDrive and SharePoint content types , even when retention policies or holds are in place. This capability helps reduce data expo…",
+   "when": "Public Preview: We will begin rolling out mid-August 2026 (previously mid-July) and expect to complete by end of December 2026 (previously early December). General Availability (Worldwide) Rollout begins late January 2027 (previously early December 2026) and is expected to complete by late February 2027 (previously mid-January).",
    "prepare": "Review your organization’s data risk and retention strategy, especially for Copilot-generated content such as Teams transcripts. In Microsoft Purview, plan and configure a priority cleanup policy if permanent deletion is required for specific content types: Navigate to Microsoft Purview portal > Data Lifecycle Management > Priority cleanup . Create a new policy and select Delete data permanently in the policy settings. . Ensure appropriate eDisco…",
    "dates": [
-    "Updated November 23, 2026: We have updated the timeline.",
-    "Public Preview: We will begin rolling out mid-August 2026 (previously mid-July) and expect to complete by early December 2026 (previously end of November).",
-    "General Availability (Worldwide) Rollout begins early December 2026 (previously end of November) and is expected to complete by mid-January 2027 (previously early January)."
+    "Updated December 1, 2026: We have updated the timeline.",
+    "Public Preview: We will begin rolling out mid-August 2026 (previously mid-July) and expect to complete by end of December 2026 (previously early December).",
+    "General Availability (Worldwide) Rollout begins late January 2027 (previously early December 2026) and is expected to complete by late February 2027 (previously mid-January)."
    ],
-   "bodyHash": "a5c07b2324ab681d",
+   "bodyHash": "3a0fbd546e0a2213",
    "rm": [
     "558343"
    ]
@@ -6876,22 +6848,22 @@
    "major": false,
    "actionBy": null,
    "start": "2026-08-13",
-   "end": "2026-12-31",
-   "modified": "2026-10-07",
+   "end": "2027-02-01",
+   "modified": "2026-12-01",
    "tags": [
     "Admin impact",
     "New feature",
     "Updated message",
     "User impact"
    ],
-   "summary": "Updated October 7, 2026: We have updated the timeline. Thank you for your patience. [What and why:] We're introducing the third-generation Microsoft 365 sharing experience to make collaboration simpler, smarter, and more secure by default. At the center of this update is a new hero link —a single sharing link that controls access to a file or folder. Users will see one consistent sharing experienc…",
+   "summary": "Updated December 1, 2026: We have updated the timeline. Thank you for your patience. [What and why:] We're introducing the third-generation Microsoft 365 sharing experience to make collaboration simpler, smarter, and more secure by default. At the center of this update is a new hero link —a single sharing link that controls access to a file or folder. Users will see one consistent sharing experien…",
    "when": null,
    "prepare": null,
    "dates": [
-    "Updated October 7, 2026: We have updated the timeline.",
-    "General Availability (Worldwide, GCC, GCC High, DoD): Rolling out early October 2026 (previously mid-September) through end of November 2026 (previously late October)."
+    "Updated December 1, 2026: We have updated the timeline.",
+    "General Availability (Worldwide, GCC, GCC High, DoD): Rolling out early October 2026 (previously mid-September) through end of December 2026 (previously end of November 2026)."
    ],
-   "bodyHash": "c0446d3b806bdec5",
+   "bodyHash": "9ac8975ba48cb2c6",
    "rm": [
     "492622"
    ]
@@ -10380,24 +10352,23 @@
    "major": true,
    "actionBy": null,
    "start": "2026-09-28",
-   "end": "2027-05-03",
-   "modified": "2026-10-30",
+   "end": "2027-03-01",
+   "modified": "2026-12-01",
    "tags": [
     "Admin impact",
     "Retirement",
     "Updated message",
     "User impact"
    ],
-   "summary": "Updated October 30, 2026: We have updated the timeline. Thank you for your patience. [What and why] Beginning mid-March 2027, Microsoft will start retiring the Microsoft Purview Data Security Posture Management (DSPM) classic and DSPM for AI classic experiences. Retirement will be completed by end of March 2027. As part of our continued investment in Microsoft Purview Data Security Posture Managem…",
+   "summary": "Updated December 1, 2026: We have updated the timeline. Thank you for your patience. [What and why] Microsoft is retiring the Microsoft Purview Data Security Posture Management (DSPM) classic and DSPM for AI classic experiences. Retirement will be completed by end of January 2027. As part of our continued investment in Microsoft Purview Data Security Posture Management, we have unified DSPM capabi…",
    "when": null,
    "prepare": null,
    "dates": [
-    "Updated October 30, 2026: We have updated the timeline.",
-    "Beginning mid-March 2027, Microsoft will start retiring the Microsoft Purview Data Security Posture Management (DSPM) classic and DSPM for AI classic experiences.",
-    "Retirement will be completed by end of March 2027.",
-    "Retirement (Worldwide, GCC, GCC High, and DoD): Beginning in mid-March 2027 (previously late January) and expected to complete in late March 2027 (previously late January)."
+    "Updated December 1, 2026: We have updated the timeline.",
+    "Retirement will be completed by end of January 2027.",
+    "Retirement (Worldwide, GCC, GCC High, and DoD): Expected to complete by end of January 2027 (previously March)."
    ],
-   "bodyHash": "a93b75a5d1c2412b",
+   "bodyHash": "07bd6353c8977910",
    "rm": [
     "570844"
    ]
@@ -10720,23 +10691,23 @@
    "major": false,
    "actionBy": null,
    "start": "2026-09-30",
-   "end": "2026-12-31",
-   "modified": "2026-10-06",
+   "end": "2027-03-01",
+   "modified": "2026-12-01",
    "tags": [
     "Admin impact",
     "Feature update",
     "Updated message",
     "User impact"
    ],
-   "summary": "Updated October 6, 2026: We have updated the timeline. Thank you for your patience. [What and why] Microsoft Teams is introducing a redesigned call history experience for Teams Phone users who have multi-line calling enabled. Call activity, including call history, voicemails, and recordings, will be organized by phone line in dedicated tabs within the Calls app. This change simplifies navigation f…",
+   "summary": "Updated December 1, 2026: We have updated the timeline. Thank you for your patience. [What and why] Microsoft Teams is introducing a redesigned call history experience for Teams Phone users who have multi-line calling enabled. Call activity, including call history, voicemails, and recordings, will be organized by phone line in dedicated tabs within the Calls app. This change simplifies navigation …",
    "when": null,
    "prepare": null,
    "dates": [
-    "Updated October 6, 2026: We have updated the timeline.",
+    "Updated December 1, 2026: We have updated the timeline.",
     "Targeted Release: Beginning in early November 2026 (previously early October) and expected to complete by early November 2026 (previously early October).",
-    "General Availability (Worldwide, GCC, GCC High, DoD): Beginning in early November 2026 and expected to complete by end of November 2026 (previously mid-November)."
+    "General Availability (Worldwide, GCC, GCC High, DoD): Beginning in early November 2026 and expected to complete by late January 2027 (previously end of November 2026)."
    ],
-   "bodyHash": "5f208d747e54fd1b",
+   "bodyHash": "61c2681142c94cd6",
    "rm": [
     "570962"
    ]
@@ -10770,7 +10741,7 @@
   },
   {
    "id": "MC1485056",
-   "title": "Upgraded call history in Teams Calls app",
+   "title": "(Updated) Upgraded call history in Teams Calls app",
    "services": [
     "Microsoft Teams"
    ],
@@ -10779,20 +10750,22 @@
    "major": false,
    "actionBy": null,
    "start": "2026-10-01",
-   "end": "2026-12-30",
-   "modified": "2026-10-01",
+   "end": "2027-03-01",
+   "modified": "2026-12-01",
    "tags": [
     "New feature",
+    "Updated message",
     "User impact"
    ],
-   "summary": "[What and Why:] Call history in the Teams Calls app is being upgraded to make it easier to find and act on past call activity. Missed calls and associated voicemails will be consolidated into a single call history entry, reducing clutter and simplifying follow-up. Call history will also expand from 100 records to up to 3,000 records or 6 months of history, whichever limit is reached first, giving …",
+   "summary": "Updated December 1, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] Call history in the Teams Calls app is being upgraded to make it easier to find and act on past call activity. Missed calls and associated voicemails will be consolidated into a single call history entry, reducing clutter and simplifying follow-up. Call history will also expand from 100 records to …",
    "when": null,
    "prepare": null,
    "dates": [
+    "Updated December 1, 2026: We have updated the timeline.",
     "Targeted Release (Worldwide): We will begin rolling out in mid-November 2026 and expect to complete by mid-November 2026.",
-    "General Availability (Worldwide): We will begin rolling out in early November 2026 and expect to complete by late November 2026."
+    "General Availability (Worldwide): We will begin rolling out in early November 2026 and expect to complete by late January 2027 (previously late November 2026)."
    ],
-   "bodyHash": "fcd1930c12e15572",
+   "bodyHash": "5ee3ef4a5299cacd",
    "rm": [
     "570843"
    ]
@@ -11223,33 +11196,6 @@
     "What will happen: In November 2026, administrators can no longer add, remove, or modify Targeted release assignments."
    ],
    "bodyHash": "97f18f0d5d0dcf0b",
-   "rm": []
-  },
-  {
-   "id": "MC1490905",
-   "title": "Microsoft Defender for Office 365: Post-delivery protection for malicious QR codes in Microsoft Teams",
-   "services": [
-    "Microsoft Defender XDR"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-10-07",
-   "end": "2026-12-02",
-   "modified": "2026-10-07",
-   "tags": [
-    "Admin impact",
-    "Feature update",
-    "User impact"
-   ],
-   "summary": "[What and why] We're extending Microsoft Teams URL protection in Microsoft Defender for Office 365 to detect and respond to malicious URLs embedded in QR codes. As attackers increasingly use QR codes to conceal malicious destinations, this update helps protect users by analyzing URLs extracted from QR codes after message delivery and applying post-delivery protections when malicious content is ide…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "General Availability (Worldwide): Beginning in early October 2026 and expected to complete by early November 2026."
-   ],
-   "bodyHash": "5f8452bf45df4b14",
    "rm": []
   },
   {
@@ -13217,21 +13163,24 @@
    "major": false,
    "actionBy": null,
    "start": "2026-10-21",
-   "end": "2026-12-26",
-   "modified": "2026-10-21",
+   "end": "2027-01-29",
+   "modified": "2026-12-01",
    "tags": [
     "Admin impact",
     "New feature",
+    "Updated message",
     "User impact"
    ],
-   "summary": "[What and Why:] When a Teams meeting or event has green room enabled and a Teams Rooms on Android joins the meeting/event as an organizer, people in the room will have access to the private chat for presenters that appears as a separate chat tab on the meeting chat pane. The chat tab is labelled \"Event group\" for events and \"Planning group\" for meetings. Presenters can use this private chat for ba…",
+   "summary": "Updated December 1, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] When a Teams meeting or event has green room enabled and a Teams Rooms on Android joins the meeting/event as an organizer, people in the room will have access to the private chat for presenters that appears as a separate chat tab on the meeting chat pane. The chat tab is labelled \"Event group\" for …",
    "when": null,
    "prepare": null,
    "dates": [
+    "Updated December 1, 2026: We have updated the timeline.",
+    "Targeted Release (Worldwide): We will begin rolling out in late October 2026 and expect to complete by mid November 2026.",
     "Public Preview (Worldwide): We will begin rolling out in late August 2025 and expect to complete by mid November 2026.",
-    "General Availability (Worldwide): We will begin rolling out in mid November 2026 and expect to complete by late November 2026."
+    "General Availability (Worldwide): We will begin rolling out in mid November 2026 and expect to complete by late December 2026 (previously late November)."
    ],
-   "bodyHash": "dfbfc0a33ece2fa5",
+   "bodyHash": "9917eb13d59c3f04",
    "rm": [
     "574107"
    ]
@@ -13529,7 +13478,7 @@
   },
   {
    "id": "MC1523076",
-   "title": "Microsoft Teams: Loop meeting notes stored in the meeting organizer's OneDrive",
+   "title": "(Updated) Microsoft Teams: Loop meeting notes stored in the meeting organizer's OneDrive",
    "services": [
     "Microsoft Teams"
    ],
@@ -13538,19 +13487,21 @@
    "major": false,
    "actionBy": null,
    "start": "2026-10-23",
-   "end": "2027-01-14",
-   "modified": "2026-10-23",
+   "end": "2027-02-01",
+   "modified": "2026-12-01",
    "tags": [
     "New feature",
+    "Updated message",
     "User impact"
    ],
-   "summary": "[What and Why:] For non-channel Microsoft Teams meetings, collaborative meeting notes, including Loop-powered meeting notes and Facilitator notes, will be stored in the meeting organizer’s OneDrive for Business instead of the OneDrive of the person who starts notes. This update provides more consistent ownership and management of meeting content while preserving the existing note-taking and collab…",
+   "summary": "Updated December 1, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] For non-channel Microsoft Teams meetings, collaborative meeting notes, including Loop-powered meeting notes and Facilitator notes, will be stored in the meeting organizer’s OneDrive for Business instead of the OneDrive of the person who starts notes. This update provides more consistent ownership a…",
    "when": null,
    "prepare": null,
    "dates": [
-    "General Availability (Worldwide): We will begin rolling out in mid-November 2026 and expect to complete by late November 2026."
+    "Updated December 1, 2026: We have updated the timeline.",
+    "General Availability (Worldwide): We will begin rolling out in mid-November 2026 and expect to complete by late December 2026 (previously late November)."
    ],
-   "bodyHash": "473a8f6e22002acf",
+   "bodyHash": "69920b0df0f77f57",
    "rm": [
     "576194"
    ]
@@ -13710,21 +13661,22 @@
    "major": false,
    "actionBy": null,
    "start": "2026-10-23",
-   "end": "2027-03-15",
-   "modified": "2026-10-29",
+   "end": "2027-03-22",
+   "modified": "2026-12-01",
    "tags": [
     "New feature",
     "Updated message",
     "User impact"
    ],
-   "summary": "Updated October 29, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] Microsoft Teams will enable meeting participants to start and continue one-to-one or small-group conversations directly from the meeting chat experience. Users can create a side conversation without leaving the meeting context, helping them coordinate, ask questions, share information, and collabor…",
+   "summary": "Updated December 1, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] Microsoft Teams will enable meeting participants to start and continue one-to-one or small-group conversations directly from the meeting chat experience. Users can create a side conversation without leaving the meeting context, helping them coordinate, ask questions, share information, and collabor…",
    "when": null,
    "prepare": null,
    "dates": [
-    "Updated October 29, 2026: We have updated the timeline.",
-    "General Availability (Worldwide, GCC, GCC High, DoD): We will begin rolling out in early December 2026 (previously early January 2027) and expect to complete in mid-January 2027 (previously late January)."
+    "Updated December 1, 2026: We have updated the timeline.",
+    "Public Preview: We will begin rolling out in early December 2026 and expect to complete in mid-December 2026.",
+    "General Availability (Worldwide, GCC, GCC High, DoD): We will begin rolling out in early January 2027 (previously early December 2026) and expect to complete in mid-February 2027 (previously mid-January)."
    ],
-   "bodyHash": "e87bafc997feb346",
+   "bodyHash": "78d6cee4ab8601b7",
    "rm": [
     "573156"
    ]
@@ -15068,7 +15020,7 @@
    "actionBy": null,
    "start": "2026-11-03",
    "end": "2027-01-25",
-   "modified": "2026-11-03",
+   "modified": "2026-12-01",
    "tags": [
     "Admin impact",
     "New feature",
@@ -15079,10 +15031,10 @@
    "prepare": null,
    "dates": [
     "Public Preview: We will begin rolling out in late October 2026 and expect to complete by mid-November 2026.",
-    "General Availability (Worldwide): We will begin rolling out on November 13, 2026, and expect to complete by late November 2026.",
+    "General Availability (Worldwide): We will begin rolling out on November 13, 2026, and expect to complete by late December 2026.",
     "Beginning with General Availability on November 13, 2026, Frontier enrollment will not be required."
    ],
-   "bodyHash": "dffad523bf0ee47d",
+   "bodyHash": "3d81b14a1b0ceb5e",
    "rm": []
   },
   {
@@ -17455,29 +17407,6 @@
    "rm": []
   },
   {
-   "id": "MC1558155",
-   "title": "Updates available for Microsoft 365 Apps for Current Channel",
-   "services": [
-    "Microsoft 365 apps"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-11-18",
-   "end": "2026-12-02",
-   "modified": "2026-11-18",
-   "tags": [
-    "Feature update"
-   ],
-   "summary": "We've released updates to the following update channel for Microsoft 365 Apps: Current Channel [When this will happen:] We'll be gradually rolling out this update of Microsoft 365 Apps to users on that update channel starting November 17th, 2026 (PST). [How this will affect your organization:] If your Microsoft 365 Apps clients are configured to automatically update from the Office Content Deliver…",
-   "when": "We'll be gradually rolling out this update of Microsoft 365 Apps to users on that update channel starting November 17th, 2026 (PST).",
-   "prepare": "To get more details about this update view the following release notes: Current Channel.",
-   "dates": [],
-   "bodyHash": "8d7a5cd1e28254a7",
-   "rm": []
-  },
-  {
    "id": "MC1559628",
    "title": "Choose how your presenter view is laid out in PowerPoint Live in Microsoft Teams",
    "services": [
@@ -18371,9 +18300,9 @@
    "category": "planForChange",
    "severity": "normal",
    "major": false,
-   "actionBy": "2027-02-15",
+   "actionBy": null,
    "start": "2026-12-01",
-   "end": "2027-04-01",
+   "end": "2027-05-17",
    "modified": "2026-12-01",
    "tags": [
     "Admin impact",
@@ -18383,10 +18312,10 @@
    "when": null,
    "prepare": null,
    "dates": [
-    "Public Preview: We will begin rolling out early December 2026 and expect to complete by mid-January 2027.",
-    "General Availability (Global): We will begin rolling out mid January 2027 and expect to complete by mid February 2027."
+    "Public Preview: We will begin rolling out early January 2026 and expect to complete by mid-February 2027.",
+    "General Availability (Global): We will begin rolling out mid-February 2027 and expect to complete by mid-March 2027."
    ],
-   "bodyHash": "0b0610d5bcc9d15d",
+   "bodyHash": "9a486ae5559ff7f4",
    "rm": [
     "575284"
    ]
@@ -18479,7 +18408,7 @@
   },
   {
    "id": "MC1574661",
-   "title": "Microsoft Viva Engage: Calendar invitations for events and community settings",
+   "title": "Microsoft Viva Engage: Send calendar invitations to community members for Engage events",
    "services": [
     "Microsoft Viva"
    ],
@@ -18669,6 +18598,242 @@
    "prepare": null,
    "dates": [],
    "bodyHash": "807c03fbd0954bb6",
+   "rm": []
+  },
+  {
+   "id": "MC1575634",
+   "title": "New Windows Autopatch report: .NET Framework updates",
+   "services": [
+    "Windows"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-01",
+   "end": "2027-12-01",
+   "modified": "2026-12-01",
+   "tags": [
+    "Admin impact"
+   ],
+   "summary": "What and why: If you use Windows Autopatch to manage device updates at your organization, a new .NET Framework updates report is now available. This report provides a per-device view of the deployment status of a selected .NET Framework release. Use it to watch the deployment progress of an update across your tenant, see which devices the update applies to, and identify which devices need attentio…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "Rollout schedule: The new report is available beginning December 1, 2026."
+   ],
+   "bodyHash": "75cf821e139d7eaf",
+   "rm": []
+  },
+  {
+   "id": "MC1575673",
+   "title": "MDE EDR Updates Will Begin Using Microsoft Update, continued",
+   "services": [
+    "Microsoft Defender XDR"
+   ],
+   "category": "planForChange",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-01",
+   "end": "2027-01-03",
+   "modified": "2026-12-01",
+   "tags": [
+    "Admin impact",
+    "Feature update"
+   ],
+   "summary": "[What and Why:] Microsoft Defender for endpoint EDR updates will no longer be bundled with monthly Windows cumulative updates. Going forward, these EDR updates will be delivered through KB5005292 via Microsoft Update, WSUS, Configuration Manager (SCCM), and ADL (MMPC). This new delivery process aligns more closely with how other Defender updates are delivered, and allows more flexibility in delive…",
+   "when": null,
+   "prepare": null,
+   "dates": [],
+   "bodyHash": "b3432f0a4253af96",
+   "rm": []
+  },
+  {
+   "id": "MC1575771",
+   "title": "Power Platform admin center - Information about new environment retention and cleanup controls",
+   "services": [
+    "Dynamics 365 Apps"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-01",
+   "end": "2027-04-30",
+   "modified": "2026-12-01",
+   "tags": [],
+   "summary": "We are introducing flexible environment retention controls in the Power Platform admin center to help your organization manage unused environments while protecting environments you need to keep. These controls are being made available ahead of enforcement starting on December 1, 2026 , and rollout will take approximately two weeks to complete. Admins have until January 31, 2027 , to review environ…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "These controls are being made available ahead of enforcement starting on December 1, 2026 , and rollout will take approximately two weeks to complete.",
+    "Admins have until January 31, 2027 , to review environments, configure thresholds, and exclude any environments that must be retained.",
+    "Inactivity cleanup for eligible sandbox environments is planned to begin on February 1, 2027 .",
+    "To prepare, we recommend that you complete the following before January 31, 2027: In the Power Platform admin center, go to Manage > Environments and review the Last activity column."
+   ],
+   "bodyHash": "5d1763d52ce1d2b8",
+   "rm": []
+  },
+  {
+   "id": "MC1575863",
+   "title": "Power Apps - Information regarding the end of availability for modern table control for canvas apps",
+   "services": [
+    "Power Apps"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-01",
+   "end": "2027-01-01",
+   "modified": "2026-12-01",
+   "tags": [
+    "Admin impact",
+    "Retirement",
+    "User impact"
+   ],
+   "summary": "On June 1, 2027, the modern table control for canvas apps will be deprecated and no longer available. How does this affect me? You will not be able to utilize the modern table control tabular experience in canvas apps after June 1, 2027. Please note that the classic data table control will not be affected by modern table control retirement. What action do I need to take? Prior to June 1, 2027, ple…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "On June 1, 2027, the modern table control for canvas apps will be deprecated and no longer available.",
+    "You will not be able to utilize the modern table control tabular experience in canvas apps after June 1, 2027.",
+    "Prior to June 1, 2027, please update any canvas apps using the modern table control by taking the following steps: Navigate to Power Apps Studio."
+   ],
+   "bodyHash": "9ae99fc1a7aef0a1",
+   "rm": []
+  },
+  {
+   "id": "MC1575953",
+   "title": "Review max OS version limits as Windows 11 build revision numbers move to five digits",
+   "services": [
+    "Microsoft Intune"
+   ],
+   "category": "planForChange",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-02",
+   "end": "2027-03-31",
+   "modified": "2026-12-02",
+   "tags": [
+    "Admin impact",
+    "User impact"
+   ],
+   "summary": "Windows 11 build revision numbers have incremented beyond 9999 and now have five digits for some versions. The build revision is the last component of the OS version; for example, 10075 in 26300. 10075 . If your organization uses an upper OS version limit ending in .9999, devices with newer, five-digit revisions may fall outside the configured range. [When this will happen:] This has already start…",
+   "when": "This has already started with Windows 11 version 25H2 and 26H2 preview updates. Upcoming security updates are expected to expand the use of five-digit revisions across additional supported Windows 11 versions.",
+   "prepare": "Review Intune configurations that use upper OS version limits ending in .9999 and update them as appropriate. No action is required if your configurations do not exclude five-digit update revisions.",
+   "dates": [],
+   "bodyHash": "3eaef04d44b265c1",
+   "rm": []
+  },
+  {
+   "id": "MC1575960",
+   "title": "We’re retiring the legacy Connector Analytics experience in the Search",
+   "services": [
+    "Microsoft 365 suite"
+   ],
+   "category": "planForChange",
+   "severity": "normal",
+   "major": true,
+   "actionBy": null,
+   "start": "2026-12-02",
+   "end": "2027-03-01",
+   "modified": "2026-12-02",
+   "tags": [
+    "Admin impact",
+    "Retirement"
+   ],
+   "summary": "[What and Why:] We're retiring the legacy Connector Analytics experience in the Search & Intelligence section of the Microsoft 365 admin center as part of our transition to the newer analytics experience for Microsoft 365 Copilot and Search. Starting 12/25/2026, the legacy Connector Analytics page will begin retiring. We expect the experience to be fully unavailable by 12/31/2026. [Rollout Schedul…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "General Availability (Worldwide): We will begin rolling out on late December 2026 and expect to complete by late December 2026.",
+    "General Availability (GCC): We will begin rolling out on late December 2026 and expect to complete by late December 2026.",
+    "General Availability (GCC High): We will begin rolling out on late December 2026 and expect to complete by late December 2026.",
+    "General Availability (DoD): We will begin rolling out on late December 2026 and expect to complete by late December 2026."
+   ],
+   "bodyHash": "79261971cd3fb640",
+   "rm": []
+  },
+  {
+   "id": "MC1575961",
+   "title": "Microsoft eCDN: Update legacy Silent Test runners to use runner keys",
+   "services": [
+    "Microsoft Teams"
+   ],
+   "category": "planForChange",
+   "severity": "normal",
+   "major": true,
+   "actionBy": "2027-01-17",
+   "start": "2026-12-02",
+   "end": "2027-03-08",
+   "modified": "2026-12-02",
+   "tags": [
+    "Admin impact",
+    "Feature update"
+   ],
+   "summary": "[What and why] We are introducing tenant-specific runner keys for the legacy Microsoft eCDN Silent Testing experience to strengthen the security of Silent Test runners. Currently, legacy runners use a tenant ID for configuration. With this change, each runner must also provide a valid tenant-specific runner key. Beginning January 18, 2027 , legacy Silent Test runners without a valid tenant-specifi…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "Beginning January 18, 2027 , legacy Silent Test runners without a valid tenant-specific runner key will no longer receive Silent Tests.",
+    "General Availability (Worldwide, GCC, GCC High, DoD): Rollout will begin in early December 2026 and is expected to complete by mid-December 2026.",
+    "Monitoring period: December 7, 2026, through January 17, 2027.",
+    "Enforcement: Beginning January 18, 2027, legacy Silent Test runners without a valid runner key will no longer receive Silent Tests.",
+    "If your organization uses legacy Microsoft eCDN Silent Testing, complete these following actions before January 18, 2027 : Schedule a Silent Test in the Microsoft eCDN admin portal."
+   ],
+   "bodyHash": "c56a2d29b3e95e4a",
+   "rm": []
+  },
+  {
+   "id": "MC1575964",
+   "title": "Microsoft 365 admin center: Welcome email option will be removed from Copilot license assignment",
+   "services": [
+    "Microsoft 365 Copilot Chat"
+   ],
+   "category": "planForChange",
+   "severity": "normal",
+   "major": true,
+   "actionBy": null,
+   "start": "2026-12-02",
+   "end": "2027-02-12",
+   "modified": "2026-12-02",
+   "tags": [
+    "Retirement",
+    "User impact"
+   ],
+   "summary": "[What and why] We are removing the welcome email option from the license assignment experience in the Microsoft 365 admin center. Previously, admins could use this option when assigning Copilot licenses to send welcome emails that bypassed their organization's promotional email controls. This change affects only the welcome email option in the Microsoft 365 admin center license assignment experien…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "General Availability (Worldwide): Rollout will begin in early January 2027 and is expected to complete by early January 2027."
+   ],
+   "bodyHash": "7b2b794bc4cb0550",
+   "rm": []
+  },
+  {
+   "id": "MC1575980",
+   "title": "Updates available for Microsoft 365 Apps for Current Channel",
+   "services": [
+    "Microsoft 365 apps"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-02",
+   "end": "2026-12-16",
+   "modified": "2026-12-02",
+   "tags": [
+    "Feature update"
+   ],
+   "summary": "We've released updates to the following update channel for Microsoft 365 Apps: Current Channel [When this will happen:] We'll be gradually rolling out this update of Microsoft 365 Apps to users on that update channel starting December 1st, 2026 (PST). [How this will affect your organization:] If your Microsoft 365 Apps clients are configured to automatically update from the Office Content Delivery…",
+   "when": "We'll be gradually rolling out this update of Microsoft 365 Apps to users on that update channel starting December 1st, 2026 (PST).",
+   "prepare": "To get more details about this update view the following release notes: Current Channel.",
+   "dates": [],
+   "bodyHash": "e59749341c5d2c01",
    "rm": []
   },
   {
@@ -18952,27 +19117,6 @@
   }
  ],
  "changes": [
-  {
-   "date": "2026-11-01",
-   "id": "MC1484511",
-   "type": "removed",
-   "title": "Dynamics 365 Contact Center - Certify Contact Center for Windows 365 virtual computers",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-01",
-   "id": "MC1484591",
-   "type": "removed",
-   "title": "Power Automate - Enable Process Intelligence Studio in object-centric process mining",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-01",
-   "id": "MC1484604",
-   "type": "removed",
-   "title": "Dynamics 365 Contact Center - Use after conversation presence status for wrap-up activities",
-   "fields": {}
-  },
   {
    "date": "2026-11-02",
    "id": "MC1058259",
@@ -24104,6 +24248,305 @@
    "id": "MC1509800",
    "type": "removed",
    "title": "Microsoft Outlook for Android: Multi-select and bulk actions in search results",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-02",
+   "id": "MC1261587",
+   "type": "changed",
+   "title": "Microsoft Purview | Data Lifecycle Management - Hard delete OneDrive and SharePoint files with priority cleanup workflow",
+   "fields": {
+    "end": [
+     "2027-02-22",
+     "2027-03-22"
+    ],
+    "bodyHash": [
+     "a5c07b2324ab681d",
+     "3a0fbd546e0a2213"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-02",
+   "id": "MC1454378",
+   "type": "changed",
+   "title": "(Updated) Microsoft 365: The Next Generation of File & Folder Sharing",
+   "fields": {
+    "end": [
+     "2026-12-31",
+     "2027-02-01"
+    ],
+    "bodyHash": [
+     "c0446d3b806bdec5",
+     "9ac8975ba48cb2c6"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-02",
+   "id": "MC1481315",
+   "type": "changed",
+   "title": "Microsoft Purview: Retirement of Data Security Posture Management (DSPM) classic and DSPM for AI classic experiences",
+   "fields": {
+    "end": [
+     "2027-05-03",
+     "2027-03-01"
+    ],
+    "bodyHash": [
+     "a93b75a5d1c2412b",
+     "07bd6353c8977910"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-02",
+   "id": "MC1484013",
+   "type": "changed",
+   "title": "(Updated) Microsoft Teams: Multi-line call history tabs in the Calls app",
+   "fields": {
+    "end": [
+     "2026-12-31",
+     "2027-03-01"
+    ],
+    "bodyHash": [
+     "5f208d747e54fd1b",
+     "61c2681142c94cd6"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-02",
+   "id": "MC1485056",
+   "type": "changed",
+   "title": "(Updated) Upgraded call history in Teams Calls app",
+   "fields": {
+    "title": [
+     "Upgraded call history in Teams Calls app",
+     "(Updated) Upgraded call history in Teams Calls app"
+    ],
+    "end": [
+     "2026-12-30",
+     "2027-03-01"
+    ],
+    "tags": [
+     [
+      "New feature",
+      "User impact"
+     ],
+     [
+      "New feature",
+      "Updated message",
+      "User impact"
+     ]
+    ],
+    "bodyHash": [
+     "fcd1930c12e15572",
+     "5ee3ef4a5299cacd"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-02",
+   "id": "MC1519857",
+   "type": "changed",
+   "title": "Microsoft Teams: Chat for organizers and presenters in structured meetings and webinars on Teams Rooms on Android",
+   "fields": {
+    "end": [
+     "2026-12-26",
+     "2027-01-29"
+    ],
+    "tags": [
+     [
+      "Admin impact",
+      "New feature",
+      "User impact"
+     ],
+     [
+      "Admin impact",
+      "New feature",
+      "Updated message",
+      "User impact"
+     ]
+    ],
+    "bodyHash": [
+     "dfbfc0a33ece2fa5",
+     "9917eb13d59c3f04"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-02",
+   "id": "MC1523076",
+   "type": "changed",
+   "title": "(Updated) Microsoft Teams: Loop meeting notes stored in the meeting organizer's OneDrive",
+   "fields": {
+    "title": [
+     "Microsoft Teams: Loop meeting notes stored in the meeting organizer's OneDrive",
+     "(Updated) Microsoft Teams: Loop meeting notes stored in the meeting organizer's OneDrive"
+    ],
+    "end": [
+     "2027-01-14",
+     "2027-02-01"
+    ],
+    "tags": [
+     [
+      "New feature",
+      "User impact"
+     ],
+     [
+      "New feature",
+      "Updated message",
+      "User impact"
+     ]
+    ],
+    "bodyHash": [
+     "473a8f6e22002acf",
+     "69920b0df0f77f57"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-02",
+   "id": "MC1523090",
+   "type": "changed",
+   "title": "(Updated) Microsoft Teams: Initiate side conversations within the meeting chat window",
+   "fields": {
+    "end": [
+     "2027-03-15",
+     "2027-03-22"
+    ],
+    "bodyHash": [
+     "e87bafc997feb346",
+     "78d6cee4ab8601b7"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-02",
+   "id": "MC1536053",
+   "type": "changed",
+   "title": "Microsoft 365 Copilot: New accounting capabilities in Excel and Cowork",
+   "fields": {
+    "bodyHash": [
+     "dffad523bf0ee47d",
+     "3d81b14a1b0ceb5e"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-02",
+   "id": "MC1574655",
+   "type": "changed",
+   "title": "Microsoft Purview | Data Lifecycle Management - Support version trimming for retained data in OneDrive and SharePoint",
+   "fields": {
+    "actionBy": [
+     "2027-02-15",
+     null
+    ],
+    "end": [
+     "2027-04-01",
+     "2027-05-17"
+    ],
+    "bodyHash": [
+     "0b0610d5bcc9d15d",
+     "9a486ae5559ff7f4"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-02",
+   "id": "MC1574661",
+   "type": "changed",
+   "title": "Microsoft Viva Engage: Send calendar invitations to community members for Engage events",
+   "fields": {
+    "title": [
+     "Microsoft Viva Engage: Calendar invitations for events and community settings",
+     "Microsoft Viva Engage: Send calendar invitations to community members for Engage events"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-02",
+   "id": "MC1575634",
+   "type": "new",
+   "title": "New Windows Autopatch report: .NET Framework updates",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-02",
+   "id": "MC1575673",
+   "type": "new",
+   "title": "MDE EDR Updates Will Begin Using Microsoft Update, continued",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-02",
+   "id": "MC1575771",
+   "type": "new",
+   "title": "Power Platform admin center - Information about new environment retention and cleanup controls",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-02",
+   "id": "MC1575863",
+   "type": "new",
+   "title": "Power Apps - Information regarding the end of availability for modern table control for canvas apps",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-02",
+   "id": "MC1575953",
+   "type": "new",
+   "title": "Review max OS version limits as Windows 11 build revision numbers move to five digits",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-02",
+   "id": "MC1575960",
+   "type": "new",
+   "title": "We’re retiring the legacy Connector Analytics experience in the Search",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-02",
+   "id": "MC1575961",
+   "type": "new",
+   "title": "Microsoft eCDN: Update legacy Silent Test runners to use runner keys",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-02",
+   "id": "MC1575964",
+   "type": "new",
+   "title": "Microsoft 365 admin center: Welcome email option will be removed from Copilot license assignment",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-02",
+   "id": "MC1575980",
+   "type": "new",
+   "title": "Updates available for Microsoft 365 Apps for Current Channel",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-02",
+   "id": "MC1191307",
+   "type": "removed",
+   "title": "The November 2025 Windows non-security preview update is now available",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-02",
+   "id": "MC1490905",
+   "type": "removed",
+   "title": "Microsoft Defender for Office 365: Post-delivery protection for malicious QR codes in Microsoft Teams",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-02",
+   "id": "MC1558155",
+   "type": "removed",
+   "title": "Updates available for Microsoft 365 Apps for Current Channel",
    "fields": {}
   }
  ]

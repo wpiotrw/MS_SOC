@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-01T16:05:24Z",
+ "generated": "2026-12-02T15:09:52Z",
  "source": "tools/doc_ga.py (CLAUDE.md 5eo)",
  "sources": [
   {
    "name": "Our Learn copy (mirror/learn)",
    "state": "ok",
-   "pages": 7647,
+   "pages": 7665,
    "events": 0,
    "note": ""
   },
@@ -13,12 +13,26 @@
    "name": "Microsoft Entra documentation",
    "url": "https://github.com/MicrosoftDocs/entra-docs",
    "state": "ok",
-   "commits": 97,
-   "events": 9,
-   "since": "2026-10-02"
+   "commits": 98,
+   "events": 10,
+   "since": "2026-10-03"
   }
  ],
  "events": [
+  {
+   "url": "https://learn.microsoft.com/en-us/entra/id-governance/agent-lifecycle-policies",
+   "title": "Entra Agent ID lifecycle policies",
+   "before": "Entra Agent ID lifecycle policies (preview)",
+   "date": "2026-12-01",
+   "how": [
+    "repo"
+   ],
+   "repo": "Microsoft Entra documentation",
+   "commit": "https://github.com/MicrosoftDocs/entra-docs/commit/a1080a17419f164e79d0e3ba9ad1096ac361554f",
+   "commitMsg": "docs: remove Agent ID lifecycle policy preview labels",
+   "evidence": "Microsoft's commit of 2026-12-01 removed the preview label from the page heading",
+   "announced": false
+  },
   {
    "url": "https://learn.microsoft.com/en-us/azure/virtual-desktop/remoteapp-enhancements",
    "title": "RemoteApp enhancements - Azure Virtual Desktop",
