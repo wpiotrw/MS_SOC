@@ -1,7 +1,7 @@
 {
  "about": "Detections (KQL) found on detections.ai for the portal: titles, authors, short descriptions and links only - the query text stays on detections.ai (its licence is not known). Written by the scheduled task \"MS SOC BRIEF - analizy po porannym\" (routines/po-porannym.md, 5ig) through the Detections_AI MCP server (routines/detectionsai.md). CLAUDE.md 5ic, 5id: also cves (KQL by CVE id), iocs (how many of an incident's indicators other intel names - report titles only, intel pages need sign-in), leads (reports about Microsoft not yet in Threat Research), popular (most copied).",
- "read": "2026-12-01T17:40Z",
- "by": "Claude session 1 XII 2026 (the routine po-porannym takes over from 2 XII)",
+ "read": "2026-12-02T08:46Z",
+ "by": "morning routine",
  "source": "https://detections.ai",
  "stories": {
   "azure-apim-classic-secrets-2026-11": [
@@ -70,8 +70,21 @@
     "platforms": [
      "linux"
     ],
-    "desc": "Finds GSocket activity on Linux endpoints.",
+    "desc": "Finds GSocket activity on Linux endpoints",
     "url": "https://detections.ai/detections/01a1cfd6-a8f2-71ab-9432-d424f09b3f83"
+   },
+   {
+    "id": "019ca0e5-df4e-7617-ad15-daca5f28da12",
+    "title": "Linux - Covert Rsync Exfiltration via GSocket",
+    "author": "Ethan Andrews",
+    "ws": "Federal Signal Detections",
+    "created": "2026-02-27",
+    "copies": 5,
+    "platforms": [
+     "linux"
+    ],
+    "desc": "Detects the execution of rsync using GSocket-based user-space tunnels (gs-dbus, gs-netcat) as the transport shell",
+    "url": "https://detections.ai/detections/019ca0e5-df4e-7617-ad15-daca5f28da12"
    },
    {
     "id": "01a0b52e-03c2-7729-8b2b-dcf29eaba1b0",
@@ -83,8 +96,34 @@
     "platforms": [
      "linux"
     ],
-    "desc": "Detects execution of processes masquerading as system threads that use 'exec -a' with gs-dbus indicators.",
+    "desc": "Detects processes masquerading as kernel threads with 'exec -a' and gs-dbus markers or GS_PORT=53, a GSocket C2 pattern",
     "url": "https://detections.ai/detections/01a0b52e-03c2-7729-8b2b-dcf29eaba1b0"
+   },
+   {
+    "id": "01a0b52d-cfd7-726f-9ec0-a87d16e28f5c",
+    "title": "GSocket persistence via crontab modification on postgres account",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-09-18",
+    "copies": 0,
+    "platforms": [
+     "linux"
+    ],
+    "desc": "Detects modifications or creations of files within the /var/spool/cron directory involving the postgres user, a GSocket persistence step",
+    "url": "https://detections.ai/detections/01a0b52d-cfd7-726f-9ec0-a87d16e28f5c"
+   },
+   {
+    "id": "01a0b52e-671e-74db-8b5e-250ba114245d",
+    "title": "GSocket persistence via base64-piped bash appended to .profile",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-09-18",
+    "copies": 0,
+    "platforms": [
+     "linux"
+    ],
+    "desc": "Detects base64-decoded shell commands written to shell profile files or gs-dbus processes, a GSocket persistence pattern",
+    "url": "https://detections.ai/detections/01a0b52e-671e-74db-8b5e-250ba114245d"
    }
   ],
   "entra-connect-health-api-metadata-2026-11": [
@@ -169,7 +208,7 @@
     "platforms": [
      "windows"
     ],
-    "desc": "Detects the AgtaBackup implant executing command shells or PowerShell sessions from a masqueraded Credential Guard.exe or AgtaBackup service paths.",
+    "desc": "Detects the AgtaBackup implant executing command shells or PowerShell sessions from a masqueraded Credential Guard.exe or AgtaBackup service paths",
     "url": "https://detections.ai/detections/01a1be62-b6b0-74fb-a4ea-f855b6d3e235"
    },
    {
@@ -182,7 +221,7 @@
     "platforms": [
      "windows"
     ],
-    "desc": "Detects the disguised binary 'Credential Guard.exe' accessing browser credential and cookie stores.",
+    "desc": "Detects the disguised binary 'Credential Guard.exe' accessing sensitive browser credential and cookie stores across common browsers",
     "url": "https://detections.ai/detections/01a1be61-98dc-72ec-932e-d6aa6b6fe3a1"
    }
   ],
@@ -261,57 +300,363 @@
   ],
   "eviltokens-device-code-2026-09": [
    {
-    "id": "01a17010-5a65-740d-91c9-f16ab845e9cb",
-    "title": "Entra ID first-time device code flow sign-in (device code phishing)",
-    "author": "detections.ai",
+    "id": "01a0ccdf-d043-759d-a145-cc19f58884a3",
+    "title": "Risky OAuth Device Code Sign-In (EvilTokens Phishing)",
+    "author": "Arnold Chan",
     "ws": "Community",
-    "created": "2026-10-24",
-    "copies": 15,
+    "created": "2026-09-23",
+    "copies": 1,
     "platforms": [
      "azure",
-     "office_365"
+     "office_365",
+     "saas_application"
     ],
-    "desc": "Detects successful Entra ID sign-ins using the device code flow by users with no prior device code sign-in in a 30-day baseline.",
-    "url": "https://detections.ai/detections/01a17010-5a65-740d-91c9-f16ab845e9cb"
-   },
-   {
-    "id": "019ae8dc-a2ad-74bb-8bed-d3bd0136c14c",
-    "title": "Device Code Phishing: Unusual Device Code Flow Detected",
-    "author": "Will Shaw",
-    "ws": "Community",
-    "created": "2025-12-04",
-    "copies": 80,
-    "platforms": [
-     "azure"
-    ],
-    "desc": "Finds device-code sessions with interactive and non-interactive sign-ins that differ in user agent or country for the same session.",
-    "url": "https://detections.ai/detections/019ae8dc-a2ad-74bb-8bed-d3bd0136c14c"
+    "desc": "Detects potentially malicious OAuth device code sign-ins with anomalous characteristics such as atypical locations, rare client apps, unmanaged devices or…",
+    "url": "https://detections.ai/detections/01a0ccdf-d043-759d-a145-cc19f58884a3"
    }
   ],
   "artex-agentic-secret-abuse-2026-11": [
+   {
+    "id": "01a1e4c9-4b5b-7408-a74c-203bac999545",
+    "title": "ARTEX Agent Artifacts on Endpoints",
+    "author": "AwaisM",
+    "ws": "Community",
+    "created": "2026-11-16",
+    "copies": 226,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Hunts naming artifacts reported in ARTEX-driven intrusions, such as artex-probe files and injected accounts",
+    "url": "https://detections.ai/detections/01a1e4c9-4b5b-7408-a74c-203bac999545"
+   },
+   {
+    "id": "01a216ea-92d0-7382-8f20-c8d0fe2e4ae0",
+    "title": "Self-labelled ARTEX host artefacts",
+    "author": "",
+    "ws": "Community",
+    "created": "2026-11-26",
+    "copies": 31,
+    "platforms": [
+     "windows",
+     "linux"
+    ],
+    "desc": "Detects process and file activity with markers of offensive AI frameworks such as ARTEX, HexStrike, CyberStrikeAI and PentAGI, and web shells dropped by web…",
+    "url": "https://detections.ai/detections/01a216ea-92d0-7382-8f20-c8d0fe2e4ae0"
+   },
    {
     "id": "fd39e7e4-106c-510e-ae82-b2d9a5333254",
     "title": "Artex Known Malicious IP Signins",
     "author": "detections.ai",
     "ws": "Hunt Packages",
     "created": "2026-11-23",
-    "copies": 11,
+    "copies": 16,
     "platforms": [
      "azure"
     ],
-    "desc": "Detects user and service principal sign-ins from IP addresses linked to Artex infrastructure.",
+    "desc": "Detects user and service principal sign-in attempts from known malicious IP addresses associated with Artex infrastructure",
     "url": "https://detections.ai/detections/fd39e7e4-106c-510e-ae82-b2d9a5333254"
+   },
+   {
+    "id": "f2e325d1-6a76-5e6b-beb0-0ae46abee2f9",
+    "title": "ArtexProbe Activity Detection",
+    "author": "detections.ai",
+    "ws": "Hunt Packages",
+    "created": "2026-11-23",
+    "copies": 14,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Detects file, process, device, identity, and security event indicators related to ArtexProbe across multiple data sources",
+    "url": "https://detections.ai/detections/f2e325d1-6a76-5e6b-beb0-0ae46abee2f9"
+   },
+   {
+    "id": "95b3bb08-5779-5bdf-b1d7-78b83c4c5461",
+    "title": "ARTEX Payload Hosting IOC Sweep",
+    "author": "detections.ai",
+    "ws": "Hunt Packages",
+    "created": "2026-11-23",
+    "copies": 5,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Detects network connections, process command lines and proxy requests to known ARTEX-related payload hosting hosts and URLs",
+    "url": "https://detections.ai/detections/95b3bb08-5779-5bdf-b1d7-78b83c4c5461"
+   }
+  ],
+  "teams-helpdesk-adcs-esc1-esc8-2026-10": [
+   {
+    "id": "01a1a428-c508-73c6-abf3-a03fffb1dace",
+    "title": "PetitPotam/ESC8: DC machine account NTLM auth to AD CS /certsrv from non-DC host",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-11-04",
+    "copies": 9,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Detects potential ESC8 NTLM relay attacks against AD CS Web Enrollment, where a domain controller machine account authenticates over NTLM from a non-DC IP…",
+    "url": "https://detections.ai/detections/01a1a428-c508-73c6-abf3-a03fffb1dace"
+   },
+   {
+    "id": "01a1a429-1d17-7461-b491-3aa8766928bb",
+    "title": "ESC8 NTLM relay: DC machine account auth to AD CS /certsrv from non-DC device",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-11-04",
+    "copies": 6,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Detects machine account NTLM logons to an AD CS Web Enrollment server from a device other than the account's own host, as in PetitPotam coercion (ESC8)",
+    "url": "https://detections.ai/detections/01a1a429-1d17-7461-b491-3aa8766928bb"
+   }
+  ],
+  "huntress-m365-token-replay-spray-2026-10": [
+   {
+    "id": "01a16d9d-e131-71fc-a88c-95c5f8a0c038",
+    "title": "M365 token replay: scripted client, new-IP device registration, session IP hop (Huntress)",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-10-24",
+    "copies": 14,
+    "platforms": [
+     "azure",
+     "office_365"
+    ],
+    "desc": "Detects Microsoft 365 token replay from the Huntress token spray and replay campaign",
+    "url": "https://detections.ai/detections/01a16d9d-e131-71fc-a88c-95c5f8a0c038"
+   },
+   {
+    "id": "01a16d76-b770-734e-b93d-80594eedf7ab",
+    "title": "M365 Token Replay Hunt: Campaign Addresses, Scripted Office Clients, Device Registration and Session Changes",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-10-24",
+    "copies": 12,
+    "platforms": [
+     "Microsoft Defender XDR"
+    ],
+    "desc": "Detects Microsoft 365 session token replay as described in the Huntress token spray research",
+    "url": "https://detections.ai/detections/01a16d76-b770-734e-b93d-80594eedf7ab"
+   }
+  ],
+  "m365-outage-lure-phishing-2026-11": [
+   {
+    "id": "01a1de97-7cc6-710f-ad6c-3e57d130468e",
+    "title": "Microsoft Threat Intelligence: Active Phishing Campaign Exploits Microsoft 365 Service Disruption",
+    "author": "",
+    "ws": "Community",
+    "created": "2026-11-15",
+    "copies": 47,
+    "platforms": [],
+    "desc": "Microsoft Threat Intelligence reported an active phishing campaign exploiting the Microsoft 365 service disruption, using fake service-health notifications…",
+    "url": "https://detections.ai/detections/01a1de97-7cc6-710f-ad6c-3e57d130468e"
+   },
+   {
+    "id": "01a1da0e-c80f-701f-9698-7aa689c1b043",
+    "title": "M365 Service Health phishing (EX1550543) - Recipient click investigation",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-11-14",
+    "copies": 39,
+    "platforms": [
+     "office_365",
+     "saas_application"
+    ],
+    "desc": "Detects phishing emails abusing Exchange Online service health outage notifications (outage EX1550543) and tracks user clicks",
+    "url": "https://detections.ai/detections/01a1da0e-c80f-701f-9698-7aa689c1b043"
+   },
+   {
+    "id": "01a1da0e-b5e3-76b7-9034-f7710eab4df4",
+    "title": "M365 Service Health phishing (EX1550543) - Delivered emails",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-11-14",
+    "copies": 25,
+    "platforms": [
+     "office_365"
+    ],
+    "desc": "Detects inbound phishing emails impersonating Microsoft 365 Service Health notifications or using the domains and landing pages of the EX1550543 lures",
+    "url": "https://detections.ai/detections/01a1da0e-b5e3-76b7-9034-f7710eab4df4"
+   }
+  ],
+  "storm-0940-artex-connectwise-2026-10": [
+   {
+    "id": "01a1d548-d998-7751-b43a-e7e47790007c",
+    "title": "Storm-0940 ARTEX password spray followed by OAuth app credential abuse",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-11-13",
+    "copies": 91,
+    "platforms": [
+     "azure",
+     "office_365",
+     "saas_application"
+    ],
+    "desc": "Detects a password spray from a single source IP or known Storm-0940 IPs followed by successful sign-ins and credential additions or role assignments to…",
+    "url": "https://detections.ai/detections/01a1d548-d998-7751-b43a-e7e47790007c"
+   },
+   {
+    "id": "01a1be74-ec54-736c-994f-0624707e5335",
+    "title": "Password spraying followed by OAuth app consent or creation (Storm-0940 ARTEX)",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-11-09",
+    "copies": 38,
+    "platforms": [
+     "azure",
+     "office_365"
+    ],
+    "desc": "Detects a single source IP spraying multiple accounts and tenants in Entra ID, followed by a successful login and OAuth application consent or creation",
+    "url": "https://detections.ai/detections/01a1be74-ec54-736c-994f-0624707e5335"
+   },
+   {
+    "id": "01a1aae6-d9f9-7129-8fda-a4ff068e3bfc",
+    "title": "Storm-0940 Known IOC IP Sign-In and Microsoft Graph Activity",
+    "author": "Kaung Khant Ko",
+    "ws": "Community",
+    "created": "2026-11-05",
+    "copies": 20,
+    "platforms": [
+     "azure",
+     "office_365",
+     "saas_application"
+    ],
+    "desc": "Detects sign-in events and Microsoft Graph API activities originating from known IOC IP addresses associated with Storm-0940 threat group activity",
+    "url": "https://detections.ai/detections/01a1aae6-d9f9-7129-8fda-a4ff068e3bfc"
+   },
+   {
+    "id": "01a1aae1-b151-74ee-ab94-bc90e56e5ee8",
+    "title": "Storm-0940 High-Volume Password Spray Against M365",
+    "author": "Kaung Khant Ko",
+    "ws": "Community",
+    "created": "2026-11-05",
+    "copies": 4,
+    "platforms": [
+     "office_365",
+     "azure"
+    ],
+    "desc": "This rule detects high-volume password spraying activity against Microsoft Entra ID (M365) sign-ins",
+    "url": "https://detections.ai/detections/01a1aae1-b151-74ee-ab94-bc90e56e5ee8"
+   },
+   {
+    "id": "01a23497-935b-7711-91fb-66207cfc56e8",
+    "title": "Storm-0940 web runtime deleting files it recently created (tuned)",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-12-02",
+    "copies": 0,
+    "platforms": [
+     "linux",
+     "windows"
+    ],
+    "desc": "Detects a web runtime creating files in upload directories and deleting them within a short window, typical of web shell cleanup",
+    "url": "https://detections.ai/detections/01a23497-935b-7711-91fb-66207cfc56e8"
    }
   ]
  },
  "daily": [
+  {
+   "id": "01a234ab-d406-724f-a9ea-3d9c7225e615",
+   "title": "Agent blueprint credential add then access package request (baselined, rare target)",
+   "author": "detections.ai",
+   "ws": "Community",
+   "created": "2026-12-02",
+   "copies": 2,
+   "platforms": [
+    "azure"
+   ],
+   "desc": "Detects when credentials are added to an application or service principal, followed by an Entra ID entitlement management access package request by the same…",
+   "url": "https://detections.ai/detections/01a234ab-d406-724f-a9ea-3d9c7225e615"
+  },
+  {
+   "id": "01a234a7-a63e-7742-a34d-affd325f34d9",
+   "title": "Lifecycle Workflow self-targeted on-demand run by rare actor after creation",
+   "author": "detections.ai",
+   "ws": "Community",
+   "created": "2026-12-02",
+   "copies": 0,
+   "platforms": [
+    "azure",
+    "saas_application"
+   ],
+   "desc": "Detects potential privilege escalation or unauthorized access package eligibility changes via Entra ID Lifecycle Workflows",
+   "url": "https://detections.ai/detections/01a234a7-a63e-7742-a34d-affd325f34d9"
+  },
+  {
+   "id": "01a234a7-6de4-736f-a271-3227eaf011b3",
+   "title": "Entra ID Governance rare connected org creation then access package policy change",
+   "author": "detections.ai",
+   "ws": "Community",
+   "created": "2026-12-02",
+   "copies": 1,
+   "platforms": [
+    "azure"
+   ],
+   "desc": "Detects a connected organization created in Microsoft Entra ID Governance, followed closely by an access package assignment policy change by the same…",
+   "url": "https://detections.ai/detections/01a234a7-6de4-736f-a271-3227eaf011b3"
+  },
+  {
+   "id": "01a234a7-0f58-751b-978d-347d42f6817a",
+   "title": "Entra access package created and self-requested by rare creator (baselined)",
+   "author": "detections.ai",
+   "ws": "Community",
+   "created": "2026-12-02",
+   "copies": 2,
+   "platforms": [
+    "azure",
+    "saas_application"
+   ],
+   "desc": "Detects when the same user creates an Entra ID access package or its policy and then requests an assignment for that package within 24 hours",
+   "url": "https://detections.ai/detections/01a234a7-0f58-751b-978d-347d42f6817a"
+  },
+  {
+   "id": "01a234a6-f5ed-7326-8478-64eaaaccd15a",
+   "title": "Entra group self-add then access package request with baselining",
+   "author": "detections.ai",
+   "ws": "Community",
+   "created": "2026-12-02",
+   "copies": 0,
+   "platforms": [
+    "azure"
+   ],
+   "desc": "Detects when a user account adds itself to a security group or role and subsequently requests an access package within 24 hours",
+   "url": "https://detections.ai/detections/01a234a6-f5ed-7326-8478-64eaaaccd15a"
+  },
+  {
+   "id": "01a234a6-e012-751b-b76b-e902abd74980",
+   "title": "Entra access package self-request then role assignment (baselined, rare actors)",
+   "author": "detections.ai",
+   "ws": "Community",
+   "created": "2026-12-02",
+   "copies": 1,
+   "platforms": [
+    "azure",
+    "office_365"
+   ],
+   "desc": "Detects when a user self-requests an Entra ID access package and then receives a directory role assignment within a short window",
+   "url": "https://detections.ai/detections/01a234a6-e012-751b-b76b-e902abd74980"
+  },
+  {
+   "id": "01a23489-1620-70bd-a7c8-b852a3f41aea",
+   "title": "Protopterus lure: shortened/open-redirect link to archive with password in email",
+   "author": "detections.ai",
+   "ws": "Community",
+   "created": "2026-12-02",
+   "copies": 0,
+   "platforms": [
+    "office_365"
+   ],
+   "desc": "Detects inbound emails with shortened or open-redirect URLs to archive files, a password hint in the subject and a sender not seen in the prior 30 days",
+   "url": "https://detections.ai/detections/01a23489-1620-70bd-a7c8-b852a3f41aea"
+  },
   {
    "id": "01a22e70-63b4-770f-beb2-c45351dae3e0",
    "title": "Suspicious IP Detected in Critical Logs Source (Malicious AI Agents - ARTEX, CyberStrikeAI)",
    "author": "",
    "ws": "Community",
    "created": "2026-11-30",
-   "copies": 28,
+   "copies": 37,
    "platforms": [
     "aws",
     "azure",
@@ -333,19 +678,19 @@
     "azure",
     "office_365"
    ],
-   "desc": "Identifies users whose Microsoft 365 Copilot interactions read far more sensitivity-labelled files in a day than their own 14-day baseline.",
+   "desc": "Identifies users whose Microsoft 365 Copilot interactions read far more sensitivity-labelled files in a day than their own 14-day baseline",
    "url": "https://detections.ai/detections/01a22c17-765f-761b-ac7c-2c49696ca902"
   }
  ],
  "counts": {
-  "stories": 9,
-  "storyDetections": 21,
-  "daily": 2,
+  "stories": 13,
+  "storyDetections": 39,
+  "daily": 9,
   "cves": 2,
-  "iocStories": 7,
-  "leads": 2,
+  "iocStories": 10,
+  "leads": 3,
   "popular": 6,
-  "intel": 11
+  "intel": 22
  },
  "popular": [
   {
@@ -359,7 +704,7 @@
     "azure",
     "office_365"
    ],
-   "desc": "Detects Connect Health configuration changes in Entra audit logs by an app, service principal or an actor without a user principal name.",
+   "desc": "Detects configuration changes to Microsoft Entra Connect Health in Entra audit logs where the initiator is a non-user actor, such as an app or service principal",
    "url": "https://detections.ai/detections/01a205d9-bec1-7439-b22e-548e6d90c490"
   },
   {
@@ -372,7 +717,7 @@
    "platforms": [
     "azure"
    ],
-   "desc": "Detects Connect Health configuration changes by a user from an IP address not seen for that user in the prior 30 days.",
+   "desc": "Detects Microsoft Entra Connect Health configuration changes made by a user from an IP address not seen for that user in the prior 30 days",
    "url": "https://detections.ai/detections/01a205d9-9821-721a-bf92-0fa5dc827a29"
   },
   {
@@ -385,7 +730,7 @@
    "platforms": [
     "azure"
    ],
-   "desc": "Lists callers that read secret values from Azure API Management instances in the last 7 days from an IP address that did not read secrets in the 23 days before.",
+   "desc": "Lists callers that read secret values from Azure API Management instances in the last 7 days from an IP address that did not read secrets in the 23 days before",
    "url": "https://detections.ai/detections/01a20c79-dfbe-7538-a28d-2cf37c65e8aa"
   },
   {
@@ -398,8 +743,25 @@
    "platforms": [
     "azure"
    ],
-   "desc": "Lists Azure API Management instances running on Classic SKUs through Azure Resource Graph.",
+   "desc": "Detects Azure API Management instances running on Classic SKUs (Developer, Basic, Standard, Premium) via Azure Resource Graph queries",
    "url": "https://detections.ai/detections/01a20ca1-a516-756c-bf7f-80ce0b41d48c"
+  },
+  {
+   "id": "01a22e70-63b4-770f-beb2-c45351dae3e0",
+   "title": "Suspicious IP Detected in Critical Logs Source (Malicious AI Agents - ARTEX, CyberStrikeAI)",
+   "author": "",
+   "ws": "Community",
+   "created": "2026-11-30",
+   "copies": 37,
+   "platforms": [
+    "aws",
+    "azure",
+    "gcp",
+    "saas_application",
+    "network_generic"
+   ],
+   "desc": "This rule detects network connections, authentications, and API activities originating from IP addresses matching threat intelligence indicators (IOCs)…",
+   "url": "https://detections.ai/detections/01a22e70-63b4-770f-beb2-c45351dae3e0"
   },
   {
    "id": "01a205d9-ae20-73e5-933d-cf972b531e0c",
@@ -411,22 +773,8 @@
    "platforms": [
     "azure"
    ],
-   "desc": "Detects sign-ins to the Entra Connect Health service by user and IP pairs not seen in the prior 30 days.",
+   "desc": "Detects successful sign-ins to the Microsoft Entra Connect Health service or app by user and IP pairs not seen in the prior 30 days",
    "url": "https://detections.ai/detections/01a205d9-ae20-73e5-933d-cf972b531e0c"
-  },
-  {
-   "id": "01a21a9c-febf-769d-9821-8cc02e0b3446",
-   "title": "Detecting Scattered Spider Clicks",
-   "author": "Dylan Evans",
-   "ws": "Community",
-   "created": "2026-11-27",
-   "copies": 12,
-   "platforms": [
-    "windows",
-    "office_365"
-   ],
-   "desc": "Detects connections, email, URL clicks and Teams messages involving domain patterns commonly used by Scattered Spider.",
-   "url": "https://detections.ai/detections/01a21a9c-febf-769d-9821-8cc02e0b3446"
   }
  ],
  "cves": {
@@ -534,21 +882,30 @@
    "checked": 3,
    "found": 3,
    "reports": [
-    "Fake-Download Campaign Delivers Multiple Monetization Payloads"
+    {
+     "title": "Fake-Download Campaign Delivers Multiple Monetization Payloads",
+     "url": "https://detections.ai/intel-exchange/01a1a40f-e40d-7449-ab9a-fd52105b05be"
+    }
    ]
   },
   "gsocket-linux-web-c2-2026-11": {
-   "checked": 1,
-   "found": 1,
+   "checked": 2,
+   "found": 2,
    "reports": [
-    "Threat Actors Weaponizing GSocket for Stealthy C2"
+    {
+     "title": "Threat Actors Weaponizing GSocket for Stealthy C2",
+     "url": "https://detections.ai/intel-exchange/01a1cc63-1aae-73ec-9d15-c2369815f258"
+    }
    ]
   },
   "m365-outage-lure-phishing-2026-11": {
    "checked": 2,
    "found": 2,
    "reports": [
-    "Microsoft 365 Outage Phishing Campaign"
+    {
+     "title": "Microsoft 365 Outage Phishing Campaign",
+     "url": "https://detections.ai/intel-exchange/01a20a83-6b05-73cf-bddb-4365998c72cd"
+    }
    ]
   },
   "optimizely-web-experimentation-supply-chain-2026-11": {
@@ -569,9 +926,46 @@
    "checked": 5,
    "found": 0,
    "reports": []
+  },
+  "eviltokens-device-code-2026-09": {
+   "checked": 4,
+   "found": 0,
+   "reports": []
+  },
+  "storm-0940-artex-connectwise-2026-10": {
+   "checked": 4,
+   "found": 0,
+   "reports": []
+  },
+  "artex-agentic-secret-abuse-2026-11": {
+   "checked": 4,
+   "found": 1,
+   "reports": [
+    {
+     "title": "Agentic AI Secret Hunter Exploiting Langflow",
+     "url": "https://detections.ai/intel-exchange/01a1be0a-8ecc-75f4-983e-f22479f2b431"
+    },
+    "Adversary Weaponization of ARTEX Agentic AI Frameworks"
+   ]
   }
  },
  "leads": [
+  {
+   "title": "Attacking Entra ID Access Packages for Escalation",
+   "created": "2026-12-02",
+   "summary": "Holders of limited roles such as Access Package Manager or Lifecycle Workflow Administrator can misuse access packages, eligibility rules and lifecycle workflows to grant themselves privileged Entra access.",
+   "keywords": [
+    "access packages",
+    "entitlement management",
+    "lifecycle workflows"
+   ],
+   "verdict": {
+    "on": "2026-12-02",
+    "kind": "noted",
+    "text": "Datadog Security Labs, Nov 2026: everyday access package configurations in Entra entitlement management can let an attacker elevate privileges."
+   },
+   "url": "https://detections.ai/intel-exchange/01a234a7-cfe5-7139-ac18-b407a8330241"
+  },
   {
    "title": "BrokerSiphon Data Theft Linked to Gentlemen Ransomware",
    "created": "2026-11-25",
@@ -609,12 +1003,20 @@
  ],
  "coverage": {
   "stories": 10,
-  "withQueries": 4,
-  "cves": 81,
-  "cvesWithQueries": 1
+  "withQueries": 8,
+  "cves": 244,
+  "cvesWithQueries": 2
  },
  "intel": {
   "storm-0940-artex-connectwise-2026-10": [
+   {
+    "id": "01a23497-ca19-714a-8703-6e822e7b0ebc",
+    "title": "Storm-0940 Uses CyberStrikeAI Framework Targeting Linux Systems",
+    "ws": "Community",
+    "created": "2026-12-02",
+    "desc": "Storm-0940 and other groups use AI-assisted frameworks like CyberStrikeAI and ARTEX to rapidly exploit Linux enterprise applications and identity infrastructure",
+    "url": "https://detections.ai/intel-exchange/01a23497-ca19-714a-8703-6e822e7b0ebc"
+   },
    {
     "id": "01a165cb-63d5-7042-9f64-6f8ab2668c62",
     "title": "Storm-0940 Uses ARTEX AI Framework Against ConnectWise",
@@ -630,14 +1032,6 @@
     "created": "2026-11-05",
     "desc": "Storm-0940 automated a supply-chain compromise of ConnectWise applications and downstream cloud environments with ARTEX.",
     "url": "https://detections.ai/intel-exchange/01a1aaf3-9c58-735c-88f5-718260aee799"
-   },
-   {
-    "id": "01a1f809-53fd-74ba-ad30-aed697c80878",
-    "title": "Detecting Autonomous AI Attack Frameworks via Behavioral Velocity",
-    "ws": "Community",
-    "created": "2026-11-20",
-    "desc": "Actors such as Storm-0940 use autonomous AI frameworks like ARTEX for high-velocity attack chains against AD and cloud.",
-    "url": "https://detections.ai/intel-exchange/01a1f809-53fd-74ba-ad30-aed697c80878"
    }
   ],
   "connectwise-cloud-backup-2026-10": [
@@ -711,6 +1105,106 @@
     "desc": "A crafted message file makes Outlook connect out without warning and can expose the user's NTLMv2 hash; on CISA KEV.",
     "url": "https://detections.ai/intel-exchange/01a1d161-3621-72cf-842d-f8e6836c5e4c",
     "author": "Mateus Dornelas"
+   }
+  ],
+  "eviltokens-device-code-2026-09": [
+   {
+    "id": "01a0cce0-cb5c-74c9-afd8-b4a5ef454e32",
+    "title": "Disruption of EvilTokens AI-Powered Phishing Service",
+    "ws": "Community",
+    "created": "2026-09-23",
+    "desc": "Storm-2992 operates EvilTokens, an AI-driven Phishing-as-a-Service platform targeting Microsoft 365 through device code authentication abuse",
+    "url": "https://detections.ai/intel-exchange/01a0cce0-cb5c-74c9-afd8-b4a5ef454e32"
+   },
+   {
+    "id": "019ef4c5-1e5e-700e-a427-cb5b34717aac",
+    "title": "EvilTokens and ARToken PhaaS Analysis",
+    "ws": "Community",
+    "created": "2026-06-23",
+    "desc": "The EvilTokens and ARToken PhaaS platforms use device code flows and browser-side decryption to bypass MFA and take over Microsoft 365 accounts",
+    "url": "https://detections.ai/intel-exchange/019ef4c5-1e5e-700e-a427-cb5b34717aac"
+   },
+   {
+    "id": "019eb28f-4e0b-715a-9cc2-420a9c82ae51",
+    "title": "Rise of EvilTokens and Device Code Phishing",
+    "ws": "Community",
+    "created": "2026-06-10",
+    "desc": "EvilTokens uses device code flow phishing to bypass MFA and obtain Primary Refresh Tokens for persistent Microsoft 365 access",
+    "url": "https://detections.ai/intel-exchange/019eb28f-4e0b-715a-9cc2-420a9c82ae51"
+   }
+  ],
+  "artex-agentic-secret-abuse-2026-11": [
+   {
+    "id": "01a1fba5-41c4-71bf-abc7-7045b1a8cae4",
+    "title": "ARTEX Agentic AI Framework Adopted Globally by Adversaries",
+    "ws": "Community",
+    "created": "2026-11-21",
+    "desc": "State-sponsored and criminal actors use the ARTEX agentic AI framework to automate reconnaissance, cloud exploitation and data exfiltration",
+    "url": "https://detections.ai/intel-exchange/01a1fba5-41c4-71bf-abc7-7045b1a8cae4"
+   },
+   {
+    "id": "01a1be14-d8db-741e-9594-38c507aeb07d",
+    "title": "Chainalysis Breach Widens Due to Agentic Cyber Attack",
+    "ws": "Community",
+    "created": "2026-11-09",
+    "desc": "An agentic attack involving the ARTEX tool exposed credentials and live tokens for all Chainalysis users, leading to a widespread outage",
+    "url": "https://detections.ai/intel-exchange/01a1be14-d8db-741e-9594-38c507aeb07d"
+   },
+   {
+    "id": "01a1be0a-8ecc-75f4-983e-f22479f2b431",
+    "title": "Agentic AI Secret Hunter Exploiting Langflow",
+    "ws": "Community",
+    "created": "2026-11-09",
+    "desc": "Agentic AI Secret Hunter exploits Langflow and PHP flaws to steal AI-provider credentials and Azure service principal tokens",
+    "url": "https://detections.ai/intel-exchange/01a1be0a-8ecc-75f4-983e-f22479f2b431"
+   }
+  ],
+  "gsocket-linux-web-c2-2026-11": [
+   {
+    "id": "01a1cc63-1aae-73ec-9d15-c2369815f258",
+    "title": "Threat Actors Weaponizing GSocket for Stealthy C2",
+    "ws": "Community",
+    "created": "2026-11-11",
+    "desc": "Unrelated threat actors deploy the open-source GSocket tool on Linux servers to keep persistent C2 access via the Global Socket Relay Network",
+    "url": "https://detections.ai/intel-exchange/01a1cc63-1aae-73ec-9d15-c2369815f258"
+   }
+  ],
+  "m365-outage-lure-phishing-2026-11": [
+   {
+    "id": "01a20a83-6b05-73cf-bddb-4365998c72cd",
+    "title": "Microsoft 365 Outage Phishing Campaign",
+    "ws": "Community",
+    "created": "2026-11-23",
+    "desc": "A high-volume phishing campaign uses fake Microsoft 365 service health notifications and outage lures to send users to credential-theft sites",
+    "url": "https://detections.ai/intel-exchange/01a20a83-6b05-73cf-bddb-4365998c72cd"
+   }
+  ],
+  "fake-download-inno-offerloader-proxyware-2026-11": [
+   {
+    "id": "01a1a40f-e40d-7449-ab9a-fd52105b05be",
+    "title": "Fake-Download Campaign Delivers Multiple Monetization Payloads",
+    "ws": "Community",
+    "created": "2026-11-04",
+    "desc": "A fake-download campaign uses trojanized Inno Setup installers to deliver proxyware and distributed-computing agents to Windows devices",
+    "url": "https://detections.ai/intel-exchange/01a1a40f-e40d-7449-ab9a-fd52105b05be"
+   }
+  ],
+  "agtabackup-rat-rmm-lure-2026": [
+   {
+    "id": "01a1be5b-4d3c-71ba-a572-8f779761e134",
+    "title": "AgtaBackup RAT Operations Abusing RMM and Meeting Apps",
+    "ws": "Community",
+    "created": "2026-11-09",
+    "desc": "The AgtaBackup RAT operator abuses fake Google Meet and Zoom updates to deploy legitimate RMM tools and a custom .NET implant",
+    "url": "https://detections.ai/intel-exchange/01a1be5b-4d3c-71ba-a572-8f779761e134"
+   },
+   {
+    "id": "01a0eced-28f5-717c-b448-727fa22f369f",
+    "title": "AgtaBackup RAT Exploits Fake Microsoft Store Pages",
+    "ws": "Community",
+    "created": "2026-09-29",
+    "desc": "AgtaBackup RAT uses fake Microsoft Store pages to deploy legitimate RMM tools as a bridge for a custom .NET backdoor on Windows",
+    "url": "https://detections.ai/intel-exchange/01a0eced-28f5-717c-b448-727fa22f369f"
    }
   ]
  }
