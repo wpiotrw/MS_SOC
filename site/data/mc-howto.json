@@ -987,6 +987,64 @@
      "says": "The GitHub Copilot public preview opt-in in Viva Insights app settings is retired and the metrics become available by default in the Consumption dashboard for eligible tenants."
     }
    ]
+  },
+  {
+   "key": "ecdn-silent-test-runner-keys",
+   "ids": [
+    "MC1575961"
+   ],
+   "title": "Microsoft eCDN: legacy Silent Test runners need a tenant-specific runner key from 18 January 2027",
+   "scriptable": true,
+   "checked": "2026-12-02",
+   "sdk": "Microsoft Graph PowerShell SDK (Microsoft.Graph.Authentication; Intune beta endpoints through Invoke-MgGraphRequest)",
+   "dates": "MC1575961 (2 December 2026): monitoring from 7 December 2026 to 17 January 2027, enforcement from 18 January 2027; runner keys are created on the eCDN Runner keys page (up to five active, each valid 12 months). Teams-based Silent Testing is not affected.",
+   "blocks": [
+    {
+     "t": "Find Intune scripts that start eCDN silent test runners",
+     "kind": "read",
+     "scopes": "DeviceManagementScripts.Read.All",
+     "code": "# Read only. Finds Intune PowerShell (Windows) and shell (macOS) scripts that start eCDN silent test runners,\n# so you know which scripts need the runner key before 18 January 2027.\nConnect-MgGraph -Scopes 'DeviceManagementScripts.Read.All' -NoWelcome\n$markers = 'st-sdk.ecdn.teams.microsoft.com', 'silent-tester', 'ecdnCustomerId', 'runnerKey', 'RunnerKey'\n$found = foreach ($kind in 'deviceManagementScripts', 'deviceShellScripts') {\n    $list = Invoke-MgGraphRequest -Method GET -Uri \"https://graph.microsoft.com/beta/deviceManagement/$kind\"\n    foreach ($s in $list.value) {\n        # scriptContent is returned only when one script is read by its id\n        $one = Invoke-MgGraphRequest -Method GET -Uri \"https://graph.microsoft.com/beta/deviceManagement/$kind/$($s.id)\"\n        if (-not $one.scriptContent) { continue }\n        $text = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($one.scriptContent))\n        $hit = $markers | Where-Object { $text -match [regex]::Escape($_) }\n        if ($hit) {\n            [pscustomobject]@{ Type = $kind; Name = $one.displayName; FileName = $one.fileName\n                HasRunnerKey = [bool]($text -match '(?i)runnerKey'); Markers = ($hit -join ', '); Id = $one.id }\n        }\n    }\n}\n$found | Format-Table Type, Name, FileName, HasRunnerKey, Markers -AutoSize",
+     "src": [
+      "https://learn.microsoft.com/graph/api/intune-devices-devicemanagementscript-list?view=graph-rest-beta",
+      "https://learn.microsoft.com/graph/api/intune-devices-deviceshellscript-list?view=graph-rest-beta",
+      "https://learn.microsoft.com/ecdn/technical-documentation/silent-testing-framework"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "t": "Message Center MC1575961",
+     "u": "https://deltapulse.app/item/MC1575961",
+     "says": "Legacy Silent Test runners (Windows and Mac scripts, Direct Runner) must present a tenant-specific runner key besides the tenant ID; runners with the tenant ID alone stop receiving tests from 18 January 2027."
+    },
+    {
+     "t": "Microsoft Learn: Silent testing framework",
+     "u": "https://learn.microsoft.com/ecdn/technical-documentation/silent-testing-framework",
+     "says": "The Windows runner script sets $TenantID and the Mac script ecdnCustomerId; the runner page is st-sdk.ecdn.teams.microsoft.com; scripts are deployed with GPO, SCCM, Jamf or Intune."
+    },
+    {
+     "t": "Microsoft Learn: List deviceManagementScripts (beta)",
+     "u": "https://learn.microsoft.com/graph/api/intune-devices-devicemanagementscript-list?view=graph-rest-beta",
+     "says": "Lists Intune PowerShell scripts; least privileged permission DeviceManagementScripts.Read.All."
+    }
+   ]
+  },
+  {
+   "key": "power-apps-modern-table-control-end",
+   "ids": [
+    "MC1575863"
+   ],
+   "title": "Power Apps: end of availability of the modern table control for canvas apps",
+   "scriptable": false,
+   "checked": "2026-12-02",
+   "why": "The change is to a control inside canvas apps, managed in Power Apps Studio and Power Platform tooling; it has no admin surface in Microsoft Graph, Exchange Online or Teams PowerShell, so no script is offered.",
+   "sources": [
+    {
+     "t": "Message Center MC1575863",
+     "u": "https://msmessagecenter.com/MC1575863",
+     "says": "Power Apps announces the end of availability of the modern table control for canvas apps (Stay Informed; tagged User impact, Admin impact, Retirement)."
+    }
+   ]
   }
  ]
 }
