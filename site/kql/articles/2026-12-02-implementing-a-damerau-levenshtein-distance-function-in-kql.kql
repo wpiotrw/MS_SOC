@@ -1,0 +1,31 @@
+// title: Implementing a Damerau-Levenshtein Distance Function in KQL
+// date: 2026-12-02
+// product: 
+// tables: 
+// purpose: From the article: Implementing a Damerau-Levenshtein Distance Function in KQL
+// source: https://detect.fyi/implementing-a-damerau-levenshtein-distance-function-in-kql-85a7df0e7b66?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let TestWords = datatable(Variation:string)
+[
+    "chat",
+    "coat",
+    "cheat",
+    "clean",
+    "clear",
+    "cheap",
+    "clap",
+    "clay",
+    "clad",
+    "crab"
+];
+TestWords
+| extend Original = "act"
+| invoke DamerauLevenshteinOSADistance(ColumnA="Original", ColumnB="Variation")
+| join kind = inner (
+TestWords
+| extend Original = "act"
+| invoke DamerauLevenshteinUnrestricted(ColumnA="Original", ColumnB="Variation")
+) on $left.WordA == $right.WordA and $left.WordB == $right.WordB
+| project WordA, WordB, Distance, Distance1

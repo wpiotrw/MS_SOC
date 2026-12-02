@@ -1,0 +1,25 @@
+// title: Mail from the campaign senders or with the published attachment hashes (Defender XDR advanced hunting)
+// date: 2026-12-02
+// product: Defender for Office 365
+// tables: EmailAttachmentInfo, EmailEvents
+// purpose: Threat Research: Microsoft's Q3 2026 email threat report: 7.3 billion phishing threats, device-code QR lure against law firms and an Agent Tesla campaign with passing SPF/DKIM/DMARC
+// source: https://www.microsoft.com/en-us/security/blog/2026/11/05/email-threat-landscape-q3-2026-trends-and-insights/
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft Q3 2026 email threat report: 'Salary Review' device-code QR lure and the Agent Tesla payroll campaign
+// Defender XDR advanced hunting; Microsoft Defender for Office 365 Plan 2 (EmailEvents, EmailAttachmentInfo)
+let senderDomains = dynamic(["wekash.net", "carloxmextos.org"]);
+let hashes = dynamic(["bedd2297739632da8ee470367295fe976e55be74d628dcaee7fa98121ee530f1", "ce832350c165522db03db040ca07917976d1a91f97e7016ea36dcc6b53e0eb13", "f8b49891d15a578e4de28fecf99d0d78db6b2c3da81cd51c931b8d128e60c187", "c438b9a3bb67e2c10eff0d01513422dc17dce7c5508303a680e46f3dcec886ef", "72966b30bbd87e42c683d2ac7a42bb62021fc14389d508551432ffd70d62f33a"]);
+let bySender = EmailEvents
+| where Timestamp > ago(30d)
+| where SenderFromDomain in~ (senderDomains) or SenderMailFromDomain in~ (senderDomains)
+| project NetworkMessageId;
+let byFile = EmailAttachmentInfo
+| where Timestamp > ago(30d)
+| where SHA256 in~ (hashes) or FileName in~ ("Your-Q3-Compensation-Summary.docx", "Nomina 21.09.2026.xml.exe")
+| project NetworkMessageId;
+EmailEvents
+| where Timestamp > ago(30d)
+| where NetworkMessageId in (bySender) or NetworkMessageId in (byFile)
+| project Timestamp, RecipientEmailAddress, SenderFromAddress, SenderMailFromDomain, Subject, DeliveryAction, DeliveryLocation, NetworkMessageId

@@ -1,0 +1,67 @@
+// title: The Optimal String Alignment (OSA) KQL Function
+// date: 2026-12-02
+// product: 
+// tables: 
+// purpose: From the article: Implementing a Damerau-Levenshtein Distance Function in KQL
+// source: https://detect.fyi/implementing-a-damerau-levenshtein-distance-function-in-kql-85a7df0e7b66?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let DamerauLevenshteinOSADistance = (tbl:(*), ColumnA:string, ColumnB:string)
+{
+    let T = materialize(
+        tbl
+        | extend
+            WordA = tostring(column_ifexists(ColumnA, "")),
+            WordB = tostring(column_ifexists(ColumnB, ""))
+        | summarize by WordA, WordB
+    );
+    T
+    | serialize
+    | extend _id = row_number()
+    | extend LengthA = strlen(WordA)
+    | extend LengthB = strlen(WordB)
+    | mv-expand i = range(0, LengthA) to typeof(long)
+    | mv-expand j = range(0, LengthB) to typeof(long)
+    | sort by _id asc, i asc, j asc
+    | scan declare (
+        osa_matrix:dynamic = dynamic({})
+    )
+    with (
+        step s: true =>
+            osa_matrix = bag_set_key(
+                iff(i == 0 and j == 0, dynamic({}), s.osa_matrix),
+                strcat(i, "_", j),
+                case(
+                    i == 0, j,
+                    j == 0, i,
+                    min_of(
+                        tolong(s.osa_matrix[strcat(i - 1, "_", j)]) + 1,
+                        tolong(s.osa_matrix[strcat(i, "_", j - 1)]) + 1,
+                        tolong(s.osa_matrix[strcat(i - 1, "_", j - 1)])
+                            + iff(
+                                substring(WordA, i - 1, 1)
+                                == substring(WordB, j - 1, 1),
+                                0,
+                                1
+                            ),
+                        iff(
+                            i > 1 and j > 1
+                            and substring(WordA, i - 1, 1)
+                                == substring(WordB, j - 2, 1)
+                            and substring(WordA, i - 2, 1)
+                                == substring(WordB, j - 1, 1),
+                            tolong(s.osa_matrix[strcat(i - 2, "_", j - 2)]) + 1,
+                            long(null)
+                        )
+                    )
+                )
+            );
+    )
+    | where i == LengthA and j == LengthB
+    | extend Distance = tolong(osa_matrix[strcat(LengthA, "_", LengthB)])
+    | project
+        WordA,
+        WordB,
+        Distance
+};

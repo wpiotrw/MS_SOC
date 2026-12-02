@@ -1,0 +1,17 @@
+// title: Devices reaching the published STAC4749 domains (Defender XDR advanced hunting)
+// date: 2026-12-02
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents
+// purpose: Threat Research: Fake IT support over Teams external chat: mail bombing, throwaway onmicrosoft.com tenants and RMM tools lead to GoGRPC, Python implants and Chaos ransomware
+// source: https://arcticwolf.com/resources/blog/threat-actors-abuse-microsoft-teams-external-chat-for-initial-access/
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// STAC4749 fake IT support over Teams external chat: network connections to the domains Arctic Wolf published
+// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (DeviceNetworkEvents)
+let badDomains = dynamic(["update-software.top", "infoupdate-it.top", "soft-program.top", "getsysmonitor.top", "expertassist.top", "sec-check-it.top", "techrelay.top", "ms-system-check.top", "it-assistant.top", "get-help.top"]);
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where RemoteUrl has_any (badDomains)
+| project Timestamp, DeviceName, InitiatingProcessAccountName, InitiatingProcessFileName, InitiatingProcessCommandLine, RemoteUrl, RemoteIP
+| order by Timestamp desc

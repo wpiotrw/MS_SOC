@@ -1,0 +1,37 @@
+// title: Detection 2: PPLhost - Unsigned or Non-System DLL Written then Loaded by Protected Process
+// date: 2026-12-02
+// product: Defender for Endpoint
+// tables: DeviceFileEvents, DeviceImageLoadEvents
+// purpose: From the article: Detection Engineering Brief - Wednesday, December 2, 2026
+// source: https://devsecopsdadattack.com/2026-12-02-detection-engineering-brief-wednesday-december-2-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let DllWrites = DeviceFileEvents
+| where ActionType in ("FileCreated", "FileModified")
+| where FileName endswith ".dll"
+| where not(FolderPath startswith @"C:\Windows\System32")
+| where not(FolderPath startswith @"C:\Windows\SysWOW64")
+| where not(FolderPath startswith @"C:\Program Files\")
+| where not(FolderPath startswith @"C:\Program Files (x86)\")
+| where InitiatingProcessFileName !in~ ("TrustedInstaller.exe", "msiexec.exe", "svchost.exe")
+| extend FullWrittenPath = tolower(strcat(FolderPath, "\\", FileName))
+| project WriteTime = Timestamp, DeviceId, DeviceName, WrittenDll = FileName, FolderPath, FullWrittenPath, SHA256, WriterProcess = InitiatingProcessFileName, InitiatingProcessAccountName;
+let DllLoads = DeviceImageLoadEvents
+| where InitiatingProcessFileName in~(
+    "MsMpEng.exe", "SenseCnfg.exe", "SenseIR.exe", "SenseNdr.exe",
+    "CSFalconService.exe", "CSFalconContainer.exe",
+    "cb.exe", "CylanceSvc.exe", "xagt.exe", "bdservicehost.exe",
+    "savservice.exe", "SophosHealth.exe"
+  )
+| where not(ImageLoaded startswith @"C:\Windows\System32\")
+| where not(ImageLoaded startswith @"C:\Windows\SysWOW64\")
+| where not(ImageLoaded startswith @"C:\Program Files\")
+| extend NormalizedImageLoaded = tolower(ImageLoaded)
+| project LoadTime = Timestamp, DeviceId, ImageLoaded, NormalizedImageLoaded, LoadingProcess = InitiatingProcessFileName;
+DllWrites
+| join kind=inner DllLoads on DeviceId
+| where NormalizedImageLoaded == FullWrittenPath
+| where LoadTime between (WriteTime .. (WriteTime + 10m))
+| project DeviceName, WriterProcess, InitiatingProcessAccountName, WrittenDll, FolderPath, SHA256, LoadingProcess, ImageLoaded, WriteTime, LoadTime
+| order by WriteTime desc

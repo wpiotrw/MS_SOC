@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T06:50:42Z",
+ "generated": "2026-12-02T15:13:30Z",
  "day": "2026-12-02",
  "spec": "5gf",
  "source": "site/data/campaigns.json (2026-12-02)",
@@ -1275,8 +1275,7 @@
    "says": [
     "2027-01-31",
     "2027-03-15",
-    "2027-03-25",
-    "2027-03-31"
+    "2027-03-25"
    ],
    "others": [
     {
@@ -1327,23 +1326,15 @@
     {
      "date": "2027-03-15",
      "src": "MC1481315",
-     "text": "Beginning mid-March 2027, Microsoft will start retiring the Microsoft Purview Data Security Posture Management (DSPM) classic and DSPM for AI classic experiences.",
+     "text": "Retirement is expected to complete by end of January 2027 (previously March 2027).",
      "post": "2026-09-28",
      "later": true,
-     "link": "https://mc.merill.net/message/MC1481315"
+     "link": "https://deltapulse.app/item/MC1481315"
     },
     {
      "date": "2027-03-25",
      "src": "MC1481315",
      "text": "Microsoft will retire Microsoft Purview DSPM classic and DSPM for AI classic experiences by late March 2027, unifying capabilities into a single current DSPM experience.",
-     "post": "2026-09-28",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1481315"
-    },
-    {
-     "date": "2027-03-31",
-     "src": "MC1481315",
-     "text": "Retirement will be completed by end of March 2027.",
      "post": "2026-09-28",
      "later": true,
      "link": "https://mc.merill.net/message/MC1481315"

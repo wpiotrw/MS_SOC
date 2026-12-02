@@ -1,0 +1,20 @@
+// title: Advanced hunting queries
+// date: 2026-12-01
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: From the article: Threat actors use AI-assisted framework to target Linux systems
+// source: https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/
+// kind: article
+// author: Sumith Maniath · Microsoft Security Blog
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let runtimes = dynamic(["java", "node", "httpd", "apache2", "nginx"]);
+DeviceProcessEvents
+| where FileName in~ ("sh", "bash", "dash", "zsh")
+| where InitiatingProcessFileName startswith "php" or InitiatingProcessFileName in~ (runtimes)
+    or InitiatingProcessParentFileName startswith "php" or InitiatingProcessParentFileName in~ (runtimes)
+| where ProcessCommandLine matches regex @"echo\s+['""]?(===|###|---)"
+| summarize Batches = count(), DistinctCommands = dcount(ProcessCommandLine),
+    FirstSeen = min(Timestamp), LastSeen = max(Timestamp)
+    by DeviceId, DeviceName, InitiatingProcessFileName, bin(Timestamp, 15m)
+| where Batches >= 5
+| order by Batches desc

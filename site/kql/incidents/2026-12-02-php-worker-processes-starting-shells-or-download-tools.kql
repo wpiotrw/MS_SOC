@@ -1,0 +1,17 @@
+// title: PHP worker processes starting shells or download tools (Defender XDR advanced hunting)
+// date: 2026-12-02
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: Threat Research: PHP2Shell: two critical PHP remote code execution flaws (CVE-2026-109618, CVE-2026-109619)
+// source: https://helpnetsecurity.com/2026/10/21/php2shell-php-vulnerabilities-patched-cve-2026-109618-cve-2026-109619
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// PHP2Shell (CVE-2026-109618, CVE-2026-109619): post-exploitation on hosts that serve PHP
+// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (or Defender for Servers P2) on the web servers
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("php", "php.exe", "php-cgi", "php-cgi.exe", "php-fpm", "frankenphp", "lsphp") or InitiatingProcessFileName startswith "php-fpm"
+| where FileName in~ ("sh", "bash", "dash", "cmd.exe", "powershell.exe", "pwsh", "curl", "wget", "nc", "ncat", "python3", "perl", "certutil.exe")
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine, FileName, ProcessCommandLine, AccountName
+| order by Timestamp desc

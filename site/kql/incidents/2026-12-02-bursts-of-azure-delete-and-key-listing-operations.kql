@@ -1,0 +1,18 @@
+// title: Bursts of Azure delete and key-listing operations by one caller (Microsoft Sentinel)
+// date: 2026-12-02
+// product: Sentinel
+// tables: AzureActivity
+// purpose: Threat Research: Storm-3168 (JADEPUFFER): agentic destructive attack in Azure through compromised service principals
+// source: https://www.microsoft.com/en-us/security/blog/2026/09/25/storm-3168-agentic-driven-cloud-attacks-using-compromised-service-principals/
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Storm-3168 (JADEPUFFER): bulk destructive and credential-collection operations by a service principal in Azure
+// Microsoft Sentinel; Azure Activity log routed to the workspace (AzureActivity, subscription diagnostic settings)
+let lookback = 30d;
+AzureActivity
+| where TimeGenerated > ago(lookback)
+| where OperationNameValue endswith "/DELETE" or OperationNameValue has_any ("listKeys", "secrets/read", "listCredentials", "publishxml")
+| summarize Ops = count(), Deletes = countif(OperationNameValue endswith "/DELETE"), Providers = make_set(ResourceProviderValue, 10), IPs = make_set(CallerIpAddress, 10), FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated) by Caller, bin(TimeGenerated, 1h)
+| where Deletes >= 10 or Ops >= 30
+| order by Ops desc

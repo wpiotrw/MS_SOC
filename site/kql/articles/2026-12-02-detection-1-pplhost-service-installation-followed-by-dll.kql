@@ -1,0 +1,28 @@
+// title: Detection 1: PPLhost - Service Installation Followed by DLL Load into Protected Process Space
+// date: 2026-12-02
+// product: Defender for Endpoint
+// tables: DeviceEvents, DeviceImageLoadEvents
+// purpose: From the article: Detection Engineering Brief - Wednesday, December 2, 2026
+// source: https://devsecopsdadattack.com/2026-12-02-detection-engineering-brief-wednesday-december-2-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let ServiceInstalls = DeviceEvents
+| where ActionType == "ServiceInstalled"
+| where AccountName !in ("SYSTEM", "LOCAL SERVICE", "NETWORK SERVICE") and isnotempty(AccountName)
+| project ServiceInstallTime = Timestamp, DeviceId, DeviceName, AccountName, ServiceFileName = FileName, InitiatingProcess = InitiatingProcessFileName;
+let SuspectDllLoads = DeviceImageLoadEvents
+| where InitiatingProcessFileName in~(
+    "MsMpEng.exe", "SenseCnfg.exe", "SenseIR.exe", "SenseNdr.exe",
+    "CSFalconService.exe", "CSFalconContainer.exe",
+    "cb.exe", "CylanceSvc.exe", "xagt.exe", "bdservicehost.exe",
+    "savservice.exe", "SophosHealth.exe"
+  )
+| where not(ImageLoaded startswith @"C:\Windows\System32\")
+| where not(ImageLoaded startswith @"C:\Windows\SysWOW64\")
+| project DllLoadTime = Timestamp, DeviceId, ImageLoaded, FolderPath = tostring(split(ImageLoaded, "\\", 0)), LoadingProcessFileName = InitiatingProcessFileName, InitiatingProcessId, SHA256;
+ServiceInstalls
+| join kind=inner SuspectDllLoads on DeviceId
+| where DllLoadTime between (ServiceInstallTime .. (ServiceInstallTime + 5m))
+| project DeviceName, AccountName, ServiceFileName, InitiatingProcess, ImageLoaded, LoadingProcessFileName, SHA256, ServiceInstallTime, DllLoadTime
+| order by ServiceInstallTime desc

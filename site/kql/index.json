@@ -1,5 +1,228 @@
 [
  {
+  "file": "incidents/2026-12-02-service-principal-sign-ins-and-arm-requests-from.kql",
+  "title": "Service principal sign-ins and ARM requests from the published IPs (Microsoft Sentinel)",
+  "date": "2026-12-02",
+  "product": "Entra",
+  "tables": [
+   "AADServicePrincipalSignInLogs",
+   "AzureActivity"
+  ],
+  "purpose": "Threat Research: Storm-3168 (JADEPUFFER): agentic destructive attack in Azure through compromised service principals",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/09/25/storm-3168-agentic-driven-cloud-attacks-using-compromised-service-principals/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "storm-3168-agentic-azure-2026-09"
+ },
+ {
+  "file": "incidents/2026-12-02-powershell-or-msiexec-pulling-an-msi-from-azure.kql",
+  "title": "PowerShell or msiexec pulling an MSI from Azure Blob Storage after a remote-support session (Defender XDR advanced hunting)",
+  "date": "2026-12-02",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "Threat Research: Fake IT support over Teams external chat: mail bombing, throwaway onmicrosoft.com tenants and RMM tools lead to GoGRPC, Python implants and Chaos ransomware",
+  "source": "https://arcticwolf.com/resources/blog/threat-actors-abuse-microsoft-teams-external-chat-for-initial-access/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "teams-it-support-external-chat-stac4749-2026-10"
+ },
+ {
+  "file": "incidents/2026-12-02-php-worker-processes-starting-shells-or-download-tools.kql",
+  "title": "PHP worker processes starting shells or download tools (Defender XDR advanced hunting)",
+  "date": "2026-12-02",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "Threat Research: PHP2Shell: two critical PHP remote code execution flaws (CVE-2026-109618, CVE-2026-109619)",
+  "source": "https://helpnetsecurity.com/2026/10/21/php2shell-php-vulnerabilities-patched-cve-2026-109618-cve-2026-109619",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "php2shell-php-rce-2026-10"
+ },
+ {
+  "file": "incidents/2026-12-02-mail-from-the-campaign-senders-or-with-the.kql",
+  "title": "Mail from the campaign senders or with the published attachment hashes (Defender XDR advanced hunting)",
+  "date": "2026-12-02",
+  "product": "Defender for Office 365",
+  "tables": [
+   "EmailAttachmentInfo",
+   "EmailEvents"
+  ],
+  "purpose": "Threat Research: Microsoft's Q3 2026 email threat report: 7.3 billion phishing threats, device-code QR lure against law firms and an Agent Tesla campaign with passing SPF/DKIM/DMARC",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/11/05/email-threat-landscape-q3-2026-trends-and-insights/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "email-threat-landscape-q3-2026"
+ },
+ {
+  "file": "incidents/2026-12-02-devices-with-php-installed-by-version-defender-xdr.kql",
+  "title": "Devices with PHP installed, by version (Defender XDR advanced hunting)",
+  "date": "2026-12-02",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceTvmSoftwareInventory"
+  ],
+  "purpose": "Threat Research: PHP2Shell: two critical PHP remote code execution flaws (CVE-2026-109618, CVE-2026-109619)",
+  "source": "https://helpnetsecurity.com/2026/10/21/php2shell-php-vulnerabilities-patched-cve-2026-109618-cve-2026-109619",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "php2shell-php-rce-2026-10"
+ },
+ {
+  "file": "incidents/2026-12-02-devices-reaching-the-published-stac4749-domains-defender-xdr.kql",
+  "title": "Devices reaching the published STAC4749 domains (Defender XDR advanced hunting)",
+  "date": "2026-12-02",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "Threat Research: Fake IT support over Teams external chat: mail bombing, throwaway onmicrosoft.com tenants and RMM tools lead to GoGRPC, Python implants and Chaos ransomware",
+  "source": "https://arcticwolf.com/resources/blog/threat-actors-abuse-microsoft-teams-external-chat-for-initial-access/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "teams-it-support-external-chat-stac4749-2026-10"
+ },
+ {
+  "file": "incidents/2026-12-02-clicks-or-urls-to-the-fake-onedrive-host.kql",
+  "title": "Clicks or URLs to the fake OneDrive host (Defender XDR advanced hunting)",
+  "date": "2026-12-02",
+  "product": "Defender for Office 365",
+  "tables": [
+   "EmailUrlInfo",
+   "UrlClickEvents"
+  ],
+  "purpose": "Threat Research: Microsoft's Q3 2026 email threat report: 7.3 billion phishing threats, device-code QR lure against law firms and an Agent Tesla campaign with passing SPF/DKIM/DMARC",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/11/05/email-threat-landscape-q3-2026-trends-and-insights/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "email-threat-landscape-q3-2026"
+ },
+ {
+  "file": "incidents/2026-12-02-bursts-of-azure-delete-and-key-listing-operations.kql",
+  "title": "Bursts of Azure delete and key-listing operations by one caller (Microsoft Sentinel)",
+  "date": "2026-12-02",
+  "product": "Sentinel",
+  "tables": [
+   "AzureActivity"
+  ],
+  "purpose": "Threat Research: Storm-3168 (JADEPUFFER): agentic destructive attack in Azure through compromised service principals",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/09/25/storm-3168-agentic-driven-cloud-attacks-using-compromised-service-principals/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "storm-3168-agentic-azure-2026-09"
+ },
+ {
+  "file": "incidents/2026-12-02-artex-default-user-agents-in-graph-activity-and.kql",
+  "title": "ARTEX default user agents in Graph activity and IIS logs (Microsoft Sentinel)",
+  "date": "2026-12-02",
+  "product": "Entra",
+  "tables": [
+   "MicrosoftGraphActivityLogs"
+  ],
+  "purpose": "Threat Research: Storm-0940 and the ARTEX AI framework: Microsoft ties the ConnectWise Cloud Backup compromise to a China-aligned actor",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "storm-0940-artex-connectwise-2026-10"
+ },
+ {
+  "file": "articles/2026-12-02-the-unrestricted-damerau-levenshtein-kql-function.kql",
+  "title": "The Unrestricted Damerau-Levenshtein KQL Function",
+  "date": "2026-12-02",
+  "product": "",
+  "tables": [],
+  "purpose": "From the article: Implementing a Damerau-Levenshtein Distance Function in KQL",
+  "source": "https://detect.fyi/implementing-a-damerau-levenshtein-distance-function-in-kql-85a7df0e7b66?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/implementing-a-damerau-levenshtein-distance-function-in-kql-85a7df0e7b66?source=rss----d5fd8f494f6a---4"
+ },
+ {
+  "file": "articles/2026-12-02-the-optimal-string-alignment-osa-kql-function.kql",
+  "title": "The Optimal String Alignment (OSA) KQL Function",
+  "date": "2026-12-02",
+  "product": "",
+  "tables": [],
+  "purpose": "From the article: Implementing a Damerau-Levenshtein Distance Function in KQL",
+  "source": "https://detect.fyi/implementing-a-damerau-levenshtein-distance-function-in-kql-85a7df0e7b66?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/implementing-a-damerau-levenshtein-distance-function-in-kql-85a7df0e7b66?source=rss----d5fd8f494f6a---4"
+ },
+ {
+  "file": "articles/2026-12-02-implementing-a-damerau-levenshtein-distance-function-in-kql.kql",
+  "title": "Implementing a Damerau-Levenshtein Distance Function in KQL",
+  "date": "2026-12-02",
+  "product": "",
+  "tables": [],
+  "purpose": "From the article: Implementing a Damerau-Levenshtein Distance Function in KQL",
+  "source": "https://detect.fyi/implementing-a-damerau-levenshtein-distance-function-in-kql-85a7df0e7b66?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/implementing-a-damerau-levenshtein-distance-function-in-kql-85a7df0e7b66?source=rss----d5fd8f494f6a---4"
+ },
+ {
+  "file": "articles/2026-12-02-detection-4-cyberav3ngers-inbound-connections-to-ics-protoco.kql",
+  "title": "Detection 4: CyberAv3ngers - Inbound Connections to ICS Protocol Ports from External IPs",
+  "date": "2026-12-02",
+  "product": "Sentinel",
+  "tables": [
+   "CommonSecurityLog"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Wednesday, December 2, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-02-detection-engineering-brief-wednesday-december-2-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-02-detection-engineering-brief-wednesday-december-2-2026/"
+ },
+ {
+  "file": "articles/2026-12-02-detection-3-pplhost-process-open-or-terminate-action.kql",
+  "title": "Detection 3: PPLhost - Process Open or Terminate Action Targeting EDR Processes from Unexpected Parent",
+  "date": "2026-12-02",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Wednesday, December 2, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-02-detection-engineering-brief-wednesday-december-2-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-02-detection-engineering-brief-wednesday-december-2-2026/"
+ },
+ {
+  "file": "articles/2026-12-02-detection-2-pplhost-unsigned-or-non-system-dll.kql",
+  "title": "Detection 2: PPLhost - Unsigned or Non-System DLL Written then Loaded by Protected Process",
+  "date": "2026-12-02",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents",
+   "DeviceImageLoadEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Wednesday, December 2, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-02-detection-engineering-brief-wednesday-december-2-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-02-detection-engineering-brief-wednesday-december-2-2026/"
+ },
+ {
+  "file": "articles/2026-12-02-detection-1-pplhost-service-installation-followed-by-dll.kql",
+  "title": "Detection 1: PPLhost - Service Installation Followed by DLL Load into Protected Process Space",
+  "date": "2026-12-02",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceEvents",
+   "DeviceImageLoadEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Wednesday, December 2, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-02-detection-engineering-brief-wednesday-december-2-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-02-detection-engineering-brief-wednesday-december-2-2026/"
+ },
+ {
   "file": "2026-12-02-windows-devices-whose-defender-for-endpoint-sensor-is.kql",
   "title": "Windows devices whose Defender for Endpoint sensor is older than 10.8839.26080.2007, per OS and machine group",
   "date": "2026-12-02",
@@ -46,6 +269,37 @@
   "kind": "article",
   "author": "Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)",
   "link": "https://detect.fyi/implementing-a-levenshtein-distance-function-in-kql-6d289a706d66?source=rss----d5fd8f494f6a---4"
+ },
+ {
+  "file": "articles/2026-12-01-public-webhook-and-notification-services-used-from-servers.kql",
+  "title": "Public webhook and notification services used from servers",
+  "date": "2026-12-01",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceInfo",
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "From the article: Threat actors use AI-assisted framework to target Linux systems",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+  "kind": "article",
+  "author": "Sumith Maniath · Microsoft Security Blog",
+  "link": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+  "incident": "auto-threat-actors-use-ai-assisted-framework-2026-12-01"
+ },
+ {
+  "file": "articles/2026-12-01-ntlm-relay-and-coercion-tooling-on-linux.kql",
+  "title": "NTLM relay and coercion tooling on Linux",
+  "date": "2026-12-01",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Threat actors use AI-assisted framework to target Linux systems",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+  "kind": "article",
+  "author": "Sumith Maniath · Microsoft Security Blog",
+  "link": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+  "incident": "auto-threat-actors-use-ai-assisted-framework-2026-12-01"
  },
  {
   "file": "articles/2026-12-01-implementing-a-levenshtein-distance-function-in-kql.kql",
@@ -126,6 +380,51 @@
   "kind": "article",
   "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
   "link": "https://devsecopsdadattack.com/2026-12-01-detection-engineering-brief-tuesday-december-1-2026/"
+ },
+ {
+  "file": "articles/2026-12-01-credential-and-key-file-targeting-from-an-application.kql",
+  "title": "Credential and key file targeting from an application context",
+  "date": "2026-12-01",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Threat actors use AI-assisted framework to target Linux systems",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+  "kind": "article",
+  "author": "Sumith Maniath · Microsoft Security Blog",
+  "link": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+  "incident": "auto-threat-actors-use-ai-assisted-framework-2026-12-01"
+ },
+ {
+  "file": "articles/2026-12-01-bursts-of-distinct-commands-from-an-application-runtime.kql",
+  "title": "Bursts of distinct commands from an application runtime",
+  "date": "2026-12-01",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Threat actors use AI-assisted framework to target Linux systems",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+  "kind": "article",
+  "author": "Sumith Maniath · Microsoft Security Blog",
+  "link": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+  "incident": "auto-threat-actors-use-ai-assisted-framework-2026-12-01"
+ },
+ {
+  "file": "articles/2026-12-01-advanced-hunting-queries.kql",
+  "title": "Advanced hunting queries",
+  "date": "2026-12-01",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Threat actors use AI-assisted framework to target Linux systems",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+  "kind": "article",
+  "author": "Sumith Maniath · Microsoft Security Blog",
+  "link": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+  "incident": "auto-threat-actors-use-ai-assisted-framework-2026-12-01"
  },
  {
   "file": "2026-12-01-users-who-deleted-and-re-registered-security-info.kql",

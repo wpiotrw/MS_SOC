@@ -1,0 +1,15 @@
+// title: Clicks or URLs to the fake OneDrive host (Defender XDR advanced hunting)
+// date: 2026-12-02
+// product: Defender for Office 365
+// tables: EmailUrlInfo, UrlClickEvents
+// purpose: Threat Research: Microsoft's Q3 2026 email threat report: 7.3 billion phishing threats, device-code QR lure against law firms and an Agent Tesla campaign with passing SPF/DKIM/DMARC
+// source: https://www.microsoft.com/en-us/security/blog/2026/11/05/email-threat-landscape-q3-2026-trends-and-insights/
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft Q3 2026 email threat report: fake OneDrive page splace[.]co[.]za used for device code phishing
+// Defender XDR advanced hunting; Microsoft Defender for Office 365 Plan 2 (EmailUrlInfo, UrlClickEvents)
+union isfuzzy=true
+  (EmailUrlInfo | where Timestamp > ago(30d) | where UrlDomain endswith "splace.co.za" | project Timestamp, Source = "mail URL", NetworkMessageId, Url, Who = ""),
+  (UrlClickEvents | where Timestamp > ago(30d) | where Url has "splace.co.za" | project Timestamp, Source = "click", NetworkMessageId, Url, Who = AccountUpn)
+| order by Timestamp desc

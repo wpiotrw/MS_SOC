@@ -27,10 +27,10 @@
 "label":"2 Dec 2026",
 "text":"Posted: Microsoft 365 admin center: Welcome email option will be removed from Copilot license assignment"
 },
-"MC1575964|no calendar day stated by microsoft rollout begins and compl#0":{
+"MC1575964|rollout will begin in early and is expected to complete by e#0":{
 "date":"2027-01-05",
 "label":"early Jan 2027",
-"text":"no calendar day stated by Microsoft; rollout begins and completes in early January 2027"
+"text":"Rollout will begin in early January 2027 and is expected to complete by early January 2027."
 }
 },
 "moves":[],
@@ -88,10 +88,10 @@
 "label":"2 Dec 2026",
 "text":"Posted: We’re retiring the legacy Connector Analytics experience in the Search"
 },
-"MC1575960|the legacy connector analytics page begins retiring on and i#0":{
+"MC1575960|we will begin rolling out on late and expect to complete by #0":{
 "date":"2026-12-25",
-"label":"25 Dec 2026",
-"text":"The legacy Connector Analytics page begins retiring on 25 December 2026 and is fully unavailable by 31 December 2026"
+"label":"late Dec 2026",
+"text":"We will begin rolling out on late December 2026 and expect to complete by late December 2026."
 },
 "MC1575960|the legacy connector analytics page begins retiring on and i#1":{
 "date":"2026-12-31",
@@ -142,6 +142,15 @@
 "item:MC1545691"
 ],
 "log":[
+{
+"date":"2026-12-02",
+"id":"MC1481315",
+"what":"Message Center end date",
+"before":"2027-05-03",
+"after":"2027-03-01",
+"title":"Purview retires the DSPM classic and DSPM for AI classic experiences by end of January 2027 (moved forward again, from late March 2027)",
+"link":"https://deltapulse.app/item/MC1481315"
+},
 {
 "date":"2026-12-01",
 "id":"MC1481315",
@@ -345,20 +354,15 @@
 "label":"end of Jan 2027",
 "text":"Retirement is expected to complete by end of January 2027 (previously March 2027)."
 },
-"MC1481315|beginning mid microsoft will start retiring the microsoft pu#0":{
+"MC1481315|microsoft updated the post on retirement is expected to comp#2":{
 "date":"2027-03-15",
-"label":"mid Mar 2027",
-"text":"Beginning mid-March 2027, Microsoft will start retiring the Microsoft Purview Data Security Posture Management (DSPM) classic and DSPM for AI classic experience"
+"label":"Mar 2027",
+"text":"Retirement is expected to complete by end of January 2027 (previously March 2027)."
 },
 "MC1481315|microsoft will retire microsoft purview dspm classic and dsp#0":{
 "date":"2027-03-25",
 "label":"late Mar 2027",
 "text":"Microsoft will retire Microsoft Purview DSPM classic and DSPM for AI classic experiences by late March 2027, unifying capabilities into a single current DSPM ex"
-},
-"MC1481315|retirement will be completed by end of#0":{
-"date":"2027-03-31",
-"label":"end of Mar 2027",
-"text":"Retirement will be completed by end of March 2027."
 }
 },
 "moves":[],
@@ -442,7 +446,7 @@
 "found":"2026-11-10"
 }
 },
-"final":"2027-03-31",
+"final":"2027-03-25",
 "type":"Retirement",
 "tech":"Purview",
 "posts":[
@@ -5451,14 +5455,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-11-28",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-11-29",
 "text":"August 1, 2026."
 },
@@ -5572,6 +5568,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-01",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-02",
 "text":"August 1, 2026."
 },
 {
@@ -6097,22 +6101,6 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-11-30",
-"text":"early February 2026."
-},
-{
-"src":"MC1182696",
-"key":"#0",
-"was":"Jul 2027",
-"now":"Feb 2027",
-"seen":"2026-11-30",
-"text":"February 2027."
-},
-{
-"src":"MC1182696",
-"key":"early#0",
-"was":"early Dec 2026",
-"now":"early Feb 2026",
 "seen":"2026-12-01",
 "text":"early February 2026."
 },
@@ -6154,6 +6142,22 @@
 "was":"Jul 2027",
 "now":"Feb 2027",
 "seen":"2026-12-01",
+"text":"February 2027."
+},
+{
+"src":"MC1182696",
+"key":"early#0",
+"was":"early Dec 2026",
+"now":"early Feb 2026",
+"seen":"2026-12-02",
+"text":"early February 2026."
+},
+{
+"src":"MC1182696",
+"key":"#0",
+"was":"Jul 2027",
+"now":"Feb 2027",
+"seen":"2026-12-02",
 "text":"February 2027."
 },
 {
@@ -7603,6 +7607,60 @@
 ],
 "log":[
 {
+"date":"2026-12-02",
+"id":"MC1574655",
+"what":"Act-by date",
+"before":"2027-02-15",
+"after":"",
+"title":"Purview lets admins trim retained OneDrive and SharePoint file versions while retention policies are in effect; preview from early December 2026, GA mid-January to mid-February 2027",
+"link":"https://mc.merill.net/message/MC1574655"
+},
+{
+"date":"2026-12-02",
+"id":"MC1574655",
+"what":"Message Center end date",
+"before":"2027-04-01",
+"after":"2027-05-17",
+"title":"Purview lets admins trim retained OneDrive and SharePoint file versions while retention policies are in effect; preview from early December 2026, GA mid-January to mid-February 2027",
+"link":"https://mc.merill.net/message/MC1574655"
+},
+{
+"date":"2026-12-02",
+"id":"MC1574655",
+"what":"Microsoft edited the post text",
+"before":"",
+"after":"see the post",
+"title":"Purview lets admins trim retained OneDrive and SharePoint file versions while retention policies are in effect; preview from early December 2026, GA mid-January to mid-February 2027",
+"link":"https://mc.merill.net/message/MC1574655"
+},
+{
+"date":"2026-12-02",
+"id":"MC1574655",
+"what":"Date moved",
+"before":"early Dec 2026",
+"after":"early Jan 2026",
+"title":"Purview lets admins trim retained OneDrive and SharePoint file versions while retention policies are in effect; preview from early December 2026, GA mid-January to mid-February 2027",
+"link":"https://mc.merill.net/message/MC1574655"
+},
+{
+"date":"2026-12-02",
+"id":"MC1574655",
+"what":"Date moved",
+"before":"mid Jan 2027",
+"after":"mid Feb 2027",
+"title":"Purview lets admins trim retained OneDrive and SharePoint file versions while retention policies are in effect; preview from early December 2026, GA mid-January to mid-February 2027",
+"link":"https://mc.merill.net/message/MC1574655"
+},
+{
+"date":"2026-12-02",
+"id":"MC1574655",
+"what":"Date moved",
+"before":"mid Feb 2027",
+"after":"mid Mar 2027",
+"title":"Purview lets admins trim retained OneDrive and SharePoint file versions while retention policies are in effect; preview from early December 2026, GA mid-January to mid-February 2027",
+"link":"https://mc.merill.net/message/MC1574655"
+},
+{
 "date":"2026-12-01",
 "id":"MC1574655",
 "what":"Entered the brief (Message Center)",
@@ -7622,28 +7680,53 @@
 }
 ],
 "milestones":{
+"MC1574655|we will begin rolling out early and expect to complete by mi#0":{
+"date":"2026-01-05",
+"label":"early Jan 2026",
+"text":"We will begin rolling out early January 2026 and expect to complete by mid-February 2027."
+},
 "MC1574655|posted":{
 "date":"2026-12-01",
 "label":"1 Dec 2026",
 "text":"Posted: Microsoft Purview | Data Lifecycle Management - Support version trimming for retained data in OneDrive and SharePoint"
 },
-"MC1574655|we will begin rolling out early and expect to complete by mi#0":{
-"date":"2026-12-05",
-"label":"early Dec 2026",
-"text":"We will begin rolling out early December 2026 and expect to complete by mid-January 2027."
-},
 "MC1574655|we will begin rolling out early and expect to complete by mi#1":{
-"date":"2027-01-15",
-"label":"mid Jan 2027",
-"text":"We will begin rolling out early December 2026 and expect to complete by mid-January 2027."
-},
-"MC1574655|we will begin rolling out mid and expect to complete by mid#1":{
 "date":"2027-02-15",
 "label":"mid Feb 2027",
-"text":"We will begin rolling out mid January 2027 and expect to complete by mid February 2027."
+"text":"We will begin rolling out early January 2026 and expect to complete by mid-February 2027."
+},
+"MC1574655|we will begin rolling out mid and expect to complete by mid#1":{
+"date":"2027-03-15",
+"label":"mid Mar 2027",
+"text":"We will begin rolling out mid-February 2027 and expect to complete by mid-March 2027."
 }
 },
-"moves":[],
+"moves":[
+{
+"src":"MC1574655",
+"key":"we will begin rolling out early and expect to complete by mi#0",
+"was":"early Dec 2026",
+"now":"early Jan 2026",
+"seen":"2026-12-02",
+"text":"We will begin rolling out early January 2026 and expect to complete by mid-February 2027."
+},
+{
+"src":"MC1574655",
+"key":"we will begin rolling out early and expect to complete by mi#1",
+"was":"mid Jan 2027",
+"now":"mid Feb 2027",
+"seen":"2026-12-02",
+"text":"We will begin rolling out early January 2026 and expect to complete by mid-February 2027."
+},
+{
+"src":"MC1574655",
+"key":"we will begin rolling out mid and expect to complete by mid#1",
+"was":"mid Feb 2027",
+"now":"mid Mar 2027",
+"seen":"2026-12-02",
+"text":"We will begin rolling out mid-February 2027 and expect to complete by mid-March 2027."
+}
+],
 "materials":{
 "https://mc.merill.net/message/MC1574655":{
 "title":"Microsoft Purview | Data Lifecycle Management - Support version trimming for retained data in OneDrive and SharePoint",
@@ -7656,7 +7739,7 @@
 "found":"2026-12-01"
 }
 },
-"final":"2027-02-15",
+"final":"2027-03-15",
 "type":"Rollout",
 "tech":"Purview",
 "posts":[
@@ -7689,20 +7772,30 @@
 "label":"2 Dec 2026",
 "text":"Posted: Microsoft eCDN: Update legacy Silent Test runners to use runner keys"
 },
+"MC1575961|general availability worldwide gcc gcc high dod rollout will#0":{
+"date":"2026-12-05",
+"label":"early Dec 2026",
+"text":"Rollout will begin in early December 2026 and is expected to complete by mid-December 2026."
+},
 "MC1575961|microsoft s act by date is enforcement begins after a monito#2":{
 "date":"2026-12-07",
 "label":"7 Dec 2026",
 "text":"Enforcement begins 18 January 2027, after a monitoring period from 7 December 2026"
+},
+"MC1575961|general availability worldwide gcc gcc high dod rollout will#1":{
+"date":"2026-12-15",
+"label":"mid Dec 2026",
+"text":"Rollout will begin in early December 2026 and is expected to complete by mid-December 2026."
 },
 "MC1575961|deadline":{
 "date":"2027-01-17",
 "label":"17 Jan 2027",
 "text":"Microsoft's act-by date is 17 January 2027; enforcement begins 18 January 2027, after a monitoring period from 7 December 2026"
 },
-"MC1575961|microsoft s act by date is enforcement begins after a monito#1":{
+"MC1575961|beginning legacy silent test runners without a valid tenant #0":{
 "date":"2027-01-18",
 "label":"18 Jan 2027",
-"text":"Enforcement begins 18 January 2027, after a monitoring period from 7 December 2026"
+"text":"Beginning January 18, 2027 , legacy Silent Test runners without a valid tenant-specifi…"
 }
 },
 "moves":[],
@@ -10005,22 +10098,6 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-11-30",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#1",
-"was":"late Jun 2026",
-"now":"late Mar 2026",
-"seen":"2026-11-30",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#0",
-"was":"early May 2026",
-"now":"early Mar 2026",
 "seen":"2026-12-01",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
@@ -10062,6 +10139,22 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "seen":"2026-12-01",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#0",
+"was":"early May 2026",
+"now":"early Mar 2026",
+"seen":"2026-12-02",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#1",
+"was":"late Jun 2026",
+"now":"late Mar 2026",
+"seen":"2026-12-02",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -22669,6 +22762,90 @@
 "title":"Guest passkey guidance separates internal eligibility from external-user limits — 2 December 2026",
 "source":"Daily Entra News",
 "link":"https://daily.entra.news/day/2026-12-02/"
+},
+{
+"day":"2026-12-02",
+"cid":"c-mc1575964",
+"type":"milestone",
+"name":"Welcome email option will be removed from Copilot license assignment",
+"src":"MC1575964",
+"now":"early Jan 2027",
+"text":"Rollout will begin in early January 2027 and is expected to complete by early January 2027."
+},
+{
+"day":"2026-12-02",
+"cid":"c-mc1575960",
+"type":"milestone",
+"name":"We’re retiring the legacy Connector Analytics experience in the Search",
+"src":"MC1575960",
+"now":"late Dec 2026",
+"text":"We will begin rolling out on late December 2026 and expect to complete by late December 2026."
+},
+{
+"day":"2026-12-02",
+"cid":"c-mc1481315",
+"type":"milestone",
+"name":"DSPM-Copilot Readiness and Data Explorer",
+"src":"MC1481315",
+"now":"Mar 2027",
+"text":"Retirement is expected to complete by end of January 2027 (previously March 2027)."
+},
+{
+"day":"2026-12-02",
+"cid":"c-item-mc1574655",
+"type":"moved",
+"name":"Microsoft Purview | Data Lifecycle Management - Support version trimming for retained data in OneDrive and SharePoint",
+"src":"MC1574655",
+"was":"early Dec 2026",
+"now":"early Jan 2026",
+"text":"We will begin rolling out early January 2026 and expect to complete by mid-February 2027."
+},
+{
+"day":"2026-12-02",
+"cid":"c-item-mc1574655",
+"type":"moved",
+"name":"Microsoft Purview | Data Lifecycle Management - Support version trimming for retained data in OneDrive and SharePoint",
+"src":"MC1574655",
+"was":"mid Jan 2027",
+"now":"mid Feb 2027",
+"text":"We will begin rolling out early January 2026 and expect to complete by mid-February 2027."
+},
+{
+"day":"2026-12-02",
+"cid":"c-item-mc1574655",
+"type":"moved",
+"name":"Microsoft Purview | Data Lifecycle Management - Support version trimming for retained data in OneDrive and SharePoint",
+"src":"MC1574655",
+"was":"mid Feb 2027",
+"now":"mid Mar 2027",
+"text":"We will begin rolling out mid-February 2027 and expect to complete by mid-March 2027."
+},
+{
+"day":"2026-12-02",
+"cid":"c-item-mc1575961",
+"type":"milestone",
+"name":"Update legacy Silent Test runners to use runner keys",
+"src":"MC1575961",
+"now":"early Dec 2026",
+"text":"Rollout will begin in early December 2026 and is expected to complete by mid-December 2026."
+},
+{
+"day":"2026-12-02",
+"cid":"c-item-mc1575961",
+"type":"milestone",
+"name":"Update legacy Silent Test runners to use runner keys",
+"src":"MC1575961",
+"now":"mid Dec 2026",
+"text":"Rollout will begin in early December 2026 and is expected to complete by mid-December 2026."
+},
+{
+"day":"2026-12-02",
+"cid":"c-item-mc1575961",
+"type":"milestone",
+"name":"Update legacy Silent Test runners to use runner keys",
+"src":"MC1575961",
+"now":"18 Jan 2027",
+"text":"Beginning January 18, 2027 , legacy Silent Test runners without a valid tenant-specifi…"
 }
 ],
 "archive":{

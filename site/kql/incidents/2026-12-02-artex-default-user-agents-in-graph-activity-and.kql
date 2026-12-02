@@ -1,0 +1,24 @@
+// title: ARTEX default user agents in Graph activity and IIS logs (Microsoft Sentinel)
+// date: 2026-12-02
+// product: Entra
+// tables: MicrosoftGraphActivityLogs
+// purpose: Threat Research: Storm-0940 and the ARTEX AI framework: Microsoft ties the ConnectWise Cloud Backup compromise to a China-aligned actor
+// source: https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Storm-0940 / ARTEX: default ARTEX user agents named by Microsoft on 25 Nov 2026 (artex-enrich/*, norma/*)
+// Microsoft Sentinel; diagnostic category MicrosoftGraphActivityLogs (Entra ID P1/P2) and the IIS log (W3CIISLog) collection from web servers
+let lookback = 30d;
+let artexUA = dynamic(["artex-enrich/", "norma/"]);
+union isfuzzy=true
+  (MicrosoftGraphActivityLogs
+   | where TimeGenerated > ago(lookback)
+   | where UserAgent has_any (artexUA)
+   | project TimeGenerated, Source = "Graph", ClientIP = IPAddress, UserAgent, AppId, Target = RequestUri, Status = tostring(ResponseStatusCode)),
+  (W3CIISLog
+   | where TimeGenerated > ago(lookback)
+   | where csUserAgent has_any (artexUA)
+   | project TimeGenerated, Source = "IIS", ClientIP = cIP, UserAgent = csUserAgent, AppId = "", Target = csUriStem, Status = tostring(scStatus))
+| summarize Requests = count(), FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated), Targets = make_set(Target, 20) by Source, ClientIP, UserAgent, AppId
+| order by Requests desc

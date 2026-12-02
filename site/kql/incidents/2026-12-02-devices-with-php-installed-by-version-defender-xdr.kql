@@ -1,0 +1,15 @@
+// title: Devices with PHP installed, by version (Defender XDR advanced hunting)
+// date: 2026-12-02
+// product: Defender for Endpoint
+// tables: DeviceTvmSoftwareInventory
+// purpose: Threat Research: PHP2Shell: two critical PHP remote code execution flaws (CVE-2026-109618, CVE-2026-109619)
+// source: https://helpnetsecurity.com/2026/10/21/php2shell-php-vulnerabilities-patched-cve-2026-109618-cve-2026-109619
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// PHP2Shell (CVE-2026-109618, CVE-2026-109619): find PHP installations to patch
+// Defender XDR advanced hunting; Defender Vulnerability Management software inventory (Defender for Endpoint P2)
+DeviceTvmSoftwareInventory
+| where SoftwareName has "php"
+| summarize Devices = dcount(DeviceId), DeviceNames = make_set(DeviceName, 50) by SoftwareVendor, SoftwareName, SoftwareVersion
+| order by Devices desc

@@ -1,0 +1,20 @@
+// title: Service principal sign-ins and ARM requests from the published IPs (Microsoft Sentinel)
+// date: 2026-12-02
+// product: Entra
+// tables: AADServicePrincipalSignInLogs, AzureActivity
+// purpose: Threat Research: Storm-3168 (JADEPUFFER): agentic destructive attack in Azure through compromised service principals
+// source: https://www.microsoft.com/en-us/security/blog/2026/09/25/storm-3168-agentic-driven-cloud-attacks-using-compromised-service-principals/
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Storm-3168 (JADEPUFFER): service principal sign-ins and Azure operations from the IPs Microsoft published
+// Microsoft Sentinel; diagnostic category ServicePrincipalSignInLogs (AADServicePrincipalSignInLogs) and the Azure Activity log
+let badIPs = dynamic(["45.131.66.106", "34.153.223.102", "64.20.53.230"]);
+union isfuzzy=true
+  (AADServicePrincipalSignInLogs
+   | where TimeGenerated > ago(90d) and IPAddress in (badIPs)
+   | project TimeGenerated, Source = "SP sign-in", IP = IPAddress, Who = ServicePrincipalName, Id = AppId, What = ResourceDisplayName, Result = ResultType),
+  (AzureActivity
+   | where TimeGenerated > ago(90d) and CallerIpAddress in (badIPs)
+   | project TimeGenerated, Source = "ARM", IP = CallerIpAddress, Who = Caller, Id = "", What = OperationNameValue, Result = ActivityStatusValue)
+| order by TimeGenerated desc

@@ -1,0 +1,27 @@
+// title: Detection 3: PPLhost - Process Open or Terminate Action Targeting EDR Processes from Unexpected Parent
+// date: 2026-12-02
+// product: Defender for Endpoint
+// tables: DeviceEvents
+// purpose: From the article: Detection Engineering Brief - Wednesday, December 2, 2026
+// source: https://devsecopsdadattack.com/2026-12-02-detection-engineering-brief-wednesday-december-2-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let EDRProcesses = dynamic([
+    "MsMpEng.exe", "SenseCnfg.exe", "SenseIR.exe", "SenseNdr.exe",
+    "CSFalconService.exe", "CSFalconContainer.exe",
+    "cb.exe", "CylanceSvc.exe", "xagt.exe", "bdservicehost.exe",
+    "savservice.exe", "SophosHealth.exe"
+]);
+let SystemProcesses = dynamic([
+    "services.exe", "wininit.exe", "smss.exe", "lsass.exe",
+    "svchost.exe", "csrss.exe"
+]);
+DeviceEvents
+| where ActionType in ("OpenProcess", "ProcessTerminated", "TerminateProcess")
+| where FileName in~(EDRProcesses)
+| where InitiatingProcessFileName !in~(EDRProcesses)
+| where InitiatingProcessFileName !in~(SystemProcesses)
+| where AccountName !in ("SYSTEM", "LOCAL SERVICE", "NETWORK SERVICE") or InitiatingProcessFileName !in~(SystemProcesses)
+| project Timestamp, DeviceId, DeviceName, ActionType, TargetProcess = FileName, InitiatingProcess = InitiatingProcessFileName, InitiatingProcessId, InitiatingProcessSHA256, AccountName, ProcessId
+| order by Timestamp desc

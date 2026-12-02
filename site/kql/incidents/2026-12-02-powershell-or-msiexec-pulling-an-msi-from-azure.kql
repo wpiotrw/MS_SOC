@@ -1,0 +1,22 @@
+// title: PowerShell or msiexec pulling an MSI from Azure Blob Storage after a remote-support session (Defender XDR advanced hunting)
+// date: 2026-12-02
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: Threat Research: Fake IT support over Teams external chat: mail bombing, throwaway onmicrosoft.com tenants and RMM tools lead to GoGRPC, Python implants and Chaos ransomware
+// source: https://arcticwolf.com/resources/blog/threat-actors-abuse-microsoft-teams-external-chat-for-initial-access/
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// STAC4749 fake IT support over Teams external chat: user-run PowerShell that fetches an MSI from Azure Blob Storage
+// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (DeviceProcessEvents)
+let remote = DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("QuickAssist.exe", "AnyDesk.exe", "ScreenConnect.ClientService.exe", "TeamViewer.exe")
+| summarize RemoteStart = min(Timestamp) by DeviceId;
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("powershell.exe", "pwsh.exe", "msiexec.exe")
+| where ProcessCommandLine has "blob.core.windows.net" and ProcessCommandLine has ".msi"
+| join kind=inner remote on DeviceId
+| where Timestamp between (RemoteStart .. (RemoteStart + 4h))
+| project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName, RemoteStart
