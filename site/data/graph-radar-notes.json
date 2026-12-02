@@ -124,13 +124,13 @@
   },
   "appManagementApplicationConfiguration|federatedIdentityCredentials": {
    "title": "App management policy: rules for federated identity credentials",
-   "what": "A new restriction in the tenant's app management policy (applicationRestrictions). The name says the policy can now govern federated identity credentials (workload identity federation, for example GitHub Actions or Kubernetes) on app registrations. Nothing published yet. Rechecked on 16 November 2026: Microsoft Learn still names no such restriction (the search returns only the federatedIdentityCredential object and its PowerShell cmdlets), so the meaning stays inferred from the name.",
+   "what": "A new restriction in the tenant's app management policy (applicationRestrictions). The name says the policy can now govern federated identity credentials (workload identity federation, for example GitHub Actions or Kubernetes) on app registrations. Nothing published yet. Rechecked on 16 November and 2 December 2026: Microsoft Learn still names no such restriction (the search returns only the federatedIdentityCredential object and its PowerShell cmdlets), so the meaning stays inferred from the name.",
    "uses": [
     "When documented: allow federated credentials only from issuers you trust (your GitHub organization, your clusters)",
     "Inventory today: list apps with federated credentials and their issuers - the restriction will act on them"
    ],
    "basis": "name",
-   "checked": "2026-11-16",
+   "checked": "2026-12-02",
    "articles": [
     {
      "title": "terraform-provider-microsoft365 - scripts/powershell/applications/config/policy-comprehensive.json",
@@ -145,18 +145,19 @@
    ],
    "by": "morning routine",
    "searched": [
-    "appManagementApplicationConfiguration federatedIdentityCredentials trustedSubjectNameAndIssuers app management policy (Microsoft Learn MCP search)"
+    "appManagementApplicationConfiguration federatedIdentityCredentials trustedSubjectNameAndIssuers app management policy (Microsoft Learn MCP search)",
+    "\"trustedSubjectNameAndIssuers\" OR \"federatedIdentityCredentials\" applicationRestrictions app management policy (WebSearch, 2 Dec 2026: only the 2023 trusted CA post, the federated credential considerations page and the tenantAppManagementPolicy reference)"
    ]
   },
   "appManagementApplicationConfiguration|trustedSubjectNameAndIssuers": {
    "title": "App management policy: trusted certificate subjects and issuers",
-   "what": "A new restriction in the app management policy. The name says certificates on app registrations could be limited to trusted subject names and issuers - a step beyond the 'trusted certificate authorities' restriction Microsoft introduced in 2023. Nothing published for this property. Rechecked on 16 November 2026: Microsoft Learn still names no such restriction (the search returns only the federatedIdentityCredential object and its PowerShell cmdlets), so the meaning stays inferred from the name.",
+   "what": "A new restriction in the app management policy. The name says certificates on app registrations could be limited to trusted subject names and issuers - a step beyond the 'trusted certificate authorities' restriction Microsoft introduced in 2023. Nothing published for this property. Rechecked on 16 November and 2 December 2026: Microsoft Learn still names no such restriction (the search returns only the federatedIdentityCredential object and its PowerShell cmdlets), so the meaning stays inferred from the name.",
    "uses": [
     "When documented: accept app certificates only from your own CA and with expected subject names",
     "Inventory today: which apps use certificates, from which issuers"
    ],
    "basis": "name",
-   "checked": "2026-11-16",
+   "checked": "2026-12-02",
    "articles": [
     {
      "title": "Introducing Trusted Certificate Authorities (public preview) in App management policy",
@@ -211,7 +212,8 @@
    ],
    "by": "morning routine",
    "searched": [
-    "appManagementApplicationConfiguration federatedIdentityCredentials trustedSubjectNameAndIssuers app management policy (Microsoft Learn MCP search)"
+    "appManagementApplicationConfiguration federatedIdentityCredentials trustedSubjectNameAndIssuers app management policy (Microsoft Learn MCP search)",
+    "\"trustedSubjectNameAndIssuers\" OR \"federatedIdentityCredentials\" applicationRestrictions app management policy (WebSearch, 2 Dec 2026: only the 2023 trusted CA post, the federated credential considerations page and the tenantAppManagementPolicy reference)"
    ]
   },
   "appManagementServicePrincipalConfiguration|credentials": {
@@ -354,6 +356,54 @@
      "key": "mdca-stepup",
      "kind": "microsoft-article",
      "says": "Shows Defender for Cloud Apps re-evaluating Conditional Access when a user performs a sensitive action in a session; it does not name blockSensitiveActions."
+    }
+   ]
+  },
+  "conditionalAccessUsers|userFilter": {
+   "title": "Conditional Access: a filter on the users a policy targets",
+   "what": "A new property under conditions.users of a Conditional Access policy; all 21 policies in our tenant return it as null. The name suggests a rule-based filter for users, like the documented filter for devices (conditions.devices.deviceFilter) and filter for applications (applicationFilter, which matches custom security attributes on service principals). Microsoft Learn does not list userFilter on conditionalAccessUsers (beta reference checked 2 December 2026), and no community source names it, so the meaning is inferred from the name. Microsoft's page on agent users says Conditional Access can apply policies to agents using custom security attributes, which may be what this filter serves.",
+   "uses": [
+    "Inventory today: list which users and agent users carry custom security attributes you could filter on",
+    "When documented: target or exclude users by attribute (for example an 'exempt' tag on break-glass accounts) instead of maintaining exclusion groups",
+    "Watch our policies: a non-null userFilter would mean someone set it through Graph before the portal shows it"
+   ],
+   "basis": "name",
+   "checked": "2026-12-02",
+   "by": "morning routine",
+   "searched": [
+    "Conditional Access \"userFilter\" conditions users Graph (WebSearch)",
+    "Conditional Access filter for users custom security attributes userFilter (Microsoft Learn MCP search)"
+   ],
+   "articles": [
+    {
+     "title": "conditionalAccessUsers resource type (beta)",
+     "url": "https://learn.microsoft.com/en-us/graph/api/resources/conditionalaccessusers?view=graph-rest-beta",
+     "by": "Microsoft Learn",
+     "date": "2026-12-02",
+     "rel": "doc",
+     "key": "causers",
+     "says": "The beta reference lists includeUsers, excludeUsers, includeGroups, excludeGroups, includeRoles, excludeRoles and the guests-or-external-users properties; it does not list userFilter.",
+     "kind": "graph-reference"
+    },
+    {
+     "title": "Conditional Access: Filter for applications",
+     "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-filter-for-applications",
+     "by": "Microsoft Learn",
+     "date": "2026-12-02",
+     "rel": "feature",
+     "key": "appfilter",
+     "says": "Describes the existing filter for applications: service principals are tagged with custom security attributes (string type only) and the policy matches them with a rule, evaluated at token issuance; it does not mention a filter for users.",
+     "kind": "microsoft-article"
+    },
+    {
+     "title": "Secure agents that act as users with Conditional Access",
+     "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-agent-user",
+     "by": "Microsoft Learn",
+     "date": "2026-12-02",
+     "rel": "feature",
+     "key": "agentusers",
+     "says": "Says administrators can target all or selected agent users and apply policies using custom security attributes; it does not name the userFilter property.",
+     "kind": "microsoft-article"
     }
    ]
   }
