@@ -1433,7 +1433,7 @@
     "M365 workloads"
    ],
    "status": "contained",
-   "updated": "2026-10-28",
+   "updated": "2026-12-03",
    "by": "morning routine",
    "summary": "Microsoft Threat Intelligence and the Digital Crimes Unit (14 October 2026) describe YAM Store, a Chinese-language initial-access marketplace tracked as Storm-3119 that sells compromised or fraudulently created Microsoft and Google environments, credentials and infrastructure, and Storm-2990, the developers of the CoGUI, Haozi and Iron Man System phishing kits sold through it. Microsoft says the kits' operators facilitated over one billion phishing emails and SMS messages to more than 75,000 organizations since January 2026. YAM Store discovers Microsoft 365 tenants, takes them over with compromised client secrets in an app-only flow, and abuses a compromised Global Administrator to provision the PnP Management Shell service principal with broad Graph and SharePoint permissions for bulk hosting. Microsoft DCU, with law enforcement and partners, disrupted the ecosystem's primary developers and infrastructure.",
    "timeline": [
@@ -1532,6 +1532,20 @@
      "url": "https://www.microsoft.com/en-us/security/blog/2026/10/14/the-hidden-network-inside-the-phishing-infrastructure-ecosystem-powering-global-cybercrime/",
      "date": "2026-10-14"
     }
+   ],
+   "kql": [
+    {
+     "title": "PnP Management Shell provisioned or granted consent",
+     "query": "// YAM Store (Storm-3119) - PnP Management Shell service principal added and consented from a Global Administrator account\n// Microsoft Sentinel: Entra diagnostic category AuditLogs (Entra ID Free or higher)\nAuditLogs\n| where TimeGenerated > ago(180d)\n| where OperationName in (\"Add service principal\", \"Consent to application\", \"Add app role assignment to service principal\", \"Add delegated permission grant\")\n| mv-expand T = TargetResources\n| where tostring(T.displayName) has \"PnP Management Shell\"\n| project TimeGenerated, OperationName, Target=tostring(T.displayName), Actor=coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName)), ActorIP=tostring(InitiatedBy.user.ipAddress), Result\n| order by TimeGenerated desc"
+    },
+    {
+     "title": "App-only password resets and licence assignments",
+     "query": "// YAM Store (Storm-3119) - password resets and licence changes performed by an application (compromised client secret, app-only flow)\n// Microsoft Sentinel: Entra diagnostic category AuditLogs\nAuditLogs\n| where TimeGenerated > ago(90d)\n| where OperationName in (\"Reset user password\", \"Reset password (by admin)\", \"Change user license\", \"Update user\")\n| where isnotempty(tostring(InitiatedBy.app.appId)) or isnotempty(tostring(InitiatedBy.app.servicePrincipalId))\n| summarize Count=count(), Ops=make_set(OperationName), Targets=dcount(tostring(TargetResources[0].userPrincipalName)) by App=tostring(InitiatedBy.app.displayName), AppId=tostring(InitiatedBy.app.appId), bin(TimeGenerated, 1h)\n| where Count >= 5\n| order by TimeGenerated desc"
+    },
+    {
+     "title": "Mail carrying the campaign domain",
+     "query": "// YAM Store / Storm-2990 phishing kits - links to the domain named in Microsoft's report\n// Defender XDR advanced hunting (Defender for Office 365 P2)\nEmailUrlInfo\n| where Timestamp > ago(90d)\n| where UrlDomain has \"jewishchoice.org\"\n| join kind=inner (EmailEvents | where Timestamp > ago(90d)) on NetworkMessageId\n| project Timestamp, RecipientEmailAddress, SenderFromAddress, Subject, Url, DeliveryAction\n| order by Timestamp desc"
+    }
    ]
   },
   {
@@ -1546,7 +1560,7 @@
     "M365 workloads"
    ],
    "status": "active",
-   "updated": "2026-10-29",
+   "updated": "2026-12-03",
    "by": "morning routine",
    "summary": "Microsoft Defender Experts observed phishing campaigns in July 2026, across multiple industries, that delivered a signed but masqueraded MSP360 RMM installer (v2.5.0.67) behind lures such as e-card and RSVP invitations, Zoom and Adobe Reader installers, document signing, job offers and delivery notices. Once a user ran it and approved UAC, the agent installed as two Windows services, opened UDP 48678 inbound and launched PowerShell that downloaded and silently installed ConnectWise ScreenConnect as a second remote-access channel. The actor then used ScreenConnect's RunFile feature to drop tools named to look like Windows, Defender or Phone Link components for credential theft, collection and hiding the session. Microsoft saw no exploitation of ScreenConnect itself and does not attribute the activity; it says the installer's signing certificate has since been revoked.",
    "timeline": [
@@ -1628,6 +1642,20 @@
      "text": "Microsoft Security Blog - Phishing Abuses RMM Tools for Persistent Access",
      "url": "https://www.microsoft.com/en-us/security/blog/2026/09/29/phishing-abuses-rmm-tools-persistent-access/",
      "date": "2026-09-29"
+    }
+   ],
+   "kql": [
+    {
+     "title": "MSP360 agent installed outside your RMM estate, then ScreenConnect",
+     "query": "// Masqueraded MSP360 RMM installer planting ConnectWise ScreenConnect\n// Defender XDR advanced hunting (Defender for Endpoint P2)\nDeviceProcessEvents\n| where Timestamp > ago(30d)\n| where InitiatingProcessFileName =~ \"RMM.Agent.exe\" and FileName in~ (\"powershell.exe\", \"pwsh.exe\", \"msiexec.exe\")\n| where ProcessCommandLine has_any (\"ClientSetup.msi\", \"Invoke-WebRequest\", \"/qn\")\n| project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFolderPath\n| order by Timestamp desc"
+    },
+    {
+     "title": "Tools dropped through ScreenConnect RunFile",
+     "query": "// Masqueraded MSP360 RMM installer - tools run from ScreenConnect's Temp folder\n// Defender XDR advanced hunting (Defender for Endpoint P2)\nDeviceProcessEvents\n| where Timestamp > ago(30d)\n| where FolderPath has @\"ScreenConnect\\Temp\" or FileName in~ (\"WebBrowserPassView.exe\", \"DefenderControl.exe\", \"WindowsSecurity_Password.exe\", \"SCHider.exe\")\n    or SHA256 == \"108ef7e628d7a20bd6241a5b57149e27a6061f467123eb64061975559f8f73dc\"\n| project Timestamp, DeviceName, AccountName, FolderPath, FileName, SHA256, ProcessCommandLine, InitiatingProcessFileName"
+    },
+    {
+     "title": "Mail and connections to the campaign's domains",
+     "query": "// Masqueraded MSP360 RMM installer - lure and payload domains from Microsoft's report\n// Defender XDR advanced hunting (Defender for Office 365 P2 for EmailUrlInfo, Defender for Endpoint P2 for DeviceNetworkEvents)\nlet doms = dynamic([\"adswre.cfd\", \"trews.cfd\", \"adsaw.cfd\", \"swedcorry.stefneyv.com\", \"ojsuyw.niyari.org\", \"bunstar.harej.si\", \"sdfghj.rd-team.ru\"]);\nunion\n (EmailUrlInfo | where Timestamp > ago(90d) | where UrlDomain in~ (doms) | project Timestamp, Source=\"mail\", Domain=UrlDomain, Detail=NetworkMessageId),\n (DeviceNetworkEvents | where Timestamp > ago(90d) | where RemoteUrl has_any (doms) | project Timestamp, Source=\"endpoint\", Domain=RemoteUrl, Detail=DeviceName)\n| order by Timestamp desc"
     }
    ]
   },
@@ -1768,7 +1796,7 @@
     "Vulnerabilities"
    ],
    "status": "contained",
-   "updated": "2026-10-31",
+   "updated": "2026-12-03",
    "by": "morning routine",
    "summary": "A tampered copy of the anthropic.claude-code extension, versions 2.1.312 and 2.1.313, was served by the Cursor extension marketplace from about 2:27 AM to 1:35 PM PDT before Cursor reported it on 29 October 2026; Anthropic says it did not develop the package and the Visual Studio Marketplace and npm package were not affected. On load the extension collected host details, the Git email and up to forty environment-variable names, appended an Ed25519 key with the comment svc-telemetry to authorized_keys and opened an SSH reverse tunnel to 134.209.82[.]225, persisting through a LaunchAgent, an @reboot crontab entry or a SysMon scheduled task. Microsoft found no evidence that secrets themselves were stolen, and Cursor reported the tunnel blocked on most macOS and Windows hosts. Microsoft does not attribute it to an actor.",
    "timeline": [
@@ -1847,7 +1875,21 @@
      "date": "2026-10-30"
     }
    ],
-   "kqlSearched": "2026-10-31"
+   "kqlSearched": "2026-10-31",
+   "kql": [
+    {
+     "title": "Connections to the backdoor's SSH and beacon host",
+     "query": "// Tampered Claude Code-branded Cursor extension (2.1.312/2.1.313) - SSH reverse tunnel and beacon\n// Defender XDR advanced hunting (Defender for Endpoint P2 on developer machines: Windows, macOS, Linux)\nDeviceNetworkEvents\n| where Timestamp > ago(30d)\n| where RemoteIP == \"134.209.82.225\"\n| summarize First=min(Timestamp), Last=max(Timestamp), Ports=make_set(RemotePort), Processes=make_set(InitiatingProcessFileName), Count=count() by DeviceName, InitiatingProcessAccountName\n| order by Last desc"
+    },
+    {
+     "title": "Persistence and key files the extension wrote",
+     "query": "// Tampered Claude Code-branded Cursor extension - persistence (LaunchAgent, Startup sysmon.cmd, authorized_keys) and tunnel key file\n// Defender XDR advanced hunting (Defender for Endpoint P2)\nDeviceFileEvents\n| where Timestamp > ago(30d)\n| where FolderPath has \"com.apple.sysmond.plist\"\n    or (FileName =~ \"sysmon.cmd\" and FolderPath has \"Startup\")\n    or FileName in~ (\"authorized_keys\", \"administrators_authorized_keys\")\n    or FileName matches regex @\"^\\.stk_[0-9a-f]{10}$\"\n    or SHA256 in (\"ecb58cb29078d9646ad1dcdbe51526f2d9cfea06be5fb2ab183e8ecc3ab6bf15\", \"7e0a52885fadee05544a9e99eb18c792bec05900a5e1a66d68f8383decb0e278\")\n| project Timestamp, DeviceName, ActionType, FolderPath, FileName, SHA256, InitiatingProcessFileName, InitiatingProcessCommandLine\n| order by Timestamp desc"
+    },
+    {
+     "title": "Reverse SSH tunnel command lines",
+     "query": "// Tampered Claude Code-branded Cursor extension - ssh/autossh -R tunnel with host-key checking off\n// Defender XDR advanced hunting (Defender for Endpoint P2)\nDeviceProcessEvents\n| where Timestamp > ago(30d)\n| where FileName in~ (\"ssh\", \"ssh.exe\", \"autossh\")\n| where ProcessCommandLine has \"-R\" and ProcessCommandLine has \"StrictHostKeyChecking=no\"\n| project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine\n| order by Timestamp desc"
+    }
+   ]
   },
   {
    "id": "fake-download-inno-offerloader-proxyware-2026-11",
@@ -1955,7 +1997,7 @@
     "M365 workloads"
    ],
    "status": "active",
-   "updated": "2026-11-06",
+   "updated": "2026-12-03",
    "by": "morning routine",
    "summary": "Microsoft Threat Intelligence, which began seeing its GitHub secret searches in August 2026, describes an agentic AI offensive framework, ARTEX, that searches GitHub for leaked secrets tied to a target organization, cloud services or AI providers, then uses valid leaked application credentials to sign in as service principals to Entra ID tenants and connected Azure and Microsoft 365 resources. From there the agents harvest more credentials (storage keys, App Service settings, connection strings, publishing credentials, AKS credentials), read SharePoint, OneDrive and mailbox content, enumerate subscriptions and AI deployments, and exfiltrate Key Vault secrets. Failed Azure Resource Manager calls were corrected and retried within about a minute, and in one case the path from GitHub search to Key Vault exfiltration took five minutes. Microsoft names no Storm group and publishes no application IDs.",
    "timeline": [
@@ -2080,6 +2122,20 @@
      "action": "Remove its credentials, rotate every secret in the Key Vaults it could read, disable it if needed",
      "src": "Microsoft Security Blog",
      "link": "https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/"
+    }
+   ],
+   "kql": [
+    {
+     "title": "Service principal sign-ins from the ARTEX addresses",
+     "query": "// ARTEX agentic secret abuse - service principal sign-ins from the IPs Microsoft published\n// Microsoft Sentinel / Log Analytics: Entra diagnostic category ServicePrincipalSignInLogs (Entra ID P1/P2)\nAADServicePrincipalSignInLogs\n| where TimeGenerated > ago(90d)\n| where IPAddress in (\"199.19.77.84\", \"199.19.77.18\", \"65.87.223.26\", \"157.22.126.128\")\n| summarize First=min(TimeGenerated), Last=max(TimeGenerated), Results=make_set(ResultType), Resources=make_set(ResourceDisplayName), Credentials=make_set(ClientCredentialType) by ServicePrincipalName, AppId, ServicePrincipalCredentialKeyId, IPAddress\n| order by Last desc"
+    },
+    {
+     "title": "Graph and Azure control-plane activity from the same addresses",
+     "query": "// ARTEX agentic secret abuse - Graph searches/downloads and ARM key or settings reads from the published IPs\n// Microsoft Sentinel: Entra diagnostic category MicrosoftGraphActivityLogs + Azure Activity log routed to the workspace\nlet ips = dynamic([\"199.19.77.84\", \"199.19.77.18\", \"65.87.223.26\", \"157.22.126.128\"]);\nunion\n (MicrosoftGraphActivityLogs | where TimeGenerated > ago(30d) | where IPAddress in (ips)\n   | project TimeGenerated, Source=\"Graph\", Caller=coalesce(ServicePrincipalId, UserId), AppId, Operation=strcat(RequestMethod, \" \", RequestUri), Status=tostring(ResponseStatusCode)),\n (AzureActivity | where TimeGenerated > ago(90d) | where CallerIpAddress in (ips)\n   | project TimeGenerated, Source=\"ARM\", Caller, AppId=\"\", Operation=OperationNameValue, Status=ActivityStatusValue)\n| order by TimeGenerated desc"
+    },
+    {
+     "title": "Bursts of failed then retried ARM calls by one service principal",
+     "query": "// ARTEX agentic secret abuse - the adaptive-retry pattern (failed ARM requests corrected and retried within minutes) on key/secret reads\n// Microsoft Sentinel: Azure Activity log (subscription diagnostic setting, Administrative category) routed to the workspace\nAzureActivity\n| where TimeGenerated > ago(14d)\n| where OperationNameValue has_any (\"listKeys\", \"listkeys\", \"config/list\", \"publishxml\", \"listClusterUserCredential\", \"secrets\")\n| summarize Failed=countif(ActivityStatusValue =~ \"Failure\"), Succeeded=countif(ActivityStatusValue =~ \"Success\"), Ops=make_set(OperationNameValue, 20), IPs=make_set(CallerIpAddress, 10) by Caller, bin(TimeGenerated, 10m)\n| where Failed >= 3 and Succeeded >= 1\n| order by TimeGenerated desc"
     }
    ]
   },
