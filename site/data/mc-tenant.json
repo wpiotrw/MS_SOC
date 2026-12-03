@@ -1,7 +1,7 @@
 {
- "read": "2026-12-02",
+ "read": "2026-12-03",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 671,
+ "count": 676,
  "note": null,
  "messages": [
   {
@@ -522,31 +522,6 @@
     "Retirement begins in mid-October 2027 and is expected to complete by early November 2027."
    ],
    "bodyHash": "71ed7ae746a14395",
-   "rm": []
-  },
-  {
-   "id": "MC1191556",
-   "title": "Windows news you can use: November 2025",
-   "services": [
-    "Windows"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2025-12-02",
-   "end": "2026-12-02",
-   "modified": "2025-12-02",
-   "tags": [
-    "Admin impact"
-   ],
-   "summary": "November’s edition of Windows news you can use recaps the new Windows capabilities announced at Microsoft Ignite so your organization and IT team can catch up and dive deeper into the details. Discover upcoming events to help you keep your deployment and device management projects moving. Find a summary of important lifecycle reminders for Windows 10, Windows 11, Windows Server, and Microsoft Conf…",
-   "when": null,
-   "prepare": "Read the November 2025 edition of Windows news you can use so you can plan for these new capabilities and utilize them in your organization as they are released. .",
-   "dates": [
-    "What you need to do to prepare: Read the November 2025 edition of Windows news you can use so you can plan for these new capabilities and utilize them in your organization as they are released."
-   ],
-   "bodyHash": "d338de6e291fb0d0",
    "rm": []
   },
   {
@@ -4471,21 +4446,21 @@
    "major": false,
    "actionBy": null,
    "start": "2026-06-09",
-   "end": "2027-03-01",
-   "modified": "2026-07-14",
+   "end": "2027-06-28",
+   "modified": "2026-12-02",
    "tags": [
     "Admin impact",
     "New feature",
     "Updated message"
    ],
-   "summary": "Updated July 14, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] Microsoft Purview Records Management will integrate with Power Automate to allow administrators to run custom workflows when retention-labeled items reach the end of their retention period. This enables automated post-retention handling using Power Automate across Microsoft 365 workloads. This message…",
+   "summary": "Updated December 2, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] Microsoft Purview Records Management will integrate with Power Automate to allow administrators to run custom workflows when retention-labeled items reach the end of their retention period. This enables automated post-retention handling using Power Automate across Microsoft 365 workloads. This mess…",
    "when": null,
    "prepare": null,
    "dates": [
-    "Updated July 14, 2026: We have updated the timeline.",
-    "General Availability (GCC, GCCH, and DoD): Rollout begins in January 2027 (previously mid-July 2026) and is expected to complete by end of January 2027 (previously late September 2026)."
+    "Updated December 2, 2026: We have updated the timeline.",
+    "General Availability (GCC, GCCH, and DoD): Rollout begins in late February 2027 (previously January) and is expected to complete by mid-May 2027 (previously end of January)."
    ],
-   "bodyHash": "043743e37f1c3931",
+   "bodyHash": "1a8c284a5b6b67cc",
    "rm": [
     "558859"
    ]
@@ -7672,7 +7647,7 @@
   },
   {
    "id": "MC1462460",
-   "title": "Microsoft Entra: Domain update for My Account and identity self-service experiences",
+   "title": "(Updated) Microsoft Entra: Domain update for My Account and identity self-service experiences",
    "services": [
     "Microsoft Entra"
    ],
@@ -7681,19 +7656,20 @@
    "major": false,
    "actionBy": null,
    "start": "2026-08-26",
-   "end": "2026-12-24",
-   "modified": "2026-08-26",
+   "end": "2027-02-26",
+   "modified": "2026-12-02",
    "tags": [
     "Admin impact",
+    "Updated message",
     "User impact"
    ],
-   "summary": "[What and why] We're updating the domain used for Microsoft Entra identity and access management self-service experiences. As part of this change, myaccount.microsoft.com will move to myaccount.cloud.microsoft . Experiences currently hosted on separate domains will also be consolidated under the myaccount.cloud.microsoft domain. The following experiences are included in this update: myaccount.micr…",
+   "summary": "Updated December 2, 2026: We paused rollout of this feature at this time. We will communicate via Message center when we are ready to proceed. We apologize for any inconvenience. [What and why] We're updating the domain used for Microsoft Entra identity and access management self-service experiences. As part of this change, myaccount.microsoft.com will move to myaccount.cloud.microsoft . Experienc…",
    "when": null,
    "prepare": null,
    "dates": [
-    "General Availability (Worldwide): Beginning in late November 2026 and expected to complete in late November 2026."
+    "Updated December 2, 2026: We paused rollout of this feature at this time."
    ],
-   "bodyHash": "ae586e8c081e9750",
+   "bodyHash": "225e717dae1c7119",
    "rm": []
   },
   {
@@ -8939,6 +8915,35 @@
    "rm": [
     "565869"
    ]
+  },
+  {
+   "id": "MC1470901",
+   "title": "(Updated) Microsoft Teams: Enhanced real-time alerting rule management in the Teams admin center",
+   "services": [
+    "Microsoft Teams"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-09-12",
+   "end": "2027-04-12",
+   "modified": "2026-12-03",
+   "tags": [
+    "Admin impact",
+    "New feature",
+    "Updated message",
+    "User impact"
+   ],
+   "summary": "Updated December 3, 2026: We have updated the timeline. Thank you for your patience. [What and why] We're enhancing Real-Time Alerting rule management in the Microsoft Teams admin center to help administrators manage alerting rules more efficiently and at greater scale. With this update, administrators will be able to: Duplicate existing rules to create similar alert configurations without manuall…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "Updated December 3, 2026: We have updated the timeline.",
+    "General Availability (Worldwide): Beginning end of February 2027 (previously late September 2026) and expected to complete by early March 2027 (previously late September 2026)."
+   ],
+   "bodyHash": "69e1dcf5444c7cce",
+   "rm": []
   },
   {
    "id": "MC1471876",
@@ -10207,21 +10212,21 @@
    "major": false,
    "actionBy": null,
    "start": "2026-09-28",
-   "end": "2026-12-31",
-   "modified": "2026-11-07",
+   "end": "2027-01-18",
+   "modified": "2026-12-03",
    "tags": [
     "New feature",
     "Updated message",
     "User impact"
    ],
-   "summary": "Updated October 21, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] Microsoft Viva Engage is updating newly created Engage communities so Microsoft 365 group settings for community member calendar and email subscriptions are enabled by default. This change helps community members receive community emails and calendar invitations by default for newly created communi…",
+   "summary": "Updated December 3, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] Microsoft Viva Engage is updating newly created Engage communities so Microsoft 365 group settings for community member calendar and email subscriptions are enabled by default. This change helps community members receive community emails and calendar invitations by default for newly created communi…",
    "when": null,
    "prepare": null,
    "dates": [
-    "Updated October 21, 2026: We have updated the timeline.",
-    "Rollout will complete by end of November 2026 (previously mid-October)."
+    "Updated December 3, 2026: We have updated the timeline.",
+    "Rollout will complete by mid-December 2026 (previously end of November)."
    ],
-   "bodyHash": "58eae00247bc2df7",
+   "bodyHash": "87da8e5326f37ff0",
    "rm": [
     "537280"
    ]
@@ -10662,22 +10667,22 @@
    "major": false,
    "actionBy": null,
    "start": "2026-09-30",
-   "end": "2027-01-25",
-   "modified": "2026-10-28",
+   "end": "2027-03-29",
+   "modified": "2026-12-02",
    "tags": [
     "Admin impact",
     "New feature",
     "Updated message"
    ],
-   "summary": "Updated October 28, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] Microsoft Defender for Office 365 is introducing new email submissions data in Advanced Hunting in Microsoft Defender. The new submissions tables provide security operations teams with greater visibility into email submission activity and results, enabling analysts to query submission activity alon…",
+   "summary": "Updated December 2, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] Microsoft Defender for Office 365 is introducing new email submissions data in Advanced Hunting in Microsoft Defender. The new submissions tables provide security operations teams with greater visibility into email submission activity and results, enabling analysts to query submission activity alon…",
    "when": null,
    "prepare": null,
    "dates": [
-    "Updated October 28, 2026: We have updated the timeline.",
-    "Public Preview (Worldwide): We will begin rolling out in mid-November 2026 (previously early October 2026 and expect to complete by early December 2026 (previously early October).",
-    "General Availability (Worldwide): We will begin rolling out late November 2026 (previously late October) and expect to complete by mid-December 2026 (previously mid-November)."
+    "Updated December 2, 2026: We have updated the timeline.",
+    "Public Preview (Worldwide): We will begin rolling out in December 2026 (previously mid-November) and expect to complete by January 2027 (previously early December 2026).",
+    "General Availability (Worldwide): We will begin rolling out December 2026 (previously late November) and expect to complete by February 2027 (previously mid-December 2026)."
    ],
-   "bodyHash": "96a62c5bfc416bea",
+   "bodyHash": "c54f97c420979b7f",
    "rm": []
   },
   {
@@ -14955,31 +14960,6 @@
    "rm": []
   },
   {
-   "id": "MC1536045",
-   "title": "Microsoft Defender: Expanded URBAC permission support for email content access",
-   "services": [
-    "Microsoft Defender XDR"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-11-03",
-   "end": "2026-12-03",
-   "modified": "2026-11-03",
-   "tags": [
-    "Admin impact",
-    "Feature update",
-    "User impact"
-   ],
-   "summary": "[What and why] We’re expanding Unified role-based access control (URBAC) permission support for Email & collaboration content: Emails associated with alerts in Microsoft Defender . This change provides more consistent email content access across alert investigation scenarios based on a user’s assigned permissions. Previously, this permission applied to: Email reported by user as malware or phish E…",
-   "when": null,
-   "prepare": null,
-   "dates": [],
-   "bodyHash": "74f741dc45b652c8",
-   "rm": []
-  },
-  {
    "id": "MC1536049",
    "title": "Microsoft Entra ID: Microsoft-provided SMS and voice authentication to retire for self-service password reset (SSPR)",
    "services": [
@@ -15390,7 +15370,7 @@
   },
   {
    "id": "MC1538999",
-   "title": "Microsoft 365 Copilot: Copilot connectors in Work IQ APIs",
+   "title": "(Updated) Microsoft 365 Copilot: Copilot connectors in Work IQ APIs",
    "services": [
     "Microsoft 365 suite"
    ],
@@ -15399,20 +15379,22 @@
    "major": false,
    "actionBy": null,
    "start": "2026-11-05",
-   "end": "2027-01-30",
-   "modified": "2026-11-05",
+   "end": "2027-03-01",
+   "modified": "2026-12-03",
    "tags": [
     "Admin impact",
     "New feature",
+    "Updated message",
     "User impact"
    ],
-   "summary": "[What and why] Copilot connectors will extend Work IQ beyond Microsoft 365 by making data and tools from connected enterprise systems available to AI agents through Work IQ APIs. Organizations can use their existing Copilot connector investments to build richer, more context-aware agentic experiences across Microsoft 365 and enterprise systems without requiring separate connector setup or manageme…",
+   "summary": "Updated December 3, 2026: We have updated the timeline. Thank you for your patience. [What and why] Copilot connectors will extend Work IQ beyond Microsoft 365 by making data and tools from connected enterprise systems available to AI agents through Work IQ APIs. Organizations can use their existing Copilot connector investments to build richer, more context-aware agentic experiences across Micros…",
    "when": null,
    "prepare": null,
    "dates": [
-    "General Availability (Worldwide): We will begin rolling out in late November 2026 and expect to complete by late December 2026."
+    "Updated December 3, 2026: We have updated the timeline.",
+    "General Availability (Worldwide): We will begin rolling out in early January 2027 (previously late November 2026) and expect to complete by end of January 2027 (previously late December 2026)."
    ],
-   "bodyHash": "4bf4bf85f4d769ca",
+   "bodyHash": "3205e69505705220",
    "rm": []
   },
   {
@@ -18837,6 +18819,173 @@
    "rm": []
   },
   {
+   "id": "MC1577060",
+   "title": "Windows Autopatch: Client Broker retirement and optional removal",
+   "services": [
+    "Windows"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-02",
+   "end": "2027-12-02",
+   "modified": "2026-12-02",
+   "tags": [
+    "Admin impact"
+   ],
+   "summary": "What and why: Windows Autopatch no longer requires Client Broker, which is now retiring. No action is required to keep Windows Autopatch working. An optional removal experience is now temporarily available to remove Client Broker from Microsoft Intune. A future app auto-update mechanism will remove Client Broker from devices completely. Rollout schedule: December 1, 2026: Microsoft now offers a si…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "Rollout schedule: December 1, 2026: Microsoft now offers a simplified removal option in the Microsoft Intune admin center.",
+    "February 1, 2027: The temporary removal experience is no longer available in Microsoft Intune.",
+    "Shortly after February 1, 2027: Another update will gradually roll out to remove Client Broker from devices completely."
+   ],
+   "bodyHash": "4029e3c0cc6c95ba",
+   "rm": []
+  },
+  {
+   "id": "MC1577145",
+   "title": "Access denied reporting for SharePoint security policies",
+   "services": [
+    "SharePoint Online"
+   ],
+   "category": "planForChange",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-02",
+   "end": "2027-04-14",
+   "modified": "2026-12-02",
+   "tags": [
+    "Admin impact",
+    "Feature update"
+   ],
+   "summary": "[What and Why:] We are expanding access denied reporting in SharePoint Advanced Management/Copilot tenants beyond Restricted Access Control (RAC). The enhanced Actions Blocked by Policy report helps administrators identify SharePoint and OneDrive access denials, the affected sites and users, and the policy responsible for each blocked action. Administrators can generate reports in the SharePoint a…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "General Availability (Worldwide): We will begin rolling out on mid January 2027 and expect to complete by mid February 2027.",
+    "Public Preview (Worldwide): We will begin rolling out on early December 2026 and expect to complete by mid January 2027."
+   ],
+   "bodyHash": "fcf5094ebd9208cf",
+   "rm": []
+  },
+  {
+   "id": "MC1577158",
+   "title": "Microsoft Teams mobile: Take notes with Facilitator for in-person conversations, now with speaker attribution",
+   "services": [
+    "Microsoft Teams"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-02",
+   "end": "2027-02-14",
+   "modified": "2026-12-02",
+   "tags": [
+    "Admin impact",
+    "New feature",
+    "User impact"
+   ],
+   "summary": "[What and Why:] Take notes with Facilitator in Teams mobile to turn in-person conversations into notes, summaries, and follow-up actions. Start note-taking from your phone to capture and transcribe the discussion. Speaker attribution helps distinguish who said what in the transcript. After the session, get notes and follow-up actions from the conversation, so you can stay focused on the discussion…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "General Availability (Worldwide): We will begin rolling out on mid-December 2026 and expect to complete by mid-December 2026."
+   ],
+   "bodyHash": "3c47e7e4234aa094",
+   "rm": [
+    "579864"
+   ]
+  },
+  {
+   "id": "MC1577162",
+   "title": "Microsoft SharePoint: Organization-wide page templates",
+   "services": [
+    "SharePoint Online"
+   ],
+   "category": "planForChange",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-02",
+   "end": "2027-04-05",
+   "modified": "2026-12-02",
+   "tags": [
+    "Admin impact",
+    "New feature"
+   ],
+   "summary": "[What and Why:] We are introducing organization-wide page templates in SharePoint, enabling organizations to provide reusable, approved starting points for page creation across sites within a tenant. Managed centrally in the SharePoint site associated with your organization's brand center, these templates help authors reduce repetitive setup and create pages with consistent content. Brand center s…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "General Availability (Worldwide): We will begin rolling out on early January 2027 and expect to complete by early February 2027."
+   ],
+   "bodyHash": "8200c5a6525e36ba",
+   "rm": []
+  },
+  {
+   "id": "MC1577171",
+   "title": "SharePoint: Agent Access Heatmap for SharePoint and OneDrive sites",
+   "services": [
+    "Microsoft OneDrive",
+    "SharePoint Online"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-02",
+   "end": "2027-01-30",
+   "modified": "2026-12-02",
+   "tags": [
+    "Admin impact",
+    "New feature"
+   ],
+   "summary": "[What and Why:] Provides a visual heatmap of agent activity to help admins quickly detect patterns, hotspots, and unusual access behavior. [Rollout Schedule:] Public Preview (Worldwide): We will begin rolling out on mid-November 2026 and expect to complete by mid-December 2026. General Availability (Worldwide, GCC, GCC High, DoD): We will begin rolling out early December 2026 and expect to complet…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "Public Preview (Worldwide): We will begin rolling out on mid-November 2026 and expect to complete by mid-December 2026.",
+    "General Availability (Worldwide, GCC, GCC High, DoD): We will begin rolling out early December 2026 and expect to complete by late December 2026."
+   ],
+   "bodyHash": "c7ecf555e936ef6f",
+   "rm": [
+    "565027"
+   ]
+  },
+  {
+   "id": "MC1577287",
+   "title": "Users in 100,000 person events can raise their hand",
+   "services": [
+    "Microsoft Teams"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-03",
+   "end": "2027-02-01",
+   "modified": "2026-12-03",
+   "tags": [
+    "New feature",
+    "User impact"
+   ],
+   "summary": "[What and Why:] With this new update, users who attend events of up to 100,000 people can raise their hand to ask their question live. Organizers can allow users who raise their hand to turn on their mic and camera to ask their question or speak during the event. [Rollout Schedule:] General Availability (Worldwide): We will begin rolling out on mid-December 2026 and expect to complete by late Dece…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "General Availability (Worldwide): We will begin rolling out on mid-December 2026 and expect to complete by late December 2026."
+   ],
+   "bodyHash": "2a62e46274a89156",
+   "rm": [
+    "581720"
+   ]
+  },
+  {
    "id": "MC676299",
    "title": "(Updated) Retirement of Exchange Web Services in Exchange Online",
    "services": [
@@ -19117,48 +19266,6 @@
   }
  ],
  "changes": [
-  {
-   "date": "2026-11-02",
-   "id": "MC1058259",
-   "type": "removed",
-   "title": "(Updated) Microsoft Teams: Preview changes before making them visible to attendees with \"Manage what attendees see\"",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-02",
-   "id": "MC1282567",
-   "type": "removed",
-   "title": "(Updated) Create charts on pages with AI in SharePoint",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-02",
-   "id": "MC1458477",
-   "type": "removed",
-   "title": "AI overview for SharePoint News posts in the SharePoint app for Teams",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-02",
-   "id": "MC1459136",
-   "type": "removed",
-   "title": "Microsoft 365 admin center: Usage reports migrating to new domains",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-02",
-   "id": "MC1462464",
-   "type": "removed",
-   "title": "Microsoft Defender for Cloud Apps: App Governance support for the Cloud Application Administrator role is being retired",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-02",
-   "id": "MC1466760",
-   "type": "removed",
-   "title": "Microsoft Copilot Pages: Access existing Pages from the \"/\" menu in chat",
-   "fields": {}
-  },
   {
    "date": "2026-11-03",
    "id": "MC1183013",
@@ -24547,6 +24654,181 @@
    "id": "MC1558155",
    "type": "removed",
    "title": "Updates available for Microsoft 365 Apps for Current Channel",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-03",
+   "id": "MC1385583",
+   "type": "changed",
+   "title": "(Updated) Microsoft Purview | Data Lifecycle Management - Power Automate integration with records management",
+   "fields": {
+    "end": [
+     "2027-03-01",
+     "2027-06-28"
+    ],
+    "bodyHash": [
+     "043743e37f1c3931",
+     "1a8c284a5b6b67cc"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-03",
+   "id": "MC1462460",
+   "type": "changed",
+   "title": "(Updated) Microsoft Entra: Domain update for My Account and identity self-service experiences",
+   "fields": {
+    "title": [
+     "Microsoft Entra: Domain update for My Account and identity self-service experiences",
+     "(Updated) Microsoft Entra: Domain update for My Account and identity self-service experiences"
+    ],
+    "end": [
+     "2026-12-24",
+     "2027-02-26"
+    ],
+    "tags": [
+     [
+      "Admin impact",
+      "User impact"
+     ],
+     [
+      "Admin impact",
+      "Updated message",
+      "User impact"
+     ]
+    ],
+    "bodyHash": [
+     "ae586e8c081e9750",
+     "225e717dae1c7119"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-03",
+   "id": "MC1470901",
+   "type": "new",
+   "title": "(Updated) Microsoft Teams: Enhanced real-time alerting rule management in the Teams admin center",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-03",
+   "id": "MC1480869",
+   "type": "changed",
+   "title": "(Updated) Microsoft 365 settings enabled by default for newly created Engage communities",
+   "fields": {
+    "end": [
+     "2026-12-31",
+     "2027-01-18"
+    ],
+    "bodyHash": [
+     "58eae00247bc2df7",
+     "87da8e5326f37ff0"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-03",
+   "id": "MC1484009",
+   "type": "changed",
+   "title": "(Updated) Microsoft Defender for Office 365: New email submissions data in Advanced Hunting",
+   "fields": {
+    "end": [
+     "2027-01-25",
+     "2027-03-29"
+    ],
+    "bodyHash": [
+     "96a62c5bfc416bea",
+     "c54f97c420979b7f"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-03",
+   "id": "MC1538999",
+   "type": "changed",
+   "title": "(Updated) Microsoft 365 Copilot: Copilot connectors in Work IQ APIs",
+   "fields": {
+    "title": [
+     "Microsoft 365 Copilot: Copilot connectors in Work IQ APIs",
+     "(Updated) Microsoft 365 Copilot: Copilot connectors in Work IQ APIs"
+    ],
+    "end": [
+     "2027-01-30",
+     "2027-03-01"
+    ],
+    "tags": [
+     [
+      "Admin impact",
+      "New feature",
+      "User impact"
+     ],
+     [
+      "Admin impact",
+      "New feature",
+      "Updated message",
+      "User impact"
+     ]
+    ],
+    "bodyHash": [
+     "4bf4bf85f4d769ca",
+     "3205e69505705220"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-03",
+   "id": "MC1577060",
+   "type": "new",
+   "title": "Windows Autopatch: Client Broker retirement and optional removal",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-03",
+   "id": "MC1577145",
+   "type": "new",
+   "title": "Access denied reporting for SharePoint security policies",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-03",
+   "id": "MC1577158",
+   "type": "new",
+   "title": "Microsoft Teams mobile: Take notes with Facilitator for in-person conversations, now with speaker attribution",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-03",
+   "id": "MC1577162",
+   "type": "new",
+   "title": "Microsoft SharePoint: Organization-wide page templates",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-03",
+   "id": "MC1577171",
+   "type": "new",
+   "title": "SharePoint: Agent Access Heatmap for SharePoint and OneDrive sites",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-03",
+   "id": "MC1577287",
+   "type": "new",
+   "title": "Users in 100,000 person events can raise their hand",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-03",
+   "id": "MC1191556",
+   "type": "removed",
+   "title": "Windows news you can use: November 2025",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-03",
+   "id": "MC1536045",
+   "type": "removed",
+   "title": "Microsoft Defender: Expanded URBAC permission support for email content access",
    "fields": {}
   }
  ]

@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-02T15:09:52Z",
+ "generated": "2026-12-03T17:22:36Z",
  "source": "tools/doc_ga.py (CLAUDE.md 5eo)",
  "sources": [
   {
    "name": "Our Learn copy (mirror/learn)",
    "state": "ok",
-   "pages": 7665,
+   "pages": 7677,
    "events": 0,
    "note": ""
   },
@@ -13,9 +13,9 @@
    "name": "Microsoft Entra documentation",
    "url": "https://github.com/MicrosoftDocs/entra-docs",
    "state": "ok",
-   "commits": 98,
-   "events": 10,
-   "since": "2026-10-03"
+   "commits": 1,
+   "events": 0,
+   "since": "2026-10-04"
   }
  ],
  "events": [
