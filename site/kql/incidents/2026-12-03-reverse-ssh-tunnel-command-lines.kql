@@ -1,0 +1,17 @@
+// title: Reverse SSH tunnel command lines
+// date: 2026-12-03
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: Threat Research: Tampered Claude Code-branded extension in the Cursor marketplace (2.1.312 and 2.1.313) installs a persistent SSH reverse-tunnel backdoor
+// source: https://www.microsoft.com/en-us/security/blog/2026/10/30/inside-malicious-claude-code-branded-cursor-extension-persistent-ssh-backdoor/
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Tampered Claude Code-branded Cursor extension - ssh/autossh -R tunnel with host-key checking off
+// Defender XDR advanced hunting (Defender for Endpoint P2)
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("ssh", "ssh.exe", "autossh")
+| where ProcessCommandLine has "-R" and ProcessCommandLine has "StrictHostKeyChecking=no"
+| project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine
+| order by Timestamp desc

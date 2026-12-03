@@ -1,0 +1,18 @@
+// title: 2. What satisfied primary authentication on your MFA interrupts?
+// date: 2026-12-01
+// product: Entra
+// tables: SigninLogs
+// purpose: From the article: KQL Detection of the Week: Lost in Paraphrase
+// source: https://devsecopsdadattack.com/2026-12-01-KQL-Detection-of-the-Week-Lost-in-Paraphrase/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// 2. What satisfied primary authentication on your MFA interrupts?
+//    This is the check that decides how often the password claim is earned.
+SigninLogs
+| where TimeGenerated >= ago(1d)
+| where ResultType in ("50074", "50076", "500121", "53003")
+| mv-expand Step = todynamic(AuthenticationDetails)
+| summarize Steps = count() by Method = tostring(Step.authenticationMethod),
+                               Succeeded = tostring(Step.succeeded)
+| order by Steps desc

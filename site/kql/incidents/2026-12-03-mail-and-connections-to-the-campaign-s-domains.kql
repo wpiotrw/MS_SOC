@@ -1,0 +1,16 @@
+// title: Mail and connections to the campaign's domains
+// date: 2026-12-03
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents, EmailUrlInfo
+// purpose: Threat Research: Masqueraded MSP360 RMM installer (v2.5.0.67) used to plant ConnectWise ScreenConnect through phishing lures
+// source: https://www.microsoft.com/en-us/security/blog/2026/09/29/phishing-abuses-rmm-tools-persistent-access/
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Masqueraded MSP360 RMM installer - lure and payload domains from Microsoft's report
+// Defender XDR advanced hunting (Defender for Office 365 P2 for EmailUrlInfo, Defender for Endpoint P2 for DeviceNetworkEvents)
+let doms = dynamic(["adswre.cfd", "trews.cfd", "adsaw.cfd", "swedcorry.stefneyv.com", "ojsuyw.niyari.org", "bunstar.harej.si", "sdfghj.rd-team.ru"]);
+union
+ (EmailUrlInfo | where Timestamp > ago(90d) | where UrlDomain in~ (doms) | project Timestamp, Source="mail", Domain=UrlDomain, Detail=NetworkMessageId),
+ (DeviceNetworkEvents | where Timestamp > ago(90d) | where RemoteUrl has_any (doms) | project Timestamp, Source="endpoint", Domain=RemoteUrl, Detail=DeviceName)
+| order by Timestamp desc

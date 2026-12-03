@@ -1,0 +1,18 @@
+// title: Copilot and agent interactions that touched SharePoint and OneDrive content, per user and site, last 7 days
+// date: 2026-12-03
+// product: Defender for Cloud Apps
+// tables: CloudAppEvents
+// purpose: CloudAppEvents rows with ActionType CopilotInteraction, the accessed resources taken from RawEventData.CopilotEventData.AccessedResources (field path inferred from the Purview audit schema), the site part of each SharePoint or OneDrive address counted per account and site. Needs the Microsoft 365 ap
+// source: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 3 Dec 2026 - agent and Copilot reads of SharePoint and OneDrive content (MC1577171)
+// Not run against a tenant in this pass. The RawEventData field path is inferred.
+CloudAppEvents
+| where Timestamp > ago(7d)
+| where ActionType == "CopilotInteraction"
+| mv-expand Res = RawEventData.CopilotEventData.AccessedResources
+| extend Url = tostring(Res.SiteUrl), Name = tostring(Res.Name)
+| where Url has ".sharepoint.com"
+| extend Site = extract(@"^(https://[^/]+/(?:sites|teams|personal)/[^/]+)", 1, Url)
+| summarize Interactions = count(), Items = dcount(Name), Apps = make_set(tostring(RawEventData.CopilotEventData.AppHost), 5) by AccountDisplayName, Site
+| order by Interactions desc

@@ -1,0 +1,36 @@
+// title: Hunting for Typosquatted Domains
+// date: 2026-12-03
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents
+// purpose: From the article: Threat Hunting for Typosquatting and Masquerading Using Damerau-Levenshtein Distance
+// source: https://detect.fyi/threat-hunting-for-typosquatting-and-masquerading-using-damerau-levenshtein-distance-74ed228d210f?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let vendor_domains = dynamic([
+    "microsoft.com",
+    "google.com",
+    "apple.com",
+    "amazon.com",
+    "amazonaws.com",
+    "facebook.com",
+    "adobe.com"
+]);
+DeviceNetworkEvents
+| where TimeGenerated >= ago(7d)
+| where ActionType == "ConnectionSuccess"
+| where isnotempty(RemoteUrl)
+| extend ParsedDomain = tostring(
+    parse_url(
+        iff(RemoteUrl startswith "http://"
+            or RemoteUrl startswith "https://",
+            RemoteUrl,
+            strcat("https://", RemoteUrl)
+        )
+    ).Host
+)
+| extend DomainParts = split(ParsedDomain, ".")
+| extend SLD_TLD = strcat(tostring(DomainParts[-2]), ".", tostring(DomainParts[-1]))
+| extend vendor_domains = vendor_domains
+| mv-expand vendor_domains
+| invoke DamerauLevenshteinUnrestricted(ColumnA="vendor_domains", ColumnB="SLD_TLD", CtxColumnC="DeviceName", CtxColumnD="InitiatingProcessAccountName")

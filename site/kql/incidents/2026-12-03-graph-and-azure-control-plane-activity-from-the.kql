@@ -1,0 +1,18 @@
+// title: Graph and Azure control-plane activity from the same addresses
+// date: 2026-12-03
+// product: Entra
+// tables: AzureActivity, MicrosoftGraphActivityLogs
+// purpose: Threat Research: ARTEX agentic AI framework hunts leaked app secrets on GitHub and turns them into service principal sign-ins, Key Vault exfiltration and Azure AI abuse
+// source: https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// ARTEX agentic secret abuse - Graph searches/downloads and ARM key or settings reads from the published IPs
+// Microsoft Sentinel: Entra diagnostic category MicrosoftGraphActivityLogs + Azure Activity log routed to the workspace
+let ips = dynamic(["199.19.77.84", "199.19.77.18", "65.87.223.26", "157.22.126.128"]);
+union
+ (MicrosoftGraphActivityLogs | where TimeGenerated > ago(30d) | where IPAddress in (ips)
+   | project TimeGenerated, Source="Graph", Caller=coalesce(ServicePrincipalId, UserId), AppId, Operation=strcat(RequestMethod, " ", RequestUri), Status=tostring(ResponseStatusCode)),
+ (AzureActivity | where TimeGenerated > ago(90d) | where CallerIpAddress in (ips)
+   | project TimeGenerated, Source="ARM", Caller, AppId="", Operation=OperationNameValue, Status=ActivityStatusValue)
+| order by TimeGenerated desc

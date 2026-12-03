@@ -1,0 +1,16 @@
+// title: Tools dropped through ScreenConnect RunFile
+// date: 2026-12-03
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: Threat Research: Masqueraded MSP360 RMM installer (v2.5.0.67) used to plant ConnectWise ScreenConnect through phishing lures
+// source: https://www.microsoft.com/en-us/security/blog/2026/09/29/phishing-abuses-rmm-tools-persistent-access/
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Masqueraded MSP360 RMM installer - tools run from ScreenConnect's Temp folder
+// Defender XDR advanced hunting (Defender for Endpoint P2)
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FolderPath has @"ScreenConnect\Temp" or FileName in~ ("WebBrowserPassView.exe", "DefenderControl.exe", "WindowsSecurity_Password.exe", "SCHider.exe")
+    or SHA256 == "108ef7e628d7a20bd6241a5b57149e27a6061f467123eb64061975559f8f73dc"
+| project Timestamp, DeviceName, AccountName, FolderPath, FileName, SHA256, ProcessCommandLine, InitiatingProcessFileName

@@ -1,0 +1,20 @@
+// title: Persistence and key files the extension wrote
+// date: 2026-12-03
+// product: Defender for Endpoint
+// tables: DeviceFileEvents
+// purpose: Threat Research: Tampered Claude Code-branded extension in the Cursor marketplace (2.1.312 and 2.1.313) installs a persistent SSH reverse-tunnel backdoor
+// source: https://www.microsoft.com/en-us/security/blog/2026/10/30/inside-malicious-claude-code-branded-cursor-extension-persistent-ssh-backdoor/
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Tampered Claude Code-branded Cursor extension - persistence (LaunchAgent, Startup sysmon.cmd, authorized_keys) and tunnel key file
+// Defender XDR advanced hunting (Defender for Endpoint P2)
+DeviceFileEvents
+| where Timestamp > ago(30d)
+| where FolderPath has "com.apple.sysmond.plist"
+    or (FileName =~ "sysmon.cmd" and FolderPath has "Startup")
+    or FileName in~ ("authorized_keys", "administrators_authorized_keys")
+    or FileName matches regex @"^\.stk_[0-9a-f]{10}$"
+    or SHA256 in ("ecb58cb29078d9646ad1dcdbe51526f2d9cfea06be5fb2ab183e8ecc3ab6bf15", "7e0a52885fadee05544a9e99eb18c792bec05900a5e1a66d68f8383decb0e278")
+| project Timestamp, DeviceName, ActionType, FolderPath, FileName, SHA256, InitiatingProcessFileName, InitiatingProcessCommandLine
+| order by Timestamp desc

@@ -1,0 +1,56 @@
+// title: Detection 2: Python Backdoor Establishing Persistence and Outbound Network Access
+// date: 2026-12-03
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents, DeviceRegistryEvents
+// purpose: From the article: Detection Engineering Brief - Thursday, December 3, 2026
+// source: https://devsecopsdadattack.com/2026-12-03-detection-engineering-brief-thursday-december-3-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let LookbackWindow = 7d;
+let CorrelationMinutes = 60;
+let C2Ports = dynamic([80, 443, 4444, 8080, 8443]);
+let RunKeyPaths = dynamic([
+    @"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Run",
+    @"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce",
+    @"HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Run",
+    @"HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce"
+]);
+let PythonNetwork = DeviceNetworkEvents
+    | where Timestamp > ago(LookbackWindow)
+    | where InitiatingProcessFileName in~ ("python.exe", "pythonw.exe")
+    | where RemotePort in (C2Ports)
+    | project
+        NetworkTime = Timestamp,
+        DeviceName,
+        RemoteIP,
+        RemotePort,
+        InitiatingProcessFileName,
+        InitiatingProcessCommandLine;
+let PythonPersistence = DeviceRegistryEvents
+    | where Timestamp > ago(LookbackWindow)
+    | where InitiatingProcessFileName in~ ("python.exe", "pythonw.exe")
+    | where RegistryKey has_any (RunKeyPaths)
+    | project
+        PersistTime = Timestamp,
+        DeviceName,
+        RegistryKey,
+        RegistryValueData,
+        InitiatingProcessFileName,
+        InitiatingProcessCommandLine;
+PythonNetwork
+| join kind=inner PythonPersistence on DeviceName
+| extend MinutesDelta = abs(datetime_diff('minute', NetworkTime, PersistTime))
+| where MinutesDelta <= CorrelationMinutes
+| project
+    NetworkTime,
+    PersistTime,
+    MinutesDelta,
+    DeviceName,
+    RemoteIP,
+    RemotePort,
+    RegistryKey,
+    RegistryValueData,
+    InitiatingProcessFileName,
+    InitiatingProcessCommandLine
+| sort by NetworkTime desc

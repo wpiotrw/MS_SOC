@@ -1,0 +1,17 @@
+// title: MSP360 agent installed outside your RMM estate, then ScreenConnect
+// date: 2026-12-03
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: Threat Research: Masqueraded MSP360 RMM installer (v2.5.0.67) used to plant ConnectWise ScreenConnect through phishing lures
+// source: https://www.microsoft.com/en-us/security/blog/2026/09/29/phishing-abuses-rmm-tools-persistent-access/
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Masqueraded MSP360 RMM installer planting ConnectWise ScreenConnect
+// Defender XDR advanced hunting (Defender for Endpoint P2)
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName =~ "RMM.Agent.exe" and FileName in~ ("powershell.exe", "pwsh.exe", "msiexec.exe")
+| where ProcessCommandLine has_any ("ClientSetup.msi", "Invoke-WebRequest", "/qn")
+| project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFolderPath
+| order by Timestamp desc

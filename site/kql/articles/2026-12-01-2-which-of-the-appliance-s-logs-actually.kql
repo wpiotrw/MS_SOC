@@ -1,0 +1,22 @@
+// title: 2. Which of the appliance's logs actually arrive?
+// date: 2026-12-01
+// product: Sentinel
+// tables: Syslog
+// purpose: From the article: KQL Detection of the Week: Lost in Paraphrase
+// source: https://devsecopsdadattack.com/2026-12-01-KQL-Detection-of-the-Week-Lost-in-Paraphrase/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// 2. Which of the appliance's logs actually arrive?
+//    The signals are rare by design, so count the LOG FILES, not the signals.
+Syslog
+| where TimeGenerated >= ago(7d)
+| extend Device = coalesce(HostName, HostIP)
+| summarize
+    VmdirLines        = countif(ProcessName has "vmdir" or SyslogMessage has "vmdir"),
+    ApplianceApiLines = countif(SyslogMessage has_any ("/rest/appliance", "/api/appliance")),
+    AuditdLines       = countif(SyslogMessage has "msg=audit"),
+    SudoLines         = countif(ProcessName =~ "sudo" or SyslogMessage has "COMMAND="),
+    TotalLines        = count()
+  by Device
+| where VmdirLines > 0 or ApplianceApiLines > 0

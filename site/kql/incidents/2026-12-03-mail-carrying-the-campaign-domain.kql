@@ -1,0 +1,17 @@
+// title: Mail carrying the campaign domain
+// date: 2026-12-03
+// product: Defender for Office 365
+// tables: EmailEvents, EmailUrlInfo
+// purpose: Threat Research: YAM Store (Storm-3119) and the Storm-2990 phishing kits: a marketplace of hijacked Microsoft 365 tenants and phishing-as-a-service, disrupted by Microsoft DCU
+// source: https://www.microsoft.com/en-us/security/blog/2026/10/14/the-hidden-network-inside-the-phishing-infrastructure-ecosystem-powering-global-cybercrime/
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// YAM Store / Storm-2990 phishing kits - links to the domain named in Microsoft's report
+// Defender XDR advanced hunting (Defender for Office 365 P2)
+EmailUrlInfo
+| where Timestamp > ago(90d)
+| where UrlDomain has "jewishchoice.org"
+| join kind=inner (EmailEvents | where Timestamp > ago(90d)) on NetworkMessageId
+| project Timestamp, RecipientEmailAddress, SenderFromAddress, Subject, Url, DeliveryAction
+| order by Timestamp desc

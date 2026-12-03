@@ -1,0 +1,23 @@
+// title: Program Files
+// date: 2026-12-03
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: From the article: Threat Hunting for Typosquatting and Masquerading Using Damerau-Levenshtein Distance
+// source: https://detect.fyi/threat-hunting-for-typosquatting-and-masquerading-using-damerau-levenshtein-distance-74ed228d210f?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let filenames_to_hunt = dynamic([
+    "svchost.exe",
+    "powershell.exe",
+    "notepad.exe"
+]);
+DeviceProcessEvents
+| where TimeGenerated >= ago(7d)
+| where ActionType == "ProcessCreated"
+| extend filenames_to_hunt
+| mv-expand filenames_to_hunt
+| extend normalized_filename = tolower(FileName)
+| where not (FolderPath has_any ("System32", "Program Files"))
+| invoke DamerauLevenshteinUnrestricted(ColumnA="filenames_to_hunt", ColumnB="normalized_filename", CtxColumnC="DeviceName", CtxColumnD="FolderPath")
+| where Distance <=2 and Distance != 0

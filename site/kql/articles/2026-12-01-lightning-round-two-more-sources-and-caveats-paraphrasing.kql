@@ -1,0 +1,21 @@
+// title: ⚡ Lightning Round: Two More Sources, and Caveats Paraphrasing Their Own Query
+// date: 2026-12-01
+// product: Defender for Endpoint
+// tables: DeviceRegistryEvents
+// purpose: From the article: KQL Detection of the Week: Lost in Paraphrase
+// source: https://devsecopsdadattack.com/2026-12-01-KQL-Detection-of-the-Week-Lost-in-Paraphrase/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+DeviceRegistryEvents
+| where Timestamp >= ago(30d)
+| where RegistryKey has_any ("SEVPNBRIDGE", "SoftEther")
+// services.exe writes the service key, so the binary is in ImagePath,
+// not in InitiatingProcessFileName.
+| extend ServiceBinary = iff(RegistryValueName =~ "ImagePath", RegistryValueData, "")
+| summarize
+    FirstSeen       = min(Timestamp),
+    Keys            = make_set(RegistryKey, 10),
+    ServiceBinaries = make_set_if(ServiceBinary, isnotempty(ServiceBinary), 5),
+    Writers         = make_set(InitiatingProcessFolderPath, 10)
+  by DeviceId, DeviceName

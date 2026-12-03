@@ -1,0 +1,17 @@
+// title: Advanced hunting queries
+// date: 2026-12-03
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: From the article: Unpacking the SoftwareOK attack chain: A Python RAT and native backdoor
+// source: https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/
+// kind: article
+// author: Parth Jomadkar · Microsoft Security Blog
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+DeviceProcessEvents
+| where Timestamp > ago(30d) and ActionType == "ProcessCreated"
+| where FileName in~ ("python.exe", "pythonw.exe")
+| where FolderPath contains @"\DeviceSync\b2\py39"
+| where ProcessCommandLine contains "py_client_b2_dll.py"
+    or ProcessCommandLine contains "py_client_dsv2.py"
+| project Timestamp, DeviceId, DeviceName, FileName, ProcessCommandLine,
+          InitiatingProcessFileName, ReportId

@@ -1,0 +1,18 @@
+// title: Find successful connections to campaign command servers
+// date: 2026-12-03
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents
+// purpose: From the article: Unpacking the SoftwareOK attack chain: A Python RAT and native backdoor
+// source: https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/
+// kind: article
+// author: Parth Jomadkar · Microsoft Security Blog
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+DeviceNetworkEvents
+| where Timestamp > ago(30d) and ActionType == "ConnectionSuccess"
+| where (RemoteIP == "8.210.69.51" and RemotePort in (9876, 9092))
+    or (RemoteIP == "47.238.130.37" and RemotePort == 443)
+    or (RemoteIP == "8.210.203.136" and RemotePort == 443)
+    or (RemoteIP == "47.239.64.37" and RemotePort in (7006, 7007))
+    or (RemoteIP == "8.210.20.147" and RemotePort == 443)
+| project Timestamp, DeviceId, DeviceName, InitiatingProcessFileName,
+          InitiatingProcessFolderPath, RemoteIP, RemotePort, ReportId

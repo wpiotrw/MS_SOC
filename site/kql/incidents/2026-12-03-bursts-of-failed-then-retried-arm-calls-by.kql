@@ -1,0 +1,17 @@
+// title: Bursts of failed then retried ARM calls by one service principal
+// date: 2026-12-03
+// product: Sentinel
+// tables: AzureActivity
+// purpose: Threat Research: ARTEX agentic AI framework hunts leaked app secrets on GitHub and turns them into service principal sign-ins, Key Vault exfiltration and Azure AI abuse
+// source: https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// ARTEX agentic secret abuse - the adaptive-retry pattern (failed ARM requests corrected and retried within minutes) on key/secret reads
+// Microsoft Sentinel: Azure Activity log (subscription diagnostic setting, Administrative category) routed to the workspace
+AzureActivity
+| where TimeGenerated > ago(14d)
+| where OperationNameValue has_any ("listKeys", "listkeys", "config/list", "publishxml", "listClusterUserCredential", "secrets")
+| summarize Failed=countif(ActivityStatusValue =~ "Failure"), Succeeded=countif(ActivityStatusValue =~ "Success"), Ops=make_set(OperationNameValue, 20), IPs=make_set(CallerIpAddress, 10) by Caller, bin(TimeGenerated, 10m)
+| where Failed >= 3 and Succeeded >= 1
+| order by TimeGenerated desc

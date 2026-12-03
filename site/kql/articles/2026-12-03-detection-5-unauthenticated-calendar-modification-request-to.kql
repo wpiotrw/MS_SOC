@@ -1,0 +1,27 @@
+// title: Detection 5: Unauthenticated Calendar Modification Request to Zimbra Endpoint
+// date: 2026-12-03
+// product: Sentinel
+// tables: CommonSecurityLog
+// purpose: From the article: Detection Engineering Brief - Thursday, December 3, 2026
+// source: https://devsecopsdadattack.com/2026-12-03-detection-engineering-brief-thursday-december-3-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let ZimbraCalendarPaths = dynamic(["/zimbra/calendar", "/service/home", "/dav/", "/ical"]);
+let XSSPatterns = dynamic(["<script", "javascript:", "onerror=", "onload=", "%3Cscript", "alert("]);
+CommonSecurityLog
+| where TimeGenerated > ago(7d)
+| where RequestURL has_any (ZimbraCalendarPaths)
+| where RequestMethod in ("POST", "PUT")
+| where (isempty(SrcUserName) or SrcUserName in~ ("anonymous", "-", ""))
+    or RequestURL has_any (XSSPatterns)
+    or Message has_any (XSSPatterns)
+| project
+    TimeGenerated,
+    SourceIP,
+    SrcUserName,
+    RequestMethod,
+    RequestURL,
+    Activity,
+    Message,
+    RequestClientApplication

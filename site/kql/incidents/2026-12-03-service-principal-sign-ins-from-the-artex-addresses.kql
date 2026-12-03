@@ -1,0 +1,16 @@
+// title: Service principal sign-ins from the ARTEX addresses
+// date: 2026-12-03
+// product: Entra
+// tables: AADServicePrincipalSignInLogs
+// purpose: Threat Research: ARTEX agentic AI framework hunts leaked app secrets on GitHub and turns them into service principal sign-ins, Key Vault exfiltration and Azure AI abuse
+// source: https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// ARTEX agentic secret abuse - service principal sign-ins from the IPs Microsoft published
+// Microsoft Sentinel / Log Analytics: Entra diagnostic category ServicePrincipalSignInLogs (Entra ID P1/P2)
+AADServicePrincipalSignInLogs
+| where TimeGenerated > ago(90d)
+| where IPAddress in ("199.19.77.84", "199.19.77.18", "65.87.223.26", "157.22.126.128")
+| summarize First=min(TimeGenerated), Last=max(TimeGenerated), Results=make_set(ResultType), Resources=make_set(ResourceDisplayName), Credentials=make_set(ClientCredentialType) by ServicePrincipalName, AppId, ServicePrincipalCredentialKeyId, IPAddress
+| order by Last desc
