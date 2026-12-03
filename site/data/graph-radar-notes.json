@@ -218,17 +218,30 @@
   },
   "appManagementServicePrincipalConfiguration|credentials": {
    "title": "App management policy: credentials on service principals",
-   "what": "A new restriction for service principals (enterprise applications) in the app management policy. Nothing published yet. Rechecked on 16 November 2026: Microsoft Learn still names no such restriction (the search returns only the federatedIdentityCredential object and its PowerShell cmdlets), so the meaning stays inferred from the name.",
+   "what": "A new restriction for service principals (enterprise applications) in the app management policy. Nothing published yet. Rechecked on 16 November 2026: Microsoft Learn still names no such restriction (the search returns only the federatedIdentityCredential object and its PowerShell cmdlets), so the meaning stays inferred from the name. Rechecked on 3 December 2026: the beta reference page for appManagementServicePrincipalConfiguration still lists only keyCredentials and passwordCredentials, and web searches for the property name return only the general app management policy pages.",
    "uses": [
     "Inventory today: service principals that carry their own secrets or certificates - a common place for forgotten credentials",
     "When documented: block new credentials on service principals the way the policy already can for app registrations"
    ],
    "basis": "name",
-   "checked": "2026-11-16",
-   "articles": [],
+   "checked": "2026-12-03",
+   "articles": [
+    {
+     "title": "appManagementServicePrincipalConfiguration resource type (beta)",
+     "url": "https://learn.microsoft.com/graph/api/resources/appmanagementserviceprincipalconfiguration?view=graph-rest-beta",
+     "by": "Microsoft Learn",
+     "date": "",
+     "rel": "doc",
+     "key": "learn-spconfig",
+     "says": "Describes the service-principal-specific restrictions object of the app management policy; its properties are keyCredentials and passwordCredentials only. It does not name a credentials property.",
+     "kind": "graph-reference"
+    }
+   ],
    "by": "morning routine",
    "searched": [
-    "appManagementApplicationConfiguration federatedIdentityCredentials trustedSubjectNameAndIssuers app management policy (Microsoft Learn MCP search)"
+    "appManagementApplicationConfiguration federatedIdentityCredentials trustedSubjectNameAndIssuers app management policy (Microsoft Learn MCP search)",
+    "\"servicePrincipalRestrictions\" \"credentials\" app management policy (WebSearch)",
+    "appManagementServicePrincipalConfiguration credentials property servicePrincipalRestrictions (Microsoft Learn MCP search)"
    ]
   },
   "federatedIdentityCredentialAuthenticationMethodConfiguration|includeTargets": {
@@ -405,6 +418,89 @@
      "says": "Says administrators can target all or selected agent users and apply policies using custom security attributes; it does not name the userFilter property.",
      "kind": "microsoft-article"
     }
+   ]
+  },
+  "conditionalAccessSessionControls|humanApproval": {
+   "title": "Conditional Access session control: human approval",
+   "what": "A new session control. The name says a person would have to approve before the session (most likely an agent's) continues. Nothing published yet. Rechecked on 3 December 2026: Microsoft Learn's Conditional Access session and grant pages and the agent policy guides still describe no human-approval session control; the only approval flows on Learn are in agent products (Security Copilot agentic sessions, Agent Framework tool approval), not in Conditional Access.",
+   "uses": [
+    "When documented: keep a human in the loop for what AI agents do with your data",
+    "Decide now who would approve - a role, a group or the agent's sponsor"
+   ],
+   "basis": "name",
+   "checked": "2026-12-03",
+   "articles": [
+    {
+     "title": "Conditional Access for agents",
+     "url": "https://learn.microsoft.com/entra/identity/conditional-access/agent-id",
+     "by": "Microsoft Learn",
+     "date": "",
+     "rel": "feature",
+     "says": "The overview of Conditional Access for agents covers the access patterns, blueprint and attribute targeting, licensing (M365 E7, or Agent 365 with Entra P1 or E3) and current limitations, such as policies scoped to Users not applying to agent user accounts. It says nothing about a human-approval session control or humanApproval.",
+     "kind": "microsoft-article"
+    },
+    {
+     "title": "NMM CA012 No persistent browser session v1.0.2 (policy export)",
+     "url": "https://github.com/Get-Nerdio/NMM/blob/main/policies-versioning/conditional-access-policies/CA012%20No%20persistent%20browser%20session/1.0.2_CA012%20No%20persistent%20browser%20session.json",
+     "by": "Nerdio (Get-Nerdio/NMM)",
+     "date": "",
+     "rel": "names-it",
+     "key": "getnerdio",
+     "says": "The policy's sessionControls contain \"humanApproval\": null.",
+     "tested": "Export only, value null",
+     "kind": "code-tool"
+    },
+    {
+     "title": "Export-ConditionalAccessReport-HTML.ps1 (field-label schema)",
+     "url": "https://github.com/ramyogeshwaran/PowerShell/blob/master/Export-ConditionalAccessReport-HTML.ps1",
+     "by": "ramyogeshwaran",
+     "date": "",
+     "rel": "names-it",
+     "key": "ramyogeshwaran",
+     "says": "Maps sessionControls.humanApproval to the report label 'Session controls / Human approval'.",
+     "kind": "code-tool"
+    }
+   ],
+   "by": "morning routine",
+   "searched": [
+    "\"humanApproval\" conditional access session control (WebSearch)",
+    "conditional access session control human approval agent (Microsoft Learn MCP search)",
+    "Conditional Access session control require human approval agents preview (Microsoft Learn MCP search)"
+   ]
+  },
+  "conditionalAccessConditionSet|purviewDataLossPreventionRules": {
+   "title": "Conditional Access condition: Purview DLP rules",
+   "what": "A new condition linking Conditional Access with Microsoft Purview data loss prevention rules. Microsoft's roadmap item RM571397 describes Purview inline DLP for Entra-managed apps in Edge for Business that integrates with a Conditional Access grant control; this property is not named there. Rechecked on 3 December 2026: a search for the exact property name returns only the general Purview DLP policy reference, which does not name it.",
+   "uses": [
+    "When documented: apply a policy when a DLP rule matches, not only by user, app or device",
+    "Talk to the Purview team now - the condition needs DLP rules to exist"
+   ],
+   "basis": "name",
+   "checked": "2026-12-03",
+   "articles": [
+    {
+     "title": "RM571397 - Purview DLP: upgraded inline protection for Entra-managed apps in Edge for Business",
+     "url": "https://mc.merill.net/message/RM571397",
+     "by": "Microsoft 365 roadmap (merill.net)",
+     "date": "",
+     "rel": "feature",
+     "says": "The roadmap item does not name the property. It says Purview inline DLP for Entra-managed apps in Edge for Business will integrate with a Conditional Access grant control (In development; preview Feb CY2027, GA Mar CY2027).",
+     "kind": "message-center"
+    },
+    {
+     "title": "Export-ConditionalAccessReport-HTML.ps1 (field-label schema)",
+     "url": "https://github.com/ramyogeshwaran/PowerShell/blob/master/Export-ConditionalAccessReport-HTML.ps1",
+     "by": "ramyogeshwaran",
+     "date": "",
+     "rel": "names-it",
+     "key": "ramyogeshwaran",
+     "says": "Maps conditions.purviewDataLossPreventionRules to the report label 'Conditions - Other / Purview DLP rules'.",
+     "kind": "code-tool"
+    }
+   ],
+   "by": "morning routine",
+   "searched": [
+    "\"purviewDataLossPreventionRules\" conditional access (WebSearch)"
    ]
   }
  }
