@@ -282,7 +282,7 @@ registerInstrumentations({
 module.exports = provider;
 ```
 
-Reference: [NodeTracerProvider](https://open-telemetry.github.io/opentelemetry-js/classes/_opentelemetry_sdk-trace-node.NodeTracerProvider.html), [OpenAI instrumentation](https://github.com/traceloop/openllmetry-js/tree/main/packages/instrumentation-openai).
+Reference: [TracerProvider](https://open-telemetry.github.io/opentelemetry-js/classes/_opentelemetry_sdk-trace.TracerProvider.html), [OpenAI instrumentation](https://github.com/traceloop/openllmetry-js/tree/main/packages/instrumentation-openai).
 
 Load this file before importing or requiring your model SDK. For example, run `node --require ./tracing.cjs app.cjs` for a CommonJS application. For another SDK, replace the OpenAI package, import, and registration entry with the matching row:
 

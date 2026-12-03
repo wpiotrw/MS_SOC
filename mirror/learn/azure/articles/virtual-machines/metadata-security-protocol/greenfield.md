@@ -1,0 +1,116 @@
+---
+layout: Conceptual
+title: Deploy a VM or virtual machine scale set with MSP - Azure Virtual Machines | Microsoft Learn
+canonicalUrl: https://learn.microsoft.com/en-us/azure/virtual-machines/metadata-security-protocol/greenfield
+breadcrumb_path: ../../breadcrumb/azure-compute/toc.json
+feedback_help_link_url: https://learn.microsoft.com/answers/tags/94/azure-virtual-machines/
+feedback_help_link_type: get-help-at-qna
+feedback_product_url: https://feedback.azure.com/d365community/forum/ec2f1827-be25-ec11-b6e6-000d3a4f0f1c
+feedback_system: Standard
+permissioned-type: public
+recommendations: true
+recommendation_types:
+- Training
+- Certification
+uhfHeaderId: azure
+ms.suite: office
+learn_banner_products:
+- azure-virtual-machines
+manager: rayoflores
+ms.reviewer: azmetadatadev
+description: Learn about deploying a virtual machine or a virtual machine scale set with Metadata Security Protocol (MSP).
+author: kaisulkin
+ms.service: azure-virtual-machines
+ms.topic: how-to
+ms.date: 2026-08-10T00:00:00.0000000Z
+ms.author: kaisulkin
+ai-usage: ai-assisted
+locale: en-us
+document_id: d1924496-eb05-399f-d829-a01e8ce7f26c
+document_version_independent_id: 0dd9cd34-2ba4-1b17-1d95-8bf905765644
+original_content_git_url: https://github.com/MicrosoftDocs/azure-compute-docs-pr/blob/live/articles/virtual-machines/metadata-security-protocol/greenfield.md
+site_name: Docs
+depot_name: Learn.azure-compute
+page_type: conceptual
+toc_rel: ../toc.json
+asset_id: virtual-machines/metadata-security-protocol/greenfield
+moniker_range_name: 
+monikers: []
+item_type: Content
+source_path: articles/virtual-machines/metadata-security-protocol/greenfield.md
+cmProducts:
+- https://authoring-docs-microsoft.poolparty.biz/devrel/2ed91286-6cf7-4b83-810d-75d0ee3b09dd
+- https://authoring-docs-microsoft.poolparty.biz/devrel/96f6b0a2-2fd7-4de1-936d-89ad6e0eb7cc
+- https://authoring-docs-microsoft.poolparty.biz/devrel/4e834929-0ce1-4c1d-9c81-fcb14721edfb
+spProducts:
+- https://authoring-docs-microsoft.poolparty.biz/devrel/6735bd7e-4f7b-457d-b58c-29e6f0198677
+- https://authoring-docs-microsoft.poolparty.biz/devrel/ef8b0a5a-ba0a-4ec0-8636-48246ccd954f
+- https://authoring-docs-microsoft.poolparty.biz/devrel/75670257-a3f0-4627-9981-8046f99219e6
+platformId: ff17af2c-9efb-8b6f-7b01-cfe8e00a15c6
+---
+
+# Deploy a VM or virtual machine scale set with MSP - Azure Virtual Machines | Microsoft Learn
+
+This article explains how to enable the Metadata Security Protocol (MSP) feature while provisioning a new virtual machine (VM) or virtual machine scale set.
+
+## Prerequisites
+
+- Confirm that MSP is available for your subscription and region. For more information, see [Availability and registration](overview#availability-and-registration).
+- Ensure that your image of choice is [compatible](overview#compatibility).
+- Confirm that the VM network permits direct, no-proxy access to WireServer at `168.63.129.16` over TCP ports 80 and 32526. For more information, see [Network and proxy requirements](overview#network-and-proxy-requirements).
+- Configure custom images to bypass HTTP, HTTPS, system, service, and transparent proxies for `168.63.129.16` and `169.254.169.254` before first boot.
+- Familiarize yourself with the [basic configuration](configuration#msp-feature-configuration) options.
+
+## Choose a Linux deployment flow
+
+For Windows VMs, enabling MSP during provisioning automatically installs the `Microsoft.CPlat.ProxyAgent.ProxyAgentWindows` extension.
+
+For Linux VMs, use an image with cloud-init version 24.3 or later, and then use the flow that matches the image:
+
+- If the image contains GPA, enable MSP during initial provisioning.
+- If the image doesn't contain GPA, use API version `2025-04-01` or later and set `proxyAgentSettings.addProxyAgentExtension` to `true`. The platform installs the `Microsoft.CPlat.ProxyAgent.ProxyAgentLinux` extension during initial provisioning.
+
+If you can't use API version `2025-04-01` or later, provision the VM first, install the GPA extension, and then follow [Enable MSP on an existing VM or virtual machine scale set](brownfield).
+
+## Deploy a VM with MSP
+
+### Use an ARM template
+
+To deploy a VM with MSP via an Azure Resource Manager template (ARM template), update `proxyAgentSettings` and use API version `2024-03-01` or later. To install GPA implicitly during Linux provisioning, use API version `2025-04-01` or later. See the [ARM template examples](other-examples/arm-templates).
+
+### Use the REST API
+
+To use the REST API, deploy a VM as you normally would, but with the MSP configuration also applied. Here's an example that references a linked [advanced configuration](advanced-configuration):
+
+```http
+https://management.azure.com/subscriptions/{subscription-id}/resourceGroups/{resource-group-name}/providers/Microsoft.Compute/virtualMachines/{virtualMachine-Name}?api-version=2024-03-01
+
+{
+  "name": "GPAWinVM",
+  "location": "centraluseuap",
+  "properties": {
+    ...
+    ...
+    "securityProfile": {
+      "proxyAgentSettings": {
+        "enabled": true,
+        "keyIncarnationId": 0,
+        "wireServer": {
+          "inVMAccessControlProfileReferenceId": "/subscriptions/{SubscriptionId}/resourceGroups/{ResourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/inVMAccessControlProfiles/{wireServerProfileName}/versions/{version}"
+        },
+        "imds": {
+          "inVMAccessControlProfileReferenceId": "/subscriptions/{SubscriptionId}/resourceGroups/{ResourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/inVMAccessControlProfiles/{imdsProfileName}/versions/{version}"
+        }
+      }
+    },
+  }
+}
+```
+
+### Validate MSP health and VM operations
+
+After you deploy the VM, follow [Validate MSP health and rules](brownfield#validate-msp-health-and-rules). Confirm that the Azure VM Guest Agent and GPA are healthy, verify the intended endpoint modes or linked rules, and run a benign VM extension operation. If the workload uses Azure Backup or restore points, validate those operations before you move to `Enforce` mode.
+
+## Deploy a virtual machine scale set with MSP
+
+By using the same steps for a virtual machine scale set, you apply MSP to every VM within that scale set. Start with a small batch of instances. Validate Guest Agent and GPA health, representative extension operations, and workload-specific backup or restore-point operations before you expand the rollout.

@@ -1,0 +1,666 @@
+---
+layout: Conceptual
+title: Convert audit logs to an allow list - Azure Virtual Machines | Microsoft Learn
+canonicalUrl: https://learn.microsoft.com/en-us/azure/virtual-machines/metadata-security-protocol/other-examples/audit-logs-to-rules
+breadcrumb_path: ../../../breadcrumb/azure-compute/toc.json
+feedback_help_link_url: https://learn.microsoft.com/answers/tags/94/azure-virtual-machines/
+feedback_help_link_type: get-help-at-qna
+feedback_product_url: https://feedback.azure.com/d365community/forum/ec2f1827-be25-ec11-b6e6-000d3a4f0f1c
+feedback_system: Standard
+permissioned-type: public
+recommendations: true
+recommendation_types:
+- Training
+- Certification
+uhfHeaderId: azure
+ms.suite: office
+learn_banner_products:
+- azure-virtual-machines
+manager: rayoflores
+ms.reviewer: azmetadatadev
+description: Collect and convert Metadata Security Protocol audit logs into access-control rules for Azure virtual machines.
+author: kaisulkin
+ms.service: azure-virtual-machines
+ms.topic: how-to
+ms.date: 2026-08-10T00:00:00.0000000Z
+ms.author: kaisulkin
+ai-usage: ai-assisted
+locale: en-us
+document_id: 306e14b2-fb99-76f2-5d2a-c6e0d4f9c384
+document_version_independent_id: 02f6ea73-0306-63ad-a35b-3efb25f33313
+original_content_git_url: https://github.com/MicrosoftDocs/azure-compute-docs-pr/blob/live/articles/virtual-machines/metadata-security-protocol/other-examples/audit-logs-to-rules.md
+site_name: Docs
+depot_name: Learn.azure-compute
+page_type: conceptual
+toc_rel: ../../toc.json
+asset_id: virtual-machines/metadata-security-protocol/other-examples/audit-logs-to-rules
+moniker_range_name: 
+monikers: []
+item_type: Content
+source_path: articles/virtual-machines/metadata-security-protocol/other-examples/audit-logs-to-rules.md
+cmProducts:
+- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
+- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
+- https://authoring-docs-microsoft.poolparty.biz/devrel/2ed91286-6cf7-4b83-810d-75d0ee3b09dd
+spProducts:
+- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
+- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
+- https://authoring-docs-microsoft.poolparty.biz/devrel/6735bd7e-4f7b-457d-b58c-29e6f0198677
+platformId: d08d57eb-6ef0-c98d-5513-75522550bf7c
+---
+
+# Convert audit logs to an allow list - Azure Virtual Machines | Microsoft Learn
+
+With Metadata Security Protocol (MSP), you can define a custom role-based access control (RBAC) allow list to help secure metadata service endpoints. The contents of the allow list come from audit logs. A new resource type in Azure Compute Gallery, `InVMAccessControlProfile`, enables the allow list.
+
+To learn more about RBAC and the `InVMAccessControlProfile` resource type, see [Advanced configuration for MSP](../advanced-configuration).
+
+## Structure of an allow list
+
+An allow list consists of:
+
+- **Identities**: Processes on the machine.
+- **Privileges**: Endpoints that the identities access.
+- **Roles**: A grouping of privileges.
+- **Role assignments**: Roles and the list of identities granted access for those roles.
+
+## Collect audit logs
+
+When you enable MSP in `Audit` or `Enforce` mode, collect VM audit data through [Azure Monitor](/en-us/azure/azure-monitor/vm/data-collection):
+
+- On Windows, configure [Azure Monitor Agent to collect Windows events](/en-us/azure/azure-monitor/vm/data-collection-windows-events) by using the custom XPath query `Windows Azure!*[System[Provider[@Name='GuestProxyAgent']]]`.
+- On Linux, configure [Azure Monitor Agent to collect Syslog events](/en-us/azure/azure-monitor/vm/data-collection-syslog) by selecting facility `LOG_DAEMON` and log level `LOG_DEBUG`.
+
+### Collect local file logs
+
+If you administer the VM, you can also collect GPA logs from its local disk:
+
+1. Locate the Proxy Agent JSON configuration file:
+
+    - On Windows, locate `GuestProxyAgent.json` in the Guest Proxy Agent service folder.
+    - On Linux, locate `/etc/azure/proxy-agent.json`.
+2. In the JSON configuration file, set `logFolder` to the appropriate path:
+
+    - On Windows, use `%SYSTEMDRIVE%\WindowsAzure\ProxyAgent\Logs`.
+    - On Linux, use `/var/log/azure-proxy-agent`.
+3. Restart the appropriate service according to your approved operational runbook:
+
+    - On Windows, restart `GuestProxyAgent`.
+    - On Linux, restart `azure-proxy-agent`.
+4. Perform representative workload operations and wait for `ProxyAgent.Connection.log` to populate.
+5. Collect the connection log from the appropriate path:
+
+    - On Windows, use `C:\WindowsAzure\ProxyAgent\Logs\ProxyAgent.Connection.log`.
+    - On Linux, use `/var/log/azure-proxy-agent/ProxyAgent.Connection.log`.
+
+## Query audit logs
+
+In the Azure portal, open your Log Analytics workspace, select **Logs**, and run the query for the VM operating system. Replace the subscription and resource group placeholders before you run the query.
+
+### Query Windows audit logs
+
+```kusto
+/// Windows VMs
+Event
+| where TimeGenerated > ago(1d)
+| where EventLog == "Windows Azure" and Source == "GuestProxyAgent"
+| where _ResourceId startswith "/subscriptions/<subscription-id>/resourcegroups/<resource-group>"
+| where RenderedDescription has "processFullPath" and RenderedDescription has "runAsElevated" and RenderedDescription has "processCmdLine"
+| extend json = parse_json(RenderedDescription)
+| extend method = json.method, url = json.url, processFullPath = json.processFullPath, username = json.userName, runAsElevated = json.runAsElevated
+| extend userGroups = json.userGroups, ip = json.ip, port = json.port, processCmdLine = json.processCmdLine
+| project TimeGenerated, _ResourceId, url, ip, port, processFullPath, method, username, runAsElevated, processCmdLine
+```
+
+### Query Linux audit logs
+
+```kusto
+/// Linux VMs
+Syslog
+| where TimeGenerated > ago(1d)
+| where ProcessName == "azure-proxy-agent"
+| where _ResourceId startswith "/subscriptions/<subscription-id>/resourcegroups/<resource-group>"
+| where SyslogMessage has "processFullPath" and SyslogMessage has "runAsElevated" and SyslogMessage has "processCmdLine"
+| extend message = substring(SyslogMessage, indexof(SyslogMessage, "{"))
+| extend json = parse_json(message)
+| extend method = json.method, url = json.url, processFullPath = json.processFullPath, username = json.userName, runAsElevated = json.runAsElevated
+| extend userGroups = json.userGroups, ip = json.ip, port = json.port, processCmdLine = json.processCmdLine
+| project TimeGenerated, _ResourceId, url, ip, port, processFullPath, method, username, runAsElevated, processCmdLine
+```
+
+## Interpret proxy and authorization failures
+
+Don't create allow list rules from responses generated by an upstream proxy.
+
+- A GPA authorization failure includes GPA caller identity and rule-evaluation data in the connection or audit log. In `Enforce` mode, GPA returns `401` or `403` when the caller doesn't have the required privilege.
+- A proxy-routing failure can include proxy product headers or branding, a proxy-generated `404` response for `/vmsettings`, or a request to `168.63.129.16` in proxy logs. It might not include a GPA authorization decision because the request didn't follow the expected direct path.
+
+Compare an explicit no-proxy request with the default HTTP behavior before you change an allow list. If proxy interception is present, restore direct WireServer connectivity and collect new audit data. For diagnostic steps, see [WireServer traffic is being sent through a proxy](../troubleshoot-guide#wireserver-traffic-goes-through-a-proxy).
+
+## Convert logs to rules
+
+To create an allow list, you can use an automated method or a manual method.
+
+### Generate an allow list automatically
+
+You can use an allow list generator tool to generate the access control rules. The tool helps parse the audit logs and provides a UI to generate the rules.
+
+1. Download and run the allow list generator tool. On the [latest release page](https://github.com/Azure/GuestProxyAgent/releases/latest), under **Assets**, select `allowListTool.exe`.
+
+    The tool parses the `ProxyAgentConnection` logs and displays the current privileges and identities on the VM.
+2. Create roles and role assignments:
+
+    - To create a role, select a grouping of privileges and give the role a descriptive name.
+    - To create a role assignment, select a role and a grouping of identities. These identities can access the privileges grouped in that role. Give the role assignment a descriptive name.
+
+### Manually create an allow list
+
+After you enable a VM with MSP in `Audit` or `Enforce` mode, the proxy agent captures all the requests being made to the host endpoints.
+
+In the connection logs, you can analyze the applications that are making the requests to the Azure Instance Metadata Service or WireServer endpoints.
+
+[![Screenshot of connection logs.](../images/create-shared-image-gallery/status-log.png)](../images/create-shared-image-gallery/status-log.png#lightbox)
+
+The following example shows the format of the captured JSON.
+
+[![Screenshot of audit logs with captured JSON.](../images/create-shared-image-gallery/parse-json-from-logs.png)](../images/create-shared-image-gallery/parse-json-from-logs.png#lightbox)
+
+In the log file, you can identify the endpoints that you want to secure. These endpoints appear in `privileges` in the final `InVMAccessControlProfile` instance. You can also identify the identities (`identities`) that should have access.
+
+A simple rules schema might look like the following example.
+
+[![Screenshot of a simple rules schema.](../images/create-shared-image-gallery/example-access-control-rules.png)](../images/create-shared-image-gallery/example-access-control-rules.png#lightbox)
+
+## Create an InVMAccessControlProfile instance by using an ARM template
+
+1. [Create a new private gallery](/en-us/azure/virtual-machines/create-gallery) in Azure Compute Gallery.
+2. Create an `InVMAccessControlProfile` definition with parameters for:
+
+    - Gallery name to store in (from step 1)
+    - Profile name
+    - OS type
+    - Host endpoint type (WireServer or Instance Metadata Service)
+3. Create a specific version.
+
+## Sample InVMAccessControlProfile
+
+Here's a sample `InVMAccessControlProfile` instance:
+
+```
+"properties": {
+    "mode": "Enforce",
+    "defaultAccess": "Allow",
+    "rules": {
+      "privileges": [
+        {
+          "name": "GoalState",
+          "path": "/machine",
+          "queryParameters": {
+            "comp": "goalstate"
+          }
+        }
+      ],
+      "roles": [
+        {
+          "name": "Provisioning",
+          "privileges": [
+            "GoalState"
+          ]
+        },
+        {
+          "name": "ManageGuestExtensions",
+          "privileges": [
+            "GoalState"
+          ]
+        },
+        {
+          "name": "MonitoringAndSecret",
+          "privileges": [
+            "GoalState"
+          ]
+        }
+      ],
+      "identities": [
+        {
+          "name": "WinPA",
+          "userName": "SYSTEM",
+          "exePath": "C:\\Windows\\System32\\cscript.exe"
+        },
+        {
+          "name": "GuestAgent",
+          "userName": "SYSTEM",
+          "processName": "WindowsAzureGuestAgent.exe"
+        },
+        {
+          "name": "WaAppAgent",
+          "userName": "SYSTEM",
+          "processName": "WaAppAgent.exe"
+        },
+        {
+          "name": "CollectGuestLogs",
+          "userName": "SYSTEM",
+          "processName": "CollectGuestLogs.exe"
+        },
+        {
+          "name": "AzureProfileExtension",
+          "userName": "SYSTEM",
+          "processName": "AzureProfileExtension.exe"
+        },
+        {
+          "name": "AzurePerfCollectorExtension",
+          "userName": "SYSTEM",
+          "processName": "AzurePerfCollectorExtension.exe"
+        },
+        {
+          "name": "WaSecAgentProv",
+          "userName": "SYSTEM",
+          "processName": "WaSecAgentProv.exe"
+        }
+      ],
+      "roleAssignments": [
+        {
+          "role": "Provisioning",
+          "identities": [
+            "WinPA"
+          ]
+        },
+        {
+          "role": "ManageGuestExtensions",
+          "identities": [
+            "GuestAgent",
+            "WaAppAgent",
+            "CollectGuestLogs"
+          ]
+        },
+        {
+          "role": "MonitoringAndSecret",
+          "identities": [
+            "AzureProfileExtension",
+            "AzurePerfCollectorExtension",
+            "WaSecAgentProv"
+          ]
+        }
+      ]
+    },
+```
+
+### Use PowerShell
+
+If you're using PowerShell to generate an `InVMAccessControlProfile`, ensure that you have the minimum version of 10.1.0 of [PowerShell](https://www.powershellgallery.com/packages/Az.Compute/10.1.0)
+
+Follow these steps to generate an `InVMAccessControlProfile`:
+
+1. Sign in to Azure.
+
+    ```powershell
+    Connect-AzAccount
+    ```
+2. Create the resource group for the private gallery. Skip this step if the resource group already exists.
+
+    ```powershell
+    $resourceGroup = "MyResourceGroup4"
+    $location = "EastUS2EUAP"
+    New-AzResourceGroup -Name $resourceGroup -Location $location
+    ```
+3. Create a private gallery to contain the `InVMAccessControlProfile` artifact.
+
+    ```powershell
+    $galleryName = "MyGallery4"
+    New-AzGallery -ResourceGroupName $resourceGroup -GalleryName $galleryName -Location $location -Description "My custom image gallery"
+    ```
+4. Create the `InVMAccessControlProfile` artifact in the private gallery. For parameter details, see [New-AzGalleryInVMAccessControlProfile](/en-us/powershell/module/az.compute/new-azgalleryinvmaccesscontrolprofile?view=azps-14.3.0).
+
+    ```powershell
+    $InVMAccessControlProfileName= "testInVMAccessControlProfileP"
+    
+    New-AzGalleryInVMAccessControlProfile -ResourceGroupName  $resourceGroup  -GalleryName $galleryName   -GalleryInVMAccessControlProfileName $InVMAccessControlProfileName -Location $location -OsType "Windows" -ApplicableHostEndPoint "WireServer" -Description "this test1"
+    ```
+5. Get the gallery `InVMAccessControlProfile`.
+
+    ```powershell
+    $inVMAccessCP=Get-AzGalleryInVMAccessControlProfile -ResourceGroupName  $resourceGroup  -GalleryName $galleryName   -GalleryInVMAccessControlProfileName $InVMAccessControlProfileName
+    ```
+6. Update the gallery `InVMAccessControlProfile`.
+
+    Once you create the `InVMAccessControlProfile`, the only attribute you can edit is the description. For any other changes, create a new artifact.
+
+    To update the description:
+
+    ```powershell
+    Update-AzGalleryInVMAccessControlProfile -ResourceGroupName  $resourceGroup  -GalleryName $galleryName   -GalleryInVMAccessControlProfileName $InVMAccessControlProfileName -Location $location -Description "this test2"
+    ```
+
+    ![Screenshot of Update InVMAccessControlProfile description. ](../images/create-shared-image-gallery/update-description-invmaccesscontrolprofile.png)
+7. Create an `InVMAccessControlProfileVersion`.
+
+    To create an `InVMAccessControlProfileVersion`, you need a payload. These payloads can be large, especially because of the rules property, so it's not practical to use a single PowerShell command to create the entire resource in one go. The rules property in any version payload consists of four arrays: privileges, roles, identities, and roleAssignments. These arrays can make the payload large and complex. To simplify this process, use the `GalleryInVMAccessControlProfileVersionConfig` PowerShell object. For more information, see [New-AzGalleryInVMAccessControlProfileVersionConfig](/en-us/powershell/module/az.compute/new-azgalleryinvmaccesscontrolprofileversionconfig?view=azps-14.3.0).
+
+    This object allows you to incrementally build the configuration by using various commands to add or remove rule properties. When the configuration object is ready, use it to create an `InVMAccessControlProfileVersion`, described in the upcoming sections.
+
+    If you already have the rules property as a JSON string and prefer not to use the configuration object, you can skip these steps and create the `InVMAccessControlProfileVersion` by using an ARM template deployment. This method is also covered later in this section.
+
+    Payload for reference:
+
+    ```json
+    {
+      "name": "1.0.0",
+      "location": "East US 2 EUAP",
+      "properties": {
+        "mode": "Audit",
+        "defaultAccess": "Deny",
+        "rules": {
+          "privileges": [
+            {
+              "name": "GoalState",
+              "path": "/machine",
+              "queryParameters": {
+                "comp": "goalstate"
+              }
+            }
+          ],
+          "roles": [
+            {
+              "name": "Provisioning",
+              "privileges": [
+                "GoalState"
+              ]
+            }
+          ],
+          "identities": [
+            {
+              "name": "WinPA",
+              "userName": "SYSTEM",
+              "groupName": "Administrators",
+              "exePath": "C:\\Windows\\System32\\cscript.exe",
+              "processName": "cscript"
+            }
+          ],
+          "roleAssignments": [
+            {
+              "role": "Provisioning",
+              "identities": [
+                "WinPA"
+              ]
+            }
+          ]
+        },
+        "targetLocations": [
+          {
+            "name": "East US 2 EUAP"
+          }
+        ],
+        "excludeFromLatest": false
+      }
+    }
+    ```
+8. Create the `InVMAccessControlProfileVersion` configuration.
+
+    ```powershell
+    $inVMAccessControlProfileVersionName= "1.0.0"
+    $targetRegions= @("EastUS2EUAP", "CentralUSEUAP")
+    $inVMAccessConrolProfileVersion = New-AzGalleryInVMAccessControlProfileVersionConfig `
+     -Name $inVMAccessControlProfileVersionName  `
+    -Location $location  `
+    -Mode "Audit"  `
+    -DefaultAccess "Deny" -TargetLocation $targetRegions  -ExcludeFromLatest
+    ```
+
+    ![Screenshot of create profile version config.](../images/create-shared-image-gallery/create-profileversion-config.png)
+
+    Run this command to add each privilege:
+
+    ```powershell
+    Add-AzGalleryInVMAccessControlProfileVersionRulesPrivilege `
+      -GalleryInVmAccessControlProfileVersion $inVMAccessConrolProfileVersion `
+      -PrivilegeName "GoalState" `
+      -Path "/machine" `
+      -QueryParameter @{ comp = "goalstate" }
+    ```
+
+    To remove a privilege:
+
+    ```powershell
+    Remove-AzGalleryInVMAccessControlProfileVersionRulesPrivilege `
+      -GalleryInVmAccessControlProfileVersion $inVMAccessConrolProfileVersion `
+      -PrivilegeName "GoalState2"
+    ```
+
+    Run this command to add each role:
+
+    ```powershell
+    Add-AzGalleryInVMAccessControlProfileVersionRulesRole `
+      -GalleryInVmAccessControlProfileVersion $inVMAccessConrolProfileVersion `
+      -RoleName "Provisioning" `
+      -Privilege @("GoalState")
+    ```
+
+    Run this command to remove roles:
+
+    ```powershell
+    Remove-AzGalleryInVMAccessControlProfileVersionRulesRole `
+      -GalleryInVmAccessControlProfileVersion $inVMAccessConrolProfileVersion `
+      -RoleName "Provisioning2"
+    ```
+
+    Add `RulesIdentity`:
+
+    ```powershell
+    Add-AzGalleryInVMAccessControlProfileVersionRulesIdentity `
+      -GalleryInVmAccessControlProfileVersion $inVMAccessConrolProfileVersion `
+      -IdentityName "WinPA" `
+      -UserName "SYSTEM" `
+      -GroupName "Administrators" `
+      -ExePath "C:\Windows\System32\cscript.exe" `
+      -ProcessName "cscript"
+    ```
+
+    Remove `RulesIdentity`:
+
+    ```powershell
+    Remove-AzGalleryInVMAccessControlProfileVersionRulesIdentity `
+      -GalleryInVmAccessControlProfileVersion $inVMAccessConrolProfileVersion `
+      -IdentityName "WinPA2"
+    ```
+
+    Run this command to add each role assignment:
+
+    ```powershell
+    Add-AzGalleryInVMAccessControlProfileVersionRulesRoleAssignment `
+      -GalleryInVmAccessControlProfileVersion $inVMAccessConrolProfileVersion `
+      -Role "Provisioning" `
+      -Identity @("WinPA")
+    ```
+
+    Remove role assignment:
+
+    ```powershell
+    Remove-AzGalleryInVMAccessControlProfileVersionRulesRoleAssignment `
+      -GalleryInVmAccessControlProfileVersion $inVMAccessConrolProfileVersion `
+      -Role "Provisioning2"
+    ```
+9. Create the gallery `InVMAccessControlProfileVersion`.
+
+    ```powershell
+    New-AzGalleryInVMAccessControlProfileVersion -ResourceGroupName $resourceGroup -GalleryName $galleryName -GalleryInVMAccessControlProfileName   $InVMAccessControlProfileName   -GalleryInVmAccessControlProfileVersion $inVMAccessConrolProfileVersion
+    ```
+
+    ![Screenshot of create InVMAccessControlProfileVersion.](../images/create-shared-image-gallery/create-gallery-invmaccesscontrolprofileversion.png)
+10. Get the `InVMAccessControlProfileVersion`.
+
+    ```powershell
+    $ver = Get-AzGalleryInVMAccessControlProfileVersion -ResourceGroupName $resourceGroup -GalleryName $galleryName -GalleryInVMAccessControlProfileName   $InVMAccessControlProfileName `
+     -GalleryInVMAccessControlProfileVersionName  $inVMAccessControlProfileVersionName
+     $ver | ConvertTo-Json -Depth 10
+    ```
+11. Update the `InVMAccessControlProfileVersion`.
+
+    Create a new `InVMAccessControlProfileVersion` because you can't update most parameters. Here's an example:
+
+    ```powershell
+    $targetRegions= @("EastUS2EUAP")
+    
+    $ver = Get-AzGalleryInVMAccessControlProfileVersion -ResourceGroupName $resourceGroup -GalleryName $galleryName -GalleryInVMAccessControlProfileName   $InVMAccessControlProfileName `
+     -GalleryInVMAccessControlProfileVersionName  $inVMAccessControlProfileVersionName
+
+    Update-AzGalleryInVMAccessControlProfileVersion `
+      -GalleryInVmAccessControlProfileVersion $ver `
+    -TargetLocation $targetRegions -ExcludeFromLatest $true
+    ```
+
+    ![Screenshot of update InVMAccessControlProfileVersion screenshot.](../images/create-shared-image-gallery/update-invmaccesscontrolprofileversion.png)
+12. Delete the `InVMAccessControlProfileVersion`.
+
+    ```powershell
+    Remove-AzGalleryInVMAccessControlProfileVersion -ResourceGroupName $resourceGroup -GalleryName $galleryName -GalleryInVMAccessControlProfileName   $InVMAccessControlProfileName `
+     -GalleryInVMAccessControlProfileVersionName  $inVMAccessControlProfileVersionName
+    ```
+
+    ![Screenshot of delete InVMAccessControlProfileVersion example.](../images/create-shared-image-gallery/delete-invmaccesscontrolprofileversion.png)
+13. List all gallery `InVMAccessControlProfile` resources.
+
+    ```powershell
+    Get-AzGalleryInVMAccessControlProfile -ResourceGroupName "myResourceGroup" -GalleryName "myGallery"
+    ```
+
+    ![Screenshot of List all InVMAccessControlProfiles.](../images/create-shared-image-gallery/get-list-invmaccesscontrolprofile.png)
+
+### Use Azure CLI
+
+Follow these steps to generate an `InVMAccessControlProfile`:
+
+1. Sign in to Azure.
+
+    ```cli
+    az login
+    ```
+2. Create a resource group in the required location.
+
+    ```cli
+    az group create  --resource-group ResourceGroupForINVM  --location eastus
+    ```
+3. Create a gallery to contain the `InVMAccessControlProfile` resource.
+
+    ```cli
+     az sig create --resource-group ResourceGroupForINVM --gallery-name MyGallery67 --location eastus
+    ```
+4. Create an `InVMAccessControlProfile` in the gallery. For command details, see [az sig in-vm-access-control-profile](/en-us/cli/azure/sig/in-vm-access-control-profile?view=azure-cli-latest).
+
+    ```cli
+     az sig in-vm-access-control-profile create --resource-group ResourceGroupForINVM --gallery-name MyGallery67 --name myInVMAccessControlProfileName --location eastus --os-type Linux  --applicable-host-endpoint WireServer
+    ```
+
+    Run this command to see additional details about the commands and properties:
+
+    ```cli
+    az sig in-vm-access-control-profile create --help
+    ```
+
+    ![Screenshot of getting details about InVMAccessControlProfile properties](../images/create-shared-image-gallery/details-cli.png)
+5. Update the `InVMAccessControlProfile`.
+
+    You can only update the description of the `InVMAccessControlProfile`. If additional changes needed, delete the current `InVMAccessControlProfile` and create a new one.
+
+    ```cli
+    az sig in-vm-access-control-profile update --resource-group ResourceGroupForINVM --gallery-name MyGallery67 --name myInVMAccessControlProfileName  --description test
+    ```
+
+    ![Screenshot of updating description of InVMAccessControlProfile](../images/create-shared-image-gallery/update-cli.png)
+6. Get the `InVMAccessControlProfile`.
+
+    ```cli
+    az sig in-vm-access-control-profile show --resource-group ResourceGroupForINVM --gallery-name MyGallery67 --name myInVMAccessControlProfileName
+    ```
+
+    ![Screenshot of get operation for InVMAccessControlProfile](../images/create-shared-image-gallery/get-cli.png)
+7. List all `InVMAccessControlProfile` artifacts.
+
+    This command shows the list of all `InVMAccessControlProfile` under a specific gallery.
+
+    ```cli
+    az sig in-vm-access-control-profile show --resource-group ResourceGroupForINVM --gallery-name MyGallery67
+    ```
+
+    ![Screenshot of list command to show all InVMAccessControlProfile artifacts under a specific gallery](../images/create-shared-image-gallery/list-cli.png)
+8. Create an `InVMAccessControlProfileVersion`.
+
+    You must provide a payload to create an `InVMAccessControlProfileVersion`. This payload can be large, especially because of the rule’s property, which may contain extensive configurations. Instead of passing individual parts of the rules property directly, we’ve introduced a rules parameter that accepts a JSON file as an input. This approach simplifies the process and keeps the command clean and manageable. Here's an example `rules.json` file:
+
+    ```json
+    {
+      "privileges": [
+        {
+          "name": "GoalState",
+          "path": "/machine",
+          "queryParameters": {
+            "comp": "goalstate"
+          }
+        }
+      ],
+      "roles": [
+        {
+          "name": "Provisioning",
+          "privileges": [
+            "GoalState"
+          ]
+        }
+      ],
+      "identities": [
+        {
+          "name": "WinPA",
+          "userName": "SYSTEM",
+          "groupName": "Administrators",
+          "exePath": "C:\\Windows\\System32\\cscript.exe",
+          "processName": "cscript"
+        }
+      ],
+      "roleAssignments": [
+        {
+          "role": "Provisioning",
+          "identities": [
+            "WinPA"
+          ]
+        }
+      ]
+    }
+    ```
+
+    For more information, see [az sig in-vm-access-control-profile-version](/en-us/cli/azure/sig/in-vm-access-control-profile-version?view=azure-cli-latest).
+
+    After you create `rules.json`, use the following command to create the `InVMAccessControlProfileVersion`:
+
+    ```cli
+     az sig in-vm-access-control-profile-version create \
+       --resource-group ResourceGroupForINVM  \
+       --gallery-name MyGallery67  \
+       --profile-name myInVMAccessControlProfileName \
+       --version-name 1.0.0 \
+       --mode Audit \
+       --default-access Deny  \
+       --target-regions EastUS2EUAP  \
+       --exclude-from-latest true \
+       --rules @rules.json
+    ```
+9. Get the `InVMAccessControlProfileVersion`.
+
+    ```cli
+    az sig in-vm-access-control-profile-version show --resource-group ResourceGroupForINVM --gallery-name MyGallery67 --profile-name myInVMAccessControlProfileName --profile-version 1.0.0
+    ```
+
+    ![Screenshot of get command for profile version](../images/create-shared-image-gallery/version-get.png)
+10. List all `InVMAccessControlProfileVersion` artifacts.
+
+    ```cli
+    az sig in-vm-access-control-profile-version list --resource-group ResourceGroupForINVM --gallery-name MyGallery67 --profile-name myInVMAccessControlProfileName
+    ```
+11. Delete the `InVMAccessControlProfileVersion`.
+
+    Before you delete any `InVMAccessControlProfileVersion`, ensure it's not being used by any `InVMAccessControlProfile` on any virtual machine or virtual machine scale set.
+
+    ```cli
+    az sig in-vm-access-control-profile-version delete --resource-group ResourceGroupForINVM --gallery-name MyGallery67 --profile-name myInVMAccessControlProfileName --profile-version 1.0.0
+    ```
+12. Delete the `InVMAccessControlProfile`.
+
+    ```cli
+    az sig in-vm-access-control-profile delete --resource-group ResourceGroupForINVM --gallery-name MyGallery67 --name myInVMAccessControlProfileName
+    ```

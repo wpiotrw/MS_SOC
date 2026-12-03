@@ -69,7 +69,7 @@ To learn more, see [Copilot code reviews for Azure Repos](https://devblogs.micro
 | [Copilot Code Review configuration changes in the audit log](/en-us/azure/devops/release-notes/2026/sprint-281-update#audit-log-events-for-copilot-code-review) | ![Done](roadmap/2023/media/checkmark.png)2026 Q4 |
 | [Organization controls for enabling Copilot code reviews in projects](/en-us/azure/devops/release-notes/roadmap/2027/repos/copilot-code-review-project-controls) | 2027 Q1 |
 | [Exclude files and folders from Copilot code reviews](/en-us/azure/devops/release-notes/roadmap/2027/repos/copilot-code-review-file-exclusions) | 2027 Q1 |
-| [Allow Copilot to approve pull requests](/en-us/azure/devops/release-notes/roadmap/2027/repos/copilot-pull-request-approval) | 2027 Q1 |
+| [Allow Copilot to approve pull requests](/en-us/azure/devops/release-notes/roadmap/2027/repos/copilot-pull-request-approval) | Future |
 
 ### GitHub Advanced Security for Azure DevOps
 
@@ -157,7 +157,6 @@ For the past several years, all our pipelines investments have been in the area 
 | **2027 Q1** | [Work item Import/Export to Microsoft Excel](/en-us/azure/devops/release-notes/roadmap/2026/boards/import-export-excel) | Boards |
 | [Organization controls for enabling Copilot code reviews in projects](/en-us/azure/devops/release-notes/roadmap/2027/repos/copilot-code-review-project-controls) | Repos |
 | [Exclude files and folders from Copilot code reviews](/en-us/azure/devops/release-notes/roadmap/2027/repos/copilot-code-review-file-exclusions) | Repos |
-| [Allow Copilot to approve pull requests](/en-us/azure/devops/release-notes/roadmap/2027/repos/copilot-pull-request-approval) | Repos |
 | **Future** | [Auditing GA](/en-us/azure/devops/release-notes/roadmap/auditing-ga) | General |
 | [Move your organization to a different geography (geo move)](/en-us/azure/devops/release-notes/roadmap/geo-move) | General |
 | [Policies to disable authentication methods](/en-us/azure/devops/release-notes/roadmap/disable-alternate-auth-policy) | General |
@@ -165,6 +164,7 @@ For the past several years, all our pipelines investments have been in the area 
 | [AI security detections for non-CodeQL supported languages](/en-us/azure/devops/release-notes/roadmap/2026/ghazdo/security-detections) | GitHub Advanced Security for Azure DevOps |
 | [Code-to-cloud integration with Defender for Cloud](/en-us/azure/devops/release-notes/roadmap/2026/ghazdo/code-to-cloud) | GitHub Advanced Security for Azure DevOps |
 | [Report YAML stage status in deployment control on work items](/en-us/azure/devops/release-notes/roadmap/2024/boards-yaml-stage-status-on-work-item) | Boards |
+| [Allow Copilot to approve pull requests](/en-us/azure/devops/release-notes/roadmap/2027/repos/copilot-pull-request-approval) | Repos |
 | [Ability to run tasks on next available Node version, if targetedversion is not available](/en-us/azure/devops/release-notes/roadmap/2022/pick-next-runner) | Pipelines |
 | [In the Box tasks support Node.js 24](/en-us/azure/devops/release-notes/roadmap/2026/in-the-box-tasks) | Pipelines |
 | [Retire Node 6, 10 and 16 from the Agent](/en-us/azure/devops/release-notes/roadmap/2026/retire-node-6) | Pipelines |

@@ -199,6 +199,7 @@ https://learn.microsoft.com/en-us/graph/mcp-server/use-enterprise-mcp-server-mic
 https://learn.microsoft.com/en-us/graph/mcp-server/use-it-admins-mcp-server-copilot-studio
 https://learn.microsoft.com/en-us/graph/mcp-server/use-it-admins-mcp-server-microsoft-foundry
 https://learn.microsoft.com/en-us/graph/microsoft-graph-activity-logs-overview
+https://learn.microsoft.com/en-us/graph/migrate-exchange-web-services-api-mapping
 https://learn.microsoft.com/en-us/graph/outlook-change-notifications-overview
 https://learn.microsoft.com/en-us/graph/outlook-share-or-delegate-calendar
 https://learn.microsoft.com/en-us/graph/people-data-sources

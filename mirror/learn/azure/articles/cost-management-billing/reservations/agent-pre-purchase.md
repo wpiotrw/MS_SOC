@@ -23,7 +23,7 @@ ms.reviewer: primittal
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: how-to
-ms.date: 2026-11-19T00:00:00.0000000Z
+ms.date: 2026-12-02T00:00:00.0000000Z
 ms.author: primittal
 locale: en-us
 document_id: eaa37d0e-57fb-d5c7-f570-440f92f9d7dc
@@ -54,11 +54,15 @@ platformId: 6bba820a-12ec-6677-3d80-682ffabe7e24
 
 Important
 
-**Changes to Microsoft Agent prepurchase plan availability starting January 1, 2027**
+**Changes to Microsoft Agent pre-purchase plan availability starting January 1, 2027**
 
-Starting January 1, 2027, you can buy or renew the Microsoft Agent prepurchase plan only through an Enterprise Agreement (EA) or a Cloud Solution Provider (CSP) partner. Buy online channels and built-in tiered volume discounts will no longer apply.
+Starting January 1, 2027, new purchases of Microsoft Agent pre-purchase plans will be available only through eligible Enterprise Agreements (EA). New purchases through Microsoft Customer Agreement for enterprise (MCA-E), Cloud Solution Provider (CSP) partners, and direct online channels will no longer be available.
 
-If you have a Microsoft Customer Agreement for enterprise (MCA-E), you can't buy or renew Microsoft Agent prepurchase plans starting January 1, 2027. Consider AI Flex Plan for your Microsoft AI portfolio instead. To learn more, see the [Flex Plan overview](../benefits/flex-plan/flex-plan-overview).
+Renewals of existing pre-purchase plan commitments will no longer be supported through any channel, including EA, starting January 1, 2027. Built-in tiered volume discounts will no longer apply to new purchases.
+
+Existing pre-purchase plan commitments remain valid through their terms. You can continue using your remaining balance until your plan expires. Any unused balance at expiration is forfeited.
+
+Eligible MCA-E customers can consider AI Flex Plan for participating Microsoft AI services instead. To learn more, see the [Flex Plan overview](../benefits/flex-plan/flex-plan-overview).
 
 Save on select services across Microsoft Foundry, Microsoft Copilot Studio\*, Copilot Cowork, Microsoft Fabric, and GitHub costs when you buy a prepurchase plan. Prepurchase plans are commit units (CUs) bought at discounted tiers in your purchasing currency for a specific product. The more you buy, the greater the discount. Purchased CUs pay down qualifying costs in US dollars (USD). So, for example if Microsoft Copilot Studio or Microsoft Foundry generates a retail cost of $100 based on Copilot Credit and Microsoft Foundry usage, then 100 Agent CUs (ACUs) are consumed.
 

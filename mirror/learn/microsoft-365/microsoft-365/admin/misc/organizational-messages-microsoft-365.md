@@ -128,9 +128,9 @@ Advanced features are experiences in organizational messages that are restricted
 
 Admins and users can access these advanced features for organizational messages when the tenant has at least one of the following licenses:
 
-- Microsoft 365 E3, or E5 license.
-- Office 365 E3 or Office 365 E5 license.
-- Windows Enterprise E3 or E5 license.
+- Microsoft 365 E3, E5, or E7 license
+- Office 365 E3, Office 365 E5, or Office 365 E7 license
+- Windows Enterprise E3, E5, or E7 license
 
 ## Access the Organizational messages experience
 

@@ -21,7 +21,7 @@ ms.sitesec: library
 ms.localizationpriority: medium
 ms.author: direek
 author: WindowsCommunications
-ms.date: 2026-12-01T00:00:00.0000000Z
+ms.date: 2026-12-03T00:00:00.0000000Z
 locale: en-us
 document_id: 23a22fef-6025-c344-f03d-d8b2b87db03f
 document_version_independent_id: 23a22fef-6025-c344-f03d-d8b2b87db03f
@@ -39,11 +39,11 @@ monikers: []
 item_type: Content
 source_path: windows/release-information/status-windows-11-25H2.md
 cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/19ec6774-09b8-473e-a17e-b17b518bbad7
 - https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
+- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/19ec6774-09b8-473e-a17e-b17b518bbad7
 spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ade36b61-c646-4bd8-87ee-f3a843461962
 - https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
+- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ade36b61-c646-4bd8-87ee-f3a843461962
 platformId: a266b635-a4c6-9c45-d46b-83459037ab56
 ---
 
@@ -74,11 +74,61 @@ See open issues, content updated in the last 30 days, and information on [safegu
 
 | Summary | Originating update | Status | Last updated |
 | --- | --- | --- | --- |
+| **Windows might not start on devices with old versions of the PxHlpa64.sys driver**Affected devices might restart repeatedly or open the Windows recovery screen. | OS Build 26200.9818[KB5127936](https://support.microsoft.com/help/5127936)2026-10-28 | Confirmed | 2026-12-02 19:18 PT |
 | **SQL Server linked server connections might remain open**Connections to external databases such as Oracle and PostgreSQL can accumulate over time | OS Build 26200.9711[KB5127648](https://support.microsoft.com/help/5127648)2026-10-13 | Confirmed | 2026-11-23 18:35 PT |
 | **USB audio devices might fail to start or produce no sound**Some USB Audio Class 1.0 devices display Code 10 or fail in multichannel audio modes after installing the Sept. 8 update | OS Build 26200.9445[KB5124008](https://support.microsoft.com/help/5124008)2026-09-08 | Resolved[KB5132061](https://support.microsoft.com/help/5132061) | 2026-11-10 10:27 PT |
 | **Remote Desktop connections might fail for non-admin users with error 0xC000000D**This issue affects non-admin users connecting through Remote Desktop with Administrator protection enabled. | OS Build 26200.9550[KB5124010](https://support.microsoft.com/help/5124010)2026-09-22 | Resolved[KB5127936](https://support.microsoft.com/help/5127936) | 2026-10-28 22:02 PT |
 
 ## Issue details
+
+### December 2026
+
+#### Windows might not start on devices with old versions of the PxHlpa64.sys driver
+
+| **Status** | **Originating update** | **History** |
+| --- | --- | --- |
+ Confirmed | OS Build 26200.9818[KB5127936](https://support.microsoft.com/help/5127936)2026-10-28 | Last updated: 2026-12-02, 19:18 PTOpened: 2026-12-02, 19:09 PT |
+
+After installing Windows updates released on or after October 28, 2026 ([KB5127936](https://support.microsoft.com/help/5127936)) and restarting the device, some Windows devices with Adobe Photoshop Elements 9 or older versions of Roxio or Corel disc-burning software might not start. Affected devices might restart repeatedly, stop responding at the Windows logo, or open Automatic Repair or the Windows recovery screen.
+
+This issue occurs on devices with version 3.1.16 or earlier of the PxHlpa64.sys driver. This driver is installed by Adobe Photoshop Elements 9 and older versions of Roxio, Corel, or Sonic disc-burning software. When virtualization-based security (VBS) is enabled, Windows cannot load the affected driver during startup. Driver version 3.1.17 and later versions are not affected.
+
+Before installing Windows updates released on or after October 28, 2026 ([KB5127936](https://support.microsoft.com/help/5127936)), check the version of PxHlpa64.sys in **C:\Windows\System32\drivers**. To see the version, right-click the file, select **Properties**, and then select the **Details** tab. If the driver version is 3.1.16 or earlier, install the latest version of the driver. Updating the associated software to the latest version should install a compatible driver version. If you no longer use the software that installed the driver, uninstall the software from **Settings &gt; Apps &gt; Installed apps**, and then restart the device. 
+
+After updating or removing the driver, go to **Settings &gt; Windows Update**, select **Check for updates**, and install the available updates. 
+
+**Workaround:**
+
+If Windows does not start, open the [Windows Recovery Environment](https://support.microsoft.com/windows/experience/backup-recovery/windows-recovery-environment) and select **Troubleshoot** &gt; **Advanced options** &gt; **Command Prompt**. If the device uses BitLocker Device Encryption, you might be prompted for the BitLocker recovery key.
+
+In the Windows Recovery Environment, the drive where Windows is installed might use a different letter than it normally does. For example, the drive that is normally C: might appear as D: or E:. To find the correct drive, run the following command: 
+
+```
+for %d in (C D E F G H I J K L M N O P Q R S T U V W Y Z) do @if exist %d:\Windows\System32\drivers\PxHlpa64.sys echo ren %d:\Windows\System32\drivers\PxHlpa64.sys PxHlpa64.sys.old
+```
+
+This command displays a rename command for each drive where the driver is found. It does not make any changes to the device. If no result appears, PxHlpa64.sys isn't installed on the device, and this workaround doesn't apply. If the driver is not installed on the device, but you are still experiencing device restarts, please contact [Microsoft Support](https://support.serviceshub.microsoft.com/supportforbusiness/onboardinguView/~/helpSupport). 
+
+Next, copy the displayed command for the Windows installation you want to fix, paste it at the command prompt, and press Enter. This renames PxHlpa64.sys so that Windows does not load it during startup. 
+
+For example: 
+
+```
+ren D:\Windows\System32\drivers\PxHlpa64.sys PxHlpa64.sys.old 
+```
+
+Type **exit**, press Enter, and then select **Continue** to start Windows. 
+
+After using the recovery steps above, check the version of PxHlpa64.sys.old in **C:\Windows\System32\drivers**. To see the version, right-click the file, select **Properties**, and then select the **Details** tab. If the driver version is 3.1.16 or earlier, install the latest version of the driver. Updating the associated software to the latest version should install a compatible driver version. If you no longer use the software that installed the driver, uninstall the software from **Settings &gt; Apps &gt; Installed apps**, and then restart the device. 
+
+**Next steps:** Microsoft is working on a resolution for this issue, which is planned to be released in the coming days. More information will be provided when it becomes available. 
+
+**Affected platforms:**
+
+- ​Client: Windows 11, version 26H2; Windows 11, version 26H1; Windows 11, version 25H2; Windows 11, version 24H2
+- ​Server: None
+
+Back to top
 
 ### November 2026
 

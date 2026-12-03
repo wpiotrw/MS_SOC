@@ -11,9 +11,9 @@ recommendation_types:
 - Training
 - Certification
 feedback_product_url: https://techcommunity.microsoft.com/t5/azure-virtual-desktop/idb-p/AzureVirtualDesktop
-author: rocolem
+author: thhickli
 manager: eliotgra
-ms.author: rocolem
+ms.author: thhickli
 ms.service: azure-virtual-desktop
 description: Azure Virtual Desktop supports Ephemeral OS disks, enabling stateless workloads with improved performance and efficiency. These disks use local VM storage, eliminating persistence in remote Azure Storage. This architecture reduces latency for read/write operations and accelerates VM reimaging. Disk placement is controlled via the DiffDiskPlacement property, allowing configuration on either the OS cache or temp disk. Additionally, the Windows VM page file is optimized to reside on the OS disk. These enhancements make Ephemeral OS disks a strategic choice for high-performance, non-persistent virtual desktop environments.
 ms.topic: article
@@ -72,8 +72,7 @@ The following features aren't supported with Ephemeral OS disks:
 Note
 
 - Ephemeral OS disks in Azure Virtual Desktop are supported only in [pooled host pools configured with session host configuration](../../deploy-azure-virtual-desktop).
-- Ephemeral OS disks aren't supported with NVMe and premium SSD during preview.
-- Ephemeral OS disks are only available in Azure and are not supported in Azure Government during preview.
+- Ephemeral OS disks are currently only available in Azure and are not supported in Azure Government.
 
 ### Size Requirements
 

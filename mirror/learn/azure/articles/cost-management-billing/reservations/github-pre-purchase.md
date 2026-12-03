@@ -23,7 +23,7 @@ ms.reviewer: primittal
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: how-to
-ms.date: 2026-11-19T00:00:00.0000000Z
+ms.date: 2026-12-02T00:00:00.0000000Z
 ms.author: primittal
 locale: en-us
 document_id: d479f479-42f7-c818-e9df-d16bad8940e8
@@ -52,9 +52,13 @@ Important
 
 **Changes to GitHub pre-purchase plan availability starting January 1, 2027**
 
-Starting January 1, 2027, you can buy or renew the GitHub pre-purchase plan only through an Enterprise Agreement (EA) or a Cloud Solution Provider (CSP) partner. Buy online channels and built-in tiered volume discounts no longer apply.
+Starting January 1, 2027, new purchases of GitHub pre-purchase plans will be available only through eligible Enterprise Agreements (EA). New purchases through Microsoft Customer Agreement for enterprise (MCA-E), Cloud Solution Provider (CSP) partners, and direct online channels will no longer be available.
 
-If you have a Microsoft Customer Agreement for enterprise (MCA-E), you can't buy or renew GitHub pre-purchase plans starting January 1, 2027. Consider GitHub Flex Plan for your GitHub portfolio instead. To learn more, see the [Flex Plan overview](../benefits/flex-plan/flex-plan-overview).
+Renewals of existing pre-purchase plan commitments will no longer be supported through any channel, including EA, starting January 1, 2027. Built-in tiered volume discounts will no longer apply to new purchases.
+
+Existing pre-purchase plan commitments remain valid through their terms. You can continue using your remaining balance until your plan expires. Any unused balance at expiration is forfeited.
+
+Eligible MCA-E customers can consider GitHub Flex Plan for their GitHub portfolio instead. To learn more, see the [Flex Plan overview](../benefits/flex-plan/flex-plan-overview).
 
 Save on your GitHub costs when you buy a Pre-Purchase plan. Pre-Purchase plans are commit units (CUs) bought at discounted tiers in your purchasing currency for a specific product. The more you buy, the greater the discount. Purchased CUs pay down qualifying costs in US dollars (USD). So, if GitHub generates a retail cost of $100 based on GitHub usage, then 100 GitHub CUs (GCUs) are consumed.
 

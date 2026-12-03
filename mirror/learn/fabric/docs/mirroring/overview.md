@@ -15,7 +15,7 @@ ms.author: misaacs
 ms.subservice: mirroring
 description: Learn about mirrored databases in Microsoft Fabric.
 ms.reviewer: sbahadur, maprycem, tinglee
-ms.date: 2026-08-28T00:00:00.0000000Z
+ms.date: 2026-11-19T00:00:00.0000000Z
 ms.topic: overview
 ms.search.form: Fabric Mirroring
 locale: en-us
@@ -180,7 +180,7 @@ ON Affiliation.AffiliationId = Contoso.RecordTypeID;
 
 ## Cost of mirroring
 
-For database mirroring and open mirroring, the Fabric compute and OneLake storage are free up to a capacity-based limit.
+On provisioned capacities (F2 or higher), database mirroring and open mirroring offer the following compute and storage benefits. For F0 charges, see [Mirroring on F0](../enterprise/on-demand-billing-meters-multipliers#mirroring-on-f0).
 
 - Storage for replicas is free up to a limit based on the capacity size. Mirroring offers a free terabyte of mirroring storage for every capacity unit (CU) you purchase. For example, if you purchase an F64 capacity, you get 64 free terabytes worth of storage, exclusively used for mirroring. You pay for OneLake storage if you exceed the free mirroring storage limit or when the capacity is paused. For more information, see [Microsoft Fabric Pricing](https://azure.microsoft.com/pricing/details/microsoft-fabric/).
 - Background Fabric compute used to replicate your data into Fabric OneLake is free and doesn't consume capacity. Requests directly to the OneLake for mirrored data consume capacity as normal OneLake compute consumption. The compute for querying data by using SQL, Power BI, or Spark is charged at regular rates.

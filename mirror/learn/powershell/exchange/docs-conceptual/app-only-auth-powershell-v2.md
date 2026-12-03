@@ -30,7 +30,7 @@ description: Learn how to configure app-only authentication (also known as certi
 locale: en-us
 document_id: 2fecbc38-036a-537b-ad7d-a760109dc7dd
 document_version_independent_id: 764a554a-8648-9a5b-5562-c59c5be97730
-original_content_git_url: https://github.com/MicrosoftDocs/office-docs-powershell/blob/live/exchange/docs-conceptual/app-only-auth-powershell-v2.md
+original_content_git_url: https://github.com/MicrosoftDocs/office-docs-powershell-pr/blob/live/exchange/docs-conceptual/app-only-auth-powershell-v2.md
 default_moniker: exchange-ps
 site_name: Docs
 depot_name: MSDN.exchange-ps

@@ -15,7 +15,7 @@ feedback_system: OpenSource
 ms.subservice: apps
 ms.update-cycle: 365-days
 description: Learn how to assign standard roles when adding users to your Partner Center account.
-ms.date: 2026-10-14T00:00:00.0000000Z
+ms.date: 2026-12-03T00:00:00.0000000Z
 ms.topic: article
 ms.localizationpriority: high
 ms.custom: sfi-ga-nochange
@@ -59,7 +59,7 @@ The **owner** of the account is the person who first created it with a Microsoft
 | Role | Description |
 | --- | --- |
 | Manager | Has complete access to the account, except for changing tax and payout settings. This includes managing users in Partner Center, but note that the ability to create and delete users in the Microsoft Entra ID tenant is dependent on the account's permission in Microsoft Entra ID. That is, if a user is assigned the Manager role, but does not have global administrator permissions in the organization's Microsoft Entra ID, they will not be able to create new users or delete users from the directory (though they can change a user's Partner Center role). **Note:** if the Partner Center account is associated with more than one Microsoft Entra ID tenant, a Manager can’t see complete details for a user (including first name, last name, password recovery email, and whether they are a Microsoft Entra ID global administrator) unless they are signed in to the same tenant as that user with an account that has global administrator permissions for that tenant. However, they can add and remove users in any tenant that is associated with the Partner Center account. |
-| Developer | Can upload packages and submit apps and add-ons, and can view the [Usage report](/en-us/partner-center/usage-report) for telemetry details. Can access [Cross-Device Experiences](https://developer.microsoft.com/windows/project-rome) functionality. Can’t view financial info or account settings. |
+| Developer | Can upload packages and submit apps and add-ons, and can view the [Usage report](/en-us/partner-center/usage-report) for telemetry details. Can access [Cross-Device Experiences](/en-us/windows/project-rome/) functionality. Can’t view financial info or account settings. |
 | Business Contributor | Can view [Health](/en-us/partner-center/health-report) and [Usage](/en-us/partner-center/usage-report) reports. Can't create or submit products, change account settings, or view financial info. |
 | Finance Contributor | Can view [payout reports](/en-us/partner-center/payout-statement), financial info, and acquisition reports. Can’t make any changes to apps, add-ons, or account settings. |
 | Marketer | Can view non-financial [analytic reports](/en-us/partner-center/analyze-app-performance). Can’t make any changes to apps, add-ons, or account settings. |

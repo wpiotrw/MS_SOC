@@ -15,8 +15,8 @@ ms.service: windows-client
 ms.subservice: itpro-updates
 ms.topic: how-to
 manager: naengler
-ms.author: adityamiddha
-author: adityamiddha
+author: officedocspr5
+ms.author: odocspr
 ms.date: 2026-06-24T00:00:00.0000000Z
 ai-usage: ai-assisted
 locale: en-us
@@ -36,13 +36,13 @@ monikers: []
 item_type: Content
 source_path: windows/deployment/do/mcc-ent-https-linux-guide.md
 cmProducts:
+- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
 - https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
 - https://authoring-docs-microsoft.poolparty.biz/devrel/a3955c7b-f5ee-420d-aff5-d7119738f38b
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
 spProducts:
+- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
 - https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
 - https://authoring-docs-microsoft.poolparty.biz/devrel/b31948f4-2f38-404b-ac93-c3c8c5b3ae33
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
 platformId: fa590920-a76d-c538-0c42-b03afcdbe6f5
 ---
 

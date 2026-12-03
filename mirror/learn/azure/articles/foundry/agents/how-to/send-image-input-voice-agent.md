@@ -24,7 +24,7 @@ ms.collection: ce-skilling-ai-copilot
 ms.update-cycle: 90-days
 ms.service: microsoft-foundry
 description: Learn how to send text and image input in one turn to a voice agent in Microsoft Foundry Agent Service and validate the response.
-ms.date: 2026-11-12T00:00:00.0000000Z
+ms.date: 2026-12-02T00:00:00.0000000Z
 ms.subservice: foundry-agent-service
 ms.topic: how-to
 ms.custom: doc-kit-assisted
@@ -76,7 +76,6 @@ Model-specific image support and SDK experimental diagnostics are separate from 
 - A model deployment that supports image input. A voice-capable model isn't necessarily image-capable. Confirm support for the deployment selected by your agent.
 - A small, non-sensitive image for your first test. Don't use customer data, credentials, or screenshots that contain secrets.
 - The Azure CLI, signed in with `az login`.
-- The public voice-agent samples for [Python](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/voice-agents), [C#](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/csharp/VoiceAgents), [JavaScript](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/javascript/voice-agents), [TypeScript](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/typescript/voice-agents), or [Java](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/java/voice-agents).
 
 ::: zone pivot="python"
 
@@ -135,8 +134,6 @@ Use `AIProjectClient` with `DefaultAzureCredential`, and open the connection thr
 
 The Python SDK exposes `input_image`, `image_url`, and `detail` through `RealtimeConversationItemMessageUserContent`.
 
-Use the public [Python realtime text sample](https://github.com/microsoft-foundry/foundry-samples/blob/main/samples/python/voice-agents/voice_agent_realtime_text_conversation.py) for the connection, event loop, response timeout, error handling, and cleanup pattern.
-
 ::: zone-end
 
 ::: zone pivot="csharp"
@@ -144,8 +141,6 @@ Use the public [Python realtime text sample](https://github.com/microsoft-foundr
 Use `AIProjectClient` with `DefaultAzureCredential`, and open the connection through `ProjectsRealtimeClient.StartSessionAsync`. The returned `ProjectsRealtimeSessionClient` uses the same realtime command and event model as the OpenAI .NET client.
 
 Use the session's protocol-method overload, `SendCommandAsync(BinaryData, RequestOptions)`, to send the complete, verified client event.
-
-Use the public [C# realtime text and tools sample](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/csharp/VoiceAgents/realtime-text-and-tools) for the connection and response lifecycle.
 
 ::: zone-end
 
@@ -155,8 +150,6 @@ Use `AIProjectClient` with `DefaultAzureCredential`, and open the connection thr
 
 The JavaScript SDK exposes `input_image`, `image_url`, and `detail` through `RealtimeConversationItemMessageUserContent`. `VoiceAgentConnection.sendEvent` sends the complete client protocol event.
 
-Use the public [JavaScript realtime text and tools sample](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/javascript/voice-agents/realtime-text-and-tools) or its [TypeScript equivalent](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/typescript/voice-agents/realtime-text-and-tools) for the connection and response lifecycle. For a browser application, start with the [browser voice console](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/javascript/voice-agents/browser-voice-console) so authentication stays on the server.
-
 ::: zone-end
 
 ::: zone pivot="java"
@@ -164,8 +157,6 @@ Use the public [JavaScript realtime text and tools sample](https://github.com/mi
 Use `AgentsClientBuilder` with `DefaultAzureCredentialBuilder`, enable the SDK's preview APIs with `allowPreview(true)`, and create a `BetaVoiceAgentWebSocketSessionClient` through `BetaVoiceAgentWebSocketClient.openWebSocketSession`. This SDK setting is separate from service availability.
 
 Version 2.6.0 doesn't expose a typed image content model. Use the session's `sendEvent(BinaryData)` overload to send the complete, verified client event.
-
-Use the public [Java realtime text sample](https://github.com/microsoft-foundry/foundry-samples/blob/main/samples/java/voice-agents/src/main/java/com/azure/ai/agents/voice/VoiceAgentLiveTextConversationSample.java) for the connection, receive loop, timeout, response handling, and cleanup pattern.
 
 ::: zone-end
 

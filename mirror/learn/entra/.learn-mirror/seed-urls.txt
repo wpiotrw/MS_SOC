@@ -52,6 +52,7 @@ https://learn.microsoft.com/en-us/entra/external-id/customers/reference-bring-yo
 https://learn.microsoft.com/en-us/entra/external-id/customers/samples-ciam-all
 https://learn.microsoft.com/en-us/entra/external-id/direct-federation
 https://learn.microsoft.com/en-us/entra/external-id/tenant-restrictions-v2
+https://learn.microsoft.com/en-us/entra/external-id/user-properties
 https://learn.microsoft.com/en-us/entra/external-id/whats-new-docs
 https://learn.microsoft.com/en-us/entra/fun
 https://learn.microsoft.com/en-us/entra/fundamentals/agent-id/what-is-microsoft-entra-agent-id
@@ -131,13 +132,20 @@ https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-manage-inter
 https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-manage-users-groups-assignment
 https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-network-content-filtering
 https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-transport-layer-security-settings-managed-certificate
+https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-use-gsatracert
 https://learn.microsoft.com/en-us/entra/global-secure-access/reference-current-known-limitations
 https://learn.microsoft.com/en-us/entra/global-secure-access/reference-private-access-sensor-release-history
 https://learn.microsoft.com/en-us/entra/global-secure-access/reference-version-history
 https://learn.microsoft.com/en-us/entra/global-secure-access/reference-windows-client-release-history
 https://learn.microsoft.com/en-us/entra/global-secure-access/troubleshoot-global-secure-access-client-diagnostics-health-check
 https://learn.microsoft.com/en-us/entra/global-secure-access/troubleshoot-prompt-injection-protection
+https://learn.microsoft.com/en-us/entra/global-secure-access/tutorial-internet-access-enable-traffic-forwarding
+https://learn.microsoft.com/en-us/entra/global-secure-access/tutorial-microsoft-traffic-enable-profile
 https://learn.microsoft.com/en-us/entra/global-secure-access/tutorial-private-access-connector-setup
+https://learn.microsoft.com/en-us/entra/global-secure-access/tutorial-private-access-enable-traffic-forwarding
+https://learn.microsoft.com/en-us/entra/global-secure-access/tutorial-private-access-intelligent-local-access
+https://learn.microsoft.com/en-us/entra/global-secure-access/tutorial-private-access-introduction
+https://learn.microsoft.com/en-us/entra/global-secure-access/tutorial-private-access-vpn-replacement
 https://learn.microsoft.com/en-us/entra/how-provisioning-to-active-directory-works
 https://learn.microsoft.com/en-us/entra/how-to-attribute-mapping-entra-to-active-directory
 https://learn.microsoft.com/en-us/entra/how-to-configure-entra-to-active-directory
@@ -154,6 +162,7 @@ https://learn.microsoft.com/en-us/entra/id-governance/catalog-access-reviews-acc
 https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-access-drift
 https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-access-package-resources
 https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-access-reviews-create
+https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-configure-id-protection-approvals
 https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-reports
 https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-request-access
 https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-request-approve
@@ -195,10 +204,13 @@ https://learn.microsoft.com/en-us/entra/id-governance/scenarios/least-privileged
 https://learn.microsoft.com/en-us/entra/id-governance/tenant-governance/configuration-baseline-templates
 https://learn.microsoft.com/en-us/entra/id-governance/tenant-governance/configuration-deployments
 https://learn.microsoft.com/en-us/entra/id-governance/tenant-governance/configuration-management
+https://learn.microsoft.com/en-us/entra/id-governance/tenant-governance/deployment-guide
+https://learn.microsoft.com/en-us/entra/id-governance/tenant-governance/governance-policy-templates
 https://learn.microsoft.com/en-us/entra/id-governance/tenant-governance/how-to-create-configuration-deployment
 https://learn.microsoft.com/en-us/entra/id-governance/tenant-governance/how-to-create-monitor
 https://learn.microsoft.com/en-us/entra/id-governance/tenant-governance/how-to-create-snapshots
 https://learn.microsoft.com/en-us/entra/id-governance/tenant-governance/how-to-see-monitor-results
+https://learn.microsoft.com/en-us/entra/id-governance/tenant-governance/how-to-set-up-governance-relationship
 https://learn.microsoft.com/en-us/entra/id-governance/tenant-governance/how-to-set-up-permissions-tenant-monitoring
 https://learn.microsoft.com/en-us/entra/id-governance/tenant-governance/how-to-update-delete-monitor
 https://learn.microsoft.com/en-us/entra/id-governance/tenant-governance/how-to-use-configuration-baseline-templates
@@ -234,6 +246,7 @@ https://learn.microsoft.com/en-us/entra/identity-platform/content-security-polic
 https://learn.microsoft.com/en-us/entra/identity-platform/how-to-migrate-native-authentication-v1-v2
 https://learn.microsoft.com/en-us/entra/identity-platform/how-to-native-authentication-configure-app
 https://learn.microsoft.com/en-us/entra/identity-platform/howto-configure-app-instance-property-locks
+https://learn.microsoft.com/en-us/entra/identity-platform/optional-claims
 https://learn.microsoft.com/en-us/entra/identity-platform/permissions-consent-overview
 https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-native-authentication
 https://learn.microsoft.com/en-us/entra/identity-platform/reference-app-manifest
@@ -241,6 +254,7 @@ https://learn.microsoft.com/en-us/entra/identity-platform/reference-credential-m
 https://learn.microsoft.com/en-us/entra/identity-platform/reference-native-authentication
 https://learn.microsoft.com/en-us/entra/identity-platform/reference-native-authentication-api
 https://learn.microsoft.com/en-us/entra/identity-platform/scopes-oidc
+https://learn.microsoft.com/en-us/entra/identity-platform/single-sign-on-saml-protocol
 https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-native-authentication-single-page-app-react-sdk-sign-in
 https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-client-creds-grant-flow
 https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-device-code
@@ -343,6 +357,7 @@ https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/application-pro
 https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/assign-user-or-group-access-portal
 https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/block-password-addition
 https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/protect-against-consent-phishing
+https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/tenant-restrictions
 https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/validate-oidc-multitenant-app-gallery
 https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/cloud-sync-migration-faq
 https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/concept-deployment-options-provision-to-active-directory
@@ -405,6 +420,7 @@ https://learn.microsoft.com/en-us/entra/identity/saas-apps/aws-single-sign-on-pr
 https://learn.microsoft.com/en-us/entra/identity/saas-apps/box-userprovisioning-tutorial
 https://learn.microsoft.com/en-us/entra/identity/saas-apps/brivo-onair-identity-connector-provisioning-tutorial
 https://learn.microsoft.com/en-us/entra/identity/saas-apps/chatwork-provisioning-tutorial
+https://learn.microsoft.com/en-us/entra/identity/saas-apps/contentstack-provisioning-tutorial
 https://learn.microsoft.com/en-us/entra/identity/saas-apps/dropboxforbusiness-provisioning-tutorial
 https://learn.microsoft.com/en-us/entra/identity/saas-apps/facebook-work-accounts-provisioning-tutorial
 https://learn.microsoft.com/en-us/entra/identity/saas-apps/g-suite-provisioning-tutorial
@@ -422,6 +438,7 @@ https://learn.microsoft.com/en-us/entra/identity/saas-apps/snowflake-provisionin
 https://learn.microsoft.com/en-us/entra/identity/saas-apps/snowflake-tutorial
 https://learn.microsoft.com/en-us/entra/identity/saas-apps/swit-provisioning-tutorial
 https://learn.microsoft.com/en-us/entra/identity/saas-apps/travelperk-provisioning-tutorial
+https://learn.microsoft.com/en-us/entra/identity/saas-apps/tutorial-list
 https://learn.microsoft.com/en-us/entra/identity/saas-apps/vonage-provisioning-tutorial
 https://learn.microsoft.com/en-us/entra/identity/saas-apps/workplace-from-meta-provisioning-tutorial
 https://learn.microsoft.com/en-us/entra/identity/saas-apps/zendesk-provisioning-tutorial
@@ -441,6 +458,8 @@ https://learn.microsoft.com/en-us/entra/security-copilot/conditional-access-agen
 https://learn.microsoft.com/en-us/entra/tutorial-directory-extension-group-provisioning
 https://learn.microsoft.com/en-us/entra/tutorial-group-provisioning
 https://learn.microsoft.com/en-us/entra/tutorial-users-groups-provisioning-walkthrough
+https://learn.microsoft.com/en-us/entra/verified-id/high-assurance
+https://learn.microsoft.com/en-us/entra/verified-id/whats-new
 https://learn.microsoft.com/en-us/entra/workload-id/troubleshoot-revoked-credentials
 https://learn.microsoft.com/en-us/entra/workload-id/workload-identities-set-up-flexible-federated-identity-credential
 https://learn.microsoft.com/en-us/entra/workload-identities-set-up-flexible-federated-identity-credential

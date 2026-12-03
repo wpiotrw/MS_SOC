@@ -13,7 +13,7 @@ manager: dougeby
 description: Plan Microsoft Entra high assurance scenarios for identity-verified onboarding, resource access, risk remediation, and account recovery.
 contributors: rogulati
 ms.topic: concept-article
-ms.date: 2026-11-26T00:00:00.0000000Z
+ms.date: 2026-12-02T00:00:00.0000000Z
 ms.custom: msecd-doc-authoring-1026
 ai-usage: ai-generated
 locale: en-us
@@ -34,11 +34,11 @@ source_path: docs/verified-id/high-assurance.md
 cmProducts:
 - https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
 - https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57eae307-c3a1-4cac-b645-1a899934bac8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
+- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/19011fa1-e010-495a-a1ea-74b88af5b9b1
 spProducts:
 - https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
 - https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ee561821-1ac7-45a8-9409-6ba5eb7a5b97
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
+- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3dc5b4eb-8015-403d-9d1b-ae51b20067fe
 platformId: 70e78c31-6f02-35c4-d452-4fb74f7e7a19
 ---
 
@@ -74,6 +74,12 @@ An identity verification profile connects the scenario to its provider, accepted
 The [identity verification profile overview](../identity/authentication/concept-authentication-verified-id) is the authoritative home for profile setup and the [credential/scenario matrix](../identity/authentication/concept-authentication-verified-id#credential-support-by-scenario). Link to that matrix when planning a journey rather than maintaining separate eligibility tables.
 
 Creating a profile automatically enables tenant-wide collection of users' identity verification history. Review the profile article's [collection prerequisites](../identity/authentication/concept-authentication-verified-id#prerequisites) before reviewing status and history.
+
+## My Account Verified ID issuance
+
+My Account lets users get Microsoft Entra Verified ID credentials that their organization makes available to them. The tenant-issued `VerifiedEmployee` credential continues to use existing My Account issuance settings. Other tenant-issued credential types and identity verification provider Verified IDs use ID verification profiles. These profiles must enable self-service issuance and include the user in scope.
+
+Self-service issuance in My Account is separate from inline issuance during a protected sign-in journey. Getting a credential doesn't complete an identity verification request in another service or guarantee that another journey accepts it. For configuration and user guidance, see [Get your Microsoft Entra Verified ID from My Account](how-to-get-verified-id-my-account).
 
 ## Verification and credential registration
 

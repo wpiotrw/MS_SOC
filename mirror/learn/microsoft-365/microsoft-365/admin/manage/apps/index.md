@@ -14,7 +14,7 @@ breadcrumb_path: /microsoft-365/breadcrumb/toc.json
 recommendations: false
 uhfHeaderId: MSDocsHeader-M365-IT
 description: Learn how Microsoft Copilot Managed Runtime hosts and governs the apps your organization builds, what's in place from the first app, and how to get started as an admin.
-ms.date: 2026-11-17T00:00:00.0000000Z
+ms.date: 2026-12-02T00:00:00.0000000Z
 author: mihaelablendea
 manager: zoraz
 ms.author: mihaelab
@@ -100,7 +100,8 @@ Because these protections are in place from the start, you can begin with the de
 
 1. **Review the default environment group settings.** Check what's in place and customize the settings if your organization needs different rules. See [Review and customize default settings](governance). Optionally, add security and compliance controls beyond the default environment group settings. See [Manage security and compliance for Copilot Managed Runtime](security-compliance).
 2. **Choose who can build apps, and with which tools.** Decide whether every maker can build apps from day one or whether to start with a pilot group. See App building options.
-3. **Set up licensing and billing.** Make sure makers can build and that the people apps are shared with can run them. See Licensing and billing.
+3. **Review source-control requirements.** If your team uses GitHub Enterprise Cloud, coordinate with a GitHub organization owner to install the first-party App and configure repository access. See [Set up GitHub integration](../../../copilot-managed-runtime/developer/apps/github-integration#set-up-github-integration-as-an-administrator).
+4. **Set up licensing and billing.** Make sure makers can build and that the people apps are shared with can run them. See Licensing and billing.
 
 ### Operate
 

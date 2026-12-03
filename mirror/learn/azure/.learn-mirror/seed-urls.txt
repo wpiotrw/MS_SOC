@@ -238,6 +238,7 @@ https://learn.microsoft.com/en-us/azure/cost-management-billing/savings-plan/tro
 https://learn.microsoft.com/en-us/azure/cost-management-billing/savings-plan/utilization-cost-reports
 https://learn.microsoft.com/en-us/azure/cost-management-billing/savings-plan/view-transactions
 https://learn.microsoft.com/en-us/azure/cost-management-billing/savings-plan/view-utilization
+https://learn.microsoft.com/en-us/azure/cost-management-billing/scope-level/manage-licenses-centrally
 https://learn.microsoft.com/en-us/azure/cost-management-billing/supported-payment-methods
 https://learn.microsoft.com/en-us/azure/cost-management-billing/toc
 https://learn.microsoft.com/en-us/azure/cost-management-billing/troubleshoot-billing/cannot-create-vm
@@ -498,6 +499,7 @@ https://learn.microsoft.com/en-us/azure/governance/machine-configuration/whats-n
 https://learn.microsoft.com/en-us/azure/governance/management-groups
 https://learn.microsoft.com/en-us/azure/governance/oracle-ado
 https://learn.microsoft.com/en-us/azure/governance/policy
+https://learn.microsoft.com/en-us/azure/governance/policy/assign-policy-terraform
 https://learn.microsoft.com/en-us/azure/governance/policy/concepts/assignment-structure
 https://learn.microsoft.com/en-us/azure/governance/policy/concepts/definition-structure-basics
 https://learn.microsoft.com/en-us/azure/governance/policy/concepts/definition-structure-policy-rule
@@ -560,6 +562,7 @@ https://learn.microsoft.com/en-us/azure/sentinel/automation/generate-playbook
 https://learn.microsoft.com/en-us/azure/sentinel/automation/migrate-playbooks-to-automation-rules
 https://learn.microsoft.com/en-us/azure/sentinel/automation/run-playbooks
 https://learn.microsoft.com/en-us/azure/sentinel/azure-storage-blob-connector-troubleshoot
+https://learn.microsoft.com/en-us/azure/sentinel/business-continuity-disaster-recovery
 https://learn.microsoft.com/en-us/azure/sentinel/ci-cd-custom-content
 https://learn.microsoft.com/en-us/azure/sentinel/compare-analytics-rules-custom-detections
 https://learn.microsoft.com/en-us/azure/sentinel/configure-data-connector
@@ -746,6 +749,19 @@ https://learn.microsoft.com/en-us/azure/virtual-machines/linux/tutorial-lamp-sta
 https://learn.microsoft.com/en-us/azure/virtual-machines/linux/tutorial-lemp-stack
 https://learn.microsoft.com/en-us/azure/virtual-machines/linux/tutorial-manage-disks
 https://learn.microsoft.com/en-us/azure/virtual-machines/mdsv4-series
+https://learn.microsoft.com/en-us/azure/virtual-machines/metadata-security-protocol/advanced-configuration
+https://learn.microsoft.com/en-us/azure/virtual-machines/metadata-security-protocol/brownfield
+https://learn.microsoft.com/en-us/azure/virtual-machines/metadata-security-protocol/configuration
+https://learn.microsoft.com/en-us/azure/virtual-machines/metadata-security-protocol/faq
+https://learn.microsoft.com/en-us/azure/virtual-machines/metadata-security-protocol/greenfield
+https://learn.microsoft.com/en-us/azure/virtual-machines/metadata-security-protocol/other-examples/arm-templates
+https://learn.microsoft.com/en-us/azure/virtual-machines/metadata-security-protocol/other-examples/audit-logs-to-rules
+https://learn.microsoft.com/en-us/azure/virtual-machines/metadata-security-protocol/other-examples/cli
+https://learn.microsoft.com/en-us/azure/virtual-machines/metadata-security-protocol/other-examples/disable
+https://learn.microsoft.com/en-us/azure/virtual-machines/metadata-security-protocol/other-examples/key-reset
+https://learn.microsoft.com/en-us/azure/virtual-machines/metadata-security-protocol/other-examples/portal
+https://learn.microsoft.com/en-us/azure/virtual-machines/metadata-security-protocol/overview
+https://learn.microsoft.com/en-us/azure/virtual-machines/metadata-security-protocol/troubleshoot-guide
 https://learn.microsoft.com/en-us/azure/virtual-machines/migration/sizes/previous-gen-series-capacity-limitations
 https://learn.microsoft.com/en-us/azure/virtual-machines/migration/sizes/sizes-v6-v7-migration-assess
 https://learn.microsoft.com/en-us/azure/virtual-machines/migration/sizes/sizes-v6-v7-migration-discover
@@ -865,6 +881,7 @@ https://learn.microsoft.com/en-us/azure/virtual-machines/windows/n-series-driver
 https://learn.microsoft.com/en-us/azure/virtual-machines/windows/recovery-environment-for-vm/apply-remediation
 https://learn.microsoft.com/en-us/azure/virtual-machines/windows/recovery-environment-for-vm/author-remediation
 https://learn.microsoft.com/en-us/azure/virtual-machines/windows/recovery-environment-for-vm/monitor-recovery
+https://learn.microsoft.com/en-us/azure/virtual-machines/windows/run-command-managed
 https://learn.microsoft.com/en-us/azure/virtual-machines/windows/scheduled-events
 https://learn.microsoft.com/en-us/azure/virtual-machines/windows/spot-powershell
 https://learn.microsoft.com/en-us/azure/virtual-machines/windows/tutorial-disaster-recovery

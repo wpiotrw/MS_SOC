@@ -10,7 +10,7 @@ uhfHeaderId: MSDocsHeader-MSEdge
 ms.author: gabrielbanda
 author: vmliramichael
 manager: nuyunzhang
-ms.date: 2026-11-24T00:00:00.0000000Z
+ms.date: 2026-12-02T00:00:00.0000000Z
 audience: ITPro
 ms.topic: reference
 ms.service: microsoft-edge
@@ -62,7 +62,8 @@ The following table lists the new policies for Microsoft Edge version 160.
 
 | Policy Name | Caption |
 | --- | --- |
-| [BlueprintGWAAvailability](microsoft-edge-policies/blueprintgwaavailability) | Control Blueprint GWA availability |
+| [BatterySaverModeAvailability](microsoft-edge-policies/batterysavermodeavailability) | Configure when energy saver is active |
+| [BlueprintGWAAvailability](microsoft-edge-policies/blueprintgwaavailability) | Control Interactive Brief availability |
 
 The following table lists the new policies for Microsoft Edge version 159.
 
@@ -88,6 +89,9 @@ The following table lists all deprecated policies.
 | [MicrosoftOfficeMenuEnabled](microsoft-edge-policies/microsoftofficemenuenabled) | Allow users to access the Microsoft Office menu (deprecated) |
 | [ShowOfficeShortcutInFavoritesBar](microsoft-edge-policies/showofficeshortcutinfavoritesbar) | Show Microsoft Office shortcut in favorites bar (deprecated) |
 | [NewPDFReaderEnabled](microsoft-edge-policies/newpdfreaderenabled) | Microsoft Edge built-in PDF reader powered by Adobe Acrobat enabled (deprecated) |
+| [EfficiencyMode](microsoft-edge-policies/efficiencymode) | Configure when energy saver (previously named efficiency mode) should become active (deprecated) |
+| [EfficiencyModeEnabled](microsoft-edge-policies/efficiencymodeenabled) | Efficiency mode enabled (deprecated) |
+| [EfficiencyModeOnPowerEnabled](microsoft-edge-policies/efficiencymodeonpowerenabled) | Enable efficiency mode when the device is connected to a power source (deprecated) |
 | [PerformanceDetectorEnabled](microsoft-edge-policies/performancedetectorenabled) | Performance Detector Enabled (deprecated) |
 | [ProxyBypassList](microsoft-edge-policies/proxybypasslist) | Configure proxy bypass rules (deprecated) |
 | [ProxyMode](microsoft-edge-policies/proxymode) | Configure proxy server settings (deprecated) |
@@ -665,9 +669,10 @@ These tables list all of the browser-related group policies available in this re
 
 | Policy Name | Caption |
 | --- | --- |
-| [EfficiencyMode](microsoft-edge-policies/efficiencymode) | Configure when energy saver (previously named efficiency mode) should become active |
-| [EfficiencyModeEnabled](microsoft-edge-policies/efficiencymodeenabled) | Efficiency mode enabled |
-| [EfficiencyModeOnPowerEnabled](microsoft-edge-policies/efficiencymodeonpowerenabled) | Enable efficiency mode when the device is connected to a power source |
+| [BatterySaverModeAvailability](microsoft-edge-policies/batterysavermodeavailability) | Configure when energy saver is active |
+| [EfficiencyMode](microsoft-edge-policies/efficiencymode) | Configure when energy saver (previously named efficiency mode) should become active (deprecated) |
+| [EfficiencyModeEnabled](microsoft-edge-policies/efficiencymodeenabled) | Efficiency mode enabled (deprecated) |
+| [EfficiencyModeOnPowerEnabled](microsoft-edge-policies/efficiencymodeonpowerenabled) | Enable efficiency mode when the device is connected to a power source (deprecated) |
 | [ExtensionsPerformanceDetectorEnabled](microsoft-edge-policies/extensionsperformancedetectorenabled) | Extensions Performance Detector enabled |
 | [IntensiveWakeUpThrottlingEnabled](microsoft-edge-policies/intensivewakeupthrottlingenabled) | Control the IntensiveWakeUpThrottling feature |
 | [PerformanceDetectorEnabled](microsoft-edge-policies/performancedetectorenabled) | Performance Detector Enabled (deprecated) |
@@ -902,7 +907,7 @@ These tables list all of the browser-related group policies available in this re
 | [BeforeunloadEventCancelByPreventDefaultEnabled](microsoft-edge-policies/beforeunloadeventcancelbypreventdefaultenabled) | Control the behavior for the cancel dialog produced by the beforeunload event (obsolete) |
 | [BingAdsSuppression](microsoft-edge-policies/bingadssuppression) | Block all ads on Bing search results |
 | [BlockThirdPartyCookies](microsoft-edge-policies/blockthirdpartycookies) | Block third party cookies |
-| [BlueprintGWAAvailability](microsoft-edge-policies/blueprintgwaavailability) | Control Blueprint GWA availability |
+| [BlueprintGWAAvailability](microsoft-edge-policies/blueprintgwaavailability) | Control Interactive Brief availability |
 | [BrowserAddProfileEnabled](microsoft-edge-policies/browseraddprofileenabled) | Enable profile creation from the Identity flyout menu or the Settings page |
 | [BrowserCodeIntegritySetting](microsoft-edge-policies/browsercodeintegritysetting) | Configure browser process code integrity guard setting |
 | [BrowserGuestModeEnabled](microsoft-edge-policies/browserguestmodeenabled) | Enable guest mode |
