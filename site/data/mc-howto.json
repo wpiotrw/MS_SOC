@@ -1045,6 +1045,61 @@
      "says": "Power Apps announces the end of availability of the modern table control for canvas apps (Stay Informed; tagged User impact, Admin impact, Retirement)."
     }
    ]
+  },
+  {
+   "key": "autopatch-client-broker-retirement",
+   "ids": [
+    "MC1577060"
+   ],
+   "title": "Windows Autopatch Client Broker retires: optional removal from Intune until 1 Feb 2027, then an auto-update removes it from devices",
+   "scriptable": true,
+   "checked": "2026-12-03",
+   "sdk": "Microsoft Graph PowerShell SDK (Microsoft.Graph.Authentication, Microsoft.Graph.Devices.CorporateManagement); Windows ScheduledTasks module on the device",
+   "blocks": [
+    {
+     "t": "Find the Autopatch Client Broker app in Intune",
+     "kind": "read",
+     "scopes": "DeviceManagementApps.Read.All",
+     "code": "# Read only. Lists Intune apps whose name mentions Autopatch, so you can see whether the Client Broker Win32 app exists in your tenant\n# before deciding on the optional removal action (Tenant administration > Tenant management > Actions, until 1 Feb 2027).\nConnect-MgGraph -Scopes 'DeviceManagementApps.Read.All' -NoWelcome\nGet-MgDeviceAppManagementMobileApp -All |\n    Where-Object { $_.DisplayName -match '(?i)autopatch' } |\n    Select-Object DisplayName, Id, Publisher, CreatedDateTime, LastModifiedDateTime",
+     "src": "https://learn.microsoft.com/windows/deployment/windows-autopatch/deploy/windows-autopatch-client-broker"
+    },
+    {
+     "t": "On a device: was Client Broker set up or removed with Microsoft's PowerShell scripts?",
+     "kind": "read",
+     "scopes": "Local administrator on the device (no Graph scope)",
+     "code": "# Read only, run on a Windows device. Microsoft's manual install/uninstall scripts for Client Broker use this folder\n# and, for removal, the scheduled task 'Autopatch Client V2 Uninstaller' (Learn: Windows Autopatch Client Broker).\n$folder = \"$env:SystemDrive\\ProgramData\\Microsoft\\AutopatchSetupScheduled\"\n[pscustomobject]@{\n    Device          = $env:COMPUTERNAME\n    ScriptFolder    = Test-Path -LiteralPath $folder\n    UninstallerTask = [bool](Get-ScheduledTask -TaskName 'Autopatch Client V2 Uninstaller' -ErrorAction SilentlyContinue)\n}\nif (Test-Path -LiteralPath $folder) { Get-ChildItem -LiteralPath $folder | Select-Object Name, LastWriteTime }",
+     "src": "https://learn.microsoft.com/windows/deployment/windows-autopatch/deploy/windows-autopatch-client-broker"
+    }
+   ],
+   "sources": [
+    {
+     "t": "Message Center MC1577060",
+     "u": "https://deltapulse.app/item/MC1577060",
+     "says": "Client Broker is retiring; from 1 Dec 2026 a temporary removal action deletes its Win32 app from Intune (not from devices) until 1 Feb 2027, after which an app auto-update gradually removes it from devices. No action is needed to keep Autopatch working."
+    },
+    {
+     "t": "Windows Autopatch Client Broker (retiring) - Microsoft Learn",
+     "u": "https://learn.microsoft.com/windows/deployment/windows-autopatch/deploy/windows-autopatch-client-broker",
+     "says": "Marks Client Broker as retiring, points to KB5138362 for the timeline, and keeps the earlier portal steps and the manual PowerShell install and uninstall scripts for reference only."
+    }
+   ]
+  },
+  {
+   "key": "copilot-license-welcome-email-optout-removed",
+   "ids": [
+    "MC1575964"
+   ],
+   "title": "Copilot license assignment in the Microsoft 365 admin center loses the option to suppress welcome emails (early January 2027)",
+   "scriptable": false,
+   "checked": "2026-12-03",
+   "why": "The change removes a check box from the license-assignment screen of the Microsoft 365 admin center; Microsoft names no Graph, Exchange Online or Teams PowerShell setting that controls these welcome emails, so no script is offered.",
+   "sources": [
+    {
+     "t": "Message Center MC1575964",
+     "u": "https://deltapulse.app/item/MC1575964",
+     "says": "From early January 2027 the option to opt out of welcome emails disappears from Copilot license assignment in the admin center; users receive up to two informational welcome emails, as users licensed elsewhere already do."
+    }
+   ]
   }
  ]
 }
