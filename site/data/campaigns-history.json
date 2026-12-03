@@ -49,6 +49,16 @@
 "updated":"2026-12-02",
 "group":"microsoft",
 "found":"2026-12-02"
+},
+"https://mc.merill.net/message/MC1577060":{
+"title":"Windows Autopatch: Client Broker retirement and optional removal",
+"link":"https://mc.merill.net/message/MC1577060",
+"source":"Message Center",
+"id":"MC1577060",
+"date":"2026-12-02",
+"updated":"2026-12-02",
+"group":"microsoft",
+"found":"2026-12-03"
 }
 },
 "final":"2027-02-01",
@@ -5145,14 +5155,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-11-29",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-11-30",
 "text":"August 1, 2026."
 },
@@ -5266,6 +5268,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-02",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-03",
 "text":"August 1, 2026."
 },
 {
@@ -5743,22 +5753,6 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-01",
-"text":"early February 2026."
-},
-{
-"src":"MC1182696",
-"key":"#0",
-"was":"Jul 2027",
-"now":"Feb 2027",
-"seen":"2026-12-01",
-"text":"February 2027."
-},
-{
-"src":"MC1182696",
-"key":"early#0",
-"was":"early Dec 2026",
-"now":"early Feb 2026",
 "seen":"2026-12-02",
 "text":"early February 2026."
 },
@@ -5848,6 +5842,22 @@
 "was":"Jul 2027",
 "now":"Feb 2027",
 "seen":"2026-12-02",
+"text":"February 2027."
+},
+{
+"src":"MC1182696",
+"key":"early#0",
+"was":"early Dec 2026",
+"now":"early Feb 2026",
+"seen":"2026-12-03",
+"text":"early February 2026."
+},
+{
+"src":"MC1182696",
+"key":"#0",
+"was":"Jul 2027",
+"now":"Feb 2027",
+"seen":"2026-12-03",
 "text":"February 2027."
 },
 {
@@ -6184,6 +6194,14 @@
 "date":"2026-06-26",
 "group":"microsoft",
 "found":"2026-10-22"
+},
+"https://blog.admindroid.com/globally-exclude-onboarding-and-recovery-accounts-from-conditional-access/":{
+"title":"How to Enable Global Exclusions for Onboarding and Recovery Accounts in Conditional Access",
+"link":"https://blog.admindroid.com/globally-exclude-onboarding-and-recovery-accounts-from-conditional-access/",
+"source":"AdminDroid Blog",
+"date":"2026-12-03",
+"group":"community",
+"found":"2026-12-03"
 }
 },
 "final":null,
@@ -6975,6 +6993,14 @@
 "date":"2026-11-10",
 "group":"community",
 "found":"2026-11-18"
+},
+"https://www.microsoft.com/en-us/copilot/blog/2026/11/05/bringing-claude-models-in-microsoft-copilot-into-the-eu-data-boundary/":{
+"title":"Bringing Claude models in Microsoft Copilot into the EU Data Boundary",
+"link":"https://www.microsoft.com/en-us/copilot/blog/2026/11/05/bringing-claude-models-in-microsoft-copilot-into-the-eu-data-boundary/",
+"source":"Microsoft 365 Copilot Blog",
+"date":"2026-11-05",
+"group":"microsoft",
+"found":"2026-12-03"
 }
 },
 "final":"2026-12-09",
@@ -7582,6 +7608,39 @@
 "posts":[
 "MC1575961"
 ]
+},
+"c-item-entra-datadog-provisioning-authcode-retirement-2027-03":{
+"firstSeen":"2026-12-03",
+"lastSeen":"2026-12-03",
+"name":"Entra provisioning to Datadog retires OAuth 2.0 Authorization Code Grant: move the job to workload identity…",
+"status":"Active",
+"members":[
+"item:entra-datadog-provisioning-authcode-retirement-2027-03"
+],
+"log":[],
+"milestones":{
+"entra-datadog-provisioning-authcode-retirement-2027-03|migrate by stated on the learn page after it provisioning jo#0":{
+"date":"2027-03-31",
+"label":"31 Mar 2027",
+"text":"Migrate by 31 March 2027, stated on the Learn page; after it provisioning jobs on Authorization Code Grant might stop working."
+}
+},
+"moves":[],
+"materials":{
+"https://learn.microsoft.com/en-us/entra/identity/saas-apps/datadog-provisioning-tutorial":{
+"title":"Configure Datadog for automatic user provisioning with Microsoft Entra ID",
+"link":"https://learn.microsoft.com/en-us/entra/identity/saas-apps/datadog-provisioning-tutorial",
+"source":"Main list source",
+"id":"entra-datadog-provisioning-authcode-retirement-2027-03",
+"date":"2026-12-03",
+"group":"microsoft",
+"found":"2026-12-03"
+}
+},
+"final":"2027-03-31",
+"type":"Retirement",
+"tech":"Entra",
+"posts":[]
 },
 "c-sms-voice-retirement":{
 "firstSeen":"2026-10-09",
@@ -9854,22 +9913,6 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-01",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#1",
-"was":"late Jun 2026",
-"now":"late Mar 2026",
-"seen":"2026-12-01",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#0",
-"was":"early May 2026",
-"now":"early Mar 2026",
 "seen":"2026-12-02",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
@@ -9959,6 +10002,22 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "seen":"2026-12-02",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#0",
+"was":"early May 2026",
+"now":"early Mar 2026",
+"seen":"2026-12-03",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#1",
+"was":"late Jun 2026",
+"now":"late Mar 2026",
+"seen":"2026-12-03",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -22867,6 +22926,26 @@
 "title":"Entra Self-Service Account Recovery With Passkey",
 "source":"Microsoft Mechanics",
 "link":"https://www.youtube.com/shorts/4lXlxPbl9r8"
+},
+{
+"day":"2026-12-03",
+"cid":"c-mc1223829",
+"type":"material",
+"name":"Upcoming Conditional Access change: Improved enforcement for policies with resource exclusions",
+"group":"community",
+"title":"How to Enable Global Exclusions for Onboarding and Recovery Accounts in Conditional Access",
+"source":"AdminDroid Blog",
+"link":"https://blog.admindroid.com/globally-exclude-onboarding-and-recovery-accounts-from-conditional-access/"
+},
+{
+"day":"2026-12-03",
+"cid":"c-item-entra-datadog-provisioning-authcode-retirement-2027-03",
+"type":"new",
+"name":"Entra provisioning to Datadog retires OAuth 2.0 Authorization Code Grant: move the job to workload identity…",
+"ctype":"Retirement",
+"tech":"Entra",
+"next":"31 Mar 2027",
+"text":"Entra provisioning to Datadog retires OAuth 2.0 Authorization Code Grant: move the job to workload identity authentication by 31 March 2027"
 }
 ],
 "archive":{
