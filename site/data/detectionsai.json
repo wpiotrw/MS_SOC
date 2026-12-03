@@ -1,6 +1,6 @@
 {
  "about": "Detections (KQL) found on detections.ai for the portal: titles, authors, short descriptions and links only - the query text stays on detections.ai (its licence is not known). Written by the scheduled task \"MS SOC BRIEF - analizy po porannym\" (routines/po-porannym.md, 5ig) through the Detections_AI MCP server (routines/detectionsai.md). CLAUDE.md 5ic, 5id: also cves (KQL by CVE id), iocs (how many of an incident's indicators other intel names - report titles only, intel pages need sign-in), leads (reports about Microsoft not yet in Threat Research), popular (most copied).",
- "read": "2026-12-02T08:46Z",
+ "read": "2026-12-03T08:44Z",
  "by": "morning routine",
  "source": "https://detections.ai",
  "stories": {
@@ -553,6 +553,89 @@
     "desc": "Detects a web runtime creating files in upload directories and deleting them within a short window, typical of web shell cleanup",
     "url": "https://detections.ai/detections/01a23497-935b-7711-91fb-66207cfc56e8"
    }
+  ],
+  "storm-3168-agentic-azure-2026-09": [
+   {
+    "id": "01a0e15a-0040-72ca-8526-3b111f7bbb60",
+    "title": "Storm-3168 (JADEPUFFER) known-malicious IP infrastructure activity",
+    "author": "Arnold Chan",
+    "ws": "Midnight Slayer",
+    "created": "2026-09-27",
+    "copies": 3,
+    "platforms": [
+     "azure"
+    ],
+    "desc": "Detects activity from known Storm-3168 (JADEPUFFER) campaign IP addresses across Azure control-plane, sign-in, and App Service logs.",
+    "url": "https://detections.ai/detections/01a0e15a-0040-72ca-8526-3b111f7bbb60"
+   }
+  ],
+  "php2shell-php-rce-2026-10": [
+   {
+    "id": "01a167c6-c1f8-7778-8cba-0e9345991f67",
+    "title": "PHP2Shell ThreatLock",
+    "author": "Steven Lim",
+    "ws": "SlimKQL 2026",
+    "created": "2026-10-23",
+    "copies": 567,
+    "platforms": [],
+    "desc": "KQL Query from file: PHP2Shell ThreatLock",
+    "url": "https://detections.ai/detections/01a167c6-c1f8-7778-8cba-0e9345991f67"
+   },
+   {
+    "id": "01a23594-c8a0-72a2-950f-137c0f16dfd9",
+    "title": "Webshell-style command execution spawned from web server and PHP processes | PHP2SHELL",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-12-02",
+    "copies": 5,
+    "platforms": [
+     "windows",
+     "linux"
+    ],
+    "desc": "Detects suspicious post-exploitation activities, reconnaissance, and command execution originating from web server and PHP lineage processes, indicating pote…",
+    "url": "https://detections.ai/detections/01a23594-c8a0-72a2-950f-137c0f16dfd9"
+   },
+   {
+    "id": "01a23aea-211b-771a-bc87-f8c6aaf51615",
+    "title": "PHP Code Execution and Post-Exploitation on Internet-Facing Hosts (php2shell) - CVE-2026-109618 , CVE-2026-109619",
+    "author": null,
+    "ws": "Community",
+    "created": "2026-12-03",
+    "copies": 1,
+    "platforms": [
+     "windows",
+     "linux"
+    ],
+    "desc": "Detects potential remote code execution, web shell activity, and post-exploitation behaviors originating from PHP worker processes on internet-facing hosts.",
+    "url": "https://detections.ai/detections/01a23aea-211b-771a-bc87-f8c6aaf51615"
+   },
+   {
+    "id": "01a23ae9-f325-714a-942b-a6f2d3c8f42a",
+    "title": "Reverse shell command lines spawned by PHP worker processes (PHP2Shell)",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-12-03",
+    "copies": 0,
+    "platforms": [
+     "linux"
+    ],
+    "desc": "Detects common reverse shell indicators (/dev/tcp/, fsockopen, mkfifo) in command lines of processes spawned by PHP worker or web server processes.",
+    "url": "https://detections.ai/detections/01a23ae9-f325-714a-942b-a6f2d3c8f42a"
+   },
+   {
+    "id": "01a23aea-0f12-740b-a8d0-6525e91f5801",
+    "title": "PHP/Web Server Worker Spawning Shells, Interpreters or Download Tools (PHP2Shell)",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-12-03",
+    "copies": 0,
+    "platforms": [
+     "linux",
+     "windows"
+    ],
+    "desc": "Detects web server or PHP worker processes (such as php-fpm, apache2, httpd) spawning command shells, interpreters, or download tools, which typically indica…",
+    "url": "https://detections.ai/detections/01a23aea-0f12-740b-a8d0-6525e91f5801"
+   }
   ]
  },
  "daily": [
@@ -656,7 +739,7 @@
    "author": "",
    "ws": "Community",
    "created": "2026-11-30",
-   "copies": 37,
+   "copies": 53,
    "platforms": [
     "aws",
     "azure",
@@ -673,7 +756,7 @@
    "author": "Syed Ishrar Ali",
    "ws": "Community",
    "created": "2026-11-30",
-   "copies": 11,
+   "copies": 12,
    "platforms": [
     "azure",
     "office_365"
@@ -683,14 +766,14 @@
   }
  ],
  "counts": {
-  "stories": 13,
-  "storyDetections": 39,
+  "stories": 15,
+  "storyDetections": 45,
   "daily": 9,
   "cves": 2,
-  "iocStories": 10,
-  "leads": 3,
+  "iocStories": 13,
+  "leads": 4,
   "popular": 6,
-  "intel": 22
+  "intel": 28
  },
  "popular": [
   {
@@ -721,6 +804,23 @@
    "url": "https://detections.ai/detections/01a205d9-9821-721a-bf92-0fa5dc827a29"
   },
   {
+   "id": "01a22e70-63b4-770f-beb2-c45351dae3e0",
+   "title": "Suspicious IP Detected in Critical Logs Source (Malicious AI Agents - ARTEX, CyberStrikeAI)",
+   "author": "",
+   "ws": "Community",
+   "created": "2026-11-30",
+   "copies": 53,
+   "platforms": [
+    "aws",
+    "azure",
+    "gcp",
+    "saas_application",
+    "network_generic"
+   ],
+   "desc": "This rule detects network connections, authentications, and API activities originating from IP addresses matching threat intelligence indicators (IOCs)…",
+   "url": "https://detections.ai/detections/01a22e70-63b4-770f-beb2-c45351dae3e0"
+  },
+  {
    "id": "01a20c79-dfbe-7538-a28d-2cf37c65e8aa",
    "title": "Azure API Management Secrets Read From New Source IPs",
    "author": "Göksel Atakan",
@@ -747,23 +847,6 @@
    "url": "https://detections.ai/detections/01a20ca1-a516-756c-bf7f-80ce0b41d48c"
   },
   {
-   "id": "01a22e70-63b4-770f-beb2-c45351dae3e0",
-   "title": "Suspicious IP Detected in Critical Logs Source (Malicious AI Agents - ARTEX, CyberStrikeAI)",
-   "author": "",
-   "ws": "Community",
-   "created": "2026-11-30",
-   "copies": 37,
-   "platforms": [
-    "aws",
-    "azure",
-    "gcp",
-    "saas_application",
-    "network_generic"
-   ],
-   "desc": "This rule detects network connections, authentications, and API activities originating from IP addresses matching threat intelligence indicators (IOCs)…",
-   "url": "https://detections.ai/detections/01a22e70-63b4-770f-beb2-c45351dae3e0"
-  },
-  {
    "id": "01a205d9-ae20-73e5-933d-cf972b531e0c",
    "title": "Entra Connect Health sign-ins from users/IPs not seen in prior 30 days",
    "author": "Arnold Chan",
@@ -785,7 +868,7 @@
     "author": "Göksel Atakan",
     "ws": "Community",
     "created": "2026-12-01",
-    "copies": 0,
+    "copies": 4,
     "platforms": [
      "windows"
     ],
@@ -798,7 +881,7 @@
     "author": "detections.ai",
     "ws": "Community",
     "created": "2026-11-11",
-    "copies": 115,
+    "copies": 116,
     "platforms": [
      "windows"
     ],
@@ -860,6 +943,21 @@
     ],
     "desc": "Finds vulnerable Node.js builds, Express and body-parser libraries through Defender vulnerability and software inventory.",
     "url": "https://detections.ai/detections/01a16bc6-1e80-713c-979e-9a74817c9981"
+   },
+   {
+    "id": "01a165d0-1b32-71c9-abda-a64090ebb87f",
+    "title": "Node.js process spawning shell child (CVE-2026-111497 RCE behaviour)",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-10-22",
+    "copies": 83,
+    "platforms": [
+     "windows",
+     "linux",
+     "macos"
+    ],
+    "desc": "Detects behavior where a Node.js process spawns a command shell or interpreter executing suspicious commands indicative of remote code execution, consistent…",
+    "url": "https://detections.ai/detections/01a165d0-1b32-71c9-abda-a64090ebb87f"
    }
   ]
  },
@@ -947,9 +1045,50 @@
     },
     "Adversary Weaponization of ARTEX Agentic AI Frameworks"
    ]
+  },
+  "storm-3168-agentic-azure-2026-09": {
+   "checked": 4,
+   "found": 3,
+   "reports": [
+    {
+     "title": "Storm-3168 (JADEPUFFER) Agentic Cloud Ransomware and Resource Destruction",
+     "url": "https://detections.ai/intel-exchange/01a0e15a-6573-74da-bc75-562c33f43794"
+    }
+   ]
+  },
+  "php2shell-php-rce-2026-10": {
+   "checked": 4,
+   "found": 0,
+   "reports": []
+  },
+  "teams-it-support-external-chat-stac4749-2026-10": {
+   "checked": 4,
+   "found": 4,
+   "reports": [
+    {
+     "title": "Microsoft Teams IT Support Phishing Campaign",
+     "url": "https://detections.ai/intel-exchange/01a18190-d51e-7181-b518-50dede16f715"
+    }
+   ]
   }
  },
  "leads": [
+  {
+   "title": "Kali365 Rebrand to Token Panel - Nova Edition",
+   "created": "2026-11-30",
+   "summary": "The Kali365 phishing-as-a-service kit is said to continue as \"Token Panel - Nova Edition\", still abusing the Microsoft device code flow to take over accounts despite MFA.",
+   "keywords": [
+    "Kali365",
+    "Token Panel",
+    "device code"
+   ],
+   "verdict": {
+    "on": "2026-12-03",
+    "kind": "noted",
+    "text": "FBI IC3 (PSA, May 2026) and Huntress document Kali365 as device-code PhaaS against Microsoft 365; the Nova Edition rebrand itself has no public source yet."
+   },
+   "url": "https://detections.ai/intel-exchange/01a22d66-3680-749d-9a1e-a5fdfc5fac14"
+  },
   {
    "title": "Attacking Entra ID Access Packages for Escalation",
    "created": "2026-12-02",
@@ -1002,9 +1141,9 @@
   }
  ],
  "coverage": {
-  "stories": 10,
-  "withQueries": 8,
-  "cves": 244,
+  "stories": 13,
+  "withQueries": 10,
+  "cves": 238,
   "cvesWithQueries": 2
  },
  "intel": {
@@ -1205,6 +1344,60 @@
     "created": "2026-09-29",
     "desc": "AgtaBackup RAT uses fake Microsoft Store pages to deploy legitimate RMM tools as a bridge for a custom .NET backdoor on Windows",
     "url": "https://detections.ai/intel-exchange/01a0eced-28f5-717c-b448-727fa22f369f"
+   }
+  ],
+  "storm-3168-agentic-azure-2026-09": [
+   {
+    "id": "01a0e15a-6573-74da-bc75-562c33f43794",
+    "title": "Storm-3168 (JADEPUFFER) Agentic Cloud Ransomware and Resource Destruction",
+    "ws": "Community",
+    "created": "2026-09-27",
+    "desc": "Storm-3168 (JADEPUFFER) uses compromised service principals to automate resource discovery, destruction, and credential theft in Microsoft Azure.",
+    "url": "https://detections.ai/intel-exchange/01a0e15a-6573-74da-bc75-562c33f43794"
+   }
+  ],
+  "php2shell-php-rce-2026-10": [
+   {
+    "id": "01a15ea8-330c-73ea-b432-312409ffe9c9",
+    "title": "Critical PHP Remote Code Execution Vulnerabilities (PHP2Shell)",
+    "ws": "Community",
+    "created": "2026-10-21",
+    "desc": "Unauthenticated RCE flaws in PHP core (CVE-2026-109618 and CVE-2026-109619) let attackers take full control of web servers.",
+    "url": "https://detections.ai/intel-exchange/01a15ea8-330c-73ea-b432-312409ffe9c9"
+   },
+   {
+    "id": "01a16bef-f5e1-77de-969c-2ab139d2b22f",
+    "title": "PHP2Shell: Critical Remote Code Execution in PHP",
+    "ws": "Community",
+    "created": "2026-10-24",
+    "desc": "Unauthenticated attackers can achieve remote code execution on PHP web servers through the PHP2Shell memory corruption flaws.",
+    "url": "https://detections.ai/intel-exchange/01a16bef-f5e1-77de-969c-2ab139d2b22f"
+   },
+   {
+    "id": "01a16b81-0a88-70bd-a50a-c4bff71c2c0a",
+    "title": "PHP2Shell Exploited to Deploy Potassium Mirai Variant",
+    "ws": "Community",
+    "created": "2026-10-24",
+    "desc": "Threat actors try to weaponize PHP2Shell to deploy the Potassium Mirai variant for large-scale DDoS attacks against Ukrainian targets.",
+    "url": "https://detections.ai/intel-exchange/01a16b81-0a88-70bd-a50a-c4bff71c2c0a"
+   }
+  ],
+  "teams-it-support-external-chat-stac4749-2026-10": [
+   {
+    "id": "01a17a42-b187-72f9-ad59-b11fe8d5d734",
+    "title": "STAC4749 Microsoft Teams Social Engineering and Chaos Ransomware",
+    "ws": "Community",
+    "created": "2026-10-26",
+    "desc": "STAC4749 uses Teams external chat and email bombing to impersonate IT support, then RMM tools to deploy GoGRPC and Chaos ransomware.",
+    "url": "https://detections.ai/intel-exchange/01a17a42-b187-72f9-ad59-b11fe8d5d734"
+   },
+   {
+    "id": "019fb8b2-83ba-77c1-8a44-3878e51225e9",
+    "title": "STAC4749 Teams Vishing Campaign Leading to Chaos Ransomware",
+    "ws": "Community",
+    "created": "2026-07-31",
+    "desc": "STAC4749 uses Teams vishing to impersonate IT support and deploy custom loaders, backdoors and Chaos ransomware in North America.",
+    "url": "https://detections.ai/intel-exchange/019fb8b2-83ba-77c1-8a44-3878e51225e9"
    }
   ]
  }
