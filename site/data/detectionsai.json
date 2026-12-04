@@ -1,6 +1,6 @@
 {
  "about": "Detections (KQL) found on detections.ai for the portal: titles, authors, short descriptions and links only - the query text stays on detections.ai (its licence is not known). Written by the scheduled task \"MS SOC BRIEF - analizy po porannym\" (routines/po-porannym.md, 5ig) through the Detections_AI MCP server (routines/detectionsai.md). CLAUDE.md 5ic, 5id: also cves (KQL by CVE id), iocs (how many of an incident's indicators other intel names - report titles only, intel pages need sign-in), leads (reports about Microsoft not yet in Threat Research), popular (most copied).",
- "read": "2026-12-03T08:44Z",
+ "read": "2026-12-04T08:45Z",
  "by": "morning routine",
  "source": "https://detections.ai",
  "stories": {
@@ -311,7 +311,7 @@
      "office_365",
      "saas_application"
     ],
-    "desc": "Detects potentially malicious OAuth device code sign-ins with anomalous characteristics such as atypical locations, rare client apps, unmanaged devices or…",
+    "desc": "Detects possibly malicious OAuth device code sign-ins with anomalies such as atypical locations, rare client apps, unmanaged devices or raised account risk.",
     "url": "https://detections.ai/detections/01a0ccdf-d043-759d-a145-cc19f58884a3"
    }
   ],
@@ -322,39 +322,39 @@
     "author": "AwaisM",
     "ws": "Community",
     "created": "2026-11-16",
-    "copies": 226,
+    "copies": 256,
     "platforms": [
      "windows"
     ],
-    "desc": "Hunts naming artifacts reported in ARTEX-driven intrusions, such as artex-probe files and injected accounts",
+    "desc": "Hunts naming artifacts reported in ARTEX-driven intrusions: artex-probe files, injected accounts, admin-command markers and staging folders.",
     "url": "https://detections.ai/detections/01a1e4c9-4b5b-7408-a74c-203bac999545"
+   },
+   {
+    "id": "01a23fac-ea8e-744e-96bf-955ab03d246c",
+    "title": "ARTEX user-agent bulk web requests with scanner allowlist",
+    "author": "detections.ai",
+    "ws": "Detection Engineers",
+    "created": "2026-12-04",
+    "copies": 0,
+    "platforms": [
+     "network_generic"
+    ],
+    "desc": "Detects bulk web requests originating from the ARTEX AI framework user agents ('artex-enrich/1.0' and 'norma/0.4').",
+    "url": "https://detections.ai/detections/01a23fac-ea8e-744e-96bf-955ab03d246c"
    },
    {
     "id": "01a216ea-92d0-7382-8f20-c8d0fe2e4ae0",
     "title": "Self-labelled ARTEX host artefacts",
-    "author": "",
+    "author": null,
     "ws": "Community",
     "created": "2026-11-26",
-    "copies": 31,
+    "copies": 40,
     "platforms": [
      "windows",
      "linux"
     ],
-    "desc": "Detects process and file activity with markers of offensive AI frameworks such as ARTEX, HexStrike, CyberStrikeAI and PentAGI, and web shells dropped by web…",
+    "desc": "Detects process and file activity with markers of agentic attack frameworks such as artex, hexstrike, cyberstrikeai and pentagi, and possible webshells.",
     "url": "https://detections.ai/detections/01a216ea-92d0-7382-8f20-c8d0fe2e4ae0"
-   },
-   {
-    "id": "fd39e7e4-106c-510e-ae82-b2d9a5333254",
-    "title": "Artex Known Malicious IP Signins",
-    "author": "detections.ai",
-    "ws": "Hunt Packages",
-    "created": "2026-11-23",
-    "copies": 16,
-    "platforms": [
-     "azure"
-    ],
-    "desc": "Detects user and service principal sign-in attempts from known malicious IP addresses associated with Artex infrastructure",
-    "url": "https://detections.ai/detections/fd39e7e4-106c-510e-ae82-b2d9a5333254"
    },
    {
     "id": "f2e325d1-6a76-5e6b-beb0-0ae46abee2f9",
@@ -362,11 +362,11 @@
     "author": "detections.ai",
     "ws": "Hunt Packages",
     "created": "2026-11-23",
-    "copies": 14,
+    "copies": 15,
     "platforms": [
      "windows"
     ],
-    "desc": "Detects file, process, device, identity, and security event indicators related to ArtexProbe across multiple data sources",
+    "desc": "Detects file, process, device, identity, and security event indicators related to ArtexProbe across multiple data sources.",
     "url": "https://detections.ai/detections/f2e325d1-6a76-5e6b-beb0-0ae46abee2f9"
    },
    {
@@ -375,11 +375,11 @@
     "author": "detections.ai",
     "ws": "Hunt Packages",
     "created": "2026-11-23",
-    "copies": 5,
+    "copies": 6,
     "platforms": [
      "windows"
     ],
-    "desc": "Detects network connections, process command lines and proxy requests to known ARTEX-related payload hosting hosts and URLs",
+    "desc": "Detects network connections, command lines and proxy requests matching known hosts and URLs associated with ARTEX-related payload hosting.",
     "url": "https://detections.ai/detections/95b3bb08-5779-5bdf-b1d7-78b83c4c5461"
    }
   ],
@@ -394,8 +394,22 @@
     "platforms": [
      "windows"
     ],
-    "desc": "Detects potential ESC8 NTLM relay attacks against AD CS Web Enrollment, where a domain controller machine account authenticates over NTLM from a non-DC IP…",
+    "desc": "Detects possible ESC8 NTLM relay to AD CS Web Enrollment: a domain controller account authenticating over NTLM from a non-DC IP, then a certificate request.",
     "url": "https://detections.ai/detections/01a1a428-c508-73c6-abf3-a03fffb1dace"
+   },
+   {
+    "id": "01a1a429-55b3-7271-980e-ba5bc56750c9",
+    "title": "DC machine account PKINIT Kerberos TGT from non-DC workstation (ESC8)",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-11-04",
+    "copies": 7,
+    "platforms": [
+     "windows",
+     "azure"
+    ],
+    "desc": "Detects certificate-based (PKINIT) Kerberos authentication by a domain controller machine account originating from a non-DC device.",
+    "url": "https://detections.ai/detections/01a1a429-55b3-7271-980e-ba5bc56750c9"
    },
    {
     "id": "01a1a429-1d17-7461-b491-3aa8766928bb",
@@ -407,7 +421,7 @@
     "platforms": [
      "windows"
     ],
-    "desc": "Detects machine account NTLM logons to an AD CS Web Enrollment server from a device other than the account's own host, as in PetitPotam coercion (ESC8)",
+    "desc": "Detects machine account NTLM logons to an AD CS Web Enrollment server from a different device, followed within 10 minutes by certificate enrollment requests.",
     "url": "https://detections.ai/detections/01a1a429-1d17-7461-b491-3aa8766928bb"
    }
   ],
@@ -423,7 +437,7 @@
      "azure",
      "office_365"
     ],
-    "desc": "Detects Microsoft 365 token replay from the Huntress token spray and replay campaign",
+    "desc": "Detects Microsoft 365 token replay from the Huntress token spray and replay campaign.",
     "url": "https://detections.ai/detections/01a16d9d-e131-71fc-a88c-95c5f8a0c038"
    },
    {
@@ -436,7 +450,7 @@
     "platforms": [
      "Microsoft Defender XDR"
     ],
-    "desc": "Detects Microsoft 365 session token replay as described in the Huntress token spray research",
+    "desc": "Detects Microsoft 365 session token replay as described in the Huntress token spray research.",
     "url": "https://detections.ai/detections/01a16d76-b770-734e-b93d-80594eedf7ab"
    }
   ],
@@ -482,6 +496,20 @@
   ],
   "storm-0940-artex-connectwise-2026-10": [
    {
+    "id": "01a23497-935b-7711-91fb-66207cfc56e8",
+    "title": "Storm-0940 web runtime deleting files it recently created (tuned)",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-12-02",
+    "copies": 0,
+    "platforms": [
+     "linux",
+     "windows"
+    ],
+    "desc": "Detects a web runtime that creates files in upload folders and deletes them within a short window, typical of webshell cleanup or drop-and-delete activity.",
+    "url": "https://detections.ai/detections/01a23497-935b-7711-91fb-66207cfc56e8"
+   },
+   {
     "id": "01a1d548-d998-7751-b43a-e7e47790007c",
     "title": "Storm-0940 ARTEX password spray followed by OAuth app credential abuse",
     "author": "detections.ai",
@@ -493,7 +521,7 @@
      "office_365",
      "saas_application"
     ],
-    "desc": "Detects a password spray from a single source IP or known Storm-0940 IPs followed by successful sign-ins and credential additions or role assignments to…",
+    "desc": "Detects a password spray from one source IP or known Storm-0940 IPs followed by successful sign-ins and credential or role changes on OAuth apps.",
     "url": "https://detections.ai/detections/01a1d548-d998-7751-b43a-e7e47790007c"
    },
    {
@@ -502,12 +530,12 @@
     "author": "detections.ai",
     "ws": "Community",
     "created": "2026-11-09",
-    "copies": 38,
+    "copies": 40,
     "platforms": [
      "azure",
      "office_365"
     ],
-    "desc": "Detects a single source IP spraying multiple accounts and tenants in Entra ID, followed by a successful login and OAuth application consent or creation",
+    "desc": "Detects a password spray from one source IP against many accounts in Entra ID, followed by a successful login and OAuth app consent or creation by that user.",
     "url": "https://detections.ai/detections/01a1be74-ec54-736c-994f-0624707e5335"
    },
    {
@@ -522,7 +550,7 @@
      "office_365",
      "saas_application"
     ],
-    "desc": "Detects sign-in events and Microsoft Graph API activities originating from known IOC IP addresses associated with Storm-0940 threat group activity",
+    "desc": "Detects sign-in events and Microsoft Graph API activities originating from known IOC IP addresses associated with Storm-0940 threat group activity.",
     "url": "https://detections.ai/detections/01a1aae6-d9f9-7129-8fda-a4ff068e3bfc"
    },
    {
@@ -536,22 +564,8 @@
      "office_365",
      "azure"
     ],
-    "desc": "This rule detects high-volume password spraying activity against Microsoft Entra ID (M365) sign-ins",
+    "desc": "This rule detects high-volume password spraying activity against Microsoft Entra ID (M365) sign-ins.",
     "url": "https://detections.ai/detections/01a1aae1-b151-74ee-ab94-bc90e56e5ee8"
-   },
-   {
-    "id": "01a23497-935b-7711-91fb-66207cfc56e8",
-    "title": "Storm-0940 web runtime deleting files it recently created (tuned)",
-    "author": "detections.ai",
-    "ws": "Community",
-    "created": "2026-12-02",
-    "copies": 0,
-    "platforms": [
-     "linux",
-     "windows"
-    ],
-    "desc": "Detects a web runtime creating files in upload directories and deleting them within a short window, typical of web shell cleanup",
-    "url": "https://detections.ai/detections/01a23497-935b-7711-91fb-66207cfc56e8"
    }
   ],
   "storm-3168-agentic-azure-2026-09": [
@@ -571,55 +585,16 @@
   ],
   "php2shell-php-rce-2026-10": [
    {
-    "id": "01a167c6-c1f8-7778-8cba-0e9345991f67",
-    "title": "PHP2Shell ThreatLock",
-    "author": "Steven Lim",
-    "ws": "SlimKQL 2026",
-    "created": "2026-10-23",
-    "copies": 567,
-    "platforms": [],
-    "desc": "KQL Query from file: PHP2Shell ThreatLock",
-    "url": "https://detections.ai/detections/01a167c6-c1f8-7778-8cba-0e9345991f67"
-   },
-   {
-    "id": "01a23594-c8a0-72a2-950f-137c0f16dfd9",
-    "title": "Webshell-style command execution spawned from web server and PHP processes | PHP2SHELL",
-    "author": "detections.ai",
-    "ws": "Community",
-    "created": "2026-12-02",
-    "copies": 5,
-    "platforms": [
-     "windows",
-     "linux"
-    ],
-    "desc": "Detects suspicious post-exploitation activities, reconnaissance, and command execution originating from web server and PHP lineage processes, indicating pote…",
-    "url": "https://detections.ai/detections/01a23594-c8a0-72a2-950f-137c0f16dfd9"
-   },
-   {
-    "id": "01a23aea-211b-771a-bc87-f8c6aaf51615",
-    "title": "PHP Code Execution and Post-Exploitation on Internet-Facing Hosts (php2shell) - CVE-2026-109618 , CVE-2026-109619",
-    "author": null,
-    "ws": "Community",
-    "created": "2026-12-03",
-    "copies": 1,
-    "platforms": [
-     "windows",
-     "linux"
-    ],
-    "desc": "Detects potential remote code execution, web shell activity, and post-exploitation behaviors originating from PHP worker processes on internet-facing hosts.",
-    "url": "https://detections.ai/detections/01a23aea-211b-771a-bc87-f8c6aaf51615"
-   },
-   {
     "id": "01a23ae9-f325-714a-942b-a6f2d3c8f42a",
     "title": "Reverse shell command lines spawned by PHP worker processes (PHP2Shell)",
     "author": "detections.ai",
     "ws": "Community",
     "created": "2026-12-03",
-    "copies": 0,
+    "copies": 1,
     "platforms": [
      "linux"
     ],
-    "desc": "Detects common reverse shell indicators (/dev/tcp/, fsockopen, mkfifo) in command lines of processes spawned by PHP worker or web server processes.",
+    "desc": "Detects reverse shell indicators (/dev/tcp/, fsockopen, mkfifo) in command lines of processes spawned by PHP worker or web server processes.",
     "url": "https://detections.ai/detections/01a23ae9-f325-714a-942b-a6f2d3c8f42a"
    },
    {
@@ -628,152 +603,452 @@
     "author": "detections.ai",
     "ws": "Community",
     "created": "2026-12-03",
-    "copies": 0,
+    "copies": 4,
     "platforms": [
      "linux",
      "windows"
     ],
-    "desc": "Detects web server or PHP worker processes (such as php-fpm, apache2, httpd) spawning command shells, interpreters, or download tools, which typically indica…",
+    "desc": "Detects web server or PHP worker processes (such as php-fpm, apache2, httpd) spawning command shells, interpreters, or download tools.",
     "url": "https://detections.ai/detections/01a23aea-0f12-740b-a8d0-6525e91f5801"
+   },
+   {
+    "id": "01a23594-c8a0-72a2-950f-137c0f16dfd9",
+    "title": "Webshell-style command execution spawned from web server and PHP processes | PHP2SHELL",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-12-02",
+    "copies": 6,
+    "platforms": [
+     "windows",
+     "linux"
+    ],
+    "desc": "Detects post-exploitation activity, reconnaissance and command execution coming from web server and PHP processes, a sign of webshells or compromised web apps.",
+    "url": "https://detections.ai/detections/01a23594-c8a0-72a2-950f-137c0f16dfd9"
+   },
+   {
+    "id": "01a23aea-211b-771a-bc87-f8c6aaf51615",
+    "title": "PHP Code Execution and Post-Exploitation on Internet-Facing Hosts (php2shell) - CVE-2026-109618 , CVE-2026-109619",
+    "author": null,
+    "ws": "Community",
+    "created": "2026-12-03",
+    "copies": 8,
+    "platforms": [
+     "windows",
+     "linux"
+    ],
+    "desc": "Detects possible remote code execution, web shell activity and post-exploitation from PHP worker processes on internet-facing hosts (php2shell).",
+    "url": "https://detections.ai/detections/01a23aea-211b-771a-bc87-f8c6aaf51615"
+   },
+   {
+    "id": "01a167c6-c1f8-7778-8cba-0e9345991f67",
+    "title": "PHP2Shell ThreatLock",
+    "author": "Steven Lim",
+    "ws": "SlimKQL 2026",
+    "created": "2026-10-23",
+    "copies": 567,
+    "platforms": [],
+    "desc": "KQL Query from file: PHP2Shell ThreatLock.",
+    "url": "https://detections.ai/detections/01a167c6-c1f8-7778-8cba-0e9345991f67"
+   }
+  ],
+  "msp360-screenconnect-rmm-phishing-2026-07": [
+   {
+    "id": "01a0f245-da65-760e-90de-969f2c70f131",
+    "title": "Phishing Abuses RMM Tools: Masqueraded MSP360 Installer Execution",
+    "author": "detections.ai",
+    "ws": "SlimKQL",
+    "created": "2026-09-30",
+    "copies": 5,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Detects MSP360 or RMM-labelled binaries run from Downloads or Temp folders with lure-like file names such as invoice, e-card or RSVP.",
+    "url": "https://detections.ai/detections/01a0f245-da65-760e-90de-969f2c70f131"
+   },
+   {
+    "id": "01a0f244-96d3-729b-88a9-0386c441fcd1",
+    "title": "Phishing Abuses RMM Tools: MSP360 Firewall & Service Persistence",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-09-30",
+    "copies": 0,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Detects potential persistence and network persistence mechanisms associated with the MSP360 RMM agent.",
+    "url": "https://detections.ai/detections/01a0f244-96d3-729b-88a9-0386c441fcd1"
+   },
+   {
+    "id": "01a0ef8f-177b-75d6-9753-61f08723b169",
+    "title": "MSP360 installer logs aborted UAC elevation via eventcreate.exe",
+    "author": "Arnold Chan",
+    "ws": "Hunters",
+    "created": "2026-09-29",
+    "copies": 0,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "This rule detects instances where the MSP360 RMM Agent installer triggers an UAC elevation failure.",
+    "url": "https://detections.ai/detections/01a0ef8f-177b-75d6-9753-61f08723b169"
+   }
+  ],
+  "teams-it-support-external-chat-stac4749-2026-10": [
+   {
+    "id": "01a17fda-b07f-77fb-86c8-7da9f6e9c213",
+    "title": "Teams external fake IT help desk chat following mail-bomb burst (STAC4749)",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-10-28",
+    "copies": 8,
+    "platforms": [
+     "office_365"
+    ],
+    "desc": "Detects a mail-bomb burst to one user followed shortly by an external Microsoft Teams message from a throwaway tenant using an IT help desk display name.",
+    "url": "https://detections.ai/detections/01a17fda-b07f-77fb-86c8-7da9f6e9c213"
+   },
+   {
+    "id": "01a17fda-7e13-73fe-9f42-b003ca4835e6",
+    "title": "RMM tool launch shortly after Microsoft Teams activity (STAC4749 fake IT support",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-10-28",
+    "copies": 2,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Detects known RMM tools started within 30 minutes of Microsoft Teams network activity on the same device.",
+    "url": "https://detections.ai/detections/01a17fda-7e13-73fe-9f42-b003ca4835e6"
+   },
+   {
+    "id": "01a17a42-3a85-7004-a740-5ca75072d4f8",
+    "title": "RMM tool launch shortly after external Teams chat (STAC4749 social engineering)",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-10-26",
+    "copies": 2,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Correlates Microsoft Teams process activity with the launch of a remote monitoring and management tool on the same device within 30 minutes.",
+    "url": "https://detections.ai/detections/01a17a42-3a85-7004-a740-5ca75072d4f8"
+   },
+   {
+    "id": "019fb90e-a13a-77cf-a130-7a10dca11ff2",
+    "title": "STAC4749 Rapid Vishing-to-Encryption Timeline Correlation",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-07-31",
+    "copies": 4,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Correlates an external Teams help desk impersonation contact with remote access tool installation and Chaos ransomware encryption within 17 hours.",
+    "url": "https://detections.ai/detections/019fb90e-a13a-77cf-a130-7a10dca11ff2"
+   },
+   {
+    "id": "019fb904-f198-71dd-b3ee-6e144d67b40d",
+    "title": "STAC4749 Teams Vishing Call Impersonating IT Helpdesk",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-07-31",
+    "copies": 20,
+    "platforms": [
+     "m365"
+    ],
+    "desc": "Detects an inbound Microsoft Teams call or chat using a known STAC4749 helpdesk persona, caller domain or source IP.",
+    "url": "https://detections.ai/detections/019fb904-f198-71dd-b3ee-6e144d67b40d"
    }
   ]
  },
  "daily": [
   {
-   "id": "01a234ab-d406-724f-a9ea-3d9c7225e615",
-   "title": "Agent blueprint credential add then access package request (baselined, rare target)",
+   "id": "4c72f628-5a8b-5c92-ac95-fc1fc831e199",
+   "title": "Entra ID Device Registration via ROADtools or GraphSpy",
    "author": "detections.ai",
-   "ws": "Community",
-   "created": "2026-12-02",
-   "copies": 2,
-   "platforms": [
-    "azure"
-   ],
-   "desc": "Detects when credentials are added to an application or service principal, followed by an Entra ID entitlement management access package request by the same…",
-   "url": "https://detections.ai/detections/01a234ab-d406-724f-a9ea-3d9c7225e615"
-  },
-  {
-   "id": "01a234a7-a63e-7742-a34d-affd325f34d9",
-   "title": "Lifecycle Workflow self-targeted on-demand run by rare actor after creation",
-   "author": "detections.ai",
-   "ws": "Community",
-   "created": "2026-12-02",
+   "ws": "Hunt Packages",
+   "created": "2026-12-03",
    "copies": 0,
    "platforms": [
     "azure",
     "saas_application"
    ],
-   "desc": "Detects potential privilege escalation or unauthorized access package eligibility changes via Entra ID Lifecycle Workflows",
-   "url": "https://detections.ai/detections/01a234a7-a63e-7742-a34d-affd325f34d9"
+   "desc": "Detects device registration or update operations in Entra ID Audit Logs where the OS version matches the default values used by offensive security tools…",
+   "url": "https://detections.ai/detections/4c72f628-5a8b-5c92-ac95-fc1fc831e199"
   },
   {
-   "id": "01a234a7-6de4-736f-a271-3227eaf011b3",
-   "title": "Entra ID Governance rare connected org creation then access package policy change",
+   "id": "ad2f7a88-4533-5555-9f16-a9c38dd5bce2",
+   "title": "Suspicious Rogue Device Naming Convention in Audit Logs",
    "author": "detections.ai",
-   "ws": "Community",
-   "created": "2026-12-02",
-   "copies": 1,
-   "platforms": [
-    "azure"
-   ],
-   "desc": "Detects a connected organization created in Microsoft Entra ID Governance, followed closely by an access package assignment policy change by the same…",
-   "url": "https://detections.ai/detections/01a234a7-6de4-736f-a271-3227eaf011b3"
-  },
-  {
-   "id": "01a234a7-0f58-751b-978d-347d42f6817a",
-   "title": "Entra access package created and self-requested by rare creator (baselined)",
-   "author": "detections.ai",
-   "ws": "Community",
-   "created": "2026-12-02",
-   "copies": 2,
+   "ws": "Hunt Packages",
+   "created": "2026-12-03",
+   "copies": 0,
    "platforms": [
     "azure",
     "saas_application"
    ],
-   "desc": "Detects when the same user creates an Entra ID access package or its policy and then requests an assignment for that package within 24 hours",
-   "url": "https://detections.ai/detections/01a234a7-0f58-751b-978d-347d42f6817a"
+   "desc": "Detects device registration and manipulation activities in Microsoft Entra ID AuditLogs where the device name matches known campaign or tool naming conventions.",
+   "url": "https://detections.ai/detections/ad2f7a88-4533-5555-9f16-a9c38dd5bce2"
   },
   {
-   "id": "01a234a6-f5ed-7326-8478-64eaaaccd15a",
-   "title": "Entra group self-add then access package request with baselining",
+   "id": "7a9c28f7-da03-5f91-b96b-1ae20c52327e",
+   "title": "Entra ID Audit Logs Sweep for Device-Code Phishing Attacker IPs",
    "author": "detections.ai",
-   "ws": "Community",
-   "created": "2026-12-02",
+   "ws": "Hunt Packages",
+   "created": "2026-12-03",
    "copies": 0,
    "platforms": [
     "azure"
    ],
-   "desc": "Detects when a user account adds itself to a security group or role and subsequently requests an access package within 24 hours",
-   "url": "https://detections.ai/detections/01a234a6-f5ed-7326-8478-64eaaaccd15a"
+   "desc": "Detects Microsoft Entra ID audit log events where user or application IP addresses match known indicators associated with device-code phishing attacks.",
+   "url": "https://detections.ai/detections/7a9c28f7-da03-5f91-b96b-1ae20c52327e"
   },
   {
-   "id": "01a234a6-e012-751b-b76b-e902abd74980",
-   "title": "Entra access package self-request then role assignment (baselined, rare actors)",
+   "id": "54efbe9b-9d3a-5f52-9c84-07840192db21",
+   "title": "M365 Rogue Entra Device and Device-Code Phishing Campaign IP Sweep",
    "author": "detections.ai",
-   "ws": "Community",
-   "created": "2026-12-02",
-   "copies": 1,
+   "ws": "Hunt Packages",
+   "created": "2026-12-03",
+   "copies": 0,
    "platforms": [
     "azure",
     "office_365"
    ],
-   "desc": "Detects when a user self-requests an Entra ID access package and then receives a directory role assignment within a short window",
-   "url": "https://detections.ai/detections/01a234a6-e012-751b-b76b-e902abd74980"
+   "desc": "Detects user sign-ins from known IP addresses associated with a M365 device-code phishing and rogue Entra device campaign using Microsoft Entra ID sign-in logs.",
+   "url": "https://detections.ai/detections/54efbe9b-9d3a-5f52-9c84-07840192db21"
   },
   {
-   "id": "01a23489-1620-70bd-a7c8-b852a3f41aea",
-   "title": "Protopterus lure: shortened/open-redirect link to archive with password in email",
+   "id": "22904f54-89e2-5ae8-9a75-0bae65279657",
+   "title": "Entra ID Audit Logs IOC Sweep for Phishing Campaign Attacker IPs",
    "author": "detections.ai",
-   "ws": "Community",
-   "created": "2026-12-02",
+   "ws": "Hunt Packages",
+   "created": "2026-12-03",
+   "copies": 0,
+   "platforms": [
+    "azure",
+    "saas_application"
+   ],
+   "desc": "Detects Entra ID AuditLogs events initiated from known attacker IP addresses associated with a device code phishing or rogue device registration campaign.",
+   "url": "https://detections.ai/detections/22904f54-89e2-5ae8-9a75-0bae65279657"
+  },
+  {
+   "id": "0962911d-f769-5757-8c03-83056d80796c",
+   "title": "Known Malicious IP Sign-in Activity Detected",
+   "author": "detections.ai",
+   "ws": "Hunt Packages",
+   "created": "2026-12-03",
+   "copies": 0,
+   "platforms": [
+    "azure",
+    "saas_application"
+   ],
+   "desc": "Detects user sign-ins and non-interactive sign-ins originating from known malicious IP addresses.",
+   "url": "https://detections.ai/detections/0962911d-f769-5757-8c03-83056d80796c"
+  },
+  {
+   "id": "c0d5e854-e84c-5077-8212-a87c7ce1751b",
+   "title": "Entra ID Audit Events from Known Device Code Phishing Attacker IPs",
+   "author": "detections.ai",
+   "ws": "Hunt Packages",
+   "created": "2026-12-03",
+   "copies": 0,
+   "platforms": [
+    "azure",
+    "office_365"
+   ],
+   "desc": "Detects Entra ID audit log events initiated from known malicious IP addresses associated with device code phishing and rogue device registration campaigns.",
+   "url": "https://detections.ai/detections/c0d5e854-e84c-5077-8212-a87c7ce1751b"
+  },
+  {
+   "id": "7498e42c-a267-5173-9dd3-5d9ee4367dc0",
+   "title": "Attacker IP IOC Sweep in Sign-in Logs",
+   "author": "detections.ai",
+   "ws": "Hunt Packages",
+   "created": "2026-12-03",
+   "copies": 0,
+   "platforms": [
+    "azure",
+    "saas_application"
+   ],
+   "desc": "Detects sign-in events involving known attacker IP addresses associated with device code phishing and ROADtools rogue device registration campaigns.",
+   "url": "https://detections.ai/detections/7498e42c-a267-5173-9dd3-5d9ee4367dc0"
+  },
+  {
+   "id": "d07d5f3d-5c37-5e4d-b182-d2904ab6e543",
+   "title": "KeyStealth Construction-Themed Phishing Campaign IOC Sweep",
+   "author": "detections.ai",
+   "ws": "Hunt Packages",
+   "created": "2026-12-03",
    "copies": 0,
    "platforms": [
     "office_365"
    ],
-   "desc": "Detects inbound emails with shortened or open-redirect URLs to archive files, a password hint in the subject and a sender not seen in the prior 30 days",
-   "url": "https://detections.ai/detections/01a23489-1620-70bd-a7c8-b852a3f41aea"
+   "desc": "Detects emails, URLs, senders, and IP addresses associated with KeyStealth construction-themed phishing campaigns over a 30-day lookback period.",
+   "url": "https://detections.ai/detections/d07d5f3d-5c37-5e4d-b182-d2904ab6e543"
   },
   {
-   "id": "01a22e70-63b4-770f-beb2-c45351dae3e0",
-   "title": "Suspicious IP Detected in Critical Logs Source (Malicious AI Agents - ARTEX, CyberStrikeAI)",
-   "author": "",
-   "ws": "Community",
-   "created": "2026-11-30",
-   "copies": 53,
+   "id": "84f3ded8-571e-5cc3-b6c5-50ea16000c96",
+   "title": "Session Persistence via Security-Info Apps Following Device Code Phishing",
+   "author": "detections.ai",
+   "ws": "Hunt Packages",
+   "created": "2026-12-03",
+   "copies": 0,
    "platforms": [
-    "aws",
     "azure",
-    "gcp",
+    "office_365"
+   ],
+   "desc": "Detects possible session persistence right after a device code phishing attack: sessions that touch 3 or more security-information apps within 10 seconds.",
+   "url": "https://detections.ai/detections/84f3ded8-571e-5cc3-b6c5-50ea16000c96"
+  },
+  {
+   "id": "a39e6dc2-f0af-56cb-bcc7-d7868249ce7d",
+   "title": "Suspicious Inbox Rule Hiding Email in Conversation History",
+   "author": "detections.ai",
+   "ws": "Hunt Packages",
+   "created": "2026-12-03",
+   "copies": 0,
+   "platforms": [
+    "office_365",
     "saas_application",
+    "azure"
+   ],
+   "desc": "Detects inbox rules with a 1-2 character name that move mail to the Conversation History folder, a common way to hide notifications or phishing replies.",
+   "url": "https://detections.ai/detections/a39e6dc2-f0af-56cb-bcc7-d7868249ce7d"
+  },
+  {
+   "id": "0488d086-e8aa-540f-b3d5-dec634e91dc3",
+   "title": "Azure AD Device Registration for iAuthFlow-Device or Suspicious OS Version",
+   "author": "detections.ai",
+   "ws": "Hunt Packages",
+   "created": "2026-12-03",
+   "copies": 0,
+   "platforms": [
+    "azure"
+   ],
+   "desc": "Detects devices added to Azure AD named iAuthFlow-Device or with a fixed OS version and no manufacturer or model, indicating possible unauthorized device…",
+   "url": "https://detections.ai/detections/0488d086-e8aa-540f-b3d5-dec634e91dc3"
+  },
+  {
+   "id": "69312d81-d501-5e34-b184-440d6763b55f",
+   "title": "KeyStealth IOC Sweep",
+   "author": "detections.ai",
+   "ws": "Hunt Packages",
+   "created": "2026-12-03",
+   "copies": 0,
+   "platforms": [
+    "windows",
+    "azure",
+    "office_365",
     "network_generic"
    ],
-   "desc": "This rule detects network connections, authentications, and API activities originating from IP addresses matching threat intelligence indicators (IOCs)…",
-   "url": "https://detections.ai/detections/01a22e70-63b4-770f-beb2-c45351dae3e0"
+   "desc": "Performs an IOC sweep across network, DNS and Entra sign-in logs to detect connections or sign-ins involving known KeyStealth threat indicators.",
+   "url": "https://detections.ai/detections/69312d81-d501-5e34-b184-440d6763b55f"
   },
   {
-   "id": "01a22c17-765f-761b-ac7c-2c49696ca902",
-   "title": "Copilot - User accesses far more sensitivity-labelled files through Copilot than their own baseline",
-   "author": "Syed Ishrar Ali",
-   "ws": "Community",
-   "created": "2026-11-30",
-   "copies": 12,
+   "id": "0fe861cf-c3af-55bf-bef0-67f5499d7ce2",
+   "title": "Azure AD Device Code Flow Sign-In",
+   "author": "detections.ai",
+   "ws": "Hunt Packages",
+   "created": "2026-12-03",
+   "copies": 0,
    "platforms": [
     "azure",
     "office_365"
    ],
-   "desc": "Identifies users whose Microsoft 365 Copilot interactions read far more sensitivity-labelled files in a day than their own 14-day baseline",
-   "url": "https://detections.ai/detections/01a22c17-765f-761b-ac7c-2c49696ca902"
+   "desc": "Detects successful user sign-ins to Azure Active Directory using the OAuth 2.0 device code flow, which is commonly targeted in device code phishing attacks.",
+   "url": "https://detections.ai/detections/0fe861cf-c3af-55bf-bef0-67f5499d7ce2"
+  },
+  {
+   "id": "b1430c09-40c3-5e7a-84b7-f155043f4de7",
+   "title": "Rogue Device Registration via ROADtools or GraphSpy",
+   "author": "detections.ai",
+   "ws": "Hunt Packages",
+   "created": "2026-12-03",
+   "copies": 0,
+   "platforms": [
+    "azure"
+   ],
+   "desc": "Detects rogue device registration events in Entra ID using known patterns such as MH- device names or hardcoded OS builds associated with ROADtools or GraphSpy.",
+   "url": "https://detections.ai/detections/b1430c09-40c3-5e7a-84b7-f155043f4de7"
+  },
+  {
+   "id": "688097e6-2d40-5ab6-b338-1cb75b9ab053",
+   "title": "Programmatic User-Agents Tied to Rogue Entra Device Registration",
+   "author": "detections.ai",
+   "ws": "Hunt Packages",
+   "created": "2026-12-03",
+   "copies": 0,
+   "platforms": [
+    "azure",
+    "saas_application"
+   ],
+   "desc": "Detects sign-ins from programmatic user agents such as python-requests or Dsreg/10.0 tied to possible rogue Entra ID device registration after device code…",
+   "url": "https://detections.ai/detections/688097e6-2d40-5ab6-b338-1cb75b9ab053"
+  },
+  {
+   "id": "8aa16af5-5583-5537-ad57-89b2a755525a",
+   "title": "Suspicious User Agent and IP Device Code Authentication",
+   "author": "detections.ai",
+   "ws": "Hunt Packages",
+   "created": "2026-12-03",
+   "copies": 0,
+   "platforms": [
+    "azure"
+   ],
+   "desc": "Detects successful sign-ins using the device code authentication flow from known suspicious user agents or IP addresses.",
+   "url": "https://detections.ai/detections/8aa16af5-5583-5537-ad57-89b2a755525a"
+  },
+  {
+   "id": "9bc2e893-7fd7-5abd-b404-4dabfe24d037",
+   "title": "Device Registration or Modification with Specific Naming Convention in Audit Logs",
+   "author": "detections.ai",
+   "ws": "Hunt Packages",
+   "created": "2026-12-03",
+   "copies": 0,
+   "platforms": [
+    "azure",
+    "office_365",
+    "saas_application"
+   ],
+   "desc": "Detects device registration, addition or modification in Microsoft Entra ID Audit Logs where the device name matches the MH- followed by 16 hex characters…",
+   "url": "https://detections.ai/detections/9bc2e893-7fd7-5abd-b404-4dabfe24d037"
+  },
+  {
+   "id": "ac00ef9e-8c6f-52d4-a180-66db6c730f03",
+   "title": "M365 Device Code Phishing and Rogue Entra Device Registrations IOC Sweep",
+   "author": "detections.ai",
+   "ws": "Hunt Packages",
+   "created": "2026-12-03",
+   "copies": 0,
+   "platforms": [
+    "office_365",
+    "azure"
+   ],
+   "desc": "Detects sign-ins and audit log activity from known malicious IP addresses linked to M365 device code phishing or rogue Entra ID device registrations.",
+   "url": "https://detections.ai/detections/ac00ef9e-8c6f-52d4-a180-66db6c730f03"
+  },
+  {
+   "id": "01a23c50-4f76-7169-936f-81020e992464",
+   "title": "Entra ID rogue device registrations with ROADtools-style names (MH-, DESKTOP-)",
+   "author": "detections.ai",
+   "ws": "Community",
+   "created": "2026-12-03",
+   "copies": 12,
+   "platforms": [
+    "azure"
+   ],
+   "desc": "Detects device registrations in Entra ID AuditLogs that follow ROADtools or GraphSpy naming conventions, flagging one account registering several patterned…",
+   "url": "https://detections.ai/detections/01a23c50-4f76-7169-936f-81020e992464"
   }
  ],
  "counts": {
-  "stories": 15,
-  "storyDetections": 45,
-  "daily": 9,
+  "stories": 17,
+  "storyDetections": 54,
+  "daily": 20,
   "cves": 2,
   "iocStories": 13,
-  "leads": 4,
+  "leads": 5,
   "popular": 6,
-  "intel": 28
+  "intel": 31
  },
  "popular": [
   {
@@ -787,8 +1062,25 @@
     "azure",
     "office_365"
    ],
-   "desc": "Detects configuration changes to Microsoft Entra Connect Health in Entra audit logs where the initiator is a non-user actor, such as an app or service principal",
+   "desc": "Detects configuration changes to Microsoft Entra Connect Health recorded in Entra audit logs where the initiator is a non-user actor or has no user…",
    "url": "https://detections.ai/detections/01a205d9-bec1-7439-b22e-548e6d90c490"
+  },
+  {
+   "id": "01a22e70-63b4-770f-beb2-c45351dae3e0",
+   "title": "Suspicious IP Detected in Critical Logs Source (Malicious AI Agents - ARTEX, CyberStrikeAI)",
+   "author": null,
+   "ws": "Community",
+   "created": "2026-11-30",
+   "copies": 61,
+   "platforms": [
+    "aws",
+    "azure",
+    "gcp",
+    "saas_application",
+    "network_generic"
+   ],
+   "desc": "Detects connections, authentications and API activity from IP addresses in threat intelligence linked to ARTEX and other malicious AI agent tooling.",
+   "url": "https://detections.ai/detections/01a22e70-63b4-770f-beb2-c45351dae3e0"
   },
   {
    "id": "01a205d9-9821-721a-bf92-0fa5dc827a29",
@@ -800,25 +1092,8 @@
    "platforms": [
     "azure"
    ],
-   "desc": "Detects Microsoft Entra Connect Health configuration changes made by a user from an IP address not seen for that user in the prior 30 days",
+   "desc": "Detects Microsoft Entra Connect Health configuration changes made by a user from an IP address not seen for that user in the prior 30 days.",
    "url": "https://detections.ai/detections/01a205d9-9821-721a-bf92-0fa5dc827a29"
-  },
-  {
-   "id": "01a22e70-63b4-770f-beb2-c45351dae3e0",
-   "title": "Suspicious IP Detected in Critical Logs Source (Malicious AI Agents - ARTEX, CyberStrikeAI)",
-   "author": "",
-   "ws": "Community",
-   "created": "2026-11-30",
-   "copies": 53,
-   "platforms": [
-    "aws",
-    "azure",
-    "gcp",
-    "saas_application",
-    "network_generic"
-   ],
-   "desc": "This rule detects network connections, authentications, and API activities originating from IP addresses matching threat intelligence indicators (IOCs)…",
-   "url": "https://detections.ai/detections/01a22e70-63b4-770f-beb2-c45351dae3e0"
   },
   {
    "id": "01a20c79-dfbe-7538-a28d-2cf37c65e8aa",
@@ -830,20 +1105,20 @@
    "platforms": [
     "azure"
    ],
-   "desc": "Lists callers that read secret values from Azure API Management instances in the last 7 days from an IP address that did not read secrets in the 23 days before",
+   "desc": "Lists callers that read secret values from Azure API Management instances in the last 7 days from an IP address that did not read secrets in the 23 days before.",
    "url": "https://detections.ai/detections/01a20c79-dfbe-7538-a28d-2cf37c65e8aa"
   },
   {
    "id": "01a20ca1-a516-756c-bf7f-80ce0b41d48c",
    "title": "Azure API Management Classic SKU Instances Detected",
-   "author": "",
+   "author": null,
    "ws": "Community",
    "created": "2026-11-24",
    "copies": 39,
    "platforms": [
     "azure"
    ],
-   "desc": "Detects Azure API Management instances running on Classic SKUs (Developer, Basic, Standard, Premium) via Azure Resource Graph queries",
+   "desc": "Detects Azure API Management instances running on Classic SKUs (Developer, Basic, Standard, Premium) via Azure Resource Graph queries.",
    "url": "https://detections.ai/detections/01a20ca1-a516-756c-bf7f-80ce0b41d48c"
   },
   {
@@ -856,7 +1131,7 @@
    "platforms": [
     "azure"
    ],
-   "desc": "Detects successful sign-ins to the Microsoft Entra Connect Health service or app by user and IP pairs not seen in the prior 30 days",
+   "desc": "Detects successful sign-ins to the Microsoft Entra Connect Health service or app by user and IP pairs not seen in the prior 30 days.",
    "url": "https://detections.ai/detections/01a205d9-ae20-73e5-933d-cf972b531e0c"
   }
  ],
@@ -963,8 +1238,8 @@
  },
  "iocs": {
   "huntress-m365-token-replay-spray-2026-10": {
-   "checked": 3,
-   "found": 3,
+   "checked": 2,
+   "found": 0,
    "reports": [
     {
      "title": "M365 Token Spray and Replay Campaign",
@@ -1021,23 +1296,23 @@
    "reports": []
   },
   "msp360-screenconnect-rmm-phishing-2026-07": {
-   "checked": 5,
+   "checked": 3,
    "found": 0,
    "reports": []
   },
   "eviltokens-device-code-2026-09": {
-   "checked": 4,
+   "checked": 2,
    "found": 0,
    "reports": []
   },
   "storm-0940-artex-connectwise-2026-10": {
-   "checked": 4,
+   "checked": 3,
    "found": 0,
    "reports": []
   },
   "artex-agentic-secret-abuse-2026-11": {
-   "checked": 4,
-   "found": 1,
+   "checked": 3,
+   "found": 0,
    "reports": [
     {
      "title": "Agentic AI Secret Hunter Exploiting Langflow",
@@ -1047,7 +1322,7 @@
    ]
   },
   "storm-3168-agentic-azure-2026-09": {
-   "checked": 4,
+   "checked": 3,
    "found": 3,
    "reports": [
     {
@@ -1057,13 +1332,13 @@
    ]
   },
   "php2shell-php-rce-2026-10": {
-   "checked": 4,
+   "checked": 2,
    "found": 0,
    "reports": []
   },
   "teams-it-support-external-chat-stac4749-2026-10": {
-   "checked": 4,
-   "found": 4,
+   "checked": 2,
+   "found": 2,
    "reports": [
     {
      "title": "Microsoft Teams IT Support Phishing Campaign",
@@ -1138,12 +1413,29 @@
     "text": "Reco, 18 Nov 2026: eight Microsoft 365 accounts taken over with stolen sessions; an inbox rule with a 1-3 character name and no conditions appeared 48 s after sign-in."
    },
    "url": "https://detections.ai/intel-exchange/01a20f94-b71e-755d-ba3d-11249830fb17"
+  },
+  {
+   "title": "KeyStealth Phishing Kit Exploits Entra ID via Device Code Flow",
+   "created": "2026-12-03",
+   "summary": "An operator called KeyStealth uses the iAuthFlow kit and construction-themed lures for device code phishing, then registers rogue Entra ID devices to keep access through a primary refresh token.",
+   "keywords": [
+    "KeyStealth",
+    "iAuthFlow",
+    "rogue device"
+   ],
+   "related": "auto-device-code-phishing-campaign-plants-rog-2026-12-03",
+   "verdict": {
+    "on": "2026-12-04",
+    "kind": "open",
+    "text": "No public source for KeyStealth or iAuthFlow found yet; the rogue-device registration pattern matches the device-code story of 3 XII.",
+    "story": "auto-device-code-phishing-campaign-plants-rog-2026-12-03"
+   }
   }
  ],
  "coverage": {
-  "stories": 13,
-  "withQueries": 10,
-  "cves": 238,
+  "stories": 14,
+  "withQueries": 12,
+  "cves": 245,
   "cvesWithQueries": 2
  },
  "intel": {
@@ -1398,6 +1690,36 @@
     "created": "2026-07-31",
     "desc": "STAC4749 uses Teams vishing to impersonate IT support and deploy custom loaders, backdoors and Chaos ransomware in North America.",
     "url": "https://detections.ai/intel-exchange/019fb8b2-83ba-77c1-8a44-3878e51225e9"
+   }
+  ],
+  "msp360-screenconnect-rmm-phishing-2026-07": [
+   {
+    "id": "01a0ef8f-f95b-702b-b7d7-e475dab65b29",
+    "title": "Phishing Abuses RMM Tools for Persistent Access",
+    "ws": "Community",
+    "created": "2026-09-29",
+    "desc": "Phishing delivers signed MSP360 RMM and ConnectWise ScreenConnect installers to gain persistent remote access.",
+    "url": "https://detections.ai/intel-exchange/01a0ef8f-f95b-702b-b7d7-e475dab65b29"
+   }
+  ],
+  "teams-helpdesk-adcs-esc1-esc8-2026-10": [
+   {
+    "id": "01a1a429-d789-71ce-acc3-ac7372cda47f",
+    "title": "Help Desk Impersonation and AD CS Abuse",
+    "ws": "Community",
+    "created": "2026-11-04",
+    "desc": "Teams help desk impersonation leads to remote access and abuse of Active Directory Certificate Services for privileged authentication.",
+    "url": "https://detections.ai/intel-exchange/01a1a429-d789-71ce-acc3-ac7372cda47f"
+   }
+  ],
+  "CVE-2026-111497": [
+   {
+    "id": "01a1664a-94a4-726c-9bd1-fc9d4f1606ea",
+    "title": "Node2Shell: Node.js Brotli Remote Code Execution Vulnerability",
+    "ws": "Community",
+    "created": "2026-10-23",
+    "desc": "An out-of-bounds write in the Node.js Brotli decoder (Node2Shell) allows remote code execution when processing malformed compressed data.",
+    "url": "https://detections.ai/intel-exchange/01a1664a-94a4-726c-9bd1-fc9d4f1606ea"
    }
   ]
  }
