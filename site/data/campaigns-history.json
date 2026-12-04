@@ -1,6 +1,72 @@
 {
 "updated":"2026-12-04",
 "campaigns":{
+"c-mc1578588":{
+"firstSeen":"2026-12-04",
+"lastSeen":"2026-12-04",
+"name":"SaaS Security Posture recommendations enabled by default for supported app connectors",
+"status":"Active",
+"members":[
+"MC1578588",
+"item:MC1578588"
+],
+"log":[
+{
+"date":"2026-12-04",
+"id":"MC1578588",
+"what":"Entered the brief (New)",
+"before":"",
+"after":"Defender for Cloud Apps turns on SaaS Security Posture Management by default for every supported app connector from mid-December 2026, and once on it stays on",
+"title":"Defender for Cloud Apps turns on SaaS Security Posture Management by default for every supported app connector from mid-December 2026, and once on it stays on",
+"link":"https://deltapulse.app/item/MC1578588"
+}
+],
+"milestones":{
+"MC1578588|posted":{
+"date":"2026-12-04",
+"label":"4 Dec 2026",
+"text":"Posted: Microsoft Defender for Cloud Apps: SaaS Security Posture recommendations enabled by default for supported app connectors"
+},
+"MC1578588|general availability worldwide gcc gcc high dod rollout will#0":{
+"date":"2026-12-15",
+"label":"mid Dec 2026",
+"text":"Rollout will begin in mid-December 2026 and is expected to complete by late January 2027."
+},
+"MC1578588|general availability worldwide gcc gcc high dod rollout will#1":{
+"date":"2027-01-25",
+"label":"late Jan 2027",
+"text":"Rollout will begin in mid-December 2026 and is expected to complete by late January 2027."
+}
+},
+"moves":[],
+"materials":{
+"https://msmessagecenter.com/MC1578588":{
+"title":"Microsoft Defender for Cloud Apps: SaaS Security Posture recommendations enabled by default for supported app connectors",
+"link":"https://msmessagecenter.com/MC1578588",
+"source":"Message Center",
+"id":"MC1578588",
+"date":"2026-12-04",
+"updated":"2026-12-04",
+"group":"microsoft",
+"found":"2026-12-04"
+},
+"https://deltapulse.app/item/MC1578588":{
+"title":"Microsoft Defender for Cloud Apps: SaaS Security Posture recommendations enabled by default for supported app connectors",
+"link":"https://deltapulse.app/item/MC1578588",
+"source":"Main list source",
+"id":"MC1578588",
+"date":"2026-12-04",
+"group":"microsoft",
+"found":"2026-12-04"
+}
+},
+"final":"2027-01-25",
+"type":"Rollout",
+"tech":"Defender",
+"posts":[
+"MC1578588"
+]
+},
 "c-mc1577060":{
 "firstSeen":"2026-12-02",
 "lastSeen":"2026-12-04",
@@ -1932,6 +1998,22 @@
 "date":"2026-11-19T00:00:00.0000000Z",
 "group":"microsoft",
 "found":"2026-12-01"
+},
+"https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html":{
+"title":"Critical vBulletin Flaw Gets Public Exploit for Unauthenticated Remote Code Execution",
+"link":"https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html",
+"source":"Hacker News",
+"date":"2026-12-03",
+"group":"community",
+"found":"2026-12-04"
+},
+"https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html":{
+"title":"Hackers Target Critical WP Rocket Flaw Allowing Unauthenticated Remote Code Execution",
+"link":"https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html",
+"source":"Hacker News",
+"date":"2026-12-01",
+"group":"community",
+"found":"2026-12-04"
 }
 },
 "final":"2026-11-30",
@@ -3286,6 +3368,14 @@
 "date":"2026-09-28",
 "group":"microsoft",
 "found":"2026-11-30"
+},
+"https://learn.microsoft.com/en-us/entra/fundamentals/whats-new":{
+"title":"Public Preview - Identity verification for risk remediation",
+"link":"https://learn.microsoft.com/en-us/entra/fundamentals/whats-new",
+"source":"Microsoft Learn · What's new · Entra",
+"date":"2026-12-02",
+"group":"microsoft",
+"found":"2026-12-04"
 }
 },
 "final":null,
@@ -4903,6 +4993,22 @@
 "date":"2026-11-17",
 "group":"community",
 "found":"2026-11-18"
+},
+"https://learn.microsoft.com/en-us/entra/fundamentals/whats-new":{
+"title":"General Availability - Network data loss prevention with Microsoft Purview",
+"link":"https://learn.microsoft.com/en-us/entra/fundamentals/whats-new",
+"source":"Microsoft Learn · What's new · Entra",
+"date":"2026-12-02",
+"group":"microsoft",
+"found":"2026-12-04"
+},
+"https://www.microsoft.com/microsoft-365/roadmap?id=582559":{
+"title":"Microsoft Purview: Data Loss Prevention - Restrict Cowork grounding on content with pre-classified sensitive info types",
+"link":"https://www.microsoft.com/microsoft-365/roadmap?id=582559",
+"source":"Microsoft 365 Roadmap",
+"date":"2026-12-04",
+"group":"community",
+"found":"2026-12-04"
 }
 },
 "final":"2027-01-15",
@@ -5139,14 +5245,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-11-29",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-11-30",
 "text":"August 1, 2026."
 },
@@ -5284,6 +5382,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-03",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-04",
 "text":"August 1, 2026."
 },
 {
@@ -5817,22 +5923,6 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-02",
-"text":"early February 2026."
-},
-{
-"src":"MC1182696",
-"key":"#0",
-"was":"Jul 2027",
-"now":"Feb 2027",
-"seen":"2026-12-02",
-"text":"February 2027."
-},
-{
-"src":"MC1182696",
-"key":"early#0",
-"was":"early Dec 2026",
-"now":"early Feb 2026",
 "seen":"2026-12-03",
 "text":"early February 2026."
 },
@@ -5874,6 +5964,22 @@
 "was":"Jul 2027",
 "now":"Feb 2027",
 "seen":"2026-12-03",
+"text":"February 2027."
+},
+{
+"src":"MC1182696",
+"key":"early#0",
+"was":"early Dec 2026",
+"now":"early Feb 2026",
+"seen":"2026-12-04",
+"text":"early February 2026."
+},
+{
+"src":"MC1182696",
+"key":"#0",
+"was":"Jul 2027",
+"now":"Feb 2027",
+"seen":"2026-12-04",
 "text":"February 2027."
 },
 {
@@ -7248,7 +7354,6 @@
 "status":"Active",
 "members":[
 "MC1422074",
-"item:MC1560916",
 "item:azure-functions-openai-extension-retirement-2027-04-20"
 ],
 "log":[
@@ -7366,8 +7471,7 @@
 "type":"Support end",
 "tech":"Copilot",
 "posts":[
-"MC1422074",
-"MC1560916"
+"MC1422074"
 ]
 },
 "c-item-mc1574655":{
@@ -7617,7 +7721,17 @@
 "members":[
 "item:entra-datadog-provisioning-authcode-retirement-2027-03"
 ],
-"log":[],
+"log":[
+{
+"date":"2026-12-03",
+"id":"entra-datadog-provisioning-authcode-retirement-2027-03",
+"what":"Entered the brief (Deadlines)",
+"before":"",
+"after":"Entra provisioning to Datadog retires OAuth 2.0 Authorization Code Grant: move the job to workload identity authentication by 31 March 2027",
+"title":"Entra provisioning to Datadog retires OAuth 2.0 Authorization Code Grant: move the job to workload identity authentication by 31 March 2027",
+"link":"https://learn.microsoft.com/en-us/entra/identity/saas-apps/datadog-provisioning-tutorial"
+}
+],
 "milestones":{
 "entra-datadog-provisioning-authcode-retirement-2027-03|migrate by stated on the learn page after it provisioning jo#0":{
 "date":"2027-03-31",
@@ -9111,6 +9225,14 @@
 "date":"2026-12-03",
 "group":"video",
 "found":"2026-12-03"
+},
+"https://techcommunity.microsoft.com/t5/microsoft-foundry-blog/bringing-ai-agents-with-lifelike-avatars-and-natural-voices-into/ba-p/4578035":{
+"title":"Bringing AI Agents with Lifelike Avatars and Natural Voices into Microsoft Teams Meetings",
+"link":"https://techcommunity.microsoft.com/t5/microsoft-foundry-blog/bringing-ai-agents-with-lifelike-avatars-and-natural-voices-into/ba-p/4578035",
+"source":"Azure AI Foundry Blog",
+"date":"2026-12-03",
+"group":"microsoft",
+"found":"2026-12-04"
 }
 },
 "final":"2027-07-01",
@@ -9977,22 +10099,6 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-02",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#1",
-"was":"late Jun 2026",
-"now":"late Mar 2026",
-"seen":"2026-12-02",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#0",
-"was":"early May 2026",
-"now":"early Mar 2026",
 "seen":"2026-12-03",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
@@ -10034,6 +10140,22 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "seen":"2026-12-03",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#0",
+"was":"early May 2026",
+"now":"early Mar 2026",
+"seen":"2026-12-04",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#1",
+"was":"late Jun 2026",
+"now":"late Mar 2026",
+"seen":"2026-12-04",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -22996,6 +23118,76 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"day":"2026-12-04",
+"cid":"c-mc1578588",
+"type":"new",
+"name":"SaaS Security Posture recommendations enabled by default for supported app connectors",
+"ctype":"Rollout",
+"tech":"Defender",
+"next":"mid Dec 2026",
+"text":"We are enabling SaaS Security Posture Management (SSPM) by default for app connectors that support SSPM to help improve your organization's security posture at scale."
+},
+{
+"day":"2026-12-04",
+"cid":"c-mc1552387",
+"type":"material",
+"name":"Microsoft Defender for Identity classic alerts (Remote code execution attempt and pass-the-hash)",
+"group":"community",
+"title":"Critical vBulletin Flaw Gets Public Exploit for Unauthenticated Remote Code Execution",
+"source":"Hacker News",
+"link":"https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html"
+},
+{
+"day":"2026-12-04",
+"cid":"c-mc1552387",
+"type":"material",
+"name":"Microsoft Defender for Identity classic alerts (Remote code execution attempt and pass-the-hash)",
+"group":"community",
+"title":"Hackers Target Critical WP Rocket Flaw Allowing Unauthenticated Remote Code Execution",
+"source":"Hacker News",
+"link":"https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html"
+},
+{
+"day":"2026-12-04",
+"cid":"c-item-mc1476122",
+"type":"material",
+"name":"Microsoft‑managed CA policy will be enforced soon — Require risk remediation for high‑risk users",
+"group":"microsoft",
+"title":"Public Preview - Identity verification for risk remediation",
+"source":"Microsoft Learn · What's new · Entra",
+"link":"https://learn.microsoft.com/en-us/entra/fundamentals/whats-new"
+},
+{
+"day":"2026-12-04",
+"cid":"c-mc1429010",
+"type":"material",
+"name":"Instances policy location in Microsoft Purview Data Loss Prevention",
+"group":"microsoft",
+"title":"General Availability - Network data loss prevention with Microsoft Purview",
+"source":"Microsoft Learn · What's new · Entra",
+"link":"https://learn.microsoft.com/en-us/entra/fundamentals/whats-new"
+},
+{
+"day":"2026-12-04",
+"cid":"c-mc1429010",
+"type":"material",
+"name":"Instances policy location in Microsoft Purview Data Loss Prevention",
+"group":"community",
+"title":"Microsoft Purview: Data Loss Prevention - Restrict Cowork grounding on content with pre-classified sensitive info types",
+"source":"Microsoft 365 Roadmap",
+"link":"https://www.microsoft.com/microsoft-365/roadmap?id=582559"
+},
+{
+"day":"2026-12-04",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"microsoft",
+"title":"Bringing AI Agents with Lifelike Avatars and Natural Voices into Microsoft Teams Meetings",
+"source":"Azure AI Foundry Blog",
+"link":"https://techcommunity.microsoft.com/t5/microsoft-foundry-blog/bringing-ai-agents-with-lifelike-avatars-and-natural-voices-into/ba-p/4578035"
 }
 ],
 "archive":{

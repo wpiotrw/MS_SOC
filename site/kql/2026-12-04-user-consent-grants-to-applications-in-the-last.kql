@@ -1,0 +1,23 @@
+// title: User consent grants to applications in the last 14 days, per application and scope, with who granted them
+// date: 2026-12-04
+// product: Entra
+// tables: AuditLogs
+// purpose: AuditLogs rows with OperationName 'Consent to application', the admin-consent flag read from the ConsentContext.IsAdminConsent modified property, the target service principal and the granted scopes from the ConsentAction.Permissions property, summarised per application. Not run against a tenant in t
+// source: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 4 Dec 2026 - user consent grants per application (MC1578590, Plugin Registry in Word and Excel)
+// Not run against a tenant in this pass.
+AuditLogs
+| where TimeGenerated > ago(14d)
+| where OperationName == "Consent to application"
+| extend Props = TargetResources[0].modifiedProperties
+| mv-apply p = Props on (
+    summarize IsAdmin = anyif(tostring(p.newValue), tostring(p.displayName) == "ConsentContext.IsAdminConsent"),
+              Perms   = anyif(tostring(p.newValue), tostring(p.displayName) == "ConsentAction.Permissions"))
+| where IsAdmin has "False"
+| extend App = tostring(TargetResources[0].displayName),
+         AppId = tostring(TargetResources[0].id),
+         User = tostring(InitiatedBy.user.userPrincipalName)
+| summarize Grants = count(), Users = make_set(User, 50), FirstGrant = min(TimeGenerated), LastGrant = max(TimeGenerated),
+            Scopes = make_set(Perms, 5) by App, AppId, Result
+| order by FirstGrant desc

@@ -1,0 +1,17 @@
+// title: Reads of the Dataverse plug-in trace log table, per user and environment, before the 5 January 2027 restriction
+// date: 2026-12-04
+// product: Defender for Cloud Apps
+// tables: CloudAppEvents
+// purpose: CloudAppEvents rows from Microsoft Dynamics 365 / Dataverse whose raw event names the plugintracelog entity, counted per account and organisation. Needs Dataverse auditing with activity logging to Microsoft Purview, which feeds CloudAppEvents; the entity filter is a text match on RawEventData (field
+// source: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 4 Dec 2026 - who reads Dataverse plug-in trace logs (MC1577303)
+// Not run against a tenant in this pass.
+CloudAppEvents
+| where Timestamp > ago(30d)
+| where Application has "Dynamics 365" or Application has "Dataverse"
+| where tostring(RawEventData) has "plugintracelog"
+| extend Org = tostring(RawEventData.InstanceUrl)
+| summarize Reads = count(), Actions = make_set(ActionType, 10), FirstSeen = min(Timestamp), LastSeen = max(Timestamp)
+          by AccountDisplayName, AccountObjectId, Org
+| order by Reads desc
