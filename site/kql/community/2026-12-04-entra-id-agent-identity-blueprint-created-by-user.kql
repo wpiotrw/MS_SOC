@@ -1,0 +1,38 @@
+// title: Entra ID agent identity blueprint created by user
+// date: 2026-12-04
+// product: Entra
+// tables: AuditLogs
+// purpose: Identifies when a user creates an agent identity blueprint (Microsoft Entra Agent ID), which AuditLogs record as "Add application" followed by "Add user sponsor" on the same application with the same CorrelationId, because the "Add application" record alone does not mark the object as a blueprint. A
+// source: https://github.com/Azure/Azure-Sentinel/blob/10bef45db990d8b453149fe72045c63f408b98d2/Detections/AuditLogs/AgentIdentityBlueprintCreatedByUser.yaml
+// kind: repo
+// author: Microsoft and contributors
+// license: MIT (as stated by the repository)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let AppCreated = AuditLogs
+| where TimeGenerated > ago(2h)
+| where OperationName =~ "Add application"
+| where Result !~ "failure"
+| where isnotempty(tostring(InitiatedBy.user.id))
+| extend AppIngestionTime = ingestion_time()
+| extend InitiatingAadUserId = tostring(InitiatedBy.user.id)
+| extend InitiatingUserPrincipalName = tostring(InitiatedBy.user.userPrincipalName)
+| extend InitiatingIPAddress = tostring(InitiatedBy.user.ipAddress)
+| extend AppDisplayName = tostring(TargetResources[0].displayName)
+| extend AppObjectId = tostring(TargetResources[0].id)
+| extend UserAgent = tostring(AdditionalDetails[0].value);
+let SponsorAdded = AuditLogs
+| where TimeGenerated > ago(2h)
+| where OperationName =~ "Add user sponsor"
+| where Result !~ "failure"
+| extend SponsorTargetId = tostring(TargetResources[0].id)
+| extend SponsorTargetType = tostring(TargetResources[0].type)
+| where SponsorTargetType =~ "Application"
+| project CorrelationId, SponsorTargetId, SponsorTime = TimeGenerated, SponsorIngestionTime = ingestion_time();
+AppCreated
+| join kind=inner SponsorAdded on CorrelationId
+| where SponsorTargetId == AppObjectId
+| summarize arg_min(SponsorIngestionTime, *) by AppObjectId
+| extend PairAvailableTime = max_of(AppIngestionTime, SponsorIngestionTime)
+| where PairAvailableTime > ago(1h)
+| extend InitiatingAccountName = tostring(split(InitiatingUserPrincipalName, "@")[0]), InitiatingAccountUPNSuffix = tostring(split(InitiatingUserPrincipalName, "@")[1])
+| project TimeGenerated, OperationName, AppDisplayName, AppObjectId, InitiatingUserPrincipalName, InitiatingAadUserId, InitiatingAccountName, InitiatingAccountUPNSuffix, InitiatingIPAddress, UserAgent, SponsorTime, CorrelationId

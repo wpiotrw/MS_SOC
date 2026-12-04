@@ -1,5 +1,25 @@
 [
  {
+  "file": "community/2026-12-04-entra-id-agent-identity-blueprint-created-by-user.kql",
+  "title": "Entra ID agent identity blueprint created by user",
+  "date": "2026-12-04",
+  "product": "Entra",
+  "tables": [
+   "AuditLogs"
+  ],
+  "purpose": "Identifies when a user creates an agent identity blueprint (Microsoft Entra Agent ID), which AuditLogs record as \"Add application\" followed by \"Add user sponsor\" on the same application with the same CorrelationId, because the \"Add application\" record alone does not mark the object as a blueprint. A",
+  "source": "https://github.com/Azure/Azure-Sentinel/blob/10bef45db990d8b453149fe72045c63f408b98d2/Detections/AuditLogs/AgentIdentityBlueprintCreatedByUser.yaml",
+  "kind": "repo",
+  "author": "Microsoft and contributors",
+  "link": "https://github.com/Azure/Azure-Sentinel/blob/10bef45db990d8b453149fe72045c63f408b98d2/Detections/AuditLogs/AgentIdentityBlueprintCreatedByUser.yaml",
+  "license": "MIT",
+  "mitre": [
+   "T1098.001",
+   "T1136.003"
+  ],
+  "repo": "Microsoft Sentinel (Azure-Sentinel) - recent hunting queries and detections"
+ },
+ {
   "file": "incidents/2026-12-03-tools-dropped-through-screenconnect-runfile.kql",
   "title": "Tools dropped through ScreenConnect RunFile",
   "date": "2026-12-03",
