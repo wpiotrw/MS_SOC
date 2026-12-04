@@ -1,7 +1,7 @@
 {
  "read": "2026-12-04",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 672,
+ "count": 674,
  "note": null,
  "messages": [
   {
@@ -522,29 +522,6 @@
     "Retirement begins in mid-October 2027 and is expected to complete by early November 2027."
    ],
    "bodyHash": "71ed7ae746a14395",
-   "rm": []
-  },
-  {
-   "id": "MC1192178",
-   "title": "New Windows Autopatch reports on CVEs",
-   "services": [
-    "Windows"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2025-12-04",
-   "end": "2026-12-04",
-   "modified": "2025-12-04",
-   "tags": [
-    "Admin impact"
-   ],
-   "summary": "A new Windows Autopatch report empowers your organization to prioritize update deployment, demonstrate compliance, and maintain a robust security posture. The Common Vulnerabilities and Exposures (CVEs) report joins your other Windows quality update reports right in the Microsoft Intune admin center. Use it to view Windows CVEs addressed by recent quality updates and follow links to remediation do…",
-   "when": null,
-   "prepare": "Read",
-   "dates": [],
-   "bodyHash": "38ab3b1b6c803a75",
    "rm": []
   },
   {
@@ -6145,22 +6122,22 @@
    "major": false,
    "actionBy": null,
    "start": "2026-07-29",
-   "end": "2027-03-15",
-   "modified": "2026-09-25",
+   "end": "2027-03-29",
+   "modified": "2026-12-04",
    "tags": [
     "Admin impact",
     "Feature update",
     "Updated message",
     "User impact"
    ],
-   "summary": "Updated September 25, 2026: We have updated the timeline. Thank you for your patience. [What and Why] We are introducing enhanced IntelliFrame capabilities for Teams Rooms on Windows using an expanded AI data channel on certified intelligent cameras. This update enables faster active speaker framing, improved in-room participant recognition and labeling, and more responsive meeting views. By proce…",
+   "summary": "Updated December 4, 2026: We have updated the timeline. Thank you for your patience. [What and Why] We are introducing enhanced IntelliFrame capabilities for Teams Rooms on Windows using an expanded AI data channel on certified intelligent cameras. This update enables faster active speaker framing, improved in-room participant recognition and labeling, and more responsive meeting views. By process…",
    "when": null,
    "prepare": null,
    "dates": [
-    "Updated September 25, 2026: We have updated the timeline.",
-    "General Availability (Worldwide): Beginning mid-January 2027 (previously mid-October 2026) and expected to complete by early February 2027 (previously mid-November 2026)."
+    "Updated December 4, 2026: We have updated the timeline.",
+    "General Availability (Worldwide): Beginning early February 2027 (previously mid-January) and expected to complete by late February 2027 (previously early February)."
    ],
-   "bodyHash": "de6f4d4d6b675b2b",
+   "bodyHash": "e6ba708223ebc3d6",
    "rm": [
     "564969"
    ]
@@ -13387,22 +13364,22 @@
    "major": false,
    "actionBy": null,
    "start": "2026-10-23",
-   "end": "2027-02-22",
-   "modified": "2026-11-05",
+   "end": "2027-05-03",
+   "modified": "2026-12-04",
    "tags": [
     "Admin impact",
     "New feature",
     "Updated message",
     "User impact"
    ],
-   "summary": "Updated November 5, 2026: We have updated the timeline. Thank you for your patience. [What and why] We are introducing Move to Quarantine , a new remediation action in Microsoft Defender for Office 365 . It enables security teams to move potentially malicious email messages from users' mailboxes directly to Microsoft Defender quarantine. This provides a safer and more flexible way to contain suspi…",
+   "summary": "Updated December 4, 2026: We have updated the timeline. Thank you for your patience. [What and why] We are introducing Move to Quarantine , a new remediation action in Microsoft Defender for Office 365 . It enables security teams to move potentially malicious email messages from users' mailboxes directly to Microsoft Defender quarantine. This provides a safer and more flexible way to contain suspi…",
    "when": null,
    "prepare": null,
    "dates": [
-    "Updated November 5, 2026: We have updated the timeline.",
-    "General Availability (Worldwide): Beginning in late November 2026 (previously early November) and expected to complete by mid-January 2027 (previously mid-December)."
+    "Updated December 4, 2026: We have updated the timeline.",
+    "General Availability (Worldwide): Beginning in January 2027 (previously late November 2026) and expected to complete by end of March 2027 (previously mid-January)."
    ],
-   "bodyHash": "31e309905f830e62",
+   "bodyHash": "e32144d709194ea8",
    "rm": []
   },
   {
@@ -18875,6 +18852,87 @@
    "rm": []
   },
   {
+   "id": "MC1579665",
+   "title": "Action recommended: Prepare for five-digit Windows 11 build revisions",
+   "services": [
+    "Windows"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": true,
+   "actionBy": null,
+   "start": "2026-12-04",
+   "end": "2027-12-04",
+   "modified": "2026-12-04",
+   "tags": [
+    "Admin impact"
+   ],
+   "summary": "What and why: Windows 11 build revision numbers have naturally incremented past 9999 and now have five digits for some Windows versions. The build revision number is the last part of the OS version number, for example, 10075 in 26300. 10075. Rollout schedule: November 2026 non-security preview update ( KB5132057 ): First five-digit build revision numbers for Windows 11, versions 26H2 and 25H2 (OS …",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "Rollout schedule: November 2026 non-security preview update ( KB5132057 ): First five-digit build revision numbers for Windows 11, versions 26H2 and 25H2 (OS builds 26300.10075 and 26200.10075).",
+    "December 2026 security update, scheduled for December 8, 2026: First security update with five-digit build revision numbers for Windows 11, versions 26H2, 25H2, and 24H2.",
+    "Before December 8, 2026: Review device compliance policies, enrollment restrictions, filters, and scripts for any maximum OS version or comparison value that uses 9999 as the build revision number."
+   ],
+   "bodyHash": "940ccad30229a7fc",
+   "rm": []
+  },
+  {
+   "id": "MC1579698",
+   "title": "Power BI MCP server endpoint tenant setting will be enabled by default",
+   "services": [
+    "Power BI"
+   ],
+   "category": "planForChange",
+   "severity": "normal",
+   "major": true,
+   "actionBy": "2027-01-15",
+   "start": "2026-12-04",
+   "end": "2027-02-14",
+   "modified": "2026-12-04",
+   "tags": [
+    "Admin impact",
+    "Feature update",
+    "User impact"
+   ],
+   "summary": "[What and Why:] The Power BI Authoring MCP server gives AI agents the tools to create and edit Power BI semantic models in Fabric workspaces. It only works when the tenant setting \"Users can use the Power BI Model Context Protocol server endpoint\" is enabled. [Rollout Schedule:] General Availability (Worldwide): We will begin rolling out on early January 2027 and expect to complete by mid January …",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "General Availability (Worldwide): We will begin rolling out on early January 2027 and expect to complete by mid January 2027."
+   ],
+   "bodyHash": "0b6a5eb2bcf3e90d",
+   "rm": []
+  },
+  {
+   "id": "MC1579699",
+   "title": "Power BI MCP server endpoint tenant setting will be enabled by default",
+   "services": [
+    "Power BI"
+   ],
+   "category": "planForChange",
+   "severity": "normal",
+   "major": true,
+   "actionBy": "2027-01-15",
+   "start": "2026-12-04",
+   "end": "2027-02-14",
+   "modified": "2026-12-04",
+   "tags": [
+    "Admin impact",
+    "Feature update",
+    "User impact"
+   ],
+   "summary": "[What and Why:] The Power BI Authoring MCP server gives AI agents the tools to create and edit Power BI semantic models in Fabric workspaces. It only works when the tenant setting \"Users can use the Power BI Model Context Protocol server endpoint\" is enabled. [Rollout Schedule:] General Availability (Worldwide): We will begin rolling out on early January 2027 and expect to complete by mid January …",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "General Availability (Worldwide): We will begin rolling out on early January 2027 and expect to complete by mid January 2027."
+   ],
+   "bodyHash": "0b6a5eb2bcf3e90d",
+   "rm": []
+  },
+  {
    "id": "MC676299",
    "title": "(Updated) Retirement of Exchange Web Services in Exchange Online",
    "services": [
@@ -23881,6 +23939,66 @@
    "id": "MC1537406",
    "type": "removed",
    "title": "Power Automate - Information regarding the end of support for Describe it to design it",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-04",
+   "id": "MC1442614",
+   "type": "changed",
+   "title": "(Updated) Microsoft Teams: Enhanced IntelliFrame with AI data channel for intelligent cameras",
+   "fields": {
+    "end": [
+     "2027-03-15",
+     "2027-03-29"
+    ],
+    "bodyHash": [
+     "de6f4d4d6b675b2b",
+     "e6ba708223ebc3d6"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "id": "MC1523084",
+   "type": "changed",
+   "title": "(Updated) Microsoft Defender for Office 365: Move email messages to quarantine with a new remediation action",
+   "fields": {
+    "end": [
+     "2027-02-22",
+     "2027-05-03"
+    ],
+    "bodyHash": [
+     "31e309905f830e62",
+     "e32144d709194ea8"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "id": "MC1579665",
+   "type": "new",
+   "title": "Action recommended: Prepare for five-digit Windows 11 build revisions",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-04",
+   "id": "MC1579698",
+   "type": "new",
+   "title": "Power BI MCP server endpoint tenant setting will be enabled by default",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-04",
+   "id": "MC1579699",
+   "type": "new",
+   "title": "Power BI MCP server endpoint tenant setting will be enabled by default",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-04",
+   "id": "MC1192178",
+   "type": "removed",
+   "title": "New Windows Autopatch reports on CVEs",
    "fields": {}
   }
  ]
