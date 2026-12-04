@@ -1100,6 +1100,113 @@
      "says": "From early January 2027 the option to opt out of welcome emails disappears from Copilot license assignment in the admin center; users receive up to two informational welcome emails, as users licensed elsewhere already do."
     }
    ]
+  },
+  {
+   "key": "teams-external-chat-file-attach",
+   "ids": [
+    "MC1479514"
+   ],
+   "title": "Teams external chats: Attach file and drag-and-drop on by default, with automatic permissions",
+   "scriptable": true,
+   "checked": "2026-12-04",
+   "sdk": "MicrosoftTeams PowerShell module (Get-/Set-CsTeamsFilesPolicy, Get-/Set-CsTeamsMessagingPolicy)",
+   "blocks": [
+    {
+     "t": "Is file attachment in external chats still at its default?",
+     "kind": "read",
+     "scopes": "Teams PowerShell: Teams Administrator (or a role that can read Teams policies)",
+     "code": "# Read only. Microsoft's own check from MC1479514.\nConnect-MicrosoftTeams\nGet-CsTeamsFilesPolicy | Select-Object Identity, FileSharingInChatsWithExternalUsers\n# The change reaches only tenants that never set this value explicitly.",
+     "src": [
+      "https://deltapulse.app/item/MC1479514",
+      "https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats"
+     ]
+    },
+    {
+     "t": "Check automatic permission assignment for 'People in your organization' links",
+     "kind": "read",
+     "scopes": "Teams PowerShell: Teams Administrator (or a role that can read Teams policies)",
+     "code": "# Read only. AutoShareFilesInExternalChats controls whether Teams switches an org-wide link to a specific-people link for chat participants.\nConnect-MicrosoftTeams\nGet-CsTeamsMessagingPolicy | Select-Object Identity, AutoShareFilesInExternalChats",
+     "src": [
+      "https://deltapulse.app/item/MC1479514"
+     ]
+    },
+    {
+     "t": "Opt out: turn off file attachments in external chats",
+     "kind": "write",
+     "scopes": "Teams PowerShell: Teams Administrator",
+     "warn": "Changes the Global Teams files policy for every user without another policy; pasted file links keep working. Allow several hours to propagate.",
+     "code": "# Write. Opt out before the rollout (MC1479514). Remove -WhatIf to apply.\nConnect-MicrosoftTeams\nSet-CsTeamsFilesPolicy -Identity Global -FileSharingInChatsWithExternalUsers Disabled -WhatIf\nGet-CsTeamsFilesPolicy | Select-Object Identity, FileSharingInChatsWithExternalUsers",
+     "src": [
+      "https://deltapulse.app/item/MC1479514"
+     ]
+    },
+    {
+     "t": "Keep attachments, but stop automatic permissions on 'People in your organization' links",
+     "kind": "write",
+     "scopes": "Teams PowerShell: Teams Administrator",
+     "warn": "Applies only to files whose default link is 'People in your organization'; files with a 'Specific people' default still get chat participants added. Changes the Global messaging policy.",
+     "code": "# Write. Optional configuration from MC1479514. Remove -WhatIf to apply.\nConnect-MicrosoftTeams\nSet-CsTeamsMessagingPolicy -Identity Global -AutoShareFilesInExternalChats Disabled -WhatIf",
+     "src": [
+      "https://deltapulse.app/item/MC1479514"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "t": "Message Center MC1479514",
+     "u": "https://deltapulse.app/item/MC1479514",
+     "says": "Attach file and drag-and-drop become available by default in external (federated) chats unless FileSharingInChatsWithExternalUsers was set; gives the opt-out and the AutoShareFilesInExternalChats option. Rollout dates are not final (updated 30 November 2026)."
+    },
+    {
+     "t": "Microsoft Learn: Share files and Loop in external chats",
+     "u": "https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats",
+     "says": "Microsoft's page for the feature that the post links to."
+    }
+   ]
+  },
+  {
+   "key": "purview-priority-cleanup-spo-od-hard-delete",
+   "ids": [
+    "MC1261587"
+   ],
+   "title": "Purview Priority Cleanup: permanently delete OneDrive and SharePoint files despite retention or holds",
+   "scriptable": true,
+   "checked": "2026-12-04",
+   "sdk": "ExchangeOnlineManagement module (Search-UnifiedAuditLog)",
+   "blocks": [
+    {
+     "t": "Find files that Priority Cleanup permanently deleted",
+     "kind": "read",
+     "scopes": "Exchange Online: a role that can run Search-UnifiedAuditLog (for example View-Only Audit Logs)",
+     "code": "# Read only. PriorityCleanupFileDeleted is the audit operation Learn names for a file Priority Cleanup permanently deleted.\n# The policy itself is created and approved in the Purview portal (Data Lifecycle Management > Priority cleanup).\nConnect-ExchangeOnline\nSearch-UnifiedAuditLog -StartDate (Get-Date).AddDays(-30) -EndDate (Get-Date) -Operations 'PriorityCleanupFileDeleted' -ResultSize 5000 |\n    Select-Object CreationDate, UserIds, Operations, AuditData |\n    Export-Csv -Path .\\priority-cleanup-deleted.csv -NoTypeInformation -Encoding UTF8",
+     "src": [
+      "https://learn.microsoft.com/purview/priority-cleanup-permanent-deletion",
+      "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps"
+     ]
+    },
+    {
+     "t": "Follow one cleanup by its cleanup ID",
+     "kind": "read",
+     "scopes": "Exchange Online: a role that can run Search-UnifiedAuditLog (for example View-Only Audit Logs)",
+     "code": "# Read only. Learn: copy the cleanup ID from the policy details and use it as the keyword in an audit search.\nConnect-ExchangeOnline\nSearch-UnifiedAuditLog -StartDate (Get-Date).AddDays(-30) -EndDate (Get-Date) -FreeText '<cleanup-id>' -ResultSize 5000 |\n    Select-Object CreationDate, UserIds, Operations |\n    Sort-Object CreationDate",
+     "src": [
+      "https://learn.microsoft.com/purview/priority-cleanup-permanent-deletion"
+     ]
+    }
+   ],
+   "dates": "Public preview from mid-August 2026 to end of December 2026; general availability late January to late February 2027 (MC1261587, updated 1 December 2026; earlier: GA early December 2026 to mid-January). Learn gives 24 August 2026 as the start of the public preview.",
+   "sources": [
+    {
+     "t": "Message Center MC1261587",
+     "u": "https://deltapulse.app/item/MC1261587",
+     "says": "A priority cleanup policy with 'Delete data permanently' hard-deletes targeted OneDrive and SharePoint files even under retention or holds, after eDiscovery admin approval; not on by default."
+    },
+    {
+     "t": "Microsoft Learn: Permanently delete files with Microsoft Purview Priority Cleanup",
+     "u": "https://learn.microsoft.com/purview/priority-cleanup-permanent-deletion",
+     "says": "Portal steps, roles and approvals; deleted files bypass the recycle bins; monitor with the cleanup ID and the PriorityCleanupFileDeleted audit operation."
+    }
+   ]
   }
  ]
 }
