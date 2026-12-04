@@ -22,8 +22,8 @@ description: Learn about what Azure Arc is and how it helps customers enable man
 ms.date: 2025-08-26T00:00:00.0000000Z
 ai-usage: ai-assisted
 ms.topic: overview
-author: davidsmatlak
-ms.author: davidsmatlak
+author: mmccrory
+ms.author: memccror
 locale: en-us
 document_id: 6c0c36de-1d68-dad7-3218-d3e33fb8145b
 document_version_independent_id: 32a28486-8028-b727-c742-437f6505e720

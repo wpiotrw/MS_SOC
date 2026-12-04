@@ -22,7 +22,7 @@ ms.custom:
 - msecd-doc-authoring-1016
 - partner-contribution
 - sfi-image-nochange
-ms.date: 2026-09-15T00:00:00.0000000Z
+ms.date: 2026-12-03T00:00:00.0000000Z
 ai-usage: ai-assisted
 locale: en-us
 document_id: 9a1b1c40-3264-4dde-bf79-99dceef31989
@@ -62,7 +62,7 @@ Windows Subsystem for Linux (WSL) 2, which replaces the previous version of WSL 
 
 Before you install the Defender for Endpoint WSL plug-in, make sure the following prerequisites are met:
 
-- WSL version `2.0.7.0` or later must be running with at least one active distro. Run `wsl --update` to make sure you are on the latest version. If `wsl -–version` shows a version older than `2.0.7.0`, run `wsl --update --pre-release` to get the latest update.
+- WSL version `2.0.7.0` or later must be running with at least one active distro. Run `wsl --update` to make sure you are on the latest version. If `wsl --version` shows a version older than `2.0.7.0`, run `wsl --update --pre-release` to get the latest update.
 - For WSL containers (WSLc), WSL version 2.9.12 or later is required.
 - The Windows client device must be onboarded to Defender for Endpoint.
 
@@ -104,10 +104,10 @@ Components installed:
 If your Windows Subsystem for Linux isn't installed yet, follow these steps:
 
 1. Open Terminal or Command Prompt. (In Windows, go to **Start** &gt; **Command Prompt**. Or, right-click the start button and then select **Terminal**.)
-2. Run the command `wsl -–install`.
+2. Run the command `wsl --install`.
 3. Confirm that WSL is installed and running.
 
-    1. Using Terminal or Command Prompt, run `wsl –-update` to make sure you have the latest version.
+    1. Using Terminal or Command Prompt, run `wsl --update` to make sure you have the latest version.
     2. Run the `wsl` command to ensure WSL is running before testing.
 4. Install the plug-in by following these steps:
 
@@ -289,13 +289,32 @@ DeviceProcessEvents
 | sort by Timestamp desc
 ```
 
-## Troubleshooting
+## Update the Defender for Endpoint plug-in for WSL
+
+The Microsoft Defender for Endpoint plug-in for Windows Subsystem for Linux 2 (WSL2) provides security visibility into the subsystem. The plugin is provided as a download in an MSI package. After installation, this plug-in needs to be updated multiple times annually to support new functionality.
+
+Update information:
+
+- **Package information**: The package size is approximately 100MB
+- **KB number**: [5037621](https://www.catalog.update.microsoft.com/Search.aspx?q=5037621)
+- **Known issues in this update**: See the Known issues and limitations section.
+- **Important update information**: Starting with version 1.24.605.1, Windows Update is enabled to apply plug-in updates, without requiring manual intervention.
+- **How to obtain this update**: The update can be obtained through Windows Update automatically or by manually downloading the MSI package from the [Microsoft Update Catalog](https://www.catalog.update.microsoft.com/Search.aspx?q=5037621).
+- **Restart requirement**: You don't have to restart the system after you install this update.
+- **How to remove or roll back this update**: This package can be uninstalled from installed apps.
+- **How to find the installed version number**: You can find the installed version number by opening a terminal from `C:\Program Files\Microsoft Defender for Endpoint plug-in for WSL\tools` then running `healthcheck.exe`. The output will display the version of the Defender for Endpoint plug-in for WSL. For more information, see the troubleshooting section.
 
 Note
 
-For troubleshooting related to WSLc, check this [section](/en-us/windows/wsl/tutorials/wsl-containers#troubleshooting).
+The Defender for Endpoint plug-in for WSL update gets released periodically using the same KB number (5037621).
+
+## Troubleshooting
 
 Use the following troubleshooting steps to diagnose and resolve common issues with the Defender for Endpoint WSL plug-in.
+
+Note
+
+For troubleshooting WSL container (`wlsc.exe`), see [WSL container troubleshooting](/en-us/windows/wsl/tutorials/wsl-containers#troubleshooting).
 
 ### Installation failure
 

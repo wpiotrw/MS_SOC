@@ -1,0 +1,288 @@
+---
+layout: HowTo
+title: Create a legacy managed image in Azure - Azure Virtual Machines | Microsoft Learn
+canonicalUrl: https://learn.microsoft.com/en-us/azure/virtual-machines/capture-image-resource
+breadcrumb_path: ../breadcrumb/azure-compute/toc.json
+feedback_help_link_url: https://learn.microsoft.com/answers/tags/94/azure-virtual-machines/
+feedback_help_link_type: get-help-at-qna
+feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
+feedback_system: Standard
+permissioned-type: public
+recommendations: true
+recommendation_types:
+- Training
+- Certification
+uhfHeaderId: azure
+ms.suite: office
+manager: rayoflores
+ms.reviewer: wwilliams
+description: Create a legacy managed image of a generalized VM or VHD in Azure.
+author: kaza-sriram
+ms.author: prkazasr
+ms.date: 2026-01-16T00:00:00.0000000Z
+ms.service: azure-virtual-machines
+ms.subservice: imaging
+ms.topic: how-to
+ms.custom:
+- legacy
+- devx-track-azurepowershell
+- ge-structured-content-pilot
+locale: en-us
+document_id: 2ae81530-fe57-633f-7546-fa86b600976a
+document_version_independent_id: 27ab0818-bb67-b461-8c3b-0ff9dc8f410f
+original_content_git_url: https://github.com/MicrosoftDocs/azure-compute-docs-pr/blob/live/articles/virtual-machines/capture-image-resource.yml
+site_name: Docs
+depot_name: Learn.azure-compute
+page_type: HowTo
+toc_rel: toc.json
+asset_id: virtual-machines/capture-image-resource
+moniker_range_name: 
+monikers: []
+item_type: Content
+source_path: articles/virtual-machines/capture-image-resource.yml
+platformId: a714db7e-eb2b-b9bd-756e-457dd6b92c83
+---
+
+# Create a legacy managed image in Azure - Azure Virtual Machines | Microsoft Learn
+
+This article covers the older managed image technology. For the most current technology, customers are encouraged to use [Azure Compute Gallery](azure-compute-gallery). All new features, like ARM64, Trusted Launch, and Confidential VM are only supported through Azure Compute Gallery. If you have an existing managed image, you can use it as a source and create an Azure Compute Gallery image. For more information, see [Create an image definition and image version](image-version).
+
+Important
+
+A legacy managed image cannot be created from a virtual machine deployed using Trusted Launch.
+
+Once you mark a VM as `generalized` in Azure, you cannot restart the VM.
+
+One managed image supports up to 20 simultaneous deployments. Attempting to create more than 20 VMs concurrently, from the same managed image, may result in provisioning timeouts due to the storage performance limitations of a single VHD. To create more than 20 VMs concurrently, use an [Azure Compute Gallery](shared-image-galleries) (formerly known as Shared Image Gallery) image configured with 1 replica for every 20 concurrent VM deployments.
+
+For information on how managed images are billed, see [Managed disk pricing](https://azure.microsoft.com/pricing/details/managed-disks/).
+
+## Prerequisites
+
+- You need a [generalized](generalize) VM in order to create an image.
+
+- The VM cannot be a Trusted Launch VM.
+
+## CLI: Create a legacy managed image of a VM
+
+Create a legacy managed image of the VM with [az image create](/en-us/cli/azure/image#az-image-create). Creating a legacy managed image directly from the VM ensures that the image includes all of the disks associated with the VM, including the OS disk and any data disks.
+
+The legacy managed image is created in the same resource group as your source VM. You can create VMs in any resource group within your subscription from this image. From a management perspective, you may wish to create a specific resource group for your VM resources and images.
+
+The following example creates a legacy managed image named *myImage* in the resource group named *myResourceGroup* using the VM resource named *myVM*.
+
+```azurecli
+az image create \
+  --resource-group myResourceGroup \
+  --name myImage --source myVM
+```
+
+If you are capturing an image of a generation 2 VM, also use the `--hyper-v-generation V2` parameter. for more information, see [Generation 2 VMs](generation-2).
+
+If you would like to store your image in zone-resilient storage, you need to create it in a region that supports [availability zones](/en-us/azure/reliability/availability-zones-overview) and include the `--zone-resilient true` parameter.
+
+This command returns JSON that describes the VM image. Save this output for later reference.
+
+## PowerShell: Create a legacy managed image of a VM
+
+This example shows how to create a legacy managed image from a VM. Creating a legacy managed image directly from the VM ensures that the image includes all of the disks associated with the VM, including the OS disk and any data disks.
+
+Before you begin, make sure that you have the latest version of the Azure PowerShell module. To find the version, run `Get-Module -ListAvailable Az` in PowerShell. If you need to upgrade, see [Install Azure PowerShell on Windows with PowerShellGet](/en-us/powershell/azure/install-azure-powershell). If you are running PowerShell locally, run `Connect-AzAccount` to create a connection with Azure.
+
+If you would like to store your image in zone-redundant storage, you need to create it in a region that supports [availability zones](/en-us/azure/reliability/availability-zones-region-support) and include the `-ZoneResilient` parameter in the image configuration (`New-AzImageConfig` command).
+
+To create a legacy managed image of a VM, follow these steps:
+
+1. Create some variables.
+
+    ```azurepowershell
+    $vmName = "myVM"
+    $rgName = "myResourceGroup"
+    $location = "Central US"
+    $imageName = "myImage"
+    ```
+2. Make sure the VM has been deallocated.
+
+    ```azurepowershell
+    Stop-AzVM -ResourceGroupName $rgName -Name $vmName -Force
+    ```
+3. Set the status of the virtual machine to **Generalized**.
+
+    ```azurepowershell
+    Set-AzVm -ResourceGroupName $rgName -Name $vmName -Generalized
+    ```
+4. Get the virtual machine.
+
+    ```azurepowershell
+    $vm = Get-AzVM -Name $vmName -ResourceGroupName $rgName
+    ```
+5. Create the image configuration.
+
+    ```azurepowershell
+    $imageConfig = New-AzImageConfig -Location $location -SourceVirtualMachineId $vm.Id 
+    ```
+6. Create the image.
+
+    ```azurepowershell
+    New-AzImage -ImageName $imageName -ResourceGroupName $rgName -Image $imageConfig
+    ```
+
+## PowerShell: Create a legacy managed image from a managed disk
+
+If you want to create a legacy managed image of only the OS disk, specify the managed disk ID as the OS disk:
+
+1. Create some variables.
+
+    ```azurepowershell
+    $vmName = "myVM"
+    $rgName = "myResourceGroup"
+    $location = "Central US"
+    $imageName = "myImage"
+    ```
+2. Get the VM.
+
+    ```azurepowershell
+    $vm = Get-AzVm -Name $vmName -ResourceGroupName $rgName
+    ```
+3. Get the ID of the managed disk.
+
+    ```azurepowershell
+    $diskID = $vm.StorageProfile.OsDisk.ManagedDisk.Id
+    ```
+4. Create the image configuration.
+
+    ```azurepowershell
+    $imageConfig = New-AzImageConfig -Location $location
+    $imageConfig = Set-AzImageOsDisk -Image $imageConfig -OsState Generalized -OsType Windows -ManagedDiskId $diskID
+    ```
+5. Create the image.
+
+    ```azurepowershell
+    New-AzImage -ImageName $imageName -ResourceGroupName $rgName -Image $imageConfig
+    ```
+
+## PowerShell: Create a legacy managed image from a snapshot
+
+You can create a managed image from a snapshot of a generalized VM by following these steps:
+
+1. Create some variables.
+
+    ```azurepowershell
+    $rgName = "myResourceGroup"
+    $location = "Central US"
+    $snapshotName = "mySnapshot"
+    $imageName = "myImage"
+    ```
+2. Get the snapshot.
+
+    ```azurepowershell
+    $snapshot = Get-AzSnapshot -ResourceGroupName $rgName -SnapshotName $snapshotName
+    ```
+3. Create the image configuration.
+
+    ```azurepowershell
+    $imageConfig = New-AzImageConfig -Location $location
+    $imageConfig = Set-AzImageOsDisk -Image $imageConfig -OsState Generalized -OsType Windows -SnapshotId $snapshot.Id
+    ```
+4. Create the image.
+
+    ```azurepowershell
+    New-AzImage -ImageName $imageName -ResourceGroupName $rgName -Image $imageConfig
+    ```
+
+## PowerShell: Create a legacy managed image from a VM that uses a storage account
+
+To create a managed image from a VM that doesn't use managed disks, you need the URI of the OS VHD in the storage account, in the following format: https://*mystorageaccount*.blob.core.windows.net/*vhdcontainer*/*vhdfilename.vhd*. In this example, the VHD is in *mystorageaccount*, in a container named *vhdcontainer*, and the VHD filename is *vhdfilename.vhd*.
+
+1. Create some variables.
+
+    ```azurepowershell
+    $vmName = "myVM"
+    $rgName = "myResourceGroup"
+    $location = "Central US"
+    $imageName = "myImage"
+    $osVhdUri = "https://mystorageaccount.blob.core.windows.net/vhdcontainer/vhdfilename.vhd"
+    ```
+2. Stop/deallocate the VM.
+
+    ```azurepowershell
+    Stop-AzVM -ResourceGroupName $rgName -Name $vmName -Force
+    ```
+3. Mark the VM as generalized.
+
+    ```azurepowershell
+    Set-AzVm -ResourceGroupName $rgName -Name $vmName -Generalized    
+    ```
+4. Create the image by using your generalized OS VHD.
+
+    ```azurepowershell
+    $imageConfig = New-AzImageConfig -Location $location
+    $imageConfig = Set-AzImageOsDisk -Image $imageConfig -OsType Windows -OsState Generalized -BlobUri $osVhdUri
+    $image = New-AzImage -ImageName $imageName -ResourceGroupName $rgName -Image $imageConfig
+    ```
+
+## CLI: Create a VM from a legacy managed image
+
+Create a VM from a legacy managed image by using [az vm create](/en-us/cli/azure/vm). The following example creates a VM named *myVMDeployed* from the image named *myImage*.
+
+```azurecli
+az vm create \
+  --resource-group myResourceGroup \
+  --name myVMDeployed \
+  --image myImage\
+  --admin-username azureuser \
+  --ssh-key-value ~/.ssh/id_rsa.pub
+```
+
+## CLI: Create a VM in another resource group from a legacy managed image
+
+You can create VMs from a legacy managed image in any resource group within your subscription. To create a VM in a different resource group than the legacy managed image, specify the full resource ID. Use [az image list](/en-us/cli/azure/image#az-image-list) to view a list of images. The output is similar to the following example.
+
+```json
+"id":
+"/subscriptions/guid/resourceGroups/MYRESOURCEGROUP/providers/Microsoft.Compute/images/myImage",
+"location": "westus", "name": "myImage",
+```
+
+The following example uses [az vm create](/en-us/cli/azure/vm#az-vm-create) to create a VM in a resource group other than the source legacy managed image, by specifying the image resource ID.
+
+```azurecli
+az vm create \
+  --resource-group myOtherResourceGroup \
+  --name myOtherVMDeployed \
+  --image "/subscriptions/guid/resourceGroups/MYRESOURCEGROUP/providers/Microsoft.Compute/images/myImage" \
+  --admin-username azureuser \
+  --ssh-key-value ~/.ssh/id_rsa.pub
+```
+
+## Portal: Create a VM from a legacy managed image
+
+Create a VM in Azure from a legacy managed image: Find image in portal, choose 'Create VM', fill in details, select size, adjust settings, and deploy.
+
+1. Go to the [Azure portal](https://portal.azure.com) to find a managed image. Search for and select **Images**.
+2. Select the image you want to use from the list. The image **Overview** page opens.
+3. Select **Create VM** from the menu.
+4. Enter the virtual machine information. The user name and password entered here will be used to log in to the virtual machine. When complete, select **OK**. You can create the new VM in an existing resource group, or choose **Create new** to create a new resource group to store the VM.
+5. Select a size for the VM. To see more sizes, select **View all** or change the **Supported disk type** filter.
+6. Under **Settings**, make changes as necessary and select **OK**.
+7. On the summary page, you should see your image name listed as a **Private image**. Select **Ok** to start the virtual machine deployment.
+
+## PowerShell: Create a VM from a legacy managed image
+
+You can use PowerShell to create a VM from a legacy managed image by using the simplified parameter set for the [New-AzVm](/en-us/powershell/module/az.compute/new-azvm) cmdlet. The legacy managed image needs to be in the same resource group where you'll create the VM.
+
+The simplified parameter set for [New-AzVm](/en-us/powershell/module/az.compute/new-azvm) only requires that you provide a name, resource group, and image name to create a VM from an image. New-AzVm will use the value of the **-Name** parameter as the name of all of the resources that it creates automatically. In this example, we provide more detailed names for each of the resources but let the cmdlet create them automatically. You can also create resources beforehand, such as the virtual network, and pass the resource name into the cmdlet. New-AzVm will use the existing resources if it can find them by their name.
+
+The following example creates a VM named *myVMFromImage*, in the *myResourceGroup* resource group, from the image named *myImage*.
+
+```azurepowershell
+New-AzVm `
+    -ResourceGroupName "myResourceGroup" `
+    -Name "myVMfromImage" `
+    -ImageName "myImage" `
+    -Location "East US" `
+    -VirtualNetworkName "myImageVnet" `
+    -SubnetName "myImageSubnet" `
+    -SecurityGroupName "myImageNSG" `
+    -PublicIpAddressName "myImagePIP" 
+```

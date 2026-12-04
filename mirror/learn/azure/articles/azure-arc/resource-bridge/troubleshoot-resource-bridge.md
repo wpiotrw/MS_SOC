@@ -17,7 +17,7 @@ ms.suite: office
 author: davidsmatlak
 learn_banner_products:
 - azure
-ms.author: davidsmatlak
+ms.author: memccror
 ms.service: azure-arc
 description: This article tells how to troubleshoot and resolve issues with the Azure Arc resource bridge when trying to deploy or connect to the service.
 ms.date: 2026-09-09T00:00:00.0000000Z

@@ -62,6 +62,10 @@ With the **GCP Pub/Sub** connectors, based on our [Codeless Connector Framework 
 - The **Google Cloud Platform (GCP) Security Command Center connector** collects findings from Google Security Command Center, a robust security and risk management platform for Google Cloud. Analysts can view these findings to gain insights into the organization's security posture, including asset inventory and discovery, detections of vulnerabilities and threats, and risk mitigation and remediation.
 - The **Google Kubernetes Engine connector** collects Google Kubernetes Engine (GKE) Logs. Analysts can monitor these logs to track cluster activity, workload behavior, and security events, allowing analysts to monitor Kubernetes workloads, analyze performance, and detect potential threats across GKE clusters.
 
+Important
+
+Use a dedicated Pub/Sub subscription for each connector. We recommend the Terraform scripts linked from each data connector page and in the [Azure-Sentinel repository](https://github.com/Azure/Azure-Sentinel/tree/master/DataConnectors/GCP/Terraform/sentinel_resources_creation). Before applying a script, compare the `name` value in its `google_pubsub_subscription` block with your existing GCP subscriptions and Sentinel connector settings. If another data connector uses that subscription, choose an unused name for the new one.
+
 ## Prerequisites
 
 Before you begin, verify that you have the following:
@@ -406,11 +410,7 @@ Perform the following steps to install and connect the Security Command Center c
 5. Select the **Google Security Command Center** connector.
 6. In the details pane, select **Open connector page**.
 7. In the **Configuration** area, select **Add new collector**.
-
-    [![Screenshot of GCP connector configuration.](media/connect-google-cloud-platform/add-new-collector.png)](media/connect-google-cloud-platform/add-new-collector.png#lightbox)
 8. In the **Connect new collector** panel, type the resource parameters you created when you set up the GCP environment.
-
-    ![Screenshot of new collector side panel.](media/connect-google-cloud-platform/new-collector-dialog.png)
 9. Make sure that the values in all the fields match their counterparts in your GCP project (the values in the screenshot are samples, not literals), and select **Connect**.
 
 # [GKE Logs](#tab/gkelogs)
@@ -423,11 +423,7 @@ Perform the following steps to install and connect the Google Kubernetes Engine 
 5. Select the **Google Kubernetes Engine (via Codeless Connector Framework)** connector.
 6. In the details pane, select **Open connector page**.
 7. In the **Configuration** area, select **Add new collector**.
-
-    [![Screenshot of GCP connector configuration](media/connect-google-cloud-platform/add-new-collector.png)](media/connect-google-cloud-platform/add-new-collector.png#lightbox)
 8. In the **Connect new collector** panel, type the resource parameters you created when you set up the GCP environment.
-
-    ![Screenshot of new collector side panel.](media/connect-google-cloud-platform/new-collector-dialog.png)
 9. Make sure that the values in all the fields match their counterparts in your GCP project (the values in the screenshot are samples, not literals), and select **Connect**.
 
 ---

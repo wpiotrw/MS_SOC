@@ -135,13 +135,13 @@ The following Linux server distributions are supported on servers and desktops:
 | CentOS | 7.2+, 8.x | - |
 | CentOS Stream | 8.x, 9.x, 10.x | 8.x, 9.x, 10.x |
 | Ubuntu LTS | 16.04, 18.04, 20.04, 22.04, 24.04, 26.04 | 20.04, 22.04, 24.04, 26.04 |
-| Ubuntu Pro | 22.04, 24.04 | 22.04, 24.04 |
+| Ubuntu Pro | 22.04, 24.04, 26.04 | 22.04, 24.04, 26.04 |
 | Debian | 9–13 | 11, 12, 13 |
 | SUSE Linux Enterprise Server | 12.x, 15.x, 16.x | 15 (SP5, SP6), 16.x |
 | openSUSE Leap | 15.6, 16.x | 15.6, 16.x |
 | Oracle Linux | 7.2+, 8.x, 9.x, 10.x | 8.x, 9.x, 10.x |
 | Amazon Linux | 2, 2023 | 2023 |
-| Fedora | 33–44 | 40–44 |
+| Fedora | 33–45 | 40–45 |
 | Rocky Linux | 8.7+, 9.2+, 10.x | 8.7+, 9.2+, 10.x |
 | Alma Linux | 8.4+, 9.2+, 10.x | 8.4+, 9.2+, 10.x |
 | Mariner | 2 | 2 |

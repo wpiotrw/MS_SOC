@@ -25,7 +25,7 @@ ms.service: microsoft-foundry
 description: Learn when to use Flex processing, send Flex requests, implement a Standard fallback, and monitor usage and costs for Azure OpenAI.
 ms.reviewer: seramasu
 reviewer: rsethur
-ms.date: 2026-10-12T00:00:00.0000000Z
+ms.date: 2026-12-03T00:00:00.0000000Z
 ms.subservice: foundry-openai
 ms.topic: how-to
 ms.custom: doc-kit-assisted
@@ -44,13 +44,13 @@ monikers: []
 item_type: Content
 source_path: articles/foundry/openai/how-to/flex-processing.md
 cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
 - https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8a6e4dad-7050-4ce7-83f9-eb4123577a54
 - https://authoring-docs-microsoft.poolparty.biz/devrel/86a4b315-a9f1-4577-b985-6fb0e0e67420
+- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
 spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
 - https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/0a5fc323-00ce-4c20-9095-41948f54c83f
 - https://authoring-docs-microsoft.poolparty.biz/devrel/96ac410d-d052-4707-8007-df31dd0fe041
+- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
 platformId: 43329130-8311-b5bb-4212-845f49eb0733
 ---
 
@@ -67,7 +67,7 @@ With the introduction of Flex processing, requests that set `service_tier` to `f
 ## Prerequisites
 
 - An Azure subscription. [Create one for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- An Azure OpenAI resource with a supported model deployed by using the Global Standard deployment type.
+- An Azure OpenAI resource with a Global Standard deployment. Check that Flex supports your model version in the deployment region.
 - The resource endpoint and an API key or Microsoft Entra ID credentials. The examples in this article use an API key stored in the `AZURE_OPENAI_API_KEY` environment variable.
 - A workload that can tolerate variable latency and transient resource-unavailable responses.
 - Python 3.10 or later and the OpenAI Python package for the Python examples:
@@ -174,12 +174,12 @@ Don't use Flex processing when any of the following conditions apply:
 Flex processing has the following characteristics:
 
 - **Request-level selection:** Set `service_tier` to `flex` on each request that should use Flex processing.
-- **No separate deployment:** Send Standard and Flex requests to the same Global Standard deployment, and select the tier per request.
+- **No separate deployment:** Send Standard and Flex requests to the same supported deployment and select the tier per request.
 - **Supported APIs:** Use the Responses API or Chat Completions API.
 - **Synchronous response:** The API call remains synchronous, even though the workload can take longer to complete. Flex processing isn't the same as the Batch API.
 - **Capacity-dependent availability:** A request can return HTTP 429 when Flex capacity isn't available.
 - **No automatic Standard fallback:** Your application must explicitly retry with `service_tier` set to `default` if Standard processing is acceptable.
-- **Shared quota:** Flex and Standard requests use the quota assigned to the Global Standard deployment.
+- **Shared quota:** Flex and Standard requests use the quota assigned to your deployment.
 - **Same model output quality:** Flex uses the same underlying model as Standard. The processing tier changes latency, availability, and price, not model quality.
 
 Note
@@ -188,19 +188,9 @@ Flex input and output tokens receive a 50% discount compared with the correspond
 
 ## Review supported models
 
-Flex processing has limited model availability at launch. `gpt-5.6-sol` is the first supported model. The following table lists supported models. Microsoft adds more models as support becomes available.
+Before you send a Flex request, check [Flex availability for Global Standard](../../foundry-models/concepts/models-sold-directly-by-azure-region-availability?pivots=standard#flex-processing-for-global-standard-preview) for your model version and deployment region.
 
-| Model | Version | Deployment type | Region availability |
-| --- | --- | --- | --- |
-| `gpt-6.1-sol` | `2026-09-29` | Global Standard | All Azure regions where Global Standard is available |
-| `gpt-6-sol` | `2026-09-22` | Global Standard | All Azure regions where Global Standard is available |
-| `gpt-6-luna` | `2026-09-22` | Global Standard | All Azure regions where Global Standard is available |
-| `gpt-6-astra` | `2026-09-03` | Global Standard | All Azure regions where Global Standard is available |
-| `gpt-5.6-sol` | `2026-07-09` | Global Standard | All Azure regions where Global Standard is available |
-| `gpt-5.6-luna` | `2026-07-09` | Global Standard | All Azure regions where Global Standard is available |
-| `gpt-5.6-terra` | `2026-07-09` | Global Standard | All Azure regions where Global Standard is available |
-
-Check this table before you send a Flex request. Don't assume that a model or a new model version supports Flex processing because it supports Standard or Priority processing. An unsupported model returns HTTP 400. To avoid disrupting your application, implement an application-level fallback to Standard processing when Standard pricing and performance are acceptable.
+Support for Standard or Priority processing doesn't imply support for Flex. An unsupported model returns HTTP 400. If Standard pricing and performance are acceptable, your application can explicitly retry with Standard processing.
 
 ## Fall back to Standard processing
 
@@ -258,14 +248,14 @@ Distinguish permanent request errors from transient capacity errors.
 | --- | --- | --- | --- |
 | **400** | `invalid_request_error` | The selected model, model version, context length, API, or request configuration doesn't support Flex processing. | Don't retry the same request unchanged. Select a supported model or context length, or explicitly retry with `service_tier` set to `default`. |
 | **408** | Request timeout | The request doesn't complete within the configured client or service timeout. Flex requests can take longer than Standard requests. | Use a longer client timeout. Retry with bounded exponential backoff. If completion time is more important than Flex pricing, retry with Standard. |
-| **429** | Resource unavailable or rate limited | Flex capacity is temporarily unavailable, or the request exceeded an applicable rate limit. Flex capacity is preemptible, so temporary unavailability is more likely during peak hours. | If the request exceeded a rate limit, increase the Global Standard deployment's rate limit by assigning more quota. Flex and Standard share this quota. If the subscription doesn't have enough quota for a large-throughput workload, request a quota increase. If Flex capacity is temporarily unavailable, retry with exponential backoff and jitter, distribute delay-tolerant work to off-peak periods such as weekday nights or weekends, or retry with `service_tier` set to `default`. Honor `Retry-After` when present. |
+| **429** | Resource unavailable or rate limited | Flex capacity is temporarily unavailable, or the request exceeded an applicable rate limit. Flex capacity is preemptible, so temporary unavailability is more likely during peak hours. | If the request exceeded a rate limit, increase the deployment's rate limit by assigning more quota. Flex and Standard share this quota. If the subscription doesn't have enough quota for a large-throughput workload, request a quota increase. If Flex capacity is temporarily unavailable, retry with exponential backoff and jitter, distribute delay-tolerant work to off-peak periods such as weekday nights or weekends, or retry with `service_tier` set to `default`. Honor `Retry-After` when present. |
 | **500, 502, 503, or 504** | Transient service error | A temporary service or gateway issue prevented completion. | Retry with bounded exponential backoff. Don't send an unlimited number of retries. |
 | **401 or 403** | Authentication or authorization error | The credential is missing, invalid, expired, or doesn't have access to the resource. | Correct the credential or role assignment. Don't retry until the configuration changes. |
 | **404** | Deployment not found | The deployment name or endpoint is incorrect. | Verify that `model` matches the deployment name and that the base URL points to the correct Azure OpenAI resource. |
 
 Note
 
-A Flex request rejected because processing capacity is unavailable isn't billed. However, you might notice less available rate-limit capacity because Flex and Standard requests share the quota assigned to the Global Standard deployment.
+A Flex request rejected because processing capacity is unavailable isn't billed. However, you might notice less available rate-limit capacity because Flex and Standard requests share the quota assigned to your deployment.
 
 Use exponential backoff with random jitter for HTTP 408, 429, and transient 5xx responses. Set a maximum retry count and maximum delay so that a failed request doesn't remain in an unbounded retry loop.
 

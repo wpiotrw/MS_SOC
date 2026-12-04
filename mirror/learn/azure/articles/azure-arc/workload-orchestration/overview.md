@@ -14,11 +14,11 @@ recommendation_types:
 - Certification
 uhfHeaderId: azure
 ms.suite: office
-author: sethmanheim
+author: mo-niche
 learn_banner_products:
 - azure
 manager: lizross
-ms.author: sethm
+ms.author: nathmanish
 ms.service: azure-arc
 ms.subservice: workload-orchestration
 description: Workload orchestration is a cross-platform orchestrator for managing edge workloads using an Azure control plane.

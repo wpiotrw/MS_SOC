@@ -222,7 +222,8 @@ These steps ensure the Organizational messages platform sends only your organiza
 
 ## How do licenses affect message customization?
 
-- The authoring experiences are automatically disabled if license requirements aren't met.
-- Windows custom messages require Windows E3 or E5, or Microsoft 365 E3, or E5.
-- Microsoft Teams custom messages require Office 365 E3 or Office 365 E5, or Microsoft 365 E3 or Microsoft 365 E5.
+The authoring experiences are automatically disabled if license requirements aren't met.
+
+- Windows custom messages require Windows Enterprise E3, E5, or E7, or Microsoft 365 E3, E5, or E7.
+- Microsoft Teams custom messages require Office 365 E3, E5, or E7, or Microsoft 365 E3, E5, or E7.
 - Pre-made messages might still be available without these licenses.

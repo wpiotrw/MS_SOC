@@ -20,8 +20,8 @@ ms.reviewer: wwilliams
 description: Documentation for creating and managing Linux virtual machines in Azure.
 ms.service: azure-virtual-machines
 ms.topic: landing-page
-author: iamwilliew
-ms.author: wwilliams
+author: kaza-sriram
+ms.author: prkazasr
 ms.date: 2026-01-22T00:00:00.0000000Z
 locale: en-us
 document_id: a5cf1e97-2867-5515-be2a-ff0464f2345d
@@ -37,11 +37,11 @@ monikers: []
 item_type: Content
 source_path: articles/virtual-machines/index.yml
 cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
 - https://authoring-docs-microsoft.poolparty.biz/devrel/2ed91286-6cf7-4b83-810d-75d0ee3b09dd
+- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
 spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
 - https://authoring-docs-microsoft.poolparty.biz/devrel/6735bd7e-4f7b-457d-b58c-29e6f0198677
+- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
 platformId: a8158bff-d1d2-e1e0-2069-4e27d3b0d035
 ---
 

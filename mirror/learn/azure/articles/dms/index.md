@@ -17,8 +17,8 @@ uhfHeaderId: azure
 ms.suite: office
 description: Learn how to enable seamless migrations from multiple database sources to Azure Data platforms with minimal downtime by using Azure Database Migration Service.
 keywords: azure database migration services, dms service, azure data migration, data migration service, database migration service
-author: rwestMSFT
-ms.author: randolphwest
+author: cwebb-msft
+ms.author: chweb
 ms.reviewer: abhishekum
 ms.date: 2026-08-12T00:00:00.0000000Z
 ms.service: azure-database-migration-service

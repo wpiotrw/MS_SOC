@@ -19,7 +19,7 @@ learn_banner_products:
 - azure-virtual-machines
 manager: rayoflores
 ms.reviewer: wwilliams
-ms.author: wwilliams
+ms.author: prkazasr
 ms.update-cycle: 365-days
 ms.service: azure-virtual-machines
 description: Learn how to deploy a virtual machine with adaptive placement by using compute templates and Azure REST APIs.

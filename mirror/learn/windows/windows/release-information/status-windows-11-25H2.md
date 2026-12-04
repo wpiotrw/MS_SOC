@@ -21,7 +21,7 @@ ms.sitesec: library
 ms.localizationpriority: medium
 ms.author: direek
 author: WindowsCommunications
-ms.date: 2026-12-03T00:00:00.0000000Z
+ms.date: 2026-12-04T00:00:00.0000000Z
 locale: en-us
 document_id: 23a22fef-6025-c344-f03d-d8b2b87db03f
 document_version_independent_id: 23a22fef-6025-c344-f03d-d8b2b87db03f
@@ -74,10 +74,9 @@ See open issues, content updated in the last 30 days, and information on [safegu
 
 | Summary | Originating update | Status | Last updated |
 | --- | --- | --- | --- |
-| **Windows might not start on devices with old versions of the PxHlpa64.sys driver**Affected devices might restart repeatedly or open the Windows recovery screen. | OS Build 26200.9818[KB5127936](https://support.microsoft.com/help/5127936)2026-10-28 | Confirmed | 2026-12-02 19:18 PT |
+| **Windows might not start on devices with old versions of the PxHlpa64.sys driver**Affected devices might restart repeatedly or open the Windows recovery screen. | OS Build 26200.9818[KB5127936](https://support.microsoft.com/help/5127936)2026-10-28 | Confirmed | 2026-12-02 19:35 PT |
 | **SQL Server linked server connections might remain open**Connections to external databases such as Oracle and PostgreSQL can accumulate over time | OS Build 26200.9711[KB5127648](https://support.microsoft.com/help/5127648)2026-10-13 | Confirmed | 2026-11-23 18:35 PT |
 | **USB audio devices might fail to start or produce no sound**Some USB Audio Class 1.0 devices display Code 10 or fail in multichannel audio modes after installing the Sept. 8 update | OS Build 26200.9445[KB5124008](https://support.microsoft.com/help/5124008)2026-09-08 | Resolved[KB5132061](https://support.microsoft.com/help/5132061) | 2026-11-10 10:27 PT |
-| **Remote Desktop connections might fail for non-admin users with error 0xC000000D**This issue affects non-admin users connecting through Remote Desktop with Administrator protection enabled. | OS Build 26200.9550[KB5124010](https://support.microsoft.com/help/5124010)2026-09-22 | Resolved[KB5127936](https://support.microsoft.com/help/5127936) | 2026-10-28 22:02 PT |
 
 ## Issue details
 
@@ -87,7 +86,7 @@ See open issues, content updated in the last 30 days, and information on [safegu
 
 | **Status** | **Originating update** | **History** |
 | --- | --- | --- |
- Confirmed | OS Build 26200.9818[KB5127936](https://support.microsoft.com/help/5127936)2026-10-28 | Last updated: 2026-12-02, 19:18 PTOpened: 2026-12-02, 19:09 PT |
+ Confirmed | OS Build 26200.9818[KB5127936](https://support.microsoft.com/help/5127936)2026-10-28 | Last updated: 2026-12-02, 19:35 PTOpened: 2026-12-02, 19:09 PT |
 
 After installing Windows updates released on or after October 28, 2026 ([KB5127936](https://support.microsoft.com/help/5127936)) and restarting the device, some Windows devices with Adobe Photoshop Elements 9 or older versions of Roxio or Corel disc-burning software might not start. Affected devices might restart repeatedly, stop responding at the Windows logo, or open Automatic Repair or the Windows recovery screen.
 
@@ -180,31 +179,6 @@ If you are an IT administrator that contacted [Microsoft Support for Business](h
 - ​Client: Windows 11, version 26H2; Windows 11, version 26H1; Windows 11, version 25H2; Windows 11, version 24H2; Windows 11, version 23H2; Windows 10, version 22H2; Windows 10, version 21H2; Windows 10 Enterprise LTSC 2019; Windows 10 Enterprise LTSC 2016
 
 - ​Server: Windows Server 2025; Windows Server 2022; Windows Server 2019; Windows Server 2016; Windows Server 2012 R2; Windows Server 2012
-
-Back to top
-
-### October 2026
-
-#### Remote Desktop connections might fail for non-admin users with error 0xC000000D
-
-| **Status** | **Originating update** | **History** |
-| --- | --- | --- |
- Resolved [KB5127936](https://support.microsoft.com/help/5127936) | OS Build 26200.9550[KB5124010](https://support.microsoft.com/help/5124010)2026-09-22 | Resolved: 2026-10-28, 10:00 PTOpened: 2026-10-13, 09:43 PT |
-
-After installing the September 2026 non-security preview update ([KB5124010](https://support.microsoft.com/help/5124010)), or later updates, non-admin users might be unable to establish Remote Desktop connections to remote devices that have [Administrator protection](/en-us/windows/security/application-security/application-control/administrator-protection/?tabs=intune) enabled. Attempts to connect might fail with error 0xC000000D and display the message, “The token that was passed to the function is invalid.” This issue primarily affects enterprise-managed remote devices used as Remote Desktop hosts with Administrator protection enabled, regardless of [how the feature was enabled](/en-us/windows/security/application-security/application-control/administrator-protection/?tabs=intune#configuration).
-
-**Note**: If your organization uses [Windows security baselines](https://techcommunity.microsoft.com/blog/microsoft-security-baselines/windows-11-version-26h2-security-baseline/4560382), published through the [Microsoft Security Compliance Toolkit,](https://www.microsoft.com/download/details.aspx?id=55319) Administrator protection is enabled by default in Windows 11, version 24H2, 25H2, and 26H2 security baselines, unless your organization has configured the policy differently. 
-
-**Resolution: **This issue was resolved by Windows updates released October 28, 2026 ([KB5127936](https://support.microsoft.com/help/5127936)), and later. We recommend you install the latest security update for your device as it contains important improvements and issue resolutions, including this one. 
-
-If you install an update released October 28, 2026 ([KB5127936](https://support.microsoft.com/help/5127936)) or later, you do not need to use a workaround for this issue. If you are using an update released before this date, and have this issue, you have the option to apply the following workaround:
-
-IT administrators can mitigate this issue on devices affected by the Remote Desktop connection failure by using their existing policy management method to temporarily turn off Administrator protection. Reset the *User Account Control Type Of Admin Approval Mode* policy in Microsoft Intune or Group Policy. For more information, see [Administrator protection on Windows 11](https://techcommunity.microsoft.com/blog/windows-itpro-blog/administrator-protection-on-windows-11/4303482).
-
-**Affected platforms:**
-
-- ​Client: Windows 11, version 26H2; Windows 11, version 26H1; Windows 11, version 25H2; Windows 11, version 24H2
-- ​Server: None
 
 Back to top
 

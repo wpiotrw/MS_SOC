@@ -14,7 +14,7 @@ ms.topic: whats-new
 ms.service: defender-endpoint
 ms.reviewer: noamhadash,  yongrhee
 ms.localizationpriority: medium
-ms.date: 2026-10-23T00:00:00.0000000Z
+ms.date: 2026-12-04T00:00:00.0000000Z
 ai-usage: ai-assisted
 locale: en-us
 document_id: a82695da-2a19-ab7b-fd85-324ba1ae897f
@@ -58,6 +58,8 @@ This table includes supported releases for all supported platforms in the past s
 
 | OS | Build | Month released | Details | Learn more |
 | --- | --- | --- | --- | --- |
+| macOS | 101.26102.0009 | December 2026 | - Release version: 20.126102.9.0- Engine version: 1.1.26100.9000- Signature version: 1.463.291.0 | Release details and updates |
+| Linux | 101.26102.0001 | December 2026 | - Release version: 30.126102.0001.0- Engine version: 1.1.26100.2000- Signature version: 1.461.37.0 | Release details and updates |
 | iOS | 1.1.83250101 | Nov 2026 | - Build: 1.1.83250101- Release: Nov 30, 2026 | Release details and updates |
 | Android | 1.0.9511.0102 | Nov 2026 | - Build: 1.0.9511.0102- Release: Nov 13, 2026 | Release details and updates |
 | iOS | 1.1.83150101 | Nov 2026 | - Build: 1.1.83150101- Release: Nov 18, 2026 | Release details and updates |
@@ -286,6 +288,28 @@ To share feedback, open Defender for Endpoint on macOS and go to **Help &gt; Sen
 To get latest features, configure your device for the Beta channel (formerly Insider-Fast) device.
 
 For known issues, see macOS known issues.
+
+### macOS | December-2026 | 101.26102.0009
+
+#### Versions
+
+| Release version | Engine version | Signature version |
+| --- | --- | --- |
+| 20.126102.9.0 | 1.1.26100.9000 | 1.463.291.0 |
+
+#### Enhancements and features
+
+| Feature area | Update summary |
+| --- | --- |
+| General | Antivirus: Expanded Behavior Monitoring and managed agent scanning capabilities, added support for scenario-scoped process exclusions, and improved scanning performance and reliability. |
+| General | EDR: Improved agent health reporting, network inspection coverage, process attribution, and service reliability. |
+| General | TVM: Expanded software inventory coverage for Node.js installations. |
+| Security for AI | Enhanced AI agent runtime protection with configurable network inspection controls and improved policy enforcement reliability. |
+| General | Management: Added support for dot-separated managed preference keys so administrators can distribute Microsoft Defender settings in multiple MDM profiles. |
+| General | Network Protection: Improved local-network connection reliability. |
+| UX | Improved keyboard accessibility and UI reliability in the Microsoft Defender app. |
+| Diagnostics | Improved Apple silicon compatibility for support utilities and automated diagnostic archive cleanup. |
+| General | Bug and performance fixes. |
 
 ### macOS | November-2026 | 101.26092.0012
 
@@ -668,22 +692,31 @@ To check your client expiration date, run the following command:
 
 `mdatp health --field product_expiration`
 
-The previous RHEL 6 exception for version `101.23082.0011` was time-bound through June 30, 2024 and is no longer active.
-
-Important
-
-Starting with version `101.24082.0004`, Defender for Endpoint on Linux no longer supports the `Auditd` event provider. We're transitioning completely to the more efficient eBPF technology. This change allows for better performance, reduced resource consumption, and overall improved stability. eBPF support is available since August 2023, and is fully integrated into all updates of Defender for Endpoint on Linux (version `101.23082.0006` and later). We strongly encourage you to adopt the eBPF build, as it provides significant enhancements over Auditd. If eBPF isn't supported on your machines, or if there are specific requirements to remain on Auditd, you have the following options:
-
-- Continue to use Defender for Endpoint on Linux build `101.24072.0000` with Auditd. This build continues to be supported for several months, so you have time to plan and execute your migration to eBPF.
-- If you are on versions later than `101.24072.0000`, Defender for Endpoint on Linux relies on `netlink` as a backup supplementary event provider. If a fallback occurs, all operations continue to flow seamlessly.
-- Review your current Defender for Endpoint on Linux deployment, and begin planning your migration to the eBPF-supported build. For more information on eBPF and how it works, see [Use eBPF-based sensor for Microsoft Defender for Endpoint on Linux](linux-support-ebpf).
-
 > 
 > If you have any concerns or need assistance during this transition, contact support.
 
 ### Linux known issues
 
 - **Intermittent issue during process scanning**: In version `101.26072.0004`, `wdavdaemon` might restart in rare cases while scanning running processes. The process recovers automatically, and no action is required. A fix will be available in an upcoming release. **Resolution**: Upgrade to platform version 101.26072.0005 or later.
+
+### Linux | December 2026 | 101.26102.0001
+
+#### Release details
+
+| Release version | Engine version | Signature version |
+| --- | --- | --- |
+| 30.126102.0001.0 | 1.1.26100.2000 | 1.461.37.0 |
+
+#### Enhancements and features
+
+| Feature area | Update summary |
+| --- | --- |
+| Network Visibility | Outbound connection events now include the destination domain name in the `RemoteUrl` column of the `DeviceNetworkEvents` table in advanced hunting. |
+| Vulnerability management | Defender for Endpoint now detects Magento Open Source installations on Linux devices. |
+| Security | Tamper protection in audit mode is now generally available (GA). Starting with this release, audit mode will be enabled by default, with a gradual rollout beginning in early December 2026. |
+| Platform support | Added support for Fedora 45 (x64 and ARM64). |
+| Bug fix | Fixed an issue where an interrupted package upgrade on Debian could uninstall Defender for Endpoint. |
+| General | Reliability and quality improvements. |
 
 ### Linux | November 12, 2026 | Update for version 101.26091.0003: new package dependencies
 

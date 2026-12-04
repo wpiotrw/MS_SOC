@@ -19,7 +19,7 @@ learn_banner_products:
 - azure-virtual-machines
 manager: rayoflores
 ms.reviewer: mattmcinnes
-ms.author: wwilliams
+ms.author: prkazasr
 ms.update-cycle: 365-days
 ms.service: azure-virtual-machines
 description: Learn how to receive Spot Plus rebalance recommendations through in-VM Scheduled Events or out-of-VM Azure Event Grid notifications.

@@ -45,10 +45,6 @@ platformId: 2a16484e-c30e-c967-2c7f-818b7c1f6b73
 
 # Use tamper protection in audit mode for Microsoft Defender for Endpoint on Linux - Microsoft Defender for Endpoint | Microsoft Learn
 
-Important
-
-Some information in this article relates to a prereleased product which may be substantially modified before it's commercially released. Microsoft makes no warranties, expressed or implied, with respect to the information provided here.
-
 Tamper protection in audit mode for Microsoft Defender for Endpoint on Linux detects unauthorized modifications to Defender for Endpoint assets, including configuration files, directories, processes, and services. It detects changes made by any user, including the root user, and generates alerts without blocking the activity.
 
 Use this article to review prerequisites, verify audit mode, investigate alerts, and test tamper detection. For an explanation of tamper protection and how its modes differ by operating system, see [Tamper protection overview](tamper-protection-overview).
@@ -66,7 +62,7 @@ Audit mode provides visibility into tampering attempts through alerts and advanc
 
 Before you use tamper protection in audit mode, make sure your device meets the following requirements:
 
-- Defender for Endpoint version `101.26102.0001` (Dec 2026) or later. Starting the first week of December 2026, tamper protection will be turned on by default gradually over two to three weeks for devices that meet the prerequisites.
+- Defender for Endpoint version `101.26102.0001` (Dec 2026) or later. Tamper protection in audit mode will be enabled by default, with a gradual rollout beginning in early December 2026..
 - Allow access to `https://config.edge.skype.com/config/v1`. For more information, see [Microsoft Defender for Endpoint streamlined connectivity URLs - commercial](streamlined-device-connectivity-urls-commercial#urls-used-for-core-functionality).
 - Tamper protection requires a Linux kernel that supports extended Berkeley Packet Filter (eBPF) with BPF Type Format (BTF). BTF provides the file and process context that Defender for Endpoint uses to detect tampering attempts. The following Linux distributions and kernel versions are supported:
 
@@ -156,5 +152,7 @@ sudo vim /etc/opt/microsoft/mdatp/managed/mdatp_managed.json
 ```
 
 Modify and save the file. The attempt generates a tampering alert in the Microsoft Defender portal. The alert includes information about the initiating process and target file.
+
+## Tune alerts for legitimate tampering activity
 
 To reduce alert noise from known and approved activity, see [Tune alerts for legitimate tampering activity](tamper-protection-overview#tune-alerts-for-legitimate-tampering-activity).

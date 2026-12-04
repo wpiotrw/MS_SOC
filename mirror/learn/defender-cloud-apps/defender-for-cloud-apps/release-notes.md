@@ -12,10 +12,10 @@ ms.collection: M365-security-compliance
 ms.service: defender-for-cloud-apps
 ms.suite: ems
 description: This article is updated frequently to let you know what's new in the latest release of Microsoft Defender for Cloud Apps.
-ms.date: 2026-11-16T00:00:00.0000000Z
+ms.date: 2026-12-03T00:00:00.0000000Z
 ms.topic: overview
 ms.custom:
-- msecd-doc-authoring-1026
+- msecd-doc-authoring-1032
 - sfi-ga-nochange
 - sfi-image-nochange
 ai-usage: ai-assisted
@@ -35,13 +35,13 @@ monikers: []
 item_type: Content
 source_path: defender-for-cloud-apps/release-notes.md
 cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1e69816a-aaaa-474e-a36f-3ec7790fadc3
 - https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c671beaa-a830-4c9f-aceb-97379ee031ca
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9bdc1705-9b40-49d6-8377-caa0b71fda66
+- https://authoring-docs-microsoft.poolparty.biz/devrel/1e69816a-aaaa-474e-a36f-3ec7790fadc3
+- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
 spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ae012320-d2b3-47d8-abdc-898a64d069a9
 - https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8921374c-4dbe-4ed0-b011-a39e18bfbd98
-- https://authoring-docs-microsoft.poolparty.biz/devrel/686ed158-d915-41e9-9760-efa46ba88f6d
+- https://authoring-docs-microsoft.poolparty.biz/devrel/ae012320-d2b3-47d8-abdc-898a64d069a9
+- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
 platformId: 5d9783d4-8da0-0843-847b-aae17323f853
 ---
 
@@ -59,6 +59,14 @@ For more information on what's new with other Microsoft Defender security produc
 - [What's new in Microsoft Defender for Identity](/en-us/defender-for-identity/whats-new)
 
 For news about earlier releases, see [Archive of past updates for Microsoft Defender for Cloud Apps](release-note-archive).
+
+## December 2026
+
+### App governance supports unified RBAC (Preview)
+
+App governance now supports Microsoft Defender unified role-based access control (RBAC), in addition to supported Microsoft Entra ID roles. You can use unified RBAC custom roles to delegate app governance access based on your team's responsibilities and manage permissions centrally in Microsoft Defender.
+
+For more information, see [Configure SaaS security admin access in Microsoft Defender](manage-admins).
 
 ## November 2026
 

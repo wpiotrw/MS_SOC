@@ -19,8 +19,8 @@ ms.reviewer: davidsmatlak
 description: Learn how to deploy resources to complex and distributed environments across on-premises, edge, and multicloud. Azure Arc enables deployment of Azure services anywhere and extends Azure management to any infrastructure.
 ms.service: azure-arc
 ms.topic: hub-page
-author: davidsmatlak
-ms.author: davidsmatlak
+author: mmccrory
+ms.author: memccror
 ms.date: 2026-07-15T00:00:00.0000000Z
 ms.custom:
 - e2e-hybrid

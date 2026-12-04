@@ -568,8 +568,10 @@ A successful Chat Completions response includes the assistant message in the res
 | `choices[].message.tool_calls` | array | Function tool calls requested by the model. |
 | `choices[].finish_reason` | string | Why generation stopped. Typically `stop` (normal completion), `tool_calls` (the model requested a tool), or `length` (hit the token limit). |
 | `usage.prompt_tokens` | integer | The number of tokens in the input prompt. |
-| `usage.completion_tokens` | integer | The number of generated tokens, including reasoning tokens. |
-| `usage.total_tokens` | integer | The total number of tokens used. |
+| `usage.completion_tokens` | integer | The number of generated tokens, excluding reasoning tokens. Grok currently reports `reasoning_tokens` separately. |
+| `usage.total_tokens` | integer | The total number of prompt, completion, and reasoning tokens. |
+
+For output usage, use `completion_tokens` + `reasoning_tokens`. For total request usage, use `total_tokens` directly. For example, 218 completion tokens and 396 reasoning tokens count as 614 output tokens. With 24 prompt tokens, the request uses 638 tokens in total.
 
 The following example shows a Chat Completions response that contains a tool call.
 

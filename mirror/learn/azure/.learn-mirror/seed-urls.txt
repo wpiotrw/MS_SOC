@@ -262,6 +262,7 @@ https://learn.microsoft.com/en-us/azure/cost-management-billing/understand/revie
 https://learn.microsoft.com/en-us/azure/cost-management-billing/understand/review-individual-bill
 https://learn.microsoft.com/en-us/azure/cost-management-billing/understand/review-partner-agreement-bill
 https://learn.microsoft.com/en-us/azure/cost-management-billing/understand/understand-azure-marketplace-charges
+https://learn.microsoft.com/en-us/azure/cost-management-billing/understand/understand-invoice
 https://learn.microsoft.com/en-us/azure/cost-management-billing/understand/understand-usage
 https://learn.microsoft.com/en-us/azure/cost-management-…
 https://learn.microsoft.com/en-us/azure/cost-management…
@@ -478,6 +479,7 @@ https://learn.microsoft.com/en-us/azure/governance/blueprints/concepts/lifecycle
 https://learn.microsoft.com/en-us/azure/governance/blueprints/migrate-to-template-specs
 https://learn.microsoft.com/en-us/azure/governance/blueprints/overview
 https://learn.microsoft.com/en-us/azure/governance/blueprints/samples/caf-migrate-landing-zone
+https://learn.microsoft.com/en-us/azure/governance/blueprints/samples/caf-migrate-landing-zone/deploy
 https://learn.microsoft.com/en-us/azure/governance/debian-ado
 https://learn.microsoft.com/en-us/azure/governance/definition-structure-basics
 https://learn.microsoft.com/en-us/azure/governance/guest-configuration-baseline-cis-linux
@@ -503,6 +505,8 @@ https://learn.microsoft.com/en-us/azure/governance/policy/assign-policy-terrafor
 https://learn.microsoft.com/en-us/azure/governance/policy/concepts/assignment-structure
 https://learn.microsoft.com/en-us/azure/governance/policy/concepts/definition-structure-basics
 https://learn.microsoft.com/en-us/azure/governance/policy/concepts/definition-structure-policy-rule
+https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-basics
+https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-deny-action
 https://learn.microsoft.com/en-us/azure/governance/policy/concepts/initiative-definition-structure
 https://learn.microsoft.com/en-us/azure/governance/policy/how-to/author-policy-with-copilot
 https://learn.microsoft.com/en-us/azure/governance/policy/how-to/migrate-from-automanage-best-practices
@@ -775,6 +779,7 @@ https://learn.microsoft.com/en-us/azure/virtual-machines/migration/sizes/sizes-v
 https://learn.microsoft.com/en-us/azure/virtual-machines/ncads-h100-v5
 https://learn.microsoft.com/en-us/azure/virtual-machines/overview
 https://learn.microsoft.com/en-us/azure/virtual-machines/overview-compute-templates
+https://learn.microsoft.com/en-us/azure/virtual-machines/page-blobs-backup-and-disaster-recovery
 https://learn.microsoft.com/en-us/azure/virtual-machines/previous-gen-series-capacity-limitations
 https://learn.microsoft.com/en-us/azure/virtual-machines/restore-point-troubleshooting
 https://learn.microsoft.com/en-us/azure/virtual-machines/retirements-and-capacity-restrictions

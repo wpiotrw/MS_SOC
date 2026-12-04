@@ -17,7 +17,7 @@ ms.suite: office
 author: davidsmatlak
 learn_banner_products:
 - azure
-ms.author: davidsmatlak
+ms.author: memccror
 ms.service: azure-arc
 description: Learn how to use Azure Arc resource bridge to support VM self-servicing on Azure Local, VMware, and System Center Virtual Machine Manager.
 ms.date: 2026-09-09T00:00:00.0000000Z

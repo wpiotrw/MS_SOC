@@ -822,7 +822,7 @@ Important
 
 Enabling these features might affect device performance. We recommended the default values unless recommended otherwise by Microsoft Support.
 
-### Configure Memory Scan scanning (Preview)
+### Configure Memory Scan scanning
 
 Specifies whether Microsoft Defender for Endpoint scans process memory for known malicious behaviors and memory-resident threats.
 
@@ -842,7 +842,7 @@ The level of protection provided by Memory Scan depends on the Behavior Monitori
 
 Note
 
-Available in Defender for Endpoint version `101.26071.0005` or later in Insiders-slow channel.
+Available in Defender for Endpoint version `101.26071.0005` or later. Below is the list of supported distributions and Kernel version for memory scan. |**Distro** |**Version** |**Min. Kernel Version** |**Status** | | -------- | -------- | -------- | -------- | |**RHEL / Rocky / Alma / CentOS** |8.3+ |4.18.0-240 |Supported via backports. | |**Ubuntu** |20.10+ |5.15.0| | |**Debian** |11+ |6.1.0| | |**Amazon Linux** |2|5.10.0 |Must use 5.10+ AMI. | |**Amazon Linux** |2023|6.1.0 | | |**Oracle Linux** |8+ (UEK7) |5.15.0 | | |**SLES** |15 SP3+ |5.3.18-150300 |Supported via backports. | |**Fedora** |33+ |5.8.0 | | |**Azure Linux (CBL)** |2.0+ |5.15.0 | |
 
 #### Configure scanning of file modify permissions events
 

@@ -12,10 +12,10 @@ ms.collection: M365-security-compliance
 ms.service: defender-for-cloud-apps
 ms.suite: ems
 description: Connect GitHub Enterprise Cloud to Microsoft Defender for Cloud Apps by using the API connector to monitor user activity and detect anomalous behavior that could expose sensitive repositories and collaboration data.
-ms.date: 2026-11-16T00:00:00.0000000Z
+ms.date: 2026-12-03T00:00:00.0000000Z
 ms.topic: how-to
 ms.reviewer: AmitMishaeli
-ms.custom: sfi-image-nochange, msecd-doc-authoring-1016
+ms.custom: sfi-image-nochange, msecd-doc-authoring-1032
 ai-usage: ai-assisted
 locale: en-us
 document_id: f6355912-64ea-ed11-f3ba-85d4cdd0e233
@@ -113,8 +113,17 @@ Before you connect GitHub Enterprise Cloud to Defender for Cloud Apps, make sure
 
 - Your organization must have a **GitHub Enterprise Cloud** license.
 - Decide which connection level you'll use: **Organization** or **Enterprise**.
-- For **Organization-level** connection, the GitHub account used for connecting to Defender for Cloud Apps must have Owner permissions for your organization. For SSPM capabilities, the provided account must be the owner of the enterprise account.
-- For **Enterprise-level** connection, the GitHub account used for connecting to Defender for Cloud Apps must have Enterprise owner permissions on the enterprise.
+- The GitHub account used to connect to Defender for Cloud Apps must have the following roles, based on the connection level and whether you need SaaS security posture management (SSPM) capabilities:
+
+    | Connection level | Required roles for the connecting account |
+    | --- | --- |
+    | Organization | Organization owner |
+    | Organization with SSPM | Organization owner **and** Enterprise owner |
+    | Enterprise | Enterprise owner |
+
+    Important
+
+    The GitHub connector depends on the account used to connect it. To keep the connector working, keep that account active and retain all roles required for the selected connection level. If the account is removed, suspended, or loses a required role, the connector stops working.
 - To verify owners of your organization, browse to your organization's page, select **People**, and then filter by *Owner*.
 - To verify owners of your enterprise, browse to your enterprise page, select **People**, and then filter by *Owner*.
 

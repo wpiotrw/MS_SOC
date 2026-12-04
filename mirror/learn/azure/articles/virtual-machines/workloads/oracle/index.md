@@ -20,8 +20,8 @@ ms.reviewer: wwilliams
 description: Learn about solutions for Oracle workloads on Azure VMs
 ms.service: oracle-on-azure
 ms.topic: landing-page
-ms.author: jacobjaygbay
-author: jjaygbay1
+ms.author: priyay
+author: priyay-msft
 ms.date: 2023-05-11T00:00:00.0000000Z
 keywords: oracle workloads on azure virtual machines, database, oracle, data migration to cloud, workloads on azure, azure data migration
 locale: en-us

@@ -1,0 +1,107 @@
+---
+layout: HowTo
+title: Connect using Remote Desktop to an Azure VM running Windows - Azure Virtual Machines | Microsoft Learn
+canonicalUrl: https://learn.microsoft.com/en-us/azure/virtual-machines/windows/connect-rdp
+breadcrumb_path: ../../breadcrumb/azure-compute/toc.json
+feedback_help_link_url: https://learn.microsoft.com/answers/tags/94/azure-virtual-machines/
+feedback_help_link_type: get-help-at-qna
+feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
+feedback_system: Standard
+permissioned-type: public
+recommendations: true
+recommendation_types:
+- Training
+- Certification
+uhfHeaderId: azure
+ms.suite: office
+manager: rayoflores
+ms.reviewer: mattmcinnes
+description: Learn how to connect using Remote Desktop and sign on to a Windows VM using the Azure portal and the Resource Manager deployment model.
+author: kaza-sriram
+ms.author: prkazasr
+ms.date: 2025-09-11T00:00:00.0000000Z
+ms.service: azure-virtual-machines
+ms.topic: how-to
+ms.custom:
+- sfi-image-nochange
+- akash-accuracy-may-2025
+- ge-structured-content-pilot
+locale: en-us
+document_id: 8c8612fe-67ca-912b-a0bb-0c7d48e4d410
+document_version_independent_id: aae1b204-f7f1-b962-ad4c-9c0ddc756c22
+original_content_git_url: https://github.com/MicrosoftDocs/azure-compute-docs-pr/blob/live/articles/virtual-machines/windows/connect-rdp.yml
+site_name: Docs
+depot_name: Learn.azure-compute
+page_type: HowTo
+toc_rel: ../toc.json
+asset_id: virtual-machines/windows/connect-rdp
+moniker_range_name: 
+monikers: []
+item_type: Content
+source_path: articles/virtual-machines/windows/connect-rdp.yml
+platformId: d75a0272-1b21-833e-45a9-99be5b1b4f6b
+---
+
+# Connect using Remote Desktop to an Azure VM running Windows - Azure Virtual Machines | Microsoft Learn
+
+**Applies to:** ✔️ Windows VMs ✔️ Flexible scale sets
+
+You can create a remote desktop connection to a virtual machine (VM) running Windows in Azure.
+
+To connect to a Windows VM from a Mac, you will need to install an RDP client for Mac such as [Microsoft Remote Desktop](https://aka.ms/rdmac).
+
+## Prerequisites
+
+- In order to connect to a Windows Virtual Machine via RDP you need TCP connectivity to the machine on the port where Remote Desktop service is listening (3389 by default). You can validate an appropriate port is open for RDP using the troubleshooter or by checking manually in your VM settings. To check if the TCP port is open (assuming default):
+
+    1. Navigate to the page for the VM. From the service menu, under **Networking**, select **Network settings**.
+    2. On the **Network settings** page, check to see if there's a rule which allows TCP on port 3389 from the IP address of the computer you're using to connect to the VM. If the rule exists, you can move to the next section.
+    3. If there isn't a rule, add one by selecting **+ Create port rule** &gt; **Inbound port rule**.
+    4. From the **Service** dropdown, select **RDP**.
+    5. Edit **Priority** and **Source** if necessary.
+    6. For **Name**, type *Port\_3389*.
+    7. When finished, select **Add**.
+    8. You should now have an RDP rule in the table of inbound port rules.
+- Your VM must have a public IP address. To check if your VM has a public IP address, select **Overview** from the service menu and look at the **Networking** section. If you see an IP address next to **Public IP address**, then your VM has a public IP. To learn more about adding a public IP address to an existing VM, see [Associate a public IP address to a virtual machine](/en-us/azure/virtual-network/ip-services/associate-public-ip-address-vm).
+- Verify your VM is running. From the VM Overview, in the essentials section, verify the status of the VM is *Running*. To start the VM, select **Start** at the top of the page.
+
+## Connect to the virtual machine
+
+Follow these steps:
+
+1. Go to the [Azure portal](https://portal.azure.com/) to connect to a VM. Search for and select **Virtual machines**.
+2. Select the virtual machine from the list.
+3. At the beginning of the virtual machine page, select **Connect**.
+4. On the **Connect** page, select **Native RDP**. By default, Native RDP is the top connection method — you may have to select **"More ways to connect"** and **"Connect via RDP"** first. Next, select the appropriate **IP address** and **Port number**. In most cases, the default IP address (**Local IP Range**) and port (**3389**) should be used. Select **Download RDP File** and ignore any warning about the RDP file harming your device. If the VM has a **Just-In-Time (JIT)** policy set, you first need to select the **Request access** button to request access before you can connect via the downloaded RDP file. For more information about the just-in-time policy, see [Manage virtual machine access using the just in time policy](/en-us/azure/security-center/security-center-just-in-time).
+5. Open the downloaded RDP file and select **Connect** when prompted. You will get a warning that the `.rdp` file is from an unknown publisher. This is expected. In the **Remote Desktop Connection** window, select **Connect** to continue.
+
+    ![Screenshot of a warning about an unknown publisher.](media/connect-logon/rdp-warn.png)
+6. If you're not automatically logged on to the VM, select **More choices** in the **Windows Security** window and then **Use a different account**. Enter the credentials for an account on the virtual machine and then select **OK**.
+
+    **Local account**: This is usually the local account user name and password that you specified when you created the virtual machine. In this case, the domain is the name of the virtual machine and it is entered as *vmname*\*username*.
+
+    **Domain joined VM**: If the VM belongs to a domain, enter the user name in the format *Domain*\*Username*. The account also needs to either be in the Administrators group or have been granted remote access privileges to the VM.
+
+    **Domain controller**: If the VM is a domain controller, enter the user name and password of a domain administrator account for that domain.
+7. Select **Yes** to verify the identity of the virtual machine and finish logging on.
+
+    ![Screenshot showing a message about verifying the identity of the VM.](media/connect-logon/cert-warning.png)
+
+    Tip
+
+    If the **Connect** button in the portal is grayed-out and you aren't connected to Azure via an [ExpressRoute](/en-us/azure/expressroute/expressroute-introduction) or [Site-to-Site VPN](/en-us/azure/vpn-gateway/tutorial-site-to-site-portal) connection, you'll need to create and assign your VM a public IP address before you can use RDP. For more information, see [Public IP addresses in Azure](/en-us/azure/virtual-network/ip-services/public-ip-addresses).
+
+## Connect to the virtual machine using PowerShell
+
+If you're using PowerShell and have the Azure PowerShell module installed, you may also connect using the `Get-AzRemoteDesktopFile` cmdlet, as shown here. Make sure you're logged in to your Azure account using `Connect-AzAccount` before running the command.
+
+1. This example will immediately launch the RDP connection, taking you through similar prompts as above.
+
+    ```powershell
+    Get-AzRemoteDesktopFile -ResourceGroupName "RgName" -Name "VmName" -Launch
+    ```
+2. You may also save the RDP file for future use.
+
+    ```powershell
+    Get-AzRemoteDesktopFile -ResourceGroupName "RgName" -Name "VmName" -LocalPath "C:\Path\to\folder"
+    ```

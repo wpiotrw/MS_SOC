@@ -13,7 +13,7 @@ ms.subservice: authentication
 manager: dougeby
 description: Learn how channel binding protects Kerberos-based sign-in to Microsoft Entra ID, prepare your clients and network, and configure enforcement with Microsoft Graph.
 ms.topic: how-to
-ms.date: 2026-11-24T00:00:00.0000000Z
+ms.date: 2026-12-01T00:00:00.0000000Z
 ai-usage: ai-generated
 locale: en-us
 document_id: b91a895b-e215-bfc2-84fd-99e690f9fadb
@@ -31,13 +31,13 @@ monikers: []
 item_type: Content
 source_path: docs/identity/authentication/kerberos-channel-binding.md
 cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57eae307-c3a1-4cac-b645-1a899934bac8
 - https://authoring-docs-microsoft.poolparty.biz/devrel/b1cfdec6-b0c3-4209-818c-736879856e0e
 - https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1433a524-c01f-4b87-beab-670c040dea4f
+- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
 spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ee561821-1ac7-45a8-9409-6ba5eb7a5b97
 - https://authoring-docs-microsoft.poolparty.biz/devrel/2d0723c1-cf38-4c30-ab3d-5df787b33270
 - https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/312f1f05-a431-4193-8a4d-e6245d5966de
+- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
 platformId: f259f2d7-dbc0-0a67-2c47-ff35bf3a75fc
 ---
 
@@ -127,7 +127,6 @@ Set the `kerberosChannelBinding` property directly to one of the following exact
 | --- | --- |
 | `enabled` | Explicitly enable Kerberos channel-binding enforcement. |
 | `disabled` | Explicitly disable Kerberos channel-binding enforcement, even if the service default would enforce it. |
-| `reportOnly` | Evaluate and log the would-be enforcement outcome without enforcing this feature. |
 | `notConfigured` | Remove the tenant override for this setting and use the service default. |
 
 The enum also defines `unknownFutureValue` for responses. Don't send this response-only value in a PATCH request.
@@ -160,14 +159,14 @@ GET https://graph.microsoft.com/beta/policies/authenticationFeatureTogglePolicy
 Authorization: Bearer {token}
 ```
 
-A successful request returns `200 OK`. The following abbreviated response shows a tenant configured for report-only mode:
+A successful request returns `200 OK`. The following abbreviated response shows a tenant with channel-binding enforcement enabled:
 
 ```json
 {
   "@odata.context": "https://graph.microsoft.com/beta/$metadata#policies/authenticationFeatureTogglePolicy",
   "@odata.type": "#microsoft.graph.authenticationFeatureTogglePolicy",
   "id": "034bbe5e-0fd2-4d4a-bff2-583ccc349251",
-  "kerberosChannelBinding": "reportOnly"
+  "kerberosChannelBinding": "enabled"
 }
 ```
 
@@ -189,21 +188,9 @@ Before enforcing channel binding, check compatibility across representative clie
 1. Read the policy and record the current `kerberosChannelBinding` value.
 2. Identify and remediate TLS interception on the affected authentication paths.
 3. Verify that representative clients send a valid CBT. Include each operating system, browser, application, and network path used in your environment. If the client doesn't support CBT, users can still authenticate, but they might be prompted to sign in instead of receiving Seamless SSO.
-4. If you need a reporting-only evaluation, set `kerberosChannelBinding` to `reportOnly`:
+4. For each client and network combination, initiate a Seamless SSO attempt and record the user, application, test time, browser/OS versions, and network path to establish a baseline. Collect the corresponding sign-in records by following [How to customize and filter identity activity logs](../monitoring-health/howto-customize-filter-logs). Access to these logs requires at least the Reports Reader role; the policy permission alone doesn't grant log access.
 
-    ```http
-    PATCH https://graph.microsoft.com/beta/policies/authenticationFeatureTogglePolicy
-    Authorization: Bearer {token}
-    Content-Type: application/json
-    
-    {
-      "kerberosChannelBinding": "reportOnly"
-    }
-    ```
-5. For each client and network combination, initiate a Seamless SSO attempt and record the user, application, test time, browser/OS versions, and network path. Collect the corresponding sign-in records by following [How to customize and filter identity activity logs](../monitoring-health/howto-customize-filter-logs). Access to these logs requires at least the Reports Reader role; the policy permission alone doesn't grant log access.
-6. Verify the CBT-specific outcome for the Kerberos attempt before changing `kerberosChannelBinding` to `enabled`. Follow the sign-in-log procedure in How does reportOnly mode work?. Inspect **Authentication details** &gt; **Result detail** for the report-only message that the sign-in would have been blocked; don't filter only for failed sign-ins. Remediate unexpected failures before repeating the test. For clients without CBT support, confirm that fallback to cloud authentication is acceptable. If the records don't expose a CBT-specific result, work with Microsoft support to obtain diagnostic evidence rather than treating the test as passed.
-
-Report-only mode doesn't enforce this protection. A successful sign-in, a fallback to another authentication method, or an absence of recorded failures isn't proof that enforcement will succeed. General sign-in records help correlate a test but aren't a substitute for its channel-binding result.
+A successful sign-in before enforcement, a fallback to another authentication method, or an absence of recorded failures isn't proof that enforcement will succeed. After you enable enforcement, repeat the tests and verify that the requests used Seamless SSO. If the records don't expose a CBT-specific result, work with Microsoft support to obtain diagnostic evidence rather than treating the test as passed.
 
 ## Enable channel-binding enforcement
 
@@ -261,7 +248,7 @@ Content-Type: application/json
 }
 ```
 
-This update removes only the `kerberosChannelBinding` tenant override. It preserves other settings and uses the service default for Kerberos channel binding. To explicitly disable enforcement, set `kerberosChannelBinding` to `disabled` instead. Neither disabling enforcement nor returning to report-only mode resolves the underlying compatibility issue.
+This update removes only the `kerberosChannelBinding` tenant override. It preserves other settings and uses the service default for Kerberos channel binding. To explicitly disable enforcement, set `kerberosChannelBinding` to `disabled` instead. Disabling enforcement doesn't resolve the underlying compatibility issue.
 
 ## Frequently asked questions
 
@@ -276,32 +263,6 @@ Kerberos channel binding helps protect Microsoft Entra Seamless SSO against cred
 No. Kerberos channel binding applies only to the Kerberos authentication flow used by Microsoft Entra Seamless SSO. It doesn't affect other Microsoft Entra authentication mechanisms, such as authentication that uses a primary refresh token (PRT).
 
 A user can therefore experience single sign-on even when the Seamless SSO Kerberos flow isn't used.
-
-### How should I test compatibility before enabling channel-binding enforcement?
-
-Set Kerberos channel binding to `reportOnly` before changing it to `enabled`.
-
-In `reportOnly` mode, Microsoft Entra evaluates whether Seamless SSO authentication meets the channel-binding requirement without blocking authentication. Review the results in the Microsoft Entra sign-in logs to identify affected clients or network configurations before enabling enforcement.
-
-### How does `reportOnly` mode work?
-
-When Kerberos channel binding is set to `reportOnly`, Microsoft Entra evaluates channel binding without blocking authentication.
-
-To review the result:
-
-1. In the [Microsoft Entra admin center](https://entra.microsoft.com), go to **Entra ID** &gt; **Monitoring & health** &gt; **Sign-in logs**.
-2. Filter by the test user, application, and test time. Select the record for the Kerberos attempt, rather than a later fallback sign-in. If needed, verify which SSO mechanism was used.
-3. Select **Authentication details**.
-4. Review **Result detail** for the Seamless SSO authentication step, not just the overall sign-in **Status** or the step's **Succeeded** value.
-
-For an affected sign-in, the authentication details indicate:
-
-> 
-> Kerberos channel binding: report-only; this sign-in would have been blocked.
-
-Because `reportOnly` doesn't block authentication, the sign-in doesn't fail because of the channel-binding evaluation. The report-only diagnostic isn't a blocking sign-in error, so don't use **Sign-in error code** alone to assess CBT compatibility. In Microsoft Graph sign-in records, step-level result descriptions are exposed in `authenticationDetails[].authenticationStepResultDetail`; see [Authentication details](/en-us/graph/api/resources/authenticationdetail?view=graph-rest-beta&amp;preserve-view=true).
-
-Review the method and result together: an overall successful sign-in or a successful authentication step doesn't override a CBT diagnostic that enforcement would have blocked the attempt. This information is available in the sign-in logs, not the directory audit logs.
 
 ### How can I determine whether a sign-in used Seamless SSO instead of another SSO mechanism?
 
@@ -339,19 +300,7 @@ Yes. TLS inspection can affect channel-binding validation.
 
 If an intermediary terminates the TLS connection and establishes a separate TLS connection to Microsoft Entra, the TLS information available to the client can differ from the information validated by Microsoft Entra. As a result, channel-binding validation can fail.
 
-Use `reportOnly` before enabling enforcement to identify potential compatibility issues with proxies, VPNs, security appliances, or TLS inspection configurations.
-
-### What should I check if `reportOnly` identifies channel-binding failures?
-
-Check whether the affected sign-ins have common characteristics, such as:
-
-- The same browser or client application is used.
-- TLS inspection or HTTPS interception is enabled.
-- Traffic passes through the same corporate proxy.
-- The same VPN configuration is used.
-- Traffic follows the same network path.
-
-Verify that the client supports channel binding and determine whether HTTPS traffic to the Seamless SSO endpoint is intercepted or terminated by an intermediary. If possible, compare the affected sign-in with a test from a network path that doesn't use TLS inspection.
+Review proxies, VPNs, security appliances, and TLS inspection configurations before enabling enforcement. Compare affected sign-ins with tests from a network path that preserves end-to-end TLS.
 
 ### Do I need to change the `AZUREADSSOACC` account or rotate its Kerberos key before enabling channel binding?
 
@@ -361,6 +310,6 @@ Continue to follow the existing Microsoft Entra Seamless SSO guidance for managi
 
 ### What should I do if I discover compatibility issues?
 
-Keep the policy set to `reportOnly` while you address incompatible clients or network configurations.
+Follow Troubleshoot failures after enforcement to investigate incompatible clients or network configurations and, if needed, restore the previous policy state.
 
-After making the necessary changes, review the sign-in logs again to verify that affected Seamless SSO sign-ins meet the channel-binding requirement. When your environment is ready, change the policy from `reportOnly` to `enabled`.
+After you correct the client or network configuration, set `kerberosChannelBinding` to `enabled` and repeat the authentication tests. Verify that affected requests use Seamless SSO rather than a fallback authentication method.
