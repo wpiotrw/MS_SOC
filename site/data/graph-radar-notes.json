@@ -2,20 +2,34 @@
  "notes": {
   "voiceAuthenticationMethodTarget|verificationMode": {
    "title": "Voice call method: per-target verification mode",
-   "what": "A verificationMode property on each include target of the voice call authentication method; our tenant returns the value voiceApproval. Neither Microsoft's voiceAuthenticationMethodTarget reference nor any community source found on 2 November or rechecked on 19 November 2026 names or explains it, so what other values it takes and what each does is not known.",
+   "what": "A verificationMode property on each include target of the voice call authentication method; our tenant returns the value voiceApproval. Neither Microsoft's voiceAuthenticationMethodTarget reference (beta, rechecked 4 December 2026: only id, targetType and isRegistrationRequired) nor any community source found on 2 November, 19 November or 4 December 2026 names or explains it, so what other values it takes and what each does is not known.",
    "uses": [
     "Read the voice method configuration of your tenant and record which groups carry verificationMode, so a later change is visible",
     "Do not change the value through the API until Microsoft or a tested community source documents it",
     "Keep the voice method scoped to the smallest group possible while it is undocumented"
    ],
    "basis": "name",
-   "checked": "2026-11-19",
+   "checked": "2026-12-04",
    "by": "morning routine",
    "searched": [
+    "\"verificationMode\" \"voiceApproval\"",
     "\"verificationMode\" \"voiceApproval\" authentication methods policy voice",
-    "\"voiceAuthenticationMethodTarget\" \"verificationMode\""
+    "\"voiceAuthenticationMethodTarget\" \"verificationMode\"",
+    "\"voiceAuthenticationMethodTarget\" verificationMode",
+    "Microsoft Learn: voiceAuthenticationMethodTarget verificationMode voiceApproval"
    ],
-   "articles": []
+   "articles": [
+    {
+     "title": "voiceAuthenticationMethodTarget resource type (beta)",
+     "url": "https://learn.microsoft.com/en-us/graph/api/resources/voiceauthenticationmethodtarget?view=graph-rest-beta",
+     "by": "Microsoft Learn",
+     "date": "",
+     "rel": "doc",
+     "key": "graphref",
+     "says": "Lists id, targetType and isRegistrationRequired for a voice call include target; verificationMode is not documented (checked 4 December 2026).",
+     "kind": "graph-reference"
+    }
+   ]
   },
   "conditionalAccessConditionSet|actionsAndDestinations": {
    "title": "Conditional Access conditions: actionsAndDestinations",
@@ -501,6 +515,119 @@
    "by": "morning routine",
    "searched": [
     "\"purviewDataLossPreventionRules\" conditional access (WebSearch)"
+   ]
+  },
+  "conditionalAccessConditionSet|agentSessionRiskLevels": {
+   "title": "Conditional Access condition: agent session risk",
+   "what": "A risk level of an agent's session. The beta Learn page documents agentIdRiskLevels (risk of the agent identity); this one, for the session, is not documented yet. Rechecked 4 December 2026: the beta conditionalAccessConditionSet reference still documents only agentIdRiskLevels, and a search for the exact name found Learn pages on agent risk but none naming agentSessionRiskLevels. Our tenant returns the value high for it in 23 Conditional Access templates.",
+   "uses": [
+    "When documented: block or limit an agent when its current session looks risky, even if the agent itself is not",
+    "Today: use the documented agent risk condition (Agent risk, preview) - Learn has step-by-step policies"
+   ],
+   "basis": "name",
+   "checked": "2026-12-04",
+   "articles": [
+    {
+     "title": "Secure autonomous agents with Conditional Access",
+     "url": "https://learn.microsoft.com/entra/identity/conditional-access/policy-autonomous-agents",
+     "by": "Microsoft Learn",
+     "date": "",
+     "rel": "feature",
+     "says": "Microsoft's step-by-step Conditional Access policies for agents with the documented agent risk condition; agent session risk is not mentioned.",
+     "kind": "microsoft-article"
+    },
+    {
+     "title": "policy-console - engine.go / mstemplates.go (beta-only CA conditions list)",
+     "url": "https://github.com/anthonyonazure/policy-console/blob/main/internal/mstemplates/mstemplates.go",
+     "by": "anthonyonazure",
+     "date": "",
+     "rel": "names-it",
+     "key": "anthonyonazure",
+     "says": "Lists agentSessionRiskLevels with agentIdRiskLevels, clientApplications, agents and agentContext as conditions that exist only in the beta CA API (the same list is also in engine.go and equiv.go).",
+     "kind": "code-tool"
+    },
+    {
+     "title": "Export-ConditionalAccessReport-HTML.ps1 (field-label schema)",
+     "url": "https://github.com/ramyogeshwaran/PowerShell/blob/master/Export-ConditionalAccessReport-HTML.ps1",
+     "by": "ramyogeshwaran",
+     "date": "",
+     "rel": "names-it",
+     "key": "ramyogeshwaran",
+     "says": "Maps conditions.agentSessionRiskLevels to the report label 'Conditions - Risk / Agent session risk'.",
+     "kind": "code-tool"
+    },
+    {
+     "title": "conditionalAccessConditionSet resource type (beta)",
+     "url": "https://learn.microsoft.com/en-us/graph/api/resources/conditionalaccessconditionset?view=graph-rest-beta",
+     "by": "Microsoft Learn",
+     "date": "",
+     "rel": "doc",
+     "key": "graphref",
+     "says": "Rechecked 4 December 2026: the beta reference lists agentIdRiskLevels, clientApplications, clientAppTypes and the other conditions, but neither agentSessionRiskLevels nor clients.",
+     "kind": "graph-reference"
+    }
+   ],
+   "by": "morning routine",
+   "searched": [
+    "\"agentSessionRiskLevels\" conditional access",
+    "Microsoft Learn: conditionalAccessConditionSet agentSessionRiskLevels"
+   ]
+  },
+  "conditionalAccessConditionSet|clients": {
+   "title": "Conditional Access condition: clients",
+   "what": "A new condition named 'clients', found inside the details block of a Conditional Access object. Nothing published yet. Rechecked 4 December 2026: the beta conditionalAccessConditionSet reference still does not list clients; community code (Terraform provider field map) reports it is sent as null and removed from the response. Our tenant returns null for it in all 23 Conditional Access templates.",
+   "uses": [
+    "Read it to see which values Microsoft fills in - it may replace or extend client app types"
+   ],
+   "basis": "name",
+   "checked": "2026-12-04",
+   "articles": [
+    {
+     "title": "Conditional Access Policy Field Mapping (Graph beta)",
+     "url": "https://github.com/deploymenttheory/terraform-provider-microsoft365/blob/main/docs/development/conditional_access_field_map.md",
+     "by": "deploymenttheory / terraform-provider-microsoft365",
+     "date": "",
+     "rel": "names-it",
+     "key": "deploymenttheory",
+     "says": "conditions.clients (Object/null) is sent as null by the Entra portal GUI, and the API removes it from the response.",
+     "tested": "6 create-policy tests: sent null, field always removed",
+     "kind": "code-tool"
+    },
+    {
+     "title": "travel-exclusion.json (CA example)",
+     "url": "https://github.com/nathanmcnulty/MMS2024FLL/blob/main/entra-entitlement-management/examples/conditional-access/travel-exclusion/travel-exclusion.json",
+     "by": "Nathan McNutty",
+     "date": "",
+     "rel": "names-it",
+     "key": "nathanmcnulty",
+     "says": "An example CA policy JSON contains \"clients\": null in conditions.",
+     "kind": "code-tool"
+    },
+    {
+     "title": "Export-ConditionalAccessReport-HTML.ps1 (field-label schema)",
+     "url": "https://github.com/ramyogeshwaran/PowerShell/blob/master/Export-ConditionalAccessReport-HTML.ps1",
+     "by": "ramyogeshwaran",
+     "date": "",
+     "rel": "names-it",
+     "key": "ramyogeshwaran",
+     "says": "Maps conditions.clients to the report label 'Conditions - Client apps / Clients'.",
+     "kind": "code-tool"
+    },
+    {
+     "title": "conditionalAccessConditionSet resource type (beta)",
+     "url": "https://learn.microsoft.com/en-us/graph/api/resources/conditionalaccessconditionset?view=graph-rest-beta",
+     "by": "Microsoft Learn",
+     "date": "",
+     "rel": "doc",
+     "key": "graphref",
+     "says": "Rechecked 4 December 2026: the beta reference lists agentIdRiskLevels, clientApplications, clientAppTypes and the other conditions, but neither agentSessionRiskLevels nor clients.",
+     "kind": "graph-reference"
+    }
+   ],
+   "by": "morning routine",
+   "searched": [
+    "\"conditionalAccessConditionSet\" \"clients\" property beta",
+    "Microsoft Learn: conditionalAccessConditionSet clients"
    ]
   }
  }
