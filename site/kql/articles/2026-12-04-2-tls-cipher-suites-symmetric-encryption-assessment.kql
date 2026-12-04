@@ -1,0 +1,52 @@
+// title: 2. TLS Cipher Suites — Symmetric Encryption Assessment
+// date: 2026-12-04
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents
+// purpose: From the article: Post-Quantum Cryptography: Understanding Our Cryptographic Exposure (+ KQL Queries)
+// source: https://detect.fyi/post-quantum-cryptography-understanding-our-cryptographic-exposure-kql-queries-e94c850e6739?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: Sergio Albea · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let Cipher_Source = externaldata(Value:string, Description:string, DTLSOK:string, Recommended:string, Reference:string)
+[@"https://www.iana.org/assignments/tls-parameters/tls-parameters-4.csv"]
+with (format="csv", ignoreFirstRecord=true)
+| extend CipherKey = tolower(Description)
+| project CipherKey, IANAValue = Value, IANARecommended = Recommended, IANAReference = Reference;
+DeviceNetworkEvents
+| where Timestamp > ago(7d)
+| extend AF = parse_json(AdditionalFields)
+| extend Cipher = tostring(AF.cipher),
+         Curve = tostring(AF.curve),
+         ServerName = tostring(AF.server_name)
+| where isnotempty(Cipher)
+| extend CipherKey = tolower(Cipher)
+| lookup kind=leftouter Cipher_Source on CipherKey
+| extend IANARecommendation = case(
+    IANARecommended =~ "Y", "Recommended",
+    IANARecommended =~ "N", "Not Recommended",
+    IANARecommended =~ "D", "Discouraged",
+    "Unknown")
+| extend EncryptionAlgorithm = case(
+    Cipher contains "AES_256", "AES-256",
+    Cipher contains "AES_128", "AES-128",
+    Cipher contains "CHACHA20", "ChaCha20",
+    Cipher contains "3DES", "3DES",
+    Cipher contains "RC4", "RC4",
+    Cipher contains "NULL", "None",
+    "Unknown")
+| extend QuantumSymmetricAssessment = case(
+    EncryptionAlgorithm in ("AES-256", "ChaCha20"), "💪Strong Quantum Security Margin",
+    EncryptionAlgorithm == "AES-128", "⚠️Reduced Quantum Security Margin",
+    EncryptionAlgorithm in ("3DES", "RC4", "None"), "🚨Insecure or Legacy",
+    "Unknown")
+| summarize
+    Timestamp = max(Timestamp),
+    TotalEvents = count(),
+    TotalDevices = dcount(DeviceId),
+    Devices = make_set(DeviceName, 1000),
+    Applications = make_set(InitiatingProcessFileName, 100),
+    RemoteIPs = make_set(RemoteIP, 100),
+    Servers = make_set(ServerName, 100),
+    Curves = make_set(Curve, 100)
+    by Cipher, EncryptionAlgorithm, QuantumSymmetricAssessment,
+       IANARecommendation, IANAValue, IANAReference

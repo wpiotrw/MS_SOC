@@ -1,0 +1,83 @@
+// title: Detection 2: Python Backdoor Establishing Outbound Connection with Concurrent Persistence Artifact
+// date: 2026-12-04
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents, DeviceProcessEvents, DeviceRegistryEvents
+// purpose: From the article: Detection Engineering Brief - Friday, December 4, 2026
+// source: https://devsecopsdadattack.com/2026-12-04-detection-engineering-brief-friday-december-4-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let LookbackWindow = 7d;
+let CorrelationWindowMinutes = 30;
+let PrivateIPPattern = dynamic(["10.", "172.16.", "172.17.", "172.18.", "172.19.", "172.20.", "172.21.", "172.22.", "172.23.", "172.24.", "172.25.", "172.26.", "172.27.", "172.28.", "172.29.", "172.30.", "172.31.", "192.168.", "127.", "169.254."]);
+let PythonNetworkEvents =
+    DeviceNetworkEvents
+    | where Timestamp > ago(LookbackWindow)
+    | where InitiatingProcessFileName in~ ("python.exe", "pythonw.exe")
+    | where ActionType == "ConnectionSuccess"
+    | where not(RemoteIP has_any (PrivateIPPattern))
+    | project
+        DeviceId,
+        DeviceName,
+        NetworkTimestamp = Timestamp,
+        RemoteIP,
+        RemotePort,
+        RemoteUrl,
+        PythonFolderPath = InitiatingProcessFolderPath,
+        PythonCommandLine = InitiatingProcessCommandLine;
+let PythonRegistryPersistence =
+    DeviceRegistryEvents
+    | where Timestamp > ago(LookbackWindow)
+    | where InitiatingProcessFileName in~ ("python.exe", "pythonw.exe")
+    | where RegistryKey has_any (
+        "\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run",
+        "\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\RunOnce",
+        "\\SYSTEM\\CurrentControlSet\\Services"
+      )
+    | where ActionType in ("RegistryValueSet", "RegistryKeyCreated")
+    | project
+        DeviceId,
+        DeviceName,
+        PersistenceTimestamp = Timestamp,
+        PersistenceType = "RegistryRunKey",
+        PersistenceDetail = RegistryKey,
+        RegistryValueName,
+        RegistryValueData,
+        PersistenceCommandLine = InitiatingProcessCommandLine;
+let PythonSchedTaskPersistence =
+    DeviceProcessEvents
+    | where Timestamp > ago(LookbackWindow)
+    | where InitiatingProcessFileName in~ ("python.exe", "pythonw.exe")
+    | where FileName =~ "schtasks.exe"
+    | where ProcessCommandLine has_any ("/create", "-create")
+    | project
+        DeviceId,
+        DeviceName,
+        PersistenceTimestamp = Timestamp,
+        PersistenceType = "ScheduledTask",
+        PersistenceDetail = ProcessCommandLine,
+        RegistryValueName = "",
+        RegistryValueData = "",
+        PersistenceCommandLine = InitiatingProcessCommandLine;
+let AllPersistence = union PythonRegistryPersistence, PythonSchedTaskPersistence;
+PythonNetworkEvents
+| join kind=inner AllPersistence on DeviceId
+| where abs(datetime_diff('minute', NetworkTimestamp, PersistenceTimestamp)) <= CorrelationWindowMinutes
+| extend TimeDeltaMinutes = abs(datetime_diff('minute', NetworkTimestamp, PersistenceTimestamp))
+| project
+    DeviceId,
+    DeviceName,
+    NetworkTimestamp,
+    PersistenceTimestamp,
+    TimeDeltaMinutes,
+    RemoteIP,
+    RemotePort,
+    RemoteUrl,
+    PersistenceType,
+    PersistenceDetail,
+    RegistryValueName,
+    RegistryValueData,
+    PythonFolderPath,
+    PythonCommandLine,
+    PersistenceCommandLine
+| order by NetworkTimestamp desc

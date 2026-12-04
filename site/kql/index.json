@@ -20,6 +20,79 @@
   "repo": "Microsoft Sentinel (Azure-Sentinel) - recent hunting queries and detections"
  },
  {
+  "file": "articles/2026-12-04-detection-3-inbox-forwarding-rule-created-to-route.kql",
+  "title": "Detection 3: Inbox Forwarding Rule Created to Route External Consumer Email to Corporate Mailbox",
+  "date": "2026-12-04",
+  "product": "Microsoft 365",
+  "tables": [
+   "OfficeActivity"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Friday, December 4, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-04-detection-engineering-brief-friday-december-4-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-04-detection-engineering-brief-friday-december-4-2026/"
+ },
+ {
+  "file": "articles/2026-12-04-detection-2-python-backdoor-establishing-outbound-connection.kql",
+  "title": "Detection 2: Python Backdoor Establishing Outbound Connection with Concurrent Persistence Artifact",
+  "date": "2026-12-04",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents",
+   "DeviceProcessEvents",
+   "DeviceRegistryEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Friday, December 4, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-04-detection-engineering-brief-friday-december-4-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-04-detection-engineering-brief-friday-december-4-2026/"
+ },
+ {
+  "file": "articles/2026-12-04-detection-1-softwareok-installer-spawning-python-interpreter.kql",
+  "title": "Detection 1: SoftwareOK Installer Spawning Python Interpreter",
+  "date": "2026-12-04",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Friday, December 4, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-04-detection-engineering-brief-friday-december-4-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-04-detection-engineering-brief-friday-december-4-2026/",
+  "incident": "auto-unpacking-the-softwareok-attack-chain-a-2026-12-03"
+ },
+ {
+  "file": "articles/2026-12-04-3-tls-supported-groups-post-quantum-key-exchange.kql",
+  "title": "3. TLS Supported Groups — Post-Quantum Key Exchange Assessment",
+  "date": "2026-12-04",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "From the article: Post-Quantum Cryptography: Understanding Our Cryptographic Exposure (+ KQL Queries)",
+  "source": "https://detect.fyi/post-quantum-cryptography-understanding-our-cryptographic-exposure-kql-queries-e94c850e6739?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Sergio Albea · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/post-quantum-cryptography-understanding-our-cryptographic-exposure-kql-queries-e94c850e6739?source=rss----d5fd8f494f6a---4"
+ },
+ {
+  "file": "articles/2026-12-04-2-tls-cipher-suites-symmetric-encryption-assessment.kql",
+  "title": "2. TLS Cipher Suites — Symmetric Encryption Assessment",
+  "date": "2026-12-04",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "From the article: Post-Quantum Cryptography: Understanding Our Cryptographic Exposure (+ KQL Queries)",
+  "source": "https://detect.fyi/post-quantum-cryptography-understanding-our-cryptographic-exposure-kql-queries-e94c850e6739?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Sergio Albea · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/post-quantum-cryptography-understanding-our-cryptographic-exposure-kql-queries-e94c850e6739?source=rss----d5fd8f494f6a---4"
+ },
+ {
   "file": "2026-12-04-user-consent-grants-to-applications-in-the-last.kql",
   "title": "User consent grants to applications in the last 14 days, per application and scope, with who granted them",
   "date": "2026-12-04",
