@@ -58,6 +58,16 @@
 "date":"2026-12-04",
 "group":"microsoft",
 "found":"2026-12-04"
+},
+"https://mc.merill.net/message/MC1578588":{
+"title":"Microsoft Defender for Cloud Apps: SaaS Security Posture recommendations enabled by default for supported app connectors",
+"link":"https://mc.merill.net/message/MC1578588",
+"source":"Message Center",
+"id":"MC1578588",
+"date":"2026-12-04",
+"updated":"2026-12-04",
+"group":"microsoft",
+"found":"2026-12-04"
 }
 },
 "final":"2027-01-25",
@@ -5277,14 +5287,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-11-30",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-01",
 "text":"August 1, 2026."
 },
@@ -5374,6 +5376,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-03",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-04",
 "text":"August 1, 2026."
 },
 {
@@ -5891,22 +5901,6 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-02",
-"text":"early February 2026."
-},
-{
-"src":"MC1182696",
-"key":"#0",
-"was":"Jul 2027",
-"now":"Feb 2027",
-"seen":"2026-12-02",
-"text":"February 2027."
-},
-{
-"src":"MC1182696",
-"key":"early#0",
-"was":"early Dec 2026",
-"now":"early Feb 2026",
 "seen":"2026-12-03",
 "text":"early February 2026."
 },
@@ -5948,6 +5942,22 @@
 "was":"Jul 2027",
 "now":"Feb 2027",
 "seen":"2026-12-03",
+"text":"February 2027."
+},
+{
+"src":"MC1182696",
+"key":"early#0",
+"was":"early Dec 2026",
+"now":"early Feb 2026",
+"seen":"2026-12-04",
+"text":"early February 2026."
+},
+{
+"src":"MC1182696",
+"key":"#0",
+"was":"Jul 2027",
+"now":"Feb 2027",
+"seen":"2026-12-04",
 "text":"February 2027."
 },
 {
@@ -9233,6 +9243,30 @@
 "date":"2026-12-03",
 "group":"microsoft",
 "found":"2026-12-04"
+},
+"https://dev.to/voice_developer/create-ai-voice-responses-for-slack-bots-1hoj":{
+"title":"Create AI Voice Responses for Slack Bots",
+"link":"https://dev.to/voice_developer/create-ai-voice-responses-for-slack-bots-1hoj",
+"source":"NeonTiger12",
+"date":"2026-12-04",
+"group":"community",
+"found":"2026-12-04"
+},
+"https://janbakker.tech/bring-your-own-telephony-smstools-microsoft-entra/":{
+"title":"Set up SMS and voice with your own telephony provider using APIs (BYOT) in Microsoft Entra ID",
+"link":"https://janbakker.tech/bring-your-own-telephony-smstools-microsoft-entra/",
+"source":"JanBakker Tech - EntraID",
+"date":"2026-12-04",
+"group":"community",
+"found":"2026-12-04"
+},
+"https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html":{
+"title":"New Unpatched Zimbra Flaw Lets Hackers Keep Mailbox Access Even After Password Resets",
+"link":"https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html",
+"source":"Hacker News",
+"date":"2026-12-04",
+"group":"community",
+"found":"2026-12-04"
 }
 },
 "final":"2027-07-01",
@@ -10067,22 +10101,6 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-02",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#1",
-"was":"late Jun 2026",
-"now":"late Mar 2026",
-"seen":"2026-12-02",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#0",
-"was":"early May 2026",
-"now":"early Mar 2026",
 "seen":"2026-12-03",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
@@ -10124,6 +10142,22 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "seen":"2026-12-03",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#0",
+"was":"early May 2026",
+"now":"early Mar 2026",
+"seen":"2026-12-04",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#1",
+"was":"late Jun 2026",
+"now":"late Mar 2026",
+"seen":"2026-12-04",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -11342,6 +11376,14 @@
 "date":"2026-11-17",
 "group":"community",
 "found":"2026-11-18"
+},
+"https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html":{
+"title":"New Unpatched Zimbra Flaw Lets Hackers Keep Mailbox Access Even After Password Resets",
+"link":"https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html",
+"source":"Hacker News",
+"date":"2026-12-04",
+"group":"community",
+"found":"2026-12-04"
 }
 },
 "final":"2026-11-15",
@@ -23188,6 +23230,46 @@
 "title":"Bringing AI Agents with Lifelike Avatars and Natural Voices into Microsoft Teams Meetings",
 "source":"Azure AI Foundry Blog",
 "link":"https://techcommunity.microsoft.com/t5/microsoft-foundry-blog/bringing-ai-agents-with-lifelike-avatars-and-natural-voices-into/ba-p/4578035"
+},
+{
+"day":"2026-12-04",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"Create AI Voice Responses for Slack Bots",
+"source":"NeonTiger12",
+"link":"https://dev.to/voice_developer/create-ai-voice-responses-for-slack-bots-1hoj"
+},
+{
+"day":"2026-12-04",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"Set up SMS and voice with your own telephony provider using APIs (BYOT) in Microsoft Entra ID",
+"source":"JanBakker Tech - EntraID",
+"link":"https://janbakker.tech/bring-your-own-telephony-smstools-microsoft-entra/"
+},
+{
+"day":"2026-12-04",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"New Unpatched Zimbra Flaw Lets Hackers Keep Mailbox Access Even After Password Resets",
+"source":"Hacker News",
+"link":"https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html"
+},
+{
+"day":"2026-12-04",
+"cid":"c-item-mc1519855",
+"type":"material",
+"name":"SSPR requires registered authentication methods",
+"group":"community",
+"title":"New Unpatched Zimbra Flaw Lets Hackers Keep Mailbox Access Even After Password Resets",
+"source":"Hacker News",
+"link":"https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html"
 }
 ],
 "archive":{
