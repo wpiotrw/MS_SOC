@@ -691,11 +691,14 @@ https://learn.microsoft.com/en-us/azure/virtual-machines/attach-disk-portal
 https://learn.microsoft.com/en-us/azure/virtual-machines/automatic-vm-guest-patching
 https://learn.microsoft.com/en-us/azure/virtual-machines/availability
 https://learn.microsoft.com/en-us/azure/virtual-machines/azure-boost-observability
+https://learn.microsoft.com/en-us/azure/virtual-machines/azure-vms-no-temp-disk
+https://learn.microsoft.com/en-us/azure/virtual-machines/backup-and-disaster-recovery-for-azure-iaas-disks
 https://learn.microsoft.com/en-us/azure/virtual-machines/backup-recovery
 https://learn.microsoft.com/en-us/azure/virtual-machines/boot-diagnostics
 https://learn.microsoft.com/en-us/azure/virtual-machines/capacity-reservation-associate-virtual-machine-scale-set
 https://learn.microsoft.com/en-us/azure/virtual-machines/capacity-reservation-associate-vm
 https://learn.microsoft.com/en-us/azure/virtual-machines/capacity-reservation-overview
+https://learn.microsoft.com/en-us/azure/virtual-machines/capture-image-resource
 https://learn.microsoft.com/en-us/azure/virtual-machines/compute-gallery-migrate-china-regions
 https://learn.microsoft.com/en-us/azure/virtual-machines/compute-placement-score
 https://learn.microsoft.com/en-us/azure/virtual-machines/concepts-restore-points
@@ -707,6 +710,7 @@ https://learn.microsoft.com/en-us/azure/virtual-machines/dedicated-hosts/how-to
 https://learn.microsoft.com/en-us/azure/virtual-machines/dedicated-hosts/memory-optimized-skus
 https://learn.microsoft.com/en-us/azure/virtual-machines/dedicated-hosts/modernization-guide
 https://learn.microsoft.com/en-us/azure/virtual-machines/dedicated-hosts/sku-lifecycle
+https://learn.microsoft.com/en-us/azure/virtual-machines/deprecated-images
 https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview
 https://learn.microsoft.com/en-us/azure/virtual-machines/disks-deploy-premium-v2
 https://learn.microsoft.com/en-us/azure/virtual-machines/disks-enable-performance
@@ -739,6 +743,7 @@ https://learn.microsoft.com/en-us/azure/virtual-machines/linux/azure-hybrid-bene
 https://learn.microsoft.com/en-us/azure/virtual-machines/linux/azure-n-series-amd-gpu-driver-linux-installation-guide
 https://learn.microsoft.com/en-us/azure/virtual-machines/linux/endorsed-distros
 https://learn.microsoft.com/en-us/azure/virtual-machines/linux/expand-disks
+https://learn.microsoft.com/en-us/azure/virtual-machines/linux/faq
 https://learn.microsoft.com/en-us/azure/virtual-machines/linux/migrate-to-premium-storage-using-azure-site-recovery
 https://learn.microsoft.com/en-us/azure/virtual-machines/linux/n-series-driver-setup
 https://learn.microsoft.com/en-us/azure/virtual-machines/linux/scheduled-events
@@ -875,7 +880,10 @@ https://learn.microsoft.com/en-us/azure/virtual-machines/vm-applications
 https://learn.microsoft.com/en-us/azure/virtual-machines/vm-applications-create-app-scripts
 https://learn.microsoft.com/en-us/azure/virtual-machines/vm-naming-conventions
 https://learn.microsoft.com/en-us/azure/virtual-machines/vm-processor-mode
+https://learn.microsoft.com/en-us/azure/virtual-machines/windows/change-availability-set
+https://learn.microsoft.com/en-us/azure/virtual-machines/windows/connect-rdp
 https://learn.microsoft.com/en-us/azure/virtual-machines/windows/connect-ssh
+https://learn.microsoft.com/en-us/azure/virtual-machines/windows/faq
 https://learn.microsoft.com/en-us/azure/virtual-machines/windows/n-series-amd-driver-setup
 https://learn.microsoft.com/en-us/azure/virtual-machines/windows/n-series-driver-setup
 https://learn.microsoft.com/en-us/azure/virtual-machines/windows/recovery-environment-for-vm/apply-remediation

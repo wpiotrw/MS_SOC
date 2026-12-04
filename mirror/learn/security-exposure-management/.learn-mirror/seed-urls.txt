@@ -11,13 +11,16 @@ https://learn.microsoft.com/en-us/security-exposure-management/critical-asset-ma
 https://learn.microsoft.com/en-us/security-exposure-management/cross-workload-attack-surfaces
 https://learn.microsoft.com/en-us/security-exposure-management/defender-cli
 https://learn.microsoft.com/en-us/security-exposure-management/defender-cli-authentication
+https://learn.microsoft.com/en-us/security-exposure-management/defender-cli-cicd
 https://learn.microsoft.com/en-us/security-exposure-management/defender-code-security-plugin
 https://learn.microsoft.com/en-us/security-exposure-management/dragos-data-connector
 https://learn.microsoft.com/en-us/security-exposure-management/enterprise-exposure-map
 https://learn.microsoft.com/en-us/security-exposure-management/forescout-data-connector
 https://learn.microsoft.com/en-us/security-exposure-management/get-started-exposure-management
+https://learn.microsoft.com/en-us/security-exposure-management/integration-licensing
 https://learn.microsoft.com/en-us/security-exposure-management/manage-exemptions-defender
 https://learn.microsoft.com/en-us/security-exposure-management/manage-posture-policies-defender
+https://learn.microsoft.com/en-us/security-exposure-management/mdash-audit-log-events
 https://learn.microsoft.com/en-us/security-exposure-management/mdash-foundry-integration
 https://learn.microsoft.com/en-us/security-exposure-management/mdash-initiative
 https://learn.microsoft.com/en-us/security-exposure-management/microsoft-defender-code-admin-consent-script

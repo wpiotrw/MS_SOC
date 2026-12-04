@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "cursor": "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-multi-tenant",
+  "pages": {
+    "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-multi-tenant": {"etag":"\"mfapMt5D3zdaEMduajRoxiTNViA=\"","gitCommitId":"1a9ab0063109010c791ba9201c5a9959701ff73d","path":"agent365-docs/admin/agent-multi-tenant.md","sourcePath":"agent365-docs/admin/agent-multi-tenant.md","updatedAt":"2026-11-09T19:07:00.0000000Z"}
+  }
+}

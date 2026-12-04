@@ -721,3 +721,4 @@ Increase logging verbosity. Use --debug for full debug logs.
 - [azure-cli-lts-2019-03-01-hybrid](https://learn.microsoft.com/en-us/cli/azure/role/assignment?view=azure-cli-lts-2019-03-01-hybrid&accept=text/markdown)
 - [azure-cli-lts-2020-09-01-hybrid](https://learn.microsoft.com/en-us/cli/azure/role/assignment?view=azure-cli-lts-2020-09-01-hybrid&accept=text/markdown)
 - [azure-cli-lts](https://learn.microsoft.com/en-us/cli/azure/role/assignment?view=azure-cli-lts&accept=text/markdown)
+- [azure-cli-preview](https://learn.microsoft.com/en-us/cli/azure/role/assignment?view=azure-cli-preview&accept=text/markdown)
