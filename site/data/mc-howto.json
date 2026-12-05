@@ -1207,6 +1207,138 @@
      "says": "Portal steps, roles and approvals; deleted files bypass the recycle bins; monitor with the cleanup ID and the PriorityCleanupFileDeleted audit operation."
     }
    ]
+  },
+  {
+   "key": "windows11-five-digit-build-revision",
+   "ids": [
+    "MC1579665",
+    "MC1575953"
+   ],
+   "title": "Windows 11 build revisions reach five digits: find maximum OS versions that end in .9999",
+   "scriptable": true,
+   "checked": "2026-12-05",
+   "sdk": "Microsoft Graph PowerShell SDK (Microsoft.Graph.Authentication, .DeviceManagement, .DeviceManagement.Enrollment, .Groups)",
+   "dates": "Five-digit revisions started with the November 2026 non-security preview KB5132057 (26300.10075 and 26200.10075); the December 2026 security update on 08/12/2026 is the first security update with them for 26H2, 25H2 and 24H2 (MC1579665, 04/12/2026). MC1575953 (Intune, 02/12/2026) says it has already started and later security updates extend it.",
+   "blocks": [
+    {
+     "t": "Compliance policies whose maximum OS version ends in .9999",
+     "kind": "read",
+     "scopes": "DeviceManagementConfiguration.Read.All",
+     "code": "# Read only. Windows compliance policies with an upper OS limit that excludes five-digit build revisions.\nConnect-MgGraph -Scopes 'DeviceManagementConfiguration.Read.All' -NoWelcome\nGet-MgDeviceManagementDeviceCompliancePolicy -All | ForEach-Object {\n    $p = $_.AdditionalProperties\n    [pscustomobject]@{\n        Policy = $_.DisplayName\n        Id     = $_.Id\n        Type   = $p['@odata.type']\n        OsMax  = $p['osMaximumVersion']\n        MobileOsMax = $p['mobileOsMaximumVersion']\n    }\n} | Where-Object { $_.OsMax -match '\\.9999$' -or $_.MobileOsMax -match '\\.9999$' } | Format-Table -AutoSize",
+     "src": [
+      "https://learn.microsoft.com/intune/device-security/compliance/ref-windows-settings#device-properties",
+      "https://learn.microsoft.com/graph/api/resources/intune-deviceconfig-windows10compliancepolicy?view=graph-rest-1.0"
+     ]
+    },
+    {
+     "t": "Enrollment restrictions with a Windows maximum OS version",
+     "kind": "read",
+     "scopes": "DeviceManagementServiceConfig.Read.All",
+     "code": "# Read only. Platform enrollment restrictions whose Windows maximum OS version is set.\nConnect-MgGraph -Scopes 'DeviceManagementServiceConfig.Read.All' -NoWelcome\nGet-MgDeviceManagementDeviceEnrollmentConfiguration -All | ForEach-Object {\n    $w = $_.AdditionalProperties['windowsRestriction']\n    if ($w -and $w['osMaximumVersion']) {\n        [pscustomobject]@{ Restriction = $_.DisplayName; Id = $_.Id; Priority = $_.Priority; WindowsOsMax = $w['osMaximumVersion'] }\n    }\n} | Format-Table -AutoSize",
+     "src": [
+      "https://learn.microsoft.com/intune/device-enrollment/restrictions#os-version",
+      "https://learn.microsoft.com/graph/api/resources/intune-onboarding-deviceenrollmentplatformrestriction?view=graph-rest-1.0"
+     ]
+    },
+    {
+     "t": "Dynamic device groups that compare deviceOSVersion with a four-digit revision",
+     "kind": "read",
+     "scopes": "GroupMember.Read.All",
+     "code": "# Read only. Dynamic groups whose rule mentions deviceOSVersion together with 9999.\nConnect-MgGraph -Scopes 'GroupMember.Read.All' -NoWelcome\nGet-MgGroup -Filter \"groupTypes/any(c:c eq 'DynamicMembership')\" -All -Property Id, DisplayName, MembershipRule |\n    Where-Object { $_.MembershipRule -match '(?i)deviceOSVersion' -and $_.MembershipRule -match '9999' } |\n    Select-Object DisplayName, Id, MembershipRule",
+     "src": [
+      "https://deltapulse.app/item/MC1579665",
+      "https://learn.microsoft.com/graph/api/group-list?view=graph-rest-1.0"
+     ]
+    },
+    {
+     "t": "Raise one Windows 10/11 compliance policy's maximum OS version to revision 65535",
+     "kind": "write",
+     "scopes": "DeviceManagementConfiguration.ReadWrite.All",
+     "warn": "Changes which devices are compliant. Run with -WhatIf first, keep the build number your policy already uses, and only replace the revision 9999 with 65535 (the highest value Intune supports per MC1575953).",
+     "code": "# Write. <policy id> and <build> come from the first block; example result 10.0.26200.65535.\nConnect-MgGraph -Scopes 'DeviceManagementConfiguration.ReadWrite.All' -NoWelcome\n$body = @{\n    '@odata.type'    = '#microsoft.graph.windows10CompliancePolicy'\n    osMaximumVersion = '10.0.<build>.65535'\n}\nUpdate-MgDeviceManagementDeviceCompliancePolicy -DeviceCompliancePolicyId '<policy id>' -BodyParameter $body -WhatIf",
+     "src": [
+      "https://learn.microsoft.com/graph/api/intune-deviceconfig-windows10compliancepolicy-update?view=graph-rest-1.0",
+      "https://deltapulse.app/item/MC1575953"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "t": "Message Center MC1579665",
+     "u": "https://deltapulse.app/item/MC1579665",
+     "says": "Windows 11 build revisions pass 9999; compliance policies, enrollment restrictions, filters, dynamic groups and scripts that use 9999 as the revision should be reviewed before 8 December 2026."
+    },
+    {
+     "t": "Message Center MC1575953",
+     "u": "https://deltapulse.app/item/MC1575953",
+     "says": "Intune view of the same change: an upper OS limit ending in .9999 can mark devices noncompliant; Intune accepts revisions up to 65535, e.g. 10.0.26200.65535."
+    },
+    {
+     "t": "Microsoft Learn: windows10CompliancePolicy resource type",
+     "u": "https://learn.microsoft.com/graph/api/resources/intune-deviceconfig-windows10compliancepolicy?view=graph-rest-1.0",
+     "says": "Documents the osMaximumVersion and mobileOsMaximumVersion string properties the first and last blocks read and set."
+    },
+    {
+     "t": "Microsoft Learn: deviceEnrollmentPlatformRestriction resource type",
+     "u": "https://learn.microsoft.com/graph/api/resources/intune-onboarding-deviceenrollmentplatformrestriction?view=graph-rest-1.0",
+     "says": "Documents osMaximumVersion on the platform restriction object inside windowsRestriction, read by the second block."
+    }
+   ]
+  },
+  {
+   "key": "purview-legacy-teams-copilot-retention-split",
+   "ids": [
+    "MC1481313"
+   ],
+   "title": "Legacy 'Teams chats and Copilot interactions' retention policies become Teams-only",
+   "scriptable": true,
+   "checked": "2026-12-05",
+   "sdk": "Security & Compliance PowerShell (ExchangeOnlineManagement module, Connect-IPPSSession)",
+   "dates": "office365itpros.com (26/10/2026, citing MC1481313 of 28/09/2026): rollout from late October to mid-November 2026. Microsoft Learn (Create and configure retention policies, read 05/12/2026): from 15/01/2027 these policies are treated as Teams-only.",
+   "blocks": [
+    {
+     "t": "Legacy retention policies that cover Teams chats (and so Copilot until the change)",
+     "kind": "read",
+     "scopes": "Purview: a role that can run Get-RetentionCompliancePolicy (for example Compliance Administrator or View-Only Retention Management)",
+     "code": "# Read only. Older-location retention policies with a Teams chat location; Microsoft says Get still shows MicrosoftTeams for these, not TeamsChatUserInteractions.\nConnect-IPPSSession\nGet-RetentionCompliancePolicy -DistributionDetail |\n    Where-Object { $_.TeamsChatLocation.Count -gt 0 } |\n    Select-Object Name, Enabled, Mode, Applications, @{n='TeamsChatLocation';e={$_.TeamsChatLocation -join ', '}}",
+     "src": [
+      "https://learn.microsoft.com/purview/create-retention-policies",
+      "https://learn.microsoft.com/powershell/module/exchange/get-retentioncompliancepolicy"
+     ]
+    },
+    {
+     "t": "Is there already a retention policy for Microsoft Copilot experiences?",
+     "kind": "read",
+     "scopes": "Purview: a role that can run Get-AppRetentionCompliancePolicy (for example Compliance Administrator or View-Only Retention Management)",
+     "code": "# Read only. Newer-location policies; Copilot coverage shows as the application User:M365Copilot.\nConnect-IPPSSession\nGet-AppRetentionCompliancePolicy |\n    Select-Object Name, Enabled, Mode, @{n='Applications';e={$_.Applications -join ', '}} |\n    Where-Object { $_.Applications -match 'M365Copilot|TeamsChatUserInteractions' }\n# No row with M365Copilot: create a policy with the Microsoft Copilot experiences location before the change applies.",
+     "src": [
+      "https://learn.microsoft.com/purview/retention-cmdlets",
+      "https://learn.microsoft.com/powershell/module/exchange/get-appretentioncompliancepolicy"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "t": "Microsoft Learn: Separate an existing 'Teams chats and Copilot interactions' policy",
+     "u": "https://learn.microsoft.com/purview/create-retention-policies",
+     "says": "From 15 January 2027 these policies are treated as Teams-only and no longer retain or delete Copilot interactions, old or new; it shows Set-RetentionCompliancePolicy / Set-AppRetentionCompliancePolicy with -Applications User:TeamsChatUserInteractions or User:M365Copilot to split them."
+    },
+    {
+     "t": "Microsoft Learn: PowerShell cmdlets for retention policies and retention labels",
+     "u": "https://learn.microsoft.com/purview/retention-cmdlets",
+     "says": "Lists which cmdlets apply: *-RetentionCompliancePolicy for the older 'Teams chats and Copilot interactions' location, *-AppRetentionCompliancePolicy for Teams chats and Microsoft Copilot experiences."
+    },
+    {
+     "t": "Microsoft Revamps Purview Retention Policies for Copilot (office365itpros.com)",
+     "u": "https://office365itpros.com/2026/10/26/copilot-retention-policies-update/",
+     "says": "Explains MC1481313: Copilot processing is removed from older combined policies, rollout late October to mid-November 2026; tenants need a separate retention policy for Copilot experiences."
+    },
+    {
+     "t": "Message Center MC1481313 (mc.merill.net)",
+     "u": "https://mc.merill.net/message/MC1481313",
+     "says": "The post itself: legacy Teams retention policies that cover Copilot will be treated as Teams-only."
+    }
+   ]
   }
  ]
 }
