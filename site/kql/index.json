@@ -40321,5 +40321,41 @@
   "author": "KQL Query (Bert-Jan Pals)",
   "link": "https://kqlquery.com/posts/clickfix-gift-that-keeps-on-giving/",
   "incident": "auto-clickfix-the-gift-that-keeps-on-giving-2026-06-30"
+ },
+ {
+  "file": "2026-12-05-admin-triggered-post-delivery-remediation-by-action-and-approver.kql",
+  "title": "Admin-triggered post-delivery email remediation in the last 30 days, by action, result, approver and where the message ended up",
+  "date": "2026-12-05",
+  "product": "Defender XDR",
+  "tables": [
+   "EmailPostDeliveryEvents"
+  ],
+  "purpose": "EmailPostDeliveryEvents rows with ActionType 'Manual remediation' (Threat Explorer actions and approved AIR actions), summarised by Action, ActionTrigger, ActionResult, ApproverUpn and DeliveryLocation, with a flag for messages placed in Quarantine. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-emailpostdeliveryevents-table",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-05-graph-calls-to-clipchamp-activity-reports-by-app.kql",
+  "title": "Microsoft Graph calls to the Clipchamp activity report endpoints, per application, service principal and user",
+  "date": "2026-12-05",
+  "product": "Graph",
+  "tables": [
+   "MicrosoftGraphActivityLogs"
+  ],
+  "purpose": "MicrosoftGraphActivityLogs rows whose RequestUri contains getclipchampactivity, summarised by AppId, ServicePrincipalId, UserId, IPAddress and ResponseStatusCode. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-05-power-bi-tenant-setting-changes-and-who-made-them.kql",
+  "title": "Power BI tenant setting changes (UpdatedAdminFeatureSwitch) in the last 60 days, with the setting, its new state and who changed it",
+  "date": "2026-12-05",
+  "product": "Power Platform",
+  "tables": [
+   "CloudAppEvents"
+  ],
+  "purpose": "CloudAppEvents rows for the Power BI application with ActionType UpdatedAdminFeatureSwitch (the activity Microsoft's Power BI tenant administration guidance names for a tenant setting change), with the setting name and switch state read from RawEventData. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table",
+  "kind": "brief"
  }
 ]

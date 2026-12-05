@@ -1,0 +1,9 @@
+// Microsoft SOC Brief 5 Dec 2026 - Power BI tenant setting changes (MC1579699, MCP server endpoint on by default)
+// Not run against a tenant in this pass.
+CloudAppEvents
+| where Timestamp > ago(60d)
+| where Application == "Microsoft Power BI"
+| where ActionType == "UpdatedAdminFeatureSwitch"
+| extend Setting = tostring(RawEventData.SwitchName), State = tostring(RawEventData.SwitchState)
+| project Timestamp, AccountDisplayName, AccountObjectId, IPAddress, Setting, State, RawEventData
+| order by Timestamp desc

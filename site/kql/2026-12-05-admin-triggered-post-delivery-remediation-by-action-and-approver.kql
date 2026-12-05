@@ -1,0 +1,10 @@
+// Microsoft SOC Brief 5 Dec 2026 - admin-triggered post-delivery remediation (MC1523084, Move to Quarantine)
+// Not run against a tenant in this pass.
+EmailPostDeliveryEvents
+| where Timestamp > ago(30d)
+| where ActionType == "Manual remediation"
+| extend ToQuarantine = DeliveryLocation == "Quarantine"
+| summarize Messages = dcount(NetworkMessageId), Recipients = dcount(RecipientEmailAddress),
+            FirstSeen = min(Timestamp), LastSeen = max(Timestamp)
+            by Action, ActionTrigger, ActionResult, ApproverUpn, DeliveryLocation, ToQuarantine
+| order by LastSeen desc

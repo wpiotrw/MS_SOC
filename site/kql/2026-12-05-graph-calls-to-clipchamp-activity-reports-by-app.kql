@@ -1,0 +1,9 @@
+// Microsoft SOC Brief 5 Dec 2026 - Graph calls to Clipchamp activity reports (Reports.Read.All, devx c462e1e)
+// Not run against a tenant in this pass.
+MicrosoftGraphActivityLogs
+| where TimeGenerated > ago(14d)
+| where RequestUri contains "getclipchampactivity"
+| extend Report = extract(@"(getclipchampactivity[a-z]+)", 1, tolower(RequestUri))
+| summarize Calls = count(), Reports = make_set(Report, 5), FirstCall = min(TimeGenerated), LastCall = max(TimeGenerated)
+            by AppId, ServicePrincipalId, UserId, IPAddress, ResponseStatusCode
+| order by Calls desc
