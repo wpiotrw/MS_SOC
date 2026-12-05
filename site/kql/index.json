@@ -217,6 +217,80 @@
   "incident": "auto-unpacking-the-softwareok-attack-chain-a-2026-12-03"
  },
  {
+  "file": "articles/2026-12-05-detection-5-high-rate-inbound-scanning-to-internet.kql",
+  "title": "Detection 5: High-Rate Inbound Scanning to Internet-Exposed Keycloak Service from External IPs",
+  "date": "2026-12-05",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Saturday, December 5, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-05-detection-engineering-brief-saturday-december-5-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-05-detection-engineering-brief-saturday-december-5-2026/"
+ },
+ {
+  "file": "articles/2026-12-05-detection-4-mailbox-forwarding-rule-created-to-re.kql",
+  "title": "Detection 4: Mailbox Forwarding Rule Created to Re-Send External Consumer Email to Corporate Inbox",
+  "date": "2026-12-05",
+  "product": "Microsoft 365",
+  "tables": [
+   "OfficeActivity"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Saturday, December 5, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-05-detection-engineering-brief-saturday-december-5-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-05-detection-engineering-brief-saturday-december-5-2026/"
+ },
+ {
+  "file": "articles/2026-12-05-detection-3-anomalous-base64-payload-in-requests-to.kql",
+  "title": "Detection 3: Anomalous BASE64 Payload in Requests to Keycloak Endpoint - CVE-2026-114938",
+  "date": "2026-12-05",
+  "product": "Sentinel",
+  "tables": [
+   "CommonSecurityLog"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Saturday, December 5, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-05-detection-engineering-brief-saturday-december-5-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-05-detection-engineering-brief-saturday-december-5-2026/"
+ },
+ {
+  "file": "articles/2026-12-05-detection-2-python-rat-outbound-network-connection-with.kql",
+  "title": "Detection 2: Python RAT Outbound Network Connection with Persistence Artifact Creation",
+  "date": "2026-12-05",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents",
+   "DeviceProcessEvents",
+   "DeviceRegistryEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Saturday, December 5, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-05-detection-engineering-brief-saturday-december-5-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-05-detection-engineering-brief-saturday-december-5-2026/"
+ },
+ {
+  "file": "articles/2026-12-05-detection-1-tampered-installer-spawning-python-process-softw.kql",
+  "title": "Detection 1: Tampered Installer Spawning Python Process - SoftwareOK Attack Chain",
+  "date": "2026-12-05",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Saturday, December 5, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-05-detection-engineering-brief-saturday-december-5-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-05-detection-engineering-brief-saturday-december-5-2026/",
+  "incident": "auto-unpacking-the-softwareok-attack-chain-a-2026-12-03"
+ },
+ {
   "file": "2026-12-05-power-bi-tenant-setting-changes-and-who-made-them.kql",
   "title": "Power BI tenant setting changes (UpdatedAdminFeatureSwitch) in the last 60 days, with the setting, its new state and who changed it",
   "date": "2026-12-05",

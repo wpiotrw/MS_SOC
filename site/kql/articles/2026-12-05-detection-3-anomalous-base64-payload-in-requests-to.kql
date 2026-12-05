@@ -1,0 +1,28 @@
+// title: Detection 3: Anomalous BASE64 Payload in Requests to Keycloak Endpoint - CVE-2026-114938
+// date: 2026-12-05
+// product: Sentinel
+// tables: CommonSecurityLog
+// purpose: From the article: Detection Engineering Brief - Saturday, December 5, 2026
+// source: https://devsecopsdadattack.com/2026-12-05-detection-engineering-brief-saturday-december-5-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+CommonSecurityLog
+| where TimeGenerated > ago(7d)
+| where isnotempty(RequestURL)
+| where RequestURL has_any ("/auth/realms", "/auth/admin", "/realms", "/protocol/openid-connect")
+| where DestinationPort in (8080, 8443, 443) or ApplicationProtocol in ("HTTP", "HTTPS")
+| extend PayloadLength = strlen(RequestURL)
+| where PayloadLength > 500
+| extend Base64Match = extract(@"([A-Za-z0-9+/]{200,}={0,2})", 1, RequestURL)
+| where isnotempty(Base64Match)
+| summarize
+    RequestCount = count(),
+    DistinctURLs = dcount(RequestURL),
+    ResponseCodes = make_set(ResponseCode),
+    SampleURL = any(RequestURL),
+    DeviceVendor = any(DeviceVendor),
+    DeviceProduct = any(DeviceProduct)
+    by SourceIP, bin(TimeGenerated, 5m)
+| where RequestCount > 3
+| order by RequestCount desc

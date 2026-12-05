@@ -1,0 +1,28 @@
+// title: Detection 5: High-Rate Inbound Scanning to Internet-Exposed Keycloak Service from External IPs
+// date: 2026-12-05
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents
+// purpose: From the article: Detection Engineering Brief - Saturday, December 5, 2026
+// source: https://devsecopsdadattack.com/2026-12-05-detection-engineering-brief-saturday-december-5-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let KeycloakDevices = dynamic([]);
+DeviceNetworkEvents
+| where Timestamp > ago(3d)
+| where (array_length(KeycloakDevices) == 0 or DeviceName in~ (KeycloakDevices))
+| where LocalPort in (8080, 8443, 443)
+| where isnotempty(RemoteIP)
+| where not(ipv4_is_private(RemoteIP))
+| where RemoteIP !in ("127.0.0.1", "::1")
+| where ActionType == "InboundConnectionAccepted"
+| summarize
+    ConnectionCount = count(),
+    DistinctPorts = dcount(LocalPort),
+    FirstSeen = min(Timestamp),
+    LastSeen = max(Timestamp),
+    LocalIP = any(LocalIP),
+    DeviceName = any(DeviceName)
+    by RemoteIP, DeviceId
+| where ConnectionCount > 20
+| order by ConnectionCount desc

@@ -1,0 +1,51 @@
+// title: Detection 2: Python RAT Outbound Network Connection with Persistence Artifact Creation
+// date: 2026-12-05
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents, DeviceProcessEvents, DeviceRegistryEvents
+// purpose: From the article: Detection Engineering Brief - Saturday, December 5, 2026
+// source: https://devsecopsdadattack.com/2026-12-05-detection-engineering-brief-saturday-december-5-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let PythonC2 = DeviceNetworkEvents
+| where Timestamp > ago(7d)
+| where InitiatingProcessFileName in~ ("python.exe", "pythonw.exe")
+| where ActionType == "ConnectionSuccess"
+| where isnotempty(RemoteIP)
+| where not(ipv4_is_private(RemoteIP))
+| where RemoteIP !in ("127.0.0.1", "::1")
+| where RemotePort in (80, 443, 4444, 8080, 8443, 1337)
+| project DeviceId, DeviceName, C2Timestamp = Timestamp, RemoteIP, RemotePort,
+    PythonCommandLine = InitiatingProcessCommandLine, AccountName = InitiatingProcessAccountName;
+let PythonPersistenceCLI = DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where InitiatingProcessFileName in~ ("python.exe", "pythonw.exe")
+| where FileName in~ ("reg.exe", "schtasks.exe", "powershell.exe", "cmd.exe")
+| where ProcessCommandLine has_any (
+    "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+    "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+    "schtasks",
+    "New-ScheduledTask",
+    "Register-ScheduledTask"
+  )
+| project DeviceId, PersistTimestamp = Timestamp,
+    PersistenceType = "CommandLine",
+    PersistenceDetail = ProcessCommandLine;
+let PythonPersistenceReg = DeviceRegistryEvents
+| where Timestamp > ago(7d)
+| where InitiatingProcessFileName in~ ("python.exe", "pythonw.exe")
+| where RegistryKey has_any (
+    "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run",
+    "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\RunOnce"
+  )
+| where ActionType in ("RegistryValueSet", "RegistryKeyCreated")
+| project DeviceId, PersistTimestamp = Timestamp,
+    PersistenceType = "RegistryDirect",
+    PersistenceDetail = strcat(RegistryKey, " | ", RegistryValueName, " = ", RegistryValueData);
+let AllPersistence = union PythonPersistenceCLI, PythonPersistenceReg;
+PythonC2
+| join kind=inner AllPersistence on DeviceId
+| where PersistTimestamp between (C2Timestamp .. (C2Timestamp + 10m))
+| project DeviceName, AccountName, C2Timestamp, RemoteIP, RemotePort, PythonCommandLine,
+    PersistTimestamp, PersistenceType, PersistenceDetail
+| order by C2Timestamp desc
