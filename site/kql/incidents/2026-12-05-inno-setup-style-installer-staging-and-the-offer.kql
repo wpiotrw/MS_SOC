@@ -1,0 +1,15 @@
+// title: Inno Setup-style installer staging and the offer callbacks (Defender XDR)
+// date: 2026-12-05
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents, DeviceProcessEvents
+// purpose: Threat Research: Fake-download campaign: trojanized Inno Setup-style installers install WorldProxyPool proxyware, BOINC/CharityEngine and adware in one session
+// source: https://www.microsoft.com/en-us/security/blog/2026/11/03/fake-download-campaign-uses-trojanized-installers-deliver-monetization-payloads/
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Fake-download campaign (Microsoft, Nov 2026) - executables started from %TEMP%\is-*.tmp and the d=inno offer callbacks
+// Defender XDR advanced hunting; Microsoft Defender for Endpoint (DeviceProcessEvents, DeviceNetworkEvents)
+union isfuzzy=true
+  (DeviceProcessEvents | where Timestamp > ago(30d) | where FolderPath matches regex @"(?i)\\Temp\\is-[^\\]+\.tmp\\" | where FileName matches regex @"(?i)^(eld.*|set_.*|FirstFast\[1\]|SecondRunner\[1\])\.exe$" | project Timestamp, DeviceName, Source = "process", Detail = strcat(FolderPath, " ", ProcessCommandLine), AccountName),
+  (DeviceNetworkEvents | where Timestamp > ago(30d) | where RemoteUrl has_any ("beliefdesk.xyz", "companyharbor.xyz", "signalpane.cfd", "inkact.xyz", "wishgrove.cfd") | project Timestamp, DeviceName, Source = "network", Detail = RemoteUrl, AccountName = InitiatingProcessAccountName)
+| order by Timestamp desc

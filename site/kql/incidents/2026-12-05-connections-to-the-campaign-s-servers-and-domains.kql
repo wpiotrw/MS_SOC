@@ -1,0 +1,17 @@
+// title: Connections to the campaign's servers and domains (Defender XDR)
+// date: 2026-12-05
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents
+// purpose: Threat Research: SoftwareOK supply chain: tampered Q-Dir and DesktopOK installers plant a Python RAT and a native backdoor
+// source: https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// SoftwareOK supply chain (Q-Dir / DesktopOK) - outbound connections to the published C2 and staging infrastructure
+// Defender XDR advanced hunting; Microsoft Defender for Endpoint (DeviceNetworkEvents)
+let ips = dynamic(["8.210.69.51", "47.238.130.37", "8.210.203.136", "47.239.64.37", "8.210.20.147", "47.238.75.255", "47.238.204.139"]);
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where RemoteIP in (ips) or RemoteUrl has_any ("c1a2.top", "cloudfronts.top")
+| summarize Connections = count(), Ports = make_set(RemotePort, 10), Processes = make_set(InitiatingProcessFileName, 10), First = min(Timestamp), Last = max(Timestamp) by DeviceName, RemoteIP, RemoteUrl, ActionType
+| order by Last desc

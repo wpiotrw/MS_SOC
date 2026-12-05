@@ -1,0 +1,16 @@
+// title: Connections to the published C2 and staging servers (Defender XDR)
+// date: 2026-12-05
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents
+// purpose: Threat Research: Zimbra SNMP command injection (CVE-2026-73570): one crafted SMTP request gives a shell on internet-facing mail servers
+// source: https://www.microsoft.com/en-us/security/blog/2026/09/30/unauthenticated-command-injection-on-internet-facing-mail-servers-tracking-cve-2026-73570/
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Zimbra SNMP command injection CVE-2026-73570 - outbound connections to the dropper, miner, reverse-shell and C2 infrastructure
+// Defender XDR advanced hunting; Microsoft Defender for Endpoint (DeviceNetworkEvents)
+DeviceNetworkEvents
+| where Timestamp > ago(60d)
+| where RemoteIP in ("117.107.25.243", "192.255.193.111", "45.32.30.235", "193.42.40.135", "3.209.137.175") or RemoteUrl has_any ("transzimbra.linkpc.net", "psk1zim.abrdns.com", "wslogzimbra.linkpc.net")
+| summarize Connections = count(), Ports = make_set(RemotePort, 10), Processes = make_set(InitiatingProcessCommandLine, 10), First = min(Timestamp), Last = max(Timestamp) by DeviceName, RemoteIP, RemoteUrl
+| order by Last desc

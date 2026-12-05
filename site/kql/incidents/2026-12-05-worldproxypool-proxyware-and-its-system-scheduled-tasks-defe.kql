@@ -1,0 +1,16 @@
+// title: WorldProxyPool proxyware and its SYSTEM scheduled tasks (Defender XDR)
+// date: 2026-12-05
+// product: Defender for Endpoint
+// tables: DeviceEvents, DeviceProcessEvents
+// purpose: Threat Research: Fake-download campaign: trojanized Inno Setup-style installers install WorldProxyPool proxyware, BOINC/CharityEngine and adware in one session
+// source: https://www.microsoft.com/en-us/security/blog/2026/11/03/fake-download-campaign-uses-trojanized-installers-deliver-monetization-payloads/
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Fake-download campaign - WorldProxyPool sdk-agent.exe and the WorldProxyPoolAgent / Watchdog / Updater tasks
+// Defender XDR advanced hunting; Microsoft Defender for Endpoint (DeviceProcessEvents, DeviceEvents)
+union isfuzzy=true
+  (DeviceProcessEvents | where Timestamp > ago(30d) | where FolderPath has @"\WorldProxyPool\" or ProcessCommandLine has "WorldProxyPool" | project Timestamp, DeviceName, Source = "process", Detail = ProcessCommandLine),
+  (DeviceEvents | where Timestamp > ago(30d) | where ActionType in ("ScheduledTaskCreated", "ScheduledTaskUpdated") | where AdditionalFields has "WorldProxyPool" | project Timestamp, DeviceName, Source = ActionType, Detail = tostring(AdditionalFields))
+| summarize Events = count(), Details = make_set(Detail, 10), First = min(Timestamp), Last = max(Timestamp) by DeviceName, Source
+| order by Last desc

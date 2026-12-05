@@ -1,0 +1,15 @@
+// title: Where Q-Dir or DesktopOK is installed (Defender Vulnerability Management)
+// date: 2026-12-05
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents, DeviceTvmSoftwareInventory
+// purpose: Threat Research: SoftwareOK supply chain: tampered Q-Dir and DesktopOK installers plant a Python RAT and a native backdoor
+// source: https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// SoftwareOK supply chain (Q-Dir / DesktopOK) - devices that have the utilities, to check their hashes
+// Defender XDR advanced hunting; Microsoft Defender Vulnerability Management (DeviceTvmSoftwareInventory) and Defender for Endpoint (DeviceProcessEvents)
+union isfuzzy=true
+  (DeviceTvmSoftwareInventory | where SoftwareName has_any ("q-dir", "desktopok") | project DeviceName, Source = "inventory", Detail = strcat(SoftwareVendor, " ", SoftwareName, " ", SoftwareVersion)),
+  (DeviceProcessEvents | where Timestamp > ago(30d) | where FileName in~ ("Q-Dir.exe", "Q-Dir_x64.exe", "Q-Dir_Installer_x64.exe", "Q-Dir_Autoupdate.exe", "DesktopOK.exe", "DesktopOK_x64.exe") | summarize Detail = strcat_array(make_set(strcat(FolderPath, " ", SHA256), 10), " | ") by DeviceName | extend Source = "process")
+| order by DeviceName asc

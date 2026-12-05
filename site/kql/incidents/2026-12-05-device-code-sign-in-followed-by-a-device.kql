@@ -1,0 +1,24 @@
+// title: Device code sign-in followed by a Device Registration Service sign-in for the same user (Microsoft Sentinel)
+// date: 2026-12-05
+// product: Entra
+// tables: AADNonInteractiveUserSignInLogs, SigninLogs
+// purpose: Threat Research: Device-code phishing plants rogue Entra ID devices in 305 organizations to keep access through a Primary Refresh Token
+// source: https://www.bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants/
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Device-code phishing rogue Entra devices - device code sign-in then device registration within 1 hour
+// Microsoft Sentinel; diagnostic categories SignInLogs and NonInteractiveUserSignInLogs
+let signins = union isfuzzy=true SigninLogs, AADNonInteractiveUserSignInLogs
+  | where TimeGenerated > ago(30d) and ResultType == "0";
+let devcode = signins
+  | where AuthenticationProtocol =~ "deviceCode" or OriginalTransferMethod =~ "deviceCodeFlow"
+  | project UserPrincipalName, CodeTime = TimeGenerated, CodeIP = IPAddress, CodeApp = AppDisplayName, CodeUA = UserAgent;
+let drs = signins
+  | where ResourceDisplayName == "Device Registration Service"
+  | project UserPrincipalName, RegTime = TimeGenerated, RegIP = IPAddress, RegUA = UserAgent;
+devcode
+| join kind=inner drs on UserPrincipalName
+| where RegTime between (CodeTime .. CodeTime + 1h)
+| project UserPrincipalName, CodeTime, CodeIP, CodeApp, CodeUA, RegTime, RegIP, RegUA
+| order by CodeTime desc

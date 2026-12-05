@@ -1,0 +1,16 @@
+// title: Connections to the published infrastructure and to ntfy.sh from servers (Defender XDR)
+// date: 2026-12-05
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents
+// purpose: Threat Research: AI-assisted intrusions on Linux servers: a CyberStrikeAI console (later a modified ARTEX build) drives PHP web shells, credential theft and AD CS relay
+// source: https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// CyberStrikeAI / Hounded Linux intrusions - console, relay and webhook exfiltration destinations
+// Defender XDR advanced hunting; Microsoft Defender for Endpoint (DeviceNetworkEvents)
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where RemoteIP in ("2.26.80.51", "78.47.123.137") or RemoteUrl has_any ("internet-money.xyz", "ntfy.sh")
+| summarize Connections = count(), Processes = make_set(InitiatingProcessCommandLine, 10), First = min(Timestamp), Last = max(Timestamp) by DeviceName, RemoteIP, RemoteUrl, ActionType
+| order by Last desc

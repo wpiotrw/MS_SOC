@@ -2692,8 +2692,7 @@
 "name":"SharePoint Server access through the mobile apps will be retired",
 "status":"Recently closed",
 "members":[
-"MC1528013",
-"item:MC1528013"
+"MC1528013"
 ],
 "log":[
 {
@@ -2712,10 +2711,10 @@
 "label":"27 Oct 2026",
 "text":"Posted: Microsoft SharePoint: SharePoint Server access through the mobile apps will be retired"
 },
-"MC1528013|microsoft states#0":{
+"MC1528013|beginning#0":{
 "date":"2026-11-27",
 "label":"27 Nov 2026",
-"text":"Microsoft states 27 November 2026."
+"text":"Beginning November 27, 2026."
 }
 },
 "moves":[],
@@ -5263,14 +5262,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-11-30",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-01",
 "text":"August 1, 2026."
 },
@@ -5392,6 +5383,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-04",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-05",
 "text":"August 1, 2026."
 },
 {
@@ -5853,22 +5852,6 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-02",
-"text":"early February 2026."
-},
-{
-"src":"MC1182696",
-"key":"#0",
-"was":"Jul 2027",
-"now":"Feb 2027",
-"seen":"2026-12-02",
-"text":"February 2027."
-},
-{
-"src":"MC1182696",
-"key":"early#0",
-"was":"early Dec 2026",
-"now":"early Feb 2026",
 "seen":"2026-12-03",
 "text":"early February 2026."
 },
@@ -5974,6 +5957,22 @@
 "was":"Jul 2027",
 "now":"Feb 2027",
 "seen":"2026-12-04",
+"text":"February 2027."
+},
+{
+"src":"MC1182696",
+"key":"early#0",
+"was":"early Dec 2026",
+"now":"early Feb 2026",
+"seen":"2026-12-05",
+"text":"early February 2026."
+},
+{
+"src":"MC1182696",
+"key":"#0",
+"was":"Jul 2027",
+"now":"Feb 2027",
+"seen":"2026-12-05",
 "text":"February 2027."
 },
 {
@@ -9267,6 +9266,14 @@
 "date":"2026-12-04",
 "group":"community",
 "found":"2026-12-04"
+},
+"https://www.microsoft.com/microsoft-365/roadmap?id=582700":{
+"title":"Microsoft Teams: Explicit Consent now covers Copilot for phone participants (PSTN)",
+"link":"https://www.microsoft.com/microsoft-365/roadmap?id=582700",
+"source":"Microsoft 365 Roadmap",
+"date":"2026-12-04",
+"group":"community",
+"found":"2026-12-05"
 }
 },
 "final":"2027-07-01",
@@ -10053,22 +10060,6 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-02",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#1",
-"was":"late Jun 2026",
-"now":"late Mar 2026",
-"seen":"2026-12-02",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#0",
-"was":"early May 2026",
-"now":"early Mar 2026",
 "seen":"2026-12-03",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
@@ -10174,6 +10165,22 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "seen":"2026-12-04",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#0",
+"was":"early May 2026",
+"now":"early Mar 2026",
+"seen":"2026-12-05",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#1",
+"was":"late Jun 2026",
+"now":"late Mar 2026",
+"seen":"2026-12-05",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -10912,6 +10919,14 @@
 "date":"2026-12-03",
 "group":"video",
 "found":"2026-12-03"
+},
+"https://janbakker.tech/bring-your-own-telephony-smstools-microsoft-entra/":{
+"title":"Set up SMS and voice with your own telephony provider using APIs (BYOT) in Microsoft Entra ID",
+"link":"https://janbakker.tech/bring-your-own-telephony-smstools-microsoft-entra/",
+"source":"JanBakker Tech - EntraID",
+"date":"2026-12-04",
+"group":"community",
+"found":"2026-12-05"
 }
 },
 "final":"2027-11-15",
@@ -23327,6 +23342,26 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"day":"2026-12-05",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"Microsoft Teams: Explicit Consent now covers Copilot for phone participants (PSTN)",
+"source":"Microsoft 365 Roadmap",
+"link":"https://www.microsoft.com/microsoft-365/roadmap?id=582700"
+},
+{
+"day":"2026-12-05",
+"cid":"c-passkeys-by-default",
+"type":"material",
+"name":"Passkeys by default in Microsoft Entra ID",
+"group":"community",
+"title":"Set up SMS and voice with your own telephony provider using APIs (BYOT) in Microsoft Entra ID",
+"source":"JanBakker Tech - EntraID",
+"link":"https://janbakker.tech/bring-your-own-telephony-smstools-microsoft-entra/"
 }
 ],
 "archive":{

@@ -1,0 +1,20 @@
+// title: Sign-ins from devices named MH-<16 hex> (Microsoft Sentinel)
+// date: 2026-12-05
+// product: Entra
+// tables: AADNonInteractiveUserSignInLogs, SigninLogs
+// purpose: Threat Research: Device-code phishing plants rogue Entra ID devices in 305 organizations to keep access through a Primary Refresh Token
+// source: https://www.bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants/
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Device-code phishing rogue Entra devices - what the rogue devices signed in to
+// Microsoft Sentinel; diagnostic categories SignInLogs and NonInteractiveUserSignInLogs
+union isfuzzy=true
+  (SigninLogs | extend Kind = "interactive"),
+  (AADNonInteractiveUserSignInLogs | extend Kind = "non-interactive")
+| where TimeGenerated > ago(30d)
+| extend Dev = parse_json(tostring(DeviceDetail))
+| extend DeviceName = tostring(Dev.displayName), DeviceId = tostring(Dev.deviceId)
+| where DeviceName matches regex @"^MH-[0-9A-F]{16}$"
+| summarize SignIns = count(), Apps = make_set(AppDisplayName, 20), Resources = make_set(ResourceDisplayName, 20), IPs = make_set(IPAddress, 20), First = min(TimeGenerated), Last = max(TimeGenerated) by UserPrincipalName, DeviceName, DeviceId, Kind
+| order by Last desc

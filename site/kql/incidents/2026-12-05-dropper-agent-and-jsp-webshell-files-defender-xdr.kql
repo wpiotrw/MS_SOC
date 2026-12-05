@@ -1,0 +1,17 @@
+// title: Dropper, agent and JSP webshell files (Defender XDR)
+// date: 2026-12-05
+// product: Defender for Endpoint
+// tables: DeviceFileEvents
+// purpose: Threat Research: Zimbra SNMP command injection (CVE-2026-73570): one crafted SMTP request gives a shell on internet-facing mail servers
+// source: https://www.microsoft.com/en-us/security/blog/2026/09/30/unauthenticated-command-injection-on-internet-facing-mail-servers-tracking-cve-2026-73570/
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Zimbra SNMP command injection CVE-2026-73570 - published hashes and new JSP files in Jetty / mailboxd paths
+// Defender XDR advanced hunting; Microsoft Defender for Endpoint on Linux (DeviceFileEvents)
+let hashes = dynamic(["dee5af1c0f76b45d28bafd6e60c07bb8e391d98addf81ef8f13d073acdb3c48a", "6ab7de2509038edf580aef6229c1c3db17f4da8f2d7d940818faf617d1938244", "bf28f38122bf20d5fac969cc414daa6a890cdea872d389ca93d2092b6b7773cf", "b594a42b8f1c6f090327bb9a3361c2d3515537fb7ac8da6b9061b9a3f330e159"]);
+DeviceFileEvents
+| where Timestamp > ago(60d)
+| where SHA256 in (hashes) or (FolderPath startswith "/opt/zimbra/" and FileName endswith ".jsp" and ActionType in ("FileCreated", "FileModified"))
+| project Timestamp, DeviceName, ActionType, FolderPath, FileName, SHA256, InitiatingProcessAccountName, InitiatingProcessCommandLine
+| order by Timestamp desc

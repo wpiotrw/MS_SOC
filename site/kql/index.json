@@ -1,5 +1,258 @@
 [
  {
+  "file": "incidents/2026-12-05-zimbra-service-account-spawning-shells-sudo-or-pam.kql",
+  "title": "Zimbra service account spawning shells, sudo or PAM changes (Defender XDR)",
+  "date": "2026-12-05",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "Threat Research: Zimbra SNMP command injection (CVE-2026-73570): one crafted SMTP request gives a shell on internet-facing mail servers",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/09/30/unauthenticated-command-injection-on-internet-facing-mail-servers-tracking-cve-2026-73570/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "zimbra-snmp-cve-2026-73570-2026-09"
+ },
+ {
+  "file": "incidents/2026-12-05-worldproxypool-proxyware-and-its-system-scheduled-tasks-defe.kql",
+  "title": "WorldProxyPool proxyware and its SYSTEM scheduled tasks (Defender XDR)",
+  "date": "2026-12-05",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "Threat Research: Fake-download campaign: trojanized Inno Setup-style installers install WorldProxyPool proxyware, BOINC/CharityEngine and adware in one session",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/11/03/fake-download-campaign-uses-trojanized-installers-deliver-monetization-payloads/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "fake-download-inno-offerloader-proxyware-2026-11"
+ },
+ {
+  "file": "incidents/2026-12-05-where-q-dir-or-desktopok-is-installed-defender.kql",
+  "title": "Where Q-Dir or DesktopOK is installed (Defender Vulnerability Management)",
+  "date": "2026-12-05",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents",
+   "DeviceTvmSoftwareInventory"
+  ],
+  "purpose": "Threat Research: SoftwareOK supply chain: tampered Q-Dir and DesktopOK installers plant a Python RAT and a native backdoor",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-unpacking-the-softwareok-attack-chain-a-2026-12-03"
+ },
+ {
+  "file": "incidents/2026-12-05-web-and-application-runtimes-spawning-shells-or-credential.kql",
+  "title": "Web and application runtimes spawning shells or credential-file reads on Linux (Defender XDR)",
+  "date": "2026-12-05",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "Threat Research: AI-assisted intrusions on Linux servers: a CyberStrikeAI console (later a modified ARTEX build) drives PHP web shells, credential theft and AD CS relay",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-threat-actors-use-ai-assisted-framework-2026-12-01"
+ },
+ {
+  "file": "incidents/2026-12-05-tampered-softwareok-installers-and-backdoor-files-by-hash.kql",
+  "title": "Tampered SoftwareOK installers and backdoor files by hash (Defender XDR)",
+  "date": "2026-12-05",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "Threat Research: SoftwareOK supply chain: tampered Q-Dir and DesktopOK installers plant a Python RAT and a native backdoor",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-unpacking-the-softwareok-attack-chain-a-2026-12-03"
+ },
+ {
+  "file": "incidents/2026-12-05-sign-ins-from-devices-named-mh-16-hex.kql",
+  "title": "Sign-ins from devices named MH-<16 hex> (Microsoft Sentinel)",
+  "date": "2026-12-05",
+  "product": "Entra",
+  "tables": [
+   "AADNonInteractiveUserSignInLogs",
+   "SigninLogs"
+  ],
+  "purpose": "Threat Research: Device-code phishing plants rogue Entra ID devices in 305 organizations to keep access through a Primary Refresh Token",
+  "source": "https://www.bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-device-code-phishing-campaign-plants-rog-2026-12-03"
+ },
+ {
+  "file": "incidents/2026-12-05-rogue-device-registrations-with-the-campaign-name-or.kql",
+  "title": "Rogue device registrations with the campaign name or the ROADtools build (Microsoft Sentinel)",
+  "date": "2026-12-05",
+  "product": "Entra",
+  "tables": [
+   "AuditLogs"
+  ],
+  "purpose": "Threat Research: Device-code phishing plants rogue Entra ID devices in 305 organizations to keep access through a Primary Refresh Token",
+  "source": "https://www.bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-device-code-phishing-campaign-plants-rog-2026-12-03"
+ },
+ {
+  "file": "incidents/2026-12-05-ntlm-relay-and-ad-cs-tooling-on-linux.kql",
+  "title": "NTLM relay and AD CS tooling on Linux, and the web shell hash (Defender XDR)",
+  "date": "2026-12-05",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "Threat Research: AI-assisted intrusions on Linux servers: a CyberStrikeAI console (later a modified ARTEX build) drives PHP web shells, credential theft and AD CS relay",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-threat-actors-use-ai-assisted-framework-2026-12-01"
+ },
+ {
+  "file": "incidents/2026-12-05-known-payload-hashes-defender-xdr.kql",
+  "title": "Known payload hashes (Defender XDR)",
+  "date": "2026-12-05",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents"
+  ],
+  "purpose": "Threat Research: Fake-download campaign: trojanized Inno Setup-style installers install WorldProxyPool proxyware, BOINC/CharityEngine and adware in one session",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/11/03/fake-download-campaign-uses-trojanized-installers-deliver-monetization-payloads/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "fake-download-inno-offerloader-proxyware-2026-11"
+ },
+ {
+  "file": "incidents/2026-12-05-inno-setup-style-installer-staging-and-the-offer.kql",
+  "title": "Inno Setup-style installer staging and the offer callbacks (Defender XDR)",
+  "date": "2026-12-05",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "Threat Research: Fake-download campaign: trojanized Inno Setup-style installers install WorldProxyPool proxyware, BOINC/CharityEngine and adware in one session",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/11/03/fake-download-campaign-uses-trojanized-installers-deliver-monetization-payloads/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "fake-download-inno-offerloader-proxyware-2026-11"
+ },
+ {
+  "file": "incidents/2026-12-05-dropper-agent-and-jsp-webshell-files-defender-xdr.kql",
+  "title": "Dropper, agent and JSP webshell files (Defender XDR)",
+  "date": "2026-12-05",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents"
+  ],
+  "purpose": "Threat Research: Zimbra SNMP command injection (CVE-2026-73570): one crafted SMTP request gives a shell on internet-facing mail servers",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/09/30/unauthenticated-command-injection-on-internet-facing-mail-servers-tracking-cve-2026-73570/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "zimbra-snmp-cve-2026-73570-2026-09"
+ },
+ {
+  "file": "incidents/2026-12-05-device-code-sign-in-followed-by-a-device.kql",
+  "title": "Device code sign-in followed by a Device Registration Service sign-in for the same user (Microsoft Sentinel)",
+  "date": "2026-12-05",
+  "product": "Entra",
+  "tables": [
+   "AADNonInteractiveUserSignInLogs",
+   "SigninLogs"
+  ],
+  "purpose": "Threat Research: Device-code phishing plants rogue Entra ID devices in 305 organizations to keep access through a Primary Refresh Token",
+  "source": "https://www.bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-device-code-phishing-campaign-plants-rog-2026-12-03"
+ },
+ {
+  "file": "incidents/2026-12-05-connections-to-the-published-infrastructure-and-to-ntfy.kql",
+  "title": "Connections to the published infrastructure and to ntfy.sh from servers (Defender XDR)",
+  "date": "2026-12-05",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "Threat Research: AI-assisted intrusions on Linux servers: a CyberStrikeAI console (later a modified ARTEX build) drives PHP web shells, credential theft and AD CS relay",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-threat-actors-use-ai-assisted-framework-2026-12-01"
+ },
+ {
+  "file": "incidents/2026-12-05-connections-to-the-published-c2-and-staging-servers.kql",
+  "title": "Connections to the published C2 and staging servers (Defender XDR)",
+  "date": "2026-12-05",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "Threat Research: Zimbra SNMP command injection (CVE-2026-73570): one crafted SMTP request gives a shell on internet-facing mail servers",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/09/30/unauthenticated-command-injection-on-internet-facing-mail-servers-tracking-cve-2026-73570/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "zimbra-snmp-cve-2026-73570-2026-09"
+ },
+ {
+  "file": "incidents/2026-12-05-connections-to-the-campaign-s-servers-and-domains.kql",
+  "title": "Connections to the campaign's servers and domains (Defender XDR)",
+  "date": "2026-12-05",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "Threat Research: SoftwareOK supply chain: tampered Q-Dir and DesktopOK installers plant a Python RAT and a native backdoor",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-unpacking-the-softwareok-attack-chain-a-2026-12-03"
+ },
+ {
+  "file": "2026-12-05-power-bi-tenant-setting-changes-and-who-made-them.kql",
+  "title": "Power BI tenant setting changes (UpdatedAdminFeatureSwitch) in the last 60 days, with the setting, its new state and who changed it",
+  "date": "2026-12-05",
+  "product": "Power Platform",
+  "tables": [
+   "CloudAppEvents"
+  ],
+  "purpose": "CloudAppEvents rows for the Power BI application with ActionType UpdatedAdminFeatureSwitch (the activity Microsoft's Power BI tenant administration guidance names for a tenant setting change), with the setting name and switch state read from RawEventData. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-05-graph-calls-to-clipchamp-activity-reports-by-app.kql",
+  "title": "Microsoft Graph calls to the Clipchamp activity report endpoints, per application, service principal and user",
+  "date": "2026-12-05",
+  "product": "Graph",
+  "tables": [
+   "MicrosoftGraphActivityLogs"
+  ],
+  "purpose": "MicrosoftGraphActivityLogs rows whose RequestUri contains getclipchampactivity, summarised by AppId, ServicePrincipalId, UserId, IPAddress and ResponseStatusCode. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-05-admin-triggered-post-delivery-remediation-by-action-and-approver.kql",
+  "title": "Admin-triggered post-delivery email remediation in the last 30 days, by action, result, approver and where the message ended up",
+  "date": "2026-12-05",
+  "product": "Defender XDR",
+  "tables": [
+   "EmailPostDeliveryEvents"
+  ],
+  "purpose": "EmailPostDeliveryEvents rows with ActionType 'Manual remediation' (Threat Explorer actions and approved AIR actions), summarised by Action, ActionTrigger, ActionResult, ApproverUpn and DeliveryLocation, with a flag for messages placed in Quarantine. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-emailpostdeliveryevents-table",
+  "kind": "brief"
+ },
+ {
   "file": "community/2026-12-04-entra-id-agent-identity-blueprint-created-by-user.kql",
   "title": "Entra ID agent identity blueprint created by user",
   "date": "2026-12-04",
@@ -102,7 +355,10 @@
   ],
   "purpose": "AuditLogs rows with OperationName 'Consent to application', the admin-consent flag read from the ConsentContext.IsAdminConsent modified property, the target service principal and the granted scopes from the ConsentAction.Permissions property, summarised per application. Not run against a tenant in t",
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-05"
+  ]
  },
  {
   "file": "2026-12-04-reads-of-the-dataverse-plug-in-trace-log.kql",
@@ -114,7 +370,10 @@
   ],
   "purpose": "CloudAppEvents rows from Microsoft Dynamics 365 / Dataverse whose raw event names the plugintracelog entity, counted per account and organisation. Needs Dataverse auditing with activity logging to Microsoft Purview, which feeds CloudAppEvents; the entity filter is a text match on RawEventData (field",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-05"
+  ]
  },
  {
   "file": "2026-12-04-credentials-added-to-applications-and-service-principals-in.kql",
@@ -126,7 +385,10 @@
   ],
   "purpose": "AuditLogs rows for 'Add service principal credentials' and 'Update application – Certificates and secrets management', with the actor (user or app), the target application and the result. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-05"
+  ]
  },
  {
   "file": "incidents/2026-12-03-tools-dropped-through-screenconnect-runfile.kql",
@@ -516,7 +778,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicenetworkevents-table",
   "kind": "brief",
   "reused": [
-   "2026-12-04"
+   "2026-12-04",
+   "2026-12-05"
   ]
  },
  {
@@ -531,7 +794,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table",
   "kind": "brief",
   "reused": [
-   "2026-12-04"
+   "2026-12-04",
+   "2026-12-05"
   ]
  },
  {
@@ -546,7 +810,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table",
   "kind": "brief",
   "reused": [
-   "2026-12-04"
+   "2026-12-04",
+   "2026-12-05"
   ]
  },
  {
@@ -785,7 +1050,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-03",
-   "2026-12-04"
+   "2026-12-04",
+   "2026-12-05"
   ]
  },
  {
@@ -801,7 +1067,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-03",
-   "2026-12-04"
+   "2026-12-04",
+   "2026-12-05"
   ]
  },
  {
@@ -817,7 +1084,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-03",
-   "2026-12-04"
+   "2026-12-04",
+   "2026-12-05"
   ]
  },
  {
@@ -1160,7 +1428,8 @@
   "reused": [
    "2026-12-02",
    "2026-12-03",
-   "2026-12-04"
+   "2026-12-04",
+   "2026-12-05"
   ]
  },
  {
@@ -1177,7 +1446,8 @@
   "reused": [
    "2026-12-02",
    "2026-12-03",
-   "2026-12-04"
+   "2026-12-04",
+   "2026-12-05"
   ]
  },
  {
@@ -1194,7 +1464,8 @@
   "reused": [
    "2026-12-02",
    "2026-12-03",
-   "2026-12-04"
+   "2026-12-04",
+   "2026-12-05"
   ]
  },
  {
@@ -40321,41 +40592,5 @@
   "author": "KQL Query (Bert-Jan Pals)",
   "link": "https://kqlquery.com/posts/clickfix-gift-that-keeps-on-giving/",
   "incident": "auto-clickfix-the-gift-that-keeps-on-giving-2026-06-30"
- },
- {
-  "file": "2026-12-05-admin-triggered-post-delivery-remediation-by-action-and-approver.kql",
-  "title": "Admin-triggered post-delivery email remediation in the last 30 days, by action, result, approver and where the message ended up",
-  "date": "2026-12-05",
-  "product": "Defender XDR",
-  "tables": [
-   "EmailPostDeliveryEvents"
-  ],
-  "purpose": "EmailPostDeliveryEvents rows with ActionType 'Manual remediation' (Threat Explorer actions and approved AIR actions), summarised by Action, ActionTrigger, ActionResult, ApproverUpn and DeliveryLocation, with a flag for messages placed in Quarantine. Not run against a tenant in this pass.",
-  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-emailpostdeliveryevents-table",
-  "kind": "brief"
- },
- {
-  "file": "2026-12-05-graph-calls-to-clipchamp-activity-reports-by-app.kql",
-  "title": "Microsoft Graph calls to the Clipchamp activity report endpoints, per application, service principal and user",
-  "date": "2026-12-05",
-  "product": "Graph",
-  "tables": [
-   "MicrosoftGraphActivityLogs"
-  ],
-  "purpose": "MicrosoftGraphActivityLogs rows whose RequestUri contains getclipchampactivity, summarised by AppId, ServicePrincipalId, UserId, IPAddress and ResponseStatusCode. Not run against a tenant in this pass.",
-  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs",
-  "kind": "brief"
- },
- {
-  "file": "2026-12-05-power-bi-tenant-setting-changes-and-who-made-them.kql",
-  "title": "Power BI tenant setting changes (UpdatedAdminFeatureSwitch) in the last 60 days, with the setting, its new state and who changed it",
-  "date": "2026-12-05",
-  "product": "Power Platform",
-  "tables": [
-   "CloudAppEvents"
-  ],
-  "purpose": "CloudAppEvents rows for the Power BI application with ActionType UpdatedAdminFeatureSwitch (the activity Microsoft's Power BI tenant administration guidance names for a tenant setting change), with the setting name and switch state read from RawEventData. Not run against a tenant in this pass.",
-  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table",
-  "kind": "brief"
  }
 ]

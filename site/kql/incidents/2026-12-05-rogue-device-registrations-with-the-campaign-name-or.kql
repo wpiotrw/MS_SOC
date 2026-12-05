@@ -1,0 +1,20 @@
+// title: Rogue device registrations with the campaign name or the ROADtools build (Microsoft Sentinel)
+// date: 2026-12-05
+// product: Entra
+// tables: AuditLogs
+// purpose: Threat Research: Device-code phishing plants rogue Entra ID devices in 305 organizations to keep access through a Primary Refresh Token
+// source: https://www.bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants/
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Device-code phishing rogue Entra devices (Huntress, Dec 2026) - registrations with MH-<16 hex> names or OS build 10.0.19041.928
+// Microsoft Sentinel; diagnostic category AuditLogs
+AuditLogs
+| where TimeGenerated > ago(45d)
+| where OperationName in ("Add device", "Register device", "Add registered owner to device", "Add registered users to device", "Update device")
+| mv-expand Target = TargetResources
+| extend DeviceName = tostring(Target.displayName), Props = tostring(Target.modifiedProperties)
+| where DeviceName matches regex @"^MH-[0-9A-F]{16}$" or Props has "10.0.19041.928"
+| extend Actor = coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName)), ActorIP = tostring(InitiatedBy.user.ipAddress)
+| project TimeGenerated, OperationName, Result, DeviceName, DeviceObjectId = tostring(Target.id), Actor, ActorIP, LoggedByService
+| order by TimeGenerated desc

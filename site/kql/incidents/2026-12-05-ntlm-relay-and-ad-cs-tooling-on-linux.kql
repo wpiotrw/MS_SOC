@@ -1,0 +1,15 @@
+// title: NTLM relay and AD CS tooling on Linux, and the web shell hash (Defender XDR)
+// date: 2026-12-05
+// product: Defender for Endpoint
+// tables: DeviceFileEvents, DeviceProcessEvents
+// purpose: Threat Research: AI-assisted intrusions on Linux servers: a CyberStrikeAI console (later a modified ARTEX build) drives PHP web shells, credential theft and AD CS relay
+// source: https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// CyberStrikeAI / Hounded Linux intrusions - printerbug / ntlmrelayx / certipy / petitpotam and the published PHP web shell
+// Defender XDR advanced hunting; Microsoft Defender for Endpoint on Linux (DeviceProcessEvents, DeviceFileEvents)
+union isfuzzy=true
+  (DeviceProcessEvents | where Timestamp > ago(30d) | where ProcessCommandLine has_any ("ntlmrelayx", "printerbug", "petitpotam", "certipy", "certfnsh.asp") | project Timestamp, DeviceName, Source = "process", Detail = ProcessCommandLine, AccountName),
+  (DeviceFileEvents | where Timestamp > ago(30d) | where SHA256 == "9c70b61a4c0da2dd6d8c998a52c7b60c9d4005e2e36e658e94af9f18fb4f13f1" | project Timestamp, DeviceName, Source = "webshell", Detail = FolderPath, AccountName = InitiatingProcessAccountName)
+| order by Timestamp desc
