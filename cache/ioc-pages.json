@@ -1,7 +1,143 @@
 {
 "https://anderskristiansen.com/post/2026/apim-legacy-access/": {
-"iocs": [],
-"read": "2026-11-24"
+"iocs": [
+[
+"ip",
+"113.120.71.142",
+"In the text: Indicators of Compromise (IOCs) Used almost exclusively for service principal sign-ins with stolen secrets (November 8 to 21): 113.120.71[.]142 , 113.120.72[.]185 , 113.120.73[.]59"
+],
+[
+"ip",
+"113.120.72.185",
+"In the text: Indicators of Compromise (IOCs) Used almost exclusively for service principal sign-ins with stolen secrets (November 8 to 21): 113.120.71[.]142 , 113.120.72[.]185 , 113.120.73[.]59"
+],
+[
+"ip",
+"113.120.73.59",
+"In the text: Indicators of Compromise (IOCs) Used almost exclusively for service principal sign-ins with stolen secrets (November 8 to 21): 113.120.71[.]142 , 113.120.72[.]185 , 113.120.73[.]59"
+],
+[
+"ip",
+"113.120.73.129",
+"In the text: Indicators of Compromise (IOCs) Used almost exclusively for service principal sign-ins with stolen secrets (November 8 to 21): 113.120.71[.]142 , 113.120.72[.]185 , 113.120.73[.]59"
+],
+[
+"ip",
+"113.120.73.179",
+"In the text: Indicators of Compromise (IOCs) Used almost exclusively for service principal sign-ins with stolen secrets (November 8 to 21): 113.120.71[.]142 , 113.120.72[.]185 , 113.120.73[.]59"
+],
+[
+"ip",
+"113.120.75.179",
+"In the text: Indicators of Compromise (IOCs) Used almost exclusively for service principal sign-ins with stolen secrets (November 8 to 21): 113.120.71[.]142 , 113.120.72[.]185 , 113.120.73[.]59"
+],
+[
+"ip",
+"113.120.83.43",
+"In the text: Indicators of Compromise (IOCs) Used almost exclusively for service principal sign-ins with stolen secrets (November 8 to 21): 113.120.71[.]142 , 113.120.72[.]185 , 113.120.73[.]59"
+],
+[
+"ip",
+"113.120.83.169",
+"In the text: Indicators of Compromise (IOCs) Used almost exclusively for service principal sign-ins with stolen secrets (November 8 to 21): 113.120.71[.]142 , 113.120.72[.]185 , 113.120.73[.]59"
+],
+[
+"ip",
+"113.120.114.162",
+"In the text: Indicators of Compromise (IOCs) Used almost exclusively for service principal sign-ins with stolen secrets (November 8 to 21): 113.120.71[.]142 , 113.120.72[.]185 , 113.120.73[.]59"
+],
+[
+"ip",
+"113.120.114.171",
+"In the text: Indicators of Compromise (IOCs) Used almost exclusively for service principal sign-ins with stolen secrets (November 8 to 21): 113.120.71[.]142 , 113.120.72[.]185 , 113.120.73[.]59"
+],
+[
+"ip",
+"113.120.114.186",
+"In the text: Indicators of Compromise (IOCs) Used almost exclusively for service principal sign-ins with stolen secrets (November 8 to 21): 113.120.71[.]142 , 113.120.72[.]185 , 113.120.73[.]59"
+],
+[
+"ip",
+"113.120.114.253",
+"In the text: Indicators of Compromise (IOCs) Used almost exclusively for service principal sign-ins with stolen secrets (November 8 to 21): 113.120.71[.]142 , 113.120.72[.]185 , 113.120.73[.]59"
+],
+[
+"ip",
+"113.120.115.19",
+"In the text: Indicators of Compromise (IOCs) Used almost exclusively for service principal sign-ins with stolen secrets (November 8 to 21): 113.120.71[.]142 , 113.120.72[.]185 , 113.120.73[.]59"
+],
+[
+"ip",
+"113.120.115.72",
+"In the text: Indicators of Compromise (IOCs) Used almost exclusively for service principal sign-ins with stolen secrets (November 8 to 21): 113.120.71[.]142 , 113.120.72[.]185 , 113.120.73[.]59"
+],
+[
+"ip",
+"113.124.8.141",
+"In the text: Indicators of Compromise (IOCs) Used almost exclusively for service principal sign-ins with stolen secrets (November 8 to 21): 113.120.71[.]142 , 113.120.72[.]185 , 113.120.73[.]59"
+],
+[
+"ip",
+"113.124.9.66",
+"In the text: Indicators of Compromise (IOCs) Used almost exclusively for service principal sign-ins with stolen secrets (November 8 to 21): 113.120.71[.]142 , 113.120.72[.]185 , 113.120.73[.]59"
+],
+[
+"ip",
+"113.124.9.154",
+"In the text: Indicators of Compromise (IOCs) Used almost exclusively for service principal sign-ins with stolen secrets (November 8 to 21): 113.120.71[.]142 , 113.120.72[.]185 , 113.120.73[.]59"
+],
+[
+"ip",
+"113.124.9.246",
+"In the text: Indicators of Compromise (IOCs) Used almost exclusively for service principal sign-ins with stolen secrets (November 8 to 21): 113.120.71[.]142 , 113.120.72[.]185 , 113.120.73[.]59"
+],
+[
+"ip",
+"123.168.77.28",
+"In the text: Indicators of Compromise (IOCs) Used almost exclusively for service principal sign-ins with stolen secrets (November 8 to 21): 113.120.71[.]142 , 113.120.72[.]185 , 113.120.73[.]59"
+],
+[
+"ip",
+"222.173.70.66",
+"In the text: Indicators of Compromise (IOCs) Used almost exclusively for service principal sign-ins with stolen secrets (November 8 to 21): 113.120.71[.]142 , 113.120.72[.]185 , 113.120.73[.]59"
+],
+[
+"ip",
+"113.120.0.0",
+"In the text: Indicators of Compromise (IOCs) Used almost exclusively for service principal sign-ins with stolen secrets (November 8 to 21): 113.120.71[.]142 , 113.120.72[.]185 , 113.120.73[.]59"
+],
+[
+"ip",
+"113.124.0.0",
+"In the text: Indicators of Compromise (IOCs) Used almost exclusively for service principal sign-ins with stolen secrets (November 8 to 21): 113.120.71[.]142 , 113.120.72[.]185 , 113.120.73[.]59"
+],
+[
+"ip",
+"123.168.0.0",
+"In the text: Indicators of Compromise (IOCs) Used almost exclusively for service principal sign-ins with stolen secrets (November 8 to 21): 113.120.71[.]142 , 113.120.72[.]185 , 113.120.73[.]59"
+],
+[
+"ip",
+"120.221.0.0",
+"In the text: Indicators of Compromise (IOCs) Used almost exclusively for service principal sign-ins with stolen secrets (November 8 to 21): 113.120.71[.]142 , 113.120.72[.]185 , 113.120.73[.]59"
+],
+[
+"ip",
+"222.173.70.0",
+"In the text: Indicators of Compromise (IOCs) Used almost exclusively for service principal sign-ins with stolen secrets (November 8 to 21): 113.120.71[.]142 , 113.120.72[.]185 , 113.120.73[.]59"
+],
+[
+"ip",
+"23.162.24.134",
+"In the text: Indicators of Compromise (IOCs) Used almost exclusively for service principal sign-ins with stolen secrets (November 8 to 21): 113.120.71[.]142 , 113.120.72[.]185 , 113.120.73[.]59"
+],
+[
+"ip",
+"23.162.24.135",
+"In the text: Indicators of Compromise (IOCs) Used almost exclusively for service principal sign-ins with stolen secrets (November 8 to 21): 113.120.71[.]142 , 113.120.72[.]185 , 113.120.73[.]59"
+]
+],
+"read": "2026-12-05"
 },
 "https://cloud.google.com/blog/topics/threat-intelligence/recovering-active-adfs-signing-keys-machine-dpapi/": {
 "iocs": [],
@@ -19,11 +155,11 @@
 "In the text: As of October 19, Huntress has identified nearly 1,000 Entra tenants with sign-in activity from the IP address associated with the unauthorized activity ( 144.172.64[.]128 ), with "
 ]
 ],
-"read": "2026-11-25"
+"read": "2026-12-05"
 },
 "https://specterops.io/blog/2026/11/06/app-registrations-vs-service-principals/": {
 "iocs": [],
-"read": "2026-11-24"
+"read": "2026-12-05"
 },
 "https://thehackernews.com/2026/10/attackers-use-microsoft-teams-it.html": {
 "iocs": [
@@ -78,7 +214,7 @@
 "In the text: None of these replace reviewing credentials, but they make a planted secret harder to use or easier to spot.\" Update ConnectWise has shared two new IP addresses linked to the activ"
 ]
 ],
-"read": "2026-11-25"
+"read": "2026-12-05"
 },
 "https://thehackernews.com/2026/10/hackers-use-compromised-connectwise.html": {
 "iocs": [
@@ -88,7 +224,7 @@
 "In the text: The incident impacts every organization that has the app installed, and the credential works against every tenant the app is consented in. \"The app's credential is in hostile hands"
 ]
 ],
-"read": "2026-11-25"
+"read": "2026-12-05"
 },
 "https://thehackernews.com/2026/10/microsoft-365-token-replay-attacks.html": {
 "iocs": [
@@ -113,11 +249,15 @@
 "In the text: As of writing, the two platforms are operational, with the former now rebranded as exy[.]sh . \"StarkRDP has always been operating by the law and is not involved in any of these all"
 ]
 ],
-"read": "2026-11-27"
+"read": "2026-12-05"
 },
 "https://thehackernews.com/2026/11/microsoft-fixes-azure-api-management.html": {
 "iocs": [],
-"read": "2026-11-24"
+"read": "2026-12-05"
+},
+"https://www.bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants/": {
+"iocs": [],
+"read": "2026-12-05"
 },
 "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-365-tenants-via-connectwise-supply-chain-attack/": {
 "iocs": [
@@ -127,19 +267,19 @@
 "In the text: Based on reports from Microsoft, Huntress, and administrators, the malicious activity started at least on October 15 from a single IP address: 144.172.64[.]128 ."
 ]
 ],
-"read": "2026-11-25"
+"read": "2026-12-05"
 },
 "https://www.bleepingcomputer.com/news/security/inside-modern-phishing-kits-built-to-steal-microsoft-365-sessions/": {
 "iocs": [],
-"read": "2026-11-25"
+"read": "2026-12-05"
 },
 "https://www.bleepingcomputer.com/news/security/microsoft-azure-flaw-exploited-to-steal-customers-api-credentials/": {
 "iocs": [],
-"read": "2026-11-24"
+"read": "2026-12-05"
 },
 "https://www.bleepingcomputer.com/news/security/microsoft-entra-connect-health-flaw-exploited-to-steal-tenant-data/": {
 "iocs": [],
-"read": "2026-11-24"
+"read": "2026-12-05"
 },
 "https://www.huntress.com/blog/conditional-access-misconfigurations": {
 "iocs": [],
@@ -163,11 +303,11 @@
 "In the text: Finally, when the backend reports success, the page closes the Microsoft popup, showing the victim a &quot;Verification complete&quot; note and redirecting the top window to hxxps["
 ]
 ],
-"read": "2026-11-24"
+"read": "2026-12-05"
 },
 "https://www.huntress.com/blog/huntress-response-for-microsoft-defender-incidents-across-endpoints-and-microsoft-365": {
 "iocs": [],
-"read": "2026-11-24"
+"read": "2026-12-05"
 },
 "https://www.huntress.com/blog/inside-knight-office-m365-aitm-attack": {
 "iocs": [
@@ -411,7 +551,7 @@
 "IOC table: Broad failed login spray, ongoing, many organizations"
 ]
 ],
-"read": "2026-11-25"
+"read": "2026-12-05"
 },
 "https://www.ic3.gov/CSA/2026/260723.pdf": {
 "iocs": [],
@@ -1858,11 +1998,11 @@
 },
 "https://www.ic3.gov/CSA/2026/261113.pdf": {
 "iocs": [],
-"read": "2026-11-25"
+"read": "2026-12-05"
 },
 "https://www.ic3.gov/CSA/2026/261116.pdf": {
 "iocs": [],
-"read": "2026-11-25"
+"read": "2026-12-05"
 },
 "https://www.ic3.gov/PSA/2026/PSA260901": {
 "iocs": [],
@@ -1958,7 +2098,7 @@
 },
 "https://www.microsoft.com/en-us/security/blog/2026/09/22/unmasking-eviltokens-getting-to-the-root-of-device-code-phishing/": {
 "iocs": [],
-"read": "2026-11-25"
+"read": "2026-12-05"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/09/24/beyond-ransomware-tracking-storm-2570-consistent-tradecraft-across-deployments/": {
 "iocs": [],
@@ -2281,7 +2421,7 @@
 "IOC table: These IPs were seen accessing the Graph API via the compromised apps. However, since they are VPN IPs, it is transient and relevant for investigation on October"
 ]
 ],
-"read": "2026-11-25"
+"read": "2026-12-05"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/10/23/inside-the-litellm-1-107-0-supply-chain-compromise-credential-theft-through-python-startup-hooks/": {
 "iocs": [
@@ -2430,7 +2570,7 @@
 "IOC table: ARTEX server \u00b7 2026-10-28 \u00b7 Active as of 2026-11-06"
 ]
 ],
-"read": "2026-11-25"
+"read": "2026-12-05"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/11/11/global-socket-how-threat-actors-weaponizing-gsocket-stealthy-c2/": {
 "iocs": [
@@ -2575,10 +2715,95 @@
 "IOC table: 162[.]120[.]17[.]69:8080 \u00b7 IP and port"
 ]
 ],
-"read": "2026-11-25"
+"read": "2026-12-05"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/": {
 "iocs": [],
-"read": "2026-11-27"
+"read": "2026-12-05"
+},
+"https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/": {
+"iocs": [
+[
+"ip",
+"2.26.80.51",
+"IOC table: Incident console contact; Microsoft identifies active CyberStrikeAI infrastructure."
+],
+[
+"domain",
+"internet-money.xyz",
+"IOC table: Domain associated with the console IP by Microsoft."
+],
+[
+"ip",
+"78.47.123.137",
+"IOC table: Executable-download requests, connectivity tests, and configured relay destination."
+],
+[
+"domain",
+"ntfy.sh",
+"In the text: DeviceProcessEvents | where InitiatingProcessFileName startswith \"php\" or InitiatingProcessFileName in~ (\"java\", \"node\", \"sh\", \"bash\") | where ProcessCommandLine has_any (\".env\", \""
+]
+],
+"read": "2026-12-05"
+},
+"https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/": {
+"iocs": [
+[
+"domain",
+"mail.c1a2.top",
+"IOC table: Other associated servers"
+],
+[
+"domain",
+"7zr.exe",
+"IOC table: Delivery URLs"
+],
+[
+"ip",
+"8.210.69.51",
+"IOC table: Python agent"
+],
+[
+"ip",
+"47.238.130.37",
+"IOC table: Command server"
+],
+[
+"ip",
+"8.210.203.136",
+"IOC table: Later-stage command server"
+],
+[
+"ip",
+"47.239.64.37",
+"IOC table: Later-stage command server"
+],
+[
+"ip",
+"8.210.20.147",
+"IOC table: Later-stage command server"
+],
+[
+"ip",
+"47.238.75.255",
+"IOC table: Other associated servers"
+],
+[
+"ip",
+"47.238.204.139",
+"IOC table: Other associated servers"
+],
+[
+"domain",
+"c1a2.top",
+"IOC table: Other associated servers"
+],
+[
+"domain",
+"cloudfronts.top",
+"IOC table: Other associated servers"
+]
+],
+"read": "2026-12-05"
 }
 }
