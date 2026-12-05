@@ -866,7 +866,7 @@
     "Vulnerabilities"
    ],
    "status": "active",
-   "updated": "2026-10-26",
+   "updated": "2026-12-05",
    "by": "morning routine",
    "summary": "Microsoft Threat Intelligence describes exploitation of CVE-2026-73570 in Zimbra Collaboration Suite servers that have the optional zimbra-snmp package installed and SNMP notifications enabled. A crafted SMTP request reaches SNMP notification processing, and when health monitoring fires, the swatchdog component passes the attacker's value into a snmptrap shell call, so commands run as the zimbra service account. Attackers deployed JSP webshells on every mailbox node, escalated to root through a writable log directory and a PAM hook, persisted with a fake zimlog.service unit, and pulled zimbraPreAuthKey, zimbraAuthTokenKey and two-factor secrets from LDAP. On one server mailbox backups were archived and AzCopy was run against an Azure Blob SAS URL; Microsoft does not confirm the transfer completed. Zimbra 10.1.20 (20 July 2026) fixes it.",
    "timeline": [
@@ -977,6 +977,20 @@
      "text": "Microsoft Threat Intelligence - CVE-2026-73570",
      "url": "https://www.microsoft.com/en-us/security/blog/2026/09/30/unauthenticated-command-injection-on-internet-facing-mail-servers-tracking-cve-2026-73570/",
      "date": "2026-09-30"
+    }
+   ],
+   "kql": [
+    {
+     "title": "Zimbra service account spawning shells, sudo or PAM changes (Defender XDR)",
+     "query": "// Zimbra SNMP command injection CVE-2026-73570 - commands run as zimbra, root escalation through the PAM hook and sudoers\n// Defender XDR advanced hunting; Microsoft Defender for Endpoint on Linux (DeviceProcessEvents)\nDeviceProcessEvents\n| where Timestamp > ago(60d)\n| where InitiatingProcessAccountName == \"zimbra\" or AccountName == \"zimbra\"\n| where FileName in~ (\"sh\", \"bash\", \"curl\", \"wget\", \"nslookup\", \"ping\", \"id\", \"sudo\", \"rsync\", \"azcopy\", \"ln\") or ProcessCommandLine has_any (\"snmptrap\", \"pam.d\", \"sudoers\", \"zimlog.service\", \"zmlocalconfig -s\", \"zimbraPreAuthKey\", \"zimbraAuthTokenKey\", \"final.tar.gz\", \"blob.core.windows.net\")\n| project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, FileName, ProcessCommandLine\n| order by Timestamp desc"
+    },
+    {
+     "title": "Connections to the published C2 and staging servers (Defender XDR)",
+     "query": "// Zimbra SNMP command injection CVE-2026-73570 - outbound connections to the dropper, miner, reverse-shell and C2 infrastructure\n// Defender XDR advanced hunting; Microsoft Defender for Endpoint (DeviceNetworkEvents)\nDeviceNetworkEvents\n| where Timestamp > ago(60d)\n| where RemoteIP in (\"117.107.25.243\", \"192.255.193.111\", \"45.32.30.235\", \"193.42.40.135\", \"3.209.137.175\") or RemoteUrl has_any (\"transzimbra.linkpc.net\", \"psk1zim.abrdns.com\", \"wslogzimbra.linkpc.net\")\n| summarize Connections = count(), Ports = make_set(RemotePort, 10), Processes = make_set(InitiatingProcessCommandLine, 10), First = min(Timestamp), Last = max(Timestamp) by DeviceName, RemoteIP, RemoteUrl\n| order by Last desc"
+    },
+    {
+     "title": "Dropper, agent and JSP webshell files (Defender XDR)",
+     "query": "// Zimbra SNMP command injection CVE-2026-73570 - published hashes and new JSP files in Jetty / mailboxd paths\n// Defender XDR advanced hunting; Microsoft Defender for Endpoint on Linux (DeviceFileEvents)\nlet hashes = dynamic([\"dee5af1c0f76b45d28bafd6e60c07bb8e391d98addf81ef8f13d073acdb3c48a\", \"6ab7de2509038edf580aef6229c1c3db17f4da8f2d7d940818faf617d1938244\", \"bf28f38122bf20d5fac969cc414daa6a890cdea872d389ca93d2092b6b7773cf\", \"b594a42b8f1c6f090327bb9a3361c2d3515537fb7ac8da6b9061b9a3f330e159\"]);\nDeviceFileEvents\n| where Timestamp > ago(60d)\n| where SHA256 in (hashes) or (FolderPath startswith \"/opt/zimbra/\" and FileName endswith \".jsp\" and ActionType in (\"FileCreated\", \"FileModified\"))\n| project Timestamp, DeviceName, ActionType, FolderPath, FileName, SHA256, InitiatingProcessAccountName, InitiatingProcessCommandLine\n| order by Timestamp desc"
     }
    ]
   },
@@ -1902,7 +1916,7 @@
     "Vulnerabilities"
    ],
    "status": "active",
-   "updated": "2026-11-04",
+   "updated": "2026-12-05",
    "by": "morning routine",
    "summary": "Microsoft Threat Intelligence describes an evolving fake-download campaign whose lures are cracked commercial software, free games, activators and unofficial utilities. The download is a trojanized Inno Setup-style installer that stages executables under %TEMP%\\is-*.tmp\\ and calls rotating infrastructure with a d=inno and r=offer_execution pattern, installing several monetized 'offers' in one session. The payloads monetize the device through WorldProxyPool proxyware (SYSTEM-level scheduled tasks), CharityEngine and BOINC distributed computing, and AW Manager or Windows Manager adware-style utilities. Microsoft names no actor and does not state whether the campaign is still running; it describes the infrastructure as rotating frequently.",
    "timeline": [
@@ -1982,7 +1996,21 @@
      "date": "2026-11-03"
     }
    ],
-   "kqlSearched": "2026-11-04"
+   "kqlSearched": "2026-11-04",
+   "kql": [
+    {
+     "title": "Inno Setup-style installer staging and the offer callbacks (Defender XDR)",
+     "query": "// Fake-download campaign (Microsoft, Nov 2026) - executables started from %TEMP%\\is-*.tmp and the d=inno offer callbacks\n// Defender XDR advanced hunting; Microsoft Defender for Endpoint (DeviceProcessEvents, DeviceNetworkEvents)\nunion isfuzzy=true\n  (DeviceProcessEvents | where Timestamp > ago(30d) | where FolderPath matches regex @\"(?i)\\\\Temp\\\\is-[^\\\\]+\\.tmp\\\\\" | where FileName matches regex @\"(?i)^(eld.*|set_.*|FirstFast\\[1\\]|SecondRunner\\[1\\])\\.exe$\" | project Timestamp, DeviceName, Source = \"process\", Detail = strcat(FolderPath, \" \", ProcessCommandLine), AccountName),\n  (DeviceNetworkEvents | where Timestamp > ago(30d) | where RemoteUrl has_any (\"beliefdesk.xyz\", \"companyharbor.xyz\", \"signalpane.cfd\", \"inkact.xyz\", \"wishgrove.cfd\") | project Timestamp, DeviceName, Source = \"network\", Detail = RemoteUrl, AccountName = InitiatingProcessAccountName)\n| order by Timestamp desc"
+    },
+    {
+     "title": "WorldProxyPool proxyware and its SYSTEM scheduled tasks (Defender XDR)",
+     "query": "// Fake-download campaign - WorldProxyPool sdk-agent.exe and the WorldProxyPoolAgent / Watchdog / Updater tasks\n// Defender XDR advanced hunting; Microsoft Defender for Endpoint (DeviceProcessEvents, DeviceEvents)\nunion isfuzzy=true\n  (DeviceProcessEvents | where Timestamp > ago(30d) | where FolderPath has @\"\\WorldProxyPool\\\" or ProcessCommandLine has \"WorldProxyPool\" | project Timestamp, DeviceName, Source = \"process\", Detail = ProcessCommandLine),\n  (DeviceEvents | where Timestamp > ago(30d) | where ActionType in (\"ScheduledTaskCreated\", \"ScheduledTaskUpdated\") | where AdditionalFields has \"WorldProxyPool\" | project Timestamp, DeviceName, Source = ActionType, Detail = tostring(AdditionalFields))\n| summarize Events = count(), Details = make_set(Detail, 10), First = min(Timestamp), Last = max(Timestamp) by DeviceName, Source\n| order by Last desc"
+    },
+    {
+     "title": "Known payload hashes (Defender XDR)",
+     "query": "// Fake-download campaign - payload SHA-256 values published by Microsoft\n// Defender XDR advanced hunting; Microsoft Defender for Endpoint (DeviceFileEvents)\nlet hashes = dynamic([\"006510ce1da2b7410376f0788c19e55616eb4bcc30072d25b7d0871dc32aa11c\", \"21306fc5716f95e252388f920314b42f1c8bcc7df67cb4d39da30217b96f4044\", \"72750d32b440e9f2b6d05ff3d218a561a75d3d75fb976b461fa59897674a7f70\", \"ab2c2dd37fdcfe1e7620a57f98c80bd063258bea145adc0cc6a0f8b1e24c6a8f\", \"452a210bba4c8d08f7cb7733a816d7220a7fa570a469aea0a997cfc8b594b6a0\", \"523fb81fae0c7beba7b5171243cc0dee7a4d04ae0483be9172eef2394a5a2152\", \"55cd3d36fdcc58016a64398357b2c9724a060da9f0d09266e537a61ec9552e4f\"]);\nDeviceFileEvents\n| where Timestamp > ago(30d)\n| where SHA256 in (hashes)\n| project Timestamp, DeviceName, FileName, FolderPath, SHA256, InitiatingProcessFileName, InitiatingProcessAccountName\n| order by Timestamp desc"
+    }
+   ]
   },
   {
    "id": "artex-agentic-secret-abuse-2026-11",
@@ -3366,6 +3394,375 @@
      "text": "Crafty Microsoft Teams Booking Flow Disguises Device Code Phishing (Huntress)",
      "url": "https://www.huntress.com/blog/crafty-microsoft-teams-booking-flow-disguises-device-code-phishing",
      "date": "2026-11-12"
+    }
+   ]
+  },
+  {
+   "id": "auto-device-code-phishing-campaign-plants-rog-2026-12-03",
+   "title": "Device-code phishing plants rogue Entra ID devices in 305 organizations to keep access through a Primary Refresh Token",
+   "match": [
+    "rogue devices",
+    "305 Entra tenants"
+   ],
+   "areas": [
+    "Identity attacks",
+    "M365 workloads"
+   ],
+   "status": "active",
+   "updated": "2026-12-05",
+   "by": "morning routine",
+   "summary": "Huntress is tracking a device code phishing campaign that started in November 2026: victims enter an attacker-generated code on Microsoft's genuine sign-in page, which hands the attacker access and refresh tokens. The attacker uses those tokens to register a rogue device in the victim's Microsoft Entra ID and obtain a Primary Refresh Token (PRT), which gives single sign-on access and survives a password reset. Through November Huntress counted 468 rogue device registrations for 326 identities in 305 organizations; 276 devices at 168 organizations were registered in the first two weeks, mostly on workdays. The devices are named MH- followed by 16 uppercase hex characters (46 names, some reused across up to 24 unrelated organizations) and report Windows build 10.0.19041.928, the default build in the open-source ROADtools toolkit. Sign-ins to Entra ID and Microsoft Office were often followed by OneDrive, SharePoint or Exchange access; the apparent goal is data theft.",
+   "timeline": [
+    {
+     "date": "2026-11-01",
+     "text": "Campaign starts in November 2026 (the article gives the month only; the 1st is a placeholder).",
+     "src": "BleepingComputer (Huntress)"
+    },
+    {
+     "date": "2026-11-14",
+     "text": "By mid-November 276 rogue devices registered at 168 organizations (the article says 'first two weeks').",
+     "src": "BleepingComputer (Huntress)"
+    },
+    {
+     "date": "2026-12-03",
+     "text": "BleepingComputer reports Huntress's count: 468 registrations, 326 identities, 305 organizations.",
+     "src": "BleepingComputer"
+    }
+   ],
+   "rootCause": "Device code flow was allowed for ordinary users, so a sign-in started by the attacker could be completed by the victim on a legitimate Microsoft page; the resulting tokens were enough to register a device and mint a PRT, which a password reset does not invalidate.",
+   "attacker": [
+    "Device code phishing: the victim types an attacker-generated code on Microsoft's real device login page.",
+    "Uses the resulting tokens to register a rogue Windows device in Entra ID and obtain a Primary Refresh Token.",
+    "Device names MH-<16 uppercase hex>, reused across up to 24 unrelated organizations and active for up to 10 days.",
+    "OS build 10.0.19041.928, the ROADtools default, which Huntress suspects was abused.",
+    "Signs in to Entra ID and Microsoft Office, then OneDrive, SharePoint or Exchange for data theft."
+   ],
+   "iocs": [
+    "Device display name pattern ^MH-[0-9A-F]{16}$",
+    "Device OS version 10.0.19041.928 (ROADtools default build)"
+   ],
+   "remediation": [
+    {
+     "text": "Delete the rogue devices from Entra ID first: the PRT they hold survives a password reset.",
+     "from": "source",
+     "src": "BleepingComputer (Huntress)",
+     "phase": "eradicate"
+    },
+    {
+     "text": "Revoke the user's sessions and reset the credentials after the devices are removed.",
+     "from": "source",
+     "src": "BleepingComputer (Huntress)",
+     "phase": "contain"
+    },
+    {
+     "text": "Block device code authentication with a Conditional Access authentication-flows policy wherever it is not needed.",
+     "from": "source",
+     "src": "BleepingComputer (Huntress)",
+     "phase": "harden"
+    },
+    {
+     "text": "Tell users to enter a device code only when they started the sign-in themselves or a trusted party asked them to.",
+     "from": "source",
+     "src": "BleepingComputer (Huntress)",
+     "phase": "harden"
+    },
+    {
+     "text": "Require MFA to register or join devices and alert on device registrations completed without MFA.",
+     "from": "source",
+     "src": "Microsoft Learn - Entra security operations for devices",
+     "phase": "detect"
+    },
+    {
+     "text": "Run the AuditLogs query below over at least 45 days; for every MH- device or 10.0.19041.928 registration, delete the device (Remove-MgDevice), revoke the owner's sessions (Revoke-MgUserSignInSession) and review the user's OneDrive, SharePoint and Exchange access since the registration.",
+     "from": "ours",
+     "phase": "investigate"
+    },
+    {
+     "text": "Create a Sentinel analytics rule from the device registration query that fires on any new device whose name matches MH-<16 hex> or whose OS version is 10.0.19041.928.",
+     "from": "ours",
+     "phase": "detect"
+    }
+   ],
+   "kql": [
+    {
+     "title": "Rogue device registrations with the campaign name or the ROADtools build (Microsoft Sentinel)",
+     "query": "// Device-code phishing rogue Entra devices (Huntress, Dec 2026) - registrations with MH-<16 hex> names or OS build 10.0.19041.928\n// Microsoft Sentinel; diagnostic category AuditLogs\nAuditLogs\n| where TimeGenerated > ago(45d)\n| where OperationName in (\"Add device\", \"Register device\", \"Add registered owner to device\", \"Add registered users to device\", \"Update device\")\n| mv-expand Target = TargetResources\n| extend DeviceName = tostring(Target.displayName), Props = tostring(Target.modifiedProperties)\n| where DeviceName matches regex @\"^MH-[0-9A-F]{16}$\" or Props has \"10.0.19041.928\"\n| extend Actor = coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName)), ActorIP = tostring(InitiatedBy.user.ipAddress)\n| project TimeGenerated, OperationName, Result, DeviceName, DeviceObjectId = tostring(Target.id), Actor, ActorIP, LoggedByService\n| order by TimeGenerated desc"
+    },
+    {
+     "title": "Device code sign-in followed by a Device Registration Service sign-in for the same user (Microsoft Sentinel)",
+     "query": "// Device-code phishing rogue Entra devices - device code sign-in then device registration within 1 hour\n// Microsoft Sentinel; diagnostic categories SignInLogs and NonInteractiveUserSignInLogs\nlet signins = union isfuzzy=true SigninLogs, AADNonInteractiveUserSignInLogs\n  | where TimeGenerated > ago(30d) and ResultType == \"0\";\nlet devcode = signins\n  | where AuthenticationProtocol =~ \"deviceCode\" or OriginalTransferMethod =~ \"deviceCodeFlow\"\n  | project UserPrincipalName, CodeTime = TimeGenerated, CodeIP = IPAddress, CodeApp = AppDisplayName, CodeUA = UserAgent;\nlet drs = signins\n  | where ResourceDisplayName == \"Device Registration Service\"\n  | project UserPrincipalName, RegTime = TimeGenerated, RegIP = IPAddress, RegUA = UserAgent;\ndevcode\n| join kind=inner drs on UserPrincipalName\n| where RegTime between (CodeTime .. CodeTime + 1h)\n| project UserPrincipalName, CodeTime, CodeIP, CodeApp, CodeUA, RegTime, RegIP, RegUA\n| order by CodeTime desc"
+    },
+    {
+     "title": "Sign-ins from devices named MH-<16 hex> (Microsoft Sentinel)",
+     "query": "// Device-code phishing rogue Entra devices - what the rogue devices signed in to\n// Microsoft Sentinel; diagnostic categories SignInLogs and NonInteractiveUserSignInLogs\nunion isfuzzy=true\n  (SigninLogs | extend Kind = \"interactive\"),\n  (AADNonInteractiveUserSignInLogs | extend Kind = \"non-interactive\")\n| where TimeGenerated > ago(30d)\n| extend Dev = parse_json(tostring(DeviceDetail))\n| extend DeviceName = tostring(Dev.displayName), DeviceId = tostring(Dev.deviceId)\n| where DeviceName matches regex @\"^MH-[0-9A-F]{16}$\"\n| summarize SignIns = count(), Apps = make_set(AppDisplayName, 20), Resources = make_set(ResourceDisplayName, 20), IPs = make_set(IPAddress, 20), First = min(TimeGenerated), Last = max(TimeGenerated) by UserPrincipalName, DeviceName, DeviceId, Kind\n| order by Last desc"
+    }
+   ],
+   "kqlSearched": "2026-12-05",
+   "microsoft": [
+    {
+     "what": "Microsoft has not published on this campaign; Learn describes how to monitor device registrations made without MFA.",
+     "title": "Microsoft Entra security operations for devices",
+     "link": "https://learn.microsoft.com/entra/architecture/security-operations-devices#device-registrations-and-joins-outside-policy",
+     "date": "2026-12-05"
+    }
+   ],
+   "links": [
+    {
+     "text": "Device-code phishing campaign plants rogue devices in 305 Entra tenants (BleepingComputer)",
+     "url": "https://www.bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants/",
+     "date": "2026-12-03"
+    },
+    {
+     "text": "Microsoft Entra security operations for devices - device registrations and joins outside policy (Microsoft Learn)",
+     "url": "https://learn.microsoft.com/entra/architecture/security-operations-devices#device-registrations-and-joins-outside-policy",
+     "date": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "id": "auto-unpacking-the-softwareok-attack-chain-a-2026-12-03",
+   "title": "SoftwareOK supply chain: tampered Q-Dir and DesktopOK installers plant a Python RAT and a native backdoor",
+   "match": [
+    "SoftwareOK",
+    "DeviceSync",
+    "VmBaseTool"
+   ],
+   "areas": [
+    "Vulnerabilities"
+   ],
+   "status": "active",
+   "updated": "2026-12-05",
+   "by": "morning routine",
+   "summary": "Microsoft Threat Intelligence reports that installers and updaters of the SoftwareOK utilities Q-Dir and DesktopOK were tampered with on the vendor's official download and update channel (Q-Dir 12.83.0 was seen arriving through a package manager). The tampered build launches the genuine utility, downloads 7zr.exe and a 64-bit Python 3.9 runtime and stages a Python RAT (it calls itself VmBaseTool 5.17.6) under C:\\ProgramData\\Microsoft\\DeviceSync\\b2, persisted by the Run value DeviceSyncUpdate_b2 and the scheduled task \\UPnp\\MicrosoftEdge_dcntel. On some devices a second, native backdoor (winhost.exe, backgroundTask.exe) runs plugins through KKKD.PluginHost workers over named pipes. Microsoft has not attributed the activity, and removing or reinstalling Q-Dir or DesktopOK does not remove either backdoor.",
+   "timeline": [
+    {
+     "date": "2026-11-09",
+     "text": "Microsoft Threat Intelligence's investigation status date ('as of November 9, 2026').",
+     "src": "Microsoft Security Blog"
+    },
+    {
+     "date": "2026-12-02",
+     "text": "Microsoft publishes the analysis with IOCs, Defender detections and five advanced hunting queries.",
+     "src": "Microsoft Security Blog"
+    }
+   ],
+   "rootCause": "The vendor's official download and update channel served tampered installers, so ordinary downloads, package-manager updates, the built-in updater and managed deployments all delivered the backdoor with no user mistake.",
+   "attacker": [
+    "Tampered Q-Dir and DesktopOK installers and updaters (Q-Dir_Installer_x64.exe, Q-Dir.exe, Q-Dir_Autoupdate.exe) copy themselves to the public profile and start the genuine utility.",
+    "Download 7zr.exe and a .7z with a Python 3.9 runtime from hxxps[:]//mail[.]c1a2[.]top/dl/ (IP-based URL first, domain as fallback).",
+    "Python RAT py_client_b2_dll.py (python.exe) or py_client_dsv2.py (pythonw.exe) under C:\\ProgramData\\Microsoft\\DeviceSync\\b2, persisted by Run value DeviceSyncUpdate_b2 and task \\UPnp\\MicrosoftEdge_dcntel.",
+    "Discovery of Windows version, users, groups and network; a search for ToDesk; a PowerShell inventory of AI/ML packages (ollama, vllm, langchain, llama_index, mlflow).",
+    "Second stage on some devices: C:\\Temp\\winhost.exe, C:\\Users\\Public\\backgroundTask.exe and backgroundTaskHost.exe with KKKD.PluginHost plugin workers over named pipes."
+   ],
+   "iocs": [
+    "mail[.]c1a2[.]top",
+    "c1a2[.]top",
+    "cloudfronts[.]top",
+    "8[.]210[.]69[.]51:9876 and :9092",
+    "47[.]238[.]130[.]37:443",
+    "8[.]210[.]203[.]136:443",
+    "47[.]239[.]64[.]37:7006 and :7007",
+    "8[.]210[.]20[.]147:443",
+    "47[.]238[.]75[.]255",
+    "47[.]238[.]204[.]139",
+    "SHA-256 434b67dd403c74752b336fbb4fc94ee3a6fb615168e3fd31baea71d1a356ecd8 (trojanized Q-Dir; Microsoft lists 10)",
+    "SHA-256 ee782d990bdeb1d8dd12ad36f1202f8810c63be92a56ad382ba8f117a5c05be3 (trojanized DesktopOK; Microsoft lists 8)",
+    "SHA-256 2d382bd5998d06dc6a7ab111c077e4468c6d7694af94933f869976115f8e139c (VmBaseTool Python agent)",
+    "SHA-256 288ec3ce9379e2f29f246d2fb1286bdf95c4dade99d6b037ead18db35b2a859c (winhost.exe)",
+    "SHA-256 be30ca3f9298487611dd1d689d963665d8a74e494ad22006b6257518acf8ca44 (backgroundTask.exe)",
+    "SHA-256 7b4d5c4ab6db6ccdd0a0ad40d4177c85e7c1daa7c58b691303ff9608e8397b6c (backgroundTaskHost.exe)",
+    "Run value DeviceSyncUpdate_b2; scheduled task \\UPnp\\MicrosoftEdge_dcntel; path C:\\ProgramData\\Microsoft\\DeviceSync\\b2"
+   ],
+   "remediation": [
+    {
+     "text": "Withdraw the affected Q-Dir and DesktopOK installers and portable copies from deployment shares, mirrors, caches, synced folders and update workflows; replace them only with packages validated against a separately trusted release.",
+     "from": "source",
+     "src": "Microsoft Security Blog",
+     "phase": "contain"
+    },
+    {
+     "text": "Isolate devices with confirmed backdoor execution and preserve the installer hash, process lineage, task definition, Run value and connections.",
+     "from": "source",
+     "src": "Microsoft Security Blog",
+     "phase": "contain"
+    },
+    {
+     "text": "Remove the Python package, its Run value and scheduled task, and separately the native backdoor and plugin workers; rebuild from a trusted image when integrity cannot be established.",
+     "from": "source",
+     "src": "Microsoft Security Blog",
+     "phase": "eradicate"
+    },
+    {
+     "text": "Revoke sessions and rotate credentials reachable from the compromised identity, from a clean system, when exposure is confirmed.",
+     "from": "source",
+     "src": "Microsoft Security Blog",
+     "phase": "eradicate"
+    },
+    {
+     "text": "Use App Control for Business to block unapproved installers and interpreters, including portable runtimes in writable locations; keep cloud-delivered protection and tamper protection on, EDR in block mode where another antivirus is primary.",
+     "from": "source",
+     "src": "Microsoft Security Blog",
+     "phase": "harden"
+    },
+    {
+     "text": "Run Microsoft's five advanced hunting queries (shown on this card from the blog) and the hash query below over 30 days; investigate process trees even where the installer was blocked.",
+     "from": "source",
+     "src": "Microsoft Security Blog",
+     "phase": "investigate"
+    },
+    {
+     "text": "Add the C2 IPs and the c1a2[.]top and cloudfronts[.]top domains as Defender for Endpoint block indicators, and the listed SHA-256 hashes as block-and-remediate file indicators.",
+     "from": "ours",
+     "phase": "contain"
+    },
+    {
+     "text": "In Defender Vulnerability Management software inventory, list every device with Q-Dir or DesktopOK installed and check each binary's hash against Microsoft's list before allowing it back.",
+     "from": "ours",
+     "phase": "investigate"
+    }
+   ],
+   "kql": [
+    {
+     "title": "Tampered SoftwareOK installers and backdoor files by hash (Defender XDR)",
+     "query": "// SoftwareOK supply chain (Q-Dir / DesktopOK) - known tampered installers, Python agent and native backdoors on disk or in process trees\n// Defender XDR advanced hunting; Microsoft Defender for Endpoint (DeviceFileEvents, DeviceProcessEvents)\nlet hashes = dynamic([\"434b67dd403c74752b336fbb4fc94ee3a6fb615168e3fd31baea71d1a356ecd8\", \"8ac6901a941788ab9675a9ec9bebdbc00074cb76f19a7d84c2e1b0ddbcee4f48\", \"cf9e2433540d0b8ae8c9f4c9d5f11770343d413c1cfb201c5edae7155f88585a\", \"d1a2cf8882c254156848f4a12b6c6837a3cf0e460f876c6f8b00d32a1560640a\", \"7afa1e77c115eaa7798237039fde67c8a69686e7d9a4034a8df54aff2d1a126d\", \"1b7b7947527a05f0fae268b16894440549c2dd512d421a06960e27b5fb1d5fa0\", \"c41bd9eefd7a63fa329b24144a3483abac012ebc11bd5606b6c8295251d46422\", \"551e5744b24019f016f9ee8dd3a2c00429da587b20321abaef55c18c0a655a5d\", \"7524fcf3ffc44fc2e9a53af761c2a308edac31d02df3dfb1a4b57504243aec48\", \"b45ba4a1d9a25116b94e95ef48d63fffda7d77bd358d17d74c7575ce39986b84\", \"ee782d990bdeb1d8dd12ad36f1202f8810c63be92a56ad382ba8f117a5c05be3\", \"c12651f2988bb5e05afd1f4b1e6bce618111a4703f1aadc006bfacc6ac7e1d90\", \"f96cab94d9f0e0000dfef8b9fce16bcefd23679443cc8ba8f7811a55ea5799ec\", \"8c172c421129bda890b504e89d1bb72af477be9896b22a576920c050442b4a04\", \"5b43284e48edee4acbab49bc5a68eb21d3a369a058d859689b6a5dd2042a5e2a\", \"bdbbe28cde3dee061536e524bc2a14316015db0c958cad83023790d32a4f8d99\", \"393d2f9f05affa88aaa19f29f041d28fe5c3e1fc2fd84c76d1e2f1aa6da74a83\", \"ff4ec1cca4746e33d1205ed434e1e2ac9cee71fec477b032f56d3bde577626d2\", \"2d382bd5998d06dc6a7ab111c077e4468c6d7694af94933f869976115f8e139c\", \"288ec3ce9379e2f29f246d2fb1286bdf95c4dade99d6b037ead18db35b2a859c\", \"be30ca3f9298487611dd1d689d963665d8a74e494ad22006b6257518acf8ca44\", \"7b4d5c4ab6db6ccdd0a0ad40d4177c85e7c1daa7c58b691303ff9608e8397b6c\", \"efff67d3ac9fc5f70710c3d915f58c1e9a35ad86a3bc9f716ba72533f13ee1a1\", \"4b2097d8cbec7d29068111628a7689941c047fcf5478ab0796b9638979c2a535\"]);\nunion isfuzzy=true\n  (DeviceFileEvents | where Timestamp > ago(30d) | where SHA256 in (hashes) | project Timestamp, DeviceName, Source = \"file\", FileName, FolderPath, SHA256, Account = InitiatingProcessAccountName),\n  (DeviceProcessEvents | where Timestamp > ago(30d) | where SHA256 in (hashes) or InitiatingProcessSHA256 in (hashes) | project Timestamp, DeviceName, Source = \"process\", FileName, FolderPath, SHA256, Account = AccountName)\n| order by Timestamp desc"
+    },
+    {
+     "title": "Where Q-Dir or DesktopOK is installed (Defender Vulnerability Management)",
+     "query": "// SoftwareOK supply chain (Q-Dir / DesktopOK) - devices that have the utilities, to check their hashes\n// Defender XDR advanced hunting; Microsoft Defender Vulnerability Management (DeviceTvmSoftwareInventory) and Defender for Endpoint (DeviceProcessEvents)\nunion isfuzzy=true\n  (DeviceTvmSoftwareInventory | where SoftwareName has_any (\"q-dir\", \"desktopok\") | project DeviceName, Source = \"inventory\", Detail = strcat(SoftwareVendor, \" \", SoftwareName, \" \", SoftwareVersion)),\n  (DeviceProcessEvents | where Timestamp > ago(30d) | where FileName in~ (\"Q-Dir.exe\", \"Q-Dir_x64.exe\", \"Q-Dir_Installer_x64.exe\", \"Q-Dir_Autoupdate.exe\", \"DesktopOK.exe\", \"DesktopOK_x64.exe\") | summarize Detail = strcat_array(make_set(strcat(FolderPath, \" \", SHA256), 10), \" | \") by DeviceName | extend Source = \"process\")\n| order by DeviceName asc"
+    },
+    {
+     "title": "Connections to the campaign's servers and domains (Defender XDR)",
+     "query": "// SoftwareOK supply chain (Q-Dir / DesktopOK) - outbound connections to the published C2 and staging infrastructure\n// Defender XDR advanced hunting; Microsoft Defender for Endpoint (DeviceNetworkEvents)\nlet ips = dynamic([\"8.210.69.51\", \"47.238.130.37\", \"8.210.203.136\", \"47.239.64.37\", \"8.210.20.147\", \"47.238.75.255\", \"47.238.204.139\"]);\nDeviceNetworkEvents\n| where Timestamp > ago(30d)\n| where RemoteIP in (ips) or RemoteUrl has_any (\"c1a2.top\", \"cloudfronts.top\")\n| summarize Connections = count(), Ports = make_set(RemotePort, 10), Processes = make_set(InitiatingProcessFileName, 10), First = min(Timestamp), Last = max(Timestamp) by DeviceName, RemoteIP, RemoteUrl, ActionType\n| order by Last desc"
+    }
+   ],
+   "kqlSearched": "2026-12-05",
+   "microsoft": [
+    {
+     "what": "Microsoft Threat Intelligence analysis with IOCs, Defender detection names and five advanced hunting queries.",
+     "title": "Unpacking the SoftwareOK attack chain: A Python RAT and native backdoor",
+     "link": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/",
+     "date": "2026-12-02"
+    }
+   ],
+   "links": [
+    {
+     "text": "Unpacking the SoftwareOK attack chain: A Python RAT and native backdoor (Microsoft Security Blog)",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/",
+     "date": "2026-12-02"
+    }
+   ]
+  },
+  {
+   "id": "auto-threat-actors-use-ai-assisted-framework-2026-12-01",
+   "title": "AI-assisted intrusions on Linux servers: a CyberStrikeAI console (later a modified ARTEX build) drives PHP web shells, credential theft and AD CS relay",
+   "match": [
+    "CyberStrikeAI",
+    "Hounded"
+   ],
+   "areas": [
+    "Vulnerabilities",
+    "Hybrid & federation"
+   ],
+   "status": "active",
+   "updated": "2026-12-05",
+   "by": "morning routine",
+   "summary": "Microsoft describes an intrusion at an ISP run from a self-hosted CyberStrikeAI console, an open-source AI penetration testing platform with agent planning, web-shell management and C2; in the month before publication the operator replaced it with a modified ARTEX build called \"Hounded\". Entry was through a custom PHP application; within about 7 minutes of the first recovered command the operator was querying subscriber records, and within 13 minutes it had uploaded PHP shells to three peer servers. The operator read application configs and decoded stored credentials, used printerbug, ntlmrelayx and certipy against AD CS with the DomainController template, persisted with web shells, authorized_keys, crontab and a detached agent, and exfiltrated over HTTP and ntfy.sh. Microsoft saw seven more intrusions it assesses as likely AI-enabled (WebLogic, Talend, Next.js among the entry points) but could not link them; it names no actor and no CVE.",
+   "timeline": [
+    {
+     "date": "2026-11-01",
+     "text": "The operator swaps the CyberStrikeAI console for a modified ARTEX build named Hounded ('within the month before publication'; the date is a placeholder).",
+     "src": "Microsoft Security Blog"
+    },
+    {
+     "date": "2026-12-01",
+     "text": "Microsoft publishes the analysis with IOCs, Defender detections and five advanced hunting queries.",
+     "src": "Microsoft Security Blog"
+    }
+   ],
+   "rootCause": "An internet-facing custom PHP application allowed code execution, and readable configuration files held database and service credentials, so an automated operator could move from one web request to subscriber data and peer servers in minutes.",
+   "attacker": [
+    "Initial access through a custom PHP application (T1190); other cases through WebLogic, Talend and Next.js.",
+    "Reads .env, db.inc, credentials.php, wp-config.php and similar files and decodes stored credentials; calls the application's own database helper.",
+    "Uploads PHP shells to peer servers through the upload handler; SSH between Linux workloads.",
+    "printerbug, ntlmrelayx and certipy against AD CS (DomainController template); a network logon from a relay host with a domain-controller machine account.",
+    "Persistence with PHP shells, authorized_keys, crontab, beacon scripts and a detached agent; exfiltration in HTTP responses and to ntfy.sh."
+   ],
+   "iocs": [
+    "2[.]26[.]80[.]51 (CyberStrikeAI console)",
+    "internet-money[.]xyz (domain of the console IP)",
+    "78[.]47[.]123[.]137 (downloads, connectivity tests, relay)",
+    "SHA-256 9c70b61a4c0da2dd6d8c998a52c7b60c9d4005e2e36e658e94af9f18fb4f13f1 (PHP web shell)"
+   ],
+   "remediation": [
+    {
+     "text": "Patch internet-facing applications and dependencies, restrict admin interfaces to management networks, block unauthorized uploads and disable PHP functions that run shell commands where possible.",
+     "from": "source",
+     "src": "Microsoft Security Blog",
+     "phase": "harden"
+    },
+    {
+     "text": "Move credentials out of readable configs, histories and backups into a secrets manager; use key-based SSH and monitor authorized_keys, sudoers and crontab.",
+     "from": "source",
+     "src": "Microsoft Security Blog",
+     "phase": "harden"
+    },
+    {
+     "text": "After a compromise rotate database and service credentials, SSH keys, tokens and sessions, and review sign-in activity of exposed directory accounts.",
+     "from": "source",
+     "src": "Microsoft Security Blog",
+     "phase": "eradicate"
+    },
+    {
+     "text": "Allow only required outbound destinations and alert on servers forwarding traffic for peers, unexpected listeners or internal probing.",
+     "from": "source",
+     "src": "Microsoft Security Blog",
+     "phase": "detect"
+    },
+    {
+     "text": "Verify recovery across every server reachable from the application: upload directories, deployed code, scheduled tasks, keys, accounts, listeners and background processes.",
+     "from": "source",
+     "src": "Microsoft Security Blog",
+     "phase": "investigate"
+    },
+    {
+     "text": "Disable AD CS Web Enrollment (or require EPA/HTTPS on it) and review certificates issued from the DomainController template to non-DC requesters.",
+     "from": "ours",
+     "phase": "harden"
+    },
+    {
+     "text": "Block 2[.]26[.]80[.]51, 78[.]47[.]123[.]137, internet-money[.]xyz and ntfy.sh from servers with Defender for Endpoint indicators.",
+     "from": "ours",
+     "phase": "contain"
+    }
+   ],
+   "kql": [
+    {
+     "title": "Web and application runtimes spawning shells or credential-file reads on Linux (Defender XDR)",
+     "query": "// CyberStrikeAI / Hounded Linux intrusions (Microsoft, Dec 2026) - PHP and other app runtimes starting shells that read secrets\n// Defender XDR advanced hunting; Microsoft Defender for Endpoint on Linux (DeviceProcessEvents)\nlet runtimes = dynamic([\"php-fpm\", \"php-cgi\", \"php\", \"httpd\", \"apache2\", \"nginx\", \"java\", \"node\"]);\nlet secrets = dynamic([\".env\", \"db.inc\", \"credentials.php\", \"wp-config.php\", \"SerializedSystemIni.dat\", \"authorized_keys\", \"id_rsa\", \".netrc\", \"DB_PASSWORD\", \"proftpdpasswd\"]);\nDeviceProcessEvents\n| where Timestamp > ago(30d)\n| where InitiatingProcessFileName has_any (runtimes)\n| where FileName in~ (\"sh\", \"bash\", \"dash\", \"curl\", \"wget\", \"python3\", \"python\", \"base64\", \"cat\", \"find\", \"grep\")\n| extend ReadsSecrets = ProcessCommandLine has_any (secrets)\n| summarize Commands = dcount(ProcessCommandLine), SecretReads = countif(ReadsSecrets), Sample = make_set(ProcessCommandLine, 15), First = min(Timestamp), Last = max(Timestamp) by DeviceName, InitiatingProcessFileName, AccountName, bin(Timestamp, 15m)\n| where SecretReads > 0 or Commands >= 20\n| order by SecretReads desc, Commands desc"
+    },
+    {
+     "title": "Connections to the published infrastructure and to ntfy.sh from servers (Defender XDR)",
+     "query": "// CyberStrikeAI / Hounded Linux intrusions - console, relay and webhook exfiltration destinations\n// Defender XDR advanced hunting; Microsoft Defender for Endpoint (DeviceNetworkEvents)\nDeviceNetworkEvents\n| where Timestamp > ago(30d)\n| where RemoteIP in (\"2.26.80.51\", \"78.47.123.137\") or RemoteUrl has_any (\"internet-money.xyz\", \"ntfy.sh\")\n| summarize Connections = count(), Processes = make_set(InitiatingProcessCommandLine, 10), First = min(Timestamp), Last = max(Timestamp) by DeviceName, RemoteIP, RemoteUrl, ActionType\n| order by Last desc"
+    },
+    {
+     "title": "NTLM relay and AD CS tooling on Linux, and the web shell hash (Defender XDR)",
+     "query": "// CyberStrikeAI / Hounded Linux intrusions - printerbug / ntlmrelayx / certipy / petitpotam and the published PHP web shell\n// Defender XDR advanced hunting; Microsoft Defender for Endpoint on Linux (DeviceProcessEvents, DeviceFileEvents)\nunion isfuzzy=true\n  (DeviceProcessEvents | where Timestamp > ago(30d) | where ProcessCommandLine has_any (\"ntlmrelayx\", \"printerbug\", \"petitpotam\", \"certipy\", \"certfnsh.asp\") | project Timestamp, DeviceName, Source = \"process\", Detail = ProcessCommandLine, AccountName),\n  (DeviceFileEvents | where Timestamp > ago(30d) | where SHA256 == \"9c70b61a4c0da2dd6d8c998a52c7b60c9d4005e2e36e658e94af9f18fb4f13f1\" | project Timestamp, DeviceName, Source = \"webshell\", Detail = FolderPath, AccountName = InitiatingProcessAccountName)\n| order by Timestamp desc"
+    }
+   ],
+   "kqlSearched": "2026-12-05",
+   "microsoft": [
+    {
+     "what": "Microsoft Threat Intelligence analysis with IOCs, Defender detection names and five advanced hunting queries.",
+     "title": "Threat actors use AI-assisted framework to target Linux systems",
+     "link": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+     "date": "2026-12-01"
+    }
+   ],
+   "links": [
+    {
+     "text": "Threat actors use AI-assisted framework to target Linux systems (Microsoft Security Blog)",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+     "date": "2026-12-01"
     }
    ]
   }
