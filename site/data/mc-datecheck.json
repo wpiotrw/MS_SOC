@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-04T21:34:54Z",
- "day": "2026-12-04",
+ "generated": "2026-12-05T02:39:11Z",
+ "day": "2026-12-05",
  "spec": "5gf",
- "source": "site/data/campaigns.json (2026-12-04)",
+ "source": "site/data/campaigns.json (2026-12-05)",
  "count": 42,
  "byMc": {
   "MC1227454": {
@@ -10,14 +10,6 @@
     "2027-04-01"
    ],
    "others": [
-    {
-     "date": "2026-12-04",
-     "src": "MC1446796",
-     "text": "Mailtips and December 4, 2026 (previously November 23) for Calendar Sharing.",
-     "post": "2026-08-03",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1446796"
-    },
     {
      "date": "2026-12-05",
      "src": "MC1446796",
@@ -74,7 +66,6 @@
   },
   "MC1446796": {
    "says": [
-    "2026-12-04",
     "2026-12-05",
     "2027-04-01"
    ],
@@ -97,11 +88,6 @@
     }
    ],
    "moved": [
-    {
-     "was": "23 Nov 2026",
-     "now": "2026-12-04",
-     "text": "Mailtips and December 4, 2026 (previously November 23) for Calendar Sharing."
-    },
     {
      "was": "late Nov 2026",
      "now": "2026-12-05",
@@ -141,14 +127,6 @@
     "2027-04-01"
    ],
    "others": [
-    {
-     "date": "2026-12-04",
-     "src": "MC1446796",
-     "text": "Mailtips and December 4, 2026 (previously November 23) for Calendar Sharing.",
-     "post": "2026-08-03",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1446796"
-    },
     {
      "date": "2026-12-05",
      "src": "MC1446796",
@@ -209,14 +187,6 @@
    ],
    "others": [
     {
-     "date": "2026-12-04",
-     "src": "MC1446796",
-     "text": "Mailtips and December 4, 2026 (previously November 23) for Calendar Sharing.",
-     "post": "2026-08-03",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1446796"
-    },
-    {
      "date": "2026-12-05",
      "src": "MC1446796",
      "text": "MailTips will be available by September 2026 and Calendar Sharing will be available by early December 2026 (previously late November) via Microsoft 365 Cross-Tenant Access Policy",
@@ -273,14 +243,6 @@
   "MC1477180": {
    "says": [],
    "others": [
-    {
-     "date": "2026-12-04",
-     "src": "MC1446796",
-     "text": "Mailtips and December 4, 2026 (previously November 23) for Calendar Sharing.",
-     "post": "2026-08-03",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1446796"
-    },
     {
      "date": "2026-12-05",
      "src": "MC1446796",
@@ -349,14 +311,6 @@
    ],
    "others": [
     {
-     "date": "2026-12-04",
-     "src": "MC1446796",
-     "text": "Mailtips and December 4, 2026 (previously November 23) for Calendar Sharing.",
-     "post": "2026-08-03",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1446796"
-    },
-    {
      "date": "2026-12-05",
      "src": "MC1446796",
      "text": "MailTips will be available by September 2026 and Calendar Sharing will be available by early December 2026 (previously late November) via Microsoft 365 Cross-Tenant Access Policy",
@@ -409,14 +363,6 @@
    "says": [],
    "others": [
     {
-     "date": "2026-12-04",
-     "src": "MC1446796",
-     "text": "Mailtips and December 4, 2026 (previously November 23) for Calendar Sharing.",
-     "post": "2026-08-03",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1446796"
-    },
-    {
      "date": "2026-12-05",
      "src": "MC1446796",
      "text": "MailTips will be available by September 2026 and Calendar Sharing will be available by early December 2026 (previously late November) via Microsoft 365 Cross-Tenant Access Policy",
@@ -465,14 +411,6 @@
   "MC1486288": {
    "says": [],
    "others": [
-    {
-     "date": "2026-12-04",
-     "src": "MC1446796",
-     "text": "Mailtips and December 4, 2026 (previously November 23) for Calendar Sharing.",
-     "post": "2026-08-03",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1446796"
-    },
     {
      "date": "2026-12-05",
      "src": "MC1446796",
