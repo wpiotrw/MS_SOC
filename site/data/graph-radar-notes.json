@@ -629,6 +629,158 @@
     "\"conditionalAccessConditionSet\" \"clients\" property beta",
     "Microsoft Learn: conditionalAccessConditionSet clients"
    ]
+  },
+  "conditionalAccessConditionSet|federatedTokens": {
+   "title": "Conditional Access condition: federated tokens",
+   "what": "A new condition. The name says a policy could apply to sign-ins that use tokens from a federated identity provider. Nothing published yet.",
+   "uses": [
+    "When documented: treat sign-ins federated from another IdP differently (for example require compliant devices)",
+    "Inventory today: which domains are still federated"
+   ],
+   "basis": "name",
+   "checked": "2026-12-05",
+   "articles": [
+    {
+     "title": "Export-ConditionalAccessReport-HTML.ps1 (field-label schema)",
+     "url": "https://github.com/ramyogeshwaran/PowerShell/blob/master/Export-ConditionalAccessReport-HTML.ps1",
+     "by": "ramyogeshwaran",
+     "date": "",
+     "rel": "names-it",
+     "key": "ramyogeshwaran",
+     "says": "Maps conditions.federatedTokens to the report label 'Conditions - Other / Federated tokens'.",
+     "kind": "code-tool"
+    }
+   ],
+   "by": "morning routine",
+   "searched": [
+    "\"federatedTokens\" conditional access (web)",
+    "Conditional Access federatedTokens condition conditionalAccessConditionSet (Microsoft Learn)"
+   ]
+  },
+  "crossTenantAccessPolicy|applyDefaultsToDomainBasedOrganizations": {
+   "title": "Apply cross-tenant defaults to domain-based organizations",
+   "what": "A switch on the cross-tenant access policy. The name says the default settings would also apply to external organizations identified by domain rather than by tenant ID. Nothing published yet.",
+   "uses": [
+    "Read it before you change the default cross-tenant settings - it may widen what the defaults cover",
+    "Watch for the documentation before relying on it in B2B designs"
+   ],
+   "basis": "name",
+   "checked": "2026-12-05",
+   "articles": [
+    {
+     "title": "Tenant Management Framework - Export-TmfCrossTenantAccessDefaultSetting.ps1 / Export-TmfCrossTenantAccessPartnerSetting.ps1",
+     "url": "https://github.com/ATVWGS/tenant-management-framework/blob/main/TMF/functions/crossTenantAccess/crossTenantAccessDefaultSettings/Export-TmfCrossTenantAccessDefaultSetting.ps1",
+     "by": "ATVWGS / Volkswagen Group (Johannes Lechermeier)",
+     "date": "2025-09-19",
+     "rel": "names-it",
+     "key": "atvwgs",
+     "says": "The export function removes applyDefaultsToDomainBasedOrganizations from the retrieved settings, together with system fields such as policyTenantId, migrationStatus, version and lastModifiedDateTime, so the property is never exported.",
+     "kind": "code-tool"
+    },
+    {
+     "title": "IntuneLab EntraBackup - crossTenantAccessPolicy.json",
+     "url": "https://github.com/mbusbee505/IntuneLab/blob/main/Lab-Data/EntraBackup/Policies/CrossTenantAccessPolicy/crossTenantAccessPolicy/crossTenantAccessPolicy.json",
+     "by": "mbusbee505",
+     "date": "",
+     "rel": "names-it",
+     "key": "mbusbee505",
+     "says": "A backup of the crossTenantAccessPolicy object shows applyDefaultsToDomainBasedOrganizations: false.",
+     "tested": "GET only (backup export); value false",
+     "kind": "code-tool"
+    }
+   ],
+   "by": "morning routine",
+   "searched": [
+    "\"applyDefaultsToDomainBasedOrganizations\" (web)",
+    "crossTenantAccessPolicy applyDefaultsToDomainBasedOrganizations (Microsoft Learn)"
+   ]
+  },
+  "crossTenantAccessPolicyConfigurationDefault|crossCloudMeetingConfiguration": {
+   "title": "Cross-cloud meetings in the default cross-tenant settings",
+   "what": "A block in the default cross-tenant access settings. The name matches Teams cross-cloud meetings (meeting people in other Microsoft 365 clouds, for example GCC High or 21Vianet), which Microsoft describes on Learn; the property itself is not named there.",
+   "uses": [
+    "Read it if you meet organizations in another Microsoft cloud - the setting may decide whether those meetings work",
+    "Compare it with the Teams cross-cloud meeting settings described on Learn"
+   ],
+   "basis": "name",
+   "checked": "2026-12-05",
+   "articles": [
+    {
+     "title": "Meet with people in other Microsoft 365 cloud environments",
+     "url": "https://learn.microsoft.com/microsoftteams/cross-cloud-meetings",
+     "by": "Microsoft Learn",
+     "date": "",
+     "rel": "feature",
+     "says": "Teams cross-cloud meeting connections let users join meetings with an organization in another Microsoft 365 cloud (for example commercial and GCC) as authenticated participants without guest accounts. Each connection is built on Entra cross-tenant access settings, has its own Inbound and Outbound toggle in the Teams admin center, and must be configured by both organizations. The page does not name the Graph property; if the host tenant requires MFA, users can hit AADSTS90072 unless inbound MFA trust is configured.",
+     "kind": "microsoft-article"
+    },
+    {
+     "title": "Get policyDeletableItem (beta) - example response for a deleted crossTenantAccessPolicyConfigurationPartner",
+     "url": "https://learn.microsoft.com/en-us/graph/api/policydeletableitem-get?view=graph-rest-beta",
+     "by": "Microsoft Graph docs",
+     "date": "2026-10-08",
+     "rel": "names-it",
+     "key": "learnmicrosoftcom",
+     "says": "The example response for a deleted cross-tenant partner configuration includes crossCloudMeetingConfiguration with inboundAllowed null and outboundAllowed null. The property is not described.",
+     "kind": "graph-reference"
+    },
+    {
+     "title": "Configure cross-tenant synchronization using PowerShell or Microsoft Graph API (partner POST response)",
+     "url": "https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure-graph",
+     "by": "Microsoft Learn (Entra docs)",
+     "date": "2026-03-25",
+     "rel": "names-it",
+     "key": "learnmicrosoftcom",
+     "says": "The example response after creating a partner configuration (POST to /policies/crossTenantAccessPolicy/partners) includes crossCloudMeetingConfiguration {inboundAllowed: null, outboundAllowed: null}. The property is not described.",
+     "kind": "microsoft-article"
+    },
+    {
+     "title": "terraform-provider-microsoft365 api_docs.md - captured portal GET /policies/crossTenantAccessPolicy/default",
+     "url": "https://github.com/deploymenttheory/terraform-provider-microsoft365/blob/main/internal/services/resources/identity_and_access/graph_beta/cross_tenant_access_default_settings/api_docs.md",
+     "by": "deploymenttheory (ShocOne)",
+     "date": "",
+     "rel": "names-it",
+     "key": "deploymenttheory",
+     "says": "A captured Entra portal request (GET /policies/crossTenantAccessPolicy/default) shows crossCloudMeetingConfiguration with inboundAllowed false and outboundAllowed false on the default policy.",
+     "tested": "GET only (captured portal traffic); false/false",
+     "kind": "code-tool"
+    },
+    {
+     "title": "Meet with people in other Microsoft 365 cloud environments",
+     "url": "https://learn.microsoft.com/en-us/microsoftteams/cross-cloud-meetings",
+     "by": "Microsoft Learn (Teams docs)",
+     "date": "",
+     "rel": "doc",
+     "key": "learnmicrosoftcom",
+     "says": "Does not name the property. Explains that Teams cross-cloud meeting connections use organizations defined in Entra cross-tenant access settings, with Inbound and Outbound connection toggles per organization in the Teams admin center.",
+     "kind": "microsoft-article"
+    }
+   ],
+   "values": [
+    {
+     "name": "crossCloudMeetingConfiguration.inboundAllowed",
+     "type": "Boolean (nullable)",
+     "accepted": "true, false or null",
+     "what": "Allowed for people and content coming in from other organizations. The portal's default policy: false / false.",
+     "src": "deploymenttheory"
+    },
+    {
+     "name": "crossCloudMeetingConfiguration.outboundAllowed",
+     "type": "Boolean (nullable)",
+     "accepted": "true, false or null",
+     "what": "Allowed going out to other organizations. Partner entries in Microsoft's examples carry null.",
+     "src": "deploymenttheory"
+    }
+   ],
+   "caveats": [
+    "Shown only in Microsoft's example responses (partner objects), never in a property table; nobody has published a PATCH.",
+    "The Teams article on meetings across Microsoft clouds describes the same inbound/outbound switches but does not name the property - the link is by name only."
+   ],
+   "by": "morning routine",
+   "searched": [
+    "\"crossCloudMeetingConfiguration\" (web)",
+    "crossCloudMeetingConfiguration cross-tenant access default Graph (Microsoft Learn)"
+   ]
   }
  }
 }
