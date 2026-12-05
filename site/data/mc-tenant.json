@@ -1,5 +1,5 @@
 {
- "read": "2026-12-04",
+ "read": "2026-12-05",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
  "count": 674,
  "note": null,
@@ -522,31 +522,6 @@
     "Retirement begins in mid-October 2027 and is expected to complete by early November 2027."
    ],
    "bodyHash": "71ed7ae746a14395",
-   "rm": []
-  },
-  {
-   "id": "MC1192217",
-   "title": "Secure Boot AMA: Ask Microsoft Anything on December 10",
-   "services": [
-    "Windows"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2025-12-04",
-   "end": "2026-12-04",
-   "modified": "2025-12-04",
-   "tags": [
-    "Admin impact"
-   ],
-   "summary": "Join us December 10, 2025, at 8:00 AM PST for a live Ask Microsoft Anything (AMA) session focused on updating Secure Boot certificates on your Windows devices before they expire in June 2026. This event gives IT admins the chance to ask questions and get expert guidance on Secure Boot configuration, update scenarios, inventorying and preparing your environment, and formulating the right deployment…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Join us December 10, 2025, at 8:00 AM PST for a live Ask Microsoft Anything (AMA) session focused on updating Secure Boot certificates on your Windows devices before they expire in June 2026."
-   ],
-   "bodyHash": "69ce72adca5e5489",
    "rm": []
   },
   {
@@ -8832,6 +8807,38 @@
    ],
    "bodyHash": "cd2aa21a5f56bb68",
    "rm": []
+  },
+  {
+   "id": "MC1470884",
+   "title": "(Updated) Microsoft Purview eDiscovery: Select user-owned SharePoint Embedded containers as a data source",
+   "services": [
+    "Microsoft Purview"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-09-11",
+   "end": "2027-01-18",
+   "modified": "2026-12-05",
+   "tags": [
+    "Admin impact",
+    "New feature",
+    "Updated message",
+    "User impact"
+   ],
+   "summary": "Updated December 4, 2026: We have updated the timeline. Thank you for your patience. [What and why] Microsoft Purview eDiscovery will support selecting user-owned SharePoint Embedded (SPE) containers when adding a person as a data source in an eDiscovery case, search, or hold. This enhancement helps organizations discover content stored in supported SharePoint Embedded containers that are owned by…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "Updated December 4, 2026: We have updated the timeline.",
+    "Public Preview: Beginning in mid-September 2026 and expected to complete by late September 2026.",
+    "General Availability (Worldwide): Beginning in mid-December 2026 (previously mid-October) and expected to complete by late December 2026 (previously late October)."
+   ],
+   "bodyHash": "375f43b01fb9bdbe",
+   "rm": [
+    "569364"
+   ]
   },
   {
    "id": "MC1470885",
@@ -19214,77 +19221,6 @@
  ],
  "changes": [
   {
-   "date": "2026-11-04",
-   "id": "MC1506730",
-   "type": "changed",
-   "title": "(Updated) Classic Outlook for Windows: Upcoming visual improvements and a more consistent Outlook experience",
-   "fields": {
-    "title": [
-     "Classic Outlook for Windows: Upcoming visual improvements and a more consistent Outlook experience",
-     "(Updated) Classic Outlook for Windows: Upcoming visual improvements and a more consistent Outlook experience"
-    ],
-    "tags": [
-     [
-      "Admin impact",
-      "Feature update",
-      "User impact"
-     ],
-     [
-      "Admin impact",
-      "Feature update",
-      "Updated message",
-      "User impact"
-     ]
-    ],
-    "bodyHash": [
-     "e220ef78712aafcb",
-     "1483eb305a75ec99"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-04",
-   "id": "MC1217640",
-   "type": "changed",
-   "title": "Microsoft Purview | Information Protection - Content Explorer: Unscanned data and Classification History summary metrics",
-   "fields": {
-    "bodyHash": [
-     "2ad5f51f83b57cbe",
-     "38f32869d2cf3846"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-04",
-   "id": "MC1245222",
-   "type": "changed",
-   "title": "(Updated) Outlook: Share Word, Excel and PowerPoint local files via the new Outlook for Windows",
-   "fields": {
-    "end": [
-     "2027-03-19",
-     "2027-05-03"
-    ],
-    "bodyHash": [
-     "1c36ed28a9968b5c",
-     "634e8e0f8959a409"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-04",
-   "id": "MC1538752",
-   "type": "new",
-   "title": "Updates available for Microsoft 365 Apps for Current Channel",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-04",
-   "id": "MC1519247",
-   "type": "removed",
-   "title": "Updates available for Microsoft 365 Apps for Current Channel",
-   "fields": {}
-  },
-  {
    "date": "2026-11-05",
    "id": "MC1515937",
    "type": "changed",
@@ -23999,6 +23935,20 @@
    "id": "MC1192178",
    "type": "removed",
    "title": "New Windows Autopatch reports on CVEs",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-05",
+   "id": "MC1470884",
+   "type": "new",
+   "title": "(Updated) Microsoft Purview eDiscovery: Select user-owned SharePoint Embedded containers as a data source",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-05",
+   "id": "MC1192217",
+   "type": "removed",
+   "title": "Secure Boot AMA: Ask Microsoft Anything on December 10",
    "fields": {}
   }
  ]

@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-04T09:43:54Z",
+ "generated": "2026-12-05T02:58:38Z",
  "source": "tools/doc_ga.py (CLAUDE.md 5eo)",
  "sources": [
   {
    "name": "Our Learn copy (mirror/learn)",
    "state": "ok",
-   "pages": 7678,
+   "pages": 7706,
    "events": 0,
    "note": ""
   },
@@ -15,7 +15,7 @@
    "state": "ok",
    "commits": 2,
    "events": 0,
-   "since": "2026-10-05"
+   "since": "2026-10-06"
   }
  ],
  "events": [
@@ -31,7 +31,7 @@
    "commit": "https://github.com/MicrosoftDocs/entra-docs/commit/a1080a17419f164e79d0e3ba9ad1096ac361554f",
    "commitMsg": "docs: remove Agent ID lifecycle policy preview labels",
    "evidence": "Microsoft's commit of 2026-12-01 removed the preview label from the page heading",
-   "announced": false
+   "announced": true
   },
   {
    "url": "https://learn.microsoft.com/en-us/azure/virtual-desktop/remoteapp-enhancements",
@@ -56,7 +56,7 @@
    "commit": "https://github.com/MicrosoftDocs/entra-docs/commit/63f536b4eba805b8641a273fb55fb787a1ea038d",
    "commitMsg": "Remove preview references from sponsored guest management",
    "evidence": "Microsoft's commit of 2026-11-19 removed the preview label from the page heading",
-   "announced": false
+   "announced": true
   },
   {
    "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/soft-delete-gallery",
@@ -158,7 +158,7 @@
    "commit": "https://github.com/MicrosoftDocs/entra-docs/commit/2bd7837d70350d6a744d48381ddd8744ffdc1bfb",
    "commitMsg": "Update guest lifecycle policies for GA (#14950)",
    "evidence": "Microsoft's commit of 2026-11-17 removed the preview label from the page heading",
-   "announced": false
+   "announced": true
   },
   {
    "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/privileged-identity-management-custom-extensions",
@@ -170,7 +170,7 @@
     "repo"
    ],
    "evidence": "Microsoft's commit of 2026-11-16 removed the preview label from the page title",
-   "announced": false,
+   "announced": true,
    "commit": "https://github.com/MicrosoftDocs/entra-docs/commit/2ddaa3851332f26a22f54779c4864ac980ecb836",
    "commitMsg": "Publish Ignite 2026 IDNAPAC and PIM-PAC documentation release (#15004)",
    "repo": "Microsoft Entra documentation"
@@ -297,7 +297,7 @@
    "commit": "https://github.com/MicrosoftDocs/entra-docs/commit/4ca1f3dd21df29e7a9ef9244105fd8820f704dac",
    "commitMsg": "Remove preview labels from Global Secure Access custom headers documentation",
    "evidence": "Microsoft's commit of 2026-10-29 removed the preview label from the page heading",
-   "announced": false
+   "announced": true
   },
   {
    "url": "https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/how-to-active-directory-object-enforcement",
@@ -337,7 +337,7 @@
    "commit": "https://github.com/MicrosoftDocs/entra-docs/commit/c49e48f9053d22ac51c17be64c51aaed2052af1a",
    "commitMsg": "Remove preview label from SAP IAG integration documentation",
    "evidence": "Microsoft's commit of 2026-10-18 removed the preview label from the page title",
-   "announced": false
+   "announced": true
   },
   {
    "url": "https://learn.microsoft.com/en-us/entra/identity/app-provisioning/configure-workload-identity-sap-successfactors-provisioning",
