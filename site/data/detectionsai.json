@@ -1,6 +1,6 @@
 {
  "about": "Detections (KQL) found on detections.ai for the portal: titles, authors, short descriptions and links only - the query text stays on detections.ai (its licence is not known). Written by the scheduled task \"MS SOC BRIEF - analizy po porannym\" (routines/po-porannym.md, 5ig) through the Detections_AI MCP server (routines/detectionsai.md). CLAUDE.md 5ic, 5id: also cves (KQL by CVE id), iocs (how many of an incident's indicators other intel names - report titles only, intel pages need sign-in), leads (reports about Microsoft not yet in Threat Research), popular (most copied).",
- "read": "2026-12-05T08:44Z",
+ "read": "2026-12-06T08:45Z",
  "by": "morning routine",
  "source": "https://detections.ai",
  "stories": {
@@ -782,6 +782,230 @@
     "desc": "Detects an inbound Microsoft Teams call or chat using a known STAC4749 helpdesk persona, caller domain or source IP.",
     "url": "https://detections.ai/detections/019fb904-f198-71dd-b3ee-6e144d67b40d"
    }
+  ],
+  "auto-device-code-phishing-campaign-plants-rog-2026-12-03": [
+   {
+    "id": "01a23c50-13a5-72f5-a362-0f68d7c87d0a",
+    "title": "Rogue Entra ID device registration with MH-hex name and ROADtools build",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-12-03",
+    "copies": 19,
+    "platforms": [
+     "azure",
+     "office_365"
+    ],
+    "desc": "Detects Entra ID device registration events where the device name matches the ROADtools default pattern and includes the default ROADtools Windows build or…",
+    "url": "https://detections.ai/detections/01a23c50-13a5-72f5-a362-0f68d7c87d0a"
+   },
+   {
+    "id": "01a23c50-4f76-7169-936f-81020e992464",
+    "title": "Entra ID rogue device registrations with ROADtools-style names (MH-, DESKTOP-)",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-12-03",
+    "copies": 16,
+    "platforms": [
+     "azure"
+    ],
+    "desc": "Detects suspicious device registrations in Entra ID AuditLogs that follow attack tool naming conventions such as ROADtools or GraphSpy.",
+    "url": "https://detections.ai/detections/01a23c50-4f76-7169-936f-81020e992464"
+   },
+   {
+    "id": "01a2427b-49b0-7109-b240-342ed4ff3c15",
+    "title": "Entra Device Registrations With a Known Rogue Campaign Name or Build",
+    "author": "Göksel Atakan",
+    "ws": "Community",
+    "created": "2026-12-04",
+    "copies": 8,
+    "platforms": [
+     "azure"
+    ],
+    "desc": "Flags Entra device registrations whose MH- name pattern or ROADtools default build 10.0.19041.928 matches the rogue-device campaign Huntress reported on 3…",
+    "url": "https://detections.ai/detections/01a2427b-49b0-7109-b240-342ed4ff3c15"
+   },
+   {
+    "id": "01a23c50-33dc-742f-b12a-ba182cac745a",
+    "title": "Rogue MH- Entra device registration followed by PRT sign-ins to Microsoft service",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-12-03",
+    "copies": 4,
+    "platforms": [
+     "azure",
+     "office_365"
+    ],
+    "desc": "Detects rogue MH- device registrations correlated with later sign-ins from the same user to Office, OneDrive, SharePoint or Exchange.",
+    "url": "https://detections.ai/detections/01a23c50-33dc-742f-b12a-ba182cac745a"
+   },
+   {
+    "id": "b1430c09-40c3-5e7a-84b7-f155043f4de7",
+    "title": "Rogue Device Registration via ROADtools or GraphSpy",
+    "author": "detections.ai",
+    "ws": "Hunt Packages",
+    "created": "2026-12-03",
+    "copies": 0,
+    "platforms": [
+     "azure"
+    ],
+    "desc": "Detects rogue device registrations in Entra ID using known patterns such as MH-<16 hex> device names or hardcoded OS builds of ROADtools or GraphSpy.",
+    "url": "https://detections.ai/detections/b1430c09-40c3-5e7a-84b7-f155043f4de7"
+   }
+  ],
+  "zimbra-snmp-cve-2026-73570-2026-09": [
+   {
+    "id": "01a0f496-ffac-744a-9f29-cfae05653a87",
+    "title": "Zimbra swatchdog-invoked snmptrap shell command injection",
+    "author": "Arnold Chan",
+    "ws": "Defender - KQL",
+    "created": "2026-09-30",
+    "copies": 1,
+    "platforms": [
+     "linux"
+    ],
+    "desc": "Detects command injection through the Zimbra swatchdog service's SNMP trap notifications (CVE-2026-73570).",
+    "url": "https://detections.ai/detections/01a0f496-ffac-744a-9f29-cfae05653a87"
+   }
+  ],
+  "auto-threat-actors-use-ai-assisted-framework-2026-12-01": [
+   {
+    "id": "01a1ab06-7e2e-742f-b34f-b295848153e2",
+    "title": "Defending against ARTEX and CyberStrikeAI",
+    "author": "Steven Lim",
+    "ws": "SlimKQL 2026",
+    "created": "2026-11-05",
+    "copies": 833,
+    "platforms": [],
+    "desc": "KQL Query from file: Defending against ARTEX and CyberStrikeAI.",
+    "url": "https://detections.ai/detections/01a1ab06-7e2e-742f-b34f-b295848153e2"
+   },
+   {
+    "id": "01a22e70-63b4-770f-beb2-c45351dae3e0",
+    "title": "Suspicious IP Detected in Critical Logs Source (Malicious AI Agents - ARTEX, CyberStrikeAI)",
+    "author": null,
+    "ws": "Community",
+    "created": "2026-11-30",
+    "copies": 64,
+    "platforms": [
+     "aws",
+     "azure",
+     "gcp",
+     "saas_application",
+     "network_generic"
+    ],
+    "desc": "Detects connections, authentications and API activity from IP addresses matching threat intelligence indicators tied to ARTEX and CyberStrikeAI.",
+    "url": "https://detections.ai/detections/01a22e70-63b4-770f-beb2-c45351dae3e0"
+   },
+   {
+    "id": "01a216ea-92d0-7382-8f20-c8d0fe2e4ae0",
+    "title": "Self-labelled ARTEX host artefacts",
+    "author": null,
+    "ws": "Community",
+    "created": "2026-11-26",
+    "copies": 42,
+    "platforms": [
+     "windows",
+     "linux"
+    ],
+    "desc": "Detects process and file activity carrying markers of offensive frameworks such as ARTEX, HexStrike, CyberStrikeAI and PentAGI.",
+    "url": "https://detections.ai/detections/01a216ea-92d0-7382-8f20-c8d0fe2e4ae0"
+   },
+   {
+    "id": "01a23497-4969-7399-a5b7-256b8ebd7718",
+    "title": "Internal relay: new listener plus external forwarding (CyberStrikeAI 9090 to 78)",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-12-02",
+    "copies": 4,
+    "platforms": [
+     "windows",
+     "linux"
+    ],
+    "desc": "Detects internal relay or proxy tools: the CyberStrikeAI pattern (listener on port 9090 forwarding to an external IP) or a new listening port followed by…",
+    "url": "https://detections.ai/detections/01a23497-4969-7399-a5b7-256b8ebd7718"
+   }
+  ],
+  "auto-unpacking-the-softwareok-attack-chain-a-2026-12-03": [
+   {
+    "id": "6598c009-cad1-5781-b49b-982ae111886d",
+    "title": "SoftwareOK Trojanized Installer Staging Downloads",
+    "author": "detections.ai",
+    "ws": "Hunt Packages",
+    "created": "2026-12-03",
+    "copies": 0,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Detects network, process and file events of the staging downloads of SoftwareOK trojanized installer components.",
+    "url": "https://detections.ai/detections/6598c009-cad1-5781-b49b-982ae111886d"
+   },
+   {
+    "id": "3556e41a-c32e-5439-a546-4d54b75d379b",
+    "title": "SoftwareOK Supply Chain Compromise IOC Sweep",
+    "author": "detections.ai",
+    "ws": "Hunt Packages",
+    "created": "2026-12-03",
+    "copies": 0,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Detects known IOC hashes of the SoftwareOK supply chain compromise (DeviceSync Python RAT) in file event telemetry over the past 30 days.",
+    "url": "https://detections.ai/detections/3556e41a-c32e-5439-a546-4d54b75d379b"
+   },
+   {
+    "id": "f7d60c52-968f-56a8-9dd5-bc3958ab1adb",
+    "title": "SoftwareOK KKKD.PluginHost Backdoor Plugin Execution",
+    "author": "detections.ai",
+    "ws": "Hunt Packages",
+    "created": "2026-12-03",
+    "copies": 0,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Detects the execution of the native backdoor plugin worker (KKKD.PluginHost.*) associated with the SoftwareOK supply chain attack.",
+    "url": "https://detections.ai/detections/f7d60c52-968f-56a8-9dd5-bc3958ab1adb"
+   },
+   {
+    "id": "64e8ee6c-3ee3-5d63-a6be-a3f1034f866f",
+    "title": "SoftwareOK Supply Chain Compromise Network Indicators (DeviceSync RAT)",
+    "author": "detections.ai",
+    "ws": "Hunt Packages",
+    "created": "2026-12-03",
+    "copies": 0,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Detects network connections to known C2 IP addresses and domains associated with the SoftwareOK supply chain compromise involving the DeviceSync Python RAT.",
+    "url": "https://detections.ai/detections/64e8ee6c-3ee3-5d63-a6be-a3f1034f866f"
+   },
+   {
+    "id": "8d0678bc-f8f9-5b5c-ae4e-4099f928690c",
+    "title": "SoftwareOK Supply Chain Compromise IOC Sweep - DeviceSync RAT / GlassWorm",
+    "author": "detections.ai",
+    "ws": "Hunt Packages",
+    "created": "2026-12-03",
+    "copies": 0,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Detects file hashes, DeviceSync paths and execution patterns of the SoftwareOK supply chain compromise in Defender file and process events.",
+    "url": "https://detections.ai/detections/8d0678bc-f8f9-5b5c-ae4e-4099f928690c"
+   }
+  ],
+  "fake-download-inno-offerloader-proxyware-2026-11": [
+   {
+    "id": "01a0862b-2808-745e-acc2-f11d06dd1726",
+    "title": "OfferLoader spawns eld0/eld1/eld2 with CID affiliate parameters",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-09-09",
+    "copies": 0,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Detects OfferLoader behaviour: several eld0/eld1/eld2.exe processes started on one device within a short window, each with a 'CID=' argument.",
+    "url": "https://detections.ai/detections/01a0862b-2808-745e-acc2-f11d06dd1726"
+   }
   ]
  },
  "daily": [
@@ -791,11 +1015,11 @@
    "author": "Göksel Atakan",
    "ws": "Community",
    "created": "2026-12-04",
-   "copies": 6,
+   "copies": 8,
    "platforms": [
     "azure"
    ],
-   "desc": "Flags Entra device registrations whose MH- name pattern or ROADtools default build 10.0.19041.928 matches the rogue-device campaign Huntress reported on 3 Dec…",
+   "desc": "Flags Entra device registrations whose MH- name pattern or ROADtools default build 10.0.19041.928 matches the rogue-device campaign Huntress reported on 3…",
    "url": "https://detections.ai/detections/01a2427b-49b0-7109-b240-342ed4ff3c15"
   },
   {
@@ -808,7 +1032,7 @@
    "platforms": [
     "azure"
    ],
-   "desc": "Detects anomalous sign-in and resource access activities by Entra ID service principals (SPNs), such as a single IP address signing into multiple service prin…",
+   "desc": "Detects anomalous sign-in and resource access activities by Entra ID service principals, such as one IP signing into multiple service principals.",
    "url": "https://detections.ai/detections/01a240cb-5dfe-772d-93e3-6ad70e4bb866"
   },
   {
@@ -836,7 +1060,7 @@
     "azure",
     "saas_application"
    ],
-   "desc": "Detects device registration and manipulation activities in Microsoft Entra ID (Azure AD) AuditLogs where the device name matches known campaign or tool naming…",
+   "desc": "Detects device registration and manipulation activities in Microsoft Entra ID AuditLogs where the device name matches known campaign or tool naming conventions.",
    "url": "https://detections.ai/detections/ad2f7a88-4533-5555-9f16-a9c38dd5bce2"
   },
   {
@@ -849,7 +1073,7 @@
    "platforms": [
     "azure"
    ],
-   "desc": "Detects Microsoft Entra ID audit log events where user or application IP addresses match known indicators of compromise (IOCs) associated with device-code phi…",
+   "desc": "Detects Microsoft Entra ID audit log events where user or application IP addresses match known indicators of compromise associated with device-code phishing…",
    "url": "https://detections.ai/detections/7a9c28f7-da03-5f91-b96b-1ae20c52327e"
   },
   {
@@ -946,7 +1170,7 @@
     "azure",
     "office_365"
    ],
-   "desc": "Detects possible session persistence right after device code phishing: a session touching 3 or more security-information apps within 10 seconds of its start.",
+   "desc": "Detects possible session persistence right after device code phishing: sessions touching 3 or more security-information apps within 10 seconds.",
    "url": "https://detections.ai/detections/84f3ded8-571e-5cc3-b6c5-50ea16000c96"
   },
   {
@@ -961,7 +1185,7 @@
     "saas_application",
     "azure"
    ],
-   "desc": "Detects inbox rules with a 1-2 character name that move mail to the Conversation History folder, a common way to hide notifications or phishing replies.",
+   "desc": "Detects inbox rules with a 1-2 character name that move emails to the Conversation History folder, a common way to hide notifications.",
    "url": "https://detections.ai/detections/a39e6dc2-f0af-56cb-bcc7-d7868249ce7d"
   },
   {
@@ -974,7 +1198,7 @@
    "platforms": [
     "azure"
    ],
-   "desc": "Detects devices added to Azure AD named 'iAuthFlow-Device' or with a suspicious default OS version and no manufacturer or model, a sign of unauthorized regist…",
+   "desc": "Detects devices added to Azure AD named 'iAuthFlow-Device' or with OS version 10.0.19041.928 and no manufacturer or model.",
    "url": "https://detections.ai/detections/0488d086-e8aa-540f-b3d5-dec634e91dc3"
   },
   {
@@ -990,7 +1214,7 @@
     "office_365",
     "network_generic"
    ],
-   "desc": "Sweeps network, DNS and Entra sign-in logs for connections, queries or sign-ins involving known KeyStealth indicators (domains, URLs and IPs).",
+   "desc": "Performs an IOC sweep across network, DNS and Entra sign-in logs for known KeyStealth domains, URLs and IPs.",
    "url": "https://detections.ai/detections/69312d81-d501-5e34-b184-440d6763b55f"
   },
   {
@@ -1017,7 +1241,7 @@
    "platforms": [
     "azure"
    ],
-   "desc": "Detects rogue device registration events in Entra ID using known patterns such as MH- device names or hardcoded OS builds associated with ROADtools or GraphSpy.",
+   "desc": "Detects rogue device registrations in Entra ID using known patterns such as MH-<16 hex> device names or hardcoded OS builds of ROADtools or GraphSpy.",
    "url": "https://detections.ai/detections/b1430c09-40c3-5e7a-84b7-f155043f4de7"
   },
   {
@@ -1031,7 +1255,7 @@
     "azure",
     "saas_application"
    ],
-   "desc": "Detects sign-ins from programmatic user-agents such as python-requests or Dsreg/10.0 linked to rogue Entra ID device registration after device code phishing.",
+   "desc": "Detects sign-ins from programmatic user-agents such as python-requests or Dsreg/10.0 linked to rogue Entra ID device registration.",
    "url": "https://detections.ai/detections/688097e6-2d40-5ab6-b338-1cb75b9ab053"
   },
   {
@@ -1059,19 +1283,19 @@
     "office_365",
     "saas_application"
    ],
-   "desc": "Detects device registration, addition or modification in Microsoft Entra ID audit logs where the device name matches the MH- plus 16 hex characters pattern.",
+   "desc": "Detects device registration, addition, or modification operations in Microsoft Entra ID Audit Logs where the device name matches the MH- pattern.",
    "url": "https://detections.ai/detections/9bc2e893-7fd7-5abd-b404-4dabfe24d037"
   }
  ],
  "counts": {
-  "stories": 17,
-  "storyDetections": 56,
+  "stories": 22,
+  "storyDetections": 72,
   "daily": 20,
   "cves": 2,
-  "iocStories": 13,
+  "iocStories": 16,
   "leads": 5,
   "popular": 6,
-  "intel": 31
+  "intel": 36
  },
  "popular": [
   {
@@ -1085,7 +1309,7 @@
     "azure",
     "office_365"
    ],
-   "desc": "Detects configuration changes to Microsoft Entra Connect Health recorded in Entra audit logs where the initiator is a non-user actor, such as an app or servic…",
+   "desc": "Detects configuration changes to Microsoft Entra Connect Health recorded in Entra audit logs where the initiator is a non-user actor or has no user principal…",
    "url": "https://detections.ai/detections/01a205d9-bec1-7439-b22e-548e6d90c490"
   },
   {
@@ -1098,7 +1322,7 @@
    "platforms": [
     "azure"
    ],
-   "desc": "Detects Microsoft Entra Connect Health configuration changes in Entra audit logs made by a user from an IP address not previously seen for that user in the pr…",
+   "desc": "Detects Microsoft Entra Connect Health configuration changes made by a user from an IP address not seen for that user in the prior 30 days.",
    "url": "https://detections.ai/detections/01a205d9-9821-721a-bf92-0fa5dc827a29"
   },
   {
@@ -1115,7 +1339,7 @@
     "saas_application",
     "network_generic"
    ],
-   "desc": "Detects connections, authentications and API activity from IP addresses in threat intelligence tied to ARTEX and other malicious AI agents, across cloud, SaaS…",
+   "desc": "Detects connections, authentications and API activity from IP addresses matching threat intelligence indicators tied to ARTEX and CyberStrikeAI.",
    "url": "https://detections.ai/detections/01a22e70-63b4-770f-beb2-c45351dae3e0"
   },
   {
@@ -1124,7 +1348,7 @@
    "author": "Göksel Atakan",
    "ws": "Community",
    "created": "2026-11-24",
-   "copies": 50,
+   "copies": 52,
    "platforms": [
     "azure"
    ],
@@ -1161,17 +1385,15 @@
  "cves": {
   "CVE-2026-124194": [
    {
-    "id": "01a232aa-a9a0-73fb-8c99-f02f21eb7ccd",
-    "title": "Outbound TCP 445 to Public IP from Outlook or Kernel Process",
-    "author": "Göksel Atakan",
-    "ws": "Community",
-    "created": "2026-12-01",
-    "copies": 4,
-    "platforms": [
-     "windows"
-    ],
-    "desc": "Hunts outbound TCP 445 (SMB) connections to public IP addresses from Outlook, the path a crafted message file uses to leak the user's NTLMv2 hash.",
-    "url": "https://detections.ai/detections/01a232aa-a9a0-73fb-8c99-f02f21eb7ccd"
+    "id": "01a1c8d3-7080-732a-b33b-5d3b5cd35ae2",
+    "title": "High Fidelity Outlook Zero-Day Detection",
+    "author": "Steven Lim",
+    "ws": "SlimKQL 2026",
+    "created": "2026-11-11",
+    "copies": 642,
+    "platforms": [],
+    "desc": "KQL query by Steven Lim for the Outlook zero-day (CVE-2026-124194).",
+    "url": "https://detections.ai/detections/01a1c8d3-7080-732a-b33b-5d3b5cd35ae2"
    },
    {
     "id": "01a1c9c7-c1b2-74d7-a902-4c26ecacb7fd",
@@ -1187,15 +1409,17 @@
     "url": "https://detections.ai/detections/01a1c9c7-c1b2-74d7-a902-4c26ecacb7fd"
    },
    {
-    "id": "01a1c8d3-7080-732a-b33b-5d3b5cd35ae2",
-    "title": "High Fidelity Outlook Zero-Day Detection",
-    "author": "Steven Lim",
-    "ws": "SlimKQL 2026",
-    "created": "2026-11-11",
-    "copies": 642,
-    "platforms": [],
-    "desc": "KQL query by Steven Lim for the Outlook zero-day (CVE-2026-124194).",
-    "url": "https://detections.ai/detections/01a1c8d3-7080-732a-b33b-5d3b5cd35ae2"
+    "id": "01a232aa-a9a0-73fb-8c99-f02f21eb7ccd",
+    "title": "Outbound TCP 445 to Public IP from Outlook or Kernel Process",
+    "author": "Göksel Atakan",
+    "ws": "Community",
+    "created": "2026-12-01",
+    "copies": 5,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Hunts outbound TCP 445 (SMB) connections to public IP addresses from Outlook, the path a crafted message file uses to leak the user's NTLMv2 hash.",
+    "url": "https://detections.ai/detections/01a232aa-a9a0-73fb-8c99-f02f21eb7ccd"
    }
   ],
   "CVE-2026-111497": [
@@ -1209,38 +1433,23 @@
     "platforms": [
      "Microsoft Defender XDR"
     ],
-    "desc": "Detects Node.js processes spawning shells, script hosts or download tools after exploitation of CVE-2026-111497.",
+    "desc": "Detects Node.js processes spawning shells, script hosts or download tools, the post-exploitation pattern after CVE-2026-111497.",
     "url": "https://detections.ai/detections/01a177fd-14b7-7608-acf8-d8e2e8fac9a6"
    },
    {
     "id": "01a16bc6-035f-758e-b569-c630c122fc39",
-    "title": "Node.js process spawning shell or utilities (Node2Shell CVE-2026-111497 post-exp)",
+    "title": "Node.js process spawning shell or utilities (Node2Shell CVE-2026-111497 post-exp",
     "author": "detections.ai",
     "ws": "Community",
     "created": "2026-10-24",
-    "copies": 82,
+    "copies": 83,
     "platforms": [
      "windows",
      "linux",
      "macos"
     ],
-    "desc": "Detects a Node.js process spawning a shell, interpreter or utility, a sign of remote code execution.",
+    "desc": "Detects a Node.js process spawning a shell, interpreter or utility, which may indicate RCE through CVE-2026-111497 in the Node.js Brotli decoder.",
     "url": "https://detections.ai/detections/01a16bc6-035f-758e-b569-c630c122fc39"
-   },
-   {
-    "id": "01a16bc6-1e80-713c-979e-9a74817c9981",
-    "title": "Node.js hosts affected by CVE-2026-111497 (Node2Shell) inventory hunt",
-    "author": "detections.ai",
-    "ws": "Community",
-    "created": "2026-10-24",
-    "copies": 43,
-    "platforms": [
-     "windows",
-     "linux",
-     "macos"
-    ],
-    "desc": "Finds vulnerable Node.js builds, Express and body-parser libraries through Defender vulnerability and software inventory.",
-    "url": "https://detections.ai/detections/01a16bc6-1e80-713c-979e-9a74817c9981"
    },
    {
     "id": "01a165d0-1b32-71c9-abda-a64090ebb87f",
@@ -1256,6 +1465,21 @@
     ],
     "desc": "Detects behavior where a Node.js process spawns a command shell or interpreter executing suspicious commands indicative of remote code execution, consistent…",
     "url": "https://detections.ai/detections/01a165d0-1b32-71c9-abda-a64090ebb87f"
+   },
+   {
+    "id": "01a16bc6-1e80-713c-979e-9a74817c9981",
+    "title": "Node.js hosts affected by CVE-2026-111497 (Node2Shell) inventory hunt",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-10-24",
+    "copies": 43,
+    "platforms": [
+     "windows",
+     "linux",
+     "macos"
+    ],
+    "desc": "Detects Node.js builds, Express, and body-parser libraries vulnerable to CVE-2026-111497 (Node2Shell) via Microsoft Defender vulnerability inventory, process…",
+    "url": "https://detections.ai/detections/01a16bc6-1e80-713c-979e-9a74817c9981"
    }
   ]
  },
@@ -1368,6 +1592,35 @@
      "url": "https://detections.ai/intel-exchange/01a18190-d51e-7181-b518-50dede16f715"
     }
    ]
+  },
+  "zimbra-snmp-cve-2026-73570-2026-09": {
+   "checked": 4,
+   "found": 0,
+   "reports": []
+  },
+  "auto-unpacking-the-softwareok-attack-chain-a-2026-12-03": {
+   "checked": 4,
+   "found": 4,
+   "reports": [
+    {
+     "title": "SoftwareOK Supply Chain Compromise and DeviceSync Malware",
+     "url": "https://detections.ai/intel-exchange/01a23ce7-a344-71d7-840c-e11623976d83"
+    },
+    {
+     "title": "SoftwareOK Supply Chain Attack Distributing DeviceSync RAT",
+     "url": "https://detections.ai/intel-exchange/01a23c71-ce0f-74da-8052-ed21eed85104"
+    }
+   ]
+  },
+  "auto-threat-actors-use-ai-assisted-framework-2026-12-01": {
+   "checked": 3,
+   "found": 3,
+   "reports": [
+    {
+     "title": "Storm-0940 Uses CyberStrikeAI Framework Targeting Linux Systems",
+     "url": "https://detections.ai/intel-exchange/01a23497-ca19-714a-8703-6e822e7b0ebc"
+    }
+   ]
   }
  },
  "leads": [
@@ -1456,9 +1709,9 @@
   }
  ],
  "coverage": {
-  "stories": 13,
-  "withQueries": 12,
-  "cves": 249,
+  "stories": 18,
+  "withQueries": 17,
+  "cves": 243,
   "cvesWithQueries": 2
  },
  "intel": {
@@ -1743,6 +1996,54 @@
     "created": "2026-10-23",
     "desc": "An out-of-bounds write in the Node.js Brotli decoder (Node2Shell) allows remote code execution when processing malformed compressed data.",
     "url": "https://detections.ai/intel-exchange/01a1664a-94a4-726c-9bd1-fc9d4f1606ea"
+   }
+  ],
+  "auto-device-code-phishing-campaign-plants-rog-2026-12-03": [
+   {
+    "id": "01a23c50-738f-719a-919a-52663cfffd33",
+    "title": "M365 Device Code Phishing and Rogue Entra ID Registrations",
+    "ws": "Community",
+    "created": "2026-12-03",
+    "desc": "A campaign likely involving Storm-2372 uses device code phishing to register rogue Entra ID devices and keep access to Microsoft 365.",
+    "url": "https://detections.ai/intel-exchange/01a23c50-738f-719a-919a-52663cfffd33"
+   }
+  ],
+  "auto-unpacking-the-softwareok-attack-chain-a-2026-12-03": [
+   {
+    "id": "01a23ce7-a344-71d7-840c-e11623976d83",
+    "title": "SoftwareOK Supply Chain Compromise and DeviceSync Malware",
+    "ws": "Community",
+    "created": "2026-12-03",
+    "desc": "Unattributed actors tampered with Q-Dir and DesktopOK installers to deploy DeviceSync, a Python-based RAT, and a native backdoor.",
+    "url": "https://detections.ai/intel-exchange/01a23ce7-a344-71d7-840c-e11623976d83"
+   },
+   {
+    "id": "01a23c71-ce0f-74da-8052-ed21eed85104",
+    "title": "SoftwareOK Supply Chain Attack Distributing DeviceSync RAT",
+    "ws": "Community",
+    "created": "2026-12-03",
+    "desc": "Official SoftwareOK installers were tampered with to distribute the DeviceSync Python RAT and a secondary native backdoor to Windows users.",
+    "url": "https://detections.ai/intel-exchange/01a23c71-ce0f-74da-8052-ed21eed85104"
+   }
+  ],
+  "auto-threat-actors-use-ai-assisted-framework-2026-12-01": [
+   {
+    "id": "01a23497-ca19-714a-8703-6e822e7b0ebc",
+    "title": "Storm-0940 Uses CyberStrikeAI Framework Targeting Linux Systems",
+    "ws": "Community",
+    "created": "2026-12-02",
+    "desc": "Storm-0940 and other groups use AI-assisted frameworks such as CyberStrikeAI and ARTEX to rapidly exploit Linux enterprise applications.",
+    "url": "https://detections.ai/intel-exchange/01a23497-ca19-714a-8703-6e822e7b0ebc"
+   }
+  ],
+  "zimbra-snmp-cve-2026-73570-2026-09": [
+   {
+    "id": "01a0f497-bce1-75af-b4ed-13bb22ab108a",
+    "title": "Exploitation of Zimbra Command Injection CVE-2026-73570",
+    "ws": "Community",
+    "created": "2026-09-30",
+    "desc": "Unauthenticated attackers exploit CVE-2026-73570 in Zimbra Collaboration Suite to deploy JSP webshells and exfiltrate mailbox data.",
+    "url": "https://detections.ai/intel-exchange/01a0f497-bce1-75af-b4ed-13bb22ab108a"
    }
   ]
  }
