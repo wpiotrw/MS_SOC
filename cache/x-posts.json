@@ -53,6 +53,12 @@
 "ocr": "\nAdvanced hunting @ Help resources Y @\n\n@ New query* +\n\nA Query\n\nSave Y \\@ Share link\n\n1 // SharePoint exploited to distribute Warlock ransomware\nDeviceFileEvents\n\n// Observed hash for IIS Server_dll.d11 (Storm-2603 IIS Backdoor)\n\n| project SHA2S6=\"6F6db63ece791c6dc1054F1e1231bSbbcF6c051a49bad0784569271753e24619\"\n| invoke FileProfile(\"SHA2S6\",1)\n\n| distinct GlobalPrevalence, GlobalFirstSeen, GlobalLastSeen\n\nauawn\n\nGetting started Results Query history\n\n& Export Y \u201cshow empty columns vitem {0 search \u00a9 00:04.752\n\nFilters: 3% Add filter\n\nO[etctatrrevatence GlobalFrstseen GloballastSeen\n\nOo Jul 22, 2025 5:06:59 AM Jul 22, 2025 10:40:58 AM\n\nStorm:-2603\n\ndo\n\ntera movement\n\u2018a Pree and\nImpaciet\n\na)\\| 8B @ Te) ry\n\nUse of andere and Abu of Malle Credenal acess\nDiscovery bath scripts sevicererto pesistence \u2018a Minit,\ncemmands, eter brosder | | deable Defender mechanisms in targeting SASS\n\nindaing whoa \u2018recon varegstry \u2018hed ss memory\n\n",
 "text": "#ToolShell #Warlock \ud83d\udea8 KQLWizard intel update: Storm-2603 exploited CVE-2025-53770 on 4 internet-facing SharePoint servers on 22 July, deploying Warlock ransomware via ToolShell. Initial access confirmed via observed hash for IIS_Server_dll.dll (Storm-2603 IIS Backdoor). https://t.co/O4xgheEOSI"
 },
+"1949732049524228169": {
+"author": "Steven Lim",
+"date": "2025-07-28",
+"ocr": "\nseen Se ae\n\n\u00a9 GS __\u00a9 aboutlank ee @\nEa import tmortes | BE Home MOT Sen idipaipiea\n\nPease enter you ntl Explorer search ter:\n\n|\n\n=\n\no\u2014\u2014\n",
+"text": "Microsoft Defender Threat Intelligence (MDTI) Search \ud83d\udd0d\n\nI\u2019ve created a simple JavaScript bookmarklet to help fellow defenders perform one-click searches in MDTI using Intel Explorer. In the demo video, I search for \u201cspider\u201d across all threat intelligence articles\u2014just one click https://t.co/5q1NobCNHw"
+},
 "1959634856511770858": {
 "author": "Steven Lim",
 "date": "2025-08-24",
