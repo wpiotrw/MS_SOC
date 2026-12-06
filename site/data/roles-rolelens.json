@@ -1,31 +1,18 @@
 {
- "read": "2026-12-05T11:56Z",
+ "read": "2026-12-06T11:49Z",
  "source": "Entra-Rolelens (another tenant, daily)",
  "sourceLabel": "Entra-Rolelens (another tenant, daily)",
  "sourceNote": "public repository: Entra-Rolelens (another tenant, daily)",
  "thereRead": null,
- "ourRead": "2026-12-05T11:54Z",
+ "ourRead": "2026-12-05T20:27Z",
  "keepDays": 90,
  "counts": {
   "rolesThere": 150,
-  "rolesDiffering": 1,
+  "rolesDiffering": 0,
   "thereOnly": 0,
-  "oursOnly": 3
+  "oursOnly": 0
  },
- "roles": {
-  "Tenant Governance Administrator": {
-   "templateId": "1981f584-96e9-4a6f-95b0-f522373f8fae",
-   "there": [],
-   "ours": [
-    "microsoft.directory/crossTenantAccessPolicy/basic/update",
-    "microsoft.directory/crossTenantAccessPolicy/partners/create",
-    "microsoft.directory/crossTenantAccessPolicy/partners/delete"
-   ],
-   "firstNoticed": {},
-   "thereVersion": null,
-   "thereSince": null
-  }
- },
+ "roles": {},
  "events": [],
  "permsThereOnly": [],
  "permsFirst": {},

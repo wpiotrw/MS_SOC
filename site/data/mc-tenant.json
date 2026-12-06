@@ -1,7 +1,7 @@
 {
  "read": "2026-12-06",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 672,
+ "count": 671,
  "note": null,
  "messages": [
   {
@@ -14391,35 +14391,6 @@
    ]
   },
   {
-   "id": "MC1530954",
-   "title": "Microsoft 365 apps: Draft mode for official Brand Kits",
-   "services": [
-    "Microsoft 365 apps"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-10-29",
-   "end": "2026-12-06",
-   "modified": "2026-10-29",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "User impact"
-   ],
-   "summary": "[What and why] We’re introducing Draft Mode for official Brand Kits. Draft Mode gives Brand Managers a workspace to make and review changes before publishing them. Changes remain in draft and do not affect the current live Brand Kit until the updated kit is published. [Rollout schedule] General Availability (Worldwide): Beginning in late October 2026 and expected to complete by early November 2026…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "General Availability (Worldwide): Beginning in late October 2026 and expected to complete by early November 2026."
-   ],
-   "bodyHash": "88c47c47b299df2d",
-   "rm": [
-    "574111"
-   ]
-  },
-  {
    "id": "MC1530957",
    "title": "Microsoft Teams: Threads will become the default layout for new channels created with Microsoft Graph",
    "services": [
@@ -23652,6 +23623,13 @@
    "id": "MC1540258",
    "type": "removed",
    "title": "Power Automate - Information regarding the end of support for Copilot in the designer for cloud flows or agent flows.",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-06",
+   "id": "MC1530954",
+   "type": "removed",
+   "title": "Microsoft 365 apps: Draft mode for official Brand Kits",
    "fields": {}
   }
  ]
