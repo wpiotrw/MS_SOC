@@ -1,0 +1,28 @@
+// title: Detection 4: High-Volume External Scanning Against Internet-Exposed Keycloak Port
+// date: 2026-12-06
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents
+// purpose: From the article: Detection Engineering Brief - Sunday, December 6, 2026
+// source: https://devsecopsdadattack.com/2026-12-06-detection-engineering-brief-sunday-december-6-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let KeycloakPorts = dynamic([8080, 8443]);
+DeviceNetworkEvents
+| where Timestamp > ago(1d)
+| where LocalPort in (KeycloakPorts)
+| where RemoteIPType == "Public"
+| where ActionType in ("InboundConnectionAccepted", "ConnectionRequest")
+| summarize
+    ConnectionCount = count(),
+    UniqueRemoteIPs = dcount(RemoteIP)
+    by DeviceId, DeviceName, LocalPort, HourBucket = bin(Timestamp, 1h)
+| where ConnectionCount > 50 or UniqueRemoteIPs > 10
+| project
+    HourBucket,
+    DeviceName,
+    DeviceId,
+    LocalPort,
+    ConnectionCount,
+    UniqueRemoteIPs
+| order by UniqueRemoteIPs desc, ConnectionCount desc

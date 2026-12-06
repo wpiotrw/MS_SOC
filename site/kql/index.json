@@ -1,5 +1,63 @@
 [
  {
+  "file": "articles/2026-12-06-detection-4-high-volume-external-scanning-against-internet.kql",
+  "title": "Detection 4: High-Volume External Scanning Against Internet-Exposed Keycloak Port",
+  "date": "2026-12-06",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Sunday, December 6, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-06-detection-engineering-brief-sunday-december-6-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-06-detection-engineering-brief-sunday-december-6-2026/"
+ },
+ {
+  "file": "articles/2026-12-06-detection-3-malformed-base64-input-to-keycloak-authenticatio.kql",
+  "title": "Detection 3: Malformed Base64 Input to Keycloak Authentication Endpoint Indicating CVE-2026-114938 Exploitation Attempt",
+  "date": "2026-12-06",
+  "product": "Sentinel",
+  "tables": [
+   "CommonSecurityLog"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Sunday, December 6, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-06-detection-engineering-brief-sunday-december-6-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-06-detection-engineering-brief-sunday-december-6-2026/"
+ },
+ {
+  "file": "articles/2026-12-06-detection-2-python-backdoor-establishing-outbound-connection.kql",
+  "title": "Detection 2: Python Backdoor Establishing Outbound Connection with Persistence Artifact",
+  "date": "2026-12-06",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents",
+   "DeviceRegistryEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Sunday, December 6, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-06-detection-engineering-brief-sunday-december-6-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-06-detection-engineering-brief-sunday-december-6-2026/"
+ },
+ {
+  "file": "articles/2026-12-06-detection-1-tampered-softwareok-installer-spawning-python-in.kql",
+  "title": "Detection 1: Tampered SoftwareOK Installer Spawning Python Interpreter",
+  "date": "2026-12-06",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Sunday, December 6, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-06-detection-engineering-brief-sunday-december-6-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-06-detection-engineering-brief-sunday-december-6-2026/",
+  "incident": "auto-unpacking-the-softwareok-attack-chain-a-2026-12-03"
+ },
+ {
   "file": "2026-12-06-windows-server-2016-devices-before-end-of-security-updates.kql",
   "title": "Windows Server 2016 devices onboarded to Defender for Endpoint, with build, revision and machine group - the estate that loses security updates in January 2027",
   "date": "2026-12-06",

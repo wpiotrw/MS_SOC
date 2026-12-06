@@ -1,0 +1,28 @@
+// title: Detection 3: Malformed Base64 Input to Keycloak Authentication Endpoint Indicating CVE-2026-114938 Exploitation Attempt
+// date: 2026-12-06
+// product: Sentinel
+// tables: CommonSecurityLog
+// purpose: From the article: Detection Engineering Brief - Sunday, December 6, 2026
+// source: https://devsecopsdadattack.com/2026-12-06-detection-engineering-brief-sunday-december-6-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+CommonSecurityLog
+| where TimeGenerated > ago(7d)
+| where RequestURL has_any ("/auth/realms", "/realms", "/protocol/openid-connect", "/token")
+| where isnotempty(RequestBody)
+| extend Base64Candidates = extract_all(@"[A-Za-z0-9+/=]{200,}", RequestBody)
+| extend MalformedChars = extract_all(@"[^A-Za-z0-9+/=\t\r\n ]{3,}", RequestBody)
+| where array_length(Base64Candidates) > 0 or array_length(MalformedChars) > 0
+| project
+    TimeGenerated,
+    SourceIP,
+    DestinationPort,
+    RequestURL,
+    Activity,
+    DeviceVendor,
+    DeviceProduct,
+    Base64Candidates,
+    MalformedChars,
+    RequestBody
+| order by TimeGenerated desc
