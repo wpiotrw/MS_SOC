@@ -2024,6 +2024,14 @@
 "date":"2026-12-01",
 "group":"community",
 "found":"2026-12-04"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2021-24112":{
+"title":"CVE-2021-24112 .NET Core Remote Code Execution Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2021-24112",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-06",
+"group":"microsoft",
+"found":"2026-12-06"
 }
 },
 "final":"2026-11-30",
@@ -5203,14 +5211,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-02",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-03",
 "text":"August 1, 2026."
 },
@@ -5308,6 +5308,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-05",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-06",
 "text":"August 1, 2026."
 },
 {
@@ -5849,7 +5857,7 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-05",
+"seen":"2026-12-06",
 "text":"early February 2026."
 },
 {
@@ -5857,7 +5865,7 @@
 "key":"#0",
 "was":"Jul 2027",
 "now":"Feb 2027",
-"seen":"2026-12-05",
+"seen":"2026-12-06",
 "text":"February 2027."
 },
 {
@@ -10089,7 +10097,7 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-05",
+"seen":"2026-12-06",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -10097,7 +10105,7 @@
 "key":"rollout begins in early and is expected to complete by late#1",
 "was":"late Jun 2026",
 "now":"late Mar 2026",
-"seen":"2026-12-05",
+"seen":"2026-12-06",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -23471,6 +23479,126 @@
 "title":"Rounding Rules for GST Invoices in C#: Where the Paise Go Missing",
 "source":"NeonTiger12",
 "link":"https://dev.to/solverteam_2bfcd15809a73c/rounding-rules-for-gst-invoices-in-c-where-the-paise-go-missing-2lja"
+},
+{
+"day":"2026-12-06",
+"cid":"c-mc1552387",
+"type":"material",
+"name":"Microsoft Defender for Identity classic alerts (Remote code execution attempt and pass-the-hash)",
+"group":"microsoft",
+"title":"CVE-2021-24112 .NET Core Remote Code Execution Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2021-24112"
+},
+{
+"day":"2026-12-06",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2021-24112 .NET Core Remote Code Execution Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2021-24112"
+},
+{
+"day":"2026-12-06",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2023-50387 MITRE: CVE-2023-50387 DNSSEC verification complexity can be exploited to exhaust CPU resources and stall DNS resolvers",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-50387"
+},
+{
+"day":"2026-12-06",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2024-21626 GitHub: CVE-2024-21626 Container breakout through process.cwd trickery and leaked fds",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-21626"
+},
+{
+"day":"2026-12-06",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2024-21907 VulnCheck: CVE-2024-21907 Improper Handling of Exceptional Conditions in Newtonsoft.Json",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-21907"
+},
+{
+"day":"2026-12-06",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-87612: Type confusion in V8",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87612"
+},
+{
+"day":"2026-12-06",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-87587: Use after free in V8",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87587"
+},
+{
+"day":"2026-12-06",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-91728: Integer overflow",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-91728"
+},
+{
+"day":"2026-12-06",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-87625: Use after free in V8",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87625"
+},
+{
+"day":"2026-12-06",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-87601: Race condition in V8",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87601"
+},
+{
+"day":"2026-12-06",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-87536: Use after free in V8",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87536"
+},
+{
+"day":"2026-12-06",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-87489: Memory corruption in V8",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87489"
 }
 ],
 "archive":{
@@ -30297,6 +30425,94 @@
 "date":"2026-12-05",
 "group":"microsoft",
 "found":"2026-12-05"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2021-24112":{
+"title":"CVE-2021-24112 .NET Core Remote Code Execution Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2021-24112",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-06",
+"group":"microsoft",
+"found":"2026-12-06"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-50387":{
+"title":"CVE-2023-50387 MITRE: CVE-2023-50387 DNSSEC verification complexity can be exploited to exhaust CPU resources and stall DNS resolvers",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-50387",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-06",
+"group":"microsoft",
+"found":"2026-12-06"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-21626":{
+"title":"CVE-2024-21626 GitHub: CVE-2024-21626 Container breakout through process.cwd trickery and leaked fds",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-21626",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-06",
+"group":"microsoft",
+"found":"2026-12-06"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-21907":{
+"title":"CVE-2024-21907 VulnCheck: CVE-2024-21907 Improper Handling of Exceptional Conditions in Newtonsoft.Json",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-21907",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-06",
+"group":"microsoft",
+"found":"2026-12-06"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87612":{
+"title":"Chromium CVE-2026-87612: Type confusion in V8",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87612",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-06",
+"group":"microsoft",
+"found":"2026-12-06"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87587":{
+"title":"Chromium CVE-2026-87587: Use after free in V8",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87587",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-06",
+"group":"microsoft",
+"found":"2026-12-06"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-91728":{
+"title":"Chromium CVE-2026-91728: Integer overflow",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-91728",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-06",
+"group":"microsoft",
+"found":"2026-12-06"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87625":{
+"title":"Chromium CVE-2026-87625: Use after free in V8",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87625",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-06",
+"group":"microsoft",
+"found":"2026-12-06"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87601":{
+"title":"Chromium CVE-2026-87601: Race condition in V8",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87601",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-06",
+"group":"microsoft",
+"found":"2026-12-06"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87536":{
+"title":"Chromium CVE-2026-87536: Use after free in V8",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87536",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-06",
+"group":"microsoft",
+"found":"2026-12-06"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87489":{
+"title":"Chromium CVE-2026-87489: Memory corruption in V8",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87489",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-06",
+"group":"microsoft",
+"found":"2026-12-06"
 }
 },
 "final":"2026-10-13",
