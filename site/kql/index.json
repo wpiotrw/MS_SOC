@@ -40666,5 +40666,41 @@
   "author": "KQL Query (Bert-Jan Pals)",
   "link": "https://kqlquery.com/posts/clickfix-gift-that-keeps-on-giving/",
   "incident": "auto-clickfix-the-gift-that-keeps-on-giving-2026-06-30"
+ },
+ {
+  "file": "2026-12-06-authentication-strength-and-methods-policy-changes-90-days.kql",
+  "title": "Authentication strength and authentication methods policy changes in the last 90 days, with who made them and which policy",
+  "date": "2026-12-06",
+  "product": "Entra",
+  "tables": [
+   "AuditLogs"
+  ],
+  "purpose": "AuditLogs rows whose OperationName is one of the Authentication Strength Policy / Combination Configuration activities or Authentication Methods Policy Update / Reset, with the initiating user or app, the target policy name and the result. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-06-windows-server-2016-devices-before-end-of-security-updates.kql",
+  "title": "Windows Server 2016 devices onboarded to Defender for Endpoint, with build, revision and machine group - the estate that loses security updates in January 2027",
+  "date": "2026-12-06",
+  "product": "Windows Server",
+  "tables": [
+   "DeviceInfo"
+  ],
+  "purpose": "DeviceInfo latest record per DeviceId (arg_max on Timestamp) where OSPlatform is WindowsServer2016, with OSBuild, OsBuildRevision, MachineGroup, OnboardingStatus and PublicIP. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceinfo-table",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-06-service-principals-idle-30-days-app-governance-last-used-paused.kql",
+  "title": "Service principals that signed in during the last 90 days but not in the last 30 - the unused apps app governance's paused 'Last used' policies no longer flag",
+  "date": "2026-12-06",
+  "product": "MDA",
+  "tables": [
+   "AADServicePrincipalSignInLogs"
+  ],
+  "purpose": "AADServicePrincipalSignInLogs successful sign-ins (ResultType 0) over 90 days, last sign-in per ServicePrincipalId and AppId, kept where the last one is older than 30 days, with the resources it reached. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs",
+  "kind": "brief"
  }
 ]

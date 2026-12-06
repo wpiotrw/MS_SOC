@@ -1,0 +1,13 @@
+// Microsoft SOC Brief 6 Dec 2026 - authentication strength and methods policy changes (MC1550537, SMS and voice retirement)
+// Activity names: https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-audit-activities#authentication-methods
+// Not run against a tenant in this pass.
+AuditLogs
+| where TimeGenerated > ago(90d)
+| where OperationName in (
+    "Authentication Strength Policy Create", "Authentication Strength Policy Update", "Authentication Strength Policy Delete",
+    "Authentication Strength Combination Configuration Create", "Authentication Strength Combination Configuration Update",
+    "Authentication Strength Combination Configuration Delete", "Authentication Methods Policy Update", "Authentication Methods Policy Reset")
+| extend Actor = coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName))
+| extend Policy = tostring(TargetResources[0].displayName)
+| project TimeGenerated, OperationName, Result, Actor, Policy, CorrelationId
+| order by TimeGenerated desc
