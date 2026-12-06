@@ -98,6 +98,7 @@ https://learn.microsoft.com/en-us/intune/device-configuration/collect-device-pro
 https://learn.microsoft.com/en-us/intune/device-configuration/create-device-profile
 https://learn.microsoft.com/en-us/intune/device-configuration/endpoint-security/account-protection
 https://learn.microsoft.com/en-us/intune/device-configuration/endpoint-security/antivirus
+https://learn.microsoft.com/en-us/intune/device-configuration/endpoint-security/firewall
 https://learn.microsoft.com/en-us/intune/device-configuration/endpoint-security/manage-app-control
 https://learn.microsoft.com/en-us/intune/device-configuration/endpoint-security/manage-policies
 https://learn.microsoft.com/en-us/intune/device-configuration/endpoint-security/monitor-encryption
@@ -165,6 +166,7 @@ https://learn.microsoft.com/en-us/intune/device-management/inventory-and-status/
 https://learn.microsoft.com/en-us/intune/device-management/inventory-and-status/rename-device
 https://learn.microsoft.com/en-us/intune/device-management/overview
 https://learn.microsoft.com/en-us/intune/device-management/reports/export-graph-apis
+https://learn.microsoft.com/en-us/intune/device-management/reports/overview
 https://learn.microsoft.com/en-us/intune/device-management/tools/deploy-remediations
 https://learn.microsoft.com/en-us/intune/device-management/tools/management-extension-windows
 https://learn.microsoft.com/en-us/intune/device-management/tools/run-powershell-scripts-windows
@@ -262,7 +264,9 @@ https://learn.microsoft.com/en-us/intune/intune-service/configure-wifi
 https://learn.microsoft.com/en-us/intune/intune-service/create-device-categories
 https://learn.microsoft.com/en-us/intune/intune-service/create-device-profile
 https://learn.microsoft.com/en-us/intune/intune-service/developer/data-warehouse-app-only-auth
+https://learn.microsoft.com/en-us/intune/intune-service/device-configuration/endpoint-security/firewall
 https://learn.microsoft.com/en-us/intune/intune-service/device-details
+https://learn.microsoft.com/en-us/intune/intune-service/device-management/reports/overview
 https://learn.microsoft.com/en-us/intune/intune-service/device-security/microsoft-defender/security-settings-management
 https://learn.microsoft.com/en-us/intune/intune-service/device-security/security-baselines/stig-audit-baseline
 https://learn.microsoft.com/en-us/intune/intune-service/edit-device-properties

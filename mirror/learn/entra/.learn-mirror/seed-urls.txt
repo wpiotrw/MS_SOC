@@ -263,6 +263,7 @@ https://learn.microsoft.com/en-us/entra/identity-platform/content-security-polic
 https://learn.microsoft.com/en-us/entra/identity-platform/how-to-migrate-native-authentication-v1-v2
 https://learn.microsoft.com/en-us/entra/identity-platform/how-to-native-authentication-configure-app
 https://learn.microsoft.com/en-us/entra/identity-platform/howto-configure-app-instance-property-locks
+https://learn.microsoft.com/en-us/entra/identity-platform/identifier-uri-restrictions
 https://learn.microsoft.com/en-us/entra/identity-platform/optional-claims
 https://learn.microsoft.com/en-us/entra/identity-platform/permissions-consent-overview
 https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-native-authentication
@@ -373,6 +374,7 @@ https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/admin-consent-w
 https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/application-properties
 https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/assign-user-or-group-access-portal
 https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/block-password-addition
+https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-app-management-policies
 https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/protect-against-consent-phishing
 https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/publish-app-gallery
 https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/tenant-restrictions
@@ -479,6 +481,7 @@ https://learn.microsoft.com/en-us/entra/tutorial-directory-extension-group-provi
 https://learn.microsoft.com/en-us/entra/tutorial-group-provisioning
 https://learn.microsoft.com/en-us/entra/tutorial-users-groups-provisioning-walkthrough
 https://learn.microsoft.com/en-us/entra/verified-id/high-assurance
+https://learn.microsoft.com/en-us/entra/verified-id/how-to-create-a-free-developer-account
 https://learn.microsoft.com/en-us/entra/verified-id/whats-new
 https://learn.microsoft.com/en-us/entra/workload-id/troubleshoot-revoked-credentials
 https://learn.microsoft.com/en-us/entra/workload-id/workload-identities-set-up-flexible-federated-identity-credential
