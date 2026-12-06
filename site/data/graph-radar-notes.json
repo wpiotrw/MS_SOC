@@ -781,6 +781,201 @@
     "\"crossCloudMeetingConfiguration\" (web)",
     "crossCloudMeetingConfiguration cross-tenant access default Graph (Microsoft Learn)"
    ]
+  },
+  "crossTenantAccessPolicyConfigurationDefault|protectedContentSharing": {
+   "title": "Protected content sharing in the default cross-tenant settings",
+   "what": "A block in the default cross-tenant access settings. The name points to sharing protected (encrypted, labelled) content with other organizations. Nothing published yet.",
+   "uses": [
+    "Read it when partners cannot open your encrypted mail or labelled files",
+    "Keep it on the watch list with the Purview sensitivity label settings"
+   ],
+   "basis": "name",
+   "checked": "2026-12-06",
+   "articles": [
+    {
+     "title": "Get policyDeletableItem (beta) - example response for a deleted crossTenantAccessPolicyConfigurationPartner",
+     "url": "https://learn.microsoft.com/en-us/graph/api/policydeletableitem-get?view=graph-rest-beta",
+     "by": "Microsoft Graph docs",
+     "date": "2026-10-08",
+     "rel": "names-it",
+     "key": "learnmicrosoftcom",
+     "says": "The example response for a deleted cross-tenant partner configuration includes protectedContentSharing with inboundAllowed null and outboundAllowed null. The property is not described.",
+     "kind": "graph-reference"
+    },
+    {
+     "title": "terraform-provider-microsoft365 api_docs.md - captured portal GET /policies/crossTenantAccessPolicy/default",
+     "url": "https://github.com/deploymenttheory/terraform-provider-microsoft365/blob/main/internal/services/resources/identity_and_access/graph_beta/cross_tenant_access_default_settings/api_docs.md",
+     "by": "deploymenttheory (ShocOne)",
+     "date": "",
+     "rel": "names-it",
+     "key": "deploymenttheory",
+     "says": "A captured Entra portal GET of the default cross-tenant policy shows protectedContentSharing with inboundAllowed true and outboundAllowed true.",
+     "tested": "GET only (captured portal traffic); true/true",
+     "kind": "code-tool"
+    },
+    {
+     "title": "crossTenantAccessPolicyConfigurationDefault resource type (beta)",
+     "url": "https://learn.microsoft.com/graph/api/resources/crosstenantaccesspolicyconfigurationdefault?view=graph-rest-beta",
+     "by": "Microsoft Graph docs",
+     "date": "2026-12-06",
+     "rel": "doc",
+     "key": "learn-default-beta",
+     "says": "The beta reference of the default cross-tenant settings does not list protectedContentSharing in its properties or JSON representation (checked 6 Dec 2026).",
+     "kind": "graph-reference"
+    }
+   ],
+   "values": [
+    {
+     "name": "protectedContentSharing.inboundAllowed",
+     "type": "Boolean (nullable)",
+     "accepted": "true, false or null",
+     "what": "Allowed for people and content coming in from other organizations. The portal's default policy: true / true.",
+     "src": "deploymenttheory"
+    },
+    {
+     "name": "protectedContentSharing.outboundAllowed",
+     "type": "Boolean (nullable)",
+     "accepted": "true, false or null",
+     "what": "Allowed going out to other organizations. Partner entries in Microsoft's examples carry null.",
+     "src": "deploymenttheory"
+    }
+   ],
+   "caveats": [
+    "Shown only in Microsoft's example responses (partner objects), never in a property table; nobody has published a PATCH."
+   ],
+   "by": "morning routine",
+   "searched": [
+    "\"protectedContentSharing\" crossTenantAccessPolicy"
+   ]
+  },
+  "organization|onPremisesSyncStatus": {
+   "title": "Organization: on-premises sync status",
+   "what": "A new property of the organization object. The name says it reports the state of directory synchronization (Entra Connect or Cloud Sync) for the tenant. Nothing published yet.",
+   "uses": [
+    "When documented: one call to see whether sync runs, next to onPremisesLastSyncDateTime",
+    "Monitoring: alert when the status changes"
+   ],
+   "basis": "name",
+   "checked": "2026-12-06",
+   "articles": [
+    {
+     "title": "entra organization list (CLI for Microsoft 365 docs) - example JSON output",
+     "url": "https://github.com/pnp/cli-microsoft365/blob/main/docs/docs/cmd/entra/organization/organization-list.mdx",
+     "by": "PnP CLI for Microsoft 365",
+     "date": "",
+     "rel": "names-it",
+     "key": "pnp",
+     "says": "The example JSON output of 'm365 entra organization list' includes \"onPremisesSyncStatus\": [].",
+     "kind": "code-tool"
+    },
+    {
+     "title": "AzRanger - OrganizationSettings.cs",
+     "url": "https://github.com/HackmichNet/AzRanger/blob/main/AzRanger/Models/MSGraph/OrganizationSettings.cs",
+     "by": "HackmichNet (AzRanger)",
+     "date": "",
+     "rel": "names-it",
+     "key": "hackmichnet",
+     "says": "Models onPremisesSyncStatus as an array of objects with attributeSetName (string), state (string) and version (int).",
+     "kind": "code-tool"
+    },
+    {
+     "title": "Entra ID Connect - Sync details.ps1",
+     "url": "https://github.com/alflokken/PSGraphToolbox/blob/main/utils/scripts/Entra%20ID%20Connect%20-%20Sync%20details.ps1",
+     "by": "alflokken (PSGraphToolbox)",
+     "date": "",
+     "rel": "names-it",
+     "key": "alflokken",
+     "says": "Selects onpremisesSyncStatus from beta /organization together with the documented sync fields, as part of 'onprem sync details'.",
+     "tested": "GET only; no output shown",
+     "kind": "code-tool"
+    },
+    {
+     "title": "DODCOAZT.md (Zero Trust checks)",
+     "url": "https://github.com/Cyberlorians/Articles/blob/main/DODCOAZT.md",
+     "by": "Cyberlorians",
+     "date": "",
+     "rel": "names-it",
+     "key": "cyberlorians",
+     "says": "Shows the on-premises synchronization status with $(Get-MgOrganization).AdditionalProperties.onPremisesSyncStatus.state.",
+     "kind": "community-blog"
+    },
+    {
+     "title": "organization resource type (beta)",
+     "url": "https://learn.microsoft.com/graph/api/resources/organization?view=graph-rest-beta",
+     "by": "Microsoft Graph docs",
+     "date": "2026-12-06",
+     "rel": "doc",
+     "key": "learn-org-beta",
+     "says": "The beta reference of the organization resource lists onPremisesLastSyncDateTime, onPremisesLastPasswordSyncDateTime and onPremisesSyncEnabled, but not onPremisesSyncStatus (checked 6 Dec 2026).",
+     "kind": "graph-reference"
+    }
+   ],
+   "values": [
+    {
+     "name": "onPremisesSyncStatus[]",
+     "type": "array of objects",
+     "accepted": "[] in the CLI for Microsoft 365 docs",
+     "what": "One entry per attribute set.",
+     "src": "pnp"
+    },
+    {
+     "name": "onPremisesSyncStatus[].attributeSetName / .state / .version",
+     "type": "String / String / Int",
+     "accepted": "no values published",
+     "what": "The shape from AzRanger's model; Cyberlorians reads .state as the on-premises sync status.",
+     "src": "hackmichnet cyberlorians"
+    }
+   ],
+   "by": "morning routine",
+   "searched": [
+    "\"onPremisesSyncStatus\" organization Microsoft Graph"
+   ]
+  },
+  "identitySecurityDefaultsEnforcementPolicy|controlTypes": {
+   "title": "Security defaults: which controls they enforce",
+   "what": "A list on the security defaults policy. The name says which controls security defaults enforce (for example MFA registration, blocking legacy authentication). Nothing published yet.",
+   "uses": [
+    "Read it in tenants that run security defaults - it may show which protections are on",
+    "Watch it: a list of controls hints that security defaults may become configurable control by control"
+   ],
+   "basis": "name",
+   "checked": "2026-12-06",
+   "articles": [
+    {
+     "title": "IntuneCD - update/Entra/SecurityDefaults.py",
+     "url": "https://github.com/almenscorner/IntuneCD/blob/main/src/IntuneCD/update/Entra/SecurityDefaults.py",
+     "by": "almenscorner (Tobias Almén)",
+     "date": "",
+     "rel": "names-it",
+     "key": "almenscorner",
+     "says": "IntuneCD leaves controlTypes out of the compare and update of the security defaults policy, along with securityDefaultsUpsell, displayName and description.",
+     "kind": "code-tool"
+    },
+    {
+     "title": "nodoc-ibiza-iam - security_defaults.yml (undocumented portal API /SecurityDefaults/Configuration)",
+     "url": "https://github.com/dolphinsec/nodoc-ibiza-iam/blob/main/specification/security_defaults.yml",
+     "by": "dolphinsec",
+     "date": "",
+     "rel": "names-it",
+     "key": "dolphinsec",
+     "says": "An OpenAPI spec of the undocumented portal endpoint /SecurityDefaults/Configuration lists controlTypes as a nullable array with example null, next to isEnabled and ignoreBaselineProtectionPolicies.",
+     "kind": "code-tool"
+    },
+    {
+     "title": "identitySecurityDefaultsEnforcementPolicy resource type",
+     "url": "https://learn.microsoft.com/graph/api/resources/identitysecuritydefaultsenforcementpolicy",
+     "by": "Microsoft Graph docs",
+     "date": "2026-12-06",
+     "rel": "doc",
+     "key": "learn-secdef",
+     "says": "The reference lists only description, displayName, id and isEnabled; controlTypes is not documented (checked 6 Dec 2026).",
+     "kind": "graph-reference"
+    }
+   ],
+   "by": "morning routine",
+   "searched": [
+    "\"controlTypes\" identitySecurityDefaultsEnforcementPolicy security defaults"
+   ]
   }
  }
 }
