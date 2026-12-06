@@ -1339,6 +1339,58 @@
      "says": "The post itself: legacy Teams retention policies that cover Copilot will be treated as Teams-only."
     }
    ]
+  },
+  {
+   "key": "onedrive-quota-license-fix-2027-01",
+   "ids": [
+    "MC1567261"
+   ],
+   "title": "OneDrive quota follows the storage plan again: some plan combinations lose the 1 TB quota, users above it go read-only",
+   "scriptable": true,
+   "checked": "2026-12-06",
+   "sdk": "Microsoft Graph PowerShell SDK (Microsoft.Graph.Authentication, .Users, .Identity.DirectoryManagement, .Files)",
+   "dates": "Rollout early to late January 2027; act by 29/01/2027 (MC1567261, published 24/11/2026).",
+   "blocks": [
+    {
+     "t": "Find OneDrives that will be above the corrected quota",
+     "kind": "read",
+     "scopes": "User.Read.All, Organization.Read.All, Files.Read.All (application)",
+     "code": "# Read only. Lists every OneDrive whose used space is above the quota the user's storage plan gives, and every OneDrive already nearing, critical or exceeded.\n# Reading every user's drive needs an app-only connection (certificate) with Files.Read.All as an application permission.\nConnect-MgGraph -ClientId '<app id>' -TenantId '<tenant id>' -CertificateThumbprint '<thumbprint>' -NoWelcome\n# Fill in from Get-MgSubscribedSku: SKU part numbers of your Deskless / Basic / Plan 2A style licences and the quota (GB) each gives (MC1567261 lists 2, 5, 10 and 100 GB).\n$planGB = @{ '<SKU part number>' = 5 }  # value = the quota in GB that SKU gives\n$skus = @{}; Get-MgSubscribedSku -All | ForEach-Object { $skus[$_.SkuId] = $_.SkuPartNumber }\n$rows = foreach ($u in Get-MgUser -All -Filter 'assignedLicenses/$count ne 0' -ConsistencyLevel eventual -CountVariable n -Property Id, UserPrincipalName, AssignedLicenses) {\n    $parts = $u.AssignedLicenses | ForEach-Object { $skus[$_.SkuId] }\n    $limit = ($parts | Where-Object { $planGB.ContainsKey($_) } | ForEach-Object { $planGB[$_] } | Measure-Object -Maximum).Maximum\n    if (-not $limit) { continue }\n    $drive = Get-MgUserDrive -UserId $u.Id -ErrorAction SilentlyContinue\n    if (-not $drive) { continue }\n    $usedGB = [math]::Round($drive.Quota.Used / 1GB, 2)\n    [pscustomobject]@{ User = $u.UserPrincipalName; Licences = ($parts -join ', '); QuotaNowGB = [math]::Round($drive.Quota.Total / 1GB); PlanGB = $limit; UsedGB = $usedGB; State = $drive.Quota.State; OverAfterFix = ($usedGB -gt $limit) }\n}\n$rows | Where-Object OverAfterFix | Sort-Object UsedGB -Descending | Export-Csv -Path .\\onedrive-over-plan-quota.csv -NoTypeInformation -Encoding UTF8\n\"{0} of {1} OneDrives with a storage plan would be above it after the fix\" -f @($rows | Where-Object OverAfterFix).Count, @($rows).Count",
+     "src": [
+      "https://mc.merill.net/message/MC1567261",
+      "https://learn.microsoft.com/graph/api/resources/quota?view=graph-rest-1.0"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "t": "Message Center MC1567261",
+     "u": "https://mc.merill.net/message/MC1567261",
+     "says": "Storage plans (Deskless 2 GB, Basic 5 GB, Basic P2/Plan 2A 10 GB, OneDrive Clipchamp 100 GB) combined with some non-storage plans no longer give 1 TB from January 2027; OneDrives above the corrected quota become read-only."
+    },
+    {
+     "t": "Microsoft Learn: quota resource type",
+     "u": "https://learn.microsoft.com/graph/api/resources/quota?view=graph-rest-1.0",
+     "says": "A drive's quota carries total, used, remaining, deleted and state (normal, nearing, critical, exceeded); exceeded blocks new files until the drive is under quota."
+    }
+   ]
+  },
+  {
+   "key": "teams-vdi-omnissa-mac",
+   "ids": [
+    "MC1565967"
+   ],
+   "title": "Teams: new VDI solution for Omnissa (Horizon) on Mac endpoints",
+   "scriptable": false,
+   "checked": "2026-12-06",
+   "why": "A change in the Teams client and the virtual-desktop optimisation on Mac endpoints; it has no Graph, Exchange Online or Teams PowerShell setting to read or change.",
+   "sources": [
+    {
+     "t": "Message Center MC1565967",
+     "u": "https://mc.merill.net/message/MC1565967",
+     "says": "Microsoft announces a new Teams VDI optimisation solution for Omnissa on Mac endpoints (plan for change, published 23 November 2026)."
+    }
+   ]
   }
  ]
 }
