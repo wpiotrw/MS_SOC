@@ -425,9 +425,9 @@
     "M365 workloads"
    ],
    "status": "active",
-   "updated": "2026-12-02",
+   "updated": "2026-12-06",
    "by": "morning routine",
-   "summary": "On 21 October Microsoft Threat Intelligence published its analysis of a large, AI-automated campaign by Storm-0940, which it describes as a China-state aligned actor active since 2021, using the open-source ARTEX penetration-testing framework. Microsoft says it assesses that Storm-0940 was responsible for the ConnectWise supply-chain compromise of the multi-tenant Cloud Backup application, and that the actor reached privileged cloud access in some cases less than three hours after first targeting. After taking control of ConnectWise application identities, the actor signed in to more than 2,250 downstream tenants through applications those customers had already trusted, and in some tenants moved on to Graph reconnaissance, credential additions to applications and privileged role changes, including one application that gave itself Global Administrator. Microsoft states this was not caused by a vulnerability in or compromise of Microsoft systems, and that a sign-in does not by itself prove data was accessed. The page does not say how the ConnectWise identities were first compromised. On 6 November Microsoft reported a second, unrelated actor (Storm-3358) using the same ARTEX framework against the financial sector, so ARTEX tooling alone does not identify Storm-0940. On 25 November Microsoft published a defender guide to ARTEX itself: an AI penetration-testing framework released in July 2026, whose agents use common tools (nmap, sqlmap, hydra, Metasploit, hashcat) and by default do not hide their activity; it names Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon and Salt Typhoon as actors integrating it, and lists the default user agents artex-enrich/* and norma/*.",
+   "summary": "On 21 October Microsoft Threat Intelligence published its analysis of a large, AI-automated campaign by Storm-0940, which it describes as a China-state aligned actor active since 2021, using the open-source ARTEX penetration-testing framework. Microsoft says it assesses that Storm-0940 was responsible for the ConnectWise supply-chain compromise of the multi-tenant Cloud Backup application, and that the actor reached privileged cloud access in some cases less than three hours after first targeting. After taking control of ConnectWise application identities, the actor signed in to more than 2,250 downstream tenants through applications those customers had already trusted, and in some tenants moved on to Graph reconnaissance, credential additions to applications and privileged role changes, including one application that gave itself Global Administrator. Microsoft states this was not caused by a vulnerability in or compromise of Microsoft systems, and that a sign-in does not by itself prove data was accessed. The page does not say how the ConnectWise identities were first compromised. On 6 November Microsoft reported a second, unrelated actor (Storm-3358) using the same ARTEX framework against the financial sector, so ARTEX tooling alone does not identify Storm-0940. On 25 November Microsoft published a defender guide to ARTEX itself: an AI penetration-testing framework released in July 2026, whose agents use common tools (nmap, sqlmap, hydra, Metasploit, hashcat) and by default do not hide their activity; it names Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon and Salt Typhoon as actors integrating it, and lists the default user agents artex-enrich/* and norma/*. On 5 December the FBI (IC3 PSA I-120526-PSA) warned that ARTEX and similar frameworks are used against government and critical-infrastructure organizations since at least October 2026, including testing of ADFS, Azure AD and Exchange EWS sign-in and the hijacking of service accounts and API tokens; the PSA does not name Storm-0940.",
    "timeline": [
     {
      "date": "2026-10-10",
@@ -463,6 +463,11 @@
      "date": "2026-11-29",
      "text": "Microsoft shows its Perception 'Protect against a threat' playbook run on ARTEX reports; top exposures it ranked were API Management operations allowing anonymous access, web and Function Apps without platform authentication, internet-reachable VMs with exploitable critical CVEs, and storage allowing public or shared-key access.",
      "src": "Microsoft Security blog"
+    },
+    {
+     "date": "2026-12-05",
+     "text": "FBI and IC3 publish PSA I-120526-PSA on ARTEX and other 'super intelligence' frameworks automating intrusions against government, law enforcement and critical infrastructure since at least October 2026: discovery and testing of ADFS, Azure AD and Exchange EWS authentication, password spraying through proxies, hijacking of non-human identities, service accounts and API tokens. It lists IP addresses to vet before blocking and does not name Storm-0940.",
+     "src": "https://www.ic3.gov/PSA/2026/PSA261205"
     }
    ],
    "rootCause": "Microsoft names no software vulnerability. The contributing factors it lists are compromised multi-tenant application identities holding high privileges, the trust and consent customers had already granted to those applications, password spraying against Microsoft 365 accounts, and machine-speed automation. It does not describe how the ConnectWise identities were initially compromised.",
@@ -547,6 +552,23 @@
      "from": "source",
      "src": "https://www.microsoft.com/en-us/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception/",
      "phase": "harden"
+    },
+    {
+     "text": "Review service principal sign-ins separately from user sign-ins, and monitor credential additions, role assignments, consent grants and Conditional Access changes.",
+     "from": "source",
+     "src": "https://www.ic3.gov/PSA/2026/PSA261205",
+     "phase": "detect"
+    },
+    {
+     "text": "Do not delete enterprise application registrations as a first response: keep affected third-party connections disabled and preserve sign-in and audit records until responders give restoration instructions.",
+     "from": "source",
+     "src": "https://www.ic3.gov/PSA/2026/PSA261205",
+     "phase": "contain"
+    },
+    {
+     "text": "Hunt user agents containing 'artex' (e.g. artex-auth-pentest) or 'security-scan'/'authorized' in sign-in and web logs, and vet the IP addresses listed in the FBI PSA before blocking them.",
+     "from": "ours",
+     "phase": "investigate"
     }
    ],
    "kql": [
@@ -610,6 +632,11 @@
      "text": "Defending against ARTEX with Microsoft Perception (Microsoft Security blog)",
      "url": "https://www.microsoft.com/en-us/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception/",
      "date": "2026-11-29"
+    },
+    {
+     "text": "FBI IC3 PSA: Cyber Actors Use Super Intelligence to Automate Attacks Against US Government and Private Sector",
+     "url": "https://www.ic3.gov/PSA/2026/PSA261205",
+     "date": "2026-12-05"
     }
    ],
    "apps": [
@@ -3120,9 +3147,9 @@
     "Identity attacks"
    ],
    "status": "contained",
-   "updated": "2026-11-24",
-   "by": "analysis 24 Nov 2026 (session)",
-   "summary": "A flaw in the Classic tiers of Azure API Management (Developer, Basic, Standard, Premium) let an unauthorized party reach management functions of instances that were not configured to Microsoft's recommended practices, and with them the secrets stored in APIM: named values, client secrets of identity providers and OpenID Connect providers, subscription keys and tokens for the direct management API. Microsoft identified the issue on 18 November and closed the access path on 19 November; the fix needs no customer action but does not invalidate credentials taken before it. Norway's NSM links the exploitation to attacks on Norwegian energy companies (Equinor, Skagerak Energi). Microsoft's advisory went to affected customers through Azure Service Health and is not public; the access path left no logs in the customer's tenant, so hunting looks at what the stolen secrets could open.",
+   "updated": "2026-12-06",
+   "by": "morning routine",
+   "summary": "A flaw in the Classic tiers of Azure API Management (Developer, Basic, Standard, Premium) let an unauthorized party reach management functions of instances that were not configured to Microsoft's recommended practices, and with them the secrets stored in APIM: named values, client secrets of identity providers and OpenID Connect providers, subscription keys and tokens for the direct management API. Microsoft identified the issue on 18 November and closed the access path on 19 November; the fix needs no customer action but does not invalidate credentials taken before it. Norway's NSM links the exploitation to attacks on Norwegian energy companies (Equinor, Skagerak Energi). Microsoft's advisory went to affected customers through Azure Service Health and is not public; the access path left no logs in the customer's tenant, so hunting looks at what the stolen secrets could open. On 3 December Microsoft published the flaw as CVE-2026-139934 (CVSS 9.8, exploited), and on 4 December CISA added it to the Known Exploited Vulnerabilities catalog; Microsoft repeats that the 19 November fix does not invalidate credentials exposed before it, and only the Classic tiers are affected (v2 and Consumption are not). Ethiack researcher Bruno Mendes is credited with reporting it; no IOCs or attribution have been published.",
    "timeline": [
     {
      "date": "2026-11-18",
@@ -3148,6 +3175,16 @@
      "date": "2026-11-24",
      "text": "NSM: an unknown actor actively looked for access tokens, secrets and named values in APIM.",
      "src": "https://thehackernews.com/2026/11/microsoft-fixes-azure-api-management.html"
+    },
+    {
+     "date": "2026-12-03",
+     "text": "Microsoft publishes CVE-2026-139934 (Azure API Management Elevation of Privilege, incorrect authorization, CVSS 9.8, Critical), marked exploited; no customer update to install.",
+     "src": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934"
+    },
+    {
+     "date": "2026-12-04",
+     "text": "CISA adds the APIM flaw to its Known Exploited Vulnerabilities catalog; US federal agencies have until 7 December 2026. Only APIM Classic is affected - v2 and Consumption tiers are not.",
+     "src": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html"
     }
    ],
    "rootCause": "A management-plane access path in APIM Classic (a deprecated legacy endpoint, per the researchers' reading) that did not enforce authentication for instances outside Microsoft's recommended configuration - for example with the direct management API enabled or secrets stored in APIM instead of referenced from Key Vault.",
@@ -3161,6 +3198,12 @@
      "text": "Rotate every secret stored in or used by APIM Classic: named values, identity-provider and OpenID Connect client secrets (in the app registrations), subscription keys, tenant access keys and the back-end credentials APIM sends.",
      "from": "source",
      "src": "https://www.bleepingcomputer.com/news/security/microsoft-azure-flaw-exploited-to-steal-customers-api-credentials/",
+     "phase": "eradicate"
+    },
+    {
+     "text": "Rotate the secrets in Azure Key Vault that APIM references, and investigate unexpected activity in the systems and services those credentials and secrets can reach.",
+     "from": "source",
+     "src": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html",
      "phase": "eradicate"
     },
     {
@@ -3279,6 +3322,16 @@
      "text": "Microsoft Learn: Direct management API retirement (March 2025)",
      "url": "https://learn.microsoft.com/azure/api-management/breaking-changes/direct-management-api-retirement-march-2025",
      "date": "2026-11-24"
+    },
+    {
+     "text": "MSRC: CVE-2026-139934 Azure API Management Elevation of Privilege Vulnerability",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934",
+     "date": "2026-12-03"
+    },
+    {
+     "text": "The Hacker News: CISA warns of 3 critical PingIDM and Azure API Management flaws under active exploitation",
+     "url": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html",
+     "date": "2026-12-05"
     }
    ],
    "apps": [
@@ -3293,7 +3346,15 @@
      "link": "https://www.bleepingcomputer.com/news/security/microsoft-azure-flaw-exploited-to-steal-customers-api-credentials/"
     }
    ],
-   "appsNote": "No source names a specific application or prints a client ID - the exposed apps are each customer's own. Collect their application (client) IDs from the APIM identity providers, OpenID Connect providers and named values before running the hunts."
+   "appsNote": "No source names a specific application or prints a client ID - the exposed apps are each customer's own. Collect their application (client) IDs from the APIM identity providers, OpenID Connect providers and named values before running the hunts.",
+   "microsoft": [
+    {
+     "what": "Microsoft published the flaw as CVE-2026-139934 (Azure API Management Elevation of Privilege Vulnerability, CVSS 9.8, exploited: Yes).",
+     "title": "CVE-2026-139934 Azure API Management Elevation of Privilege Vulnerability",
+     "link": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934",
+     "date": "2026-12-03"
+    }
+   ]
   },
   {
    "id": "teams-booking-device-code-phishing-2026-11",
