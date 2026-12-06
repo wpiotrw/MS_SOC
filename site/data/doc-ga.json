@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T02:58:38Z",
+ "generated": "2026-12-06T02:23:36Z",
  "source": "tools/doc_ga.py (CLAUDE.md 5eo)",
  "sources": [
   {
@@ -15,7 +15,7 @@
    "state": "ok",
    "commits": 2,
    "events": 0,
-   "since": "2026-10-06"
+   "since": "2026-10-07"
   }
  ],
  "events": [
