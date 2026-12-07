@@ -121,6 +121,7 @@ https://learn.microsoft.com/en-us/entra/global-secure-access/concept-bring-your-
 https://learn.microsoft.com/en-us/entra/global-secure-access/concept-connector-groups
 https://learn.microsoft.com/en-us/entra/global-secure-access/concept-connectors
 https://learn.microsoft.com/en-us/entra/global-secure-access/concept-private-access-sign-in-every-time
+https://learn.microsoft.com/en-us/entra/global-secure-access/concept-resilient-access
 https://learn.microsoft.com/en-us/entra/global-secure-access/concept-secure-enterprise-browser
 https://learn.microsoft.com/en-us/entra/global-secure-access/concept-traffic-forwarding
 https://learn.microsoft.com/en-us/entra/global-secure-access/concept-universal-continuous-access-evaluation
