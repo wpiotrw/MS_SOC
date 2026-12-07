@@ -1391,6 +1391,66 @@
      "says": "Microsoft announces a new Teams VDI optimisation solution for Omnissa on Mac endpoints (plan for change, published 23 November 2026)."
     }
    ]
+  },
+  {
+   "key": "purview-ediscovery-user-spe-containers",
+   "ids": [
+    "MC1470884"
+   ],
+   "title": "Purview eDiscovery: pick a person's own SharePoint Embedded container (Loop, Copilot Pages, Copilot Notebooks) as a data source",
+   "scriptable": true,
+   "checked": "2026-12-07",
+   "sdk": "SharePoint Online Management Shell (Microsoft.Online.SharePoint.PowerShell)",
+   "dates": "Public preview mid to late September 2026; general availability moved from mid/late October to mid-December - late December 2026 (MC1470884, updated 4-5 December 2026). Learn's compliance summary still says October 2026.",
+   "blocks": [
+    {
+     "t": "List the user-owned SharePoint Embedded containers (Loop My workspace, Copilot Pages, Copilot Notebooks)",
+     "kind": "read",
+     "scopes": "SharePoint Embedded Administrator or SharePoint Administrator role (SharePoint Online Management Shell, delegated)",
+     "code": "# Read only. Every user-owned container of the Loop owning application - Loop My workspace, Copilot Pages and Copilot Notebooks share one per user.\n# Until the custodian picker shows it in your tenant, copy the container URL from the SharePoint admin center (SharePoint Embedded > Active containers > General) and add it as a site data source.\nConnect-SPOService -Url 'https://<tenant>-admin.sharepoint.com'\n$loopAppId = '<Loop owning application ID, from the Learn page Manage SharePoint Embedded containers>'\nGet-SPOContainer -OwningApplicationId $loopAppId | Where-Object OwnershipType -EQ 'UserOwned' | Format-Table\n# Workspaces with no owner left (Learn: Find ownerless workspaces)\nGet-SPOContainer -OwningApplicationId $loopAppId | Where-Object { $_.OwnersCount -eq 0 } | Format-Table",
+     "src": "https://learn.microsoft.com/microsoft-365/loop/spe-management?view=o365-worldwide#listing-all-the-user-owned-containers"
+    }
+   ],
+   "sources": [
+    {
+     "t": "Message Center MC1470884",
+     "u": "https://mc.merill.net/message/MC1470884",
+     "says": "When a person is added as a data source in an eDiscovery case, search or hold, the SharePoint Embedded containers they own (Loop, Copilot Pages, Copilot Notebooks) can be selected; app-owned containers are not included, no permissions are added and existing cases are not changed. GA moved to mid-December - late December 2026."
+    },
+    {
+     "t": "Use eDiscovery with Copilot Pages (Microsoft Learn)",
+     "u": "https://learn.microsoft.com/microsoft-365/loop/copilot-pages-ediscovery?view=o365-worldwide",
+     "says": "Selecting a user's OneDrive does not include their Copilot Pages or Notebooks: add the user-owned SharePoint Embedded container as a separate data source, or its container URL as a site data source when the picker does not show it."
+    },
+    {
+     "t": "Manage SharePoint Embedded containers for Copilot Notebooks, Copilot Pages, or Loop workspaces (Microsoft Learn)",
+     "u": "https://learn.microsoft.com/microsoft-365/loop/spe-management?view=o365-worldwide",
+     "says": "Lists user-owned containers with Get-SPOContainer -OwningApplicationId <Loop app ID> filtered on OwnershipType UserOwned, and ownerless ones with OwnersCount -eq 0."
+    }
+   ]
+  },
+  {
+   "key": "copilot-cowork-brand-kits",
+   "ids": [
+    "MC1579701"
+   ],
+   "title": "Copilot Cowork applies Microsoft Copilot brand kits to the documents and decks it creates",
+   "scriptable": false,
+   "checked": "2026-12-07",
+   "why": "A Copilot Cowork client feature that reuses the brand kits and governance already set in the Microsoft Copilot app; the post names no separate admin control and no PowerShell, Graph or API surface.",
+   "sources": [
+    {
+     "t": "Message Center MC1579701",
+     "u": "https://mc.merill.net/message/MC1579701",
+     "says": "Cowork can apply a brand kit's colours, fonts and voice to generated documents and decks (rollout end of November to end of December 2026, not in GCC/GCC High/DoD); there is no separate admin control - brand kits are managed in the Microsoft Copilot app."
+    },
+    {
+     "t": "Configure access and governance for Brand Kits (Microsoft Support)",
+     "u": "https://support.microsoft.com/en-us/microsoft-365-copilot/configure-brand-kit-access-and-governance",
+     "says": "Linked from MC1579701 as the place where brand kit access and governance are configured; not opened in this run.",
+     "unread": true
+    }
+   ]
   }
  ]
 }
