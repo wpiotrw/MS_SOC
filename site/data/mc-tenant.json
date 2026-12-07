@@ -1,7 +1,7 @@
 {
  "read": "2026-12-07",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 671,
+ "count": 668,
  "note": null,
  "messages": [
   {
@@ -8084,38 +8084,6 @@
    "rm": []
   },
   {
-   "id": "MC1466302",
-   "title": "Project Online Essentials reaches End of Life on October 1, 2026: Action required",
-   "services": [
-    "Project for the web"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": true,
-   "actionBy": "2026-10-01",
-   "start": "2026-09-02",
-   "end": "2026-12-07",
-   "modified": "2026-09-02",
-   "tags": [
-    "Admin impact",
-    "Retirement",
-    "User impact"
-   ],
-   "summary": "[What and Why:] Project Online Essentials has not been available for purchase since October 1, 2025. On October 1, 2026, Project Online Essentials will reach end of life. Project Online Essentials currently provides licensing rights for Project Online and Project Server through Client Access Licenses (CALs). Organizations should transition affected users to supported replacement licenses before Oc…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Project Online Essentials has not been available for purchase since October 1, 2025.",
-    "On October 1, 2026, Project Online Essentials will reach end of life.",
-    "Organizations should transition affected users to supported replacement licenses before October 1, 2026, to ensure they retain the required access and licensing rights.",
-    "What will happen: Project Online Essentials will reach end of life on October 1, 2026.",
-    "After October 1, 2026, users assigned Project Online Essentials will no longer have access through that license.",
-    "Complete the following actions before October 1, 2026: Review users who are currently assigned Project Online Essentials licenses."
-   ],
-   "bodyHash": "80dc44a8841f34e6",
-   "rm": []
-  },
-  {
    "id": "MC1466307",
    "title": "(Updated) Microsoft Teams: Centralized notification settings for channels",
    "services": [
@@ -9526,36 +9494,6 @@
    ],
    "bodyHash": "380d410705d0ed01",
    "rm": []
-  },
-  {
-   "id": "MC1474107",
-   "title": "Microsoft Purview: Archive file classification behavior change for Endpoint Data Loss Prevention on Windows endpoints",
-   "services": [
-    "Microsoft Purview"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-09-18",
-   "end": "2026-12-07",
-   "modified": "2026-09-18",
-   "tags": [
-    "Admin impact",
-    "Feature update",
-    "User impact"
-   ],
-   "summary": "[What and why] We are updating archive file classification behavior for Microsoft Purview Endpoint Data Loss Prevention (DLP) on Windows endpoints to align with classification behavior across Microsoft cloud workloads. This change improves consistency in classification results, reduces event-reporting noise, and enhances performance when processing archive files. This message is associated with Mi…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Public Preview: Beginning in late September 2026 and expected to complete in mid-October 2026.",
-    "General Availability (Worldwide): Beginning in late October 2026 and expected to complete in early November 2026."
-   ],
-   "bodyHash": "9d94c98b4e73844b",
-   "rm": [
-    "570965"
-   ]
   },
   {
    "id": "MC1474110",
@@ -15614,31 +15552,6 @@
     "General Availability (Worldwide): Beginning in early December 2026 (previously mid-November) and expected to complete by end of December 2026 (previously end-November 2027)."
    ],
    "bodyHash": "93e090f6001e66f8",
-   "rm": []
-  },
-  {
-   "id": "MC1545695",
-   "title": "App Blocks in M365 Copilot",
-   "services": [
-    "Microsoft 365 Copilot Chat"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-11-09",
-   "end": "2026-12-07",
-   "modified": "2026-11-09",
-   "tags": [
-    "New feature"
-   ],
-   "summary": "[What and Why:] App Blocks enables M365 Copilot Chat users to turn their requests and data into rich, interactive experiences directly within the conversation, including calculators, dashboards, forms, planners, visualizations, simulations, comparison tools, and other interactive apps. It helps users move beyond static responses to explore data, adjust inputs, visualize outcomes, and simulate work…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "General Availability (Worldwide): We will begin rolling out in late October 2026 and expect to complete by early November 2026."
-   ],
-   "bodyHash": "6c7c29566236ef8b",
    "rm": []
   },
   {
@@ -23435,6 +23348,27 @@
    "id": "MC1530954",
    "type": "removed",
    "title": "Microsoft 365 apps: Draft mode for official Brand Kits",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-07",
+   "id": "MC1466302",
+   "type": "removed",
+   "title": "Project Online Essentials reaches End of Life on October 1, 2026: Action required",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-07",
+   "id": "MC1474107",
+   "type": "removed",
+   "title": "Microsoft Purview: Archive file classification behavior change for Endpoint Data Loss Prevention on Windows endpoints",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-07",
+   "id": "MC1545695",
+   "type": "removed",
+   "title": "App Blocks in M365 Copilot",
    "fields": {}
   }
  ]
