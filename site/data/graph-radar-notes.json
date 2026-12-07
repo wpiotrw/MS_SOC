@@ -976,6 +976,168 @@
    "searched": [
     "\"controlTypes\" identitySecurityDefaultsEnforcementPolicy security defaults"
    ]
+  },
+  "passwordAuthenticationMethodConfiguration|allowPasswordChangeAfterSecureSignIn": {
+   "title": "Password change after a secure sign-in",
+   "what": "Lets users change their cloud password in Security info (My Sign-Ins) after signing in with Entra certificate-based authentication, a passkey (FIDO2) or a Microsoft Authenticator passwordless phone sign-in, without typing the current password and without SSPR. Off by default and tenant-wide (no user or group scope); Microsoft Learn now shows it in the Entra admin center under Authentication methods > Password > Configure, while Jan Bakker (30/10/2026) set it through the beta Graph Password configuration before the portal had it. In hybrid tenants with password writeback the new password is also written back to Active Directory.",
+   "uses": [
+    "Users who sign in passwordless but still keep a password for an old app or VPN can rotate it themselves, without a help desk call",
+    "It applies to the whole tenant (no user or group scope) - try it in a test tenant first and tell the help desk before you switch it on",
+    "Pair it with an authentication strength that requires phishing-resistant MFA, so only a strong sign-in opens the password change",
+    "Turning it on needs Policy.ReadWrite.AuthenticationMethod and at least the Authentication Policy Administrator role (Jan Bakker)",
+    "In a tenant review: off means users who forgot their password still go through SSPR or the help desk"
+   ],
+   "basis": "microsoft",
+   "checked": "2026-12-07",
+   "articles": [
+    {
+     "title": "How it works: Microsoft Entra self-service password reset - Allow password change after secure sign-in",
+     "url": "https://learn.microsoft.com/entra/identity/authentication/concept-sspr-howitworks",
+     "by": "Microsoft Learn",
+     "date": "",
+     "rel": "doc",
+     "key": "learn-sspr",
+     "kind": "microsoft-article",
+     "says": "Learn now documents the setting: off by default, it lets users who signed in with Entra CBA, a passkey (FIDO2) or Authenticator passwordless phone sign-in change their password in Security info without the current one; it is enabled in the Entra admin center under Authentication methods > Policies > Password > Configure, needs at least Authentication Policy Administrator and Entra ID P1/P2, and applies to all users. In hybrid tenants with password writeback the new password is written back to AD."
+    },
+    {
+     "title": "MC1437671 - Microsoft Entra: Allow password change after secure sign-in with My Sign-Ins",
+     "url": "https://mc.merill.net/message/MC1437671",
+     "by": "Microsoft Message Center (merill.net)",
+     "date": "2026-07-23",
+     "rel": "feature",
+     "says": "Lets users who signed in with a passkey, FIDO2 key or Windows Hello for Business set a new password in My Sign-Ins without knowing the current one and without SSPR; it is off by default, tenant-wide only (no per-user or per-group scoping), and must be turned on by an admin. General availability (worldwide and GCC) starts at the end of October 2026 and should finish by the end of November 2026 (updated 9 Oct 2026).",
+     "kind": "message-center",
+     "key": "mc1437671"
+    },
+    {
+     "title": "Allow password change after secure sign-in",
+     "url": "https://janbakker.tech/allow-password-change-after-secure-sign-in/",
+     "by": "Jan Bakker",
+     "date": "2026-10-30",
+     "rel": "names-it",
+     "says": "The setting is not in the Entra admin center yet, so you enable it by sending a PATCH to the beta Password authentication method configuration with allowPasswordChangeAfterSecureSignIn=true (Graph Explorer or Invoke-MgGraphRequest, Policy.ReadWrite.AuthenticationMethod, at least Authentication Policy Administrator). It applies to the whole tenant, and the rollout runs from late October to the end of November 2026.",
+     "tested": "Sent the PATCH from Graph Explorer and got a successful response (shown in a screenshot); the user experience itself was not tested.",
+     "kind": "community-blog",
+     "key": "janbakker"
+    },
+    {
+     "title": "Microsoft Entra: Passwordless password change in My Sign-Ins",
+     "url": "https://m365admin.handsontek.net/?p=22770",
+     "by": "M365 Admin (handsontek)",
+     "date": "",
+     "rel": "feature",
+     "kind": "message-center",
+     "unread": true,
+     "key": "handsontek"
+    }
+   ],
+   "by": "morning routine",
+   "values": [
+    {
+     "name": "allowPasswordChangeAfterSecureSignIn",
+     "type": "Boolean",
+     "accepted": "true or false (our tenant returns false; Jan Bakker set true with a PATCH that succeeded)",
+     "what": "true: a user signed in with CBA, a passkey or Authenticator passwordless can set a new password in Security info without the current one. false (default): they must know the current password or use SSPR.",
+     "src": "janbakker learn-sspr"
+    }
+   ],
+   "examples": [
+    {
+     "title": "Turn on password change after a secure sign-in (beta)",
+     "what": "Switches the tenant-wide setting on in the Password authentication method configuration. Send it in a test tenant first and tell the help desk.",
+     "method": "PATCH",
+     "uri": "https://graph.microsoft.com/beta/policies/authenticationMethodsPolicy/authenticationMethodConfigurations/Password",
+     "scopes": [
+      "Policy.ReadWrite.AuthenticationMethod"
+     ],
+     "body": {
+      "@odata.type": "#microsoft.graph.passwordAuthenticationMethodConfiguration",
+      "allowPasswordChangeAfterSecureSignIn": true
+     },
+     "tested": "Jan Bakker sent this PATCH from Graph Explorer and got a successful response (screenshot); the user experience was not tested in the article. We did not run it.",
+     "src": "janbakker"
+    }
+   ],
+   "caveats": [
+    "Tenant-wide only: it cannot be targeted to or excluded from users or groups (Learn, Jan Bakker).",
+    "Only Entra CBA, passkeys (FIDO2) and Microsoft Authenticator passwordless phone sign-in count as a secure sign-in (Learn).",
+    "Users need Entra ID P1 or P2; changing the setting needs at least Authentication Policy Administrator (Learn).",
+    "Not for on-premises-only identities; in hybrid tenants it relies on password writeback to reach AD (Learn).",
+    "Rollout ran from late October to the end of November 2026: if the property is missing, the rollout has not reached the tenant (MC1437671, Jan Bakker)."
+   ]
+  },
+  "crossTenantAccessPolicyInboundTrust|isCompliantNetworkAccepted": {
+   "title": "Trust a compliant network from another tenant",
+   "what": "Whether your Conditional Access accepts the 'compliant network' claim (Global Secure Access) of users from another Entra organization, like it can accept their MFA or compliant device. Microsoft describes it on the beta Learn page of crossTenantAccessPolicyInboundTrust; the $metadata lacks it.",
+   "uses": [
+    "Partners who use Global Secure Access: accept their compliant network so your 'require compliant network' policy does not block them",
+    "Review it next to isMfaAccepted and isCompliantDeviceAccepted in the default and partner configurations",
+    "Keep it false for partners you do not know well"
+   ],
+   "basis": "microsoft",
+   "checked": "2026-12-07",
+   "articles": [
+    {
+     "title": "crossTenantAccessPolicyInboundTrust resource type (beta)",
+     "url": "https://learn.microsoft.com/graph/api/resources/crosstenantaccesspolicyinboundtrust?view=graph-rest-beta",
+     "by": "Microsoft Learn",
+     "date": "",
+     "rel": "names-it",
+     "says": "In the beta inbound trust settings of cross-tenant access policy, isCompliantNetworkAccepted is a Boolean that says whether a compliant network claim from external Entra organizations is trusted. It sits alongside isMfaAccepted, isCompliantDeviceAccepted and isHybridAzureADJoinedDeviceAccepted.",
+     "kind": "graph-reference",
+     "key": "learn-beta"
+    },
+    {
+     "title": "Overview of external user access with Global Secure Access",
+     "url": "https://learn.microsoft.com/entra/global-secure-access/concept-external-user-access",
+     "by": "Microsoft Learn",
+     "date": "",
+     "rel": "feature",
+     "key": "learn-gsa-external",
+     "kind": "microsoft-article",
+     "says": "Describes Global Secure Access external user access, where partner users connect with their own identities and cross-tenant trust; it does not name isCompliantNetworkAccepted, and lists a limitation that external user access fails where compliant-network policies are enforced for private apps, so external users must be excluded from them."
+    }
+   ],
+   "by": "morning routine",
+   "searched": [
+    "\"isCompliantNetworkAccepted\"",
+    "isCompliantNetworkAccepted cross-tenant access inbound trust compliant network Global Secure Access (Microsoft Learn)"
+   ],
+   "values": [
+    {
+     "name": "inboundTrust.isCompliantNetworkAccepted",
+     "type": "Boolean",
+     "accepted": "true or false (our tenant's default configuration returns false)",
+     "what": "Per the beta reference, whether a compliant-network claim from external Microsoft Entra organizations is trusted, next to isMfaAccepted, isCompliantDeviceAccepted and isHybridAzureADJoinedDeviceAccepted. No source shows it set to true.",
+     "src": "learn-beta"
+    }
+   ],
+   "examples": [
+    {
+     "title": "Accept partners' compliant-network claim in the default cross-tenant settings (beta, untested)",
+     "what": "Sets the inbound trust of the default configuration; keep the other trust flags as they are today (read them first with GET). A partner-specific setting uses /policies/crossTenantAccessPolicy/partners/{id} instead.",
+     "method": "PATCH",
+     "uri": "https://graph.microsoft.com/beta/policies/crossTenantAccessPolicy/default",
+     "scopes": [
+      "Policy.ReadWrite.CrossTenantAccess"
+     ],
+     "body": {
+      "inboundTrust": {
+       "isMfaAccepted": false,
+       "isCompliantDeviceAccepted": false,
+       "isHybridAzureADJoinedDeviceAccepted": false,
+       "isCompliantNetworkAccepted": true
+      }
+     },
+     "tested": "No source tested this property. The body follows Microsoft's documented inboundTrust shape with the beta property added; we did not run it.",
+     "src": "learn-beta"
+    }
+   ],
+   "caveats": [
+    "Beta only and not in $metadata yet; no community article or tested call found on 7 Dec 2026.",
+    "External user access through Global Secure Access fails where compliant-network policies are enforced for private apps - Learn says to exclude external users from them (learn-gsa-external)."
+   ]
   }
  }
 }
