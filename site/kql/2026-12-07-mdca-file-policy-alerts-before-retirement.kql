@@ -1,0 +1,13 @@
+// Microsoft SOC Brief 7 Dec 2026 - which Defender for Cloud Apps file-policy alerts still fire
+// Defender for Cloud Apps file policies retire on 6 January 2027 (30 days from this brief); this lists the
+// alerts they raised in the last 90 days so each one gets a replacement (Purview DLP or an XDR custom detection).
+// Table and columns: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-alertinfo-table
+// Title matching on 'file' is a heuristic for file-policy alerts (inferred); refine with your own policy names.
+AlertInfo
+| where Timestamp > ago(90d)
+| where ServiceSource == "Microsoft Defender for Cloud Apps"
+| where Title has "file" or Category has "Exfiltration"
+| summarize Alerts = count(), FirstSeen = min(Timestamp), LastSeen = max(Timestamp),
+            Severities = make_set(Severity, 5)
+        by Title, DetectionSource
+| sort by Alerts desc
