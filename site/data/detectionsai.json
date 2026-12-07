@@ -1,6 +1,6 @@
 {
  "about": "Detections (KQL) found on detections.ai for the portal: titles, authors, short descriptions and links only - the query text stays on detections.ai (its licence is not known). Written by the scheduled task \"MS SOC BRIEF - analizy po porannym\" (routines/po-porannym.md, 5ig) through the Detections_AI MCP server (routines/detectionsai.md). CLAUDE.md 5ic, 5id: also cves (KQL by CVE id), iocs (how many of an incident's indicators other intel names - report titles only, intel pages need sign-in), leads (reports about Microsoft not yet in Threat Research), popular (most copied).",
- "read": "2026-12-06T08:45Z",
+ "read": "2026-12-07T08:44Z",
  "by": "morning routine",
  "source": "https://detections.ai",
  "stories": {
@@ -322,25 +322,25 @@
     "author": "AwaisM",
     "ws": "Community",
     "created": "2026-11-16",
-    "copies": 256,
+    "copies": 272,
     "platforms": [
      "windows"
     ],
-    "desc": "Hunts naming artifacts reported in ARTEX-driven intrusions: artex-probe files, injected accounts, admin-command markers and staging folders.",
+    "desc": "Hunts naming artifacts reported in ARTEX-driven intrusions, such as artex-probe files, injected accounts and staging directories.",
     "url": "https://detections.ai/detections/01a1e4c9-4b5b-7408-a74c-203bac999545"
    },
    {
-    "id": "01a23fac-ea8e-744e-96bf-955ab03d246c",
-    "title": "ARTEX user-agent bulk web requests with scanner allowlist",
+    "id": "01a240cb-5dfe-772d-93e3-6ad70e4bb866",
+    "title": "ARTEX stolen-secret abuse: SP multi-sign-in and critical resource token hunt",
     "author": "detections.ai",
-    "ws": "Detection Engineers",
+    "ws": "Community",
     "created": "2026-12-04",
-    "copies": 0,
+    "copies": 19,
     "platforms": [
-     "network_generic"
+     "azure"
     ],
-    "desc": "Detects bulk web requests originating from the ARTEX AI framework user agents ('artex-enrich/1.0' and 'norma/0.4').",
-    "url": "https://detections.ai/detections/01a23fac-ea8e-744e-96bf-955ab03d246c"
+    "desc": "Detects anomalous Entra ID service principal sign-ins and resource access, such as one IP signing into several service principals or one requesting many critic…",
+    "url": "https://detections.ai/detections/01a240cb-5dfe-772d-93e3-6ad70e4bb866"
    },
    {
     "id": "01a216ea-92d0-7382-8f20-c8d0fe2e4ae0",
@@ -348,12 +348,12 @@
     "author": null,
     "ws": "Community",
     "created": "2026-11-26",
-    "copies": 40,
+    "copies": 43,
     "platforms": [
      "windows",
      "linux"
     ],
-    "desc": "Detects process and file activity with markers of agentic attack frameworks such as artex, hexstrike, cyberstrikeai and pentagi, and possible webshells.",
+    "desc": "Detects process and file activity with markers of tools such as artex, hexstrike, cyberstrikeai and pentagi, and webshells dropped or run by web servers.",
     "url": "https://detections.ai/detections/01a216ea-92d0-7382-8f20-c8d0fe2e4ae0"
    },
    {
@@ -370,17 +370,17 @@
     "url": "https://detections.ai/detections/f2e325d1-6a76-5e6b-beb0-0ae46abee2f9"
    },
    {
-    "id": "01a240cb-5dfe-772d-93e3-6ad70e4bb866",
-    "title": "ARTEX stolen-secret abuse: SP multi-sign-in and critical resource token hunt",
+    "id": "01a23fac-ea8e-744e-96bf-955ab03d246c",
+    "title": "ARTEX user-agent bulk web requests with scanner allowlist",
     "author": "detections.ai",
-    "ws": "Community",
+    "ws": "Detection Engineers",
     "created": "2026-12-04",
-    "copies": 15,
+    "copies": 0,
     "platforms": [
-     "azure"
+     "network_generic"
     ],
-    "desc": "Detects anomalous sign-in and resource access activities by Entra ID service principals (SPNs), such as a single IP address signing into multiple service prin…",
-    "url": "https://detections.ai/detections/01a240cb-5dfe-772d-93e3-6ad70e4bb866"
+    "desc": "Detects bulk web requests from the ARTEX AI framework user agents, aggregated by source IP and destination host to surface automated scanning.",
+    "url": "https://detections.ai/detections/01a23fac-ea8e-744e-96bf-955ab03d246c"
    }
   ],
   "teams-helpdesk-adcs-esc1-esc8-2026-10": [
@@ -496,20 +496,6 @@
   ],
   "storm-0940-artex-connectwise-2026-10": [
    {
-    "id": "01a23497-935b-7711-91fb-66207cfc56e8",
-    "title": "Storm-0940 web runtime deleting files it recently created (tuned)",
-    "author": "detections.ai",
-    "ws": "Community",
-    "created": "2026-12-02",
-    "copies": 0,
-    "platforms": [
-     "linux",
-     "windows"
-    ],
-    "desc": "Detects a web runtime that creates files in upload folders and deletes them within a short window, typical of webshell cleanup or drop-and-delete activity.",
-    "url": "https://detections.ai/detections/01a23497-935b-7711-91fb-66207cfc56e8"
-   },
-   {
     "id": "01a1d548-d998-7751-b43a-e7e47790007c",
     "title": "Storm-0940 ARTEX password spray followed by OAuth app credential abuse",
     "author": "detections.ai",
@@ -521,7 +507,7 @@
      "office_365",
      "saas_application"
     ],
-    "desc": "Detects a password spray from one source IP or known Storm-0940 IPs followed by successful sign-ins and credential or role changes on OAuth apps.",
+    "desc": "Detects a password spray pattern from one source IP or known Storm-0940 IPs followed by successful sign-ins and credential additions or role assignments to OAu…",
     "url": "https://detections.ai/detections/01a1d548-d998-7751-b43a-e7e47790007c"
    },
    {
@@ -535,7 +521,7 @@
      "azure",
      "office_365"
     ],
-    "desc": "Detects a password spray from one source IP against many accounts in Entra ID, followed by a successful login and OAuth app consent or creation by that user.",
+    "desc": "Detects a single source IP spraying passwords against many Entra ID accounts and tenants, followed by a successful login and OAuth application consent or creat…",
     "url": "https://detections.ai/detections/01a1be74-ec54-736c-994f-0624707e5335"
    },
    {
@@ -566,6 +552,20 @@
     ],
     "desc": "This rule detects high-volume password spraying activity against Microsoft Entra ID (M365) sign-ins.",
     "url": "https://detections.ai/detections/01a1aae1-b151-74ee-ab94-bc90e56e5ee8"
+   },
+   {
+    "id": "01a23497-935b-7711-91fb-66207cfc56e8",
+    "title": "Storm-0940 web runtime deleting files it recently created (tuned)",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-12-02",
+    "copies": 2,
+    "platforms": [
+     "linux",
+     "windows"
+    ],
+    "desc": "Detects a web runtime creating files in upload directories and deleting them within a short window, typical of web shell cleanup or drop-and-delete activity.",
+    "url": "https://detections.ai/detections/01a23497-935b-7711-91fb-66207cfc56e8"
    }
   ],
   "storm-3168-agentic-azure-2026-09": [
@@ -581,72 +581,32 @@
     ],
     "desc": "Detects activity from known Storm-3168 (JADEPUFFER) campaign IP addresses across Azure control-plane, sign-in, and App Service logs.",
     "url": "https://detections.ai/detections/01a0e15a-0040-72ca-8526-3b111f7bbb60"
-   },
-   {
-    "id": "019f3b60-373e-740e-9ace-a9fc21492873",
-    "title": "STOP JADEPUFFER",
-    "author": "Steven Lim",
-    "ws": "SlimKQL 2026",
-    "created": "2026-07-07",
-    "copies": 109,
-    "platforms": [],
-    "desc": "Based on Sysdig's research on JADEPUFFER agentic ransomware for automated database extortion.",
-    "url": "https://detections.ai/detections/019f3b60-373e-740e-9ace-a9fc21492873"
-   },
-   {
-    "id": "01a0b542-56dd-767c-82b4-4d2c54a675d6",
-    "title": "JADEPUFFER Agentic Ransomware IOC Hunt",
-    "author": "detections.ai",
-    "ws": "SlimKQL",
-    "created": "2026-09-18",
-    "copies": 2,
-    "platforms": [
-     "linux"
-    ],
-    "desc": "Detects indicators associated with the exploitation of CVE-2025-3248 in Langflow.",
-    "url": "https://detections.ai/detections/01a0b542-56dd-767c-82b4-4d2c54a675d6"
    }
   ],
   "php2shell-php-rce-2026-10": [
    {
-    "id": "01a23ae9-f325-714a-942b-a6f2d3c8f42a",
-    "title": "Reverse shell command lines spawned by PHP worker processes (PHP2Shell)",
-    "author": "detections.ai",
-    "ws": "Community",
-    "created": "2026-12-03",
-    "copies": 1,
-    "platforms": [
-     "linux"
-    ],
-    "desc": "Detects reverse shell indicators (/dev/tcp/, fsockopen, mkfifo) in command lines of processes spawned by PHP worker or web server processes.",
-    "url": "https://detections.ai/detections/01a23ae9-f325-714a-942b-a6f2d3c8f42a"
-   },
-   {
-    "id": "01a23aea-0f12-740b-a8d0-6525e91f5801",
-    "title": "PHP/Web Server Worker Spawning Shells, Interpreters or Download Tools (PHP2Shell)",
-    "author": "detections.ai",
-    "ws": "Community",
-    "created": "2026-12-03",
-    "copies": 4,
-    "platforms": [
-     "linux",
-     "windows"
-    ],
-    "desc": "Detects web server or PHP worker processes (such as php-fpm, apache2, httpd) spawning command shells, interpreters, or download tools.",
-    "url": "https://detections.ai/detections/01a23aea-0f12-740b-a8d0-6525e91f5801"
+    "id": "01a167c6-c1f8-7778-8cba-0e9345991f67",
+    "title": "PHP2Shell ThreatLock",
+    "author": "Steven Lim",
+    "ws": "SlimKQL 2026",
+    "created": "2026-10-23",
+    "copies": 567,
+    "platforms": [],
+    "desc": "KQL query from file: PHP2Shell ThreatLock.",
+    "url": "https://detections.ai/detections/01a167c6-c1f8-7778-8cba-0e9345991f67"
    },
    {
     "id": "01a23594-c8a0-72a2-950f-137c0f16dfd9",
-    "title": "Webshell-style command execution spawned from web server and PHP processes | PHP2SHELL",
+    "title": "Webshell-style command execution spawned from web server and PHP processes |  PHP2SHELL",
     "author": "detections.ai",
     "ws": "Community",
     "created": "2026-12-02",
-    "copies": 6,
+    "copies": 9,
     "platforms": [
      "windows",
      "linux"
     ],
-    "desc": "Detects post-exploitation activity, reconnaissance and command execution coming from web server and PHP processes, a sign of webshells or compromised web apps.",
+    "desc": "Detects post-exploitation reconnaissance and command execution from web server and PHP process lineage, indicating webshell activity or a compromised web app.",
     "url": "https://detections.ai/detections/01a23594-c8a0-72a2-950f-137c0f16dfd9"
    },
    {
@@ -660,19 +620,35 @@
      "windows",
      "linux"
     ],
-    "desc": "Detects possible remote code execution, web shell activity and post-exploitation from PHP worker processes on internet-facing hosts (php2shell).",
+    "desc": "Detects potential remote code execution, web shell activity and post-exploitation from PHP worker processes on internet-facing hosts, citing php2shell patterns.",
     "url": "https://detections.ai/detections/01a23aea-211b-771a-bc87-f8c6aaf51615"
    },
    {
-    "id": "01a167c6-c1f8-7778-8cba-0e9345991f67",
-    "title": "PHP2Shell ThreatLock",
-    "author": "Steven Lim",
-    "ws": "SlimKQL 2026",
-    "created": "2026-10-23",
-    "copies": 567,
-    "platforms": [],
-    "desc": "KQL Query from file: PHP2Shell ThreatLock.",
-    "url": "https://detections.ai/detections/01a167c6-c1f8-7778-8cba-0e9345991f67"
+    "id": "01a23aea-0f12-740b-a8d0-6525e91f5801",
+    "title": "PHP/Web Server Worker Spawning Shells, Interpreters or Download Tools (PHP2Shell)",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-12-03",
+    "copies": 4,
+    "platforms": [
+     "linux",
+     "windows"
+    ],
+    "desc": "Detects web server or PHP worker processes spawning command shells, interpreters or download tools, which typically indicates web shell activity or RCE.",
+    "url": "https://detections.ai/detections/01a23aea-0f12-740b-a8d0-6525e91f5801"
+   },
+   {
+    "id": "01a23ae9-f325-714a-942b-a6f2d3c8f42a",
+    "title": "Reverse shell command lines spawned by PHP worker processes (PHP2Shell)",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-12-03",
+    "copies": 2,
+    "platforms": [
+     "linux"
+    ],
+    "desc": "Detects reverse shell indicators (/dev/tcp/, fsockopen, mkfifo) in command lines of processes spawned by PHP worker or web server processes.",
+    "url": "https://detections.ai/detections/01a23ae9-f325-714a-942b-a6f2d3c8f42a"
    }
   ],
   "msp360-screenconnect-rmm-phishing-2026-07": [
@@ -686,7 +662,7 @@
     "platforms": [
      "windows"
     ],
-    "desc": "Detects MSP360 or RMM-labelled binaries run from Downloads or Temp folders with lure-like file names such as invoice, e-card or RSVP.",
+    "desc": "Detects MSP360 or RMM-labelled binaries run from Downloads or Temp when the file name mimics phishing lures such as invoice, e-card, RSVP or document names.",
     "url": "https://detections.ai/detections/01a0f245-da65-760e-90de-969f2c70f131"
    },
    {
@@ -699,7 +675,7 @@
     "platforms": [
      "windows"
     ],
-    "desc": "Detects potential persistence and network persistence mechanisms associated with the MSP360 RMM agent.",
+    "desc": "Detects potential persistence mechanisms associated with the MSP360 RMM agent.",
     "url": "https://detections.ai/detections/01a0f244-96d3-729b-88a9-0386c441fcd1"
    },
    {
@@ -795,7 +771,7 @@
      "azure",
      "office_365"
     ],
-    "desc": "Detects Entra ID device registration events where the device name matches the ROADtools default pattern and includes the default ROADtools Windows build or…",
+    "desc": "Detects Entra ID device registration events where the device name matches the ROADtools default pattern and carries the default ROADtools Windows build or Dsre…",
     "url": "https://detections.ai/detections/01a23c50-13a5-72f5-a362-0f68d7c87d0a"
    },
    {
@@ -808,7 +784,7 @@
     "platforms": [
      "azure"
     ],
-    "desc": "Detects suspicious device registrations in Entra ID AuditLogs that follow attack tool naming conventions such as ROADtools or GraphSpy.",
+    "desc": "Detects suspicious device registrations in Microsoft Entra ID AuditLogs whose names follow ROADtools or GraphSpy naming conventions such as MH-hex patterns.",
     "url": "https://detections.ai/detections/01a23c50-4f76-7169-936f-81020e992464"
    },
    {
@@ -817,26 +793,12 @@
     "author": "Göksel Atakan",
     "ws": "Community",
     "created": "2026-12-04",
-    "copies": 8,
+    "copies": 12,
     "platforms": [
      "azure"
     ],
-    "desc": "Flags Entra device registrations whose MH- name pattern or ROADtools default build 10.0.19041.928 matches the rogue-device campaign Huntress reported on 3…",
+    "desc": "Flags Entra device registrations whose MH- name pattern or ROADtools default build 10.0.19041.928 matches the rogue-device campaign Huntress reported on 3 Dec…",
     "url": "https://detections.ai/detections/01a2427b-49b0-7109-b240-342ed4ff3c15"
-   },
-   {
-    "id": "01a23c50-33dc-742f-b12a-ba182cac745a",
-    "title": "Rogue MH- Entra device registration followed by PRT sign-ins to Microsoft service",
-    "author": "detections.ai",
-    "ws": "Community",
-    "created": "2026-12-03",
-    "copies": 4,
-    "platforms": [
-     "azure",
-     "office_365"
-    ],
-    "desc": "Detects rogue MH- device registrations correlated with later sign-ins from the same user to Office, OneDrive, SharePoint or Exchange.",
-    "url": "https://detections.ai/detections/01a23c50-33dc-742f-b12a-ba182cac745a"
    },
    {
     "id": "b1430c09-40c3-5e7a-84b7-f155043f4de7",
@@ -848,23 +810,37 @@
     "platforms": [
      "azure"
     ],
-    "desc": "Detects rogue device registrations in Entra ID using known patterns such as MH-<16 hex> device names or hardcoded OS builds of ROADtools or GraphSpy.",
+    "desc": "Detects rogue device registration events in Entra ID using known patterns such as MH-<16 hex> device names or hardcoded OS builds of ROADtools or GraphSpy.",
     "url": "https://detections.ai/detections/b1430c09-40c3-5e7a-84b7-f155043f4de7"
+   },
+   {
+    "id": "4c72f628-5a8b-5c92-ac95-fc1fc831e199",
+    "title": "Entra ID Device Registration via ROADtools or GraphSpy",
+    "author": "detections.ai",
+    "ws": "Hunt Packages",
+    "created": "2026-12-03",
+    "copies": 0,
+    "platforms": [
+     "azure",
+     "saas_application"
+    ],
+    "desc": "Detects device registration or update operations in Entra ID Audit Logs where the OS version matches ROADtools or GraphSpy defaults and hardware identifiers ar…",
+    "url": "https://detections.ai/detections/4c72f628-5a8b-5c92-ac95-fc1fc831e199"
    }
   ],
   "zimbra-snmp-cve-2026-73570-2026-09": [
    {
-    "id": "01a0f496-ffac-744a-9f29-cfae05653a87",
-    "title": "Zimbra swatchdog-invoked snmptrap shell command injection",
+    "id": "01a0f498-d71b-75dc-8f67-21f5018a6626",
+    "title": "Zimbra CVE-2026-73570 exploitation IOC sweep (C2 and malware hashes)",
     "author": "Arnold Chan",
-    "ws": "Defender - KQL",
+    "ws": "SlimKQL",
     "created": "2026-09-30",
-    "copies": 1,
+    "copies": 6,
     "platforms": [
-     "linux"
+     "windows"
     ],
-    "desc": "Detects command injection through the Zimbra swatchdog service's SNMP trap notifications (CVE-2026-73570).",
-    "url": "https://detections.ai/detections/01a0f496-ffac-744a-9f29-cfae05653a87"
+    "desc": "This rule monitors for indicators of compromise associated with known malware and C2 infrastructure, including IP:port combinations, domains, URLs and SHA256 h…",
+    "url": "https://detections.ai/detections/01a0f498-d71b-75dc-8f67-21f5018a6626"
    }
   ],
   "auto-threat-actors-use-ai-assisted-framework-2026-12-01": [
@@ -874,9 +850,9 @@
     "author": "Steven Lim",
     "ws": "SlimKQL 2026",
     "created": "2026-11-05",
-    "copies": 833,
+    "copies": 835,
     "platforms": [],
-    "desc": "KQL Query from file: Defending against ARTEX and CyberStrikeAI.",
+    "desc": "KQL query from file: Defending against ARTEX and CyberStrikeAI.",
     "url": "https://detections.ai/detections/01a1ab06-7e2e-742f-b34f-b295848153e2"
    },
    {
@@ -893,7 +869,7 @@
      "saas_application",
      "network_generic"
     ],
-    "desc": "Detects connections, authentications and API activity from IP addresses matching threat intelligence indicators tied to ARTEX and CyberStrikeAI.",
+    "desc": "This rule detects connections, authentications and API activity from IP addresses matching threat intelligence indicators associated with ARTEX or malicious IP…",
     "url": "https://detections.ai/detections/01a22e70-63b4-770f-beb2-c45351dae3e0"
    },
    {
@@ -902,12 +878,12 @@
     "author": null,
     "ws": "Community",
     "created": "2026-11-26",
-    "copies": 42,
+    "copies": 43,
     "platforms": [
      "windows",
      "linux"
     ],
-    "desc": "Detects process and file activity carrying markers of offensive frameworks such as ARTEX, HexStrike, CyberStrikeAI and PentAGI.",
+    "desc": "Detects process and file activity with markers of tools such as artex, hexstrike, cyberstrikeai and pentagi, and webshells dropped or run by web servers.",
     "url": "https://detections.ai/detections/01a216ea-92d0-7382-8f20-c8d0fe2e4ae0"
    },
    {
@@ -921,7 +897,7 @@
      "windows",
      "linux"
     ],
-    "desc": "Detects internal relay or proxy tools: the CyberStrikeAI pattern (listener on port 9090 forwarding to an external IP) or a new listening port followed by…",
+    "desc": "Detects internal relay or proxy tools: a known CyberStrikeAI listener-and-forward pattern, or a host opening a new listening port and then connecting out.",
     "url": "https://detections.ai/detections/01a23497-4969-7399-a5b7-256b8ebd7718"
    }
   ],
@@ -936,7 +912,7 @@
     "platforms": [
      "windows"
     ],
-    "desc": "Detects network, process and file events of the staging downloads of SoftwareOK trojanized installer components.",
+    "desc": "Detects network, process and file events tied to staging and downloading SoftwareOK trojanized installer components from a known malicious domain.",
     "url": "https://detections.ai/detections/6598c009-cad1-5781-b49b-982ae111886d"
    },
    {
@@ -949,7 +925,7 @@
     "platforms": [
      "windows"
     ],
-    "desc": "Detects known IOC hashes of the SoftwareOK supply chain compromise (DeviceSync Python RAT) in file event telemetry over the past 30 days.",
+    "desc": "Detects known IOC hashes associated with the SoftwareOK supply chain compromise (DeviceSync Python RAT) in file event telemetry over the past 30 days.",
     "url": "https://detections.ai/detections/3556e41a-c32e-5439-a546-4d54b75d379b"
    },
    {
@@ -962,7 +938,7 @@
     "platforms": [
      "windows"
     ],
-    "desc": "Detects the execution of the native backdoor plugin worker (KKKD.PluginHost.*) associated with the SoftwareOK supply chain attack.",
+    "desc": "Detects execution of the native backdoor plugin worker (KKKD.PluginHost) associated with the SoftwareOK supply chain attack.",
     "url": "https://detections.ai/detections/f7d60c52-968f-56a8-9dd5-bc3958ab1adb"
    },
    {
@@ -988,7 +964,7 @@
     "platforms": [
      "windows"
     ],
-    "desc": "Detects file hashes, DeviceSync paths and execution patterns of the SoftwareOK supply chain compromise in Defender file and process events.",
+    "desc": "Detects indicators of the SoftwareOK supply chain compromise (DeviceSync RAT / GlassWorm): known hashes, DeviceSync paths and suspicious execution patterns.",
     "url": "https://detections.ai/detections/8d0678bc-f8f9-5b5c-ae4e-4099f928690c"
    }
   ],
@@ -1015,7 +991,7 @@
    "author": "Göksel Atakan",
    "ws": "Community",
    "created": "2026-12-04",
-   "copies": 8,
+   "copies": 12,
    "platforms": [
     "azure"
    ],
@@ -1289,7 +1265,7 @@
  ],
  "counts": {
   "stories": 22,
-  "storyDetections": 72,
+  "storyDetections": 70,
   "daily": 20,
   "cves": 2,
   "iocStories": 16,
@@ -1499,8 +1475,8 @@
    ]
   },
   "fake-download-inno-offerloader-proxyware-2026-11": {
-   "checked": 3,
-   "found": 3,
+   "checked": 2,
+   "found": 2,
    "reports": [
     {
      "title": "Fake-Download Campaign Delivers Multiple Monetization Payloads",
@@ -1543,8 +1519,8 @@
    "reports": []
   },
   "msp360-screenconnect-rmm-phishing-2026-07": {
-   "checked": 3,
-   "found": 0,
+   "checked": 2,
+   "found": 2,
    "reports": []
   },
   "eviltokens-device-code-2026-09": {
@@ -1554,12 +1530,25 @@
   },
   "storm-0940-artex-connectwise-2026-10": {
    "checked": 3,
-   "found": 0,
-   "reports": []
+   "found": 3,
+   "reports": [
+    {
+     "title": "ARTEX Agentic AI Framework Adopted Globally by Adversaries",
+     "url": "https://detections.ai/intel-exchange/01a1fba5-41c4-71bf-abc7-7045b1a8cae4"
+    },
+    {
+     "title": "ARTEX LLM-Driven Offensive Framework Exploration and Detection",
+     "url": "https://detections.ai/intel-exchange/01a1e4f5-4281-7251-b062-283552adb6ac"
+    },
+    {
+     "title": "Adoption of Agentic AI Offensive Frameworks in Intrusions",
+     "url": "https://detections.ai/intel-exchange/01a1d2cd-95c8-75ca-99dc-3e841dee504f"
+    }
+   ]
   },
   "artex-agentic-secret-abuse-2026-11": {
    "checked": 2,
-   "found": 1,
+   "found": 2,
    "reports": [
     {
      "title": "Agentic AI Secret Hunter Exploiting Langflow",
@@ -1569,8 +1558,8 @@
    ]
   },
   "storm-3168-agentic-azure-2026-09": {
-   "checked": 3,
-   "found": 3,
+   "checked": 2,
+   "found": 2,
    "reports": [
     {
      "title": "Storm-3168 (JADEPUFFER) Agentic Cloud Ransomware and Resource Destruction",
@@ -1594,13 +1583,18 @@
    ]
   },
   "zimbra-snmp-cve-2026-73570-2026-09": {
-   "checked": 4,
-   "found": 0,
-   "reports": []
+   "checked": 3,
+   "found": 3,
+   "reports": [
+    {
+     "title": "Exploitation of Zimbra Command Injection CVE-2026-73570",
+     "url": "https://detections.ai/intel-exchange/01a0f497-bce1-75af-b4ed-13bb22ab108a"
+    }
+   ]
   },
   "auto-unpacking-the-softwareok-attack-chain-a-2026-12-03": {
-   "checked": 4,
-   "found": 4,
+   "checked": 3,
+   "found": 3,
    "reports": [
     {
      "title": "SoftwareOK Supply Chain Compromise and DeviceSync Malware",
