@@ -2032,6 +2032,14 @@
 "date":"2026-12-06",
 "group":"microsoft",
 "found":"2026-12-06"
+},
+"https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html":{
+"title":"TeamViewer Warns of Critical CVSS 10.0 Flaw That Could Allow Remote Code Execution",
+"link":"https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html",
+"source":"Hacker News",
+"date":"2026-12-07",
+"group":"community",
+"found":"2026-12-07"
 }
 },
 "final":"2026-11-30",
@@ -5227,14 +5235,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-04",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-05",
 "text":"August 1, 2026."
 },
@@ -5332,6 +5332,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-06",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-07",
 "text":"August 1, 2026."
 },
 {
@@ -5501,6 +5509,14 @@
 "date":"2026-12-01",
 "group":"microsoft",
 "found":"2026-12-01"
+},
+"https://azure.microsoft.com/updates?id=582748":{
+"title":"[Launched] Generally Available: Post-quantum TLS key exchange for Azure App Service and Azure Functions",
+"link":"https://azure.microsoft.com/updates?id=582748",
+"source":"Azure Updates",
+"date":"2026-12-07",
+"group":"microsoft",
+"found":"2026-12-07"
 }
 },
 "final":"2027-12-01",
@@ -5889,7 +5905,7 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-06",
+"seen":"2026-12-07",
 "text":"early February 2026."
 },
 {
@@ -5897,7 +5913,7 @@
 "key":"#0",
 "was":"Jul 2027",
 "now":"Feb 2027",
-"seen":"2026-12-06",
+"seen":"2026-12-07",
 "text":"February 2027."
 },
 {
@@ -9263,6 +9279,14 @@
 "date":"2026-12-06",
 "group":"community",
 "found":"2026-12-06"
+},
+"https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html":{
+"title":"⚡ Recap: Exchange 0-Day, iPhone Exploit Kits, AI-Powered Attacks, Fake MCP Servers and More",
+"link":"https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html",
+"source":"Hacker News",
+"date":"2026-12-07",
+"group":"community",
+"found":"2026-12-07"
 }
 },
 "final":"2027-07-01",
@@ -10129,7 +10153,7 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-06",
+"seen":"2026-12-07",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -10137,7 +10161,7 @@
 "key":"rollout begins in early and is expected to complete by late#1",
 "was":"late Jun 2026",
 "now":"late Mar 2026",
-"seen":"2026-12-06",
+"seen":"2026-12-07",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -10929,6 +10953,14 @@
 "title":"Why B2B SaaS Sites Lose 60% of Organic Traffic to Silent Technical Blockers (2026 Checklist)",
 "link":"https://dev.to/jigneshsc/why-b2b-saas-sites-lose-60-of-organic-traffic-to-silent-technical-blockers-2026-checklist-2oij",
 "source":"NeonTiger12",
+"date":"2026-12-07",
+"group":"community",
+"found":"2026-12-07"
+},
+"https://www.cloudcoffee.ch/microsoft-azure/microsoft-entra-passkey-strategy/":{
+"title":"Microsoft Entra Passkey Strategy: Planning and Configuration",
+"link":"https://www.cloudcoffee.ch/microsoft-azure/microsoft-entra-passkey-strategy/",
+"source":"Cloud Coffee (cloudcoffee.ch)",
 "date":"2026-12-07",
 "group":"community",
 "found":"2026-12-07"
@@ -23667,6 +23699,86 @@
 "title":"Why B2B SaaS Sites Lose 60% of Organic Traffic to Silent Technical Blockers (2026 Checklist)",
 "source":"NeonTiger12",
 "link":"https://dev.to/jigneshsc/why-b2b-saas-sites-lose-60-of-organic-traffic-to-silent-technical-blockers-2026-checklist-2oij"
+},
+{
+"day":"2026-12-07",
+"cid":"c-mc1552387",
+"type":"material",
+"name":"Microsoft Defender for Identity classic alerts (Remote code execution attempt and pass-the-hash)",
+"group":"community",
+"title":"TeamViewer Warns of Critical CVSS 10.0 Flaw That Could Allow Remote Code Execution",
+"source":"Hacker News",
+"link":"https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html"
+},
+{
+"day":"2026-12-07",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2023-44487 MITRE: CVE-2023-44487 HTTP/2 Rapid Reset Attack",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-44487"
+},
+{
+"day":"2026-12-07",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2023-0464 OpenSSL: CVE-2023-0464 Excessive Resource Usage Verifying X.509 Policy Constraints",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-0464"
+},
+{
+"day":"2026-12-07",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2024-38517 Github: CVE-2024-38517 TenCent RapidJSON Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-38517"
+},
+{
+"day":"2026-12-07",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2024-39684 Github: CVE-2024-39684 TenCent RapidJSON Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-39684"
+},
+{
+"day":"2026-12-07",
+"cid":"c-mc1293480",
+"type":"material",
+"name":"Retirement of legacy TLS versions for POP and IMAP connections",
+"group":"microsoft",
+"title":"[Launched] Generally Available: Post-quantum TLS key exchange for Azure App Service and Azure Functions",
+"source":"Azure Updates",
+"link":"https://azure.microsoft.com/updates?id=582748"
+},
+{
+"day":"2026-12-07",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"⚡ Recap: Exchange 0-Day, iPhone Exploit Kits, AI-Powered Attacks, Fake MCP Servers and More",
+"source":"Hacker News",
+"link":"https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html"
+},
+{
+"day":"2026-12-07",
+"cid":"c-passkeys-by-default",
+"type":"material",
+"name":"Passkeys by default in Microsoft Entra ID",
+"group":"community",
+"title":"Microsoft Entra Passkey Strategy: Planning and Configuration",
+"source":"Cloud Coffee (cloudcoffee.ch)",
+"link":"https://www.cloudcoffee.ch/microsoft-azure/microsoft-entra-passkey-strategy/"
 }
 ],
 "archive":{
@@ -30574,6 +30686,38 @@
 "date":"2026-12-06",
 "group":"microsoft",
 "found":"2026-12-06"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-44487":{
+"title":"CVE-2023-44487 MITRE: CVE-2023-44487 HTTP/2 Rapid Reset Attack",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-44487",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-07",
+"group":"microsoft",
+"found":"2026-12-07"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-0464":{
+"title":"CVE-2023-0464 OpenSSL: CVE-2023-0464 Excessive Resource Usage Verifying X.509 Policy Constraints",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-0464",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-07",
+"group":"microsoft",
+"found":"2026-12-07"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-38517":{
+"title":"CVE-2024-38517 Github: CVE-2024-38517 TenCent RapidJSON Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-38517",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-07",
+"group":"microsoft",
+"found":"2026-12-07"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-39684":{
+"title":"CVE-2024-39684 Github: CVE-2024-39684 TenCent RapidJSON Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-39684",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-07",
+"group":"microsoft",
+"found":"2026-12-07"
 }
 },
 "final":"2026-10-13",
