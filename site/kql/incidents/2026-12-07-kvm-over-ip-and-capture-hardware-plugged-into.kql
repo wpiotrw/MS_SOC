@@ -1,0 +1,18 @@
+// title: KVM-over-IP and capture hardware plugged into corporate devices (Defender XDR)
+// date: 2026-12-07
+// product: Defender for Endpoint
+// tables: DeviceEvents
+// purpose: Threat Research: FBI: North Korean IT workers widen their use of facilitators, distributed laptop farms and KVM-over-IP to work inside Western employers
+// source: https://www.ic3.gov/PSA/2026/PSA261013
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// FBI I-101326-PSA North Korean IT workers - TinyPilot, PiKVM, GL.iNet and similar KVM-over-IP devices
+// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (DeviceEvents, ActionType PnpDeviceConnected)
+DeviceEvents
+| where Timestamp > ago(30d)
+| where ActionType == "PnpDeviceConnected"
+| extend AF = parse_json(AdditionalFields)
+| extend ClassName = tostring(AF.ClassName), Description = tostring(AF.DeviceDescription), VendorIds = tostring(AF.VendorIds), DeviceId = tostring(AF.DeviceId)
+| where Description has_any ("TinyPilot", "PiKVM", "GL.iNet", "KVM", "Linux Foundation", "Multifunction Composite Gadget", "Raspberry") or VendorIds has_any ("VID_1D6B", "VID_2E8A")
+| project Timestamp, DeviceName, ClassName, Description, VendorIds, DeviceId

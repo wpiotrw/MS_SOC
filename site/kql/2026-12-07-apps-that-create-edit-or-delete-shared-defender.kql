@@ -1,0 +1,24 @@
+// title: Apps that create, edit or delete shared Defender saved hunting queries through Graph after ThreatHunting.ReadWrite.All gained write endpoints
+// date: 2026-12-07
+// product: Entra
+// tables: MicrosoftGraphActivityLogs
+// purpose: MicrosoftGraphActivityLogs rows whose RequestUri is under /security/threathunting/queries with a write method, summarised per app, service principal, user and method. Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 7 Dec 2026 - writes to the shared Defender saved hunting queries through Graph
+// ThreatHunting.ReadWrite.All gained POST, PATCH and DELETE on /security/threathunting/queries in Microsoft's
+// permission map (devx commit 9e2d774, 7 December 2026). Reads are covered by the 18 September 2026 query.
+// Table and columns: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs
+// Not run against a tenant in this pass.
+MicrosoftGraphActivityLogs
+| where TimeGenerated > ago(30d)
+| where RequestUri has "/security/threathunting/queries"
+| where RequestMethod in ("POST", "PATCH", "DELETE")
+| summarize Calls = count(),
+            FirstSeen = min(TimeGenerated),
+            LastSeen = max(TimeGenerated),
+            Statuses = make_set(ResponseStatusCode, 10),
+            Paths = make_set(RequestUri, 10),
+            IPs = make_set(IPAddress, 10)
+        by AppId, ServicePrincipalId, UserId, RequestMethod
+| sort by LastSeen desc

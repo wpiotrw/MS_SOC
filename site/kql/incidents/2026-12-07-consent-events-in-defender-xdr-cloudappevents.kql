@@ -1,0 +1,17 @@
+// title: Consent events in Defender XDR (CloudAppEvents)
+// date: 2026-12-07
+// product: Defender for Cloud Apps
+// tables: CloudAppEvents
+// purpose: Threat Research: FBI: OAuth consent phishing against prominent people - a malicious app gets mail and file access that survives a password change
+// source: https://www.ic3.gov/PSA/2026/PSA260901
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// FBI I-090126-PSA OAuth consent phishing - consent grants seen by Defender for Cloud Apps
+// Defender XDR advanced hunting; CloudAppEvents needs the Microsoft 365 app connector in Defender for Cloud Apps
+CloudAppEvents
+| where Timestamp > ago(30d)
+| where ActionType == "Consent to application."
+| extend Target = tostring(RawEventData.Target), ModifiedProperties = tostring(RawEventData.ModifiedProperties)
+| project Timestamp, AccountDisplayName, AccountObjectId, IPAddress, CountryCode, ObjectName, ModifiedProperties
+| order by Timestamp desc

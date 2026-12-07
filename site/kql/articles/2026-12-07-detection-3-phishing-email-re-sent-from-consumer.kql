@@ -1,0 +1,47 @@
+// title: Detection 3: Phishing Email Re-Sent from Consumer Mail Provider to Corporate Inbox
+// date: 2026-12-07
+// product: Defender for Office 365
+// tables: EmailEvents
+// purpose: From the article: Detection Engineering Brief - Monday, December 7, 2026
+// source: https://devsecopsdadattack.com/2026-12-07-detection-engineering-brief-monday-december-7-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let ConsumerDomains = dynamic([
+    "gmail.com",
+    "yahoo.com",
+    "hotmail.com",
+    "outlook.com",
+    "icloud.com",
+    "protonmail.com",
+    "live.com",
+    "aol.com"
+]);
+let LookbackWindow = 24h;
+EmailEvents
+| where Timestamp >= ago(LookbackWindow)
+| where EmailDirection == "Inbound"
+| where SenderMailFromDomain in~ (ConsumerDomains)
+| where DeliveryAction == "Delivered"
+| where DeliveryLocation == "Inbox"
+| extend IsForwarded = Subject has_any ("Fwd:", "FW:", "Fw:")
+| summarize
+    MessageCount = count(),
+    ForwardedCount = countif(IsForwarded == true),
+    Recipients = make_set(RecipientEmailAddress, 50),
+    Subjects = make_set(Subject, 20),
+    NetworkMessageIds = make_set(NetworkMessageId, 20),
+    WindowStart = min(Timestamp),
+    WindowEnd = max(Timestamp)
+    by SenderFromAddress, SenderMailFromDomain, bin(Timestamp, 1h)
+| order by MessageCount desc
+| project
+    WindowStart,
+    WindowEnd,
+    SenderFromAddress,
+    SenderMailFromDomain,
+    MessageCount,
+    ForwardedCount,
+    Recipients,
+    Subjects,
+    NetworkMessageIds

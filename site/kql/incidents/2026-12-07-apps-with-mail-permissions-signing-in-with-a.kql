@@ -1,0 +1,21 @@
+// title: Apps with mail permissions signing in with a secret from new IPs (service principal sign-ins)
+// date: 2026-12-07
+// product: Entra
+// tables: AADServicePrincipalSignInLogs
+// purpose: Threat Research: AA26-281A: Integrity Tech-linked actors (Flax Typhoon overlap) spray Exchange with EBurst and pull Microsoft 365 mail with an app-secret tool, office-cli
+// source: https://www.ic3.gov/CSA/2026/261008.pdf
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// AA26-281A office-cli - app-only Outlook 365 mailbox access with client_id/tenant_id/secret
+// Microsoft Sentinel; Entra diagnostic category ServicePrincipalSignInLogs (Entra ID P1/P2)
+let known = AADServicePrincipalSignInLogs
+    | where TimeGenerated between (ago(60d) .. ago(7d)) and ResultType == "0"
+    | distinct AppId, IPAddress;
+AADServicePrincipalSignInLogs
+| where TimeGenerated > ago(7d) and ResultType == "0"
+| where ResourceDisplayName in ("Office 365 Exchange Online", "Microsoft Graph")
+| where ClientCredentialType == "clientSecret"
+| join kind=leftanti known on AppId, IPAddress
+| summarize SignIns = count(), Countries = make_set(tostring(LocationDetails.countryOrRegion), 5), First = min(TimeGenerated), Last = max(TimeGenerated) by ServicePrincipalName, AppId, IPAddress, ResourceDisplayName
+| order by SignIns desc

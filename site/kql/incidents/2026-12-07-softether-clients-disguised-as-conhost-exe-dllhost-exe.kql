@@ -1,0 +1,22 @@
+// title: SoftEther clients disguised as conhost.exe / dllhost.exe and the published infrastructure (Defender XDR)
+// date: 2026-12-07
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents, DeviceProcessEvents
+// purpose: Threat Research: AA26-281A: Integrity Tech-linked actors (Flax Typhoon overlap) spray Exchange with EBurst and pull Microsoft 365 mail with an app-secret tool, office-cli
+// source: https://www.ic3.gov/CSA/2026/261008.pdf
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// AA26-281A SoftEther persistence and C2 - renamed VPN clients and connections to the advisory's domains
+// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2
+let iocDomains = dynamic(["studiocloud.xyz", "natcloudservice.com", "98aiblog.com", "hmbcloud.com", "hmbcloud.net", "hmbiplc-01.com", "javacheck.ooguy.com", "javaupdate.giize.com", "twimg.co.uk", "iepl.node.cm", "softether.net"]);
+let renamed = DeviceProcessEvents
+    | where Timestamp > ago(30d)
+    | where FileName in~ ("conhost.exe", "dllhost.exe") and (ProcessVersionInfoCompanyName has "SoftEther" or ProcessVersionInfoProductName has "SoftEther" or not(FolderPath startswith @"C:\Windows\"))
+    | project Timestamp, DeviceName, FileName, FolderPath, ProcessVersionInfoProductName, SHA256, Kind = "renamed binary";
+let net = DeviceNetworkEvents
+    | where Timestamp > ago(30d)
+    | where RemoteUrl has_any (iocDomains) or RemoteIP == "149.28.132.137"
+    | project Timestamp, DeviceName, FileName = InitiatingProcessFileName, FolderPath = InitiatingProcessFolderPath, RemoteUrl, RemoteIP, Kind = "C2 connection";
+union renamed, net
+| order by Timestamp desc

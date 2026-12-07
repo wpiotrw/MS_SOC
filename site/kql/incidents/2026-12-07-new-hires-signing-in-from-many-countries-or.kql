@@ -1,0 +1,21 @@
+// title: New hires signing in from many countries or anonymous networks (interactive + non-interactive)
+// date: 2026-12-07
+// product: Entra
+// tables: AADNonInteractiveUserSignInLogs, AuditLogs, SigninLogs
+// purpose: Threat Research: FBI: North Korean IT workers widen their use of facilitators, distributed laptop farms and KVM-over-IP to work inside Western employers
+// source: https://www.ic3.gov/PSA/2026/PSA261013
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// FBI I-101326-PSA North Korean IT workers - accounts created in the last 90 days whose sign-ins span countries or anonymizers
+// Microsoft Sentinel; Entra diagnostic categories SignInLogs, NonInteractiveUserSignInLogs, AuditLogs (Entra ID P1/P2)
+let newUsers = AuditLogs
+    | where TimeGenerated > ago(90d) and OperationName == "Add user" and Result == "success"
+    | project UserId = tostring(TargetResources[0].id), Upn = tostring(TargetResources[0].userPrincipalName), Created = TimeGenerated;
+union SigninLogs, AADNonInteractiveUserSignInLogs
+| where TimeGenerated > ago(90d) and ResultType == "0"
+| extend Country = tostring(LocationDetails.countryOrRegion)
+| join kind=inner (newUsers) on UserId
+| summarize Countries = dcount(Country), CountryList = make_set(Country, 10), IPs = dcount(IPAddress), Anonymous = countif(RiskEventTypes_V2 has "anonymizedIPAddress"), Apps = make_set(AppDisplayName, 10) by Upn, Created
+| where Countries > 1 or Anonymous > 0
+| order by Countries desc

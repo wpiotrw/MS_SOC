@@ -1,0 +1,24 @@
+// title: What a newly consented app did afterwards (Graph activity of the app)
+// date: 2026-12-07
+// product: Entra
+// tables: AADServicePrincipalSignInLogs, AuditLogs, MicrosoftGraphActivityLogs
+// purpose: Threat Research: FBI: OAuth consent phishing against prominent people - a malicious app gets mail and file access that survives a password change
+// source: https://www.ic3.gov/PSA/2026/PSA260901
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// FBI I-090126-PSA OAuth consent phishing - Graph calls made by an app after a user consented to it
+// Microsoft Sentinel; Entra diagnostic category MicrosoftGraphActivityLogs (Entra ID P1/P2) + AuditLogs
+let consents = AuditLogs
+    | where TimeGenerated > ago(30d)
+    | where OperationName == "Consent to application" and Result == "success"
+    | extend User = tostring(InitiatedBy.user.userPrincipalName), UserId = tostring(InitiatedBy.user.id), AppName = tostring(TargetResources[0].displayName)
+    | project ConsentTime = TimeGenerated, User, UserId, AppName;
+let sp = AADServicePrincipalSignInLogs | where TimeGenerated > ago(30d) | distinct AppId, ServicePrincipalName;
+MicrosoftGraphActivityLogs
+| where TimeGenerated > ago(30d)
+| join kind=inner (consents) on UserId
+| where TimeGenerated > ConsentTime
+| summarize Calls = count(), Paths = make_set(RequestUri, 20), IPs = make_set(IPAddress, 10), First = min(TimeGenerated), Last = max(TimeGenerated) by User, AppName, AppId, ConsentTime
+| where Paths has_any ("/messages", "/mailFolders", "/drive", "/sendMail")
+| order by Calls desc

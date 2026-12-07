@@ -1,5 +1,218 @@
 [
  {
+  "file": "incidents/2026-12-07-what-a-newly-consented-app-did-afterwards-graph.kql",
+  "title": "What a newly consented app did afterwards (Graph activity of the app)",
+  "date": "2026-12-07",
+  "product": "Entra",
+  "tables": [
+   "AADServicePrincipalSignInLogs",
+   "AuditLogs",
+   "MicrosoftGraphActivityLogs"
+  ],
+  "purpose": "Threat Research: FBI: OAuth consent phishing against prominent people - a malicious app gets mail and file access that survives a password change",
+  "source": "https://www.ic3.gov/PSA/2026/PSA260901",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-malicious-cyber-actors-gain-access-to-vi-2026-09-01"
+ },
+ {
+  "file": "incidents/2026-12-07-user-consents-to-apps-with-mail-or-file.kql",
+  "title": "User consents to apps with mail or file scopes (Entra audit log)",
+  "date": "2026-12-07",
+  "product": "Entra",
+  "tables": [
+   "AuditLogs"
+  ],
+  "purpose": "Threat Research: FBI: OAuth consent phishing against prominent people - a malicious app gets mail and file access that survives a password change",
+  "source": "https://www.ic3.gov/PSA/2026/PSA260901",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-malicious-cyber-actors-gain-access-to-vi-2026-09-01"
+ },
+ {
+  "file": "incidents/2026-12-07-softether-clients-disguised-as-conhost-exe-dllhost-exe.kql",
+  "title": "SoftEther clients disguised as conhost.exe / dllhost.exe and the published infrastructure (Defender XDR)",
+  "date": "2026-12-07",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "Threat Research: AA26-281A: Integrity Tech-linked actors (Flax Typhoon overlap) spray Exchange with EBurst and pull Microsoft 365 mail with an app-secret tool, office-cli",
+  "source": "https://www.ic3.gov/CSA/2026/261008.pdf",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-chinese-government-linked-cyber-threat-a-2026-10-08"
+ },
+ {
+  "file": "incidents/2026-12-07-remote-control-tools-and-vdo-ninja-on-employer.kql",
+  "title": "Remote-control tools and VDO.Ninja on employer devices (Defender XDR)",
+  "date": "2026-12-07",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "Threat Research: FBI: North Korean IT workers widen their use of facilitators, distributed laptop farms and KVM-over-IP to work inside Western employers",
+  "source": "https://www.ic3.gov/PSA/2026/PSA261013",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-north-korean-it-workers-expanding-use-of-2026-10-13"
+ },
+ {
+  "file": "incidents/2026-12-07-new-hires-signing-in-from-many-countries-or.kql",
+  "title": "New hires signing in from many countries or anonymous networks (interactive + non-interactive)",
+  "date": "2026-12-07",
+  "product": "Entra",
+  "tables": [
+   "AADNonInteractiveUserSignInLogs",
+   "AuditLogs",
+   "SigninLogs"
+  ],
+  "purpose": "Threat Research: FBI: North Korean IT workers widen their use of facilitators, distributed laptop farms and KVM-over-IP to work inside Western employers",
+  "source": "https://www.ic3.gov/PSA/2026/PSA261013",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-north-korean-it-workers-expanding-use-of-2026-10-13"
+ },
+ {
+  "file": "incidents/2026-12-07-kvm-over-ip-and-capture-hardware-plugged-into.kql",
+  "title": "KVM-over-IP and capture hardware plugged into corporate devices (Defender XDR)",
+  "date": "2026-12-07",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceEvents"
+  ],
+  "purpose": "Threat Research: FBI: North Korean IT workers widen their use of facilitators, distributed laptop farms and KVM-over-IP to work inside Western employers",
+  "source": "https://www.ic3.gov/PSA/2026/PSA261013",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-north-korean-it-workers-expanding-use-of-2026-10-13"
+ },
+ {
+  "file": "incidents/2026-12-07-eburst-style-password-spraying-interactive-non-interactive-s.kql",
+  "title": "EBurst-style password spraying (interactive + non-interactive sign-ins)",
+  "date": "2026-12-07",
+  "product": "Entra",
+  "tables": [
+   "AADNonInteractiveUserSignInLogs",
+   "SigninLogs"
+  ],
+  "purpose": "Threat Research: AA26-281A: Integrity Tech-linked actors (Flax Typhoon overlap) spray Exchange with EBurst and pull Microsoft 365 mail with an app-secret tool, office-cli",
+  "source": "https://www.ic3.gov/CSA/2026/261008.pdf",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-chinese-government-linked-cyber-threat-a-2026-10-08"
+ },
+ {
+  "file": "incidents/2026-12-07-consent-events-in-defender-xdr-cloudappevents.kql",
+  "title": "Consent events in Defender XDR (CloudAppEvents)",
+  "date": "2026-12-07",
+  "product": "Defender for Cloud Apps",
+  "tables": [
+   "CloudAppEvents"
+  ],
+  "purpose": "Threat Research: FBI: OAuth consent phishing against prominent people - a malicious app gets mail and file access that survives a password change",
+  "source": "https://www.ic3.gov/PSA/2026/PSA260901",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-malicious-cyber-actors-gain-access-to-vi-2026-09-01"
+ },
+ {
+  "file": "incidents/2026-12-07-apps-with-mail-permissions-signing-in-with-a.kql",
+  "title": "Apps with mail permissions signing in with a secret from new IPs (service principal sign-ins)",
+  "date": "2026-12-07",
+  "product": "Entra",
+  "tables": [
+   "AADServicePrincipalSignInLogs"
+  ],
+  "purpose": "Threat Research: AA26-281A: Integrity Tech-linked actors (Flax Typhoon overlap) spray Exchange with EBurst and pull Microsoft 365 mail with an app-secret tool, office-cli",
+  "source": "https://www.ic3.gov/CSA/2026/261008.pdf",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-chinese-government-linked-cyber-threat-a-2026-10-08"
+ },
+ {
+  "file": "articles/2026-12-07-detection-3-phishing-email-re-sent-from-consumer.kql",
+  "title": "Detection 3: Phishing Email Re-Sent from Consumer Mail Provider to Corporate Inbox",
+  "date": "2026-12-07",
+  "product": "Defender for Office 365",
+  "tables": [
+   "EmailEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Monday, December 7, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-07-detection-engineering-brief-monday-december-7-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-07-detection-engineering-brief-monday-december-7-2026/"
+ },
+ {
+  "file": "articles/2026-12-07-detection-2-keycloak-cve-2026-114938-anomalous-base64.kql",
+  "title": "Detection 2: Keycloak CVE-2026-114938 - Anomalous BASE64 Payload in Authentication Endpoint Requests",
+  "date": "2026-12-07",
+  "product": "Sentinel",
+  "tables": [
+   "CommonSecurityLog",
+   "Syslog"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Monday, December 7, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-07-detection-engineering-brief-monday-december-7-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-07-detection-engineering-brief-monday-december-7-2026/"
+ },
+ {
+  "file": "articles/2026-12-07-detection-1-keycloak-exploitation-attempt-repeated-inbound-c.kql",
+  "title": "Detection 1: Keycloak Exploitation Attempt - Repeated Inbound Connections to Auth Ports from External IPs",
+  "date": "2026-12-07",
+  "product": "Sentinel",
+  "tables": [
+   "CommonSecurityLog",
+   "Syslog"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Monday, December 7, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-07-detection-engineering-brief-monday-december-7-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-07-detection-engineering-brief-monday-december-7-2026/"
+ },
+ {
+  "file": "2026-12-07-grants-of-threathunting-readwrite-all-to-any-service.kql",
+  "title": "Grants of ThreatHunting.ReadWrite.All to any service principal in the last 90 days",
+  "date": "2026-12-07",
+  "product": "Entra",
+  "tables": [
+   "AuditLogs"
+  ],
+  "purpose": "AuditLogs 'Add app role assignment to service principal' events whose AppRole.Id is the ThreatHunting.ReadWrite.All application role, with who granted it and to which app.",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-07-defender-for-cloud-apps-file-policy-alerts-of.kql",
+  "title": "Defender for Cloud Apps file-policy alerts of the last 90 days, before file policies retire on 6 January 2027",
+  "date": "2026-12-07",
+  "product": "Defender XDR",
+  "tables": [
+   "AlertInfo"
+  ],
+  "purpose": "AlertInfo rows from Microsoft Defender for Cloud Apps whose title mentions a file (heuristic), grouped by title and detection source. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-alertinfo-table",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-07-apps-that-create-edit-or-delete-shared-defender.kql",
+  "title": "Apps that create, edit or delete shared Defender saved hunting queries through Graph after ThreatHunting.ReadWrite.All gained write endpoints",
+  "date": "2026-12-07",
+  "product": "Entra",
+  "tables": [
+   "MicrosoftGraphActivityLogs"
+  ],
+  "purpose": "MicrosoftGraphActivityLogs rows whose RequestUri is under /security/threathunting/queries with a write method, summarised per app, service principal, user and method. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs",
+  "kind": "brief"
+ },
+ {
   "file": "articles/2026-12-06-detection-4-high-volume-external-scanning-against-internet.kql",
   "title": "Detection 4: High-Volume External Scanning Against Internet-Exposed Keycloak Port",
   "date": "2026-12-06",
@@ -67,7 +280,10 @@
   ],
   "purpose": "DeviceInfo latest record per DeviceId (arg_max on Timestamp) where OSPlatform is WindowsServer2016, with OSBuild, OsBuildRevision, MachineGroup, OnboardingStatus and PublicIP. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceinfo-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-07"
+  ]
  },
  {
   "file": "2026-12-06-service-principals-idle-30-days-app-governance-last-used-paused.kql",
@@ -79,7 +295,10 @@
   ],
   "purpose": "AADServicePrincipalSignInLogs successful sign-ins (ResultType 0) over 90 days, last sign-in per ServicePrincipalId and AppId, kept where the last one is older than 30 days, with the resources it reached. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-07"
+  ]
  },
  {
   "file": "2026-12-06-authentication-strength-and-methods-policy-changes-90-days.kql",
@@ -91,7 +310,10 @@
   ],
   "purpose": "AuditLogs rows whose OperationName is one of the Authentication Strength Policy / Combination Configuration activities or Authentication Methods Policy Update / Reset, with the initiating user or app, the target policy name and the result. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-07"
+  ]
  },
  {
   "file": "incidents/2026-12-05-zimbra-service-account-spawning-shells-sudo-or-pam.kql",
@@ -396,7 +618,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table",
   "kind": "brief",
   "reused": [
-   "2026-12-06"
+   "2026-12-06",
+   "2026-12-07"
   ]
  },
  {
@@ -411,7 +634,8 @@
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs",
   "kind": "brief",
   "reused": [
-   "2026-12-06"
+   "2026-12-06",
+   "2026-12-07"
   ]
  },
  {
@@ -426,7 +650,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-emailpostdeliveryevents-table",
   "kind": "brief",
   "reused": [
-   "2026-12-06"
+   "2026-12-06",
+   "2026-12-07"
   ]
  },
  {
@@ -535,7 +760,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-05",
-   "2026-12-06"
+   "2026-12-06",
+   "2026-12-07"
   ]
  },
  {
@@ -551,7 +777,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-05",
-   "2026-12-06"
+   "2026-12-06",
+   "2026-12-07"
   ]
  },
  {
@@ -567,7 +794,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-05",
-   "2026-12-06"
+   "2026-12-06",
+   "2026-12-07"
   ]
  },
  {
@@ -960,7 +1188,8 @@
   "reused": [
    "2026-12-04",
    "2026-12-05",
-   "2026-12-06"
+   "2026-12-06",
+   "2026-12-07"
   ]
  },
  {
@@ -977,7 +1206,8 @@
   "reused": [
    "2026-12-04",
    "2026-12-05",
-   "2026-12-06"
+   "2026-12-06",
+   "2026-12-07"
   ]
  },
  {
@@ -994,7 +1224,8 @@
   "reused": [
    "2026-12-04",
    "2026-12-05",
-   "2026-12-06"
+   "2026-12-06",
+   "2026-12-07"
   ]
  },
  {

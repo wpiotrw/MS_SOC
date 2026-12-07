@@ -1,0 +1,23 @@
+// title: Grants of ThreatHunting.ReadWrite.All to any service principal in the last 90 days
+// date: 2026-12-07
+// product: Entra
+// tables: AuditLogs
+// purpose: AuditLogs 'Add app role assignment to service principal' events whose AppRole.Id is the ThreatHunting.ReadWrite.All application role, with who granted it and to which app.
+// source: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 7 Dec 2026 - who has been granted ThreatHunting.ReadWrite.All
+// The application role ID is read from the Microsoft Graph service principal (catalog entry
+// dep-ThreatHunting.ReadWrite.All), not typed from memory.
+// Table and columns: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs
+// The property name AppRole.Id inside modifiedProperties is as Entra audit logs write it; confirm in your tenant (inferred).
+let ThreatHuntingRW = "6e251752-0d87-4158-b87b-b60e768fa657";
+AuditLogs
+| where TimeGenerated > ago(90d)
+| where OperationName == "Add app role assignment to service principal"
+| mv-expand Target = TargetResources
+| mv-expand Prop = Target.modifiedProperties
+| where tostring(Prop.displayName) == "AppRole.Id"
+| extend RoleId = trim('"', tostring(Prop.newValue))
+| where RoleId == ThreatHuntingRW
+| project TimeGenerated, GrantedTo = tostring(Target.displayName), InitiatedBy, Result, CorrelationId
+| order by TimeGenerated desc

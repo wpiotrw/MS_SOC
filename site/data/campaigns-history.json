@@ -5211,14 +5211,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-03",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-04",
 "text":"August 1, 2026."
 },
@@ -5348,6 +5340,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-06",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-07",
 "text":"August 1, 2026."
 },
 {
@@ -5809,22 +5809,6 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-05",
-"text":"early February 2026."
-},
-{
-"src":"MC1182696",
-"key":"#0",
-"was":"Jul 2027",
-"now":"Feb 2027",
-"seen":"2026-12-05",
-"text":"February 2027."
-},
-{
-"src":"MC1182696",
-"key":"early#0",
-"was":"early Dec 2026",
-"now":"early Feb 2026",
 "seen":"2026-12-06",
 "text":"early February 2026."
 },
@@ -5930,6 +5914,22 @@
 "was":"Jul 2027",
 "now":"Feb 2027",
 "seen":"2026-12-06",
+"text":"February 2027."
+},
+{
+"src":"MC1182696",
+"key":"early#0",
+"was":"early Dec 2026",
+"now":"early Feb 2026",
+"seen":"2026-12-07",
+"text":"early February 2026."
+},
+{
+"src":"MC1182696",
+"key":"#0",
+"was":"Jul 2027",
+"now":"Feb 2027",
+"seen":"2026-12-07",
 "text":"February 2027."
 },
 {
@@ -10049,22 +10049,6 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-05",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#1",
-"was":"late Jun 2026",
-"now":"late Mar 2026",
-"seen":"2026-12-05",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#0",
-"was":"early May 2026",
-"now":"early Mar 2026",
 "seen":"2026-12-06",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
@@ -10170,6 +10154,22 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "seen":"2026-12-06",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#0",
+"was":"early May 2026",
+"now":"early Mar 2026",
+"seen":"2026-12-07",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#1",
+"was":"late Jun 2026",
+"now":"late Mar 2026",
+"seen":"2026-12-07",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -10924,6 +10924,14 @@
 "date":"2026-12-05",
 "group":"community",
 "found":"2026-12-05"
+},
+"https://dev.to/jigneshsc/why-b2b-saas-sites-lose-60-of-organic-traffic-to-silent-technical-blockers-2026-checklist-2oij":{
+"title":"Why B2B SaaS Sites Lose 60% of Organic Traffic to Silent Technical Blockers (2026 Checklist)",
+"link":"https://dev.to/jigneshsc/why-b2b-saas-sites-lose-60-of-organic-traffic-to-silent-technical-blockers-2026-checklist-2oij",
+"source":"NeonTiger12",
+"date":"2026-12-07",
+"group":"community",
+"found":"2026-12-07"
 }
 },
 "final":"2027-11-15",
@@ -23649,6 +23657,16 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"day":"2026-12-07",
+"cid":"c-passkeys-by-default",
+"type":"material",
+"name":"Passkeys by default in Microsoft Entra ID",
+"group":"community",
+"title":"Why B2B SaaS Sites Lose 60% of Organic Traffic to Silent Technical Blockers (2026 Checklist)",
+"source":"NeonTiger12",
+"link":"https://dev.to/jigneshsc/why-b2b-saas-sites-lose-60-of-organic-traffic-to-silent-technical-blockers-2026-checklist-2oij"
 }
 ],
 "archive":{

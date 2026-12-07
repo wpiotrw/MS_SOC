@@ -1,0 +1,22 @@
+// title: User consents to apps with mail or file scopes (Entra audit log)
+// date: 2026-12-07
+// product: Entra
+// tables: AuditLogs
+// purpose: Threat Research: FBI: OAuth consent phishing against prominent people - a malicious app gets mail and file access that survives a password change
+// source: https://www.ic3.gov/PSA/2026/PSA260901
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// FBI I-090126-PSA OAuth consent phishing - user consents that grant mail or file access
+// Microsoft Sentinel; Entra diagnostic category AuditLogs (Entra ID Free+)
+let riskyScopes = dynamic(["Mail.Read", "Mail.ReadWrite", "Mail.Send", "Files.Read.All", "Files.ReadWrite.All", "Sites.ReadWrite.All", "offline_access"]);
+AuditLogs
+| where TimeGenerated > ago(90d)
+| where OperationName == "Consent to application" and Result == "success"
+| extend User = tostring(InitiatedBy.user.userPrincipalName), IpAddress = tostring(InitiatedBy.user.ipAddress)
+| extend AppName = tostring(TargetResources[0].displayName), AppObjectId = tostring(TargetResources[0].id)
+| extend Props = TargetResources[0].modifiedProperties
+| mv-apply p = Props on (summarize IsAdminConsent = anyif(tostring(p.newValue), tostring(p.displayName) == "ConsentContext.IsAdminConsent"), Permissions = anyif(tostring(p.newValue), tostring(p.displayName) == "ConsentAction.Permissions"))
+| where Permissions has_any (riskyScopes)
+| project TimeGenerated, User, IpAddress, AppName, AppObjectId, IsAdminConsent, Permissions
+| order by TimeGenerated desc

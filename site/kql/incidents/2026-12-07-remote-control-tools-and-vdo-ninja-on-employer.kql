@@ -1,0 +1,23 @@
+// title: Remote-control tools and VDO.Ninja on employer devices (Defender XDR)
+// date: 2026-12-07
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents, DeviceProcessEvents
+// purpose: Threat Research: FBI: North Korean IT workers widen their use of facilitators, distributed laptop farms and KVM-over-IP to work inside Western employers
+// source: https://www.ic3.gov/PSA/2026/PSA261013
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// FBI I-101326-PSA North Korean IT workers - remote desktop, RMM and OBS/VDO.Ninja on work devices
+// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (DeviceProcessEvents, DeviceNetworkEvents)
+let tools = dynamic(["AnyDesk.exe", "TeamViewer.exe", "rustdesk.exe", "remoting_host.exe", "SRStreamer.exe", "SRService.exe", "obs64.exe", "ScreenConnect.ClientService.exe"]);
+let procs = DeviceProcessEvents
+    | where Timestamp > ago(30d)
+    | where FileName in~ (tools) or ProcessCommandLine has_any ("vdo.ninja", "obs.ninja", "brew install")
+    | summarize First = min(Timestamp), Last = max(Timestamp), Tools = make_set(FileName, 10) by DeviceName, AccountName;
+let net = DeviceNetworkEvents
+    | where Timestamp > ago(30d)
+    | where RemoteUrl has_any ("vdo.ninja", "obs.ninja", "anydesk.com", "rustdesk.com", "teamviewer.com", "remotedesktop.google.com", "splashtop.com")
+    | summarize Urls = make_set(RemoteUrl, 10) by DeviceName;
+procs
+| join kind=fullouter net on DeviceName
+| project DeviceName = coalesce(DeviceName, DeviceName1), AccountName, Tools, Urls, First, Last
