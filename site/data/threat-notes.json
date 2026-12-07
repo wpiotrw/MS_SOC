@@ -3826,6 +3826,364 @@
      "date": "2026-12-01"
     }
    ]
+  },
+  {
+   "id": "auto-malicious-cyber-actors-gain-access-to-vi-2026-09-01",
+   "title": "FBI: OAuth consent phishing against prominent people - a malicious app gets mail and file access that survives a password change",
+   "match": [
+    "I-090126-PSA",
+    "consent phishing"
+   ],
+   "areas": [
+    "Apps & OAuth",
+    "Identity attacks"
+   ],
+   "status": "active",
+   "updated": "2026-12-07",
+   "by": "morning routine",
+   "summary": "The FBI warns that since late 2025 actors have targeted prominent people, their families and acquaintances through direct messages on personal accounts, posing as government officials, journalists, academics, public figures or event planners. The victim is asked to review a document or verify an identity, signs in on a genuine Microsoft or Google login page, and is then shown a permission prompt for an app the actor registered with a legitimate OAuth provider, named to look like a storage or identity-verification service and configured to read and write mail and files. Clicking Allow gives the actor persistent API access without the password or MFA, and a password change does not end it: the app has to be removed. The advisory names no app, scope, domain or other indicator.",
+   "timeline": [
+    {
+     "date": "2025-12-01",
+     "text": "Activity observed 'since late 2025' (the month is a placeholder; the FBI gives no exact date).",
+     "src": "FBI IC3"
+    },
+    {
+     "date": "2026-09-01",
+     "text": "FBI publishes PSA I-090126-PSA on OAuth consent phishing.",
+     "src": "FBI IC3"
+    }
+   ],
+   "rootCause": "Users can grant a third-party multi-tenant app delegated access to their mail and files, and a granted consent keeps working after a password reset or MFA change until the grant or the app is removed.",
+   "attacker": [
+    "Registers an app with a legitimate OAuth provider, named to mimic a storage or identity-verification service, with broad read/write permissions on files and mail.",
+    "Contacts targets on personal accounts and messaging apps posing as officials, media, academics or event coordinators; asks them to review a draft or verify identity.",
+    "The victim signs in on the real Microsoft or Google page and clicks Allow on the consent prompt; credentials never reach the actor.",
+    "Uses the granted token for persistent API access to mail and files, without the password or MFA."
+   ],
+   "iocs": [],
+   "remediation": [
+    {
+     "text": "Authorize only applications you trust; verify a sender's identity through a separate, independent channel before opening shared documents.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "harden"
+    },
+    {
+     "text": "If an account was compromised, remove the malicious app from the account's security settings - a password change alone does not revoke its token.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "eradicate"
+    },
+    {
+     "text": "Disable a malicious enterprise application rather than deleting it, so it cannot return when another user consents; then report it to Microsoft.",
+     "from": "source",
+     "src": "Microsoft Learn - App consent grant investigation",
+     "phase": "contain"
+    },
+    {
+     "text": "Review 'Consent to application' events in the audit log and inventory delegated grants (ConsentType AllPrincipals, Read/Write/All mail and file scopes, misspelled or bland app names).",
+     "from": "source",
+     "src": "Microsoft Learn - Detect and remediate illicit consent grants",
+     "phase": "investigate"
+    },
+    {
+     "text": "Set Entra user consent to 'Allow user consent for apps from verified publishers, for selected permissions' (or no user consent) and turn on the admin consent workflow, so a mail/file scope on an unverified app needs an admin.",
+     "from": "ours",
+     "phase": "harden"
+    },
+    {
+     "text": "Revoke the user's refresh tokens (Revoke-MgUserSignInSession) and delete the app's oauth2PermissionGrants for that user after removing the consent.",
+     "from": "ours",
+     "phase": "eradicate"
+    },
+    {
+     "text": "Create a Defender for Cloud Apps app governance / OAuth app policy alerting on new apps from unverified publishers granted Mail.ReadWrite, Files.ReadWrite.All or Mail.Send.",
+     "from": "ours",
+     "phase": "detect"
+    }
+   ],
+   "kql": [
+    {
+     "title": "User consents to apps with mail or file scopes (Entra audit log)",
+     "query": "// FBI I-090126-PSA OAuth consent phishing - user consents that grant mail or file access\n// Microsoft Sentinel; Entra diagnostic category AuditLogs (Entra ID Free+)\nlet riskyScopes = dynamic([\"Mail.Read\", \"Mail.ReadWrite\", \"Mail.Send\", \"Files.Read.All\", \"Files.ReadWrite.All\", \"Sites.ReadWrite.All\", \"offline_access\"]);\nAuditLogs\n| where TimeGenerated > ago(90d)\n| where OperationName == \"Consent to application\" and Result == \"success\"\n| extend User = tostring(InitiatedBy.user.userPrincipalName), IpAddress = tostring(InitiatedBy.user.ipAddress)\n| extend AppName = tostring(TargetResources[0].displayName), AppObjectId = tostring(TargetResources[0].id)\n| extend Props = TargetResources[0].modifiedProperties\n| mv-apply p = Props on (summarize IsAdminConsent = anyif(tostring(p.newValue), tostring(p.displayName) == \"ConsentContext.IsAdminConsent\"), Permissions = anyif(tostring(p.newValue), tostring(p.displayName) == \"ConsentAction.Permissions\"))\n| where Permissions has_any (riskyScopes)\n| project TimeGenerated, User, IpAddress, AppName, AppObjectId, IsAdminConsent, Permissions\n| order by TimeGenerated desc"
+    },
+    {
+     "title": "What a newly consented app did afterwards (Graph activity of the app)",
+     "query": "// FBI I-090126-PSA OAuth consent phishing - Graph calls made by an app after a user consented to it\n// Microsoft Sentinel; Entra diagnostic category MicrosoftGraphActivityLogs (Entra ID P1/P2) + AuditLogs\nlet consents = AuditLogs\n    | where TimeGenerated > ago(30d)\n    | where OperationName == \"Consent to application\" and Result == \"success\"\n    | extend User = tostring(InitiatedBy.user.userPrincipalName), UserId = tostring(InitiatedBy.user.id), AppName = tostring(TargetResources[0].displayName)\n    | project ConsentTime = TimeGenerated, User, UserId, AppName;\nlet sp = AADServicePrincipalSignInLogs | where TimeGenerated > ago(30d) | distinct AppId, ServicePrincipalName;\nMicrosoftGraphActivityLogs\n| where TimeGenerated > ago(30d)\n| join kind=inner (consents) on UserId\n| where TimeGenerated > ConsentTime\n| summarize Calls = count(), Paths = make_set(RequestUri, 20), IPs = make_set(IPAddress, 10), First = min(TimeGenerated), Last = max(TimeGenerated) by User, AppName, AppId, ConsentTime\n| where Paths has_any (\"/messages\", \"/mailFolders\", \"/drive\", \"/sendMail\")\n| order by Calls desc"
+    },
+    {
+     "title": "Consent events in Defender XDR (CloudAppEvents)",
+     "query": "// FBI I-090126-PSA OAuth consent phishing - consent grants seen by Defender for Cloud Apps\n// Defender XDR advanced hunting; CloudAppEvents needs the Microsoft 365 app connector in Defender for Cloud Apps\nCloudAppEvents\n| where Timestamp > ago(30d)\n| where ActionType == \"Consent to application.\"\n| extend Target = tostring(RawEventData.Target), ModifiedProperties = tostring(RawEventData.ModifiedProperties)\n| project Timestamp, AccountDisplayName, AccountObjectId, IPAddress, CountryCode, ObjectName, ModifiedProperties\n| order by Timestamp desc"
+    }
+   ],
+   "kqlSearched": "2026-12-07",
+   "links": [
+    {
+     "text": "Malicious Cyber Actors Gain Access to Victim Accounts Through Consent Phishing (FBI IC3, I-090126-PSA)",
+     "url": "https://www.ic3.gov/PSA/2026/PSA260901",
+     "date": "2026-09-01"
+    },
+    {
+     "text": "Detect and remediate illicit consent grants in Microsoft 365 (Microsoft Learn)",
+     "url": "https://learn.microsoft.com/defender-office-365/detect-and-remediate-illicit-consent-grants",
+     "date": "2026-12-07"
+    },
+    {
+     "text": "App consent grant investigation (Microsoft Learn)",
+     "url": "https://learn.microsoft.com/security/zero-trust/security-operations-playbook-app-consent",
+     "date": "2026-12-07"
+    }
+   ],
+   "apps": [
+    {
+     "name": "Actor-registered OAuth app (unnamed; mimics a storage or identity-verification service)",
+     "kind": "Multi-tenant app (vendor)",
+     "did": "Asked the victim for consent and, once allowed, read and wrote mail and files through the API without the password or MFA.",
+     "roles": [],
+     "permissions": [],
+     "action": "Remove the app from the account (a password change does not revoke it); in a tenant, disable the enterprise application - do not delete it.",
+     "src": [
+      "FBI IC3",
+      "Microsoft Learn - App consent grant investigation"
+     ],
+     "link": "https://www.ic3.gov/PSA/2026/PSA260901"
+    }
+   ],
+   "appsNote": "The FBI names no app, app ID or OAuth scope; it describes the permissions only as reading and writing files and emails."
+  },
+  {
+   "id": "auto-north-korean-it-workers-expanding-use-of-2026-10-13",
+   "title": "FBI: North Korean IT workers widen their use of facilitators, distributed laptop farms and KVM-over-IP to work inside Western employers",
+   "match": [
+    "North Korean IT workers",
+    "I-101326-PSA"
+   ],
+   "areas": [
+    "Identity attacks"
+   ],
+   "status": "active",
+   "updated": "2026-12-07",
+   "by": "morning routine",
+   "summary": "The FBI updates its guidance on North Korean IT workers: they increasingly pay facilitators, witting and unwitting Americans, to host employer laptops in smaller distributed laptop farms, lend long-established professional and social accounts, and they subcontract whole jobs to freelancers in South Asia and West Africa. Most names and addresses given to employers are stolen; the workers buy identity-verification accounts to make stolen identities pass background checks and seek jobs needing clearances. Employer laptops are driven through AnyDesk, TeamViewer, RustDesk, Chrome Remote Desktop, Splashtop and other RMM tools, KVM-over-IP devices (TinyPilot, PiKVM, GL.iNet) or OBS Studio with VDO.Ninja, and data is almost always moved off the device. When exposed they threaten data leaks and, in some cases, former managers. The advisory lists no indicators.",
+   "timeline": [
+    {
+     "date": "2025-06-30",
+     "text": "Microsoft describes the same activity as Jasper Sleet, with RMM and KVM guidance.",
+     "src": "Microsoft Security Blog"
+    },
+    {
+     "date": "2026-10-13",
+     "text": "FBI publishes PSA I-101326-PSA on expanding facilitator use and broader recruitment.",
+     "src": "FBI IC3"
+    }
+   ],
+   "rootCause": "Hiring and onboarding trust one identity check and a shipped laptop; once a stolen identity passes, the employer's own device and account give a remote operator legitimate access that only behavioural signals (remote-control tools, KVM hardware, location and account churn) reveal.",
+   "attacker": [
+    "Applies with stolen identities, borrowed professional accounts and forged documents; pays for identity-verification accounts to pass background checks.",
+    "Has facilitators host employer laptops in distributed laptop farms; subcontracts work and interviews to freelancers.",
+    "Controls the laptop with AnyDesk, TeamViewer, RustDesk, Chrome Remote Desktop, Splashtop or other RMM, KVM-over-IP hardware (TinyPilot, PiKVM, GL.iNet) or OBS Studio with VDO.Ninja; installs Homebrew and unrelated software.",
+    "Moves data off employer devices; rotates bank accounts, addresses and social accounts at a high rate.",
+    "When exposed, demands lump-sum payments under threat of data release and threatens former managers."
+   ],
+   "iocs": [],
+   "remediation": [
+    {
+     "text": "Monitor for remote desktop tools, KVM-over-IP hardware, unrelated software on work devices and unusual screen-recording or data-storage patterns.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "detect"
+    },
+    {
+     "text": "Use 'identity in depth' across the employment lifecycle: passport or multiple-ID checks, E-Verify, live verification; coordinate IT, HR, security and management.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "harden"
+    },
+    {
+     "text": "Flag unusually frequent changes to bank accounts, addresses and social media accounts.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "detect"
+    },
+    {
+     "text": "Block unapproved RMM tools with App Control for Business or AppLocker, hunt for unsanctioned installs and reset the credentials used to install any you find.",
+     "from": "source",
+     "src": "Microsoft Security Blog",
+     "phase": "contain"
+    },
+    {
+     "text": "Watch for impossible travel, public VPNs, RMM installed right after laptop issuance and work outside normal hours; handle suspected cases through a small insider-risk team without tipping off the subject.",
+     "from": "source",
+     "src": "Microsoft Security Blog",
+     "phase": "investigate"
+    },
+    {
+     "text": "Require a compliant device and phishing-resistant MFA registered in person (Temporary Access Pass handed over on a video call with ID check) for new hires' first sign-in.",
+     "from": "ours",
+     "phase": "harden"
+    },
+    {
+     "text": "Add a Defender for Endpoint device control policy that blocks or audits USB HID/video devices whose vendor matches KVM-over-IP hardware on corporate laptops.",
+     "from": "ours",
+     "phase": "contain"
+    }
+   ],
+   "kql": [
+    {
+     "title": "Remote-control tools and VDO.Ninja on employer devices (Defender XDR)",
+     "query": "// FBI I-101326-PSA North Korean IT workers - remote desktop, RMM and OBS/VDO.Ninja on work devices\n// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (DeviceProcessEvents, DeviceNetworkEvents)\nlet tools = dynamic([\"AnyDesk.exe\", \"TeamViewer.exe\", \"rustdesk.exe\", \"remoting_host.exe\", \"SRStreamer.exe\", \"SRService.exe\", \"obs64.exe\", \"ScreenConnect.ClientService.exe\"]);\nlet procs = DeviceProcessEvents\n    | where Timestamp > ago(30d)\n    | where FileName in~ (tools) or ProcessCommandLine has_any (\"vdo.ninja\", \"obs.ninja\", \"brew install\")\n    | summarize First = min(Timestamp), Last = max(Timestamp), Tools = make_set(FileName, 10) by DeviceName, AccountName;\nlet net = DeviceNetworkEvents\n    | where Timestamp > ago(30d)\n    | where RemoteUrl has_any (\"vdo.ninja\", \"obs.ninja\", \"anydesk.com\", \"rustdesk.com\", \"teamviewer.com\", \"remotedesktop.google.com\", \"splashtop.com\")\n    | summarize Urls = make_set(RemoteUrl, 10) by DeviceName;\nprocs\n| join kind=fullouter net on DeviceName\n| project DeviceName = coalesce(DeviceName, DeviceName1), AccountName, Tools, Urls, First, Last"
+    },
+    {
+     "title": "KVM-over-IP and capture hardware plugged into corporate devices (Defender XDR)",
+     "query": "// FBI I-101326-PSA North Korean IT workers - TinyPilot, PiKVM, GL.iNet and similar KVM-over-IP devices\n// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (DeviceEvents, ActionType PnpDeviceConnected)\nDeviceEvents\n| where Timestamp > ago(30d)\n| where ActionType == \"PnpDeviceConnected\"\n| extend AF = parse_json(AdditionalFields)\n| extend ClassName = tostring(AF.ClassName), Description = tostring(AF.DeviceDescription), VendorIds = tostring(AF.VendorIds), DeviceId = tostring(AF.DeviceId)\n| where Description has_any (\"TinyPilot\", \"PiKVM\", \"GL.iNet\", \"KVM\", \"Linux Foundation\", \"Multifunction Composite Gadget\", \"Raspberry\") or VendorIds has_any (\"VID_1D6B\", \"VID_2E8A\")\n| project Timestamp, DeviceName, ClassName, Description, VendorIds, DeviceId"
+    },
+    {
+     "title": "New hires signing in from many countries or anonymous networks (interactive + non-interactive)",
+     "query": "// FBI I-101326-PSA North Korean IT workers - accounts created in the last 90 days whose sign-ins span countries or anonymizers\n// Microsoft Sentinel; Entra diagnostic categories SignInLogs, NonInteractiveUserSignInLogs, AuditLogs (Entra ID P1/P2)\nlet newUsers = AuditLogs\n    | where TimeGenerated > ago(90d) and OperationName == \"Add user\" and Result == \"success\"\n    | project UserId = tostring(TargetResources[0].id), Upn = tostring(TargetResources[0].userPrincipalName), Created = TimeGenerated;\nunion SigninLogs, AADNonInteractiveUserSignInLogs\n| where TimeGenerated > ago(90d) and ResultType == \"0\"\n| extend Country = tostring(LocationDetails.countryOrRegion)\n| join kind=inner (newUsers) on UserId\n| summarize Countries = dcount(Country), CountryList = make_set(Country, 10), IPs = dcount(IPAddress), Anonymous = countif(RiskEventTypes_V2 has \"anonymizedIPAddress\"), Apps = make_set(AppDisplayName, 10) by Upn, Created\n| where Countries > 1 or Anonymous > 0\n| order by Countries desc"
+    }
+   ],
+   "kqlSearched": "2026-12-07",
+   "links": [
+    {
+     "text": "North Korean IT Workers Expanding Use of Facilitators, Broadening Recruitment (FBI IC3, I-101326-PSA)",
+     "url": "https://www.ic3.gov/PSA/2026/PSA261013",
+     "date": "2026-10-13"
+    },
+    {
+     "text": "Jasper Sleet: North Korean remote IT workers' evolving tactics to infiltrate organizations (Microsoft Security Blog)",
+     "url": "https://www.microsoft.com/en-us/security/blog/2025/06/30/jasper-sleet-north-korean-remote-it-workers-evolving-tactics-to-infiltrate-organizations/",
+     "date": "2025-06-30"
+    }
+   ]
+  },
+  {
+   "id": "auto-chinese-government-linked-cyber-threat-a-2026-10-08",
+   "title": "AA26-281A: Integrity Tech-linked actors (Flax Typhoon overlap) spray Exchange with EBurst and pull Microsoft 365 mail with an app-secret tool, office-cli",
+   "match": [
+    "AA26-281A",
+    "Integrity Tech",
+    "office-cli"
+   ],
+   "areas": [
+    "Identity attacks",
+    "M365 workloads",
+    "Vulnerabilities"
+   ],
+   "status": "active",
+   "updated": "2026-12-07",
+   "by": "morning routine",
+   "summary": "FBI, CISA, NSA and partner agencies in eight more countries describe actors enabled by Integrity Technology Group, a China-based company whose activity overlaps Flax Typhoon, Ethereal Panda and Red Juliett, against government, manufacturing, healthcare, IT, law-enforcement, education and religious organisations. They combine automated scanning and exploit kits (BBScan, Fscan, sqlmap, MicroScan and others; old CVEs such as CVE-2019-11510) with hands-on work: an XSS payload that harvests credentials and drops live700_v1.exe (running as DiagTrack.exe), password guessing and spraying against Exchange interfaces with EBurst, SoftEther VPN clients renamed conhost.exe or dllhost.exe for persistence, DCSync with DC.exe, and an EWS-based PHP bot (curlc4.txt) for exfiltration. For Microsoft 365 they run office-cli, which reads Outlook 365 mailboxes with configuration files holding client_id, tenant_id and secret, rotating accounts, and serve the stolen mail through a custom web application. The advisory notes many indicators are old and should be vetted before blocking.",
+   "timeline": [
+    {
+     "date": "2026-10-08",
+     "text": "FBI, CISA, NSA, NCSC-UK and partners publish joint advisory AA26-281A.",
+     "src": "FBI IC3 / CISA"
+    }
+   ],
+   "rootCause": "Internet-facing mail and web services exposed to automated scanning and old vulnerabilities, Exchange interfaces open to password spraying, and app credentials (client ID plus secret) that let a tool read mailboxes without any interactive sign-in.",
+   "attacker": [
+    "Scans ports 21, 22, 53, 80, 443 and 1080 and web paths with dirsearch, MicroScan and other automated tools; exploits old CVEs with Python and Go utilities.",
+    "Injects an XSS payload with fake login fields; it delivers a password-protected zip with live700_v1.exe, which runs DiagTrack.exe and talks to dns.studiocloud.xyz.",
+    "Guesses and sprays passwords against Exchange interfaces (EWS, OWA, ECP, MAPI, ActiveSync, Autodiscover, PowerShell) with EBurst.",
+    "Persists with SoftEther VPN clients renamed conhost.exe or dllhost.exe that reconnect at startup.",
+    "Runs DC.exe for DCSync; exfiltrates mail through EWS with the PHP bot curlc4.txt (RC4 or AES-128-CBC) to natcloudservice[.]com.",
+    "Reads Outlook 365 mailboxes with office-cli using config files with client_id, tenant_id and secret, rotating accounts, and sells access through a custom web app."
+   ],
+   "iocs": [
+    "dns.studiocloud[.]xyz (DiagTrack.exe C2)",
+    "natcloudservice[.]com (EWS bot C2)",
+    "upl.natcloudservice[.]com",
+    "149.28.132[.]137 (upl.natcloudservice download)",
+    "98aiblog[.]com (SoftEther hub)",
+    "hmbcloud[.]com",
+    "hmbcloud[.]net",
+    "hmbiplc-01[.]com",
+    "javacheck.ooguy[.]com",
+    "javaupdate.giize[.]com",
+    "twimg.co[.]uk (SoftEther hub)",
+    "iepl.node[.]cm",
+    "SHA-256 72c6af6a4be99e31c4a7a0aa4f01750792788e7f6f9749243a9f2c47c14a708f (webshell b374.php)",
+    "SHA-256 5782ff2c835c88cc1ee521d2e8c523cfad73db3f9a29c93b40c4223f0338ade9 (webshell file_back.aspx)"
+   ],
+   "remediation": [
+    {
+     "text": "Require MFA for all services, especially webmail and VPNs, and apply patches promptly; replace end-of-life products.",
+     "from": "source",
+     "src": "FBI IC3 / CISA",
+     "phase": "harden"
+    },
+    {
+     "text": "Monitor for abnormal account activity such as logons outside working hours and impossible time-and-distance logons.",
+     "from": "source",
+     "src": "FBI IC3 / CISA",
+     "phase": "detect"
+    },
+    {
+     "text": "Regularly rotate service-account keys, use strong key lengths and RBAC to avoid excess privileges.",
+     "from": "source",
+     "src": "FBI IC3 / CISA",
+     "phase": "harden"
+    },
+    {
+     "text": "Review firewall configurations for unauthorized changes that permit external connections to internal hosts; vet the old indicators before blocking.",
+     "from": "source",
+     "src": "FBI IC3 / CISA",
+     "phase": "investigate"
+    },
+    {
+     "text": "List app registrations and service principals with Mail.Read / Mail.ReadWrite application permissions or full_access_as_app, check who owns their secrets, and scope them with Exchange RBAC for Applications.",
+     "from": "ours",
+     "phase": "investigate"
+    },
+    {
+     "text": "Rotate or remove client secrets of any mail-reading app that signed in from an unknown IP, and require certificate credentials with a workload-identity Conditional Access location policy.",
+     "from": "ours",
+     "phase": "eradicate"
+    },
+    {
+     "text": "Turn off EWS, POP/IMAP and legacy protocols for users who do not need them (Set-CASMailbox) and enable Smart Lockout and Entra Password Protection against EBurst-style spraying.",
+     "from": "ours",
+     "phase": "harden"
+    }
+   ],
+   "kql": [
+    {
+     "title": "Apps with mail permissions signing in with a secret from new IPs (service principal sign-ins)",
+     "query": "// AA26-281A office-cli - app-only Outlook 365 mailbox access with client_id/tenant_id/secret\n// Microsoft Sentinel; Entra diagnostic category ServicePrincipalSignInLogs (Entra ID P1/P2)\nlet known = AADServicePrincipalSignInLogs\n    | where TimeGenerated between (ago(60d) .. ago(7d)) and ResultType == \"0\"\n    | distinct AppId, IPAddress;\nAADServicePrincipalSignInLogs\n| where TimeGenerated > ago(7d) and ResultType == \"0\"\n| where ResourceDisplayName in (\"Office 365 Exchange Online\", \"Microsoft Graph\")\n| where ClientCredentialType == \"clientSecret\"\n| join kind=leftanti known on AppId, IPAddress\n| summarize SignIns = count(), Countries = make_set(tostring(LocationDetails.countryOrRegion), 5), First = min(TimeGenerated), Last = max(TimeGenerated) by ServicePrincipalName, AppId, IPAddress, ResourceDisplayName\n| order by SignIns desc"
+    },
+    {
+     "title": "EBurst-style password spraying (interactive + non-interactive sign-ins)",
+     "query": "// AA26-281A EBurst - one IP failing passwords across many accounts\n// Microsoft Sentinel; Entra diagnostic categories SignInLogs, NonInteractiveUserSignInLogs (Entra ID P1/P2)\nunion SigninLogs, AADNonInteractiveUserSignInLogs\n| where TimeGenerated > ago(1d)\n| where ResultType in (\"50126\", \"50053\", \"50055\", \"50057\")\n| summarize Users = dcount(UserPrincipalName), Attempts = count(), Apps = make_set(AppDisplayName, 10), Agents = make_set(UserAgent, 5) by IPAddress, bin(TimeGenerated, 1h)\n| where Users >= 10\n| order by Users desc"
+    },
+    {
+     "title": "SoftEther clients disguised as conhost.exe / dllhost.exe and the published infrastructure (Defender XDR)",
+     "query": "// AA26-281A SoftEther persistence and C2 - renamed VPN clients and connections to the advisory's domains\n// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2\nlet iocDomains = dynamic([\"studiocloud.xyz\", \"natcloudservice.com\", \"98aiblog.com\", \"hmbcloud.com\", \"hmbcloud.net\", \"hmbiplc-01.com\", \"javacheck.ooguy.com\", \"javaupdate.giize.com\", \"twimg.co.uk\", \"iepl.node.cm\", \"softether.net\"]);\nlet renamed = DeviceProcessEvents\n    | where Timestamp > ago(30d)\n    | where FileName in~ (\"conhost.exe\", \"dllhost.exe\") and (ProcessVersionInfoCompanyName has \"SoftEther\" or ProcessVersionInfoProductName has \"SoftEther\" or not(FolderPath startswith @\"C:\\Windows\\\"))\n    | project Timestamp, DeviceName, FileName, FolderPath, ProcessVersionInfoProductName, SHA256, Kind = \"renamed binary\";\nlet net = DeviceNetworkEvents\n    | where Timestamp > ago(30d)\n    | where RemoteUrl has_any (iocDomains) or RemoteIP == \"149.28.132.137\"\n    | project Timestamp, DeviceName, FileName = InitiatingProcessFileName, FolderPath = InitiatingProcessFolderPath, RemoteUrl, RemoteIP, Kind = \"C2 connection\";\nunion renamed, net\n| order by Timestamp desc"
+    }
+   ],
+   "kqlSearched": "2026-12-07",
+   "links": [
+    {
+     "text": "Chinese Government-linked Cyber Threat Actors Combine Automated and Hands-on Hacking Tools to Steal Sensitive Data (AA26-281A, FBI IC3)",
+     "url": "https://www.ic3.gov/CSA/2026/261008.pdf",
+     "date": "2026-10-08"
+    }
+   ],
+   "apps": [
+    {
+     "name": "App used by office-cli (configured with client_id, tenant_id and secret)",
+     "kind": "App registration",
+     "did": "office-cli used its client ID and secret to read Outlook 365 mailboxes across time periods; the actors swapped in newer accounts over time.",
+     "roles": [],
+     "permissions": [],
+     "action": "Not stated by the source; rotate service-account keys regularly and apply RBAC (the advisory's general mitigation).",
+     "src": [
+      "FBI IC3 / CISA"
+     ],
+     "link": "https://www.ic3.gov/CSA/2026/261008.pdf"
+    }
+   ],
+   "appsNote": "The advisory names no application, app ID or tenant; it says only that office-cli's JSON config holds client_id, tenant_id and secret."
   }
  ]
 }
