@@ -3147,7 +3147,7 @@
     "Identity attacks"
    ],
    "status": "contained",
-   "updated": "2026-12-06",
+   "updated": "2026-12-08",
    "by": "morning routine",
    "summary": "A flaw in the Classic tiers of Azure API Management (Developer, Basic, Standard, Premium) let an unauthorized party reach management functions of instances that were not configured to Microsoft's recommended practices, and with them the secrets stored in APIM: named values, client secrets of identity providers and OpenID Connect providers, subscription keys and tokens for the direct management API. Microsoft identified the issue on 18 November and closed the access path on 19 November; the fix needs no customer action but does not invalidate credentials taken before it. Norway's NSM links the exploitation to attacks on Norwegian energy companies (Equinor, Skagerak Energi). Microsoft's advisory went to affected customers through Azure Service Health and is not public; the access path left no logs in the customer's tenant, so hunting looks at what the stolen secrets could open. On 3 December Microsoft published the flaw as CVE-2026-139934 (CVSS 9.8, exploited), and on 4 December CISA added it to the Known Exploited Vulnerabilities catalog; Microsoft repeats that the 19 November fix does not invalidate credentials exposed before it, and only the Classic tiers are affected (v2 and Consumption are not). Ethiack researcher Bruno Mendes is credited with reporting it; no IOCs or attribution have been published.",
    "timeline": [
@@ -3185,6 +3185,11 @@
      "date": "2026-12-04",
      "text": "CISA adds the APIM flaw to its Known Exploited Vulnerabilities catalog; US federal agencies have until 7 December 2026. Only APIM Classic is affected - v2 and Consumption tiers are not.",
      "src": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html"
+    },
+    {
+     "date": "2026-12-07",
+     "text": "CISA's deadline for US federal agencies passes; reporting of 5-7 December adds no actor, IOCs or victim count. CVE-2026-80325 and CVE-2026-80326 in the same KEV addition are Ping Identity PingIDM flaws, not APIM.",
+     "src": "https://securityaffairs.com/?p=204704"
     }
    ],
    "rootCause": "A management-plane access path in APIM Classic (a deprecated legacy endpoint, per the researchers' reading) that did not enforce authentication for instances outside Microsoft's recommended configuration - for example with the direct management API enabled or secrets stored in APIM instead of referenced from Key Vault.",
@@ -3331,6 +3336,11 @@
     {
      "text": "The Hacker News: CISA warns of 3 critical PingIDM and Azure API Management flaws under active exploitation",
      "url": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html",
+     "date": "2026-12-05"
+    },
+    {
+     "text": "Security Affairs: CISA adds Microsoft Azure API and Ping Identity PingIDM flaws to its Known Exploited Vulnerabilities catalog",
+     "url": "https://securityaffairs.com/?p=204704",
      "date": "2026-12-05"
     }
    ],
@@ -4184,6 +4194,150 @@
     }
    ],
    "appsNote": "The advisory names no application, app ID or tenant; it says only that office-cli's JSON config holds client_id, tenant_id and secret."
+  },
+  {
+   "id": "auto-new-microsoft-exchange-zero-day-cve-2026-2026-12-07",
+   "title": "Exchange Server OWA zero-day CVE-2026-145693: a crafted email runs script in Outlook on the web, mitigation only, no security update yet",
+   "match": [
+    "CVE-2026-145693"
+   ],
+   "areas": [
+    "Vulnerabilities",
+    "Hybrid & federation"
+   ],
+   "status": "active",
+   "updated": "2026-12-08",
+   "by": "morning routine",
+   "summary": "Microsoft published CVE-2026-145693 on 6 December 2026: a cross-site scripting flaw (CWE-79) in on-premises Exchange Server, rated Critical with CVSS 9.3 and marked as exploited. An unauthenticated attacker sends a crafted email; when the user opens it in Outlook on the web (OWA) and certain interaction conditions are met, JavaScript runs in the user's session and can read or send mail as that user. Exchange Online is not affected. There is no security update yet: the mitigation is the same URL Rewrite rule (M2) Microsoft shipped in May 2026 for the earlier OWA flaw CVE-2026-42897, applied by the Exchange Emergency Mitigation service or by the EOMT script, and it does not protect OWA opened in Internet Explorer or Edge IE mode. Microsoft names no actor for this CVE; the earlier OWA flaw was used by TA488 (Void Blizzard) with the OWAReaper backdoor.",
+   "timeline": [
+    {
+     "date": "2026-05-14",
+     "text": "Microsoft advisory for the earlier OWA XSS zero-day CVE-2026-42897; mitigation M2 (URL Rewrite) delivered through the Emergency Mitigation service.",
+     "src": "BleepingComputer (Jul 2026)"
+    },
+    {
+     "date": "2026-06-09",
+     "text": "Security update fixes CVE-2026-42897.",
+     "src": "Help Net Security"
+    },
+    {
+     "date": "2026-07-22",
+     "text": "Proofpoint sees a new TA488 wave exploiting CVE-2026-42897 with the OWAReaper backdoor.",
+     "src": "Proofpoint"
+    },
+    {
+     "date": "2026-12-06",
+     "text": "Microsoft publishes CVE-2026-145693 (Exchange Server spoofing, CVSS 9.3), exploitation detected, no security update.",
+     "src": "MSRC"
+    },
+    {
+     "date": "2026-12-07",
+     "text": "Press coverage: servers already mitigated for CVE-2026-42897 are already mitigated for CVE-2026-145693; verify with the Exchange Health Checker.",
+     "src": "Help Net Security"
+    }
+   ],
+   "rootCause": "Improper neutralization of input during web page generation in Outlook on the web: HTML in a message body is not sanitised enough, so script in a crafted email runs in the reader's OWA session.",
+   "attacker": [
+    "Sends a crafted email; no link or attachment has to be clicked beyond opening the message in OWA under the right conditions.",
+    "Runs JavaScript in the victim's OWA session and can read or send mail as that user.",
+    "On the earlier OWA flaw (CVE-2026-42897) TA488 used OWAReaper to rewrite the exploit email on the server, give the Default user Owner rights on every mail folder and steal add-in OAuth tokens - not confirmed for CVE-2026-145693."
+   ],
+   "iocs": [],
+   "remediation": [
+    {
+     "text": "Make sure every Exchange SE server has the Exchange Emergency Mitigation service enabled and the June 2026 update or later, so mitigation M2 is applied automatically.",
+     "from": "source",
+     "src": "Help Net Security",
+     "phase": "contain"
+    },
+    {
+     "text": "On servers that cannot use the Emergency Mitigation service, run the latest EOMT from an elevated Exchange Management Shell with the CVE-2026-42897 parameter.",
+     "from": "source",
+     "src": "Help Net Security",
+     "phase": "contain"
+    },
+    {
+     "text": "Verify the mitigation on every server with the Exchange Health Checker script; a server already mitigated for CVE-2026-42897 is mitigated for CVE-2026-145693.",
+     "from": "source",
+     "src": "Help Net Security",
+     "phase": "investigate"
+    },
+    {
+     "text": "Block OWA in Internet Explorer and Edge IE mode for the time being - the mitigation does not protect those sessions.",
+     "from": "source",
+     "src": "Help Net Security",
+     "phase": "harden"
+    },
+    {
+     "text": "Treat Exchange 2016 and 2019 as permanently vulnerable: move the mailboxes to Exchange SE or Exchange Online.",
+     "from": "source",
+     "src": "Help Net Security",
+     "phase": "harden"
+    },
+    {
+     "text": "Run Get-MailboxFolderPermission over the mailboxes of OWA users and remove any Owner grant to Default or Anonymous - the persistence OWAReaper used on the earlier OWA flaw.",
+     "from": "ours",
+     "phase": "eradicate"
+    },
+    {
+     "text": "Install the security update as soon as Microsoft releases it and then remove the URL Rewrite mitigation only if Microsoft says so.",
+     "from": "ours",
+     "phase": "harden"
+    }
+   ],
+   "kql": [
+    {
+     "title": "Exchange servers that Defender Vulnerability Management lists as exposed to CVE-2026-145693 or CVE-2026-42897",
+     "query": "// CVE-2026-145693 Exchange OWA zero-day: exposed servers\n// Defender XDR advanced hunting (Defender for Endpoint P2 / Defender Vulnerability Management; not ingested into Sentinel)\nDeviceTvmSoftwareVulnerabilities\n| where CveId in (\"CVE-2026-145693\", \"CVE-2026-42897\")\n| project DeviceName, OSPlatform, SoftwareName, SoftwareVersion, CveId, VulnerabilitySeverityLevel, RecommendedSecurityUpdate, CveTags\n| order by DeviceName asc"
+    },
+    {
+     "title": "OWA application pool starting a shell or script host on an Exchange server",
+     "query": "// CVE-2026-145693 Exchange OWA zero-day: server-side follow-up (the XSS itself runs in the browser, so a hit here means more than the XSS)\n// Defender XDR advanced hunting or Sentinel with the Defender XDR connector (DeviceProcessEvents, Defender for Endpoint on the Exchange servers)\nDeviceProcessEvents\n| where Timestamp > ago(30d)\n| where InitiatingProcessFileName =~ \"w3wp.exe\" and InitiatingProcessCommandLine has \"MSExchangeOWAAppPool\"\n| where FileName in~ (\"cmd.exe\", \"powershell.exe\", \"pwsh.exe\", \"cscript.exe\", \"wscript.exe\", \"mshta.exe\", \"certutil.exe\")\n| project Timestamp, DeviceName, FileName, ProcessCommandLine, InitiatingProcessCommandLine, AccountName"
+    }
+   ],
+   "kqlSearched": "2026-12-08",
+   "microsoft": [
+    {
+     "what": "MSRC Security Update Guide",
+     "title": "CVE-2026-145693 Microsoft Exchange Server Spoofing Vulnerability",
+     "link": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693",
+     "date": "2026-12-06"
+    }
+   ],
+   "links": [
+    {
+     "text": "MSRC: CVE-2026-145693 Microsoft Exchange Server Spoofing Vulnerability",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693",
+     "date": "2026-12-06"
+    },
+    {
+     "text": "Help Net Security: Exchange Server OWA zero-day exploited via crafted emails, no patch yet (CVE-2026-145693)",
+     "url": "https://www.helpnetsecurity.com/2026/12/07/exchange-server-zero-day-cve-2026-145693-exploited/",
+     "date": "2026-12-07"
+    },
+    {
+     "text": "Microsoft Learn: Exchange Emergency Mitigation service - mitigation M2 covers CVE-2026-42897 and CVE-2026-145693",
+     "url": "https://learn.microsoft.com/exchange/plan-and-deploy/post-installation-tasks/security-best-practices/exchange-emergency-mitigation-service#mitigations",
+     "date": "2026-12-08"
+    },
+    {
+     "text": "Proofpoint: TA488 comes for Outlook with another half-click exploit (CVE-2026-42897, OWAReaper)",
+     "url": "https://www.proofpoint.com/us/blog/threat-insight/cleaning-out-inboxes-ta488-comes-outlook-another-half-click-exploit",
+     "date": "2026-07-28"
+    },
+    {
+     "text": "The Hacker News: New Microsoft Exchange zero-day CVE-2026-145693 under active attack",
+     "url": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html",
+     "date": "2026-12-07",
+     "unread": true
+    },
+    {
+     "text": "BleepingComputer: Microsoft warns of Exchange Server zero-day exploited in attacks",
+     "url": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/",
+     "date": "2026-12-07",
+     "unread": true
+    }
+   ]
   }
  ]
 }
