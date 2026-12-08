@@ -102,6 +102,7 @@ https://learn.microsoft.com/en-us/intune/device-configuration/endpoint-security/
 https://learn.microsoft.com/en-us/intune/device-configuration/endpoint-security/manage-app-control
 https://learn.microsoft.com/en-us/intune/device-configuration/endpoint-security/manage-policies
 https://learn.microsoft.com/en-us/intune/device-configuration/endpoint-security/monitor-encryption
+https://learn.microsoft.com/en-us/intune/device-configuration/monitor-device-profile
 https://learn.microsoft.com/en-us/intune/device-configuration/overview
 https://learn.microsoft.com/en-us/intune/device-configuration/settings-catalog
 https://learn.microsoft.com/en-us/intune/device-configuration/settings-catalog/configure-enterprise-sso-plugin-ios
