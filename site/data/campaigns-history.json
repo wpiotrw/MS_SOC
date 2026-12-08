@@ -313,6 +313,15 @@
 {
 "date":"2026-12-01",
 "id":"MC1481315",
+"what":"Microsoft moved the date",
+"before":"Mar 2027",
+"after":"end of Jan 2027",
+"title":"Purview retires the DSPM classic and DSPM for AI classic experiences by end of January 2027 (moved forward again, from late March 2027)",
+"link":"https://deltapulse.app/item/MC1481315"
+},
+{
+"date":"2026-12-01",
+"id":"MC1481315",
 "what":"Deadline",
 "before":"2027-03-31",
 "after":"2027-01-31",
@@ -325,15 +334,6 @@
 "what":"Microsoft revised the post",
 "before":"2026-09-28",
 "after":"2026-12-01",
-"title":"Purview retires the DSPM classic and DSPM for AI classic experiences by end of January 2027 (moved forward again, from late March 2027)",
-"link":"https://deltapulse.app/item/MC1481315"
-},
-{
-"date":"2026-12-01",
-"id":"MC1481315",
-"what":"Microsoft moved the date",
-"before":"Mar 2027",
-"after":"end of Jan 2027",
 "title":"Purview retires the DSPM classic and DSPM for AI classic experiences by end of January 2027 (moved forward again, from late March 2027)",
 "link":"https://deltapulse.app/item/MC1481315"
 },
@@ -1939,8 +1939,7 @@
 "name":"Microsoft Defender for Identity classic alerts (Remote code execution attempt and pass-the-hash)",
 "status":"Recently closed",
 "members":[
-"MC1552387",
-"item:MC1552387"
+"MC1552387"
 ],
 "log":[
 {
@@ -2320,140 +2319,6 @@
 "posts":[
 "MC1506290",
 "MC1550797"
-]
-},
-"c-mc1230889":{
-"firstSeen":"2026-10-09",
-"lastSeen":"2026-12-08",
-"name":"Outlook for Windows report retirement in the Exchange admin center",
-"status":"Active",
-"members":[
-"MC1230889"
-],
-"log":[
-{
-"date":"2026-11-06",
-"id":"MC1230889",
-"what":"Microsoft moved the date",
-"before":"early Nov 2026",
-"after":"early Apr 2027",
-"title":"Outlook for Windows report retirement in the Exchange admin center",
-"link":"https://mc.merill.net/message/MC1230889"
-},
-{
-"date":"2026-11-06",
-"id":"MC1230889",
-"what":"Message Center end date",
-"before":"2027-01-04",
-"after":"2027-05-31",
-"title":"Outlook for Windows report retirement in the Exchange admin center",
-"link":"https://mc.merill.net/message/MC1230889"
-},
-{
-"date":"2026-11-06",
-"id":"MC1230889",
-"what":"Microsoft edited the post text",
-"before":"",
-"after":"see the post",
-"title":"Outlook for Windows report retirement in the Exchange admin center",
-"link":"https://mc.merill.net/message/MC1230889"
-},
-{
-"date":"2026-09-29",
-"id":"MC1230889",
-"what":"Act-by date",
-"before":"",
-"after":"2026-11-02",
-"title":"Outlook for Windows report retirement in the Exchange admin center",
-"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1230889"
-},
-{
-"date":"2026-09-28",
-"id":"MC1230889",
-"what":"Entered the brief (Message Center)",
-"before":"",
-"after":"(Updated) Outlook for Windows report retirement in the Exchange admin center",
-"title":"Outlook for Windows report retirement in the Exchange admin center",
-"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1230889"
-},
-{
-"date":"2026-08-28",
-"id":"MC1230889",
-"what":"Microsoft's update note",
-"before":"",
-"after":"We have updated the timeline.",
-"title":"Outlook for Windows report retirement in the Exchange admin center",
-"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1230889"
-},
-{
-"date":"2026-08-28",
-"id":"MC1230889",
-"what":"Microsoft moved the date",
-"before":"mid Aug 2026",
-"after":"early Nov 2026",
-"title":"Outlook for Windows report retirement in the Exchange admin center",
-"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1230889"
-},
-{
-"date":"2026-08-28",
-"id":"MC1230889",
-"what":"Microsoft moved the date",
-"before":"mid Sep 2026",
-"after":"late Nov 2026",
-"title":"Outlook for Windows report retirement in the Exchange admin center",
-"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1230889"
-}
-],
-"milestones":{
-"MC1230889|posted":{
-"date":"2026-02-11",
-"label":"11 Feb 2026",
-"text":"Posted: Outlook for Windows report retirement in the Exchange admin center"
-},
-"MC1230889|actionBy":{
-"date":"2026-11-02",
-"label":"2 Nov 2026",
-"text":"Act by this date (Message Center)"
-},
-"MC1230889|retirement will begin in early previously early#1":{
-"date":"2026-11-05",
-"label":"early Nov 2026",
-"text":"Retirement will begin in early April 2027 (previously early November 2026)."
-},
-"MC1230889|retirement will begin in early previously early#0":{
-"date":"2027-04-05",
-"label":"early Apr 2027",
-"text":"Retirement will begin in early April 2027 (previously early November 2026)."
-}
-},
-"moves":[],
-"materials":{
-"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1230889":{
-"title":"Outlook for Windows report retirement in the Exchange admin center",
-"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1230889",
-"source":"Message Center",
-"id":"MC1230889",
-"date":"2026-02-11",
-"updated":"2026-08-28",
-"group":"microsoft",
-"found":"2026-10-09"
-},
-"https://mc.merill.net/message/MC1230889":{
-"title":"Outlook for Windows report retirement in the Exchange admin center",
-"link":"https://mc.merill.net/message/MC1230889",
-"source":"Message Center",
-"id":"MC1230889",
-"date":"2026-02-11",
-"updated":"2026-11-06",
-"group":"microsoft",
-"found":"2026-11-07"
-}
-},
-"final":"2027-04-05",
-"type":"Retirement",
-"tech":"Exchange",
-"posts":[
-"MC1230889"
 ]
 },
 "c-mc1540345":{
@@ -2843,8 +2708,7 @@
 "name":"Join button will require HTTPS meeting links",
 "status":"Active",
 "members":[
-"MC1528007",
-"item:MC1528007"
+"MC1528007"
 ],
 "log":[
 {
@@ -5219,14 +5083,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-04",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-05",
 "text":"August 1, 2026."
 },
@@ -5364,6 +5220,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-07",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-08",
 "text":"August 1, 2026."
 },
 {
@@ -5525,6 +5389,149 @@
 "posts":[
 "MC1293480",
 "MC1574657"
+]
+},
+"c-mc1230889":{
+"firstSeen":"2026-10-09",
+"lastSeen":"2026-12-08",
+"name":"Outlook for Windows report retirement in the Exchange admin center",
+"status":"Active",
+"members":[
+"MC1230889"
+],
+"log":[
+{
+"date":"2026-12-08",
+"id":"MC1230889",
+"what":"Microsoft revised the post",
+"before":"2026-11-06",
+"after":"2026-02-11",
+"title":"Outlook for Windows report retirement in the Exchange admin center",
+"link":"https://mc.merill.net/message/MC1230889"
+},
+{
+"date":"2026-11-06",
+"id":"MC1230889",
+"what":"Message Center end date",
+"before":"2027-01-04",
+"after":"2027-05-31",
+"title":"Outlook for Windows report retirement in the Exchange admin center",
+"link":"https://mc.merill.net/message/MC1230889"
+},
+{
+"date":"2026-11-06",
+"id":"MC1230889",
+"what":"Microsoft edited the post text",
+"before":"",
+"after":"see the post",
+"title":"Outlook for Windows report retirement in the Exchange admin center",
+"link":"https://mc.merill.net/message/MC1230889"
+},
+{
+"date":"2026-09-29",
+"id":"MC1230889",
+"what":"Act-by date",
+"before":"",
+"after":"2026-11-02",
+"title":"Outlook for Windows report retirement in the Exchange admin center",
+"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1230889"
+},
+{
+"date":"2026-09-28",
+"id":"MC1230889",
+"what":"Entered the brief (Message Center)",
+"before":"",
+"after":"(Updated) Outlook for Windows report retirement in the Exchange admin center",
+"title":"Outlook for Windows report retirement in the Exchange admin center",
+"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1230889"
+},
+{
+"date":"2026-08-28",
+"id":"MC1230889",
+"what":"Microsoft's update note",
+"before":"",
+"after":"We have updated the timeline.",
+"title":"Outlook for Windows report retirement in the Exchange admin center",
+"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1230889"
+},
+{
+"date":"2026-08-28",
+"id":"MC1230889",
+"what":"Microsoft moved the date",
+"before":"mid Aug 2026",
+"after":"early Nov 2026",
+"title":"Outlook for Windows report retirement in the Exchange admin center",
+"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1230889"
+},
+{
+"date":"2026-08-28",
+"id":"MC1230889",
+"what":"Microsoft moved the date",
+"before":"mid Sep 2026",
+"after":"late Nov 2026",
+"title":"Outlook for Windows report retirement in the Exchange admin center",
+"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1230889"
+},
+{
+"date":"2026-02-11",
+"id":"MC1230889",
+"what":"Microsoft moved the date",
+"before":"early Nov 2026",
+"after":"early Apr 2027",
+"title":"Outlook for Windows report retirement in the Exchange admin center",
+"link":"https://mc.merill.net/message/MC1230889"
+}
+],
+"milestones":{
+"MC1230889|posted":{
+"date":"2026-02-11",
+"label":"11 Feb 2026",
+"text":"Posted: Outlook for Windows report retirement in the Exchange admin center"
+},
+"MC1230889|actionBy":{
+"date":"2026-11-02",
+"label":"2 Nov 2026",
+"text":"Act by this date (Message Center)"
+},
+"MC1230889|retirement will begin in early previously early#1":{
+"date":"2026-11-05",
+"label":"early Nov 2026",
+"text":"Retirement will begin in early April 2027 (previously early November 2026)."
+},
+"MC1230889|retirement will begin in early previously early#0":{
+"date":"2027-04-05",
+"label":"early Apr 2027",
+"text":"Retirement will begin in early April 2027 (previously early November 2026)."
+}
+},
+"moves":[],
+"materials":{
+"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1230889":{
+"title":"Outlook for Windows report retirement in the Exchange admin center",
+"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1230889",
+"source":"Message Center",
+"id":"MC1230889",
+"date":"2026-02-11",
+"updated":"2026-08-28",
+"group":"microsoft",
+"found":"2026-10-09"
+},
+"https://mc.merill.net/message/MC1230889":{
+"title":"Outlook for Windows report retirement in the Exchange admin center",
+"link":"https://mc.merill.net/message/MC1230889",
+"source":"Message Center",
+"id":"MC1230889",
+"date":"2026-02-11",
+"updated":"2026-11-06",
+"group":"microsoft",
+"found":"2026-11-07"
+}
+},
+"final":"2027-04-05",
+"type":"Retirement",
+"tech":"Exchange",
+"posts":[
+"MC1230889"
 ]
 },
 "c-mc1220762":{
@@ -5873,22 +5880,6 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-06",
-"text":"early February 2026."
-},
-{
-"src":"MC1182696",
-"key":"#0",
-"was":"Jul 2027",
-"now":"Feb 2027",
-"seen":"2026-12-06",
-"text":"February 2027."
-},
-{
-"src":"MC1182696",
-"key":"early#0",
-"was":"early Dec 2026",
-"now":"early Feb 2026",
 "seen":"2026-12-07",
 "text":"early February 2026."
 },
@@ -5962,6 +5953,22 @@
 "was":"Jul 2027",
 "now":"Feb 2027",
 "seen":"2026-12-07",
+"text":"February 2027."
+},
+{
+"src":"MC1182696",
+"key":"early#0",
+"was":"early Dec 2026",
+"now":"early Feb 2026",
+"seen":"2026-12-08",
+"text":"early February 2026."
+},
+{
+"src":"MC1182696",
+"key":"#0",
+"was":"Jul 2027",
+"now":"Feb 2027",
+"seen":"2026-12-08",
 "text":"February 2027."
 },
 {
@@ -7156,51 +7163,6 @@
 "MC1539001"
 ]
 },
-"c-item-exo-reject-direct-send-ga-2026-11-16":{
-"firstSeen":"2026-11-17",
-"lastSeen":"2026-12-08",
-"name":"Reject Direct Send is generally available: one org setting rejects unauthenticated mail that spoofs your own…",
-"status":"No date",
-"members":[
-"item:exo-reject-direct-send-ga-2026-11-16"
-],
-"log":[
-{
-"date":"2026-11-17",
-"id":"exo-reject-direct-send-ga-2026-11-16",
-"what":"Entered the brief (New)",
-"before":"",
-"after":"Reject Direct Send is generally available: one org setting rejects unauthenticated mail that spoofs your own domains; new tenants get it on by default",
-"title":"Reject Direct Send is generally available: one org setting rejects unauthenticated mail that spoofs your own domains; new tenants get it on by default",
-"link":"https://techcommunity.microsoft.com/t5/exchange-team-blog/reject-direct-send-now-generally-available-in-exchange-online/ba-p/4573787"
-}
-],
-"milestones":{},
-"moves":[],
-"materials":{
-"https://techcommunity.microsoft.com/t5/exchange-team-blog/reject-direct-send-now-generally-available-in-exchange-online/ba-p/4573787":{
-"title":"Reject Direct Send now Generally Available in Exchange Online",
-"link":"https://techcommunity.microsoft.com/t5/exchange-team-blog/reject-direct-send-now-generally-available-in-exchange-online/ba-p/4573787",
-"source":"Main list source",
-"id":"exo-reject-direct-send-ga-2026-11-16",
-"date":"2026-11-16",
-"group":"microsoft",
-"found":"2026-11-17"
-},
-"https://petri.com/microsoft-exchange-online-direct-send-protection/":{
-"title":"Microsoft Makes Exchange Online Direct Send Protection Generally Available",
-"link":"https://petri.com/microsoft-exchange-online-direct-send-protection/",
-"source":"Petri IT Knowledgebase",
-"date":"2026-11-17",
-"group":"community",
-"found":"2026-11-17"
-}
-},
-"final":null,
-"type":"Rollout",
-"tech":"Exchange",
-"posts":[]
-},
 "c-item-mc1558030":{
 "firstSeen":"2026-11-18",
 "lastSeen":"2026-12-08",
@@ -7757,7 +7719,6 @@
 "item:MC1426371",
 "item:entra-sms-voice-full-retirement",
 "MC1465763",
-"item:MC1465763",
 "MC1474104",
 "item:MC1474104",
 "MC1519855",
@@ -7946,11 +7907,6 @@
 "label":"1 Sep 2026",
 "text":"Posted: Microsoft Entra: Prepare for Microsoft to disable unused or unsuccessful SMS first-factor sign-in"
 },
-"MC1465763|microsoft states the worldwide rollout began mid and is expe#0":{
-"date":"2026-09-15",
-"label":"mid Sep 2026",
-"text":"Microsoft states the worldwide rollout began mid-September 2026 and is expected to complete by end of November 2026 (previously late September)"
-},
 "MC1474104|posted":{
 "date":"2026-09-18",
 "label":"18 Sep 2026",
@@ -7985,11 +7941,6 @@
 "date":"2026-11-12",
 "label":"12 Nov 2026",
 "text":"Posted: Prepare custom authentication strengths for SMS and voice retirement"
-},
-"MC1465763|microsoft states the worldwide rollout began mid and is expe#1":{
-"date":"2026-11-30",
-"label":"end of Nov 2026",
-"text":"Microsoft states the worldwide rollout began mid-September 2026 and is expected to complete by end of November 2026 (previously late September)"
 },
 "MC1426371|as part of this transition sms and voice will no longer be a#0":{
 "date":"2027-02-01",
@@ -9287,6 +9238,22 @@
 "date":"2026-12-07",
 "group":"community",
 "found":"2026-12-07"
+},
+"https://dev.to/alfat_dev/reading-joins-in-ssms-execution-plans-nested-loops-hash-match-and-merge-join-45a5":{
+"title":"Reading JOINs in SSMS Execution Plans: Nested Loops, Hash Match, and Merge Join",
+"link":"https://dev.to/alfat_dev/reading-joins-in-ssms-execution-plans-nested-loops-hash-match-and-merge-join-45a5",
+"source":"NeonTiger12",
+"date":"2026-12-08",
+"group":"community",
+"found":"2026-12-08"
+},
+"https://daily.entra.news/day/2026-12-08/":{
+"title":"Passkey migration guidance tightens as CYOT excludes SMS 1F sign-ins — 8 December 2026",
+"link":"https://daily.entra.news/day/2026-12-08/",
+"source":"Daily Entra News",
+"date":"2026-12-08",
+"group":"community",
+"found":"2026-12-08"
 }
 },
 "final":"2027-07-01",
@@ -9320,11 +9287,21 @@
 "MC1459133",
 "MC1469555",
 "item:entra-external-idp-passkeys-system-browser-ga",
+"RM569432",
 "item:569432",
 "MC1545694",
 "item:MC1545694"
 ],
 "log":[
+{
+"date":"2026-12-08",
+"id":"RM569432",
+"what":"Entered the brief (Message Center)",
+"before":"",
+"after":"Microsoft Entra ID: Passkey support for B2B users",
+"title":"Microsoft Entra ID: Passkey support for B2B users",
+"link":"https://deltapulse.app/item/569432"
+},
 {
 "date":"2026-11-30",
 "id":"MC1282568",
@@ -10121,22 +10098,6 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-06",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#1",
-"was":"late Jun 2026",
-"now":"late Mar 2026",
-"seen":"2026-12-06",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#0",
-"was":"early May 2026",
-"now":"early Mar 2026",
 "seen":"2026-12-07",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
@@ -10210,6 +10171,22 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "seen":"2026-12-07",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#0",
+"was":"early May 2026",
+"now":"early Mar 2026",
+"seen":"2026-12-08",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#1",
+"was":"late Jun 2026",
+"now":"late Mar 2026",
+"seen":"2026-12-08",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -10964,6 +10941,14 @@
 "date":"2026-12-07",
 "group":"community",
 "found":"2026-12-07"
+},
+"https://daily.entra.news/day/2026-12-08/":{
+"title":"Passkey migration guidance tightens as CYOT excludes SMS 1F sign-ins — 8 December 2026",
+"link":"https://daily.entra.news/day/2026-12-08/",
+"source":"Daily Entra News",
+"date":"2026-12-08",
+"group":"community",
+"found":"2026-12-08"
 }
 },
 "final":"2027-11-15",
@@ -23829,6 +23814,36 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"day":"2026-12-08",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"Reading JOINs in SSMS Execution Plans: Nested Loops, Hash Match, and Merge Join",
+"source":"NeonTiger12",
+"link":"https://dev.to/alfat_dev/reading-joins-in-ssms-execution-plans-nested-loops-hash-match-and-merge-join-45a5"
+},
+{
+"day":"2026-12-08",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"Passkey migration guidance tightens as CYOT excludes SMS 1F sign-ins — 8 December 2026",
+"source":"Daily Entra News",
+"link":"https://daily.entra.news/day/2026-12-08/"
+},
+{
+"day":"2026-12-08",
+"cid":"c-passkeys-by-default",
+"type":"material",
+"name":"Passkeys by default in Microsoft Entra ID",
+"group":"community",
+"title":"Passkey migration guidance tightens as CYOT excludes SMS 1F sign-ins — 8 December 2026",
+"source":"Daily Entra News",
+"link":"https://daily.entra.news/day/2026-12-08/"
 }
 ],
 "archive":{
@@ -31640,6 +31655,51 @@
 "MC1490911"
 ],
 "archivedOn":"2026-12-06"
+},
+"c-item-exo-reject-direct-send-ga-2026-11-16":{
+"firstSeen":"2026-11-17",
+"lastSeen":"2026-12-08",
+"name":"Reject Direct Send is generally available: one org setting rejects unauthenticated mail that spoofs your own…",
+"status":"Archive",
+"members":[
+"item:exo-reject-direct-send-ga-2026-11-16"
+],
+"log":[
+{
+"date":"2026-11-17",
+"id":"exo-reject-direct-send-ga-2026-11-16",
+"what":"Entered the brief (New)",
+"before":"",
+"after":"Reject Direct Send is generally available: one org setting rejects unauthenticated mail that spoofs your own domains; new tenants get it on by default",
+"title":"Reject Direct Send is generally available: one org setting rejects unauthenticated mail that spoofs your own domains; new tenants get it on by default",
+"link":"https://techcommunity.microsoft.com/t5/exchange-team-blog/reject-direct-send-now-generally-available-in-exchange-online/ba-p/4573787"
+}
+],
+"milestones":{},
+"moves":[],
+"materials":{
+"https://techcommunity.microsoft.com/t5/exchange-team-blog/reject-direct-send-now-generally-available-in-exchange-online/ba-p/4573787":{
+"title":"Reject Direct Send now Generally Available in Exchange Online",
+"link":"https://techcommunity.microsoft.com/t5/exchange-team-blog/reject-direct-send-now-generally-available-in-exchange-online/ba-p/4573787",
+"source":"Main list source",
+"id":"exo-reject-direct-send-ga-2026-11-16",
+"date":"2026-11-16",
+"group":"microsoft",
+"found":"2026-11-17"
+},
+"https://petri.com/microsoft-exchange-online-direct-send-protection/":{
+"title":"Microsoft Makes Exchange Online Direct Send Protection Generally Available",
+"link":"https://petri.com/microsoft-exchange-online-direct-send-protection/",
+"source":"Petri IT Knowledgebase",
+"date":"2026-11-17",
+"group":"community",
+"found":"2026-11-17"
+}
+},
+"final":null,
+"type":"Rollout",
+"tech":"Exchange",
+"posts":[]
 }
 }
 }

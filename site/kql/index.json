@@ -1,5 +1,53 @@
 [
  {
+  "file": "2026-12-08-new-external-recipient-domains-per-sender-last-7-days.kql",
+  "title": "Senders who mailed an external domain in the last 7 days that they never mailed in the 30 days before, the shape Copilot Cowork's scheduled external sends take",
+  "date": "2026-12-08",
+  "product": "Copilot",
+  "tables": [
+   "EmailEvents"
+  ],
+  "purpose": "EmailEvents outbound rows of the last 7 days whose sender and recipient domain pair is absent from the 30 days before, kept when seen on two or more days or with an attachment. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-emailevents-table",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-08-external-participants-in-teams-meetings-before-the-bot-flag.kql",
+  "title": "External, guest and anonymous participants in Teams meetings hosted here, per organiser, before MeetingParticipantDetail gains its bot flag",
+  "date": "2026-12-08",
+  "product": "Teams",
+  "tables": [
+   "CloudAppEvents"
+  ],
+  "purpose": "CloudAppEvents MeetingParticipantDetail rows of the last 14 days, attendees expanded, kept when anonymous, guest or federated or without a UPN, counted per attendee and organiser. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-08-exchange-worker-processes-spawning-shells-since-6-december.kql",
+  "title": "Exchange IIS worker and unified messaging processes spawning shells or scripting hosts since 6 December, while CVE-2026-145693 has no fixed build",
+  "date": "2026-12-08",
+  "product": "Exchange Online",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "DeviceProcessEvents since 6 December 2026 where an Exchange w3wp.exe, UMWorkerProcess.exe or UMService.exe starts cmd, PowerShell, a script host, certutil, rundll32, net or whoami. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-08-devices-exposed-to-dwm-cve-2026-122184.kql",
+  "title": "Devices Defender Vulnerability Management lists as exposed to the Desktop Window Manager elevation of privilege CVE-2026-122184",
+  "date": "2026-12-08",
+  "product": "Windows",
+  "tables": [
+   "DeviceTvmSoftwareVulnerabilities"
+  ],
+  "purpose": "DeviceTvmSoftwareVulnerabilities rows for the CVE, counted per OS, software version and recommended update, with up to 20 device names. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwarevulnerabilities-table",
+  "kind": "brief"
+ },
+ {
   "file": "incidents/2026-12-07-what-a-newly-consented-app-did-afterwards-graph.kql",
   "title": "What a newly consented app did afterwards (Graph activity of the app)",
   "date": "2026-12-07",
@@ -186,7 +234,10 @@
   ],
   "purpose": "AuditLogs 'Add app role assignment to service principal' events whose AppRole.Id is the ThreatHunting.ReadWrite.All application role, with who granted it and to which app.",
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-08"
+  ]
  },
  {
   "file": "2026-12-07-defender-for-cloud-apps-file-policy-alerts-of.kql",
@@ -198,7 +249,10 @@
   ],
   "purpose": "AlertInfo rows from Microsoft Defender for Cloud Apps whose title mentions a file (heuristic), grouped by title and detection source. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-alertinfo-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-08"
+  ]
  },
  {
   "file": "2026-12-07-apps-that-create-edit-or-delete-shared-defender.kql",
@@ -210,7 +264,10 @@
   ],
   "purpose": "MicrosoftGraphActivityLogs rows whose RequestUri is under /security/threathunting/queries with a write method, summarised per app, service principal, user and method. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-08"
+  ]
  },
  {
   "file": "articles/2026-12-06-detection-4-high-volume-external-scanning-against-internet.kql",
@@ -282,7 +339,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceinfo-table",
   "kind": "brief",
   "reused": [
-   "2026-12-07"
+   "2026-12-07",
+   "2026-12-08"
   ]
  },
  {
@@ -297,7 +355,8 @@
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs",
   "kind": "brief",
   "reused": [
-   "2026-12-07"
+   "2026-12-07",
+   "2026-12-08"
   ]
  },
  {
@@ -312,7 +371,8 @@
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
   "kind": "brief",
   "reused": [
-   "2026-12-07"
+   "2026-12-07",
+   "2026-12-08"
   ]
  },
  {
@@ -619,7 +679,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-06",
-   "2026-12-07"
+   "2026-12-07",
+   "2026-12-08"
   ]
  },
  {
@@ -635,7 +696,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-06",
-   "2026-12-07"
+   "2026-12-07",
+   "2026-12-08"
   ]
  },
  {
@@ -651,7 +713,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-06",
-   "2026-12-07"
+   "2026-12-07",
+   "2026-12-08"
   ]
  },
  {
@@ -761,7 +824,8 @@
   "reused": [
    "2026-12-05",
    "2026-12-06",
-   "2026-12-07"
+   "2026-12-07",
+   "2026-12-08"
   ]
  },
  {
@@ -778,7 +842,8 @@
   "reused": [
    "2026-12-05",
    "2026-12-06",
-   "2026-12-07"
+   "2026-12-07",
+   "2026-12-08"
   ]
  },
  {
@@ -795,7 +860,8 @@
   "reused": [
    "2026-12-05",
    "2026-12-06",
-   "2026-12-07"
+   "2026-12-07",
+   "2026-12-08"
   ]
  },
  {
@@ -41009,53 +41075,5 @@
   "author": "KQL Query (Bert-Jan Pals)",
   "link": "https://kqlquery.com/posts/clickfix-gift-that-keeps-on-giving/",
   "incident": "auto-clickfix-the-gift-that-keeps-on-giving-2026-06-30"
- },
- {
-  "file": "2026-12-08-new-external-recipient-domains-per-sender-last-7-days.kql",
-  "title": "Senders who mailed an external domain in the last 7 days that they never mailed in the 30 days before, the shape Copilot Cowork's scheduled external sends take",
-  "date": "2026-12-08",
-  "product": "Copilot",
-  "tables": [
-   "EmailEvents"
-  ],
-  "purpose": "EmailEvents outbound rows of the last 7 days whose sender and recipient domain pair is absent from the 30 days before, kept when seen on two or more days or with an attachment. Not run against a tenant in this pass.",
-  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-emailevents-table",
-  "kind": "brief"
- },
- {
-  "file": "2026-12-08-exchange-worker-processes-spawning-shells-since-6-december.kql",
-  "title": "Exchange IIS worker and unified messaging processes spawning shells or scripting hosts since 6 December, while CVE-2026-145693 has no fixed build",
-  "date": "2026-12-08",
-  "product": "Exchange Online",
-  "tables": [
-   "DeviceProcessEvents"
-  ],
-  "purpose": "DeviceProcessEvents since 6 December 2026 where an Exchange w3wp.exe, UMWorkerProcess.exe or UMService.exe starts cmd, PowerShell, a script host, certutil, rundll32, net or whoami. Not run against a tenant in this pass.",
-  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table",
-  "kind": "brief"
- },
- {
-  "file": "2026-12-08-external-participants-in-teams-meetings-before-the-bot-flag.kql",
-  "title": "External, guest and anonymous participants in Teams meetings hosted here, per organiser, before MeetingParticipantDetail gains its bot flag",
-  "date": "2026-12-08",
-  "product": "Teams",
-  "tables": [
-   "CloudAppEvents"
-  ],
-  "purpose": "CloudAppEvents MeetingParticipantDetail rows of the last 14 days, attendees expanded, kept when anonymous, guest or federated or without a UPN, counted per attendee and organiser. Not run against a tenant in this pass.",
-  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table",
-  "kind": "brief"
- },
- {
-  "file": "2026-12-08-devices-exposed-to-dwm-cve-2026-122184.kql",
-  "title": "Devices Defender Vulnerability Management lists as exposed to the Desktop Window Manager elevation of privilege CVE-2026-122184",
-  "date": "2026-12-08",
-  "product": "Windows",
-  "tables": [
-   "DeviceTvmSoftwareVulnerabilities"
-  ],
-  "purpose": "DeviceTvmSoftwareVulnerabilities rows for the CVE, counted per OS, software version and recommended update, with up to 20 device names. Not run against a tenant in this pass.",
-  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwarevulnerabilities-table",
-  "kind": "brief"
  }
 ]
