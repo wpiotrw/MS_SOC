@@ -1,0 +1,18 @@
+// Microsoft SOC Brief 8 Dec 2026 - senders who mailed an external domain in the last 7 days that they never mailed in the 30 days before
+// MC1583195 (7 Dec 2026): Copilot Cowork sends, replies to and forwards external email on the user's behalf, and by default one
+// approval covers every run of a scheduled task. Cowork mail leaves as the user's own, so a new recurring external domain is the signal.
+// Table and columns: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-emailevents-table
+// Not run against a tenant in this pass.
+let baseline = EmailEvents
+    | where Timestamp between (ago(37d) .. ago(7d))
+    | where EmailDirection == "Outbound"
+    | extend RecipientDomain = tostring(split(RecipientEmailAddress, "@")[1])
+    | distinct SenderFromAddress, RecipientDomain;
+EmailEvents
+| where Timestamp > ago(7d)
+| where EmailDirection == "Outbound"
+| extend RecipientDomain = tostring(split(RecipientEmailAddress, "@")[1])
+| join kind=leftanti baseline on SenderFromAddress, RecipientDomain
+| summarize Mails = count(), Days = dcount(bin(Timestamp, 1d)), Attachments = countif(AttachmentCount > 0), FirstSeen = min(Timestamp) by SenderFromAddress, RecipientDomain
+| where Days >= 2 or Attachments > 0
+| order by Days desc, Mails desc

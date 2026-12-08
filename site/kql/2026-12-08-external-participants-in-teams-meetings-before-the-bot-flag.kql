@@ -1,0 +1,16 @@
+// Microsoft SOC Brief 8 Dec 2026 - external participants in Teams meetings hosted here, per meeting organiser
+// MC1583198 (7 Dec 2026): MeetingParticipantDetail gains a property marking a participant Teams identified as a bot,
+// rolling out late January to late February 2027. Microsoft has not published the property name yet, so this query
+// lists the external and anonymous participants that record already carries; add the bot property once it appears.
+// Table and columns: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table
+// Activity: https://learn.microsoft.com/en-us/purview/audit-log-activities#teams-activities
+// Not run against a tenant in this pass.
+CloudAppEvents
+| where Timestamp > ago(14d)
+| where Application == "Microsoft Teams" and ActionType == "MeetingParticipantDetail"
+| extend Attendees = RawEventData.Attendees, Organizer = tostring(RawEventData.UserId), MeetingId = tostring(RawEventData.MeetingDetailId)
+| mv-expand Attendee = Attendees
+| extend AttendeeName = tostring(Attendee.DisplayName), AttendeeType = tostring(Attendee.RecipientType), AttendeeId = tostring(Attendee.UPN)
+| where AttendeeType in~ ("Anonymous", "Guest", "Federated", "SkypeForBusiness") or isempty(AttendeeId)
+| summarize Meetings = dcount(MeetingId), FirstSeen = min(Timestamp), LastSeen = max(Timestamp) by AttendeeName, AttendeeType, Organizer
+| order by Meetings desc

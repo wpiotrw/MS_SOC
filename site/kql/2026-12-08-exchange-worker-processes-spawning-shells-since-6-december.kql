@@ -1,0 +1,12 @@
+// Microsoft SOC Brief 8 Dec 2026 - Exchange IIS worker and UM processes spawning shells or scripting hosts since 6 December
+// CVE-2026-145693 (Exchange Server, exploited, MSRC 6 Dec 2026; EEMS mitigation propagated 7 Dec 2026, no fixed build yet).
+// An XSS against OWA leads to session theft; follow-on server-side activity shows as w3wp.exe or UMWorkerProcess.exe children.
+// Table and columns: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table
+// Not run against a tenant in this pass.
+DeviceProcessEvents
+| where Timestamp > datetime(2026-12-06)
+| where InitiatingProcessFileName in~ ("w3wp.exe", "UMWorkerProcess.exe", "UMService.exe")
+| where InitiatingProcessCommandLine has_any ("MSExchange", "OWA", "ecp") or InitiatingProcessFolderPath has "Exchange"
+| where FileName in~ ("cmd.exe", "powershell.exe", "pwsh.exe", "cscript.exe", "wscript.exe", "mshta.exe", "certutil.exe", "rundll32.exe", "net.exe", "whoami.exe")
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine, FileName, ProcessCommandLine, AccountName
+| order by Timestamp desc
