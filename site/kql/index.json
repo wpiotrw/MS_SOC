@@ -28,6 +28,35 @@
   "incident": "auto-new-microsoft-exchange-zero-day-cve-2026-2026-12-07"
  },
  {
+  "file": "articles/2026-12-08-detection-2-corporate-inbox-receiving-mail-re-sent.kql",
+  "title": "Detection 2: Corporate Inbox Receiving Mail Re-Sent from Personal Email Domains via Forwarding Rules",
+  "date": "2026-12-08",
+  "product": "Defender for Office 365",
+  "tables": [
+   "EmailEvents",
+   "OfficeActivity"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Tuesday, December 8, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-08-detection-engineering-brief-tuesday-december-8-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-08-detection-engineering-brief-tuesday-december-8-2026/"
+ },
+ {
+  "file": "articles/2026-12-08-detection-1-inbox-forwarding-rule-created-targeting-external.kql",
+  "title": "Detection 1: Inbox Forwarding Rule Created Targeting External or Personal Email Domains",
+  "date": "2026-12-08",
+  "product": "Microsoft 365",
+  "tables": [
+   "OfficeActivity"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Tuesday, December 8, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-08-detection-engineering-brief-tuesday-december-8-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-08-detection-engineering-brief-tuesday-december-8-2026/"
+ },
+ {
   "file": "2026-12-08-new-external-recipient-domains-per-sender-last-7-days.kql",
   "title": "Senders who mailed an external domain in the last 7 days that they never mailed in the 30 days before, the shape Copilot Cowork's scheduled external sends take",
   "date": "2026-12-08",

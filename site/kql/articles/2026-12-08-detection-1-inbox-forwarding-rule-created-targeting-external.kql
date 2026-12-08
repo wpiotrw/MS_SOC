@@ -1,0 +1,45 @@
+// title: Detection 1: Inbox Forwarding Rule Created Targeting External or Personal Email Domains
+// date: 2026-12-08
+// product: Microsoft 365
+// tables: OfficeActivity
+// purpose: From the article: Detection Engineering Brief - Tuesday, December 8, 2026
+// source: https://devsecopsdadattack.com/2026-12-08-detection-engineering-brief-tuesday-december-8-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let PersonalDomains = dynamic(["gmail.com", "yahoo.com", "hotmail.com", "outlook.com", "icloud.com", "protonmail.com", "live.com", "aol.com", "mail.com", "yandex.com", "zoho.com"]);
+OfficeActivity
+| where TimeGenerated >= ago(7d)
+| where OfficeWorkload =~ "Exchange"
+| where Operation in ("New-InboxRule", "Set-InboxRule")
+| where ResultStatus =~ "True"
+| extend ParamsStr = tostring(Parameters)
+| where ParamsStr has_any ("ForwardTo", "RedirectTo", "ForwardAsAttachmentTo")
+| extend ParamsParsed = todynamic(Parameters)
+| extend
+    ForwardTarget_mv = "",
+    RuleName = ""
+| mv-apply param = ParamsParsed on (
+    where param.Name in ("ForwardTo", "RedirectTo", "ForwardAsAttachmentTo")
+    | extend ForwardTarget_mv = tostring(param.Value)
+)
+| mv-apply param = ParamsParsed on (
+    where param.Name =~ "Name"
+    | extend RuleName = tostring(param.Value)
+)
+| extend ForwardTarget_regex = extract(@"(?:ForwardTo|RedirectTo|ForwardAsAttachmentTo)[^;]*?([\w.+%-]+@[\w.-]+\.[a-z]{2,})", 1, ParamsStr)
+| extend ForwardTarget = iff(isnotempty(ForwardTarget_mv), ForwardTarget_mv, ForwardTarget_regex)
+| where isnotempty(ForwardTarget)
+| extend TargetDomain = tolower(tostring(split(ForwardTarget, "@")[1]))
+| where TargetDomain in~ (PersonalDomains)
+| project
+    TimeGenerated,
+    UserId,
+    MailboxOwnerUPN,
+    Operation,
+    RuleName,
+    ForwardTarget,
+    TargetDomain,
+    ClientInfoString,
+    ResultStatus,
+    ParamsStr

@@ -1,0 +1,35 @@
+// title: Detection 2: Corporate Inbox Receiving Mail Re-Sent from Personal Email Domains via Forwarding Rules
+// date: 2026-12-08
+// product: Defender for Office 365
+// tables: EmailEvents, OfficeActivity
+// purpose: From the article: Detection Engineering Brief - Tuesday, December 8, 2026
+// source: https://devsecopsdadattack.com/2026-12-08-detection-engineering-brief-tuesday-december-8-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let PersonalDomains = dynamic(["gmail.com", "yahoo.com", "hotmail.com", "outlook.com", "icloud.com", "protonmail.com", "live.com", "aol.com", "mail.com", "yandex.com", "zoho.com"]);
+let RuleCreators =
+    OfficeActivity
+    | where TimeGenerated >= ago(14d)
+    | where OfficeWorkload =~ "Exchange"
+    | where Operation in ("New-InboxRule", "Set-InboxRule")
+    | where ResultStatus =~ "True"
+    | extend ParamsStr = tostring(Parameters)
+    | where ParamsStr has_any ("ForwardTo", "RedirectTo", "ForwardAsAttachmentTo")
+    | summarize RuleCreatedAt = max(TimeGenerated) by MailboxOwnerUPN;
+EmailEvents
+| where TimeGenerated >= ago(7d)
+| where DeliveryAction =~ "Delivered"
+| extend SenderFromDomain = tolower(tostring(split(SenderFromAddress, "@")[1]))
+| where SenderFromDomain in~ (PersonalDomains)
+| join kind=inner RuleCreators on $left.RecipientEmailAddress == $right.MailboxOwnerUPN
+| where TimeGenerated >= RuleCreatedAt
+| project
+    TimeGenerated,
+    RecipientEmailAddress,
+    SenderFromAddress,
+    SenderFromDomain,
+    Subject,
+    DeliveryAction,
+    NetworkMessageId,
+    RuleCreatedAt
