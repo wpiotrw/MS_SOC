@@ -1,6 +1,43 @@
 {
 "updated":"2026-12-08",
 "campaigns":{
+"c-mc1584388":{
+"firstSeen":"2026-12-08",
+"lastSeen":"2026-12-08",
+"name":"Windows Server 2025 hotpatch update: Action required if you manually enabled the optional SMI-S feature, off by default",
+"status":"No date",
+"members":[
+"MC1584388",
+"item:MC1584388"
+],
+"log":[],
+"milestones":{
+"MC1584388|posted":{
+"date":"2026-12-08",
+"label":"8 Dec 2026",
+"text":"Posted: Windows Server 2025 hotpatch update: Action required if you manually enabled the optional SMI-S feature, off by default"
+}
+},
+"moves":[],
+"materials":{
+"https://deltapulse.app/item/MC1584388":{
+"title":"Windows Server 2025 hotpatch update: Action required if you manually enabled the optional SMI-S feature, off by default",
+"link":"https://deltapulse.app/item/MC1584388",
+"source":"Message Center",
+"id":"MC1584388",
+"date":"2026-12-08",
+"updated":"2026-12-08",
+"group":"microsoft",
+"found":"2026-12-08"
+}
+},
+"final":null,
+"type":"Enforcement",
+"tech":"Windows",
+"posts":[
+"MC1584388"
+]
+},
 "c-mc1578588":{
 "firstSeen":"2026-12-04",
 "lastSeen":"2026-12-08",
@@ -2201,6 +2238,14 @@
 "date":"2026-11-16",
 "group":"community",
 "found":"2026-11-17"
+},
+"https://techcommunity.microsoft.com/t5/azure-arc-blog/episode-3-extended-security-updates-for-windows-server-2016-with/ba-p/4578839":{
+"title":"Episode 3: Extended Security Updates for Windows Server 2016 with Azure Arc | The Azure Arc Check-In",
+"link":"https://techcommunity.microsoft.com/t5/azure-arc-blog/episode-3-extended-security-updates-for-windows-server-2016-with/ba-p/4578839",
+"source":"Azure Arc Blog",
+"date":"2026-12-08",
+"group":"microsoft",
+"found":"2026-12-08"
 }
 },
 "final":"2027-01-15",
@@ -5107,14 +5152,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-05",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-06",
 "text":"August 1, 2026."
 },
@@ -5204,6 +5241,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-07",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-08",
 "text":"August 1, 2026."
 },
 {
@@ -5832,22 +5877,6 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-06",
-"text":"early February 2026."
-},
-{
-"src":"MC1182696",
-"key":"#0",
-"was":"Jul 2027",
-"now":"Feb 2027",
-"seen":"2026-12-06",
-"text":"February 2027."
-},
-{
-"src":"MC1182696",
-"key":"early#0",
-"was":"early Dec 2026",
-"now":"early Feb 2026",
 "seen":"2026-12-07",
 "text":"early February 2026."
 },
@@ -5921,6 +5950,22 @@
 "was":"Jul 2027",
 "now":"Feb 2027",
 "seen":"2026-12-07",
+"text":"February 2027."
+},
+{
+"src":"MC1182696",
+"key":"early#0",
+"was":"early Dec 2026",
+"now":"early Feb 2026",
+"seen":"2026-12-08",
+"text":"early February 2026."
+},
+{
+"src":"MC1182696",
+"key":"#0",
+"was":"Jul 2027",
+"now":"Feb 2027",
+"seen":"2026-12-08",
 "text":"February 2027."
 },
 {
@@ -9287,7 +9332,6 @@
 "MC1459133",
 "MC1469555",
 "item:entra-external-idp-passkeys-system-browser-ga",
-"RM569432",
 "item:569432",
 "MC1545694",
 "item:MC1545694"
@@ -10050,22 +10094,6 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-06",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#1",
-"was":"late Jun 2026",
-"now":"late Mar 2026",
-"seen":"2026-12-06",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#0",
-"was":"early May 2026",
-"now":"early Mar 2026",
 "seen":"2026-12-07",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
@@ -10139,6 +10167,22 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "seen":"2026-12-07",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#0",
+"was":"early May 2026",
+"now":"early Mar 2026",
+"seen":"2026-12-08",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#1",
+"was":"late Jun 2026",
+"now":"late Mar 2026",
+"seen":"2026-12-08",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -10967,12 +11011,12 @@
 "firstSeen":"2026-10-22",
 "lastSeen":"2026-12-08",
 "name":"SSPR requires registered authentication methods",
-"status":"Recently closed",
+"status":"Active",
 "members":[
 "MC1325414",
 "MC1325414-enforcement",
-"MC1400824",
-"item:entra-telephony-risk-captcha-2026-10-14"
+"item:MC1325414",
+"MC1400824"
 ],
 "log":[
 {
@@ -11080,8 +11124,8 @@
 "what":"Microsoft's update note",
 "before":"",
 "after":"We have updated the timeline.",
-"title":"SSPR requires registered authentication methods",
-"link":"https://mc.merill.net/message/MC1325414"
+"title":"Entra SSPR stops accepting directory contact details for verification: enforcement moves from November 2026 to March 2027",
+"link":"https://deltapulse.app/item/MC1325414"
 },
 {
 "date":"2026-05-28",
@@ -11133,15 +11177,20 @@
 "label":"7 Nov 2026",
 "text":"November 7, 2026: Enforcement begins."
 },
-"MC1325414|action is required before#0":{
+"MC1325414|enforcement no day stated by microsoft previously act by#0":{
 "date":"2026-11-09",
 "label":"9 Nov 2026",
-"text":"Action is required before November 9, 2026."
+"text":"Enforcement March 2027, no day stated by Microsoft (previously November 2026, act by 9 November 2026)"
 },
 "MC1325414|early previously early through mid previously mid#1":{
 "date":"2026-11-15",
 "label":"mid Nov 2026",
 "text":"Early November 2026 (previously Early September) through mid-November 2026 (previously mid-September)."
+},
+"MC1325414|enforcement no day stated by microsoft previously act by#1":{
+"date":"2027-03-15",
+"label":"Mar 2027",
+"text":"Enforcement March 2027, no day stated by Microsoft (previously November 2026, act by 9 November 2026)"
 }
 },
 "moves":[],
@@ -11421,9 +11470,18 @@
 "date":"2026-12-04",
 "group":"community",
 "found":"2026-12-04"
+},
+"https://deltapulse.app/item/MC1325414":{
+"title":"Microsoft Entra ID SSPR will require registered authentication methods starting November 9, 2026",
+"link":"https://deltapulse.app/item/MC1325414",
+"source":"Main list source",
+"id":"MC1325414",
+"date":"2026-05-28",
+"group":"microsoft",
+"found":"2026-12-08"
 }
 },
-"final":"2026-11-15",
+"final":"2027-03-15",
 "type":"Retirement",
 "tech":"Entra",
 "posts":[
@@ -23844,6 +23902,52 @@
 "title":"Passkey migration guidance tightens as CYOT excludes SMS 1F sign-ins — 8 December 2026",
 "source":"Daily Entra News",
 "link":"https://daily.entra.news/day/2026-12-08/"
+},
+{
+"day":"2026-12-08",
+"cid":"c-mc1584388",
+"type":"new",
+"name":"Windows Server 2025 hotpatch update: Action required if you manually enabled the optional SMI-S feature, off by default",
+"ctype":"Enforcement",
+"tech":"Windows",
+"next":null,
+"text":"Windows Server 2025 hotpatch devices with the optional SMI-S storage feature enabled need the full December update KB5134635 and a restart"
+},
+{
+"day":"2026-12-08",
+"cid":"c-mc1235720",
+"type":"material",
+"name":"Plan for Windows Server 2016 and Windows 10 2016 LTSB end of support",
+"group":"microsoft",
+"title":"Episode 3: Extended Security Updates for Windows Server 2016 with Azure Arc | The Azure Arc Check-In",
+"source":"Azure Arc Blog",
+"link":"https://techcommunity.microsoft.com/t5/azure-arc-blog/episode-3-extended-security-updates-for-windows-server-2016-with/ba-p/4578839"
+},
+{
+"day":"2026-12-08",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"community",
+"title":"Linux Issues 2,300+ CVE Notices in 2 Weeks, Including 9-Year-Old TCP Port Hijacking Flaw",
+"source":"Hacker News",
+"link":"https://thehackernews.com/2026/12/linux-issues-2300-cve-notices-in-2.html"
+},
+{
+"day":"2026-12-08",
+"cid":"c-item-mc1519855",
+"type":"milestone",
+"name":"SSPR requires registered authentication methods",
+"src":"MC1325414",
+"now":"Mar 2027",
+"text":"Enforcement March 2027, no day stated by Microsoft (previously November 2026, act by 9 November 2026)"
+},
+{
+"day":"2026-12-08",
+"cid":"c-item-mc1519855",
+"type":"reopened",
+"name":"SSPR requires registered authentication methods",
+"next":"Mar 2027"
 }
 ],
 "archive":{
@@ -30783,6 +30887,14 @@
 "date":"2026-12-07",
 "group":"microsoft",
 "found":"2026-12-07"
+},
+"https://thehackernews.com/2026/12/linux-issues-2300-cve-notices-in-2.html":{
+"title":"Linux Issues 2,300+ CVE Notices in 2 Weeks, Including 9-Year-Old TCP Port Hijacking Flaw",
+"link":"https://thehackernews.com/2026/12/linux-issues-2300-cve-notices-in-2.html",
+"source":"Hacker News",
+"date":"2026-12-08",
+"group":"community",
+"found":"2026-12-08"
 }
 },
 "final":"2026-10-13",

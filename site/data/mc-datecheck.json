@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-08T18:22:44Z",
+ "generated": "2026-12-08T21:44:36Z",
  "day": "2026-12-08",
  "spec": "5gf",
  "source": "site/data/campaigns.json (2026-12-08)",
- "count": 42,
+ "count": 43,
  "byMc": {
   "MC1221452": {
    "says": [
@@ -1256,6 +1256,51 @@
    ],
    "verdict": "differs"
   },
+  "MC1325414": {
+   "says": [
+    "2027-03-15"
+   ],
+   "others": [],
+   "moved": [],
+   "newer": [
+    {
+     "id": "MC1400824",
+     "date": "2026-09-29",
+     "title": "(Updated) Microsoft Entra: Self-service password reset CAPTCHA protection updated"
+    }
+   ],
+   "why": [],
+   "campaigns": [
+    {
+     "id": "c-item-mc1519855",
+     "name": "SSPR requires registered authentication methods"
+    }
+   ],
+   "verdict": "newer"
+  },
+  "MC1400824": {
+   "says": [],
+   "others": [
+    {
+     "date": "2027-03-15",
+     "src": "MC1325414",
+     "text": "Enforcement March 2027, no day stated by Microsoft (previously November 2026, act by 9 November 2026)",
+     "post": "2026-05-28",
+     "later": false,
+     "link": "https://deltapulse.app/item/MC1325414"
+    }
+   ],
+   "moved": [],
+   "newer": [],
+   "why": [],
+   "campaigns": [
+    {
+     "id": "c-item-mc1519855",
+     "name": "SSPR requires registered authentication methods"
+    }
+   ],
+   "verdict": "differs"
+  },
   "MC1448379": {
    "says": [],
    "others": [
@@ -1925,28 +1970,6 @@
     {
      "id": "c-mc1448373",
      "name": "Teams device management transition from Teams admin center to Teams Rooms Pro management portal"
-    }
-   ],
-   "verdict": "newer"
-  },
-  "MC1325414": {
-   "says": [
-    "2026-11-15"
-   ],
-   "others": [],
-   "moved": [],
-   "newer": [
-    {
-     "id": "MC1400824",
-     "date": "2026-09-29",
-     "title": "(Updated) Microsoft Entra: Self-service password reset CAPTCHA protection updated"
-    }
-   ],
-   "why": [],
-   "campaigns": [
-    {
-     "id": "c-item-mc1519855",
-     "name": "SSPR requires registered authentication methods"
     }
    ],
    "verdict": "newer"
