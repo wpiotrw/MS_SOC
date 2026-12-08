@@ -1,6 +1,6 @@
 {
  "about": "Detections (KQL) found on detections.ai for the portal: titles, authors, short descriptions and links only - the query text stays on detections.ai (its licence is not known). Written by the scheduled task \"MS SOC BRIEF - analizy po porannym\" (routines/po-porannym.md, 5ig) through the Detections_AI MCP server (routines/detectionsai.md). CLAUDE.md 5ic, 5id: also cves (KQL by CVE id), iocs (how many of an incident's indicators other intel names - report titles only, intel pages need sign-in), leads (reports about Microsoft not yet in Threat Research), popular (most copied).",
- "read": "2026-12-07T08:44Z",
+ "read": "2026-12-08T08:44Z",
  "by": "morning routine",
  "source": "https://detections.ai",
  "stories": {
@@ -345,7 +345,7 @@
    {
     "id": "01a216ea-92d0-7382-8f20-c8d0fe2e4ae0",
     "title": "Self-labelled ARTEX host artefacts",
-    "author": null,
+    "author": "",
     "ws": "Community",
     "created": "2026-11-26",
     "copies": 43,
@@ -612,7 +612,7 @@
    {
     "id": "01a23aea-211b-771a-bc87-f8c6aaf51615",
     "title": "PHP Code Execution and Post-Exploitation on Internet-Facing Hosts (php2shell) - CVE-2026-109618 , CVE-2026-109619",
-    "author": null,
+    "author": "",
     "ws": "Community",
     "created": "2026-12-03",
     "copies": 8,
@@ -858,7 +858,7 @@
    {
     "id": "01a22e70-63b4-770f-beb2-c45351dae3e0",
     "title": "Suspicious IP Detected in Critical Logs Source (Malicious AI Agents - ARTEX, CyberStrikeAI)",
-    "author": null,
+    "author": "",
     "ws": "Community",
     "created": "2026-11-30",
     "copies": 64,
@@ -875,7 +875,7 @@
    {
     "id": "01a216ea-92d0-7382-8f20-c8d0fe2e4ae0",
     "title": "Self-labelled ARTEX host artefacts",
-    "author": null,
+    "author": "",
     "ws": "Community",
     "created": "2026-11-26",
     "copies": 43,
@@ -982,9 +982,124 @@
     "desc": "Detects OfferLoader behaviour: several eld0/eld1/eld2.exe processes started on one device within a short window, each with a 'CID=' argument.",
     "url": "https://detections.ai/detections/01a0862b-2808-745e-acc2-f11d06dd1726"
    }
+  ],
+  "auto-malicious-cyber-actors-gain-access-to-vi-2026-09-01": [
+   {
+    "id": "01a0d95e-31cd-75cc-8d1e-af42256d72b5",
+    "title": "Phishing Series 2026: OAuth Illicit Consent Grant & Malicious App Registration",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-09-25",
+    "copies": 2,
+    "platforms": [
+     "azure",
+     "office_365",
+     "saas_application"
+    ],
+    "desc": "This rule detects when a user grants OAuth application permissions for high-risk scopes (e.g., Mail, Files) to an application that was registered within the la…",
+    "url": "https://detections.ai/detections/01a0d95e-31cd-75cc-8d1e-af42256d72b5"
+   },
+   {
+    "id": "c5b407a0-600d-47c5-bd7b-e04f78104c10",
+    "title": "Potential OAuth Phishing Email Delivered to Inbox",
+    "author": "",
+    "ws": "AzureSentinel",
+    "created": "2025-07-18",
+    "copies": 23,
+    "platforms": [
+     "office_365"
+    ],
+    "desc": "This rule detects inbound emails containing URLs that are commonly used for OAuth consent phishing, where an attacker attempts to trick users into granting per…",
+    "url": "https://detections.ai/detections/c5b407a0-600d-47c5-bd7b-e04f78104c10"
+   },
+   {
+    "id": "019f1870-f34b-749b-9ee0-02bb412cc8e1",
+    "title": "ConsentFix OAuth App Consent Grant with Broad Scopes by Non-Admin User",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-06-30",
+    "copies": 10,
+    "platforms": [
+     "azure",
+     "saas_application"
+    ],
+    "desc": "Detects instances where users grant broad permissions (e.g., Mail.Read, Files.ReadWrite) to newly registered or unknown applications.",
+    "url": "https://detections.ai/detections/019f1870-f34b-749b-9ee0-02bb412cc8e1"
+   },
+   {
+    "id": "019fe127-3668-701f-b993-4412c4ea5372",
+    "title": "Consent granted to a high-risk, unverified-publisher app",
+    "author": "",
+    "ws": "Bharat Cyber Guardians",
+    "created": "2026-08-08",
+    "copies": 4,
+    "platforms": [
+     "azure",
+     "saas_application"
+    ],
+    "desc": "This rule detects instances where a user grants an OAuth application consent to perform sensitive actions in an Azure AD environment.",
+    "url": "https://detections.ai/detections/019fe127-3668-701f-b993-4412c4ea5372"
+   }
+  ],
+  "auto-north-korean-it-workers-expanding-use-of-2026-10-13": [
+   {
+    "id": "e88cecfb-f180-4547-a545-e37e38f45ade",
+    "title": "Identify emails from potential North Korean remote workers",
+    "author": "Stiaan van der Watt",
+    "ws": "Community",
+    "created": "2025-08-20",
+    "copies": 6,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "This rule identifies emails originating from sender addresses listed in a GitHub-hosted CSV file, which is explicitly named 'North-Korean-Emails'.",
+    "url": "https://detections.ai/detections/e88cecfb-f180-4547-a545-e37e38f45ade"
+   },
+   {
+    "id": "01a0c827-7551-76db-b1a0-7163fad081fe",
+    "title": "Shared IP across multiple new-hire identities (laptop farm pattern)",
+    "author": "Ibrahim Saud",
+    "ws": "Community",
+    "created": "2026-09-22",
+    "copies": 3,
+    "platforms": [
+     "azure",
+     "office_365"
+    ],
+    "desc": "Detects multiple distinct user identities signing in from the same source IP within a short time, characteristic of North Korean IT worker laptop farms.",
+    "url": "https://detections.ai/detections/01a0c827-7551-76db-b1a0-7163fad081fe"
+   },
+   {
+    "id": "01a0c825-cd30-718b-a117-e761cbc0bc20",
+    "title": "Recruitment portal access via anonymizing VPN/proxy inconsistent with applicant",
+    "author": "Ibrahim Saud",
+    "ws": "Community",
+    "created": "2026-09-22",
+    "copies": 1,
+    "platforms": [
+     "azure",
+     "saas_application"
+    ],
+    "desc": "Detects sign-ins to recruitment or applicant-tracking applications from anonymizing proxies, VPNs or datacenter IPs, a precursor of North Korean IT worker frau…",
+    "url": "https://detections.ai/detections/01a0c825-cd30-718b-a117-e761cbc0bc20"
+   }
   ]
  },
  "daily": [
+  {
+   "id": "283b1d5a-25d5-5e9d-ac97-198ff7319f08",
+   "title": "OWAReaper Persistence via Mailbox Folder Permission Tampering",
+   "author": "detections.ai",
+   "ws": "Hunt Packages",
+   "created": "2026-12-07",
+   "copies": 0,
+   "platforms": [
+    "office_365",
+    "windows"
+   ],
+   "desc": "Detects persistence attempts via mailbox folder permission tampering where the Default or Anonymous user is granted Owner permissions, observed via Exchange au…",
+   "url": "https://detections.ai/detections/283b1d5a-25d5-5e9d-ac97-198ff7319f08"
+  },
   {
    "id": "01a2427b-49b0-7109-b240-342ed4ff3c15",
    "title": "Entra Device Registrations With a Known Rogue Campaign Name or Build",
@@ -1246,68 +1361,26 @@
    ],
    "desc": "Detects successful sign-ins using the device code authentication flow from known suspicious user agents or IP addresses.",
    "url": "https://detections.ai/detections/8aa16af5-5583-5537-ad57-89b2a755525a"
-  },
-  {
-   "id": "9bc2e893-7fd7-5abd-b404-4dabfe24d037",
-   "title": "Device Registration or Modification with Specific Naming Convention in Audit Logs",
-   "author": "detections.ai",
-   "ws": "Hunt Packages",
-   "created": "2026-12-03",
-   "copies": 0,
-   "platforms": [
-    "azure",
-    "office_365",
-    "saas_application"
-   ],
-   "desc": "Detects device registration, addition, or modification operations in Microsoft Entra ID Audit Logs where the device name matches the MH- pattern.",
-   "url": "https://detections.ai/detections/9bc2e893-7fd7-5abd-b404-4dabfe24d037"
   }
  ],
  "counts": {
-  "stories": 22,
-  "storyDetections": 70,
+  "stories": 24,
+  "storyDetections": 77,
   "daily": 20,
-  "cves": 2,
-  "iocStories": 16,
+  "cves": 3,
+  "iocStories": 17,
   "leads": 5,
   "popular": 6,
-  "intel": 36
+  "intel": 39
  },
  "popular": [
   {
-   "id": "01a205d9-bec1-7439-b22e-548e6d90c490",
-   "title": "Entra Connect Health configuration changes by non-user or unattributed actor",
-   "author": "Arnold Chan",
-   "ws": "Community",
-   "created": "2026-11-23",
-   "copies": 74,
-   "platforms": [
-    "azure",
-    "office_365"
-   ],
-   "desc": "Detects configuration changes to Microsoft Entra Connect Health recorded in Entra audit logs where the initiator is a non-user actor or has no user principal…",
-   "url": "https://detections.ai/detections/01a205d9-bec1-7439-b22e-548e6d90c490"
-  },
-  {
-   "id": "01a205d9-9821-721a-bf92-0fa5dc827a29",
-   "title": "Entra Connect Health configuration changes by user from new IP",
-   "author": "Arnold Chan",
-   "ws": "Community",
-   "created": "2026-11-23",
-   "copies": 64,
-   "platforms": [
-    "azure"
-   ],
-   "desc": "Detects Microsoft Entra Connect Health configuration changes made by a user from an IP address not seen for that user in the prior 30 days.",
-   "url": "https://detections.ai/detections/01a205d9-9821-721a-bf92-0fa5dc827a29"
-  },
-  {
    "id": "01a22e70-63b4-770f-beb2-c45351dae3e0",
    "title": "Suspicious IP Detected in Critical Logs Source (Malicious AI Agents - ARTEX, CyberStrikeAI)",
-   "author": null,
+   "author": "",
    "ws": "Community",
    "created": "2026-11-30",
-   "copies": 64,
+   "copies": 68,
    "platforms": [
     "aws",
     "azure",
@@ -1315,7 +1388,7 @@
     "saas_application",
     "network_generic"
    ],
-   "desc": "Detects connections, authentications and API activity from IP addresses matching threat intelligence indicators tied to ARTEX and CyberStrikeAI.",
+   "desc": "This rule detects network connections, authentications, and API activities originating from IP addresses matching threat intelligence indicators (IOCs) associa…",
    "url": "https://detections.ai/detections/01a22e70-63b4-770f-beb2-c45351dae3e0"
   },
   {
@@ -1324,7 +1397,7 @@
    "author": "Göksel Atakan",
    "ws": "Community",
    "created": "2026-11-24",
-   "copies": 52,
+   "copies": 55,
    "platforms": [
     "azure"
    ],
@@ -1334,10 +1407,10 @@
   {
    "id": "01a20ca1-a516-756c-bf7f-80ce0b41d48c",
    "title": "Azure API Management Classic SKU Instances Detected",
-   "author": null,
+   "author": "",
    "ws": "Community",
    "created": "2026-11-24",
-   "copies": 39,
+   "copies": 43,
    "platforms": [
     "azure"
    ],
@@ -1345,17 +1418,44 @@
    "url": "https://detections.ai/detections/01a20ca1-a516-756c-bf7f-80ce0b41d48c"
   },
   {
-   "id": "01a205d9-ae20-73e5-933d-cf972b531e0c",
-   "title": "Entra Connect Health sign-ins from users/IPs not seen in prior 30 days",
-   "author": "Arnold Chan",
+   "id": "01a240cb-5dfe-772d-93e3-6ad70e4bb866",
+   "title": "ARTEX stolen-secret abuse: SP multi-sign-in and critical resource token hunt",
+   "author": "detections.ai",
    "ws": "Community",
-   "created": "2026-11-23",
-   "copies": 36,
+   "created": "2026-12-04",
+   "copies": 43,
    "platforms": [
     "azure"
    ],
-   "desc": "Detects successful sign-ins to the Microsoft Entra Connect Health service or app by user and IP pairs not seen in the prior 30 days.",
-   "url": "https://detections.ai/detections/01a205d9-ae20-73e5-933d-cf972b531e0c"
+   "desc": "Detects anomalous sign-in and resource access activities by Entra ID service principals (SPNs), such as a single IP address signing into multiple service princ…",
+   "url": "https://detections.ai/detections/01a240cb-5dfe-772d-93e3-6ad70e4bb866"
+  },
+  {
+   "id": "01a23c50-13a5-72f5-a362-0f68d7c87d0a",
+   "title": "Rogue Entra ID device registration with MH-hex name and ROADtools build",
+   "author": "detections.ai",
+   "ws": "Community",
+   "created": "2026-12-03",
+   "copies": 19,
+   "platforms": [
+    "azure",
+    "office_365"
+   ],
+   "desc": "Detects Entra ID (Azure AD) device registration events where the registered device name matches the ROADtools default pattern and the default ROADtools build.",
+   "url": "https://detections.ai/detections/01a23c50-13a5-72f5-a362-0f68d7c87d0a"
+  },
+  {
+   "id": "01a23c50-4f76-7169-936f-81020e992464",
+   "title": "Entra ID rogue device registrations with ROADtools-style names (MH-, DESKTOP-)",
+   "author": "detections.ai",
+   "ws": "Community",
+   "created": "2026-12-03",
+   "copies": 18,
+   "platforms": [
+    "azure"
+   ],
+   "desc": "Detects suspicious device registrations in Microsoft Entra ID AuditLogs where devices follow ROADtools or GraphSpy naming conventions.",
+   "url": "https://detections.ai/detections/01a23c50-4f76-7169-936f-81020e992464"
   }
  ],
  "cves": {
@@ -1456,6 +1556,21 @@
     ],
     "desc": "Detects Node.js builds, Express, and body-parser libraries vulnerable to CVE-2026-111497 (Node2Shell) via Microsoft Defender vulnerability inventory, process…",
     "url": "https://detections.ai/detections/01a16bc6-1e80-713c-979e-9a74817c9981"
+   }
+  ],
+  "CVE-2026-145693": [
+   {
+    "id": "01a2503c-d452-7734-801d-73052feb73d0",
+    "title": "Microsoft Exchange Server Vulnerability Exposure (CVE-2026-145693 and CVE-2026-42897)",
+    "author": "",
+    "ws": "Community",
+    "created": "2026-12-07",
+    "copies": 24,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Detects Microsoft Exchange Server instances that are vulnerable to CVE-2026-145693 and CVE-2026-42897 based on software inventory and vulnerability assessment…",
+    "url": "https://detections.ai/detections/01a2503c-d452-7734-801d-73052feb73d0"
    }
   ]
  },
@@ -1615,6 +1730,11 @@
      "url": "https://detections.ai/intel-exchange/01a23497-ca19-714a-8703-6e822e7b0ebc"
     }
    ]
+  },
+  "auto-chinese-government-linked-cyber-threat-a-2026-10-08": {
+   "checked": 4,
+   "found": 0,
+   "reports": []
   }
  },
  "leads": [
@@ -1703,10 +1823,10 @@
   }
  ],
  "coverage": {
-  "stories": 18,
-  "withQueries": 17,
-  "cves": 243,
-  "cvesWithQueries": 2
+  "stories": 21,
+  "withQueries": 19,
+  "cves": 252,
+  "cvesWithQueries": 3
  },
  "intel": {
   "storm-0940-artex-connectwise-2026-10": [
@@ -2038,6 +2158,34 @@
     "created": "2026-09-30",
     "desc": "Unauthenticated attackers exploit CVE-2026-73570 in Zimbra Collaboration Suite to deploy JSP webshells and exfiltrate mailbox data.",
     "url": "https://detections.ai/intel-exchange/01a0f497-bce1-75af-b4ed-13bb22ab108a"
+   }
+  ],
+  "auto-north-korean-it-workers-expanding-use-of-2026-10-13": [
+   {
+    "id": "01a020d7-d6fd-7366-a9a3-9fa1cb91bf0d",
+    "title": "North Korean IT Worker Scheme Analysis",
+    "ws": "Community",
+    "created": "2026-08-20",
+    "desc": "Lazarus Group's Famous Chollima unit uses stolen identities and AI-assisted workflows to get hired as remote IT workers at Western firms.",
+    "url": "https://detections.ai/intel-exchange/01a020d7-d6fd-7366-a9a3-9fa1cb91bf0d"
+   },
+   {
+    "id": "01a01674-7623-72af-8fb6-5c86c3fd8b60",
+    "title": "PurpleDelta's Fraudulent Employment Operations",
+    "ws": "Community",
+    "created": "2026-08-18",
+    "desc": "PurpleDelta, a North Korean IT worker group, uses AI-generated personas and identity brokering to secure remote technical roles.",
+    "url": "https://detections.ai/intel-exchange/01a01674-7623-72af-8fb6-5c86c3fd8b60"
+   }
+  ],
+  "auto-chinese-government-linked-cyber-threat-a-2026-10-08": [
+   {
+    "id": "01a147c7-d019-7465-976d-8226fd33efc1",
+    "title": "CISA Adds Flax Typhoon Exploited CVEs to KEV",
+    "ws": "Community",
+    "created": "2026-10-17",
+    "desc": "Flax Typhoon and Integrity Technology Group exploit legacy and modern vulnerabilities, including Apache Struts RCE, against critical infrastructure.",
+    "url": "https://detections.ai/intel-exchange/01a147c7-d019-7465-976d-8226fd33efc1"
    }
   ]
  }
