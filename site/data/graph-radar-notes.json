@@ -267,7 +267,7 @@
     "Compare with the other methods' includeTargets when you review the authentication methods policy"
    ],
    "basis": "name",
-   "checked": "2026-11-23",
+   "checked": "2026-12-08",
    "articles": [
     {
      "title": "ScubaGear sample report (ScubaResults JSON) showing authenticationMethodConfigurations('FederatedIdentityCredential')",
@@ -293,7 +293,9 @@
    ],
    "by": "morning routine",
    "searched": [
-    "Microsoft Learn MCP: \"federatedIdentityCredentialAuthenticationMethodConfiguration authentication methods policy\" (23 Nov 2026) - the Graph authentication methods policies overview still lists ten method configurations and no federated identity credential method"
+    "Microsoft Learn MCP: \"federatedIdentityCredentialAuthenticationMethodConfiguration authentication methods policy\" (23 Nov 2026) - the Graph authentication methods policies overview still lists ten method configurations and no federated identity credential method",
+    "Microsoft Learn MCP: \"federatedIdentityCredentialAuthenticationMethodConfiguration authentication methods policy\" (8 Dec 2026) - the Graph authentication methods policies overview still lists ten method configurations and no federated identity credential method",
+    "WebSearch: \"federatedIdentityCredentialAuthenticationMethodConfiguration\" (8 Dec 2026) - only Learn pages on app federated identity credentials (workload identity federation) and unrelated Oracle docs; nothing on this authentication method"
    ]
   },
   "federatedIdentityCredentialAuthenticationMethodConfiguration|profiles": {
@@ -304,7 +306,7 @@
     "Keep it on the watch list with includeTargets of the same method"
    ],
    "basis": "name",
-   "checked": "2026-11-23",
+   "checked": "2026-12-08",
    "articles": [
     {
      "title": "ScubaGear sample report (ScubaResults JSON) showing FederatedIdentityCredential profiles",
@@ -330,7 +332,9 @@
    ],
    "by": "morning routine",
    "searched": [
-    "Microsoft Learn MCP: \"federatedIdentityCredentialAuthenticationMethodConfiguration authentication methods policy\" (23 Nov 2026) - the Graph authentication methods policies overview still lists ten method configurations and no federated identity credential method"
+    "Microsoft Learn MCP: \"federatedIdentityCredentialAuthenticationMethodConfiguration authentication methods policy\" (23 Nov 2026) - the Graph authentication methods policies overview still lists ten method configurations and no federated identity credential method",
+    "Microsoft Learn MCP: \"federatedIdentityCredentialAuthenticationMethodConfiguration authentication methods policy\" (8 Dec 2026) - the Graph authentication methods policies overview still lists ten method configurations and no federated identity credential method",
+    "WebSearch: \"federatedIdentityCredentialAuthenticationMethodConfiguration\" (8 Dec 2026) - only Learn pages on app federated identity credentials (workload identity federation) and unrelated Oracle docs; nothing on this authentication method"
    ]
   },
   "conditionalAccessApplications|includeAgentActions": {
@@ -1137,6 +1141,64 @@
    "caveats": [
     "Beta only and not in $metadata yet; no community article or tested call found on 7 Dec 2026.",
     "External user access through Global Secure Access fails where compliant-network policies are enforced for private apps - Learn says to exclude external users from them (learn-gsa-external)."
+   ]
+  },
+  "voiceAuthenticationMethodConfiguration|isCustomGreetingEnabled": {
+   "title": "Custom greeting in voice-call MFA",
+   "what": "Whether voice-call MFA plays the tenant's own greeting. Microsoft retired custom greetings in voice call authentication on 28 February 2026 (MC1219798): calls now play Microsoft's default recording automatically. The Graph reference for the voice method (beta) does not list the property, so it is the switch of the retired feature that the service still returns; our tenant returns false.",
+   "uses": [
+    "Check it is false - after the retirement a custom greeting is no longer played",
+    "Audit evidence: true shows the tenant still had custom greetings configured before the retirement",
+    "Remove the greeting from your MFA user guides and help desk scripts"
+   ],
+   "basis": "microsoft",
+   "checked": "2026-12-08",
+   "by": "morning routine",
+   "articles": [
+    {
+     "title": "MC1219798 - Custom greetings in voice call authentication will retire on Feb 28, 2026",
+     "url": "https://mc.merill.net/message/MC1219798",
+     "by": "Microsoft Message Center (merill.net)",
+     "date": "2026-01-21",
+     "rel": "feature",
+     "says": "Custom greetings for voice call MFA retire on 28 February 2026; after that, voice call authentication uses Microsoft's default recordings. The retirement happens automatically, so admins only need to prepare users.",
+     "kind": "message-center",
+     "key": "mc1219798"
+    },
+    {
+     "title": "voiceAuthenticationMethodConfiguration resource type (beta)",
+     "url": "https://learn.microsoft.com/en-us/graph/api/resources/voiceauthenticationmethodconfiguration?view=graph-rest-beta",
+     "by": "Microsoft Learn (Graph reference)",
+     "date": "2026-12-08",
+     "rel": "doc",
+     "key": "learnvoice",
+     "says": "The beta reference lists callerIdNumber, excludeTargets, id, isOfficePhoneAllowed, state and telecomProviderSettings, plus includeTargets - but not isCustomGreetingEnabled, so the property the tenant returns is undocumented.",
+     "kind": "graph-reference"
+    }
+   ],
+   "values": [
+    {
+     "name": "isCustomGreetingEnabled",
+     "type": "Boolean",
+     "accepted": "false (what our tenant returns); true is not seen in any source",
+     "what": "Our tenant returns false. No source documents true or how to set it; since the retirement on 28 February 2026 a custom greeting is not played either way.",
+     "src": "mc1219798 learnvoice"
+    }
+   ],
+   "examples": [
+    {
+     "title": "Read the voice-call method configuration",
+     "what": "Returns the voice method of the authentication methods policy; the response carries isCustomGreetingEnabled next to the documented properties.",
+     "method": "GET",
+     "uri": "https://graph.microsoft.com/beta/policies/authenticationMethodsPolicy/authenticationMethodConfigurations/Voice",
+     "scopes": "Policy.Read.AuthenticationMethod",
+     "tested": "Our radar reads it daily (GET): isCustomGreetingEnabled = false. No PATCH of this property was tested by anyone.",
+     "src": "learnvoice"
+    }
+   ],
+   "caveats": [
+    "Not documented in the Graph reference (beta); the feature itself retired on 28 February 2026 (MC1219798).",
+    "Do not try to set it - no source shows a PATCH that changes it."
    ]
   }
  }
