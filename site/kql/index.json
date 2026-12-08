@@ -1,5 +1,33 @@
 [
  {
+  "file": "incidents/2026-12-08-owa-application-pool-starting-a-shell-or-script.kql",
+  "title": "OWA application pool starting a shell or script host on an Exchange server",
+  "date": "2026-12-08",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "Threat Research: Exchange Server OWA zero-day CVE-2026-145693: a crafted email runs script in Outlook on the web, mitigation only, no security update yet",
+  "source": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-new-microsoft-exchange-zero-day-cve-2026-2026-12-07"
+ },
+ {
+  "file": "incidents/2026-12-08-exchange-servers-that-defender-vulnerability-management-list.kql",
+  "title": "Exchange servers that Defender Vulnerability Management lists as exposed to CVE-2026-145693 or CVE-2026-42897",
+  "date": "2026-12-08",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceTvmSoftwareVulnerabilities"
+  ],
+  "purpose": "Threat Research: Exchange Server OWA zero-day CVE-2026-145693: a crafted email runs script in Outlook on the web, mitigation only, no security update yet",
+  "source": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-new-microsoft-exchange-zero-day-cve-2026-2026-12-07"
+ },
+ {
   "file": "2026-12-08-new-external-recipient-domains-per-sender-last-7-days.kql",
   "title": "Senders who mailed an external domain in the last 7 days that they never mailed in the 30 days before, the shape Copilot Cowork's scheduled external sends take",
   "date": "2026-12-08",

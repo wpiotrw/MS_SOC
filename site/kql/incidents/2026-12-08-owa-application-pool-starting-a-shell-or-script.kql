@@ -1,0 +1,16 @@
+// title: OWA application pool starting a shell or script host on an Exchange server
+// date: 2026-12-08
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: Threat Research: Exchange Server OWA zero-day CVE-2026-145693: a crafted email runs script in Outlook on the web, mitigation only, no security update yet
+// source: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// CVE-2026-145693 Exchange OWA zero-day: server-side follow-up (the XSS itself runs in the browser, so a hit here means more than the XSS)
+// Defender XDR advanced hunting or Sentinel with the Defender XDR connector (DeviceProcessEvents, Defender for Endpoint on the Exchange servers)
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName =~ "w3wp.exe" and InitiatingProcessCommandLine has "MSExchangeOWAAppPool"
+| where FileName in~ ("cmd.exe", "powershell.exe", "pwsh.exe", "cscript.exe", "wscript.exe", "mshta.exe", "certutil.exe")
+| project Timestamp, DeviceName, FileName, ProcessCommandLine, InitiatingProcessCommandLine, AccountName
