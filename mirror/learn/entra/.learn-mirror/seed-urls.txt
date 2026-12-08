@@ -273,6 +273,7 @@ https://learn.microsoft.com/en-us/entra/identity-platform/reference-credential-m
 https://learn.microsoft.com/en-us/entra/identity-platform/reference-native-authentication
 https://learn.microsoft.com/en-us/entra/identity-platform/reference-native-authentication-api
 https://learn.microsoft.com/en-us/entra/identity-platform/scopes-oidc
+https://learn.microsoft.com/en-us/entra/identity-platform/service-principal-credential-restrictions
 https://learn.microsoft.com/en-us/entra/identity-platform/single-sign-on-saml-protocol
 https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-native-authentication-single-page-app-react-sdk-sign-in
 https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-client-creds-grant-flow
@@ -361,6 +362,7 @@ https://learn.microsoft.com/en-us/entra/identity/conditional-access/how-to-migra
 https://learn.microsoft.com/en-us/entra/identity/conditional-access/howto-conditional-access-session-lifetime
 https://learn.microsoft.com/en-us/entra/identity/conditional-access/howto-target-agent-identities
 https://learn.microsoft.com/en-us/entra/identity/conditional-access/managed-policies
+https://learn.microsoft.com/en-us/entra/identity/conditional-access/plan-conditional-access
 https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-agent-user
 https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-all-users-device-compliance
 https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-autonomous-agents
@@ -474,10 +476,19 @@ https://learn.microsoft.com/en-us/entra/identity/users/groups-create-rule
 https://learn.microsoft.com/en-us/entra/identity/users/groups-dynamic-rule-advanced
 https://learn.microsoft.com/en-us/entra/identity/users/groups-dynamic-rule-member-of
 https://learn.microsoft.com/en-us/entra/identity/users/groups-sensitivity-labels
+https://learn.microsoft.com/en-us/entra/identity/users/licensing-service-plan-reference
 https://learn.microsoft.com/en-us/entra/migrate-connect-sync-cloud-sync-tool
 https://learn.microsoft.com/en-us/entra/overview-provision-entra-id-to-active-directory
+https://learn.microsoft.com/en-us/entra/security-copilot/conditional-access-agent-optimization
 https://learn.microsoft.com/en-us/entra/security-copilot/conditional-access-agent-optimization-passkeys
 https://learn.microsoft.com/en-us/entra/security-copilot/conditional-access-agent-optimization-phased-rollout
+https://learn.microsoft.com/en-us/entra/security-copilot/conditional-access-agent-optimization-settings
+https://learn.microsoft.com/en-us/entra/standards/configure-cmmc-level-2-identification-and-authentication
+https://learn.microsoft.com/en-us/entra/standards/fedramp-identification-and-authentication-controls
+https://learn.microsoft.com/en-us/entra/standards/hipaa-audit-controls
+https://learn.microsoft.com/en-us/entra/standards/memo-22-09-multi-factor-authentication
+https://learn.microsoft.com/en-us/entra/standards/nist-authentication-basics
+https://learn.microsoft.com/en-us/entra/standards/pci-dss-mfa
 https://learn.microsoft.com/en-us/entra/tutorial-directory-extension-group-provisioning
 https://learn.microsoft.com/en-us/entra/tutorial-group-provisioning
 https://learn.microsoft.com/en-us/entra/tutorial-users-groups-provisioning-walkthrough
@@ -486,5 +497,7 @@ https://learn.microsoft.com/en-us/entra/verified-id/how-to-create-a-free-develop
 https://learn.microsoft.com/en-us/entra/verified-id/whats-new
 https://learn.microsoft.com/en-us/entra/workload-id/troubleshoot-revoked-credentials
 https://learn.microsoft.com/en-us/entra/workload-id/workload-identities-set-up-flexible-federated-identity-credential
+https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation
+https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation-block-using-azure-policy
 https://learn.microsoft.com/en-us/entra/workload-identities-set-up-flexible-federated-identity-credential
 https://learn.microsoft.com/en-us/entra/zone-pivot-groups
