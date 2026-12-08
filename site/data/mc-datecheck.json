@@ -1,92 +1,10 @@
 {
- "generated": "2026-12-07T21:43:23Z",
- "day": "2026-12-07",
+ "generated": "2026-12-08T04:28:19Z",
+ "day": "2026-12-08",
  "spec": "5gf",
- "source": "site/data/campaigns.json (2026-12-07)",
+ "source": "site/data/campaigns.json (2026-12-08)",
  "count": 42,
  "byMc": {
-  "MC1481315": {
-   "says": [
-    "2027-01-31",
-    "2027-03-15",
-    "2027-03-25"
-   ],
-   "others": [
-    {
-     "date": "2026-12-07",
-     "src": "MC1545691",
-     "text": "Effective December 7, 2026, we will retire the public preview experience for select non-Microsoft data sources in Microsoft Purview Data Security Posture Management (DSPM) through partner integrations.",
-     "post": "2026-11-09",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1545691"
-    }
-   ],
-   "moved": [
-    {
-     "was": "Mar 2027",
-     "now": "2027-01-31",
-     "text": "Retirement is expected to complete by end of January 2027 (previously March 2027)."
-    }
-   ],
-   "newer": [
-    {
-     "id": "MC1545691",
-     "date": "2026-11-09",
-     "title": "Microsoft Purview: Retirement of select DSPM partner integrations"
-    }
-   ],
-   "why": [],
-   "campaigns": [
-    {
-     "id": "c-mc1481315",
-     "name": "DSPM-Copilot Readiness and Data Explorer"
-    }
-   ],
-   "verdict": "moved"
-  },
-  "MC1545691": {
-   "says": [
-    "2026-12-07"
-   ],
-   "others": [
-    {
-     "date": "2027-01-31",
-     "src": "MC1481315",
-     "text": "Retirement is expected to complete by end of January 2027 (previously March 2027).",
-     "post": "2026-09-28",
-     "later": true,
-     "link": "https://deltapulse.app/item/MC1481315"
-    },
-    {
-     "date": "2027-03-15",
-     "src": "MC1481315",
-     "text": "Retirement is expected to complete by end of January 2027 (previously March 2027).",
-     "post": "2026-09-28",
-     "later": true,
-     "link": "https://deltapulse.app/item/MC1481315"
-    },
-    {
-     "date": "2027-03-25",
-     "src": "MC1481315",
-     "text": "Microsoft will retire Microsoft Purview DSPM classic and DSPM for AI classic experiences by late March 2027, unifying capabilities into a single current DSPM experience.",
-     "post": "2026-09-28",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1481315"
-    }
-   ],
-   "moved": [],
-   "newer": [],
-   "why": [
-    "Purview retires the DSPM classic and DSPM for AI classic experiences by end of January 2027 (moved forward again, from late March 2027)"
-   ],
-   "campaigns": [
-    {
-     "id": "c-mc1481315",
-     "name": "DSPM-Copilot Readiness and Data Explorer"
-    }
-   ],
-   "verdict": "differs"
-  },
   "MC1221452": {
    "says": [
     "2026-06-25"
@@ -926,6 +844,79 @@
     }
    ],
    "verdict": "newer"
+  },
+  "MC1481315": {
+   "says": [
+    "2027-01-31",
+    "2027-03-15",
+    "2027-03-25"
+   ],
+   "others": [],
+   "moved": [
+    {
+     "was": "Mar 2027",
+     "now": "2027-01-31",
+     "text": "Retirement is expected to complete by end of January 2027 (previously March 2027)."
+    }
+   ],
+   "newer": [
+    {
+     "id": "MC1545691",
+     "date": "2026-11-09",
+     "title": "Microsoft Purview: Retirement of select DSPM partner integrations"
+    }
+   ],
+   "why": [],
+   "campaigns": [
+    {
+     "id": "c-mc1481315",
+     "name": "DSPM-Copilot Readiness and Data Explorer"
+    }
+   ],
+   "verdict": "moved"
+  },
+  "MC1545691": {
+   "says": [
+    "2026-12-07"
+   ],
+   "others": [
+    {
+     "date": "2027-01-31",
+     "src": "MC1481315",
+     "text": "Retirement is expected to complete by end of January 2027 (previously March 2027).",
+     "post": "2026-09-28",
+     "later": true,
+     "link": "https://deltapulse.app/item/MC1481315"
+    },
+    {
+     "date": "2027-03-15",
+     "src": "MC1481315",
+     "text": "Retirement is expected to complete by end of January 2027 (previously March 2027).",
+     "post": "2026-09-28",
+     "later": true,
+     "link": "https://deltapulse.app/item/MC1481315"
+    },
+    {
+     "date": "2027-03-25",
+     "src": "MC1481315",
+     "text": "Microsoft will retire Microsoft Purview DSPM classic and DSPM for AI classic experiences by late March 2027, unifying capabilities into a single current DSPM experience.",
+     "post": "2026-09-28",
+     "later": true,
+     "link": "https://mc.merill.net/message/MC1481315"
+    }
+   ],
+   "moved": [],
+   "newer": [],
+   "why": [
+    "Purview retires the DSPM classic and DSPM for AI classic experiences by end of January 2027 (moved forward again, from late March 2027)"
+   ],
+   "campaigns": [
+    {
+     "id": "c-mc1481315",
+     "name": "DSPM-Copilot Readiness and Data Explorer"
+    }
+   ],
+   "verdict": "differs"
   },
   "MC1465763": {
    "says": [
