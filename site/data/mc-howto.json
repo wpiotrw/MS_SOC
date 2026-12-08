@@ -1451,6 +1451,83 @@
      "unread": true
     }
    ]
+  },
+  {
+   "key": "owa-blocked-file-types-msix",
+   "ids": [
+    "MC1488841"
+   ],
+   "title": "Outlook on the web and new Outlook: .msix and .msixbundle added to BlockedFileTypes in every OWA mailbox policy",
+   "scriptable": true,
+   "checked": "2026-12-08",
+   "sdk": "Exchange Online PowerShell (ExchangeOnlineManagement module)",
+   "dates": "Rollout begins early December 2026 and should finish by mid-December 2026 (MC1488841, updated 10/11/2026; previously early to mid-November 2026).",
+   "sources": [
+    {
+     "t": "Message Center MC1488841",
+     "u": "https://mc.merill.net/message/MC1488841",
+     "says": ".msix and .msixbundle are added to BlockedFileTypes of all OWA mailbox policies, default and custom; organisations that rely on them should add them to AllowedFileTypes before the rollout."
+    },
+    {
+     "t": "Microsoft Learn: Set-OwaMailboxPolicy",
+     "u": "https://learn.microsoft.com/powershell/module/exchange/set-owamailboxpolicy",
+     "says": "Documents AllowedFileTypes and BlockedFileTypes and the @{Add=...; Remove=...} syntax that changes a list without overwriting it; its two parameter sections disagree on whether the Allow or the Block list wins when a type is in both."
+    }
+   ],
+   "blocks": [
+    {
+     "t": "Which OWA mailbox policies block or allow .msix and .msixbundle",
+     "kind": "read",
+     "scopes": "Exchange Online: a role that can run Get-OwaMailboxPolicy (for example View-Only Organization Management)",
+     "code": "# Read only. Run before and after the rollout to see the change land in every policy.\nConnect-ExchangeOnline\n$types = '.msix', '.msixbundle'\nforeach ($p in Get-OwaMailboxPolicy) {\n    [pscustomobject]@{\n        Policy    = $p.Name\n        IsDefault = $p.IsDefault\n        Blocked   = ($types | Where-Object { $p.BlockedFileTypes -contains $_ }) -join ', '\n        Allowed   = ($types | Where-Object { $p.AllowedFileTypes -contains $_ }) -join ', '\n    }\n}",
+     "src": [
+      "https://mc.merill.net/message/MC1488841",
+      "https://learn.microsoft.com/powershell/module/exchange/set-owamailboxpolicy"
+     ]
+    },
+    {
+     "t": "Which mailboxes use which OWA mailbox policy",
+     "kind": "read",
+     "scopes": "Exchange Online: a role that can run Get-CASMailbox (for example View-Only Recipients)",
+     "code": "# Read only. A mailbox with no OwaMailboxPolicy value uses the default policy.\nConnect-ExchangeOnline\nGet-CASMailbox -ResultSize Unlimited |\n    Group-Object -Property OwaMailboxPolicy |\n    Select-Object @{n='OwaMailboxPolicy';e={ if ($_.Name) { $_.Name } else { '(default)' } }}, Count |\n    Sort-Object Count -Descending",
+     "src": [
+      "https://learn.microsoft.com/powershell/module/exchange/get-casmailbox"
+     ]
+    },
+    {
+     "t": "Keep .msix and .msixbundle usable for one policy (only where the business needs them)",
+     "kind": "write",
+     "scopes": "Exchange Online: a role that can run Set-OwaMailboxPolicy (for example Organization Management)",
+     "warn": "Re-opens two installer formats that Microsoft now blocks by default. Use a dedicated OWA mailbox policy for the few users who need them, never the default policy. Remove -WhatIf only after review.",
+     "code": "# Change. Adds the types to AllowedFileTypes (MC1488841's advice) and removes them from BlockedFileTypes,\n# because Learn's two parameter sections disagree on which list wins when a type is in both.\nConnect-ExchangeOnline\n$policy = '<OWA mailbox policy name>'\nSet-OwaMailboxPolicy -Identity $policy -AllowedFileTypes @{Add='.msix','.msixbundle'} -WhatIf\nSet-OwaMailboxPolicy -Identity $policy -BlockedFileTypes @{Remove='.msix','.msixbundle'} -WhatIf\nGet-OwaMailboxPolicy -Identity $policy | Select-Object Name, AllowedFileTypes, BlockedFileTypes",
+     "src": [
+      "https://mc.merill.net/message/MC1488841",
+      "https://learn.microsoft.com/powershell/module/exchange/set-owamailboxpolicy"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "purview-dlp-autolabel-non-microsoft-apps",
+   "ids": [
+    "MC1449180"
+   ],
+   "title": "Microsoft Purview: DLP and auto-labeling for non-Microsoft connected apps (Box, Dropbox, Google Workspace, Salesforce and others)",
+   "scriptable": false,
+   "checked": "2026-12-08",
+   "why": "Learn describes the setup only in the Microsoft Purview portal (a custom DLP policy on the non-Microsoft app locations, after a Defender for Cloud Apps app connector); this routine found no documented PowerShell or Graph parameter for these locations, so no script is offered.",
+   "sources": [
+    {
+     "t": "Message Center MC1449180",
+     "u": "https://mc.merill.net/message/MC1449180",
+     "says": "Purview Data Loss Prevention and auto-labeling extend to non-Microsoft applications."
+    },
+    {
+     "t": "Microsoft Learn: Use Microsoft Purview DLP policies for non-Microsoft connected apps (preview)",
+     "u": "https://learn.microsoft.com/purview/dlp-non-microsoft-connected-applications",
+     "says": "Preview; needs a Defender for Cloud Apps connector, custom template and advanced rules only, no policy tips, overrides or simulation mode, the app locations cannot be combined with Exchange, SharePoint, OneDrive or Devices, and encrypted and PDF files are not classified."
+    }
+   ]
   }
  ]
 }
