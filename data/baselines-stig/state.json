@@ -1,5 +1,15 @@
 {
- "events": [],
+ "events": [
+  {
+   "day": "2026-12-08",
+   "src": "DISA STIG",
+   "type": "stig-removed",
+   "id": "microsoft-net-framework-security-checklist-stig",
+   "title": "Microsoft .Net Framework Security Checklist - Ver 1, Rel 3",
+   "tech": ".NET",
+   "url": "https://www.cyber.mil/stigs/downloads"
+  }
+ ],
  "snap": {
   "active-directory-forest-stig-stig": {
    "name": "Active Directory Forest STIG - Ver 3, Rel 2",
@@ -18,15 +28,6 @@
    "tech": "Intune",
    "kind": "Policy package",
    "link": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Intune_Policy_Package_October_2026.zip"
-  },
-  "microsoft-net-framework-security-checklist-stig": {
-   "name": "Microsoft .Net Framework Security Checklist - Ver 1, Rel 3",
-   "ver": "V1R3",
-   "date": "2016-04-22",
-   "sunset": false,
-   "tech": ".NET",
-   "kind": "STIG",
-   "link": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/pdf/U_Microsoft_DotNet_V1R3_Checklist.pdf"
   },
   "microsoft-access-2016-stig-stig": {
    "name": "Sunset - Microsoft Access 2016 STIG - Ver 2, Rel 1",
@@ -554,7 +555,7 @@
   "microsoft-windows-server-2025-stig-scap-benchmark-scap-benchmark": "2026-10-05",
   "microsoft-windows-server-2022-stig-scap-benchmark-scap-benchmark": "2026-10-05"
  },
- "checked": "2026-12-07",
+ "checked": "2026-12-08",
  "intune": [
   {
    "baseline": "Microsoft Windows 11 STIG SCAP Benchmark",
