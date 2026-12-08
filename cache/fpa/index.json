@@ -4,7 +4,7 @@
   "bytes": 843283,
   "changed": "2026-11-23T19:54Z",
   "url": "https://raw.githubusercontent.com/merill/microsoft-info/main/_info/MicrosoftApps.json",
-  "fetched": "2026-12-07T13:14Z",
+  "fetched": "2026-12-08T04:25Z",
   "ok": true,
   "note": ""
  },
@@ -13,7 +13,7 @@
   "bytes": 2850287,
   "changed": "2026-10-09T16:00Z",
   "url": "https://raw.githubusercontent.com/dirkjanm/ROADtools/master/roadtx/roadtools/roadtx/firstpartyscopes.json",
-  "fetched": "2026-12-07T13:14Z",
+  "fetched": "2026-12-08T04:25Z",
   "ok": true,
   "note": ""
  },
@@ -22,16 +22,16 @@
   "bytes": 662548,
   "changed": "2026-11-21T19:20Z",
   "url": "https://raw.githubusercontent.com/zh54321/GraphPreConsentExplorer/main/lists/GraphPreConsent.json",
-  "fetched": "2026-12-07T13:14Z",
+  "fetched": "2026-12-08T04:25Z",
   "ok": true,
   "note": ""
  },
  "kg": {
-  "sha256": "b09e4be55e5938bde4f97ccab7350bbb3b0c7baa3ea3f6a99fc12ad8e531d668",
-  "bytes": 336923,
-  "changed": "2026-11-14T06:20Z",
+  "sha256": "dd6358887ff0ab34c61256925b9f23c2f415be61d3ca6cafda074a7d038c8f2c",
+  "bytes": 337291,
+  "changed": "2026-12-08T04:25Z",
   "url": "https://raw.githubusercontent.com/MicrosoftDocs/entra-docs/main/.docutune/dictionaries/known-guids.json",
-  "fetched": "2026-12-07T13:14Z",
+  "fetched": "2026-12-08T04:25Z",
   "ok": true,
   "note": ""
  }

@@ -1,7 +1,7 @@
 {
- "read": "2026-12-07",
+ "read": "2026-12-08",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 668,
+ "count": 673,
  "note": null,
  "messages": [
   {
@@ -6484,22 +6484,23 @@
    "major": false,
    "actionBy": null,
    "start": "2026-08-06",
-   "end": "2027-05-03",
-   "modified": "2026-11-18",
+   "end": "2027-05-17",
+   "modified": "2026-12-08",
    "tags": [
     "Admin impact",
     "New feature",
     "Updated message",
     "User impact"
    ],
-   "summary": "Updated November 18, 2026: We have updated the timeline. Thank you for your patience. [What and why] Microsoft Purview is expanding Data Loss Prevention (DLP) and Information Protection auto-labeling support for non-Microsoft applications. Administrators will be able to create and manage DLP and auto-labeling policies directly in Microsoft Purview for supported non-Microsoft applications. These ca…",
+   "summary": "Updated December 7, 2026: We have updated the timeline. Thank you for your patience. [What and why] Microsoft Purview is expanding Data Loss Prevention (DLP) and Information Protection auto-labeling support for non-Microsoft applications. Administrators will be able to create and manage DLP and auto-labeling policies directly in Microsoft Purview for supported non-Microsoft applications. These cap…",
    "when": null,
    "prepare": null,
    "dates": [
-    "Updated November 18, 2026: We have updated the timeline.",
-    "General Availability (Worldwide): Beginning in mid-March 2027 (previously late December 2026) and expected to complete by late March 2027 (previously late December 2026)."
+    "Updated December 7, 2026: We have updated the timeline.",
+    "Public Preview: Beginning in mid-March 2027 and expected to complete by late March 2027.",
+    "General Availability (Worldwide): Beginning in late March 2027 (previously mid-March) and expected to complete by early April 2027 (previously late March)."
    ],
-   "bodyHash": "eefcba11cc046cfb",
+   "bodyHash": "16879b19ea16d87f",
    "rm": [
     "568075"
    ]
@@ -10612,7 +10613,7 @@
   },
   {
    "id": "MC1485054",
-   "title": "Microsoft Entra App Gallery: Self-service onboarding for new applications",
+   "title": "(Updated) Microsoft Entra App Gallery: Self-service onboarding for new applications",
    "services": [
     "Microsoft Entra"
    ],
@@ -10621,20 +10622,22 @@
    "major": false,
    "actionBy": null,
    "start": "2026-10-01",
-   "end": "2027-01-31",
-   "modified": "2026-10-01",
+   "end": "2027-03-29",
+   "modified": "2026-12-07",
    "tags": [
     "Admin impact",
     "New feature",
+    "Updated message",
     "User impact"
    ],
-   "summary": "[What and why] We are introducing a self-service onboarding experience for new applications submitted to the Microsoft Entra App Gallery. This experience helps independent software vendors (ISVs) validate supported single sign-on (SSO) and user provisioning integrations before submission, identify and resolve common configuration issues earlier in the process, and track submission status through a…",
+   "summary": "Updated December 7, 2026: We have updated the timeline. Thank you for your patience. [What and why] We are introducing a self-service onboarding experience for new applications submitted to the Microsoft Entra App Gallery. This experience helps independent software vendors (ISVs) validate supported single sign-on (SSO) and user provisioning integrations before submission, identify and resolve comm…",
    "when": null,
    "prepare": null,
    "dates": [
-    "General Availability (Worldwide): Beginning in mid-November 2026 and expected to complete by late December 2026."
+    "Updated December 7, 2026: We have updated the timeline.",
+    "General Availability (Worldwide): Beginning in February 2027 (previously mid-November 2026) and expected to complete by end of February 2027 (previously late December 2026)."
    ],
-   "bodyHash": "24e72e6ee7758b25",
+   "bodyHash": "1c3c63ca98d23253",
    "rm": []
   },
   {
@@ -10831,22 +10834,22 @@
    "major": true,
    "actionBy": null,
    "start": "2026-10-05",
-   "end": "2027-01-25",
-   "modified": "2026-11-10",
+   "end": "2027-02-01",
+   "modified": "2026-12-07",
    "tags": [
     "Admin impact",
     "Feature update",
     "Updated message",
     "User impact"
    ],
-   "summary": "Updated November 10, 2026: We have updated the timeline. Thank you for your patience. [What and why] To enhance security in Outlook on the web and new Outlook for Windows, we are updating the default list of blocked file types in OwaMailboxPolicy. As part of this update, the .msix and .msixbundle file types will be added to the BlockedFileTypes list in the default OWA Mailbox policy and any custom…",
+   "summary": "Updated December 7, 2026: We have updated the timeline. Thank you for your patience. [What and why] To enhance security in Outlook on the web and new Outlook for Windows, we are updating the default list of blocked file types in OwaMailboxPolicy. As part of this update, the .msix and .msixbundle file types will be added to the BlockedFileTypes list in the default OWA Mailbox policy and any custom …",
    "when": null,
    "prepare": null,
    "dates": [
-    "Updated November 10, 2026: We have updated the timeline.",
-    "General Availability (Worldwide, GCC, GCC High, DoD): Rollout begins in early December 2026 (previously early November) and is expected to complete by mid-December 2026 (previously mid-November)."
+    "Updated December 7, 2026: We have updated the timeline.",
+    "General Availability (Worldwide, GCC, GCC High, DoD): Rollout begins in early January 2027 (previously early December 2026) and is expected to complete by late January 2027 (previously mid-December 2026)."
    ],
-   "bodyHash": "966752f52e21db7b",
+   "bodyHash": "cf6783fba26fe0eb",
    "rm": []
   },
   {
@@ -10861,20 +10864,20 @@
    "actionBy": null,
    "start": "2026-10-05",
    "end": "2027-03-01",
-   "modified": "2026-11-03",
+   "modified": "2026-12-07",
    "tags": [
     "Feature update",
     "Updated message",
     "User impact"
    ],
-   "summary": "Updated November 3, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] Microsoft is introducing a redesigned My Tasks experience in Planner to help users more easily identify, prioritize, and manage their work. The updated experience provides clearer navigation, improved task organization, and streamlined task creation workflows, enabling users to create and manage ta…",
+   "summary": "Updated December 7, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] Microsoft is introducing a redesigned My Tasks experience in Planner to help users more easily identify, prioritize, and manage their work. The updated experience provides clearer navigation, improved task organization, and streamlined task creation workflows, enabling users to create and manage ta…",
    "when": null,
    "prepare": null,
    "dates": [
-    "Updated November 3, 2026: We have updated the timeline.",
-    "General Availability (Worldwide): Rollout will occur from early through late December 2026 (previously November)."
+    "Updated December 7, 2026: We have updated the timeline.",
+    "General Availability (Worldwide): Rollout will occur from late December 2026 (previously early December) through mid-January 2027 (previously late December 2026)."
    ],
-   "bodyHash": "e2fd5abc74958396",
+   "bodyHash": "961a635efc1a6fb1",
    "rm": [
     "561204"
    ]
@@ -10891,22 +10894,22 @@
    "actionBy": null,
    "start": "2026-10-05",
    "end": "2027-03-01",
-   "modified": "2026-11-03",
+   "modified": "2026-12-07",
    "tags": [
     "New feature",
     "Updated message",
     "User impact"
    ],
-   "summary": "Updated November 3, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] Microsoft is updating how private tasks are stored in Microsoft Planner. Beginning in December 2026, private tasks created in Planner and Planner-powered experiences will be stored in a user's own private Planner plan instead of the Microsoft To Do task store. This enables richer Planner capabiliti…",
+   "summary": "Updated December 7, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] Microsoft is updating how private tasks are stored in Microsoft Planner. Beginning in December 2026, private tasks created in Planner and Planner-powered experiences will be stored in a user's own private Planner plan instead of the Microsoft To Do task store. This enables richer Planner capabiliti…",
    "when": null,
    "prepare": null,
    "dates": [
-    "Updated November 3, 2026: We have updated the timeline.",
+    "Updated December 7, 2026: We have updated the timeline.",
     "Beginning in December 2026, private tasks created in Planner and Planner-powered experiences will be stored in a user's own private Planner plan instead of the Microsoft To Do task store.",
-    "General Availability (Worldwide): Rollout begins in early December 2026 (previously November).",
-    "Expected completion: late December 2026 (previously November)."
+    "General Availability (Worldwide): Rollout begins in late December 2026 (previously early December).",
+    "Expected completion: Mid-January 2027 (previously late December 2026)."
    ],
-   "bodyHash": "074f075ee3a5ab07",
+   "bodyHash": "2afe6b1cde540bf4",
    "rm": [
     "569426"
    ]
@@ -13008,7 +13011,7 @@
   },
   {
    "id": "MC1519866",
-   "title": "Microsoft Teams: Phishing detection for messaging",
+   "title": "(Updated) Microsoft Teams: Phishing detection for messaging",
    "services": [
     "Microsoft Teams"
    ],
@@ -13017,21 +13020,22 @@
    "major": false,
    "actionBy": null,
    "start": "2026-10-21",
-   "end": "2027-01-17",
-   "modified": "2026-10-21",
+   "end": "2027-03-15",
+   "modified": "2026-12-07",
    "tags": [
     "Admin impact",
     "New feature",
+    "Updated message",
     "User impact"
    ],
-   "summary": "[What and why] Microsoft Teams is introducing AI-powered, context-aware phishing detection to help identify phishing, social engineering, impersonation attempts, and deceptive intent. The capability analyzes conversation context to identify suspicious behavior that may not include traditional indicators such as malicious links or files. [Rollout schedule] Targeted Release: Beginning in early Novem…",
+   "summary": "Updated December 7, 2026: We have paused rollout of this feature at this time. We will announce via Message center when we are ready to proceed. We apologize for any inconvenience. [What and why] Microsoft Teams is introducing AI-powered, context-aware phishing detection to help identify phishing, social engineering, impersonation attempts, and deceptive intent. The capability analyzes conversatio…",
    "when": null,
    "prepare": null,
    "dates": [
-    "Targeted Release: Beginning in early November 2026 and expected to complete by mid-November 2026.",
-    "General Availability (Worldwide): Beginning in early December 2026 and expected to complete by mid-December 2026."
+    "Updated December 7, 2026: We have paused rollout of this feature at this time.",
+    "Targeted Release: Beginning in early November 2026 and expected to complete by mid-November 2026."
    ],
-   "bodyHash": "ea373795202a0ad7",
+   "bodyHash": "c0f1d302ff0e3cc0",
    "rm": [
     "575288"
    ]
@@ -15020,31 +15024,6 @@
    "rm": [
     "574362"
    ]
-  },
-  {
-   "id": "MC1538962",
-   "title": "Dynamics 365 Contact Center - Use bullseye routing with user groups to orchestrate conversations",
-   "services": [
-    "Dynamics 365 Apps"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-11-04",
-   "end": "2026-12-07",
-   "modified": "2026-11-04",
-   "tags": [
-    "New feature"
-   ],
-   "summary": "We are announcing the ability to Use bullseye routing with user groups to orchestrate conversations in Dynamics 365 Contact Center. This feature will reach general availability by November 6, 2026. How does this affect me? This feature introduces a tiered assignment strategy that automatically expands the pool of eligible customer service representatives as conversation wait times increase. Admins…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "This feature will reach general availability by November 6, 2026."
-   ],
-   "bodyHash": "a6e950cbd6945067",
-   "rm": []
   },
   {
    "id": "MC1538980",
@@ -17932,7 +17911,7 @@
   },
   {
    "id": "MC1574656",
-   "title": "Sign in Improvements for Entra accounts using Authenticator App",
+   "title": "(Updated) Sign in Improvements for Entra accounts using Authenticator App",
    "services": [
     "Microsoft Entra"
    ],
@@ -17941,22 +17920,24 @@
    "major": false,
    "actionBy": null,
    "start": "2026-12-01",
-   "end": "2027-01-21",
-   "modified": "2026-12-01",
+   "end": "2027-02-01",
+   "modified": "2026-12-07",
    "tags": [
     "New feature",
+    "Updated message",
     "User impact"
    ],
-   "summary": "[What and Why:] We're improving the sign-in experience on iOS for users setting up a new iPhone with restored Microsoft Authenticator account names. For work or school accounts, only account names are restored; Authenticator credentials are never restored. Clearer guidance will help users understand how their old phone can help them sign in using their existing Authenticator credentials. This guid…",
+   "summary": "Updated December 7, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] We're improving the sign-in experience on iOS for users setting up a new iPhone with restored Microsoft Authenticator account names. For work or school accounts, only account names are restored; Authenticator credentials are never restored. Clearer guidance will help users understand how their old …",
    "when": null,
    "prepare": null,
    "dates": [
-    "General Availability (Worldwide): We will begin rolling out early December 2026 and expect to complete by early December 2026.",
-    "General Availability (GCC): We will begin rolling out early December 2026 and expect to complete by early December 2026.",
-    "General Availability (GCC High): We will begin rolling out early December 2026 and expect to complete by early December 2026.",
-    "General Availability (DoD): We will begin rolling out early December 2026 and expect to complete by early December 2026."
+    "Updated December 7, 2026: We have updated the timeline.",
+    "General Availability (Worldwide): We will begin rolling out early December 2026 and expect to complete by end of December 2026 (previously early December).",
+    "General Availability (GCC): We will begin rolling out early December 2026 and expect to complete by end of December 2026 (previously early December).",
+    "General Availability (GCC High): We will begin rolling out early December 2026 and expect to complete by end of December 2026 (previously early December).",
+    "General Availability (DoD): We will begin rolling out early December 2026 and expect to complete by end of December 2026 (previously early December)."
    ],
-   "bodyHash": "73b9779087c28aa7",
+   "bodyHash": "0ed79cfe9a1b40ab",
    "rm": []
   },
   {
@@ -18771,6 +18752,168 @@
     "General Availability (Worldwide): We will begin rolling out on early January 2027 and expect to complete by mid January 2027."
    ],
    "bodyHash": "0b6a5eb2bcf3e90d",
+   "rm": []
+  },
+  {
+   "id": "MC1582700",
+   "title": "Power Apps - Information regarding the end of availability for Test Studio",
+   "services": [
+    "Power Apps"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-07",
+   "end": "2027-06-30",
+   "modified": "2026-12-07",
+   "tags": [
+    "Retirement"
+   ],
+   "summary": "On April 2, 2027, Test Studio will no longer be available. How does this affect me? Makers and administrators will no longer be able to create, edit, manage, or run tests in Test Studio. We will have a phased deprecation for this feature: February 5, 2027 - Tests cannot be created or edited. Tests can still run and test YAML downloaded. March 5, 2027 - Tests cannot be created, edited, or run. Test…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "On April 2, 2027, Test Studio will no longer be available.",
+    "We will have a phased deprecation for this feature: February 5, 2027 - Tests cannot be created or edited.",
+    "March 5, 2027 - Tests cannot be created, edited, or run.",
+    "April 2, 2027 - The feature will no longer be available."
+   ],
+   "bodyHash": "8d8a2052be26aecd",
+   "rm": []
+  },
+  {
+   "id": "MC1582995",
+   "title": "Dynamics 365 Customer Insights - Journeys – Unable to apply security update",
+   "services": [
+    "Dynamics 365 Apps"
+   ],
+   "category": "preventOrFixIssue",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-07",
+   "end": "2027-01-07",
+   "modified": "2026-12-07",
+   "tags": [
+    "Admin impact"
+   ],
+   "summary": "Our monitoring detected that an important security update could not be applied to your environment(s) because they are either not running the latest Customer Insights - Journeys release or are in administration mode. What action do I need to take? Please update to the latest release of Customer Insights - Journeys and disable administration mode in your environment(s) by December 11, 2026 . To dis…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "Please update to the latest release of Customer Insights - Journeys and disable administration mode in your environment(s) by December 11, 2026 .",
+    "If action is not taken to resolve this issue by December 11, 2026 , custom triggers and custom event handling will no longer function correctly."
+   ],
+   "bodyHash": "4dcf8d49ff81b33e",
+   "rm": []
+  },
+  {
+   "id": "MC1583027",
+   "title": "New guidance for running AI at the edge on Windows IoT Enterprise",
+   "services": [
+    "Windows"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-07",
+   "end": "2027-12-07",
+   "modified": "2026-12-07",
+   "tags": [
+    "Admin impact"
+   ],
+   "summary": "What and why: Microsoft has published new guidance to help organizations build and deploy local AI experiences on Windows IoT Enterprise. The guidance covers Windows ML, Foundry Local, and Windows AI APIs, helping organizations choose an approach based on their models, hardware, performance, and deployment requirements. Rollout schedule: The guidance is available now. Impact on your organization: …",
+   "when": null,
+   "prepare": null,
+   "dates": [],
+   "bodyHash": "0bb4f4196ca48a64",
+   "rm": []
+  },
+  {
+   "id": "MC1583195",
+   "title": "Restrict External Email sharing for Copilot",
+   "services": [
+    "Microsoft 365 suite"
+   ],
+   "category": "planForChange",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-07",
+   "end": "2027-01-25",
+   "modified": "2026-12-07",
+   "tags": [
+    "Admin impact",
+    "New feature"
+   ],
+   "summary": "[What and Why:] Copilot Cowork can send, reply to, and forward email for users, both inside and outside your organization, and it asks for the user's approval before sending, so nothing goes out without their OK. Scheduled tasks carry over the approvals users give when they set them up, so recurring emails run on their own. If your organization wants more control, a new admin setting lets you requ…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "Frontier (Worldwide): We will begin rolling out in early December 2026 and expect to complete by early December 2026.",
+    "General Availability (Worldwide): We will begin rolling out in mid-December 2026 and expect to complete by late December 2026."
+   ],
+   "bodyHash": "7b13009183771f27",
+   "rm": []
+  },
+  {
+   "id": "MC1583198",
+   "title": "External bot detection and activity reports in Admin Center",
+   "services": [
+    "Microsoft Teams"
+   ],
+   "category": "planForChange",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-07",
+   "end": "2027-04-11",
+   "modified": "2026-12-07",
+   "tags": [
+    "Admin impact",
+    "New feature"
+   ],
+   "summary": "[What and Why:] AI-powered meeting assistant bots, such as third-party transcription and note-taking services, are increasingly used in online meetings. While these tools can enhance productivity, organizations need visibility into their participation to help manage potential data security, privacy, and compliance risks. Microsoft Teams already provides administrators with controls to detect exter…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "Targeted Release (Worldwide): We will begin rolling out late January 2027 and expect to complete by early February 2027.",
+    "General Availability (Worldwide): We will begin rolling out mid February 2027 and expect to complete by late February 2027.",
+    "General Availability (GCC): We will begin rolling out mid February 2027 and expect to complete by late February 2027."
+   ],
+   "bodyHash": "e242e53035cc4137",
+   "rm": [
+    "582050"
+   ]
+  },
+  {
+   "id": "MC1583201",
+   "title": "Microsoft Teams: Mixed multi-tenant organization (MTO) group chats will support messaging on desktop and the web",
+   "services": [
+    "Microsoft Teams"
+   ],
+   "category": "planForChange",
+   "severity": "normal",
+   "major": true,
+   "actionBy": null,
+   "start": "2026-12-07",
+   "end": "2027-03-05",
+   "modified": "2026-12-07",
+   "tags": [
+    "Feature update",
+    "User impact"
+   ],
+   "summary": "[What and why] We are updating the Microsoft Teams group chat experience for users in multi-tenant organizations (MTOs) to provide a more consistent experience across Teams clients. Currently, some group chats containing a mix of MTO and non-MTO users are blocked in Teams on desktop and the web, while those conversations can continue on mobile. With this change, users will be able to continue thes…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "Public Preview: Rollout began in early December 2026 and is expected to complete by mid-December 2026.",
+    "General Availability (Worldwide): Rollout will begin in early January 2027 and is expected to complete by mid-January 2027.",
+    "Currently, rollout is tentatively planned to begin in February 2027."
+   ],
+   "bodyHash": "1d7bec798b1137ec",
    "rm": []
   },
   {
@@ -23369,6 +23512,208 @@
    "id": "MC1545695",
    "type": "removed",
    "title": "App Blocks in M365 Copilot",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-08",
+   "id": "MC1449180",
+   "type": "changed",
+   "title": "(Updated) Microsoft Purview: Data Loss Prevention and auto-labeling support for non-Microsoft applications",
+   "fields": {
+    "end": [
+     "2027-05-03",
+     "2027-05-17"
+    ],
+    "bodyHash": [
+     "eefcba11cc046cfb",
+     "16879b19ea16d87f"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "id": "MC1485054",
+   "type": "changed",
+   "title": "(Updated) Microsoft Entra App Gallery: Self-service onboarding for new applications",
+   "fields": {
+    "title": [
+     "Microsoft Entra App Gallery: Self-service onboarding for new applications",
+     "(Updated) Microsoft Entra App Gallery: Self-service onboarding for new applications"
+    ],
+    "end": [
+     "2027-01-31",
+     "2027-03-29"
+    ],
+    "tags": [
+     [
+      "Admin impact",
+      "New feature",
+      "User impact"
+     ],
+     [
+      "Admin impact",
+      "New feature",
+      "Updated message",
+      "User impact"
+     ]
+    ],
+    "bodyHash": [
+     "24e72e6ee7758b25",
+     "1c3c63ca98d23253"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "id": "MC1488841",
+   "type": "changed",
+   "title": "(Updated) Microsoft Outlook: Update to default blocked file types in OwaMailboxPolicy",
+   "fields": {
+    "end": [
+     "2027-01-25",
+     "2027-02-01"
+    ],
+    "bodyHash": [
+     "966752f52e21db7b",
+     "cf6783fba26fe0eb"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "id": "MC1488844",
+   "type": "changed",
+   "title": "(Updated) Updated My Task experience in Planner",
+   "fields": {
+    "bodyHash": [
+     "e2fd5abc74958396",
+     "961a635efc1a6fb1"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "id": "MC1488845",
+   "type": "changed",
+   "title": "(Updated) Private tasks now stored in your private plan in Planner",
+   "fields": {
+    "bodyHash": [
+     "074f075ee3a5ab07",
+     "2afe6b1cde540bf4"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "id": "MC1519866",
+   "type": "changed",
+   "title": "(Updated) Microsoft Teams: Phishing detection for messaging",
+   "fields": {
+    "title": [
+     "Microsoft Teams: Phishing detection for messaging",
+     "(Updated) Microsoft Teams: Phishing detection for messaging"
+    ],
+    "end": [
+     "2027-01-17",
+     "2027-03-15"
+    ],
+    "tags": [
+     [
+      "Admin impact",
+      "New feature",
+      "User impact"
+     ],
+     [
+      "Admin impact",
+      "New feature",
+      "Updated message",
+      "User impact"
+     ]
+    ],
+    "bodyHash": [
+     "ea373795202a0ad7",
+     "c0f1d302ff0e3cc0"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "id": "MC1574656",
+   "type": "changed",
+   "title": "(Updated) Sign in Improvements for Entra accounts using Authenticator App",
+   "fields": {
+    "title": [
+     "Sign in Improvements for Entra accounts using Authenticator App",
+     "(Updated) Sign in Improvements for Entra accounts using Authenticator App"
+    ],
+    "end": [
+     "2027-01-21",
+     "2027-02-01"
+    ],
+    "tags": [
+     [
+      "New feature",
+      "User impact"
+     ],
+     [
+      "New feature",
+      "Updated message",
+      "User impact"
+     ]
+    ],
+    "bodyHash": [
+     "73b9779087c28aa7",
+     "0ed79cfe9a1b40ab"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "id": "MC1582700",
+   "type": "new",
+   "title": "Power Apps - Information regarding the end of availability for Test Studio",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-08",
+   "id": "MC1582995",
+   "type": "new",
+   "title": "Dynamics 365 Customer Insights - Journeys – Unable to apply security update",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-08",
+   "id": "MC1583027",
+   "type": "new",
+   "title": "New guidance for running AI at the edge on Windows IoT Enterprise",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-08",
+   "id": "MC1583195",
+   "type": "new",
+   "title": "Restrict External Email sharing for Copilot",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-08",
+   "id": "MC1583198",
+   "type": "new",
+   "title": "External bot detection and activity reports in Admin Center",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-08",
+   "id": "MC1583201",
+   "type": "new",
+   "title": "Microsoft Teams: Mixed multi-tenant organization (MTO) group chats will support messaging on desktop and the web",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-08",
+   "id": "MC1538962",
+   "type": "removed",
+   "title": "Dynamics 365 Contact Center - Use bullseye routing with user groups to orchestrate conversations",
    "fields": {}
   }
  ]
