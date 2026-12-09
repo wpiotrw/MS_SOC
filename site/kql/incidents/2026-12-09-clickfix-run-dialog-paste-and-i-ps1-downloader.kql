@@ -1,0 +1,25 @@
+// title: ClickFix Run-dialog paste and i.ps1 downloader (Defender XDR)
+// date: 2026-12-09
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents, DeviceRegistryEvents
+// purpose: Threat Research: ClickFix campaign against crypto users: a fake PDF Viewer browser extension and the OpenCode AI agent steal browser cookies
+// source: https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// ClickFix crypto campaign (OpenCode, PDF Viewer extension, Dec 2026) - Run-dialog paste and the i.ps1 downloader
+// Defender XDR advanced hunting; Microsoft Defender for Endpoint (DeviceRegistryEvents, DeviceProcessEvents)
+let lookback = 30d;
+let runmru = DeviceRegistryEvents
+| where Timestamp > ago(lookback)
+| where RegistryKey has @"\Explorer\RunMRU"
+| where RegistryValueData has_any ("powershell", "pwsh") and RegistryValueData has_any ("wln.ink", "i.ps1", "Unblock-File", "iwr", "irm")
+| project Timestamp, DeviceName, Evidence = RegistryValueData, Source = "RunMRU";
+let proc = DeviceProcessEvents
+| where Timestamp > ago(lookback)
+| where FileName in~ ("powershell.exe", "pwsh.exe")
+| where InitiatingProcessFileName =~ "explorer.exe"
+| where ProcessCommandLine has_any ("wln.ink", @"\i.ps1", "Unblock-File")
+| project Timestamp, DeviceName, Evidence = ProcessCommandLine, Source = "Process", AccountName;
+union runmru, proc
+| order by Timestamp desc

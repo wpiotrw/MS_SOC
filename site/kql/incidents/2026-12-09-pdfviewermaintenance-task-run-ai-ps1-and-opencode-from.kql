@@ -1,0 +1,24 @@
+// title: PDFViewerMaintenance task, run-ai.ps1 and OpenCode from the campaign folders (Defender XDR)
+// date: 2026-12-09
+// product: Defender for Endpoint
+// tables: DeviceEvents, DeviceProcessEvents
+// purpose: Threat Research: ClickFix campaign against crypto users: a fake PDF Viewer browser extension and the OpenCode AI agent steal browser cookies
+// source: https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// ClickFix crypto campaign (OpenCode, PDF Viewer extension, Dec 2026) - PDFViewerMaintenance task, run-ai.ps1 runner and OpenCode started from the campaign folders
+// Defender XDR advanced hunting; Microsoft Defender for Endpoint (DeviceProcessEvents, DeviceEvents)
+let lookback = 30d;
+let procs = DeviceProcessEvents
+| where Timestamp > ago(lookback)
+| where ProcessCommandLine has_any ("PDFViewerMaintenance", "run-ai.ps1", "prompt-default.json", "kklpcoclpjjfiboodbmcpogicnanoopp")
+    or (FileName startswith "opencode" and (FolderPath has @"\PDFViewer" or InitiatingProcessCommandLine has "run-ai.ps1"))
+| project Timestamp, DeviceName, AccountName, FileName, FolderPath, ProcessCommandLine, InitiatingProcessCommandLine;
+let tasks = DeviceEvents
+| where Timestamp > ago(lookback)
+| where ActionType in ("ScheduledTaskCreated", "ScheduledTaskUpdated")
+| where AdditionalFields has "PDFViewerMaintenance"
+| project Timestamp, DeviceName, AccountName = InitiatingProcessAccountName, FileName = ActionType, FolderPath = "", ProcessCommandLine = tostring(AdditionalFields), InitiatingProcessCommandLine;
+union procs, tasks
+| order by Timestamp desc

@@ -1,5 +1,101 @@
 [
  {
+  "file": "incidents/2026-12-09-sign-ins-of-affected-users-from-new-ips.kql",
+  "title": "Sign-ins of affected users from new IPs after the cookie theft (Sentinel)",
+  "date": "2026-12-09",
+  "product": "Entra",
+  "tables": [
+   "AADNonInteractiveUserSignInLogs",
+   "SigninLogs"
+  ],
+  "purpose": "Threat Research: ClickFix campaign against crypto users: a fake PDF Viewer browser extension and the OpenCode AI agent steal browser cookies",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-clickfix-campaign-targets-crypto-users-w-2026-12-08"
+ },
+ {
+  "file": "incidents/2026-12-09-pdfviewermaintenance-task-run-ai-ps1-and-opencode-from.kql",
+  "title": "PDFViewerMaintenance task, run-ai.ps1 and OpenCode from the campaign folders (Defender XDR)",
+  "date": "2026-12-09",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "Threat Research: ClickFix campaign against crypto users: a fake PDF Viewer browser extension and the OpenCode AI agent steal browser cookies",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-clickfix-campaign-targets-crypto-users-w-2026-12-08"
+ },
+ {
+  "file": "incidents/2026-12-09-connections-to-the-campaign-domains-and-cookie-staging.kql",
+  "title": "Connections to the campaign domains and cookie staging (Defender XDR)",
+  "date": "2026-12-09",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents",
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "Threat Research: ClickFix campaign against crypto users: a fake PDF Viewer browser extension and the OpenCode AI agent steal browser cookies",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-clickfix-campaign-targets-crypto-users-w-2026-12-08"
+ },
+ {
+  "file": "incidents/2026-12-09-clickfix-run-dialog-paste-and-i-ps1-downloader.kql",
+  "title": "ClickFix Run-dialog paste and i.ps1 downloader (Defender XDR)",
+  "date": "2026-12-09",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents",
+   "DeviceRegistryEvents"
+  ],
+  "purpose": "Threat Research: ClickFix campaign against crypto users: a fake PDF Viewer browser extension and the OpenCode AI agent steal browser cookies",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-clickfix-campaign-targets-crypto-users-w-2026-12-08"
+ },
+ {
+  "file": "2026-12-09-teams-voicephishingdetection-setting-changes-and-who-made-them.kql",
+  "title": "Who changed the Teams VoicePhishingDetection setting, and when, separating Microsoft's own 9-13 November reset from admin changes",
+  "date": "2026-12-09",
+  "product": "Teams",
+  "tables": [
+   "CloudAppEvents"
+  ],
+  "purpose": "CloudAppEvents rows from Microsoft Teams in the last 60 days whose raw event names VoicePhishingDetection, with the actor and a flag for the 9-13 November window Microsoft describes. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-09-sharepoint-site-archive-and-reactivate-operations-by-admin.kql",
+  "title": "SharePoint site archive and reactivation operations by admin, now that archiving a channel site also archives the Teams channel",
+  "date": "2026-12-09",
+  "product": "SharePoint",
+  "tables": [
+   "CloudAppEvents"
+  ],
+  "purpose": "CloudAppEvents rows from SharePoint Online in the last 30 days whose action type mentions archiving, with the actor and the object. Action type names are matched by substring because Microsoft does not list them in the MC post. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-09-hotpatch-server-2025-exposed-to-smi-s-cves-81965-81968.kql",
+  "title": "Windows Server devices still exposed to CVE-2026-81965 to -81968 (SMI-S client), which the December hotpatch does not fix",
+  "date": "2026-12-09",
+  "product": "Windows",
+  "tables": [
+   "DeviceTvmSoftwareVulnerabilities"
+  ],
+  "purpose": "DeviceTvmSoftwareVulnerabilities rows for the four SMI-S CVE identifiers named in MC1584388, one row per device with the recommended update. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwarevulnerabilities-table",
+  "kind": "brief"
+ },
+ {
   "file": "incidents/2026-12-08-owa-application-pool-starting-a-shell-or-script.kql",
   "title": "OWA application pool starting a shell or script host on an Exchange server",
   "date": "2026-12-08",
@@ -141,7 +237,10 @@
   ],
   "purpose": "EmailEvents outbound rows of the last 7 days whose sender and recipient domain pair is absent from the 30 days before, kept when seen on two or more days or with an attachment. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-emailevents-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-09"
+  ]
  },
  {
   "file": "2026-12-08-external-participants-in-teams-meetings-before-the-bot-flag.kql",
@@ -153,7 +252,10 @@
   ],
   "purpose": "CloudAppEvents MeetingParticipantDetail rows of the last 14 days, attendees expanded, kept when anonymous, guest or federated or without a UPN, counted per attendee and organiser. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-09"
+  ]
  },
  {
   "file": "2026-12-08-exchange-worker-processes-spawning-shells-since-6-december.kql",
@@ -165,7 +267,10 @@
   ],
   "purpose": "DeviceProcessEvents since 6 December 2026 where an Exchange w3wp.exe, UMWorkerProcess.exe or UMService.exe starts cmd, PowerShell, a script host, certutil, rundll32, net or whoami. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-09"
+  ]
  },
  {
   "file": "2026-12-08-devices-exposed-to-dwm-cve-2026-122184.kql",
@@ -177,7 +282,10 @@
   ],
   "purpose": "DeviceTvmSoftwareVulnerabilities rows for the CVE, counted per OS, software version and recommended update, with up to 20 device names. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwarevulnerabilities-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-09"
+  ]
  },
  {
   "file": "incidents/2026-12-07-what-a-newly-consented-app-did-afterwards-graph.kql",
@@ -368,7 +476,8 @@
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
   "kind": "brief",
   "reused": [
-   "2026-12-08"
+   "2026-12-08",
+   "2026-12-09"
   ]
  },
  {
@@ -383,7 +492,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-alertinfo-table",
   "kind": "brief",
   "reused": [
-   "2026-12-08"
+   "2026-12-08",
+   "2026-12-09"
   ]
  },
  {
@@ -398,7 +508,8 @@
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs",
   "kind": "brief",
   "reused": [
-   "2026-12-08"
+   "2026-12-08",
+   "2026-12-09"
   ]
  },
  {
@@ -472,7 +583,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-07",
-   "2026-12-08"
+   "2026-12-08",
+   "2026-12-09"
   ]
  },
  {
@@ -488,7 +600,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-07",
-   "2026-12-08"
+   "2026-12-08",
+   "2026-12-09"
   ]
  },
  {
@@ -504,7 +617,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-07",
-   "2026-12-08"
+   "2026-12-08",
+   "2026-12-09"
   ]
  },
  {
@@ -829,7 +943,8 @@
   "reused": [
    "2026-12-06",
    "2026-12-07",
-   "2026-12-08"
+   "2026-12-08",
+   "2026-12-09"
   ]
  },
  {
@@ -846,7 +961,8 @@
   "reused": [
    "2026-12-06",
    "2026-12-07",
-   "2026-12-08"
+   "2026-12-08",
+   "2026-12-09"
   ]
  },
  {
@@ -41211,41 +41327,5 @@
   "author": "KQL Query (Bert-Jan Pals)",
   "link": "https://kqlquery.com/posts/clickfix-gift-that-keeps-on-giving/",
   "incident": "auto-clickfix-the-gift-that-keeps-on-giving-2026-06-30"
- },
- {
-  "file": "2026-12-09-teams-voicephishingdetection-setting-changes-and-who-made-them.kql",
-  "title": "Who changed the Teams VoicePhishingDetection setting, and when, separating Microsoft's own 9-13 November reset from admin changes",
-  "date": "2026-12-09",
-  "product": "Teams",
-  "tables": [
-   "CloudAppEvents"
-  ],
-  "purpose": "CloudAppEvents rows from Microsoft Teams in the last 60 days whose raw event names VoicePhishingDetection, with the actor and a flag for the 9-13 November window Microsoft describes. Not run against a tenant in this pass.",
-  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table",
-  "kind": "brief"
- },
- {
-  "file": "2026-12-09-hotpatch-server-2025-exposed-to-smi-s-cves-81965-81968.kql",
-  "title": "Windows Server devices still exposed to CVE-2026-81965 to -81968 (SMI-S client), which the December hotpatch does not fix",
-  "date": "2026-12-09",
-  "product": "Windows",
-  "tables": [
-   "DeviceTvmSoftwareVulnerabilities"
-  ],
-  "purpose": "DeviceTvmSoftwareVulnerabilities rows for the four SMI-S CVE identifiers named in MC1584388, one row per device with the recommended update. Not run against a tenant in this pass.",
-  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwarevulnerabilities-table",
-  "kind": "brief"
- },
- {
-  "file": "2026-12-09-sharepoint-site-archive-and-reactivate-operations-by-admin.kql",
-  "title": "SharePoint site archive and reactivation operations by admin, now that archiving a channel site also archives the Teams channel",
-  "date": "2026-12-09",
-  "product": "SharePoint",
-  "tables": [
-   "CloudAppEvents"
-  ],
-  "purpose": "CloudAppEvents rows from SharePoint Online in the last 30 days whose action type mentions archiving, with the actor and the object. Action type names are matched by substring because Microsoft does not list them in the MC post. Not run against a tenant in this pass.",
-  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table",
-  "kind": "brief"
  }
 ]

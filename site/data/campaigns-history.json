@@ -1,6 +1,67 @@
 {
 "updated":"2026-12-09",
 "campaigns":{
+"c-mc1584662":{
+"firstSeen":"2026-12-09",
+"lastSeen":"2026-12-09",
+"name":"Updates to reading and exporting Researcher reports",
+"status":"Active",
+"members":[
+"MC1584662",
+"item:MC1584662"
+],
+"log":[
+{
+"date":"2026-12-09",
+"id":"MC1584662",
+"what":"Entered the brief (New)",
+"before":"",
+"after":"Copilot Researcher retires its separate report viewer and the Convert to options; reports are read in the conversation and exported through More options, from mid-December",
+"title":"Copilot Researcher retires its separate report viewer and the Convert to options; reports are read in the conversation and exported through More options, from mid-December",
+"link":"https://deltapulse.app/item/MC1584662"
+}
+],
+"milestones":{
+"MC1584662|posted":{
+"date":"2026-12-08",
+"label":"8 Dec 2026",
+"text":"Posted: Microsoft 365 Copilot: Updates to reading and exporting Researcher reports"
+},
+"MC1584662|rollout begins mid with no admin action required#0":{
+"date":"2026-12-15",
+"label":"mid Dec 2026",
+"text":"Rollout begins mid-December 2026, with no admin action required."
+}
+},
+"moves":[],
+"materials":{
+"https://mc.merill.net/message/MC1584662":{
+"title":"Microsoft 365 Copilot: Updates to reading and exporting Researcher reports",
+"link":"https://mc.merill.net/message/MC1584662",
+"source":"Message Center",
+"id":"MC1584662",
+"date":"2026-12-08",
+"updated":"2026-12-08",
+"group":"microsoft",
+"found":"2026-12-09"
+},
+"https://deltapulse.app/item/MC1584662":{
+"title":"Microsoft 365 Copilot: Updates to reading and exporting Researcher reports",
+"link":"https://deltapulse.app/item/MC1584662",
+"source":"Main list source",
+"id":"MC1584662",
+"date":"2026-12-08",
+"group":"microsoft",
+"found":"2026-12-09"
+}
+},
+"final":"2026-12-15",
+"type":"Retirement",
+"tech":"Copilot",
+"posts":[
+"MC1584662"
+]
+},
 "c-mc1584388":{
 "firstSeen":"2026-12-08",
 "lastSeen":"2026-12-09",
@@ -10,7 +71,17 @@
 "MC1584388",
 "item:MC1584388"
 ],
-"log":[],
+"log":[
+{
+"date":"2026-12-08",
+"id":"MC1584388",
+"what":"Entered the brief (New)",
+"before":"",
+"after":"Windows Server 2025 hotpatch devices with the optional SMI-S storage feature enabled need the full December update KB5134635 and a restart",
+"title":"Windows Server 2025 hotpatch devices with the optional SMI-S storage feature enabled need the full December update KB5134635 and a restart",
+"link":"https://deltapulse.app/item/MC1584388"
+}
+],
 "milestones":{
 "MC1584388|posted":{
 "date":"2026-12-08",
@@ -39,6 +110,16 @@
 "updated":"2026-12-08",
 "group":"microsoft",
 "found":"2026-12-08"
+},
+"https://mc.merill.net/message/MC1584388":{
+"title":"Windows Server 2025 hotpatch update: Action required if you manually enabled the optional SMI-S feature, off by default",
+"link":"https://mc.merill.net/message/MC1584388",
+"source":"Message Center",
+"id":"MC1584388",
+"date":"2026-12-08",
+"updated":"2026-12-08",
+"group":"microsoft",
+"found":"2026-12-09"
 }
 },
 "final":"2026-12-15",
@@ -2382,8 +2463,7 @@
 "name":"Update permissions for Exchange Online Admin API",
 "status":"Recently closed",
 "members":[
-"MC1540345",
-"item:MC1540345"
+"MC1540345"
 ],
 "log":[
 {
@@ -2412,10 +2492,10 @@
 "label":"30 Nov 2026",
 "text":"Complete migration by November 30, 2026."
 },
-"MC1540345|deadline":{
+"MC1540345|existing permissions are deprecated#0":{
 "date":"2026-12-01",
 "label":"1 Dec 2026",
-"text":"Exchange Online Admin API v2.0 drops Exchange.ManageV2 and Exchange.ManageAsAppV2 on 1 December; apps must move to Exchange.AdminAPI.Manage / .ManageAsApp and g"
+"text":"Existing permissions are deprecated December 1, 2026."
 }
 },
 "moves":[],
@@ -5050,14 +5130,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-05",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-06",
 "text":"August 1, 2026."
 },
@@ -5187,6 +5259,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-08",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-09",
 "text":"August 1, 2026."
 },
 {
@@ -5348,6 +5428,14 @@
 "date":"2026-12-07",
 "group":"microsoft",
 "found":"2026-12-07"
+},
+"https://dev.to/aykutmayali/build-a-crypto-inventory-before-you-migrate-to-pqc-tls-ssh-vpn-and-certificates-409k":{
+"title":"Build a crypto inventory before you migrate to PQC: TLS, SSH, VPN and certificates",
+"link":"https://dev.to/aykutmayali/build-a-crypto-inventory-before-you-migrate-to-pqc-tls-ssh-vpn-and-certificates-409k",
+"source":"NeonTiger12",
+"date":"2026-12-09",
+"group":"community",
+"found":"2026-12-09"
 }
 },
 "final":"2027-12-01",
@@ -5831,22 +5919,6 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-07",
-"text":"early February 2026."
-},
-{
-"src":"MC1182696",
-"key":"#0",
-"was":"Jul 2027",
-"now":"Feb 2027",
-"seen":"2026-12-07",
-"text":"February 2027."
-},
-{
-"src":"MC1182696",
-"key":"early#0",
-"was":"early Dec 2026",
-"now":"early Feb 2026",
 "seen":"2026-12-08",
 "text":"early February 2026."
 },
@@ -5920,6 +5992,22 @@
 "was":"Jul 2027",
 "now":"Feb 2027",
 "seen":"2026-12-08",
+"text":"February 2027."
+},
+{
+"src":"MC1182696",
+"key":"early#0",
+"was":"early Dec 2026",
+"now":"early Feb 2026",
+"seen":"2026-12-09",
+"text":"early February 2026."
+},
+{
+"src":"MC1182696",
+"key":"#0",
+"was":"Jul 2027",
+"now":"Feb 2027",
+"seen":"2026-12-09",
 "text":"February 2027."
 },
 {
@@ -7001,6 +7089,15 @@
 "item:MC1546438"
 ],
 "log":[
+{
+"date":"2026-12-09",
+"id":"MC1546438",
+"what":"Microsoft revised the post",
+"before":"2026-11-10",
+"after":"2026-12-09",
+"title":"Claude models in Microsoft 365 Copilot are switched ON by default for EU and EFTA tenants on 9 December 2026, processed inside the EU Data Boundary - opt out before then",
+"link":"https://mc.merill.net/message/MC1546438"
+},
 {
 "date":"2026-12-09",
 "id":"MC1546438",
@@ -9234,6 +9331,30 @@
 "date":"2026-12-08",
 "group":"community",
 "found":"2026-12-08"
+},
+"https://dev.to/alfat_dev/2-database-mistakes-in-ai-generated-code-measured-in-ssms-p2b":{
+"title":"2 Database Mistakes in AI-Generated Code, Measured in SSMS",
+"link":"https://dev.to/alfat_dev/2-database-mistakes-in-ai-generated-code-measured-in-ssms-p2b",
+"source":"NeonTiger12",
+"date":"2026-12-09",
+"group":"community",
+"found":"2026-12-09"
+},
+"https://mc.merill.net/message/MC1584670":{
+"title":"MC1584670: Microsoft Teams: AI-based Voice Phishing Detection for external calls can alert you to potential scams",
+"link":"https://mc.merill.net/message/MC1584670",
+"source":"MC - Merill",
+"date":"2026-12-08",
+"group":"community",
+"found":"2026-12-09"
+},
+"https://mc.merill.net/message/MC1325414":{
+"title":"MC1325414: Microsoft Entra ID SSPR will require registered authentication methods starting November 9, 2026",
+"link":"https://mc.merill.net/message/MC1325414",
+"source":"MC - Merill",
+"date":"2026-12-08",
+"group":"community",
+"found":"2026-12-09"
 }
 },
 "final":"2027-07-01",
@@ -10061,22 +10182,6 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-07",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#1",
-"was":"late Jun 2026",
-"now":"late Mar 2026",
-"seen":"2026-12-07",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#0",
-"was":"early May 2026",
-"now":"early Mar 2026",
 "seen":"2026-12-08",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
@@ -10150,6 +10255,22 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "seen":"2026-12-08",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#0",
+"was":"early May 2026",
+"now":"early Mar 2026",
+"seen":"2026-12-09",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#1",
+"was":"late Jun 2026",
+"now":"late Mar 2026",
+"seen":"2026-12-09",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -10975,6 +11096,24 @@
 {
 "date":"2026-12-08",
 "id":"MC1325414",
+"what":"Entered the brief (New)",
+"before":"",
+"after":"Entra SSPR stops accepting directory contact details for verification: enforcement moves from November 2026 to March 2027",
+"title":"Entra SSPR stops accepting directory contact details for verification: enforcement moves from November 2026 to March 2027",
+"link":"https://deltapulse.app/item/MC1325414"
+},
+{
+"date":"2026-12-08",
+"id":"MC1325414",
+"what":"Microsoft revised the post",
+"before":"2026-05-28",
+"after":"2026-12-08",
+"title":"Entra SSPR stops accepting directory contact details for verification: enforcement moves from November 2026 to March 2027",
+"link":"https://deltapulse.app/item/MC1325414"
+},
+{
+"date":"2026-12-08",
+"id":"MC1325414",
 "what":"Microsoft's update note",
 "before":"",
 "after":"We have updated the timeline and content.",
@@ -11121,7 +11260,7 @@
 "MC1325414|posted":{
 "date":"2026-05-28",
 "label":"28 May 2026",
-"text":"Posted: SSPR requires registered authentication methods"
+"text":"Posted: Microsoft Entra ID SSPR will require registered authentication methods starting November 9, 2026"
 },
 "MC1400824|posted":{
 "date":"2026-09-29",
@@ -23613,6 +23752,166 @@
 "src":"MC1325414",
 "now":"Mar 2027",
 "text":"March 2027 (previously early November through mid-November 2026)."
+},
+{
+"day":"2026-12-09",
+"cid":"c-mc1584662",
+"type":"new",
+"name":"Updates to reading and exporting Researcher reports",
+"ctype":"Retirement",
+"tech":"Copilot",
+"next":"mid Dec 2026",
+"text":"Microsoft 365 Copilot updates Researcher reports by enabling users to read full reports directly in conversations and export files via a unified menu."
+},
+{
+"day":"2026-12-09",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-145696 Windows Host Guardian Service Tampering Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145696"
+},
+{
+"day":"2026-12-09",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-145697 Windows Storage Information Disclosure Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145697"
+},
+{
+"day":"2026-12-09",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-145698 Windows Update Stack Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145698"
+},
+{
+"day":"2026-12-09",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-109458 Windows Parental Controls Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-109458"
+},
+{
+"day":"2026-12-09",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-139913 Windows Workstation Service Information Disclosure Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139913"
+},
+{
+"day":"2026-12-09",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-70061 Windows iSCSI Remote Code Execution Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70061"
+},
+{
+"day":"2026-12-09",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-58648 Microsoft SQL Server Denial of Service Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-58648"
+},
+{
+"day":"2026-12-09",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-85937 Windows Maps Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85937"
+},
+{
+"day":"2026-12-09",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-85944 Windows Maps Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85944"
+},
+{
+"day":"2026-12-09",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-87703 Windows Maps Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87703"
+},
+{
+"day":"2026-12-09",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-145709 Windows Fax and Scan Service Remote Code Execution Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145709"
+},
+{
+"day":"2026-12-09",
+"cid":"c-mc1293480",
+"type":"material",
+"name":"Retirement of legacy TLS versions for POP and IMAP connections",
+"group":"community",
+"title":"Build a crypto inventory before you migrate to PQC: TLS, SSH, VPN and certificates",
+"source":"NeonTiger12",
+"link":"https://dev.to/aykutmayali/build-a-crypto-inventory-before-you-migrate-to-pqc-tls-ssh-vpn-and-certificates-409k"
+},
+{
+"day":"2026-12-09",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"2 Database Mistakes in AI-Generated Code, Measured in SSMS",
+"source":"NeonTiger12",
+"link":"https://dev.to/alfat_dev/2-database-mistakes-in-ai-generated-code-measured-in-ssms-p2b"
+},
+{
+"day":"2026-12-09",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"MC1584670: Microsoft Teams: AI-based Voice Phishing Detection for external calls can alert you to potential scams",
+"source":"MC - Merill",
+"link":"https://mc.merill.net/message/MC1584670"
+},
+{
+"day":"2026-12-09",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"MC1325414: Microsoft Entra ID SSPR will require registered authentication methods starting November 9, 2026",
+"source":"MC - Merill",
+"link":"https://mc.merill.net/message/MC1325414"
 }
 ],
 "archive":{
@@ -30560,6 +30859,94 @@
 "date":"2026-12-08",
 "group":"community",
 "found":"2026-12-08"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145696":{
+"title":"CVE-2026-145696 Windows Host Guardian Service Tampering Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145696",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-08",
+"group":"microsoft",
+"found":"2026-12-09"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145697":{
+"title":"CVE-2026-145697 Windows Storage Information Disclosure Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145697",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-08",
+"group":"microsoft",
+"found":"2026-12-09"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145698":{
+"title":"CVE-2026-145698 Windows Update Stack Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145698",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-08",
+"group":"microsoft",
+"found":"2026-12-09"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-109458":{
+"title":"CVE-2026-109458 Windows Parental Controls Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-109458",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-08",
+"group":"microsoft",
+"found":"2026-12-09"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139913":{
+"title":"CVE-2026-139913 Windows Workstation Service Information Disclosure Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139913",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-08",
+"group":"microsoft",
+"found":"2026-12-09"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70061":{
+"title":"CVE-2026-70061 Windows iSCSI Remote Code Execution Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70061",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-08",
+"group":"microsoft",
+"found":"2026-12-09"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-58648":{
+"title":"CVE-2026-58648 Microsoft SQL Server Denial of Service Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-58648",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-08",
+"group":"microsoft",
+"found":"2026-12-09"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85937":{
+"title":"CVE-2026-85937 Windows Maps Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85937",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-08",
+"group":"microsoft",
+"found":"2026-12-09"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85944":{
+"title":"CVE-2026-85944 Windows Maps Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85944",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-08",
+"group":"microsoft",
+"found":"2026-12-09"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87703":{
+"title":"CVE-2026-87703 Windows Maps Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87703",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-08",
+"group":"microsoft",
+"found":"2026-12-09"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145709":{
+"title":"CVE-2026-145709 Windows Fax and Scan Service Remote Code Execution Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145709",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-08",
+"group":"microsoft",
+"found":"2026-12-09"
 }
 },
 "final":"2026-10-13",
