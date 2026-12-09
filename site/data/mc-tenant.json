@@ -1,7 +1,7 @@
 {
- "read": "2026-12-08",
+ "read": "2026-12-09",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 674,
+ "count": 681,
  "note": null,
  "messages": [
   {
@@ -580,31 +580,6 @@
     "General Availability (Production, GCC, GCCH, DoD): Rollout begins mid-February 2026."
    ],
    "bodyHash": "04f4dcf47f95f41f",
-   "rm": []
-  },
-  {
-   "id": "MC1193371",
-   "title": "How to use Microsoft Intune to update expiring Secure Boot certificates",
-   "services": [
-    "Windows"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2025-12-08",
-   "end": "2026-12-08",
-   "modified": "2025-12-08",
-   "tags": [
-    "Admin impact"
-   ],
-   "summary": "You can now deploy, manage, and monitor Secure Boot certificate updates. This method represents an alternative to setting registry keys and using Group Policy. You can use Intune to deploy on all domain-joined Windows clients, opt out of high-confidence buckets, and opt in to Microsoft managing these updates. When will this happen: The following settings are now available in the Intune settings ca…",
-   "when": null,
-   "prepare": "To manage Secure Boot certificate updates in Intune, enable the new settings by navigating to the Microsoft Intune admin center: Under Devices > Manage devices , select Configuration . Select Create and select New Policy. Select Create a profile in the right-hand pane. Fill in Platform with Windows 10 and later . Select the Settings Catalog under the Profile Type . ​​​​​. Begin creating a profile by giving the profile a name. Press Next .​​​​​​. …",
-   "dates": [
-    "How this will affect your organization: As the 2011 Secure Boot certificates will start expiring in June 2026, it is essential that organizations start planning for and updating to 2023 certificates."
-   ],
-   "bodyHash": "e8b93fa6b2ac691d",
    "rm": []
   },
   {
@@ -4121,25 +4096,23 @@
    "major": true,
    "actionBy": "2026-11-06",
    "start": "2026-05-28",
-   "end": "2026-12-21",
-   "modified": "2026-08-04",
+   "end": "2027-05-03",
+   "modified": "2026-12-08",
    "tags": [
     "Admin impact",
     "Updated message",
     "User impact"
    ],
-   "summary": "Updated August 4, 2026: We have updated the timeline. Thank you for your patience. [What and Why] You’re receiving this message because your organization uses Microsoft Entra ID Self-Service Password Reset (SSPR) . Currently, SSPR may allow users to verify their identity using contact information stored in directory attributes such as mobile phone, business phone, and alternate email, even if thos…",
+   "summary": "Updated December 8, 2026: We have updated the timeline and content. Thank you for your patience. [What and Why] You’re receiving this message because your organization uses Microsoft Entra ID Self-Service Password Reset (SSPR) . Currently, SSPR may allow users to verify their identity using contact information stored in directory attributes such as mobile phone, business phone, and alternate email…",
    "when": null,
    "prepare": null,
    "dates": [
-    "Updated August 4, 2026: We have updated the timeline.",
-    "October 5, 2026: SSPR registration campaign begins prompting users and administrators to register authentication methods if SSPR setting requires registration and users do not have enough methods.",
-    "November 7, 2026: Enforcement begins.",
-    "General Availability (Worldwide, GCC, GCC High): Early November 2026 (previously Early September) through mid-November 2026 (previously mid-September).",
-    "The registration campaign will proactively prompt affected users starting October 5, 2026.",
-    "Action is required before November 9, 2026."
+    "Updated December 8, 2026: We have updated the timeline and content.",
+    "March, 2027: Enforcement begins.",
+    "General Availability (Worldwide, GCC, GCC High): March 2027 (previously early November through mid-November 2026).",
+    "Action is required before March 2027."
    ],
-   "bodyHash": "5b4360649362ca72",
+   "bodyHash": "053eaa13e6ecc468",
    "rm": []
   },
   {
@@ -5876,7 +5849,7 @@
   },
   {
    "id": "MC1438568",
-   "title": "Microsoft Purview | Insider Risk Management triage agent summaries available in Microsoft Defender",
+   "title": "(Updated) Microsoft Purview | Insider Risk Management triage agent summaries available in Microsoft Defender",
    "services": [
     "Microsoft Purview"
    ],
@@ -5885,21 +5858,23 @@
    "major": false,
    "actionBy": null,
    "start": "2026-07-24",
-   "end": "2027-01-31",
-   "modified": "2026-07-24",
+   "end": "2027-03-29",
+   "modified": "2026-12-08",
    "tags": [
     "Admin impact",
     "New feature",
+    "Updated message",
     "User impact"
    ],
-   "summary": "[What and why] We're introducing Insider Risk Management (IRM) triage agent summaries in Microsoft Defender . This enhancement helps investigators review key risk insights directly from the Defender alert queue, reducing the need to switch between security tools during alert triage. When the IRM triage agent is enabled and Insider Risk Management alerts are shared with Microsoft Defender, supporte…",
+   "summary": "Updated December 8, 2026: We have updated the timeline. Thank you for your patience. [What and why] We're introducing Insider Risk Management (IRM) triage agent summaries in Microsoft Defender . This enhancement helps investigators review key risk insights directly from the Defender alert queue, reducing the need to switch between security tools during alert triage. When the IRM triage agent is en…",
    "when": null,
    "prepare": null,
    "dates": [
+    "Updated December 8, 2026: We have updated the timeline.",
     "Public Preview: Beginning in mid-August 2026 and expected to complete in early September 2026.",
-    "General Availability (Worldwide): Beginning in early December 2026 and expected to complete in late December 2026."
+    "General Availability (Worldwide): Beginning in late January 2027 (previously early December 2026) and expected to complete in February 2027 (previously late December 2026)."
    ],
-   "bodyHash": "7c75cd54a4862088",
+   "bodyHash": "4351161bc089fd28",
    "rm": [
     "567472"
    ]
@@ -14368,7 +14343,7 @@
   },
   {
    "id": "MC1530957",
-   "title": "Microsoft Teams: Threads will become the default layout for new channels created with Microsoft Graph",
+   "title": "(Updated) Microsoft Teams: Threads will become the default layout for new channels created with Microsoft Graph",
    "services": [
     "Microsoft Teams"
    ],
@@ -14377,19 +14352,21 @@
    "major": false,
    "actionBy": null,
    "start": "2026-10-29",
-   "end": "2026-12-30",
-   "modified": "2026-10-29",
+   "end": "2027-01-25",
+   "modified": "2026-12-09",
    "tags": [
     "Admin impact",
+    "Updated message",
     "User impact"
    ],
-   "summary": "[What and why] We're updating the default message layout for new Microsoft Teams channels created through the Microsoft Graph v1.0 Create channel API ( POST /v1.0/teams/{team-id}/channels ). When a channel creation request doesn't specify the layoutType property, the new channel will use the Threads layout instead of the Posts layout. This change applies only to newly created channels. Existing ch…",
+   "summary": "Updated December 8, 2026: We have updated the timeline. Thank you for your patience. [What and why] We're updating the default message layout for new Microsoft Teams channels created through the Microsoft Graph v1.0 Create channel API ( POST /v1.0/teams/{team-id}/channels ). When a channel creation request doesn't specify the layoutType property, the new channel will use the Threads layout instead…",
    "when": null,
    "prepare": null,
    "dates": [
-    "General Availability (Worldwide, GCC, GCC High, DoD): Beginning in late November 2026 and expected to complete by late November 2026."
+    "Updated December 8, 2026: We have updated the timeline.",
+    "General Availability (Worldwide, GCC, GCC High, DoD): Beginning in late November 2026 and expected to complete by late December 2026 (previously late November)."
    ],
-   "bodyHash": "377a9aae84174b25",
+   "bodyHash": "d67bf38f5758bf89",
    "rm": []
   },
   {
@@ -15714,24 +15691,25 @@
    "actionBy": "2026-12-09",
    "start": "2026-11-10",
    "end": "2027-02-22",
-   "modified": "2026-11-10",
+   "modified": "2026-12-09",
    "tags": [
     "Admin impact",
     "New feature",
+    "Updated message",
     "User impact"
    ],
-   "summary": "[What and why:] Claude models from Anthropic in Microsoft Copilot are coming into the EU Data Boundary . Starting in early December 2026, eligible organizations in the European Union (EU) and the European Free Trade Association (EFTA) will be able to use Claude models in Copilot with processing within the EU Data Boundary . Claude models are currently disabled by default for tenants in the EU and …",
+   "summary": "Updated December 8, 2026: We've updated this post to reflect availability of supported Claude models hosted in the EU and to add a new choice for where Claude models are hosted. Beginning December 9, 2026, supported Claude models in Copilot are hosted in the EU, with processing within the EU Data Boundary. At launch, the supported models are Claude Opus 5.5 and Claude Sonnet 5.5. More models will …",
    "when": null,
    "prepare": null,
    "dates": [
-    "Starting in early December 2026, eligible organizations in the European Union (EU) and the European Free Trade Association (EFTA) will be able to use Claude models in Copilot with processing within the EU Data Boundary .",
-    "On December 9, 2026, Microsoft will enable Claude models for tenants that haven't made a selection for Anthropic under AI providers operating as Microsoft subprocessors in the Microsoft 365 admin center.",
-    "If you don't want Claude models enabled by default, an admin can opt out before December 9, 2026.",
-    "Early December 2026: Processing for Claude models in Copilot moves into the EU Data Boundary.",
-    "December 9, 2026: Microsoft enables Claude models for tenants that haven't made a selection, and the option to allow them only in Copilot in Microsoft 365 apps will be retired.",
-    "What will happen: If you haven't made a selection: Claude models will be enabled for all users on December 9, 2026."
+    "Updated December 8, 2026: We've updated this post to reflect availability of supported Claude models hosted in the EU and to add a new choice for where Claude models are hosted.",
+    "Beginning December 9, 2026, supported Claude models in Copilot are hosted in the EU, with processing within the EU Data Boundary.",
+    "Setting changes roll out to tenants beginning December 9, 2026: If you haven't made a selection: Claude models are enabled for all users, with Models hosted within the EU selected.",
+    "Microsoft Learn and the Microsoft Online Services Subprocessors List will be updated by December 9, 2026.",
+    "Beginning December 9, 2026, eligible organizations in the European Union (EU) and the European Free Trade Association (EFTA) can use Claude models in Copilot with processing within the EU Data Boundary .",
+    "Beginning December 9, 2026, Microsoft will enable Claude models, with Models hosted within the EU selected, with tenants that haven't made a selection for Anthropic under AI providers operating as Microsoft subprocessors in the Microsoft 365 admin center."
    ],
-   "bodyHash": "01cef789bd98d0b1",
+   "bodyHash": "605d03d480e1e513",
    "rm": []
   },
   {
@@ -17572,29 +17550,6 @@
    "rm": []
   },
   {
-   "id": "MC1567225",
-   "title": "Updates available for Microsoft 365 Apps for Current Channel",
-   "services": [
-    "Microsoft 365 apps"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-11-24",
-   "end": "2026-12-08",
-   "modified": "2026-11-24",
-   "tags": [
-    "Feature update"
-   ],
-   "summary": "We've released updates to the following update channel for Microsoft 365 Apps: Current Channel [When this will happen:] We'll be gradually rolling out this update of Microsoft 365 Apps to users on that update channel starting November 24th, 2026 (PST). [How this will affect your organization:] If your Microsoft 365 Apps clients are configured to automatically update from the Office Content Deliver…",
-   "when": "We'll be gradually rolling out this update of Microsoft 365 Apps to users on that update channel starting November 24th, 2026 (PST).",
-   "prepare": "To get more details about this update view the following release notes: Current Channel.",
-   "dates": [],
-   "bodyHash": "65eaf2e96a144c45",
-   "rm": []
-  },
-  {
    "id": "MC1567251",
    "title": "Windows Server 2028 is now available in public preview",
    "services": [
@@ -18954,6 +18909,256 @@
    "rm": []
   },
   {
+   "id": "MC1584388",
+   "title": "Windows Server 2025 hotpatch update: Action required if you manually enabled the optional SMI-S feature, off by default",
+   "services": [
+    "Windows"
+   ],
+   "category": "planForChange",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-08",
+   "end": "2027-12-08",
+   "modified": "2026-12-08",
+   "tags": [
+    "Admin impact"
+   ],
+   "summary": "What and why: Note: Most hotpatch-enrolled Windows Server 2025 devices don't need to take any action. If you haven’t enabled SMI-S, continue to deploy the December 2026 hotpatch update ( KB5134633 ) through your existing process, without a restart. Additional action is needed only for devices where the optional feature Windows Standard Based Storage Management has been enabled. This feature requir…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "If you haven’t enabled SMI-S, continue to deploy the December 2026 hotpatch update ( KB5134633 ) through your existing process, without a restart.",
+    "The December 2026 security update for Windows Server 2025 ( KB5134635 ) includes protections for this feature which the December 2026 Windows security hotpatch update (KB5134633) does not include.",
+    "If you have enabled this optional feature in hotpatch-enrolled Windows Server 2025 devices, you should install the standard December 2026 security update to address the following vulnerabilities: CVE-2026-81965 , CVE-2026-81966 , CVE-2026-81967 and CVE-2026-81",
+    "Rollout schedule: The December 2026 security update release is available starting December 8, 2026.",
+    "However, devices with Windows Standards-Based Storage Management feature enabled should install the standard December 2026 security update from the Microsoft Catalog Update .",
+    "Devices with this feature enabled require the standard December 2026 security update to receive protections against the four vulnerabilities identified earlier."
+   ],
+   "bodyHash": "210139857f0b3c79",
+   "rm": []
+  },
+  {
+   "id": "MC1584389",
+   "title": "The December 2026 Windows security update is now available",
+   "services": [
+    "Windows"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": true,
+   "actionBy": null,
+   "start": "2026-12-08",
+   "end": "2027-12-08",
+   "modified": "2026-12-08",
+   "tags": [
+    "Admin impact"
+   ],
+   "summary": "The December 2026 security update is now available for all supported versions of Windows. We recommend that you install these updates promptly. For more information about the contents of this update, see the release notes, which are accessible from the Windows 11 update history page. To learn more about the different types of monthly quality updates, see Understanding Windows monthly updates . Hig…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "The December 2026 security update is now available for all supported versions of Windows.",
+    "Highlights for the Windows 11, version 26H2 update: This security update includes improvements that were part of update KB5132061 (released November 10, 2026).",
+    "These cumulative updates address security vulnerabilities and are offered after the December 2026 Windows security hotpatch update is installed.",
+    "IMPORTANT : Because of minimal operations during the Western holidays and the upcoming new year, there will be no December 2026 non-security preview update in the second part of the month.",
+    "Normal monthly servicing for both security and non-security preview updates will resume in January 2027."
+   ],
+   "bodyHash": "694f5d989cd7468c",
+   "rm": []
+  },
+  {
+   "id": "MC1584390",
+   "title": "Notice: The December 2026 Scan Cab for Microsoft updates is delayed",
+   "services": [
+    "Windows"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-08",
+   "end": "2027-12-08",
+   "modified": "2026-12-08",
+   "tags": [
+    "Admin impact"
+   ],
+   "summary": "Note: This notice only affects environments where Scan Cab is used to check for Microsoft update compliance. What and why: The Scan Cab for the December 2026 Microsoft security updates is currently delayed and has not yet been released. Rollout schedule: We expect to release it as soon as possible and will provide an update as more information becomes available. Thank you for your patience. Who is…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "What and why: The Scan Cab for the December 2026 Microsoft security updates is currently delayed and has not yet been released."
+   ],
+   "bodyHash": "26b50961479f61da",
+   "rm": []
+  },
+  {
+   "id": "MC1584665",
+   "title": "Microsoft 365 Archive: Archive Teams shared and private channel sites with automatic channel archival",
+   "services": [
+    "Microsoft 365 suite",
+    "SharePoint Online"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-08",
+   "end": "2027-03-19",
+   "modified": "2026-12-08",
+   "tags": [
+    "Admin impact",
+    "Feature update",
+    "User impact"
+   ],
+   "summary": "[What and why] We are extending Microsoft 365 Archive support to Microsoft Teams shared and private channel SharePoint sites. This update helps organizations reduce active storage costs and meet compliance requirements for inactive channel content while keeping it discoverable and protected from unauthorized access. With this update: PowerShell support: SharePoint admins can archive and reactivate…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "Public Preview (Worldwide): Rollout began in late November 2026 and is expected to complete by mid-December 2026.",
+    "General Availability (Worldwide): Rollout will begin in late January 2027 and is expected to complete by mid-February 2027."
+   ],
+   "bodyHash": "9349ef6301add75c",
+   "rm": []
+  },
+  {
+   "id": "MC1584666",
+   "title": "Microsoft Teams: Interpreter Agent for events",
+   "services": [
+    "Microsoft Teams"
+   ],
+   "category": "planForChange",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-08",
+   "end": "2027-05-28",
+   "modified": "2026-12-08",
+   "tags": [
+    "Admin impact",
+    "New feature",
+    "User impact"
+   ],
+   "summary": "[What and why] Interpreter Agent for Events brings real-time, AI-powered audio interpretation to Microsoft Teams town halls and webinars, helping global audiences follow events in their preferred language. Organizers can configure supported languages for an event, giving attendees a more natural multilingual experience beyond translated captions. [Rollout schedule] Frontier: Rollout will begin in …",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "Frontier: Rollout will begin in late February 2027 and is expected to complete by late March 2027.",
+    "General Availability (Worldwide): Rollout will begin in late March 2027 and is expected to complete by late April 2027."
+   ],
+   "bodyHash": "06ad661bc2bd9b05",
+   "rm": [
+    "576711"
+   ]
+  },
+  {
+   "id": "MC1584670",
+   "title": "Microsoft Teams: AI-based Voice Phishing Detection for external calls can alert you to potential scams",
+   "services": [
+    "Microsoft Teams"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-08",
+   "end": "2027-03-17",
+   "modified": "2026-12-08",
+   "tags": [
+    "Admin impact",
+    "New feature"
+   ],
+   "summary": "[Introduction] Voice Phishing Detection can help users identify suspected social-engineering attempts by people outside their organization during inbound one-to-one Teams VoIP calls. When an admin enables the feature, AI checks the call transcript for signs that the caller may be trying to trick the recipient into sharing sensitive information. If a suspected attempt is detected, the recipient rec…",
+   "when": "General Availability (Worldwide): We will begin rolling out on early February 2027 and expect to complete by mid February 2027. Targeted Release (Worldwide): We will begin rolling out on mid December 2026 and expect to complete by late December 2026. .",
+   "prepare": "This feature is off by default . To enable it, configure the VoicePhishingDetection setting in the Teams admin center. You can choose whether recipients are warned with a visual banner, an audio alert, or both. If the setting remains off, inbound one-to-one VoIP calls will not be evaluated for suspected social-engineering attempts. Audit log note: Between November 9 and November 13, 2026, your audit records may show the VoicePhishingDetection set…",
+   "dates": [
+    "General Availability (Worldwide): We will begin rolling out on early February 2027 and expect to complete by mid February 2027.",
+    "Targeted Release (Worldwide): We will begin rolling out on mid December 2026 and expect to complete by late December 2026.",
+    "Audit log note: Between November 9 and November 13, 2026, your audit records may show the VoicePhishingDetection setting changing from BannerAndAudio to None, even if no admin in your organization changed it."
+   ],
+   "bodyHash": "48ff55f209120aff",
+   "rm": [
+    "580443"
+   ]
+  },
+  {
+   "id": "MC1584671",
+   "title": "New inline experience to rewrite and adjust your messages with Copilot in Teams",
+   "services": [
+    "Microsoft Teams"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-08",
+   "end": "2027-02-07",
+   "modified": "2026-12-08",
+   "tags": [
+    "New feature",
+    "User impact"
+   ],
+   "summary": "[What and Why:] We're introducing Write with Copilot, a new inline experience in Microsoft Teams chats and channels. Users can rewrite their messages and adjust tone and length with Copilot directly in the compose box. This new inline experience elevates natural language, so users can tell Copilot how they want to adjust their draft. [Rollout Schedule:] Public Preview (Worldwide): We will begin ro…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "Public Preview (Worldwide): We will begin rolling out in mid-December and expect to complete by mid-December 2026.",
+    "General Availability (Worldwide): We will begin rolling out in mid-December 2026 and expect to complete by late-December 2026."
+   ],
+   "bodyHash": "ddb8d37abc50a3cb",
+   "rm": []
+  },
+  {
+   "id": "MC1584733",
+   "title": "Updates available for Microsoft 365 Apps for all channels",
+   "services": [
+    "Microsoft 365 apps"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-09",
+   "end": "2026-12-23",
+   "modified": "2026-12-09",
+   "tags": [
+    "Feature update"
+   ],
+   "summary": "We've released updates to the following update channels for Microsoft 365 Apps: Current Channel Monthly Enterprise Channel Semi-Annual Enterprise Channel [When this will happen:] We'll be gradually rolling out these updates of Microsoft 365 Apps to users on those update channels starting December 8th, 2026 (PST). [How this will affect your organization:] If your Microsoft 365 Apps clients are conf…",
+   "when": "We'll be gradually rolling out these updates of Microsoft 365 Apps to users on those update channels starting December 8th, 2026 (PST).",
+   "prepare": "To get more details about these updates view the following release notes: Current Channel. Monthly Enterprise Channel. Semi-Annual Enterprise Channel.",
+   "dates": [],
+   "bodyHash": "19d20979d241fcba",
+   "rm": []
+  },
+  {
+   "id": "MC1584763",
+   "title": "The December 2026 Scan Cab is available",
+   "services": [
+    "Windows"
+   ],
+   "category": "preventOrFixIssue",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-09",
+   "end": "2027-12-09",
+   "modified": "2026-12-09",
+   "tags": [
+    "Admin impact"
+   ],
+   "summary": "IMPORTANT : This notice only affects environments where Scan Cab is used to check for update compliance. What and why: The December 2026 Scan Cab was made available at 6:00 PM PDT today, December 8, 2026. The Scan Cab can help determine whether a Windows device needs to install necessary security updates released by Microsoft without first connecting to the Windows Update service. Rollout schedule…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "What and why: The December 2026 Scan Cab was made available at 6:00 PM PDT today, December 8, 2026.",
+    "Rollout schedule: The December 2026 Scan Cab was made available at 6:00 PM PDT today, December 8, 2026.",
+    "What will happen: You can download and deploy the December 2026 Scan Cab via the usual processes."
+   ],
+   "bodyHash": "1a28f926ed5bd530",
+   "rm": []
+  },
+  {
    "id": "MC676299",
    "title": "(Updated) Retirement of Exchange Web Services in Exchange Online",
    "services": [
@@ -19234,27 +19439,6 @@
   }
  ],
  "changes": [
-  {
-   "date": "2026-11-08",
-   "id": "MC1492159",
-   "type": "removed",
-   "title": "Microsoft 365 Copilot in PowerPoint: 'Clarify my thinking' skill for Mac",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-08",
-   "id": "MC1492160",
-   "type": "removed",
-   "title": "Microsoft 365 Copilot in PowerPoint: 'Clarify my thinking' skill for web",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-08",
-   "id": "MC1492161",
-   "type": "removed",
-   "title": "Microsoft 365 Copilot in PowerPoint: 'Clarify my thinking' skill for desktop",
-   "fields": {}
-  },
   {
    "date": "2026-11-09",
    "id": "MC1146821",
@@ -23925,6 +24109,188 @@
      "27af0f9666965d0a"
     ]
    }
+  },
+  {
+   "date": "2026-12-09",
+   "id": "MC1325414",
+   "type": "changed",
+   "title": "(Updated) Microsoft Entra ID SSPR will require registered authentication methods starting November 9, 2026",
+   "fields": {
+    "end": [
+     "2026-12-21",
+     "2027-05-03"
+    ],
+    "bodyHash": [
+     "5b4360649362ca72",
+     "053eaa13e6ecc468"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "id": "MC1438568",
+   "type": "changed",
+   "title": "(Updated) Microsoft Purview | Insider Risk Management triage agent summaries available in Microsoft Defender",
+   "fields": {
+    "title": [
+     "Microsoft Purview | Insider Risk Management triage agent summaries available in Microsoft Defender",
+     "(Updated) Microsoft Purview | Insider Risk Management triage agent summaries available in Microsoft Defender"
+    ],
+    "end": [
+     "2027-01-31",
+     "2027-03-29"
+    ],
+    "tags": [
+     [
+      "Admin impact",
+      "New feature",
+      "User impact"
+     ],
+     [
+      "Admin impact",
+      "New feature",
+      "Updated message",
+      "User impact"
+     ]
+    ],
+    "bodyHash": [
+     "7c75cd54a4862088",
+     "4351161bc089fd28"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "id": "MC1530957",
+   "type": "changed",
+   "title": "(Updated) Microsoft Teams: Threads will become the default layout for new channels created with Microsoft Graph",
+   "fields": {
+    "title": [
+     "Microsoft Teams: Threads will become the default layout for new channels created with Microsoft Graph",
+     "(Updated) Microsoft Teams: Threads will become the default layout for new channels created with Microsoft Graph"
+    ],
+    "end": [
+     "2026-12-30",
+     "2027-01-25"
+    ],
+    "tags": [
+     [
+      "Admin impact",
+      "User impact"
+     ],
+     [
+      "Admin impact",
+      "Updated message",
+      "User impact"
+     ]
+    ],
+    "bodyHash": [
+     "377a9aae84174b25",
+     "d67bf38f5758bf89"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "id": "MC1546438",
+   "type": "changed",
+   "title": "Action may be required: Claude models in Copilot are coming into the EU Data Boundary and will be enabled by default",
+   "fields": {
+    "tags": [
+     [
+      "Admin impact",
+      "New feature",
+      "User impact"
+     ],
+     [
+      "Admin impact",
+      "New feature",
+      "Updated message",
+      "User impact"
+     ]
+    ],
+    "bodyHash": [
+     "01cef789bd98d0b1",
+     "605d03d480e1e513"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "id": "MC1584388",
+   "type": "new",
+   "title": "Windows Server 2025 hotpatch update: Action required if you manually enabled the optional SMI-S feature, off by default",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-09",
+   "id": "MC1584389",
+   "type": "new",
+   "title": "The December 2026 Windows security update is now available",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-09",
+   "id": "MC1584390",
+   "type": "new",
+   "title": "Notice: The December 2026 Scan Cab for Microsoft updates is delayed",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-09",
+   "id": "MC1584665",
+   "type": "new",
+   "title": "Microsoft 365 Archive: Archive Teams shared and private channel sites with automatic channel archival",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-09",
+   "id": "MC1584666",
+   "type": "new",
+   "title": "Microsoft Teams: Interpreter Agent for events",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-09",
+   "id": "MC1584670",
+   "type": "new",
+   "title": "Microsoft Teams: AI-based Voice Phishing Detection for external calls can alert you to potential scams",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-09",
+   "id": "MC1584671",
+   "type": "new",
+   "title": "New inline experience to rewrite and adjust your messages with Copilot in Teams",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-09",
+   "id": "MC1584733",
+   "type": "new",
+   "title": "Updates available for Microsoft 365 Apps for all channels",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-09",
+   "id": "MC1584763",
+   "type": "new",
+   "title": "The December 2026 Scan Cab is available",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-09",
+   "id": "MC1193371",
+   "type": "removed",
+   "title": "How to use Microsoft Intune to update expiring Secure Boot certificates",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-09",
+   "id": "MC1567225",
+   "type": "removed",
+   "title": "Updates available for Microsoft 365 Apps for Current Channel",
+   "fields": {}
   }
  ]
 }
