@@ -113,6 +113,7 @@ https://learn.microsoft.com/en-us/entra/fundamentals/identity/role-based-access-
 https://learn.microsoft.com/en-us/entra/fundamentals/security-copilot/conditional-access-agent-optimization-passkeys
 https://learn.microsoft.com/en-us/entra/fundamentals/security-copilot/conditional-access-agent-optimization-phased-rollout
 https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults
+https://learn.microsoft.com/en-us/entra/fundamentals/users-reset-password-azure-portal
 https://learn.microsoft.com/en-us/entra/fundamentals/whatis
 https://learn.microsoft.com/en-us/entra/fundamentals/whats-new
 https://learn.microsoft.com/en-us/entra/fu…
@@ -209,12 +210,14 @@ https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-manage
 https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-enable-pim-only-mode
 https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-use-audit-log
 https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-manage-bastion-sessions
+https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-powershell-migration
 https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-resource-roles-activate-your-roles
 https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-resource-roles-assign-roles
 https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/privileged-identity-management-custom-extensions
 https://learn.microsoft.com/en-us/entra/id-governance/sap
 https://learn.microsoft.com/en-us/entra/id-governance/scenarios/identity-governance-use-cases
 https://learn.microsoft.com/en-us/entra/id-governance/scenarios/least-privileged
+https://learn.microsoft.com/en-us/entra/id-governance/scenarios/provision-active-directory-to-entra-connect-sync
 https://learn.microsoft.com/en-us/entra/id-governance/tenant-governance/configuration-baseline-templates
 https://learn.microsoft.com/en-us/entra/id-governance/tenant-governance/configuration-deployments
 https://learn.microsoft.com/en-us/entra/id-governance/tenant-governance/configuration-management
@@ -272,6 +275,7 @@ https://learn.microsoft.com/en-us/entra/identity-platform/reference-app-manifest
 https://learn.microsoft.com/en-us/entra/identity-platform/reference-credential-management-api
 https://learn.microsoft.com/en-us/entra/identity-platform/reference-native-authentication
 https://learn.microsoft.com/en-us/entra/identity-platform/reference-native-authentication-api
+https://learn.microsoft.com/en-us/entra/identity-platform/refresh-tokens
 https://learn.microsoft.com/en-us/entra/identity-platform/scopes-oidc
 https://learn.microsoft.com/en-us/entra/identity-platform/service-principal-credential-restrictions
 https://learn.microsoft.com/en-us/entra/identity-platform/single-sign-on-saml-protocol
@@ -386,6 +390,7 @@ https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/cloud-sync-mi
 https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/concept-deployment-options-provision-to-active-directory
 https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/concept-how-it-works
 https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/connect-to-cloud-sync-decision-guide
+https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/custom-attribute-mapping
 https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/device-sync
 https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/how-provisioning-to-active-directory-works
 https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/how-to-active-directory-object-enforcement
@@ -420,6 +425,8 @@ https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/tshoot-connect-s
 https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/whatis-azure-ad-connect-v2
 https://learn.microsoft.com/en-us/entra/identity/hybrid/how-to-group-source-of-authority-configure
 https://learn.microsoft.com/en-us/entra/identity/hybrid/how-to-user-source-of-authority-configure
+https://learn.microsoft.com/en-us/entra/identity/hybrid/troubleshoot-connect-sync-application-authentication
+https://learn.microsoft.com/en-us/entra/identity/hybrid/user-source-of-authority-audit-monitor
 https://learn.microsoft.com/en-us/entra/identity/hybrid/user-source-of-authority-overview
 https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/configure-managed-identities-assignment-restriction
 https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-usage-insights-report

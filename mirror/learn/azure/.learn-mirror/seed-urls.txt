@@ -499,6 +499,7 @@ https://learn.microsoft.com/en-us/azure/governance/machine-configuration/whats-n
 https://learn.microsoft.com/en-us/azure/governance/machine-configuration/whats-new/agent/windows
 https://learn.microsoft.com/en-us/azure/governance/machine-configuration/whats-new/overview
 https://learn.microsoft.com/en-us/azure/governance/management-groups
+https://learn.microsoft.com/en-us/azure/governance/management-groups/azure-management
 https://learn.microsoft.com/en-us/azure/governance/oracle-ado
 https://learn.microsoft.com/en-us/azure/governance/policy
 https://learn.microsoft.com/en-us/azure/governance/policy/assign-policy-terraform

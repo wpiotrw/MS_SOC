@@ -11,6 +11,7 @@ https://learn.microsoft.com/en-us/windows-365/enterprise/autopilot-device-prepar
 https://learn.microsoft.com/en-us/windows-365/enterprise/business-continuity-disaster-recovery-setup
 https://learn.microsoft.com/en-us/windows-365/enterprise/cloud-apps
 https://learn.microsoft.com/en-us/windows-365/enterprise/cloud-pc-configurations
+https://learn.microsoft.com/en-us/windows-365/enterprise/cloud-pc-maintenance-windows
 https://learn.microsoft.com/en-us/windows-365/enterprise/cloud-pc-monitoring-overview
 https://learn.microsoft.com/en-us/windows-365/enterprise/cloud-pc-size-recommendations
 https://learn.microsoft.com/en-us/windows-365/enterprise/context-based-redirections

@@ -28,6 +28,8 @@ https://learn.microsoft.com/en-us/defender-cloud-apps/mde-govern
 https://learn.microsoft.com/en-us/defender-cloud-apps/migrate-file-policies-to-purview
 https://learn.microsoft.com/en-us/defender-cloud-apps/ops-guide/ops-guide-daily
 https://learn.microsoft.com/en-us/defender-cloud-apps/policies-cloud-discovery
+https://learn.microsoft.com/en-us/defender-cloud-apps/posture-overview
+https://learn.microsoft.com/en-us/defender-cloud-apps/protect-connected-apps
 https://learn.microsoft.com/en-us/defender-cloud-apps/protect-github
 https://learn.microsoft.com/en-us/defender-cloud-apps/protect-salesforce
 https://learn.microsoft.com/en-us/defender-cloud-apps/protect-workday
