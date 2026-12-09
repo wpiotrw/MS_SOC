@@ -2939,6 +2939,14 @@
 "date":"2026-11-07",
 "group":"community",
 "found":"2026-11-07"
+},
+"https://dev.to/kitwharf/how-to-check-if-your-mail-server-ip-is-blacklisted-35-dnsbls-via-browser-dns-over-https-zero-3jek":{
+"title":"How to Check If Your Mail Server IP Is Blacklisted (35+ DNSBLs via Browser DNS-over-HTTPS, Zero Server Logging)",
+"link":"https://dev.to/kitwharf/how-to-check-if-your-mail-server-ip-is-blacklisted-35-dnsbls-via-browser-dns-over-https-zero-3jek",
+"source":"NeonTiger12",
+"date":"2026-12-09",
+"group":"community",
+"found":"2026-12-09"
 }
 },
 "final":"2026-12-25",
@@ -3565,6 +3573,14 @@
 "date":"2026-11-04",
 "group":"community",
 "found":"2026-11-04"
+},
+"https://entra.news/p/microsofts-mcp-server-for-it-admins":{
+"title":"Microsoft’s MCP Server for IT Admins: Write Actions, CIMD and Dynamic Permissions, with Luca Spolidoro",
+"link":"https://entra.news/p/microsofts-mcp-server-for-it-admins",
+"source":"Entra.news",
+"date":"2026-12-09",
+"group":"community",
+"found":"2026-12-09"
 }
 },
 "final":"2026-11-25",
@@ -5170,14 +5186,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-06",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-07",
 "text":"August 1, 2026."
 },
@@ -5251,6 +5259,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-08",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-09",
 "text":"August 1, 2026."
 },
 {
@@ -5712,42 +5728,6 @@
 "MC1220762"
 ]
 },
-"c-mc1215070":{
-"firstSeen":"2026-12-09",
-"lastSeen":"2026-12-09",
-"name":"Microsoft 365 admin center multifactor authentication enforcement",
-"status":"No date",
-"members":[
-"MC1215070"
-],
-"log":[],
-"milestones":{
-"MC1215070|posted":{
-"date":"2026-09-29",
-"label":"29 Sep 2026",
-"text":"Posted: Microsoft 365 admin center multifactor authentication enforcement"
-}
-},
-"moves":[],
-"materials":{
-"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1215070":{
-"title":"Microsoft 365 admin center multifactor authentication enforcement",
-"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1215070",
-"source":"Message Center",
-"id":"MC1215070",
-"date":"2026-09-29",
-"updated":null,
-"group":"microsoft",
-"found":"2026-12-09"
-}
-},
-"final":null,
-"type":"Enforcement",
-"tech":"Microsoft 365",
-"posts":[
-"MC1215070"
-]
-},
 "c-mc1188230":{
 "firstSeen":"2026-10-09",
 "lastSeen":"2026-12-09",
@@ -5923,22 +5903,6 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-07",
-"text":"early February 2026."
-},
-{
-"src":"MC1182696",
-"key":"#0",
-"was":"Jul 2027",
-"now":"Feb 2027",
-"seen":"2026-12-07",
-"text":"February 2027."
-},
-{
-"src":"MC1182696",
-"key":"early#0",
-"was":"early Dec 2026",
-"now":"early Feb 2026",
 "seen":"2026-12-08",
 "text":"early February 2026."
 },
@@ -6012,6 +5976,22 @@
 "was":"Jul 2027",
 "now":"Feb 2027",
 "seen":"2026-12-08",
+"text":"February 2027."
+},
+{
+"src":"MC1182696",
+"key":"early#0",
+"was":"early Dec 2026",
+"now":"early Feb 2026",
+"seen":"2026-12-09",
+"text":"early February 2026."
+},
+{
+"src":"MC1182696",
+"key":"#0",
+"was":"Jul 2027",
+"now":"Feb 2027",
+"seen":"2026-12-09",
 "text":"February 2027."
 },
 {
@@ -6395,6 +6375,42 @@
 "tech":"Entra",
 "posts":[
 "MC1223829"
+]
+},
+"c-mc1215070":{
+"firstSeen":"2026-12-09",
+"lastSeen":"2026-12-09",
+"name":"Microsoft 365 admin center multifactor authentication enforcement",
+"status":"No date",
+"members":[
+"MC1215070"
+],
+"log":[],
+"milestones":{
+"MC1215070|posted":{
+"date":"2026-09-29",
+"label":"29 Sep 2026",
+"text":"Posted: Microsoft 365 admin center multifactor authentication enforcement"
+}
+},
+"moves":[],
+"materials":{
+"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1215070":{
+"title":"Microsoft 365 admin center multifactor authentication enforcement",
+"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1215070",
+"source":"Message Center",
+"id":"MC1215070",
+"date":"2026-09-29",
+"updated":null,
+"group":"microsoft",
+"found":"2026-12-09"
+}
+},
+"final":null,
+"type":"Enforcement",
+"tech":"Microsoft 365",
+"posts":[
+"MC1215070"
 ]
 },
 "c-mc1172447":{
@@ -7209,6 +7225,14 @@
 "date":"2026-11-05",
 "group":"microsoft",
 "found":"2026-12-03"
+},
+"https://ourcloudnetwork.com/microsoft-updates-eu-rollout-rules-for-anthropics-claude-in-copilot/?utm_source=rss&utm_medium=rss&utm_campaign=microsoft-updates-eu-rollout-rules-for-anthropics-claude-in-copilot":{
+"title":"Microsoft Updates EU Rollout Rules for Anthropic’s Claude in Copilot",
+"link":"https://ourcloudnetwork.com/microsoft-updates-eu-rollout-rules-for-anthropics-claude-in-copilot/?utm_source=rss&utm_medium=rss&utm_campaign=microsoft-updates-eu-rollout-rules-for-anthropics-claude-in-copilot",
+"source":"Ourcloudnetwork",
+"date":"2026-12-09",
+"group":"community",
+"found":"2026-12-09"
 }
 },
 "final":"2026-12-09",
@@ -10203,22 +10227,6 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-07",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#1",
-"was":"late Jun 2026",
-"now":"late Mar 2026",
-"seen":"2026-12-07",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#0",
-"was":"early May 2026",
-"now":"early Mar 2026",
 "seen":"2026-12-08",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
@@ -10292,6 +10300,22 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "seen":"2026-12-08",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#0",
+"was":"early May 2026",
+"now":"early Mar 2026",
+"seen":"2026-12-09",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#1",
+"was":"late Jun 2026",
+"now":"late Mar 2026",
+"seen":"2026-12-09",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -23975,6 +23999,46 @@
 "was":"early Jan 2026",
 "now":"early Jan 2027",
 "text":"We will begin rolling out early January 2027 and expect to complete by mid-February 2027."
+},
+{
+"day":"2026-12-09",
+"cid":"c-mc1528007",
+"type":"material",
+"name":"Join button will require HTTPS meeting links",
+"group":"community",
+"title":"How to Check If Your Mail Server IP Is Blacklisted (35+ DNSBLs via Browser DNS-over-HTTPS, Zero Server Logging)",
+"source":"NeonTiger12",
+"link":"https://dev.to/kitwharf/how-to-check-if-your-mail-server-ip-is-blacklisted-35-dnsbls-via-browser-dns-over-https-zero-3jek"
+},
+{
+"day":"2026-12-09",
+"cid":"c-mc1506728",
+"type":"material",
+"name":"Changes to AgentIdentity.CreateAsManager permission for agent identities",
+"group":"community",
+"title":"Microsoft’s MCP Server for IT Admins: Write Actions, CIMD and Dynamic Permissions, with Luca Spolidoro",
+"source":"Entra.news",
+"link":"https://entra.news/p/microsofts-mcp-server-for-it-admins"
+},
+{
+"day":"2026-12-09",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-142748 .NET Framework Remote Code Execution Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+},
+{
+"day":"2026-12-09",
+"cid":"c-item-mc1546438",
+"type":"material",
+"name":"Claude models in Copilot are coming into the EU Data Boundary and will be enabled by default",
+"group":"community",
+"title":"Microsoft Updates EU Rollout Rules for Anthropic’s Claude in Copilot",
+"source":"Ourcloudnetwork",
+"link":"https://ourcloudnetwork.com/microsoft-updates-eu-rollout-rules-for-anthropics-claude-in-copilot/?utm_source=rss&utm_medium=rss&utm_campaign=microsoft-updates-eu-rollout-rules-for-anthropics-claude-in-copilot"
 }
 ],
 "archive":{
@@ -31008,6 +31072,14 @@
 "link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145709",
 "source":"MSRC Security Update Guide",
 "date":"2026-12-08",
+"group":"microsoft",
+"found":"2026-12-09"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748":{
+"title":"CVE-2026-142748 .NET Framework Remote Code Execution Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-09",
 "group":"microsoft",
 "found":"2026-12-09"
 }
