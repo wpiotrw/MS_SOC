@@ -5178,14 +5178,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-06",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-07",
 "text":"August 1, 2026."
 },
@@ -5259,6 +5251,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-08",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-09",
 "text":"August 1, 2026."
 },
 {
@@ -5712,6 +5712,42 @@
 "MC1220762"
 ]
 },
+"c-mc1215070":{
+"firstSeen":"2026-12-09",
+"lastSeen":"2026-12-09",
+"name":"Microsoft 365 admin center multifactor authentication enforcement",
+"status":"No date",
+"members":[
+"MC1215070"
+],
+"log":[],
+"milestones":{
+"MC1215070|posted":{
+"date":"2026-09-29",
+"label":"29 Sep 2026",
+"text":"Posted: Microsoft 365 admin center multifactor authentication enforcement"
+}
+},
+"moves":[],
+"materials":{
+"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1215070":{
+"title":"Microsoft 365 admin center multifactor authentication enforcement",
+"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1215070",
+"source":"Message Center",
+"id":"MC1215070",
+"date":"2026-09-29",
+"updated":null,
+"group":"microsoft",
+"found":"2026-12-09"
+}
+},
+"final":null,
+"type":"Enforcement",
+"tech":"Microsoft 365",
+"posts":[
+"MC1215070"
+]
+},
 "c-mc1188230":{
 "firstSeen":"2026-10-09",
 "lastSeen":"2026-12-09",
@@ -5903,22 +5939,6 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-07",
-"text":"early February 2026."
-},
-{
-"src":"MC1182696",
-"key":"#0",
-"was":"Jul 2027",
-"now":"Feb 2027",
-"seen":"2026-12-07",
-"text":"February 2027."
-},
-{
-"src":"MC1182696",
-"key":"early#0",
-"was":"early Dec 2026",
-"now":"early Feb 2026",
 "seen":"2026-12-08",
 "text":"early February 2026."
 },
@@ -5992,6 +6012,22 @@
 "was":"Jul 2027",
 "now":"Feb 2027",
 "seen":"2026-12-08",
+"text":"February 2027."
+},
+{
+"src":"MC1182696",
+"key":"early#0",
+"was":"early Dec 2026",
+"now":"early Feb 2026",
+"seen":"2026-12-09",
+"text":"early February 2026."
+},
+{
+"src":"MC1182696",
+"key":"#0",
+"was":"Jul 2027",
+"now":"Feb 2027",
+"seen":"2026-12-09",
 "text":"February 2027."
 },
 {
@@ -7514,6 +7550,15 @@
 ],
 "log":[
 {
+"date":"2026-12-09",
+"id":"MC1574655",
+"what":"Date moved",
+"before":"early Jan 2026",
+"after":"early Jan 2027",
+"title":"Purview lets admins trim retained OneDrive and SharePoint file versions while retention policies are in effect; preview from early December 2026, GA mid-January to mid-February 2027",
+"link":"https://mc.merill.net/message/MC1574655"
+},
+{
 "date":"2026-12-02",
 "id":"MC1574655",
 "what":"Act-by date",
@@ -7587,20 +7632,20 @@
 }
 ],
 "milestones":{
-"MC1574655|we will begin rolling out early and expect to complete by mi#0":{
-"date":"2026-01-05",
-"label":"early Jan 2026",
-"text":"We will begin rolling out early January 2026 and expect to complete by mid-February 2027."
-},
 "MC1574655|posted":{
 "date":"2026-12-01",
 "label":"1 Dec 2026",
 "text":"Posted: Microsoft Purview | Data Lifecycle Management - Support version trimming for retained data in OneDrive and SharePoint"
 },
+"MC1574655|we will begin rolling out early and expect to complete by mi#0":{
+"date":"2027-01-05",
+"label":"early Jan 2027",
+"text":"We will begin rolling out early January 2027 and expect to complete by mid-February 2027."
+},
 "MC1574655|we will begin rolling out early and expect to complete by mi#1":{
 "date":"2027-02-15",
 "label":"mid Feb 2027",
-"text":"We will begin rolling out early January 2026 and expect to complete by mid-February 2027."
+"text":"We will begin rolling out early January 2027 and expect to complete by mid-February 2027."
 },
 "MC1574655|we will begin rolling out mid and expect to complete by mid#1":{
 "date":"2027-03-15",
@@ -7632,6 +7677,14 @@
 "now":"mid Mar 2027",
 "seen":"2026-12-02",
 "text":"We will begin rolling out mid-February 2027 and expect to complete by mid-March 2027."
+},
+{
+"src":"MC1574655",
+"key":"we will begin rolling out early and expect to complete by mi#0",
+"was":"early Jan 2026",
+"now":"early Jan 2027",
+"seen":"2026-12-09",
+"text":"We will begin rolling out early January 2027 and expect to complete by mid-February 2027."
 }
 ],
 "materials":{
@@ -10166,22 +10219,6 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-07",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#1",
-"was":"late Jun 2026",
-"now":"late Mar 2026",
-"seen":"2026-12-07",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#0",
-"was":"early May 2026",
-"now":"early Mar 2026",
 "seen":"2026-12-08",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
@@ -10255,6 +10292,22 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "seen":"2026-12-08",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#0",
+"was":"early May 2026",
+"now":"early Mar 2026",
+"seen":"2026-12-09",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#1",
+"was":"late Jun 2026",
+"now":"late Mar 2026",
+"seen":"2026-12-09",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -23912,6 +23965,16 @@
 "title":"MC1325414: Microsoft Entra ID SSPR will require registered authentication methods starting November 9, 2026",
 "source":"MC - Merill",
 "link":"https://mc.merill.net/message/MC1325414"
+},
+{
+"day":"2026-12-09",
+"cid":"c-item-mc1574655",
+"type":"moved",
+"name":"Microsoft Purview | Data Lifecycle Management - Support version trimming for retained data in OneDrive and SharePoint",
+"src":"MC1574655",
+"was":"early Jan 2026",
+"now":"early Jan 2027",
+"text":"We will begin rolling out early January 2027 and expect to complete by mid-February 2027."
 }
 ],
 "archive":{

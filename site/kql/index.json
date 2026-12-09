@@ -60,6 +60,49 @@
   "incident": "auto-clickfix-campaign-targets-crypto-users-w-2026-12-08"
  },
  {
+  "file": "articles/2026-12-09-detection-3-cve-2026-142748-nemesiis-anomalous-http.kql",
+  "title": "Detection 3: CVE-2026-142748 NemesIIS - Anomalous HTTP POST to ASP.NET Compilation Endpoints from External IPs",
+  "date": "2026-12-09",
+  "product": "Sentinel",
+  "tables": [
+   "W3CIISLog"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Wednesday, December 9, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-09-detection-engineering-brief-wednesday-december-9-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-09-detection-engineering-brief-wednesday-december-9-2026/"
+ },
+ {
+  "file": "articles/2026-12-09-detection-2-cve-2026-142748-nemesiis-suspicious-file.kql",
+  "title": "Detection 2: CVE-2026-142748 NemesIIS - Suspicious File Write by IIS AppPool Identity Following w3wp Execution",
+  "date": "2026-12-09",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Wednesday, December 9, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-09-detection-engineering-brief-wednesday-december-9-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-09-detection-engineering-brief-wednesday-december-9-2026/"
+ },
+ {
+  "file": "articles/2026-12-09-detection-1-cve-2026-142748-nemesiis-iis-worker.kql",
+  "title": "Detection 1: CVE-2026-142748 NemesIIS - IIS Worker Process Spawning Suspicious Child Process",
+  "date": "2026-12-09",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Wednesday, December 9, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-09-detection-engineering-brief-wednesday-december-9-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-09-detection-engineering-brief-wednesday-december-9-2026/"
+ },
+ {
   "file": "2026-12-09-teams-voicephishingdetection-setting-changes-and-who-made-them.kql",
   "title": "Who changed the Teams VoicePhishingDetection setting, and when, separating Microsoft's own 9-13 November reset from admin changes",
   "date": "2026-12-09",
@@ -463,6 +506,20 @@
   "kind": "article",
   "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
   "link": "https://devsecopsdadattack.com/2026-12-07-detection-engineering-brief-monday-december-7-2026/"
+ },
+ {
+  "file": "articles/2026-12-07-bonus-round-one-query-to-keep.kql",
+  "title": "🥊 Bonus Round: One Query to Keep",
+  "date": "2026-12-07",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "From the article: KQL Detection of the Week: The Last Ledger",
+  "source": "https://devsecopsdadattack.com/2026-12-07-KQL-Detection-of-the-Week-The-Last-Ledger/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-07-KQL-Detection-of-the-Week-The-Last-Ledger/"
  },
  {
   "file": "2026-12-07-grants-of-threathunting-readwrite-all-to-any-service.kql",

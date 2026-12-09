@@ -1,0 +1,20 @@
+// title: 🥊 Bonus Round: One Query to Keep
+// date: 2026-12-07
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents
+// purpose: From the article: KQL Detection of the Week: The Last Ledger
+// source: https://devsecopsdadattack.com/2026-12-07-KQL-Detection-of-the-Week-The-Last-Ledger/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// How populated is every column in this table, in this workspace?
+// Swap the table name; sort ascending to see what your detections can't rely on.
+DeviceNetworkEvents
+| where Timestamp > ago(1d)
+| take 10000
+| project Row = pack_all(false)   // false = keep null/empty columns; the count depends on them
+| mv-expand kind=array Field = Row
+| extend Column = tostring(Field[0]), Value = tostring(Field[1])
+| summarize Rows = count(), Populated = countif(isnotempty(Value) and Value !in ("{}", "[]")) by Column
+| extend PctPopulated = round(100.0 * Populated / Rows, 1)
+| order by PctPopulated asc
