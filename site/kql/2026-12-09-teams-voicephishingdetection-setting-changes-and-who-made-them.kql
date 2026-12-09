@@ -1,0 +1,12 @@
+// Microsoft SOC Brief 9 Dec 2026 - who changed the Teams VoicePhishingDetection setting
+// MC1584670 (8 Dec 2026): AI voice-phishing warnings for inbound one-to-one external VoIP calls, off by default.
+// Microsoft: audit records of 9-13 Nov 2026 may show BannerAndAudio -> None with no admin action (Microsoft-made).
+// Table and columns: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table
+// Not run against a tenant in this pass.
+CloudAppEvents
+| where Timestamp > ago(60d)
+| where Application == "Microsoft Teams"
+| where RawEventData has "VoicePhishingDetection"
+| extend MicrosoftResetWindow = Timestamp between (datetime(2026-11-09) .. datetime(2026-11-14))
+| project Timestamp, ActionType, AccountDisplayName, AccountObjectId, IsAdminOperation, IPAddress, MicrosoftResetWindow, RawEventData
+| order by Timestamp desc

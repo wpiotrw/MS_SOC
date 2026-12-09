@@ -1,0 +1,9 @@
+// Microsoft SOC Brief 9 Dec 2026 - Windows Server devices exposed to the SMI-S client CVEs the December hotpatch does not fix
+// MC1584388 (8 Dec 2026): hotpatch KB5134633 lacks the fixes; devices with Windows Standards-Based Storage Management
+// enabled need the standard update KB5134635 and a restart.
+// Table and columns: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwarevulnerabilities-table
+// Not run against a tenant in this pass.
+DeviceTvmSoftwareVulnerabilities
+| where CveId in ("CVE-2026-81965", "CVE-2026-81966", "CVE-2026-81967", "CVE-2026-81968")
+| summarize Cves = make_set(CveId), Updates = make_set(RecommendedSecurityUpdate) by DeviceId, DeviceName, OSPlatform, OSVersion
+| order by DeviceName asc

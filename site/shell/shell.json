@@ -1,9 +1,9 @@
 {
- "sha256": "5e532ff462bb20c8395c03db25d7acddd79ee2abb85b1aa57803492b8548873e",
+ "sha256": "fcf189122ee8a55f14a4e45b71cf09ddac8e09f925cf2395edbbeef24b102098",
  "bytes": 695788,
- "capturedOn": "2026-12-08",
- "capturedAt": "2026-12-08T06:42",
- "source": "today_artifact.html",
+ "capturedOn": "2026-12-09",
+ "capturedAt": "2026-12-09T06:38",
+ "source": "artifact-7b466fb8-1796798312-ed09.html",
  "styles": 1,
  "behaviourScripts": 16,
  "shellScripts": 3,

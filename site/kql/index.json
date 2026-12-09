@@ -41211,5 +41211,41 @@
   "author": "KQL Query (Bert-Jan Pals)",
   "link": "https://kqlquery.com/posts/clickfix-gift-that-keeps-on-giving/",
   "incident": "auto-clickfix-the-gift-that-keeps-on-giving-2026-06-30"
+ },
+ {
+  "file": "2026-12-09-teams-voicephishingdetection-setting-changes-and-who-made-them.kql",
+  "title": "Who changed the Teams VoicePhishingDetection setting, and when, separating Microsoft's own 9-13 November reset from admin changes",
+  "date": "2026-12-09",
+  "product": "Teams",
+  "tables": [
+   "CloudAppEvents"
+  ],
+  "purpose": "CloudAppEvents rows from Microsoft Teams in the last 60 days whose raw event names VoicePhishingDetection, with the actor and a flag for the 9-13 November window Microsoft describes. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-09-hotpatch-server-2025-exposed-to-smi-s-cves-81965-81968.kql",
+  "title": "Windows Server devices still exposed to CVE-2026-81965 to -81968 (SMI-S client), which the December hotpatch does not fix",
+  "date": "2026-12-09",
+  "product": "Windows",
+  "tables": [
+   "DeviceTvmSoftwareVulnerabilities"
+  ],
+  "purpose": "DeviceTvmSoftwareVulnerabilities rows for the four SMI-S CVE identifiers named in MC1584388, one row per device with the recommended update. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwarevulnerabilities-table",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-09-sharepoint-site-archive-and-reactivate-operations-by-admin.kql",
+  "title": "SharePoint site archive and reactivation operations by admin, now that archiving a channel site also archives the Teams channel",
+  "date": "2026-12-09",
+  "product": "SharePoint",
+  "tables": [
+   "CloudAppEvents"
+  ],
+  "purpose": "CloudAppEvents rows from SharePoint Online in the last 30 days whose action type mentions archiving, with the actor and the object. Action type names are matched by substring because Microsoft does not list them in the MC post. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table",
+  "kind": "brief"
  }
 ]
