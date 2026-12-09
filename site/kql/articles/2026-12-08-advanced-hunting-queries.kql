@@ -1,0 +1,18 @@
+// title: Advanced hunting queries
+// date: 2026-12-08
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: From the article: ClickFix campaign targets crypto users with AI coding agent
+// source: https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+// kind: article
+// author: Sagar Patil · Microsoft Security Blog
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("powershell.exe", "pwsh.exe")
+| where ProcessCommandLine contains "wln.ink/i"
+    or (ProcessCommandLine contains "i.ps1"
+        and ProcessCommandLine contains "Unblock-File")
+| project Timestamp, DeviceName, AccountName,
+    ProcessCommandLine, InitiatingProcessFileName,
+    InitiatingProcessCommandLine

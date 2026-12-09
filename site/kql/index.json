@@ -28,6 +28,51 @@
   "incident": "auto-new-microsoft-exchange-zero-day-cve-2026-2026-12-07"
  },
  {
+  "file": "articles/2026-12-08-opencode-execution-from-the-campaign-directory.kql",
+  "title": "OpenCode execution from the campaign directory",
+  "date": "2026-12-08",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: ClickFix campaign targets crypto users with AI coding agent",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+  "kind": "article",
+  "author": "Sagar Patil · Microsoft Security Blog",
+  "link": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+  "incident": "auto-clickfix-campaign-targets-crypto-users-w-2026-12-08"
+ },
+ {
+  "file": "articles/2026-12-08-maintenance-task-and-ai-task-runner-execution.kql",
+  "title": "Maintenance task and AI-task-runner execution",
+  "date": "2026-12-08",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: ClickFix campaign targets crypto users with AI coding agent",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+  "kind": "article",
+  "author": "Sagar Patil · Microsoft Security Blog",
+  "link": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+  "incident": "auto-clickfix-campaign-targets-crypto-users-w-2026-12-08"
+ },
+ {
+  "file": "articles/2026-12-08-local-staging-and-prompt-configuration-artifacts.kql",
+  "title": "Local staging and prompt/configuration artifacts",
+  "date": "2026-12-08",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents"
+  ],
+  "purpose": "From the article: ClickFix campaign targets crypto users with AI coding agent",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+  "kind": "article",
+  "author": "Sagar Patil · Microsoft Security Blog",
+  "link": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+  "incident": "auto-clickfix-campaign-targets-crypto-users-w-2026-12-08"
+ },
+ {
   "file": "articles/2026-12-08-detection-2-corporate-inbox-receiving-mail-re-sent.kql",
   "title": "Detection 2: Corporate Inbox Receiving Mail Re-Sent from Personal Email Domains via Forwarding Rules",
   "date": "2026-12-08",
@@ -55,6 +100,36 @@
   "kind": "article",
   "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
   "link": "https://devsecopsdadattack.com/2026-12-08-detection-engineering-brief-tuesday-december-8-2026/"
+ },
+ {
+  "file": "articles/2026-12-08-connections-to-campaign-infrastructure.kql",
+  "title": "Connections to campaign infrastructure",
+  "date": "2026-12-08",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "From the article: ClickFix campaign targets crypto users with AI coding agent",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+  "kind": "article",
+  "author": "Sagar Patil · Microsoft Security Blog",
+  "link": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+  "incident": "auto-clickfix-campaign-targets-crypto-users-w-2026-12-08"
+ },
+ {
+  "file": "articles/2026-12-08-advanced-hunting-queries.kql",
+  "title": "Advanced hunting queries",
+  "date": "2026-12-08",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: ClickFix campaign targets crypto users with AI coding agent",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+  "kind": "article",
+  "author": "Sagar Patil · Microsoft Security Blog",
+  "link": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+  "incident": "auto-clickfix-campaign-targets-crypto-users-w-2026-12-08"
  },
  {
   "file": "2026-12-08-new-external-recipient-domains-per-sender-last-7-days.kql",
@@ -8682,7 +8757,8 @@
   "source": "https://devsecopsdadattack.com/2026-11-02-KQL-Detection-of-the-Week-Your-Detection-Is-Looking-For-a-Process-That-Never-Existed/",
   "kind": "article",
   "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
-  "link": "https://devsecopsdadattack.com/2026-11-02-KQL-Detection-of-the-Week-Your-Detection-Is-Looking-For-a-Process-That-Never-Existed/"
+  "link": "https://devsecopsdadattack.com/2026-11-02-KQL-Detection-of-the-Week-Your-Detection-Is-Looking-For-a-Process-That-Never-Existed/",
+  "incident": "auto-clickfix-campaign-targets-crypto-users-w-2026-12-08"
  },
  {
   "file": "articles/2026-11-02-act-i-clickfix-never-has-a-browser-parent-3.kql",
@@ -8697,7 +8773,8 @@
   "source": "https://devsecopsdadattack.com/2026-11-02-KQL-Detection-of-the-Week-Your-Detection-Is-Looking-For-a-Process-That-Never-Existed/",
   "kind": "article",
   "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
-  "link": "https://devsecopsdadattack.com/2026-11-02-KQL-Detection-of-the-Week-Your-Detection-Is-Looking-For-a-Process-That-Never-Existed/"
+  "link": "https://devsecopsdadattack.com/2026-11-02-KQL-Detection-of-the-Week-Your-Detection-Is-Looking-For-a-Process-That-Never-Existed/",
+  "incident": "auto-clickfix-campaign-targets-crypto-users-w-2026-12-08"
  },
  {
   "file": "articles/2026-11-02-act-i-clickfix-never-has-a-browser-parent-2.kql",
@@ -8709,7 +8786,8 @@
   "source": "https://devsecopsdadattack.com/2026-11-02-KQL-Detection-of-the-Week-Your-Detection-Is-Looking-For-a-Process-That-Never-Existed/",
   "kind": "article",
   "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
-  "link": "https://devsecopsdadattack.com/2026-11-02-KQL-Detection-of-the-Week-Your-Detection-Is-Looking-For-a-Process-That-Never-Existed/"
+  "link": "https://devsecopsdadattack.com/2026-11-02-KQL-Detection-of-the-Week-Your-Detection-Is-Looking-For-a-Process-That-Never-Existed/",
+  "incident": "auto-clickfix-campaign-targets-crypto-users-w-2026-12-08"
  },
  {
   "file": "articles/2026-11-02-3-the-punchline-of-every-litellm-install-you.kql",
@@ -9019,7 +9097,8 @@
   "source": "https://devsecopsdadattack.com/2026-10-30-detection-engineering-brief-friday-october-30-2026/",
   "kind": "article",
   "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
-  "link": "https://devsecopsdadattack.com/2026-10-30-detection-engineering-brief-friday-october-30-2026/"
+  "link": "https://devsecopsdadattack.com/2026-10-30-detection-engineering-brief-friday-october-30-2026/",
+  "incident": "auto-clickfix-campaign-targets-crypto-users-w-2026-12-08"
  },
  {
   "file": "articles/2026-10-30-bun-or-java-execution-from-kb-prefixed-staging.kql",

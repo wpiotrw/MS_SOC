@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-08T21:44:36Z",
- "day": "2026-12-08",
+ "generated": "2026-12-09T03:50:32Z",
+ "day": "2026-12-09",
  "spec": "5gf",
- "source": "site/data/campaigns.json (2026-12-08)",
+ "source": "site/data/campaigns.json (2026-12-09)",
  "count": 43,
  "byMc": {
   "MC1221452": {
@@ -1261,7 +1261,13 @@
     "2027-03-15"
    ],
    "others": [],
-   "moved": [],
+   "moved": [
+    {
+     "was": "mid Nov 2026",
+     "now": "2027-03-15",
+     "text": "March 2027 (previously early November through mid-November 2026)."
+    }
+   ],
    "newer": [
     {
      "id": "MC1400824",
@@ -1276,7 +1282,7 @@
      "name": "SSPR requires registered authentication methods"
     }
    ],
-   "verdict": "newer"
+   "verdict": "moved"
   },
   "MC1400824": {
    "says": [],
@@ -1284,10 +1290,10 @@
     {
      "date": "2027-03-15",
      "src": "MC1325414",
-     "text": "Enforcement March 2027, no day stated by Microsoft (previously November 2026, act by 9 November 2026)",
+     "text": "March 2027 (previously early November through mid-November 2026).",
      "post": "2026-05-28",
      "later": false,
-     "link": "https://deltapulse.app/item/MC1325414"
+     "link": "https://mc.merill.net/message/MC1325414"
     }
    ],
    "moved": [],
