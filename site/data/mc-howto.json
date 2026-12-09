@@ -1528,6 +1528,84 @@
      "says": "Preview; needs a Defender for Cloud Apps connector, custom template and advanced rules only, no policy tips, overrides or simulation mode, the app locations cannot be combined with Exchange, SharePoint, OneDrive or Devices, and encrypted and PDF files are not classified."
     }
    ]
+  },
+  {
+   "key": "sspr-registered-methods-only",
+   "ids": [
+    "MC1325414",
+    "MC1519855"
+   ],
+   "campaign": "c-item-mc1519855",
+   "title": "SSPR accepts only registered authentication methods (directory contact data stops working)",
+   "scriptable": true,
+   "checked": "2026-12-09",
+   "sdk": "Microsoft Graph PowerShell SDK (Microsoft.Graph.Reports, .Users, .Identity.SignIns)",
+   "dates": "MC1325414, updated 08/12/2026: enforcement moves from early-mid November 2026 to March 2027 (Worldwide, GCC, GCC High). The Microsoft Learn page on prepopulating SSPR contact data says February 2027 - prepare for the earlier date.",
+   "blocks": [
+    {
+     "t": "Find SSPR-enabled users with no registered SSPR method",
+     "kind": "read",
+     "scopes": "AuditLog.Read.All",
+     "code": "# Read only. Users enabled for SSPR who have not registered any method SSPR accepts - after enforcement they cannot reset their password.\n# userRegistrationDetails does not list disabled users.\nConnect-MgGraph -Scopes 'AuditLog.Read.All' -NoWelcome\n$details = Get-MgReportAuthenticationMethodUserRegistrationDetail -All -Filter 'isSsprEnabled eq true'\n$atRisk = $details | Where-Object { -not $_.IsSsprRegistered }\n$atRisk | Select-Object UserPrincipalName, UserDisplayName, IsAdmin, UserType, @{ n = 'MethodsRegistered'; e = { $_.MethodsRegistered -join ';' } } |\n    Export-Csv -Path .\\sspr-not-registered.csv -NoTypeInformation -Encoding UTF8\n\"{0} of {1} SSPR-enabled users have not registered for SSPR ({2} admins)\" -f @($atRisk).Count, @($details).Count, @($atRisk | Where-Object IsAdmin).Count",
+     "src": [
+      "https://learn.microsoft.com/graph/api/authenticationmethodsroot-list-userregistrationdetails?view=graph-rest-1.0"
+     ]
+    },
+    {
+     "t": "Which of them rely on directory contact data only",
+     "kind": "read",
+     "scopes": "User.Read.All",
+     "code": "# Read only. Of the users above, who has only directory contact data (mobilePhone, businessPhones, otherMails) today -\n# the data SSPR stops accepting unless it is registered as an authentication method.\nConnect-MgGraph -Scopes 'User.Read.All' -NoWelcome\n$rows = Import-Csv -Path .\\sspr-not-registered.csv\nforeach ($r in $rows) {\n    $u = Get-MgUser -UserId $r.UserPrincipalName -Property UserPrincipalName, MobilePhone, BusinessPhones, OtherMails\n    [pscustomobject]@{\n        UserPrincipalName = $u.UserPrincipalName\n        MobilePhone       = $u.MobilePhone\n        BusinessPhones    = ($u.BusinessPhones -join ';')\n        OtherMails        = ($u.OtherMails -join ';')\n        HasDirectoryData  = [bool]($u.MobilePhone -or $u.BusinessPhones -or $u.OtherMails)\n    }\n} | Export-Csv -Path .\\sspr-directory-contact-only.csv -NoTypeInformation -Encoding UTF8",
+     "src": [
+      "https://learn.microsoft.com/entra/identity/authentication/howto-sspr-authenticationdata"
+     ]
+    },
+    {
+     "t": "Register a verified directory mobile number as a phone method",
+     "kind": "write",
+     "scopes": "UserAuthMethod-Phone.ReadWrite.All",
+     "warn": "Creates a mobile phone method for each user in the file; a user who already has a mobile phone method makes the call fail. Run with -WhatIf first, confirm each number with the user, then remove -WhatIf. Needs the Authentication Administrator or Privileged Authentication Administrator role.",
+     "code": "# WRITE. Registers a user's directory mobile number as an authentication phone method (mobile) so SSPR keeps accepting it.\n# Check every number with the user first: a number nobody verified becomes a reset factor.\nConnect-MgGraph -Scopes 'UserAuthMethod-Phone.ReadWrite.All' -NoWelcome\n$rows = Import-Csv -Path .\\sspr-directory-contact-only.csv | Where-Object { $_.MobilePhone }\nforeach ($r in $rows) {\n    # Phone numbers use the format '+<country code> <number>', e.g. '+48 600000000'.\n    New-MgUserAuthenticationPhoneMethod -UserId $r.UserPrincipalName -PhoneNumber $r.MobilePhone -PhoneType 'mobile' -WhatIf\n}",
+     "src": [
+      "https://learn.microsoft.com/graph/api/authentication-post-phonemethods?view=graph-rest-1.0",
+      "https://learn.microsoft.com/entra/identity/authentication/howto-sspr-authenticationdata"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "t": "Message Center MC1325414",
+     "u": "https://deltapulse.app/item/MC1325414",
+     "says": "From March 2027 SSPR verifies identity only with explicitly registered authentication methods; mobilePhone, businessPhone and otherMails stop working unless registered. Review User registration details and get every user, admins included, to register."
+    },
+    {
+     "t": "Microsoft Graph: List userRegistrationDetails",
+     "u": "https://learn.microsoft.com/graph/api/authenticationmethodsroot-list-userregistrationdetails?view=graph-rest-1.0",
+     "says": "GET /reports/authenticationMethods/userRegistrationDetails with $filter on isSsprEnabled and isSsprRegistered; least privileged permission AuditLog.Read.All; disabled users are not listed."
+    },
+    {
+     "t": "Microsoft Learn: Prepopulate user authentication contact information for SSPR",
+     "u": "https://learn.microsoft.com/entra/identity/authentication/howto-sspr-authenticationdata",
+     "says": "Says that from February 2027 SSPR accepts only explicitly registered methods, and shows how mobilePhone, businessPhones and otherMails are read and set with Get-MgUser and Update-MgUser."
+    }
+   ]
+  },
+  {
+   "key": "copilot-researcher-report-viewer",
+   "ids": [
+    "MC1584662"
+   ],
+   "title": "Microsoft 365 Copilot Researcher: report viewer and 'Convert to' options retire",
+   "scriptable": false,
+   "checked": "2026-12-09",
+   "why": "The post changes how users read and export Researcher reports in the Copilot client; Microsoft says no admin configuration changes are needed and no new admin settings are introduced, so there is nothing to script.",
+   "sources": [
+    {
+     "t": "Message Center MC1584662",
+     "u": "https://deltapulse.app/item/MC1584662",
+     "says": "From mid-December 2026 Researcher reports open in the Copilot conversation and export through More options > Export to; the separate viewer and 'Convert to' are retired, with no admin action or setting."
+    }
+   ]
   }
  ]
 }
