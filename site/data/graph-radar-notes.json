@@ -1200,6 +1200,105 @@
     "Not documented in the Graph reference (beta); the feature itself retired on 28 February 2026 (MC1219798).",
     "Do not try to set it - no source shows a PATCH that changes it."
    ]
+  },
+  "x509CertificateAuthenticationMethodConfiguration|crlValidationConfiguration": {
+   "title": "CRL validation of certificate-based authentication",
+   "what": "The 'Require CRL validation (recommended)' setting of certificate-based authentication in the authentication methods policy. When state is enabled, CBA fails if the CA that issued the user's certificate has no CRL distribution point configured; CAs whose subject key identifiers are listed in exemptedCertificateAuthoritiesSubjectKeyIdentifiers are exempt. Microsoft documents it in Graph v1.0; our tenant returns state disabled with an empty exemption list.",
+   "uses": [
+    "Read the setting and switch state to enabled once every trusted CA in the trust store has a reachable CRL distribution point - an unchecked CA lets revoked certificates sign in",
+    "Keep exemptions temporary: list each exempted SKI with the CA it belongs to and a date to fix its CRL",
+    "Before enabling, run Test-MsIdCBATrustStoreConfiguration (MSIdentityTools) to find CAs without a working CRL so sign-ins do not start failing",
+    "Change it with PATCH .../authenticationMethodConfigurations/x509Certificate (Policy.ReadWrite.AuthenticationMethod, role Authentication Policy Administrator)"
+   ],
+   "basis": "microsoft",
+   "checked": "2026-12-09",
+   "by": "morning routine",
+   "articles": [
+    {
+     "title": "x509CertificateCrlValidationConfiguration resource type (v1.0)",
+     "url": "https://learn.microsoft.com/graph/api/resources/x509certificatecrlvalidationconfiguration?view=graph-rest-1.0",
+     "by": "Microsoft Learn",
+     "date": "",
+     "rel": "names-it",
+     "key": "res",
+     "kind": "graph-reference",
+     "says": "This v1.0 resource decides whether certificate-based authentication fails when the issuing CA has no valid CRL distribution point. state can be disabled, enabled or unknownFutureValue, and exemptedCertificateAuthoritiesSubjectKeyIdentifiers lists the subject key identifiers (in hex) of CAs that are exempt from the check."
+    },
+    {
+     "title": "Update x509CertificateAuthenticationMethodConfiguration (v1.0)",
+     "url": "https://learn.microsoft.com/graph/api/x509certificateauthenticationmethodconfiguration-update?view=graph-rest-1.0",
+     "by": "Microsoft Learn",
+     "date": "",
+     "rel": "doc",
+     "key": "upd",
+     "kind": "graph-reference",
+     "says": "PATCH /policies/authenticationMethodsPolicy/authenticationMethodConfigurations/x509Certificate takes crlValidationConfiguration in the body; the body must carry @odata.type #microsoft.graph.x509CertificateAuthenticationMethodConfiguration. Least privileged permission Policy.ReadWrite.AuthenticationMethod, least privileged role Authentication Policy Administrator; success is 204 No Content."
+    },
+    {
+     "title": "Microsoft Entra certificate-based authentication Certificate Revocation List (CRL)",
+     "url": "https://learn.microsoft.com/entra/identity/authentication/concept-certificate-based-authentication-certificate-revocation-list",
+     "by": "Microsoft Learn",
+     "date": "",
+     "rel": "feature",
+     "key": "crl",
+     "kind": "microsoft-article",
+     "says": "By default a CA can be uploaded without a CRL and CBA does not fail; selecting 'Require CRL validation (recommended)' makes CBA fail for certificates from a CA without a CRL, and an Authentication Policy Administrator can exempt CAs with 'Add Exemption' while their CRL is fixed. Entra downloads CRLs over HTTP/HTTPS (max 20 MB, 10 seconds) and fails CBA when it cannot."
+    }
+   ],
+   "values": [
+    {
+     "name": "state",
+     "type": "x509CertificateCRLValidationConfigurationState",
+     "accepted": "disabled, enabled, unknownFutureValue",
+     "what": "enabled = a valid CRL distribution point is required from the issuing CA for CBA to succeed. Our tenant returns disabled.",
+     "src": "res crl"
+    },
+    {
+     "name": "exemptedCertificateAuthoritiesSubjectKeyIdentifiers",
+     "type": "String collection",
+     "accepted": "subject key identifiers of CAs as hexadecimal strings; empty array",
+     "what": "CAs exempt from the CRL check (the portal's 'Add Exemption' list). Our tenant returns an empty array.",
+     "src": "res crl"
+    }
+   ],
+   "examples": [
+    {
+     "title": "Read the setting",
+     "what": "Returns the X.509 certificate method configuration, including crlValidationConfiguration.",
+     "method": "GET",
+     "uri": "https://graph.microsoft.com/v1.0/policies/authenticationMethodsPolicy/authenticationMethodConfigurations/x509Certificate",
+     "scopes": [
+      "Policy.Read.AuthenticationMethod"
+     ],
+     "tested": "Our radar reads this endpoint daily (state disabled, empty exemptions).",
+     "src": "res"
+    },
+    {
+     "title": "Require CRL validation, exempt one CA",
+     "what": "Turns CRL validation on and exempts one CA by its subject key identifier.",
+     "method": "PATCH",
+     "uri": "https://graph.microsoft.com/v1.0/policies/authenticationMethodsPolicy/authenticationMethodConfigurations/x509Certificate",
+     "scopes": [
+      "Policy.ReadWrite.AuthenticationMethod"
+     ],
+     "body": {
+      "@odata.type": "#microsoft.graph.x509CertificateAuthenticationMethodConfiguration",
+      "crlValidationConfiguration": {
+       "state": "enabled",
+       "exemptedCertificateAuthoritiesSubjectKeyIdentifiers": [
+        "<SKI of the CA in hex>"
+       ]
+      }
+     },
+     "tested": "Shape taken from Microsoft's update example (which sends the whole configuration with state disabled); this partial body was not run by us or by the source.",
+     "src": "upd"
+    }
+   ],
+   "caveats": [
+    "Turning it on makes CBA fail for every CA in the trust store without a CRL distribution point - check the trust store first.",
+    "Entra must download the CRL within 10 seconds and below 20 MB (45 MB in US Government); otherwise CBA with that CA's certificates fails.",
+    "The authentication methods policy is cached: a change can take up to an hour to apply."
+   ]
   }
  }
 }
