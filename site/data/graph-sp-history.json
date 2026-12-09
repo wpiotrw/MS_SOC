@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-09T03:45Z",
+ "updated": "2026-12-09T20:49Z",
  "baseline": "2026-10-10T08:35Z",
- "lastRead": "2026-12-09T03:45Z",
+ "lastRead": "2026-12-09T20:49Z",
  "rolesNote": null,
  "keepDays": 90,
  "counts": {
@@ -12,6 +12,17 @@
   "roles": 150
  },
  "events": [
+  {
+   "seen": "2026-12-09T20:49Z",
+   "day": "2026-12-09",
+   "surface": "role",
+   "name": "Tenant Governance Administrator",
+   "change": "actions-removed",
+   "type": "",
+   "before": "microsoft.directory/crossTenantAccessPolicy/basic/update, microsoft.directory/crossTenantAccessPolicy/partners/create, microsoft.directory/crossTenantAccessPolicy/partners/delete",
+   "after": null,
+   "text": ""
+  },
   {
    "seen": "2026-12-08T04:22Z",
    "day": "2026-12-08",

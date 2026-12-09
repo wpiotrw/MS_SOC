@@ -1,7 +1,7 @@
 {
  "read": "2026-12-09",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 681,
+ "count": 680,
  "note": null,
  "messages": [
   {
@@ -583,34 +583,6 @@
    "rm": []
   },
   {
-   "id": "MC1193628",
-   "title": "The December 2025 Windows security update is now available",
-   "services": [
-    "Windows"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": true,
-   "actionBy": null,
-   "start": "2025-12-09",
-   "end": "2026-12-09",
-   "modified": "2025-12-09",
-   "tags": [
-    "Admin impact"
-   ],
-   "summary": "The December 2025 security update is now available for all supported versions of Windows. We recommend that you install these updates promptly. For more information about the contents of this update, see the release notes, which are easily accessible from the Windows 11 update history page. To learn more about the different types of monthly quality updates, see Windows monthly updates explained . …",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "The December 2025 security update is now available for all supported versions of Windows.",
-    "Highlights for the Windows 11, version 25H2 update: This security update includes improvements that were a part of update KB5070311 (released December 1, 2025).",
-    "IMPORTANT Because of minimal operations during the Western holidays and the upcoming new year, there will be no December 2025 non-security preview update in the second part of the month.",
-    "Normal monthly servicing for both security and non-security preview updates will resume in January 2026."
-   ],
-   "bodyHash": "0c5fd18448f1c763",
-   "rm": []
-  },
-  {
    "id": "MC1193692",
    "title": "(Updated) Microsoft 365: Enrich profile cards with custom properties from third-party systems",
    "services": [
@@ -743,32 +715,6 @@
     "Additional information: Read the monthly recap at Windows news you can use: December 2025 ."
    ],
    "bodyHash": "5c9ae44ded9605e9",
-   "rm": []
-  },
-  {
-   "id": "MC1215070",
-   "title": "Microsoft 365 admin center multifactor authentication enforcement",
-   "services": [
-    "Microsoft 365 suite"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": true,
-   "actionBy": null,
-   "start": "2026-01-08",
-   "end": "2026-12-09",
-   "modified": "2026-01-08",
-   "tags": [
-    "Admin impact",
-    "User impact"
-   ],
-   "summary": "If you have already set up multi-factor authentication, thank you. No further action is needed at this time. If you have not, please read on. As part of our ongoing commitment to advancing cybersecurity across our company and products, last year, starting February 2025, Microsoft began requiring all users to use multi-factor authentication (MFA) when signing into the Microsoft 365 admin center . S…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "As part of our ongoing commitment to advancing cybersecurity across our company and products, last year, starting February 2025, Microsoft began requiring all users to use multi-factor authentication (MFA) when signing into the Microsoft 365 admin center ."
-   ],
-   "bodyHash": "9cce22bee0ce5306",
    "rm": []
   },
   {
@@ -12407,7 +12353,7 @@
   },
   {
    "id": "MC1511052",
-   "title": "Upcoming changes to Agents in SharePoint and OneDrive",
+   "title": "(Updated) Upcoming changes to Agents in SharePoint and OneDrive",
    "services": [
     "SharePoint Online"
    ],
@@ -12417,22 +12363,24 @@
    "actionBy": null,
    "start": "2026-10-16",
    "end": "2027-04-30",
-   "modified": "2026-10-16",
+   "modified": "2026-12-09",
    "tags": [
     "Admin impact",
-    "Feature update"
+    "Feature update",
+    "Updated message"
    ],
-   "summary": "[What and Why:] We are upgrading the agent experience in SharePoint and OneDrive to better align with the Microsoft Copilot extensibility ecosystem, specifically to ensure that these agents are part of Copilot app home experiences (MC1479277) and the Microsoft plugin registry (MC1484008), the shared catalog for discovering, publishing, and governing organization-approved and custom-built plugins a…",
+   "summary": "Updated December 9, 2026: We have updated the content. Thank you for your patience. [What and Why:] We are upgrading the agent experience in SharePoint and OneDrive to better align with the Microsoft Copilot extensibility ecosystem, specifically to ensure that these agents are part of Copilot app home experiences (MC1479277) and the Microsoft plugin registry (MC1484008), the shared catalog for dis…",
    "when": null,
    "prepare": null,
    "dates": [
+    "Updated December 9, 2026: We have updated the content.",
     "Agents using .agent file format will continue to work across SharePoint, Teams, and Copilot app until the end of March 2027.",
     "General Availability (Worldwide and Government clouds): This change consists of two rollouts: Agent creation and upgrade: Rollout begins mid-November and is expected to complete by early December 2026.",
     "Agents in SharePoint and OneDrive using .agent file format stop working in SharePoint, Teams and Copilot app: Rollout begins early April and is expected to complete mid-April 2027.",
     "After March 2027, agents using .agent file format will stop working in SharePoint, Teams and Copilot app; including Agent Link web part, immersive experience, chat pane in SharePoint.",
-    "Identify the teams that own or manage agents, share the March 2027 deadline, and ensure that site and agent owners understand the upgrade paths."
+    "Agents that don't appear there are not deleted and continue to work until the end of March 2027."
    ],
-   "bodyHash": "19ee13d2cb95b7ff",
+   "bodyHash": "8699f0c49aaafe04",
    "rm": []
   },
   {
@@ -14523,22 +14471,22 @@
    "major": false,
    "actionBy": null,
    "start": "2026-10-30",
-   "end": "2027-02-22",
-   "modified": "2026-12-08",
+   "end": "2027-03-01",
+   "modified": "2026-12-09",
    "tags": [
     "Admin impact",
     "Feature update",
     "Updated message"
    ],
-   "summary": "Updated November 19, 2026: We have updated the content. Thank you for your patience. [What and Why:] Microsoft Teams is updating how administrators and meeting organizers configure AI for Teams meetings. The existing Copilot meeting policy is being replaced by two more specific policies: MeetingAI - controls whether Copilot, Facilitator, Intelligent Recap, and other AI features are available in me…",
+   "summary": "Updated December 9, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] Microsoft Teams is updating how administrators and meeting organizers configure AI for Teams meetings. The existing Copilot meeting policy is being replaced by two more specific policies: MeetingAI - controls whether Copilot, Facilitator, Intelligent Recap, and other AI features are available in me…",
    "when": null,
    "prepare": null,
    "dates": [
-    "Updated November 19, 2026: We have updated the content.",
-    "Public Preview (Worldwide): We will begin rolling out in early December 2026 (previously mid-November) and expect to complete by mid-December 2026 (previously early December).",
-    "General Availability (Worldwide): We will begin rolling out in early January 2027 (previously late November 2026) and expect to complete by mid-January 2027 (previously early December 2026)."
+    "Updated December 9, 2026: We have updated the timeline.",
+    "Public Preview (Worldwide): We will begin rolling out in mid-January 2027 (previously early December 2026) and expect to complete by end of January 2027 (previously mid-December 2026).",
+    "General Availability (Worldwide): We will begin rolling out in mid-January 2027 (previously early January) and expect to complete by end of January 2027 (previously mid-January)."
    ],
-   "bodyHash": "31c382166aad3031",
+   "bodyHash": "cfa1d49b7c68a766",
    "rm": [
     "577399"
    ]
@@ -17884,7 +17832,7 @@
    "actionBy": null,
    "start": "2026-12-01",
    "end": "2027-05-17",
-   "modified": "2026-12-01",
+   "modified": "2026-12-09",
    "tags": [
     "Admin impact",
     "New feature"
@@ -17893,10 +17841,10 @@
    "when": null,
    "prepare": null,
    "dates": [
-    "Public Preview: We will begin rolling out early January 2026 and expect to complete by mid-February 2027.",
+    "Public Preview: We will begin rolling out early January 2027 and expect to complete by mid-February 2027.",
     "General Availability (Global): We will begin rolling out mid-February 2027 and expect to complete by mid-March 2027."
    ],
-   "bodyHash": "9a486ae5559ff7f4",
+   "bodyHash": "964d17027e6ac5b5",
    "rm": [
     "575284"
    ]
@@ -18775,32 +18723,6 @@
    "rm": []
   },
   {
-   "id": "MC1582995",
-   "title": "Dynamics 365 Customer Insights - Journeys – Unable to apply security update",
-   "services": [
-    "Dynamics 365 Apps"
-   ],
-   "category": "preventOrFixIssue",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-12-07",
-   "end": "2027-01-07",
-   "modified": "2026-12-07",
-   "tags": [
-    "Admin impact"
-   ],
-   "summary": "Our monitoring detected that an important security update could not be applied to your environment(s) because they are either not running the latest Customer Insights - Journeys release or are in administration mode. What action do I need to take? Please update to the latest release of Customer Insights - Journeys and disable administration mode in your environment(s) by December 11, 2026 . To dis…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Please update to the latest release of Customer Insights - Journeys and disable administration mode in your environment(s) by December 11, 2026 .",
-    "If action is not taken to resolve this issue by December 11, 2026 , custom triggers and custom event handling will no longer function correctly."
-   ],
-   "bodyHash": "4dcf8d49ff81b33e",
-   "rm": []
-  },
-  {
    "id": "MC1583027",
    "title": "New guidance for running AI at the edge on Windows IoT Enterprise",
    "services": [
@@ -19156,6 +19078,56 @@
     "What will happen: You can download and deploy the December 2026 Scan Cab via the usual processes."
    ],
    "bodyHash": "1a28f926ed5bd530",
+   "rm": []
+  },
+  {
+   "id": "MC1585009",
+   "title": "Out-of-band hotpatch update for Windows Server 2025",
+   "services": [
+    "Windows"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-09",
+   "end": "2027-12-09",
+   "modified": "2026-12-09",
+   "tags": [
+    "Admin impact"
+   ],
+   "summary": "Microsoft has released a Windows out-of-band (OOB) hotpatch update for Windows Server 2025 to address an issue affecting a limited number of hotpatch-enabled devices. The issue prevented the security fix for CVE-2026-122215 , included in the December 2026 hotpatch update, from applying to devices that installed the October 2026 out-of-band update ( KB5134137 ). This OOB update also refreshes trust…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "The issue prevented the security fix for CVE-2026-122215 , included in the December 2026 hotpatch update, from applying to devices that installed the October 2026 out-of-band update ( KB5134137 ).",
+    "No action is required for Windows Server 2025 devices that receive standard Windows updates; the December 2026 Windows security update for Windows Server 2025 ( KB5134635 ) already includes these changes."
+   ],
+   "bodyHash": "4f4aee13dc13604e",
+   "rm": []
+  },
+  {
+   "id": "MC1585699",
+   "title": "Data Privacy: Microsoft Online Services Subprocessor Disclosure",
+   "services": [
+    "Microsoft 365 suite"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-09",
+   "end": "2027-02-15",
+   "modified": "2026-12-09",
+   "tags": [
+    "Admin impact",
+    "GDPR"
+   ],
+   "summary": "A Data Privacy message regarding your organization is available within Message Center. The contents of this message can be accessed within Message Center by a Global Administrator or someone designated as a Message Center Privacy Reader. Please sign in to Admin Center to view the details of this message in the M365 Message center.",
+   "when": null,
+   "prepare": null,
+   "dates": [],
+   "bodyHash": "9b1604dd8680e947",
    "rm": []
   },
   {
@@ -24290,6 +24262,96 @@
    "id": "MC1567225",
    "type": "removed",
    "title": "Updates available for Microsoft 365 Apps for Current Channel",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-09",
+   "id": "MC1511052",
+   "type": "changed",
+   "title": "(Updated) Upcoming changes to Agents in SharePoint and OneDrive",
+   "fields": {
+    "title": [
+     "Upcoming changes to Agents in SharePoint and OneDrive",
+     "(Updated) Upcoming changes to Agents in SharePoint and OneDrive"
+    ],
+    "tags": [
+     [
+      "Admin impact",
+      "Feature update"
+     ],
+     [
+      "Admin impact",
+      "Feature update",
+      "Updated message"
+     ]
+    ],
+    "bodyHash": [
+     "19ee13d2cb95b7ff",
+     "8699f0c49aaafe04"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "id": "MC1532253",
+   "type": "changed",
+   "title": "(Updated) Enhanced Copilot and AI controls for meetings",
+   "fields": {
+    "end": [
+     "2027-02-22",
+     "2027-03-01"
+    ],
+    "bodyHash": [
+     "31c382166aad3031",
+     "cfa1d49b7c68a766"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "id": "MC1574655",
+   "type": "changed",
+   "title": "Microsoft Purview | Data Lifecycle Management - Support version trimming for retained data in OneDrive and SharePoint",
+   "fields": {
+    "bodyHash": [
+     "9a486ae5559ff7f4",
+     "964d17027e6ac5b5"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "id": "MC1585009",
+   "type": "new",
+   "title": "Out-of-band hotpatch update for Windows Server 2025",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-09",
+   "id": "MC1585699",
+   "type": "new",
+   "title": "Data Privacy: Microsoft Online Services Subprocessor Disclosure",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-09",
+   "id": "MC1193628",
+   "type": "removed",
+   "title": "The December 2025 Windows security update is now available",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-09",
+   "id": "MC1215070",
+   "type": "removed",
+   "title": "Microsoft 365 admin center multifactor authentication enforcement",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-09",
+   "id": "MC1582995",
+   "type": "removed",
+   "title": "Dynamics 365 Customer Insights - Journeys – Unable to apply security update",
    "fields": {}
   }
  ]

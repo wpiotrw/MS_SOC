@@ -1,31 +1,18 @@
 {
- "read": "2026-12-04T09:41Z",
+ "read": "2026-12-09T20:50Z",
  "source": "https://msadminroles.com/",
  "sourceLabel": "msadminroles.com",
  "sourceNote": "Daniel Bradley's msadminroles.com - built-in role definitions as his tenant reads them",
  "thereRead": null,
- "ourRead": "2026-11-26T03:32Z",
+ "ourRead": "2026-12-09T20:49Z",
  "keepDays": 90,
  "counts": {
   "rolesThere": 150,
-  "rolesDiffering": 1,
+  "rolesDiffering": 0,
   "thereOnly": 0,
-  "oursOnly": 3
+  "oursOnly": 0
  },
- "roles": {
-  "Tenant Governance Administrator": {
-   "templateId": "1981f584-96e9-4a6f-95b0-f522373f8fae",
-   "there": [],
-   "ours": [
-    "microsoft.directory/crossTenantAccessPolicy/basic/update",
-    "microsoft.directory/crossTenantAccessPolicy/partners/create",
-    "microsoft.directory/crossTenantAccessPolicy/partners/delete"
-   ],
-   "firstNoticed": {},
-   "thereVersion": 9,
-   "thereSince": "2026-12-04"
-  }
- },
+ "roles": {},
  "events": [
   {
    "day": "2026-11-14",

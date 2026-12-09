@@ -1,31 +1,18 @@
 {
- "read": "2026-12-08T18:17Z",
+ "read": "2026-12-09T20:50Z",
  "source": "our second tenant (tools/graph_sp.py)",
  "sourceLabel": "our developer tenant",
  "sourceNote": "built-in role definitions of our second (developer) tenant, read every 3 hours with the same app permissions",
  "thereRead": "2026-12-08T18:16Z",
- "ourRead": "2026-12-08T04:22Z",
+ "ourRead": "2026-12-09T20:49Z",
  "keepDays": 90,
  "counts": {
   "rolesThere": 150,
-  "rolesDiffering": 1,
+  "rolesDiffering": 0,
   "thereOnly": 0,
-  "oursOnly": 3
+  "oursOnly": 0
  },
- "roles": {
-  "Tenant Governance Administrator": {
-   "templateId": "1981f584-96e9-4a6f-95b0-f522373f8fae",
-   "there": [],
-   "ours": [
-    "microsoft.directory/crossTenantAccessPolicy/basic/update",
-    "microsoft.directory/crossTenantAccessPolicy/partners/create",
-    "microsoft.directory/crossTenantAccessPolicy/partners/delete"
-   ],
-   "firstNoticed": {},
-   "thereVersion": null,
-   "thereSince": null
-  }
- },
+ "roles": {},
  "events": [
   {
    "day": "2026-11-26",
