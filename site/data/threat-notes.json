@@ -4338,6 +4338,127 @@
      "unread": true
     }
    ]
+  },
+  {
+   "id": "auto-clickfix-campaign-targets-crypto-users-w-2026-12-08",
+   "title": "ClickFix campaign against crypto users: a fake PDF Viewer browser extension and the OpenCode AI agent steal browser cookies",
+   "match": [
+    "OpenCode",
+    "PDFViewerMaintenance",
+    "wln.ink"
+   ],
+   "areas": [
+    "Identity attacks"
+   ],
+   "status": "active",
+   "updated": "2026-12-09",
+   "by": "morning routine",
+   "summary": "Microsoft Threat Intelligence describes a ClickFix campaign aimed at cryptocurrency users: a compromised site (wln[.]ink) shows a fake reCAPTCHA that tells the visitor to press Win+R, Ctrl+V and Enter, which runs a PowerShell command from the clipboard. The command downloads i.ps1 to %TEMP%, removes Mark-of-the-Web with Unblock-File and runs it; the installer registers a malicious \"PDF Viewer\" extension in Chrome, Edge, Brave and Opera profiles by rewriting Secure Preferences. A runner script (run-ai.ps1) starts the legitimate OpenCode AI coding agent in unattended mode with free-tier models and a prompt that tells it to copy the Chrome and Edge cookie databases and upload them as a ZIP. A scheduled task, PDFViewerMaintenance, reinstalls the components every hour. Microsoft names no actor; stolen browser cookies can let the attacker replay the user's signed-in sessions, including Microsoft 365.",
+   "timeline": [
+    {
+     "date": "2026-12-08",
+     "text": "Microsoft Threat Intelligence publishes the analysis with IOCs, Defender detection names and five advanced hunting queries.",
+     "src": "Microsoft Security Blog"
+    }
+   ],
+   "rootCause": "A user pasted and ran an attacker-supplied PowerShell command from the Run dialog (ClickFix); nothing restricted script execution, unmanaged browser extensions or an AI coding agent run unattended on the device.",
+   "attacker": [
+    "Fake reCAPTCHA on a compromised site (wln[.]ink) offering \"cryptocurrency prices\" tells the user to press Win+R, Ctrl+V, Enter.",
+    "The pasted PowerShell downloads i.ps1 to %TEMP%, runs Unblock-File to strip Mark-of-the-Web and executes it.",
+    "The installer uses headless browser automation and rewrites Secure Preferences to register the \"PDF Viewer\" extension (ID kklpcoclpjjfiboodbmcpogicnanoopp) in Chrome, Edge, Brave and Opera; it can return cookies and history, take screenshots, capture form fields, strip CSP headers, inject JavaScript and open WebSocket relays.",
+    "run-ai.ps1 fetches per-device tasking from wln[.]ink/p (fallback: a repository-hosted prompt-default.json) and launches OpenCode unattended; the fallback prompt, framed as an \"Emergency backup\", copies the Chrome and Edge cookie databases to rescue_stage1 and uploads stage1_<device-id>.zip to wln[.]ink.",
+    "Scheduled task PDFViewerMaintenance runs hourly, reinstalls the components and refreshes the runner; files under %LOCALAPPDATA%\\PDFViewerExt and %LOCALAPPDATA%\\PDFViewer."
+   ],
+   "iocs": [
+    "wln[.]ink (primary; WebSocket port 8791)",
+    "pt[.]macbookboost[.]pro",
+    "pt[.]macosboost[.]pro",
+    "c[.]doghodl[.]com (historical mirror)",
+    "Browser extension ID kklpcoclpjjfiboodbmcpogicnanoopp",
+    "Scheduled task PDFViewerMaintenance; files i.ps1, run-ai.ps1, prompt.md, prompt-default.json; folders %LOCALAPPDATA%\\PDFViewerExt, %LOCALAPPDATA%\\PDFViewer, rescue_stage1; archive stage1_<device-id>.zip",
+    "SHA-256 hashes of i.ps1, prompt-default.json, background.js, inject-runner.js and manifest.json: see the IOC table of Microsoft's post"
+   ],
+   "remediation": [
+    {
+     "text": "Teach users that a CAPTCHA or verification page never asks them to paste and run a command (Win+R, Ctrl+V, Enter).",
+     "from": "source",
+     "src": "Microsoft Security Blog",
+     "phase": "harden"
+    },
+    {
+     "text": "Restrict script execution with AppLocker or App Control for Business and enable PowerShell script-block logging.",
+     "from": "source",
+     "src": "Microsoft Security Blog",
+     "phase": "harden"
+    },
+    {
+     "text": "Manage browser extensions centrally (allow-list) and govern which AI agent tools may run on endpoints.",
+     "from": "source",
+     "src": "Microsoft Security Blog",
+     "phase": "harden"
+    },
+    {
+     "text": "Turn on network protection and web protection in Defender for Endpoint.",
+     "from": "source",
+     "src": "Microsoft Security Blog",
+     "phase": "harden"
+    },
+    {
+     "text": "Run Microsoft's five advanced hunting queries (shown on this card from the blog) and the queries below over 30 days.",
+     "from": "source",
+     "src": "Microsoft Security Blog",
+     "phase": "investigate"
+    },
+    {
+     "text": "Add wln[.]ink, pt[.]macbookboost[.]pro, pt[.]macosboost[.]pro and c[.]doghodl[.]com as Defender for Endpoint block indicators, and block extension ID kklpcoclpjjfiboodbmcpogicnanoopp through Intune browser policy (ExtensionInstallBlocklist for Edge and Chrome).",
+     "from": "ours",
+     "phase": "contain"
+    },
+    {
+     "text": "On a device with hits: delete the PDFViewerMaintenance task, the %LOCALAPPDATA%\\PDFViewerExt and PDFViewer folders and the extension from every browser profile before cleaning anything else - the hourly task reinstalls them.",
+     "from": "ours",
+     "phase": "eradicate"
+    },
+    {
+     "text": "For every user of an affected device, revoke sessions (Revoke-MgUserSignInSession) and treat all browser-stored sessions and passwords as stolen; check their sign-ins from new IPs with the last query below.",
+     "from": "ours",
+     "phase": "contain"
+    }
+   ],
+   "kql": [
+    {
+     "title": "ClickFix Run-dialog paste and i.ps1 downloader (Defender XDR)",
+     "query": "// ClickFix crypto campaign (OpenCode, PDF Viewer extension, Dec 2026) - Run-dialog paste and the i.ps1 downloader\n// Defender XDR advanced hunting; Microsoft Defender for Endpoint (DeviceRegistryEvents, DeviceProcessEvents)\nlet lookback = 30d;\nlet runmru = DeviceRegistryEvents\n| where Timestamp > ago(lookback)\n| where RegistryKey has @\"\\Explorer\\RunMRU\"\n| where RegistryValueData has_any (\"powershell\", \"pwsh\") and RegistryValueData has_any (\"wln.ink\", \"i.ps1\", \"Unblock-File\", \"iwr\", \"irm\")\n| project Timestamp, DeviceName, Evidence = RegistryValueData, Source = \"RunMRU\";\nlet proc = DeviceProcessEvents\n| where Timestamp > ago(lookback)\n| where FileName in~ (\"powershell.exe\", \"pwsh.exe\")\n| where InitiatingProcessFileName =~ \"explorer.exe\"\n| where ProcessCommandLine has_any (\"wln.ink\", @\"\\i.ps1\", \"Unblock-File\")\n| project Timestamp, DeviceName, Evidence = ProcessCommandLine, Source = \"Process\", AccountName;\nunion runmru, proc\n| order by Timestamp desc"
+    },
+    {
+     "title": "PDFViewerMaintenance task, run-ai.ps1 and OpenCode from the campaign folders (Defender XDR)",
+     "query": "// ClickFix crypto campaign (OpenCode, PDF Viewer extension, Dec 2026) - PDFViewerMaintenance task, run-ai.ps1 runner and OpenCode started from the campaign folders\n// Defender XDR advanced hunting; Microsoft Defender for Endpoint (DeviceProcessEvents, DeviceEvents)\nlet lookback = 30d;\nlet procs = DeviceProcessEvents\n| where Timestamp > ago(lookback)\n| where ProcessCommandLine has_any (\"PDFViewerMaintenance\", \"run-ai.ps1\", \"prompt-default.json\", \"kklpcoclpjjfiboodbmcpogicnanoopp\")\n    or (FileName startswith \"opencode\" and (FolderPath has @\"\\PDFViewer\" or InitiatingProcessCommandLine has \"run-ai.ps1\"))\n| project Timestamp, DeviceName, AccountName, FileName, FolderPath, ProcessCommandLine, InitiatingProcessCommandLine;\nlet tasks = DeviceEvents\n| where Timestamp > ago(lookback)\n| where ActionType in (\"ScheduledTaskCreated\", \"ScheduledTaskUpdated\")\n| where AdditionalFields has \"PDFViewerMaintenance\"\n| project Timestamp, DeviceName, AccountName = InitiatingProcessAccountName, FileName = ActionType, FolderPath = \"\", ProcessCommandLine = tostring(AdditionalFields), InitiatingProcessCommandLine;\nunion procs, tasks\n| order by Timestamp desc"
+    },
+    {
+     "title": "Connections to the campaign domains and cookie staging (Defender XDR)",
+     "query": "// ClickFix crypto campaign (OpenCode, PDF Viewer extension, Dec 2026) - connections to the campaign infrastructure and cookie-database staging\n// Defender XDR advanced hunting; Microsoft Defender for Endpoint (DeviceNetworkEvents, DeviceFileEvents)\nlet lookback = 30d;\nlet domains = dynamic([\"wln.ink\", \"pt.macbookboost.pro\", \"pt.macosboost.pro\", \"c.doghodl.com\"]);\nlet net = DeviceNetworkEvents\n| where Timestamp > ago(lookback)\n| where RemoteUrl has_any (domains)\n| project Timestamp, DeviceName, Evidence = strcat(RemoteUrl, \":\", tostring(RemotePort)), InitiatingProcessFileName, InitiatingProcessCommandLine;\nlet staging = DeviceFileEvents\n| where Timestamp > ago(lookback)\n| where FolderPath has \"rescue_stage1\" or (FileName startswith \"stage1_\" and FileName endswith \".zip\")\n    or FolderPath has_any (@\"\\AppData\\Local\\PDFViewerExt\\\", @\"\\AppData\\Local\\PDFViewer\\\")\n| project Timestamp, DeviceName, Evidence = FolderPath, InitiatingProcessFileName, InitiatingProcessCommandLine;\nunion net, staging\n| order by Timestamp desc"
+    },
+    {
+     "title": "Sign-ins of affected users from new IPs after the cookie theft (Sentinel)",
+     "query": "// ClickFix crypto campaign (OpenCode, PDF Viewer extension, Dec 2026) - Entra sign-ins of the affected users from new IPs after the browser cookies were stolen (session replay)\n// Microsoft Sentinel / Log Analytics; Entra diagnostic settings: SignInLogs + NonInteractiveUserSignInLogs (Entra ID P1 or P2)\nlet users = dynamic([\"<upn of the user on the affected device>\"]);\nlet since = datetime(<time of the ClickFix execution>);\nlet known = union SigninLogs, AADNonInteractiveUserSignInLogs\n| where TimeGenerated between (since - 30d .. since)\n| where UserPrincipalName in~ (users) and ResultType == \"0\"\n| distinct UserPrincipalName, IPAddress;\nunion SigninLogs, AADNonInteractiveUserSignInLogs\n| where TimeGenerated > since\n| where UserPrincipalName in~ (users) and ResultType == \"0\"\n| join kind=leftanti known on UserPrincipalName, IPAddress\n| project TimeGenerated, UserPrincipalName, IPAddress, Location, AppDisplayName, ClientAppUsed, UserAgent, Type\n| order by TimeGenerated asc"
+    }
+   ],
+   "kqlSearched": "2026-12-09",
+   "microsoft": [
+    {
+     "what": "Microsoft Threat Intelligence analysis with IOCs, Defender detection names (Trojan:Win32/ClickFix.*, VirTool:Script/AmsiSuspClickfix.B, Behavior:Win32/SuspClickFix.G3, VirTool:PowerShell/MaleficAms) and five advanced hunting queries.",
+     "title": "ClickFix campaign targets crypto users with AI coding agent",
+     "link": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+     "date": "2026-12-08"
+    }
+   ],
+   "links": [
+    {
+     "text": "ClickFix campaign targets crypto users with AI coding agent (Microsoft Security Blog)",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+     "date": "2026-12-08"
+    }
+   ]
   }
  ]
 }
