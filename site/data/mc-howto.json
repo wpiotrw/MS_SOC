@@ -1606,6 +1606,40 @@
      "says": "From mid-December 2026 Researcher reports open in the Copilot conversation and export through More options > Export to; the separate viewer and 'Convert to' are retired, with no admin action or setting."
     }
    ]
+  },
+  {
+   "key": "app-builder-agent-vibe-powerapps-retirement",
+   "ids": [
+    "MC1505609"
+   ],
+   "title": "Microsoft 365 Copilot and Power Apps: App Builder agent and vibe.powerapps.com retire in favour of Copilot Cowork and Copilot Studio",
+   "scriptable": false,
+   "checked": "2026-12-10",
+   "why": "The post retires a maker experience (the App Builder agent in Microsoft 365 Copilot and vibe.powerapps.com) in favour of Apps in Copilot Cowork and Copilot Studio; it has no Microsoft Graph, Exchange Online or Teams PowerShell surface, so no script is offered.",
+   "sources": [
+    {
+     "t": "Message Center MC1505609",
+     "u": "https://deltapulse.app/item/MC1505609",
+     "says": "Microsoft retires the App Builder agent in Microsoft 365 Copilot and vibe.powerapps.com; from mid-October 2026 makers can no longer create new apps there, and Copilot Cowork and Copilot Studio become the primary experiences."
+    }
+   ]
+  },
+  {
+   "key": "windows-security-update-2026-12",
+   "ids": [
+    "MC1584389"
+   ],
+   "title": "The December 2026 Windows security update is now available",
+   "scriptable": false,
+   "checked": "2026-12-10",
+   "why": "A monthly release notice: the update is deployed through the tenant's existing Windows update management, and the post introduces no new setting with a Microsoft Graph, Exchange Online or Teams PowerShell surface.",
+   "sources": [
+    {
+     "t": "Message Center MC1584389",
+     "u": "https://deltapulse.app/item/MC1584389",
+     "says": "The December 2026 security update is available for all supported Windows versions and should be installed promptly; there is no December non-security preview update, and normal servicing resumes in January 2027."
+    }
+   ]
   }
  ]
 }
