@@ -1,7 +1,7 @@
 {
- "read": "2026-12-09",
+ "read": "2026-12-10",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 680,
+ "count": 684,
  "note": null,
  "messages": [
   {
@@ -6471,23 +6471,23 @@
    "major": false,
    "actionBy": null,
    "start": "2026-08-07",
-   "end": "2027-05-31",
-   "modified": "2026-11-14",
+   "end": "2027-03-01",
+   "modified": "2026-12-09",
    "tags": [
     "Admin impact",
     "New feature",
     "Updated message",
     "User impact"
    ],
-   "summary": "Updated November 13, 2026: We have updated the timeline. Thank you for your patience. [What and why] Microsoft Purview is introducing lifecycle status evaluation controls for adaptive scopes. This update gives administrators explicit control over whether active, inactive, and soft-deleted recipients and site owners are included in adaptive scope membership. With this change, newly created adaptive…",
+   "summary": "Updated December 9, 2026: We have updated the timeline. Thank you for your patience. [What and why] Microsoft Purview is introducing lifecycle status evaluation controls for adaptive scopes. This update gives administrators explicit control over whether active, inactive, and soft-deleted recipients and site owners are included in adaptive scope membership. With this change, newly created adaptive …",
    "when": null,
    "prepare": null,
    "dates": [
-    "Updated November 13, 2026: We have updated the timeline.",
+    "Updated December 9, 2026: We have updated the timeline.",
     "Public Preview: Beginning in December 2026 (previously mid-September) and expected to complete in December 2026 (previously early October).",
-    "General Availability (Worldwide): Beginning in April 2027 (previously mid-October 2026) and expected to complete in April 2027 (previously mid-November 2026)."
+    "General Availability (Worldwide): Beginning in early January 2027 (previously April) and expected to complete in late January 2027 (previously April)."
    ],
-   "bodyHash": "3d47f0397ca3e500",
+   "bodyHash": "88b368419b5fb6b6",
    "rm": [
     "568785"
    ]
@@ -10317,34 +10317,6 @@
    "rm": []
   },
   {
-   "id": "MC1481325",
-   "title": "Microsoft SharePoint: Retirement of SharePoint Page Agent (Frontier)",
-   "services": [
-    "SharePoint Online"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-09-29",
-   "end": "2026-12-10",
-   "modified": "2026-09-29",
-   "tags": [
-    "Admin impact",
-    "Retirement",
-    "User impact"
-   ],
-   "summary": "[What and why] Microsoft will retire the SharePoint Page Agent (Frontier) for SharePoint Online. This early access experience enabled users to turn content from Microsoft 365 Copilot conversations into draft SharePoint pages and news posts. As Microsoft continues to invest in AI-powered content creation experiences, page and news authoring capabilities are now available directly within SharePoint …",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Retirement (Frontier preview): Beginning in mid-October 2026 and expected to complete in mid-November 2026.",
-    "To prepare for this retirement: Notify SharePoint authors that the SharePoint Page Agent will be retired beginning in mid-October 2026."
-   ],
-   "bodyHash": "9ba59d52c381d713",
-   "rm": []
-  },
-  {
    "id": "MC1482225",
    "title": "How to get the Windows 11 2026 Update",
    "services": [
@@ -10516,22 +10488,22 @@
    "major": false,
    "actionBy": null,
    "start": "2026-09-30",
-   "end": "2027-03-29",
-   "modified": "2026-12-02",
+   "end": "2027-05-03",
+   "modified": "2026-12-09",
    "tags": [
     "Admin impact",
     "New feature",
     "Updated message"
    ],
-   "summary": "Updated December 2, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] Microsoft Defender for Office 365 is introducing new email submissions data in Advanced Hunting in Microsoft Defender. The new submissions tables provide security operations teams with greater visibility into email submission activity and results, enabling analysts to query submission activity alon…",
+   "summary": "Updated December 9, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] Microsoft Defender for Office 365 is introducing new email submissions data in Advanced Hunting in Microsoft Defender. The new submissions tables provide security operations teams with greater visibility into email submission activity and results, enabling analysts to query submission activity alon…",
    "when": null,
    "prepare": null,
    "dates": [
-    "Updated December 2, 2026: We have updated the timeline.",
-    "Public Preview (Worldwide): We will begin rolling out in December 2026 (previously mid-November) and expect to complete by January 2027 (previously early December 2026).",
-    "General Availability (Worldwide): We will begin rolling out December 2026 (previously late November) and expect to complete by February 2027 (previously mid-December 2026)."
+    "Updated December 9, 2026: We have updated the timeline.",
+    "Public Preview (Worldwide): We will begin rolling out in December 2026 (previously mid-November) and expect to complete by February 2027 (previously January).",
+    "General Availability (Worldwide): We will begin rolling out January 2027 (previously December 2026) and expect to complete by March 2027 (previously February)."
    ],
-   "bodyHash": "c54f97c420979b7f",
+   "bodyHash": "0bfe45e3d64dacd0",
    "rm": []
   },
   {
@@ -11431,34 +11403,35 @@
   },
   {
    "id": "MC1505609",
-   "title": "Microsoft 365 Copilot and Power Apps: Retirement of App Builder agent and vibe.powerapps.com",
+   "title": "(Updated) Microsoft 365 Copilot and Power Apps: Retirement of App Builder agent and vibe.powerapps.com",
    "services": [
     "Power Apps in Microsoft 365"
    ],
    "category": "planForChange",
    "severity": "normal",
    "major": false,
-   "actionBy": "2026-11-30",
+   "actionBy": "2026-12-31",
    "start": "2026-10-12",
-   "end": "2026-12-30",
-   "modified": "2026-10-12",
+   "end": "2027-02-01",
+   "modified": "2026-12-09",
    "tags": [
     "Admin impact",
     "Retirement",
+    "Updated message",
     "User impact"
    ],
-   "summary": "[What and why] Apps in Copilot Cowork are now available through the Frontier program, and Apps in Microsoft Copilot Studio are rolling out in public preview.To provide a unified experience for building apps with natural language, Microsoft is retiring the App Builder agent in Microsoft 365 Copilot and vibe.powerapps.com. Copilot Cowork and Microsoft Copilot Studio will become the primary experienc…",
+   "summary": "Updated December 9, 2026: We've updated this post with the final retirement timeline. Editing in the App Builder agent and vibe.powerapps.com ended on November 30, 2026. Makers have until December 31, 2026 to migrate or download their apps. After that date, App Builder and Vibe apps are no longer accessible. This update replaces the earlier statement in this post that apps not migrated before Nove…",
    "when": null,
    "prepare": null,
    "dates": [
+    "Updated December 9, 2026: We've updated this post with the final retirement timeline.",
+    "Editing in the App Builder agent and vibe.powerapps.com ended on November 30, 2026.",
+    "Makers have until December 31, 2026 to migrate or download their apps.",
+    "This update replaces the earlier statement in this post that apps not migrated before November 30, 2026, would no longer be accessible.",
     "September 8, 2026.",
-    "Early October 2026.",
-    "Mid-October 2026.",
-    "November 30, 2026.",
-    "Starting in mid-October 2026, makers will no longer be able to create new apps using the App Builder agent.",
-    "Starting in mid-October 2026, makers will no longer be able to create new apps using vibe.powerapps.com."
+    "Early October 2026."
    ],
-   "bodyHash": "c28b6e59270ace84",
+   "bodyHash": "fd3edcb7e247494e",
    "rm": []
   },
   {
@@ -15573,35 +15546,6 @@
    "rm": []
   },
   {
-   "id": "MC1546429",
-   "title": "Power BI retiring standalone Copilot experiences (preview)",
-   "services": [
-    "Power BI"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": false,
-   "actionBy": "2026-12-08",
-   "start": "2026-11-10",
-   "end": "2026-12-10",
-   "modified": "2026-11-10",
-   "tags": [
-    "Retirement"
-   ],
-   "summary": "[What and Why:] Power BI will retire the preview standalone Copilot experience in early January 2027. This includes access from the Power BI Home page, Power BI mobile apps, Microsoft Teams, and app-scoped Copilot. Microsoft has announced Microsoft 365 Copilot in Power BI and Microsoft Fabric (preview), which brings Microsoft 365 Copilot into these products. Beginning December 8, 2026, Microsoft 3…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Power BI will retire the preview standalone Copilot experience in early January 2027.",
-    "Beginning December 8, 2026, Microsoft 365 Copilot in Power BI will be enabled by default.",
-    "Microsoft 365 Copilot default-on (Worldwide): December 8, 2026.",
-    "Retirement (Worldwide): Standalone Copilot will be retired in mid-January 2027.",
-    "Beginning December 8, 2026, Microsoft 365 Copilot in Power BI will be enabled by default, providing an alternative for continued AI-assisted analysis of Power BI data."
-   ],
-   "bodyHash": "d71f6f1fec8b18d8",
-   "rm": []
-  },
-  {
    "id": "MC1546430",
    "title": "(Updated) 'Add explainer video' Skill in PPT Copilot",
    "services": [
@@ -17609,31 +17553,6 @@
    "rm": []
   },
   {
-   "id": "MC1567262",
-   "title": "Microsoft 365 Backup: Up to 10-year recovery windows for SharePoint and OneDrive",
-   "services": [
-    "Microsoft 365 suite",
-    "Microsoft OneDrive",
-    "SharePoint Online"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-11-24",
-   "end": "2026-12-10",
-   "modified": "2026-11-24",
-   "tags": [
-    "Feature update"
-   ],
-   "summary": "[What and why] Microsoft 365 Backup now supports configurable recovery windows of up to 10 years for SharePoint sites and OneDrive accounts, extending the previous maximum of two years. This update gives organizations greater flexibility to configure how long backup recovery points are retained. [Rollout schedule] General Availability (Worldwide): Available now [Impact on your organization] Who is…",
-   "when": null,
-   "prepare": null,
-   "dates": [],
-   "bodyHash": "09f57cc6944905c3",
-   "rm": []
-  },
-  {
    "id": "MC1567263",
    "title": "Microsoft 365 Copilot: New notification option when pinning Copilot to the Windows taskbar",
    "services": [
@@ -19131,6 +19050,195 @@
    "rm": []
   },
   {
+   "id": "MC1585908",
+   "title": "Microsoft 365 Apps: Rollback of Windows 10 devices to version 2608",
+   "services": [
+    "Microsoft 365 apps"
+   ],
+   "category": "planForChange",
+   "severity": "high",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-09",
+   "end": "2027-01-09",
+   "modified": "2026-12-09",
+   "tags": [
+    "Admin impact"
+   ],
+   "summary": "[What and Why:] Version 2608 is the last version of Microsoft 365 Apps to receive feature updates on Windows 10, Windows Server 2019, and Windows Server 2022. Some devices have since updated beyond version 2608, which can cause performance and reliability issues. For more information, see: Windows 10 end of support and Microsoft 365 Apps and Windows Server end of support and Microsoft 365 Apps . S…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "Devices will remain on version 2608 and receive security updates until October 10, 2028.",
+    "We will begin rolling out in early December 2026 and expect to complete by late January 2027.",
+    "Ongoing servicing : Devices will remain on version 2608 and receive security updates until October 10, 2028.",
+    "Security updates for version 2608 end on October 10, 2028."
+   ],
+   "bodyHash": "86e4362c94082144",
+   "rm": []
+  },
+  {
+   "id": "MC1585913",
+   "title": "Reminder: Deprecation for Manifest V2 (MV2) browser extensions support in Microsoft Edge",
+   "services": [
+    "Microsoft 365 suite"
+   ],
+   "category": "planForChange",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-09",
+   "end": "2027-01-09",
+   "modified": "2026-12-09",
+   "tags": [
+    "Retirement"
+   ],
+   "summary": "[What and Why:] This is a reminder that Microsoft Edge is retiring support for Manifest V2 (MV2) browser extensions and is moving fully to Manifest V3 (MV3). MV2 will no longer run in Microsoft Edge after enterprise deprecation completes. Enterprise deprecation is currently planned to start by the end of January 2027, with completion targeted for the end of April 2027. For more information see MC1…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "Enterprise deprecation is currently planned to start by the end of January 2027, with completion targeted for the end of April 2027.",
+    "General Availability (Worldwide): We will begin rolling out in early January 2027 and expect to complete by late April 2027.",
+    "General Availability (GCC): We will begin rolling out in early January 2027 and expect to complete by late April 2027.",
+    "General Availability (GCC High): We will begin rolling out in early January 2027 and expect to complete by late April 2027.",
+    "General Availability (DoD): We will begin rolling out in early January 2027 and expect to complete by late April 2027."
+   ],
+   "bodyHash": "c53a9f59437fe961",
+   "rm": []
+  },
+  {
+   "id": "MC1585914",
+   "title": "Search Most Relevant or Most Recent on Outlook Mobile",
+   "services": [
+    "Exchange Online"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-09",
+   "end": "2027-01-09",
+   "modified": "2026-12-09",
+   "tags": [
+    "New feature"
+   ],
+   "summary": "[What and Why:] Users will have more control over search results with the option to choose Most Relevant or Most Recent on Outlook Mobile. [Rollout Schedule:] General Availability (Worldwide): We will begin rolling out in early January 2027 and expect to complete by mid-January 2027. [Impact on Your Organization:] A new search Relevance or Recency picker will be available. [Action Required/Recomme…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "General Availability (Worldwide): We will begin rolling out in early January 2027 and expect to complete by mid-January 2027."
+   ],
+   "bodyHash": "e2171e2d4cd7b853",
+   "rm": []
+  },
+  {
+   "id": "MC1585915",
+   "title": "Microsoft 365 Copilot: Add design guidelines to Brand Kits",
+   "services": [
+    "Microsoft 365 apps"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-09",
+   "end": "2027-01-09",
+   "modified": "2026-12-09",
+   "tags": [
+    "New feature"
+   ],
+   "summary": "[What and Why:] Brand managers can now upload design guidelines, such as a PDF, or design.md file, to a Brand Kit. Copilot follows these guidelines as instructions when it creates or edits presentations with that Brand Kit. This gives Copilot additional brand guidance beyond templates and helps Copilot produce more consistently on-brand results. [Rollout Schedule:] General Availability (Worldwide)…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "General Availability (Worldwide): We will begin rolling out in mid-December 2026 and expect to complete by mid-December 2026."
+   ],
+   "bodyHash": "496bdbaee7e35bc3",
+   "rm": []
+  },
+  {
+   "id": "MC1585917",
+   "title": "Quick Actions for Calendar Events on Outlook Mobile",
+   "services": [
+    "Exchange Online"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-09",
+   "end": "2027-03-15",
+   "modified": "2026-12-09",
+   "tags": [
+    "New feature",
+    "User impact"
+   ],
+   "summary": "[What and Why:] Enable users to quickly edit, duplicate, RSVP to, and manage events directly from the calendar grid without opening event details. Simply long-press an event when viewing your calendar, and select the action from the context menu. [Rollout Schedule:] General Availability (Worldwide): We will begin rolling out early January 2027 and expect to complete by late January 2027. General A…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "General Availability (Worldwide): We will begin rolling out early January 2027 and expect to complete by late January 2027.",
+    "General Availability (GCC): We will begin rolling out early January 2027 and expect to complete by late January 2027.",
+    "General Availability (GCC High): We will begin rolling out early January 2027 and expect to complete by late January 2027."
+   ],
+   "bodyHash": "aebd3b73cac9485d",
+   "rm": []
+  },
+  {
+   "id": "MC1585918",
+   "title": "Updated All settings experience for Copilot settings",
+   "services": [
+    "Microsoft 365 suite"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-09",
+   "end": "2027-01-09",
+   "modified": "2026-12-09",
+   "tags": [
+    "Admin impact",
+    "Feature update"
+   ],
+   "summary": "[What and Why:] The View all page in Copilot settings in the Microsoft 365 admin center is being renamed All settings and updated to make settings easier to find and manage. Admins will see these changes: Renamed tab : The View all tab is now All settings . Experience filters : New filters at the top of the page narrow the list to settings for Chat, Cowork, Code, or Autopilot. Each filter shows ho…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "General Availability (Worldwide): We will begin rolling out on late November 2026 and expect to complete by late November 2026.",
+    "General Availability (GCC): We will begin rolling out on late November 2026 and expect to complete by mid December 2026.",
+    "General Availability (GCC High): We will begin rolling out on late November 2026 and expect to complete by mid December 2026."
+   ],
+   "bodyHash": "3c172c177beca1e1",
+   "rm": []
+  },
+  {
+   "id": "MC1585921",
+   "title": "Update a shared deck without restarting PowerPoint Live in Microsoft Teams",
+   "services": [
+    "Microsoft Teams"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-09",
+   "end": "2027-01-09",
+   "modified": "2026-12-09",
+   "tags": [
+    "New feature",
+    "User impact"
+   ],
+   "summary": "[What and Why:] When presenters share a deck with PowerPoint Live in Microsoft Teams, they can now refresh it in place to show their latest saved changes. Everyone in the meeting sees the updated slides without the presentation restarting, and the presenter stays on their current slide. [Rollout Schedule:] General Availability (Worldwide): We will begin rolling out on late December 2026 and expect…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "General Availability (Worldwide): We will begin rolling out on late December 2026 and expect to complete by early January 2027."
+   ],
+   "bodyHash": "40d84c73b338d477",
+   "rm": []
+  },
+  {
    "id": "MC676299",
    "title": "(Updated) Retirement of Exchange Web Services in Exchange Online",
    "services": [
@@ -19411,117 +19519,6 @@
   }
  ],
  "changes": [
-  {
-   "date": "2026-11-09",
-   "id": "MC1146821",
-   "type": "changed",
-   "title": "(Updated) Rewrite with Microsoft 365 Copilot Chat coming soon to Edge for Business users",
-   "fields": {
-    "end": [
-     "2026-11-23",
-     "2027-03-05"
-    ],
-    "bodyHash": [
-     "da95b2987c2d1da1",
-     "0bd6e2e1ed342399"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-09",
-   "id": "MC1330893",
-   "type": "changed",
-   "title": "(Updated) Pay-as-you-go consumption-based meter for your extra SharePoint storage needs",
-   "fields": {
-    "end": [
-     "2026-12-30",
-     "2027-03-01"
-    ],
-    "bodyHash": [
-     "59ea532447c39ba3",
-     "5dcc123a36f5082e"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-09",
-   "id": "MC1446796",
-   "type": "changed",
-   "title": "(Updated) Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
-   "fields": {
-    "bodyHash": [
-     "8c4ad53539bb290c",
-     "88eea29a45ce0d28"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-09",
-   "id": "MC1473155",
-   "type": "changed",
-   "title": "(Updated) Microsoft Purview: permissions audit log improvements",
-   "fields": {
-    "end": [
-     "2026-11-27",
-     "2026-12-14"
-    ],
-    "bodyHash": [
-     "596aebe3eada3555",
-     "f034d524b2173b3a"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-09",
-   "id": "MC1478975",
-   "type": "changed",
-   "title": "(Updated) Microsoft 365 Copilot: Use Microsoft Agent 365 agents as connected agents in declarative agents",
-   "fields": {
-    "end": [
-     "2026-12-31",
-     "2027-02-01"
-    ],
-    "bodyHash": [
-     "bfcccfe1f328e805",
-     "b92152936882dfce"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-09",
-   "id": "MC1545691",
-   "type": "new",
-   "title": "Microsoft Purview: Retirement of select DSPM partner integrations",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-09",
-   "id": "MC1545694",
-   "type": "new",
-   "title": "Microsoft Entra: Updated passkey registration experience in My Sign-ins",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-09",
-   "id": "MC1545695",
-   "type": "new",
-   "title": "App Blocks in M365 Copilot",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-09",
-   "id": "MC1545696",
-   "type": "new",
-   "title": "Microsoft OneDrive and SharePoint: Annotate sensitivity-label protected PDFs on the web",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-09",
-   "id": "MC1465777",
-   "type": "removed",
-   "title": "Enhanced Slide Navigation with Up and Down Arrow Keys in PPT Live",
-   "fields": {}
-  },
   {
    "date": "2026-11-10",
    "id": "MC1489971",
@@ -24352,6 +24349,145 @@
    "id": "MC1582995",
    "type": "removed",
    "title": "Dynamics 365 Customer Insights - Journeys – Unable to apply security update",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-10",
+   "id": "MC1450128",
+   "type": "changed",
+   "title": "(Updated) Microsoft Purview: Adaptive scopes add lifecycle status evaluation controls for recipients and site owners",
+   "fields": {
+    "end": [
+     "2027-05-31",
+     "2027-03-01"
+    ],
+    "bodyHash": [
+     "3d47f0397ca3e500",
+     "88b368419b5fb6b6"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "id": "MC1484009",
+   "type": "changed",
+   "title": "(Updated) Microsoft Defender for Office 365: New email submissions data in Advanced Hunting",
+   "fields": {
+    "end": [
+     "2027-03-29",
+     "2027-05-03"
+    ],
+    "bodyHash": [
+     "c54f97c420979b7f",
+     "0bfe45e3d64dacd0"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "id": "MC1505609",
+   "type": "changed",
+   "title": "(Updated) Microsoft 365 Copilot and Power Apps: Retirement of App Builder agent and vibe.powerapps.com",
+   "fields": {
+    "title": [
+     "Microsoft 365 Copilot and Power Apps: Retirement of App Builder agent and vibe.powerapps.com",
+     "(Updated) Microsoft 365 Copilot and Power Apps: Retirement of App Builder agent and vibe.powerapps.com"
+    ],
+    "actionBy": [
+     "2026-11-30",
+     "2026-12-31"
+    ],
+    "end": [
+     "2026-12-30",
+     "2027-02-01"
+    ],
+    "tags": [
+     [
+      "Admin impact",
+      "Retirement",
+      "User impact"
+     ],
+     [
+      "Admin impact",
+      "Retirement",
+      "Updated message",
+      "User impact"
+     ]
+    ],
+    "bodyHash": [
+     "c28b6e59270ace84",
+     "fd3edcb7e247494e"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "id": "MC1585908",
+   "type": "new",
+   "title": "Microsoft 365 Apps: Rollback of Windows 10 devices to version 2608",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-10",
+   "id": "MC1585913",
+   "type": "new",
+   "title": "Reminder: Deprecation for Manifest V2 (MV2) browser extensions support in Microsoft Edge",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-10",
+   "id": "MC1585914",
+   "type": "new",
+   "title": "Search Most Relevant or Most Recent on Outlook Mobile",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-10",
+   "id": "MC1585915",
+   "type": "new",
+   "title": "Microsoft 365 Copilot: Add design guidelines to Brand Kits",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-10",
+   "id": "MC1585917",
+   "type": "new",
+   "title": "Quick Actions for Calendar Events on Outlook Mobile",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-10",
+   "id": "MC1585918",
+   "type": "new",
+   "title": "Updated All settings experience for Copilot settings",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-10",
+   "id": "MC1585921",
+   "type": "new",
+   "title": "Update a shared deck without restarting PowerPoint Live in Microsoft Teams",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-10",
+   "id": "MC1481325",
+   "type": "removed",
+   "title": "Microsoft SharePoint: Retirement of SharePoint Page Agent (Frontier)",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-10",
+   "id": "MC1546429",
+   "type": "removed",
+   "title": "Power BI retiring standalone Copilot experiences (preview)",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-10",
+   "id": "MC1567262",
+   "type": "removed",
+   "title": "Microsoft 365 Backup: Up to 10-year recovery windows for SharePoint and OneDrive",
    "fields": {}
   }
  ]
