@@ -4459,6 +4459,118 @@
      "date": "2026-12-08"
     }
    ]
+  },
+  {
+   "id": "auto-gootloader-malware-using-seo-poisoning-a-2026-11-16",
+   "title": "FBI FLASH: Gootloader uses SEO poisoning and 1,000+ hacked WordPress sites to hand law firms to ransomware crews",
+   "match": [
+    "Gootloader",
+    "CC-111626-MW"
+   ],
+   "areas": [
+    "Identity attacks"
+   ],
+   "status": "active",
+   "updated": "2026-12-10",
+   "by": "morning routine",
+   "summary": "The FBI FLASH CC-111626-MW (16 Nov 2026, TLP:CLEAR) describes Gootloader as an initial access framework that joins a JavaScript loader, compromised WordPress sites and SEO poisoning, and is used as a ransomware precursor. Its lures rank for low-competition legal phrases such as jurisdiction-specific contract clauses, so legal professionals land on a threat-actor page next to legitimate results; a traffic distribution system filters visitors by country, referrer, cookie or IP. By October 2026 the FBI counted over 1,000 infected WordPress sites and 216 administrator-controlled domains, linked to over $28 million in ransomware payments. After the JavaScript runs, the advisory lists PowerShell, AMSI patching, process injection, DLL side-loading through easinvoker.exe, WMI/WinRM/SMB lateral movement, Kerberoasting, SharpHound discovery and exfiltration. The advisory gives no hashes, IPs or Gootloader domains.",
+   "timeline": [
+    {
+     "date": "2026-11-16",
+     "text": "FBI publishes FLASH CC-111626-MW on Gootloader: over 1,000 infected WordPress sites, 216 administrator-controlled domains, over $28 million in linked ransomware payments.",
+     "src": "FBI IC3"
+    }
+   ],
+   "rootCause": "A user who searches a niche legal phrase trusts a top search result on a legitimate but compromised WordPress site, downloads an archive and opens the JavaScript inside; Windows Script Host runs it with the user's rights, and from there PowerShell and lateral movement lead to ransomware.",
+   "attacker": [
+    "Compromises WordPress sites through XML-RPC scanning, stolen credentials, vulnerable plugins and themes, injected posts, REST routes and modified JavaScript.",
+    "Ranks lure pages for low-competition legal search phrases and filters visitors with a traffic distribution system.",
+    "Delivers ZIP-packed JavaScript run by Windows Script Host; later eras used trojanized JavaScript libraries, AppData staging, PowerShell, scheduled tasks and registry-resident payloads.",
+    "After execution: PowerShell with Assembly.Load, AMSI patching, process injection and hollowing, UAC bypass, DLL side-loading through easinvoker.exe.",
+    "Moves laterally over WMI, WinRM and SMB, dumps SAM and LSA secrets, Kerberoasts, runs SharpHound and exfiltrates data before ransomware."
+   ],
+   "iocs": [
+    "bashupload[.]com (alternate upload for exfiltration)",
+    "easinvoker.exe used for DLL side-loading",
+    "/wp-admin/adminajax[.]php?action=ajjs_run (DoubleDonut, on compromised WordPress sites)",
+    "wp-content/mu-plugins (WordPress persistence path)"
+   ],
+   "remediation": [
+    {
+     "text": "If a JavaScript file from a downloaded archive was opened: disconnect the device from the network without powering it off, and change the user's credentials from a separate known-clean device after the security team scopes exposure.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "contain"
+    },
+    {
+     "text": "Collect memory where appropriate, process trees, scheduled tasks, autoruns, browser history, DNS and proxy records and PowerShell logs from the device.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "investigate"
+    },
+    {
+     "text": "Reimage the endpoint if follow-on malware, credential theft or persistence is confirmed; deleting the file alone does not restore trust.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "eradicate"
+    },
+    {
+     "text": "Disable Windows Script Host where business applications do not need it, or control script execution with WDAC or AppLocker; block scripts and executables from user-writable locations.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "harden"
+    },
+    {
+     "text": "Keep Microsoft Defender, SmartScreen, cloud protection, AMSI and tamper protection enabled; use standard user accounts and browser download controls.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "harden"
+    },
+    {
+     "text": "Centralize PowerShell, Security, Sysmon or EDR, DNS, proxy and firewall logs with retention long enough to catch delayed activity.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "detect"
+    },
+    {
+     "text": "For the organization's own WordPress sites: disable xmlrpc.php if unused, require phishing-resistant MFA for administrators and hosting access, deny PHP execution under wp-content/uploads and alert on changes to plugins, themes and mu-plugins.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "harden"
+    },
+    {
+     "text": "Turn on the Defender for Endpoint attack surface reduction rule 'Block JavaScript or VBScript from launching downloaded executable content' and 'Block execution of potentially obfuscated scripts' in block mode for legal and finance users first.",
+     "from": "ours",
+     "phase": "harden"
+    },
+    {
+     "text": "Create a Defender XDR custom detection from the wscript/cscript query below so any .js run from a Downloads or Temp archive path raises an alert and isolates the device.",
+     "from": "ours",
+     "phase": "detect"
+    }
+   ],
+   "kql": [
+    {
+     "title": "Windows Script Host running JavaScript from Downloads or an opened archive (Defender XDR)",
+     "query": "// FBI FLASH CC-111626-MW Gootloader - JavaScript from a downloaded ZIP run by Windows Script Host\n// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (DeviceProcessEvents)\nDeviceProcessEvents\n| where Timestamp > ago(30d)\n| where FileName in~ (\"wscript.exe\", \"cscript.exe\")\n| where ProcessCommandLine has_any (\".js\", \".jse\")\n| where ProcessCommandLine has_any (\"\\\\Downloads\\\\\", \"\\\\AppData\\\\Local\\\\Temp\\\\\", \".zip\")\n| project Timestamp, DeviceName, AccountName, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine\n| order by Timestamp desc"
+    },
+    {
+     "title": "Script host spawning PowerShell, and easinvoker.exe outside System32 (Defender XDR)",
+     "query": "// FBI FLASH CC-111626-MW Gootloader - follow-on PowerShell and easinvoker.exe DLL side-loading\n// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (DeviceProcessEvents)\nDeviceProcessEvents\n| where Timestamp > ago(30d)\n| where (InitiatingProcessFileName in~ (\"wscript.exe\", \"cscript.exe\") and FileName in~ (\"powershell.exe\", \"pwsh.exe\"))\n    or (FileName =~ \"easinvoker.exe\" and not(FolderPath startswith @\"C:\\Windows\\System32\\\"))\n| project Timestamp, DeviceName, AccountName, FileName, FolderPath, ProcessCommandLine, InitiatingProcessFileName\n| order by Timestamp desc"
+    },
+    {
+     "title": "Connections to bashupload.com used for exfiltration (Defender XDR)",
+     "query": "// FBI FLASH CC-111626-MW Gootloader - alternate exfiltration upload site named in the advisory\n// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (DeviceNetworkEvents)\nDeviceNetworkEvents\n| where Timestamp > ago(30d)\n| where RemoteUrl has \"bashupload.com\"\n| project Timestamp, DeviceName, InitiatingProcessAccountName, InitiatingProcessFileName, InitiatingProcessCommandLine, RemoteIP, RemoteUrl\n| order by Timestamp desc"
+    }
+   ],
+   "kqlSearched": "2026-12-10",
+   "links": [
+    {
+     "text": "FBI FLASH CC-111626-MW: Gootloader Malware Using SEO Poisoning and Compromised Websites to Gain Initial Access",
+     "url": "https://www.ic3.gov/CSA/2026/261116.pdf",
+     "date": "2026-11-16"
+    }
+   ]
   }
  ]
 }
