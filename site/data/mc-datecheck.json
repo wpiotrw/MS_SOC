@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T21:21:48Z",
+ "generated": "2026-12-10T21:35:01Z",
  "day": "2026-12-10",
  "spec": "5gf",
  "source": "site/data/campaigns.json (2026-12-10)",
@@ -755,7 +755,7 @@
      "text": "Enterprise deprecation is currently planned to start by the end of January 2027, with completion targeted for the end of April 2027.",
      "post": "2026-12-09",
      "later": false,
-     "link": "https://msmessagecenter.com/MC1585913"
+     "link": "https://mc.merill.net/message/MC1585913"
     },
     {
      "date": "2027-04-30",
@@ -763,7 +763,7 @@
      "text": "Enterprise deprecation is currently planned to start by the end of January 2027, with completion targeted for the end of April 2027.",
      "post": "2026-12-09",
      "later": true,
-     "link": "https://msmessagecenter.com/MC1585913"
+     "link": "https://mc.merill.net/message/MC1585913"
     }
    ],
    "moved": [],

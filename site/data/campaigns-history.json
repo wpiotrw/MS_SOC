@@ -120,6 +120,14 @@
 "updated":"2026-12-08",
 "group":"microsoft",
 "found":"2026-12-09"
+},
+"https://mc.merill.net/message/MC1585009":{
+"title":"MC1585009: Out-of-band hotpatch update for Windows Server 2025",
+"link":"https://mc.merill.net/message/MC1585009",
+"source":"MC - Merill",
+"date":"2026-12-09",
+"group":"community",
+"found":"2026-12-10"
 }
 },
 "final":"2026-12-15",
@@ -5162,14 +5170,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-06",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-07",
 "text":"August 1, 2026."
 },
@@ -5283,6 +5283,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-09",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-10",
 "text":"August 1, 2026."
 },
 {
@@ -5927,22 +5935,6 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-08",
-"text":"early February 2026."
-},
-{
-"src":"MC1182696",
-"key":"#0",
-"was":"Jul 2027",
-"now":"Feb 2027",
-"seen":"2026-12-08",
-"text":"February 2027."
-},
-{
-"src":"MC1182696",
-"key":"early#0",
-"was":"early Dec 2026",
-"now":"early Feb 2026",
 "seen":"2026-12-09",
 "text":"early February 2026."
 },
@@ -6016,6 +6008,22 @@
 "was":"Jul 2027",
 "now":"Feb 2027",
 "seen":"2026-12-09",
+"text":"February 2027."
+},
+{
+"src":"MC1182696",
+"key":"early#0",
+"was":"early Dec 2026",
+"now":"early Feb 2026",
+"seen":"2026-12-10",
+"text":"early February 2026."
+},
+{
+"src":"MC1182696",
+"key":"#0",
+"was":"Jul 2027",
+"now":"Feb 2027",
+"seen":"2026-12-10",
 "text":"February 2027."
 },
 {
@@ -7582,6 +7590,15 @@
 ],
 "log":[
 {
+"date":"2026-12-10",
+"id":"MC1574655",
+"what":"Microsoft revised the post",
+"before":"2026-12-01",
+"after":"2026-12-09",
+"title":"Purview lets admins trim retained OneDrive and SharePoint file versions while retention policies are in effect; preview from early December 2026, GA mid-January to mid-February 2027",
+"link":"https://mc.merill.net/message/MC1574655"
+},
+{
 "date":"2026-12-09",
 "id":"MC1574655",
 "what":"Date moved",
@@ -7888,6 +7905,15 @@
 "after":"Copilot Cowork browser use turns on by default: the agent acts on the web in Edge with the user's own sign-ins, Frontier from 15 December, worldwide from 21 January 2027",
 "title":"Copilot Cowork browser use turns on by default: the agent acts on the web in Edge with the user's own sign-ins, Frontier from 15 December, worldwide from 21 January 2027",
 "link":"https://deltapulse.app/item/MC1585902"
+},
+{
+"date":"2026-12-10",
+"id":"MC1585902",
+"what":"Microsoft revised the post",
+"before":"2026-12-09",
+"after":"2026-12-10",
+"title":"Copilot Cowork browser use turns on by default: the agent acts on the web in Edge with the user's own sign-ins, Frontier from 15 December, worldwide from 21 January 2027",
+"link":"https://deltapulse.app/item/MC1585902"
 }
 ],
 "milestones":{
@@ -7916,6 +7942,16 @@
 "id":"MC1585902",
 "date":"2026-12-09",
 "updated":"2026-12-09",
+"group":"microsoft",
+"found":"2026-12-10"
+},
+"https://mc.merill.net/message/MC1585902":{
+"title":"Browser on by default in Copilot Cowork",
+"link":"https://mc.merill.net/message/MC1585902",
+"source":"Message Center",
+"id":"MC1585902",
+"date":"2026-12-09",
+"updated":"2026-12-10",
 "group":"microsoft",
 "found":"2026-12-10"
 }
@@ -8008,6 +8044,16 @@
 "source":"Main list source",
 "id":"MC1585913",
 "date":"2026-12-09",
+"group":"microsoft",
+"found":"2026-12-10"
+},
+"https://mc.merill.net/message/MC1585913":{
+"title":"Deprecation for Manifest V2 (MV2) browser extensions support in Microsoft Edge",
+"link":"https://mc.merill.net/message/MC1585913",
+"source":"Message Center",
+"id":"MC1585913",
+"date":"2026-12-09",
+"updated":"2026-12-09",
 "group":"microsoft",
 "found":"2026-12-10"
 }
@@ -9606,6 +9652,14 @@
 "date":"2026-12-10",
 "group":"community",
 "found":"2026-12-10"
+},
+"https://daily.entra.news/day/2026-12-10/":{
+"title":"Entra SMS first-factor guidance sets February 1, 2027 migration target — 10 December 2026",
+"link":"https://daily.entra.news/day/2026-12-10/",
+"source":"Daily Entra News",
+"date":"2026-12-10",
+"group":"community",
+"found":"2026-12-10"
 }
 },
 "final":"2027-07-01",
@@ -10417,22 +10471,6 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-08",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#1",
-"was":"late Jun 2026",
-"now":"late Mar 2026",
-"seen":"2026-12-08",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#0",
-"was":"early May 2026",
-"now":"early Mar 2026",
 "seen":"2026-12-09",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
@@ -10506,6 +10544,22 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "seen":"2026-12-09",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#0",
+"was":"early May 2026",
+"now":"early Mar 2026",
+"seen":"2026-12-10",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#1",
+"was":"late Jun 2026",
+"now":"late Mar 2026",
+"seen":"2026-12-10",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -24238,6 +24292,56 @@
 "src":"MC1585913",
 "now":"end of Apr 2027",
 "text":"Enterprise deprecation is currently planned to start by the end of January 2027, with completion targeted for the end of April 2027."
+},
+{
+"day":"2026-12-10",
+"cid":"c-mc1584388",
+"type":"material",
+"name":"Windows Server 2025 hotpatch update: Action required if you manually enabled the optional SMI-S feature, off by default",
+"group":"community",
+"title":"MC1585009: Out-of-band hotpatch update for Windows Server 2025",
+"source":"MC - Merill",
+"link":"https://mc.merill.net/message/MC1585009"
+},
+{
+"day":"2026-12-10",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-105519 Microsoft Internet Information Services Remote Code Execution Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519"
+},
+{
+"day":"2026-12-10",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-145713 Microsoft AutoUpdate (MAU) Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145713"
+},
+{
+"day":"2026-12-10",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"community",
+"title":"NemesIIS CVE-2026-142748: patch and rethink legacy IIS",
+"source":"Ourcloudnetwork",
+"link":"https://ourcloudnetwork.com/nemesiis-cve-2026-142748-patch-and-rethink-legacy-iis/?utm_source=rss&utm_medium=rss&utm_campaign=nemesiis-cve-2026-142748-patch-and-rethink-legacy-iis"
+},
+{
+"day":"2026-12-10",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"Entra SMS first-factor guidance sets February 1, 2027 migration target — 10 December 2026",
+"source":"Daily Entra News",
+"link":"https://daily.entra.news/day/2026-12-10/"
 }
 ],
 "archive":{
@@ -31294,6 +31398,30 @@
 "title":"Microsoft IIS2Bleed CVE-2026-145705: Production Patching and Verification Guide",
 "link":"https://dev.to/naveedkumbhar/microsoft-iis2bleed-cve-2026-145705-production-patching-and-verification-guide-3g5b",
 "source":"NeonTiger12",
+"date":"2026-12-10",
+"group":"community",
+"found":"2026-12-10"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519":{
+"title":"CVE-2026-105519 Microsoft Internet Information Services Remote Code Execution Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-10",
+"group":"microsoft",
+"found":"2026-12-10"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145713":{
+"title":"CVE-2026-145713 Microsoft AutoUpdate (MAU) Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145713",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-10",
+"group":"microsoft",
+"found":"2026-12-10"
+},
+"https://ourcloudnetwork.com/nemesiis-cve-2026-142748-patch-and-rethink-legacy-iis/?utm_source=rss&utm_medium=rss&utm_campaign=nemesiis-cve-2026-142748-patch-and-rethink-legacy-iis":{
+"title":"NemesIIS CVE-2026-142748: patch and rethink legacy IIS",
+"link":"https://ourcloudnetwork.com/nemesiis-cve-2026-142748-patch-and-rethink-legacy-iis/?utm_source=rss&utm_medium=rss&utm_campaign=nemesiis-cve-2026-142748-patch-and-rethink-legacy-iis",
+"source":"Ourcloudnetwork",
 "date":"2026-12-10",
 "group":"community",
 "found":"2026-12-10"
