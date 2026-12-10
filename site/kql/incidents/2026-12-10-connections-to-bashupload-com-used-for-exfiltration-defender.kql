@@ -1,0 +1,16 @@
+// title: Connections to bashupload.com used for exfiltration (Defender XDR)
+// date: 2026-12-10
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents
+// purpose: Threat Research: FBI FLASH: Gootloader uses SEO poisoning and 1,000+ hacked WordPress sites to hand law firms to ransomware crews
+// source: https://www.ic3.gov/CSA/2026/261116.pdf
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// FBI FLASH CC-111626-MW Gootloader - alternate exfiltration upload site named in the advisory
+// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (DeviceNetworkEvents)
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where RemoteUrl has "bashupload.com"
+| project Timestamp, DeviceName, InitiatingProcessAccountName, InitiatingProcessFileName, InitiatingProcessCommandLine, RemoteIP, RemoteUrl
+| order by Timestamp desc

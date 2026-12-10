@@ -1,0 +1,17 @@
+// title: Microsoft 365 Apps on Windows 10, Windows Server 2019 and 2022 above version 2608, the devices MC1585908 rolls back New today
+// date: 2026-12-10
+// product: Defender for Endpoint
+// tables: DeviceTvmSoftwareInventory
+// purpose: DeviceTvmSoftwareInventory rows for Microsoft 365 Apps on Windows 10, Windows Server 2019 and Windows Server 2022, one row per device with the installed build. Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwareinventory-table
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 10 Dec 2026 - devices whose Microsoft 365 Apps will be rolled back to version 2608
+// MC1585908 (9 Dec 2026): Windows 10, Windows Server 2019 and 2022 return to version 2608; security updates for 2608 until 10 Oct 2028.
+// Table and columns: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwareinventory-table
+// Compare Builds with the build Microsoft lists for version 2608 on the Microsoft 365 Apps update history page (not read here).
+// Not run against a tenant in this pass.
+DeviceTvmSoftwareInventory
+| where OSPlatform in ("Windows10", "WindowsServer2019", "WindowsServer2022")
+| where SoftwareVendor == "microsoft" and SoftwareName has_any ("365_apps", "office")
+| summarize Builds = make_set(SoftwareVersion, 10) by DeviceId, DeviceName, OSPlatform, OSVersion
+| order by OSPlatform asc, DeviceName asc

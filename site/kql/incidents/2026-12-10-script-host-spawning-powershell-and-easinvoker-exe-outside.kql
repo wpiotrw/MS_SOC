@@ -1,0 +1,17 @@
+// title: Script host spawning PowerShell, and easinvoker.exe outside System32 (Defender XDR)
+// date: 2026-12-10
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: Threat Research: FBI FLASH: Gootloader uses SEO poisoning and 1,000+ hacked WordPress sites to hand law firms to ransomware crews
+// source: https://www.ic3.gov/CSA/2026/261116.pdf
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// FBI FLASH CC-111626-MW Gootloader - follow-on PowerShell and easinvoker.exe DLL side-loading
+// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (DeviceProcessEvents)
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where (InitiatingProcessFileName in~ ("wscript.exe", "cscript.exe") and FileName in~ ("powershell.exe", "pwsh.exe"))
+    or (FileName =~ "easinvoker.exe" and not(FolderPath startswith @"C:\Windows\System32\"))
+| project Timestamp, DeviceName, AccountName, FileName, FolderPath, ProcessCommandLine, InitiatingProcessFileName
+| order by Timestamp desc

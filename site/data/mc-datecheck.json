@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-09T21:39:49Z",
- "day": "2026-12-09",
+ "generated": "2026-12-10T09:00:26Z",
+ "day": "2026-12-10",
  "spec": "5gf",
- "source": "site/data/campaigns.json (2026-12-09)",
- "count": 43,
+ "source": "site/data/campaigns.json (2026-12-10)",
+ "count": 45,
  "byMc": {
   "MC1221452": {
    "says": [
@@ -742,6 +742,80 @@
     }
    ],
    "verdict": "moved"
+  },
+  "MC1467356": {
+   "says": [
+    "2027-01-05",
+    "2027-04-25"
+   ],
+   "others": [
+    {
+     "date": "2027-01-31",
+     "src": "MC1585913",
+     "text": "Enterprise deprecation starts by the end of January 2027 and is targeted to complete by the end of April 2027",
+     "post": "2026-12-09",
+     "later": false,
+     "link": "https://deltapulse.app/item/MC1585913"
+    },
+    {
+     "date": "2027-04-30",
+     "src": "MC1585913",
+     "text": "Enterprise deprecation starts by the end of January 2027 and is targeted to complete by the end of April 2027",
+     "post": "2026-12-09",
+     "later": true,
+     "link": "https://deltapulse.app/item/MC1585913"
+    }
+   ],
+   "moved": [],
+   "newer": [
+    {
+     "id": "MC1585913",
+     "date": "2026-12-09",
+     "title": "Reminder: Deprecation for Manifest V2 (MV2) browser extensions support in Microsoft Edge"
+    }
+   ],
+   "why": [],
+   "campaigns": [
+    {
+     "id": "c-item-mc1585913",
+     "name": "Deprecation for Manifest V2 (MV2) browser extensions support in Microsoft Edge"
+    }
+   ],
+   "verdict": "moved"
+  },
+  "MC1585913": {
+   "says": [
+    "2027-01-31",
+    "2027-04-30"
+   ],
+   "others": [
+    {
+     "date": "2027-01-05",
+     "src": "MC1467356",
+     "text": "We will begin rolling out on early January 2027 and expect to complete by late April 2027.",
+     "post": "2026-09-04",
+     "later": false,
+     "link": "https://mc.merill.net/message/MC1467356"
+    },
+    {
+     "date": "2027-04-25",
+     "src": "MC1467356",
+     "text": "We will begin rolling out on early January 2027 and expect to complete by late April 2027.",
+     "post": "2026-09-04",
+     "later": false,
+     "link": "https://mc.merill.net/message/MC1467356"
+    }
+   ],
+   "moved": [],
+   "newer": [],
+   "why": [],
+   "campaigns": [
+    {
+     "id": "c-item-mc1585913",
+     "name": "Deprecation for Manifest V2 (MV2) browser extensions support in Microsoft Edge"
+    }
+   ],
+   "verdict": "differs"
   },
   "MC1235720": {
    "says": [

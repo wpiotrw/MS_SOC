@@ -1,0 +1,18 @@
+// title: Edge extensions installed across devices, the inventory to review before Manifest V2 extensions stop running (MC1585913) New today
+// date: 2026-12-10
+// product: Defender for Endpoint
+// tables: DeviceTvmBrowserExtensionsKB
+// purpose: DeviceTvmBrowserExtensions rows for Microsoft Edge, one row per extension with the number of devices, versions and whether it is turned on, joined to DeviceTvmBrowserExtensionsKB for the risk level. Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmbrowserextensions-table
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 10 Dec 2026 - Edge extension inventory before the Manifest V2 deprecation
+// MC1585913 (9 Dec 2026, reminder of MC1467356): MV2 extensions stop running in Edge; enterprise deprecation end of Jan to end of Apr 2027.
+// Tables and columns: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmbrowserextensions-table
+//                     https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmbrowserextensionskb-table
+// Neither table carries the manifest version: check each extension against the Edge Add-ons store. Not run against a tenant in this pass.
+DeviceTvmBrowserExtensions
+| where BrowserName =~ "edge"
+| summarize Devices = dcount(DeviceId), Versions = make_set(ExtensionVersion, 10), TurnedOn = countif(IsActivated == "true") by ExtensionId, ExtensionName, ExtensionVendor
+| join kind=leftouter (DeviceTvmBrowserExtensionsKB | where BrowserName =~ "edge" | summarize ExtensionRisk = any(ExtensionRisk) by ExtensionId) on ExtensionId
+| project ExtensionName, ExtensionVendor, ExtensionId, Devices, TurnedOn, Versions, ExtensionRisk
+| order by Devices desc

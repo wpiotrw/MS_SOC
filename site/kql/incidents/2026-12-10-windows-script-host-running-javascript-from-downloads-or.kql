@@ -1,0 +1,18 @@
+// title: Windows Script Host running JavaScript from Downloads or an opened archive (Defender XDR)
+// date: 2026-12-10
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: Threat Research: FBI FLASH: Gootloader uses SEO poisoning and 1,000+ hacked WordPress sites to hand law firms to ransomware crews
+// source: https://www.ic3.gov/CSA/2026/261116.pdf
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// FBI FLASH CC-111626-MW Gootloader - JavaScript from a downloaded ZIP run by Windows Script Host
+// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (DeviceProcessEvents)
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("wscript.exe", "cscript.exe")
+| where ProcessCommandLine has_any (".js", ".jse")
+| where ProcessCommandLine has_any ("\\Downloads\\", "\\AppData\\Local\\Temp\\", ".zip")
+| project Timestamp, DeviceName, AccountName, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine
+| order by Timestamp desc

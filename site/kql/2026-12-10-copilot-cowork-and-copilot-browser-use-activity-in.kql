@@ -1,0 +1,19 @@
+// title: Copilot Cowork and Copilot browser-use activity in the unified audit log, by user and site, from the default-on rollout of MC1585902 New today
+// date: 2026-12-10
+// product: Defender for Cloud Apps
+// tables: CloudAppEvents
+// purpose: CloudAppEvents rows from the last 30 days whose application or raw record names Copilot and whose raw record mentions browser use, summarised per user and day with the sites named in the record. Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 10 Dec 2026 - Copilot Cowork browser use, audit baseline before the default-on rollout
+// MC1585902 (9 Dec 2026): browser use in Copilot Cowork on by default; Frontier 15 Dec 2026, worldwide from 21 Jan 2027.
+// Microsoft: browser activity is recorded in the unified audit log. Operation names are not stated by Microsoft (filter inferred).
+// Table and columns: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table
+// Not run against a tenant in this pass.
+CloudAppEvents
+| where Timestamp > ago(30d)
+| where Application has "Copilot" or tostring(RawEventData) has "Copilot"
+| where tostring(RawEventData) has_any ("Browser", "browser", "Cowork")
+| extend Url = extract(@'"(https?://[^"]+)"', 1, tostring(RawEventData))
+| summarize Events = count(), Actions = make_set(ActionType, 20), Sites = make_set(Url, 20) by AccountDisplayName, AccountObjectId, Day = bin(Timestamp, 1d)
+| order by Day desc, Events desc
