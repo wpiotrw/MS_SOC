@@ -20,6 +20,7 @@ https://learn.microsoft.com/en-us/defender-cloud-apps/applications-inventory
 https://learn.microsoft.com/en-us/defender-cloud-apps/best-practices
 https://learn.microsoft.com/en-us/defender-cloud-apps/caac-known-issues
 https://learn.microsoft.com/en-us/defender-cloud-apps/data-protection-policies
+https://learn.microsoft.com/en-us/defender-cloud-apps/enable-instant-visibility-protection-and-governance-actions-for-your-apps
 https://learn.microsoft.com/en-us/defender-cloud-apps/general-setup
 https://learn.microsoft.com/en-us/defender-cloud-apps/investigate-risky-oauth
 https://learn.microsoft.com/en-us/defender-cloud-apps/manage-admins

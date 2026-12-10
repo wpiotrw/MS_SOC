@@ -11,6 +11,7 @@ https://learn.microsoft.com/en-us/entra/agent-id/manage-client-id-metadata-docum
 https://learn.microsoft.com/en-us/entra/agent-id/secure-mcp-server-with-entra-id
 https://learn.microsoft.com/en-us/entra/agent-id/understand-agent-sso-provisioning-authorization
 https://learn.microsoft.com/en-us/entra/agent-id/what-is-microsoft-entra-agent-id
+https://learn.microsoft.com/en-us/entra/agent-id/whats-new-agent-id
 https://learn.microsoft.com/en-us/entra/architecture/governance-deployment-employee-access
 https://learn.microsoft.com/en-us/entra/architecture/governance-deployment-intro
 https://learn.microsoft.com/en-us/entra/architecture/governance-deployment-privileged-identities
@@ -32,6 +33,7 @@ https://learn.microsoft.com/en-us/entra/external-id/cross-tenant-access-settings
 https://learn.microsoft.com/en-us/entra/external-id/customers/ai-agent-toolkit-overview
 https://learn.microsoft.com/en-us/entra/external-id/customers/concept-bring-your-own-ux
 https://learn.microsoft.com/en-us/entra/external-id/customers/concept-choose-authentication-approach
+https://learn.microsoft.com/en-us/entra/external-id/customers/concept-custom-extensions
 https://learn.microsoft.com/en-us/entra/external-id/customers/concept-custom-url-domain
 https://learn.microsoft.com/en-us/entra/external-id/customers/concept-multifactor-authentication-customers
 https://learn.microsoft.com/en-us/entra/external-id/customers/concept-planning-your-solution
@@ -43,8 +45,10 @@ https://learn.microsoft.com/en-us/entra/external-id/customers/how-to-configure-b
 https://learn.microsoft.com/en-us/entra/external-id/customers/how-to-custom-oidc-federation-customers
 https://learn.microsoft.com/en-us/entra/external-id/customers/how-to-enable-password-reset-customers
 https://learn.microsoft.com/en-us/entra/external-id/customers/how-to-entra-id-federation-customers
+https://learn.microsoft.com/en-us/entra/external-id/customers/how-to-migrate-passwords-just-in-time
 https://learn.microsoft.com/en-us/entra/external-id/customers/how-to-sign-in-alias
 https://learn.microsoft.com/en-us/entra/external-id/customers/how-to-sign-in-with-passkey
+https://learn.microsoft.com/en-us/entra/external-id/customers/how-to-synchronize-password-resets-to-legacy-identity-provider
 https://learn.microsoft.com/en-us/entra/external-id/customers/plan-your-migratio
 https://learn.microsoft.com/en-us/entra/external-id/customers/plan-your-migration-from-b2c-to-external-id
 https://learn.microsoft.com/en-us/entra/external-id/customers/plan-your-migration…
@@ -255,6 +259,7 @@ https://learn.microsoft.com/en-us/entra/id-protection/concept-identity-protectio
 https://learn.microsoft.com/en-us/entra/id-protection/concept-identity-protection-risks
 https://learn.microsoft.com/en-us/entra/id-protection/concept-identity-protection-unified-risk
 https://learn.microsoft.com/en-us/entra/id-protection/concept-identity-protection-user-experience
+https://learn.microsoft.com/en-us/entra/id-protection/concept-risky-agents
 https://learn.microsoft.com/en-us/entra/id-protection/howto-export-risk-data
 https://learn.microsoft.com/en-us/entra/id-protection/howto-identity-protection-configure-risk-policies
 https://learn.microsoft.com/en-us/entra/identity
