@@ -1,40 +1,24 @@
 {
- "generated": "2026-12-09T21:39:53Z",
- "day": "2026-12-09",
+ "generated": "2026-12-10T06:47:15Z",
+ "day": "2026-12-10",
  "spec": "5gi",
  "window": {
   "days": 7,
-  "since": "2026-12-02",
+  "since": "2026-12-03",
   "briefs": [
-   "2026-12-02",
    "2026-12-03",
    "2026-12-04",
    "2026-12-05",
    "2026-12-06",
    "2026-12-07",
    "2026-12-08",
-   "2026-12-09"
+   "2026-12-09",
+   "2026-12-10"
   ]
  },
- "mustCover": 19,
+ "mustCover": 12,
  "uncovered": [],
- "skipped": [
-  {
-   "id": "MC1575863",
-   "title": "Power Apps - Information regarding the end of availability for modern table control for canvas apps",
-   "why": [
-    "retirement"
-   ],
-   "action": null,
-   "tech": [
-    "Power Apps"
-   ],
-   "first": "2026-12-02",
-   "summary": "Power Apps - Information regarding the end of availability for modern table control for canvas apps",
-   "link": "https://msmessagecenter.com/MC1575863",
-   "skip": "Power Apps canvas-app UI control (modern table) retires on 1 June 2027; a maker migration with no identity, data-access or detection impact for this SOC."
-  }
- ],
+ "skipped": [],
  "viaCampaign": [],
  "rule": "new in the window and major, or with an act-by date, or a retirement, or a plan for change with Admin impact"
 }
