@@ -5178,14 +5178,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-06",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-07",
 "text":"August 1, 2026."
 },
@@ -5299,6 +5291,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-09",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-10",
 "text":"August 1, 2026."
 },
 {
@@ -5959,22 +5959,6 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-08",
-"text":"early February 2026."
-},
-{
-"src":"MC1182696",
-"key":"#0",
-"was":"Jul 2027",
-"now":"Feb 2027",
-"seen":"2026-12-08",
-"text":"February 2027."
-},
-{
-"src":"MC1182696",
-"key":"early#0",
-"was":"early Dec 2026",
-"now":"early Feb 2026",
 "seen":"2026-12-09",
 "text":"early February 2026."
 },
@@ -6048,6 +6032,22 @@
 "was":"Jul 2027",
 "now":"Feb 2027",
 "seen":"2026-12-09",
+"text":"February 2027."
+},
+{
+"src":"MC1182696",
+"key":"early#0",
+"was":"early Dec 2026",
+"now":"early Feb 2026",
+"seen":"2026-12-10",
+"text":"early February 2026."
+},
+{
+"src":"MC1182696",
+"key":"#0",
+"was":"Jul 2027",
+"now":"Feb 2027",
+"seen":"2026-12-10",
 "text":"February 2027."
 },
 {
@@ -7964,20 +7964,20 @@
 "label":"early Jan 2027",
 "text":"We will begin rolling out on early January 2027 and expect to complete by late April 2027."
 },
-"MC1585913|no exact date enterprise deprecation starts by the end of an#0":{
+"MC1585913|enterprise deprecation is currently planned to start by the #0":{
 "date":"2027-01-31",
 "label":"end of Jan 2027",
-"text":"Enterprise deprecation starts by the end of January 2027 and is targeted to complete by the end of April 2027"
+"text":"Enterprise deprecation is currently planned to start by the end of January 2027, with completion targeted for the end of April 2027."
 },
 "MC1467356|we will begin rolling out on early and expect to complete by#1":{
 "date":"2027-04-25",
 "label":"late Apr 2027",
 "text":"We will begin rolling out on early January 2027 and expect to complete by late April 2027."
 },
-"MC1585913|no exact date enterprise deprecation starts by the end of an#1":{
+"MC1585913|enterprise deprecation is currently planned to start by the #1":{
 "date":"2027-04-30",
 "label":"end of Apr 2027",
-"text":"Enterprise deprecation starts by the end of January 2027 and is targeted to complete by the end of April 2027"
+"text":"Enterprise deprecation is currently planned to start by the end of January 2027, with completion targeted for the end of April 2027."
 }
 },
 "moves":[],
@@ -10449,22 +10449,6 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-08",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#1",
-"was":"late Jun 2026",
-"now":"late Mar 2026",
-"seen":"2026-12-08",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#0",
-"was":"early May 2026",
-"now":"early Mar 2026",
 "seen":"2026-12-09",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
@@ -10538,6 +10522,22 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "seen":"2026-12-09",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#0",
+"was":"early May 2026",
+"now":"early Mar 2026",
+"seen":"2026-12-10",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#1",
+"was":"late Jun 2026",
+"now":"late Mar 2026",
+"seen":"2026-12-10",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -24220,6 +24220,24 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"day":"2026-12-10",
+"cid":"c-item-mc1585913",
+"type":"milestone",
+"name":"Deprecation for Manifest V2 (MV2) browser extensions support in Microsoft Edge",
+"src":"MC1585913",
+"now":"end of Jan 2027",
+"text":"Enterprise deprecation is currently planned to start by the end of January 2027, with completion targeted for the end of April 2027."
+},
+{
+"day":"2026-12-10",
+"cid":"c-item-mc1585913",
+"type":"milestone",
+"name":"Deprecation for Manifest V2 (MV2) browser extensions support in Microsoft Edge",
+"src":"MC1585913",
+"now":"end of Apr 2027",
+"text":"Enterprise deprecation is currently planned to start by the end of January 2027, with completion targeted for the end of April 2027."
 }
 ],
 "archive":{
