@@ -4571,6 +4571,264 @@
      "date": "2026-11-16"
     }
    ]
+  },
+  {
+   "id": "auto-stopransomware-safepay-ransomware-2026-10-20",
+   "title": "#StopRansomware: SafePay - VPN brute force and edge-device CVEs, data stolen to OneDrive and Backblaze, backups wiped",
+   "match": [
+    "SafePay"
+   ],
+   "areas": [
+    "Identity attacks",
+    "Vulnerabilities"
+   ],
+   "status": "active",
+   "updated": "2026-12-11",
+   "by": "morning routine",
+   "summary": "The joint #StopRansomware advisory of 20 Oct 2026 describes SafePay, a ransomware group active since August 2024 that has hit at least 600 victims in North America, South America, Europe and Australia. It gets in through exposed or brute-forced credentials on VPNs (often from Mullvad addresses and phished accounts) and by exploiting internet-facing systems: CVE-2020-3259 and CVE-2023-20269 on edge devices, CVE-2023-27532, CVE-2024-40711 and CVE-2024-40766. Inside, it gives itself admin rights, moves with PsExec, WinRM and RDP, disables security software and sometimes changes user passwords. Data is compressed with 7-Zip, WinRAR or RClone and taken out with WinSCP, RClone, FileZilla, Backblaze b2.exe or OneDrive; then it stops Volume Shadow Copy, resets NAS devices and encrypts files with the .SafePay extension. The advisory does not mention Entra ID or Microsoft 365, but names OneDrive as an exfiltration channel.",
+   "timeline": [
+    {
+     "date": "2024-08-01",
+     "text": "SafePay becomes highly active (the advisory gives August 2024, no day).",
+     "src": "FBI IC3"
+    },
+    {
+     "date": "2026-08-01",
+     "text": "Latest investigations cited in the advisory; indicators were observed from November 2024 to August 2026.",
+     "src": "FBI IC3"
+    },
+    {
+     "date": "2026-10-20",
+     "text": "FBI and partners publish the #StopRansomware: SafePay Ransomware advisory with indicators and mitigations.",
+     "src": "FBI IC3"
+    }
+   ],
+   "rootCause": "Remote access that accepts a password alone - VPNs and internet-facing servers without MFA, or devices left unpatched against known exploited CVEs - lets the group log in with brute-forced or phished credentials, and broad admin rights plus reachable backups let it encrypt and block recovery.",
+   "attacker": [
+    "Brute-forces or reuses exposed credentials against VPNs, connecting from Mullvad VPN addresses and phished account profiles.",
+    "Exploits CVE-2020-3259 and CVE-2023-20269 on edge devices and CVE-2023-27532, CVE-2024-40711 and CVE-2024-40766 on internet-facing systems with automated scripts.",
+    "Gains admin rights on existing or new accounts, bypasses UAC, impersonates tokens and changes user passwords to block valid logins.",
+    "Moves laterally with PsExec, WinRM and RDP; uses Mimikatz, ShareFinder.ps1, SharpShares, NetExec, ScreenConnect, AnyDesk and TeamViewer.",
+    "Disables security software (Windows Defender during RDP sessions), packs its binaries and may delete itself after encryption.",
+    "Exfiltrates with 7-Zip, WinRAR, RClone, WinSCP, FileZilla, Backblaze b2.exe and OneDrive; stops Volume Shadow Copy, resets NAS devices and encrypts with ChaCha20 and RSA (.SafePay extension)."
+   ],
+   "iocs": [
+    "88.119.167[.]239 (soc.dll C2)",
+    "167.235.225[.]149 (client login panels)",
+    "173.194.194[.]94 (hosting victim data)",
+    "5.255.11[.]134",
+    "37.10.71[.]188",
+    "77.37.49[.]40",
+    "SHA-1 07353237350c35d6dc2c8f143b649cd07c71f62b (1.exe, ransomware binary)",
+    "SHA-256 921df888aaabcd828a3723f4c9f5fe8b8379c6b7067d16b2ea10152300417eae (soc.dll)",
+    "Host names WIN-SBOE3CPNAL, WIN-3IUUOFVTQAR, WIN-DK18BI83M0S, WIN-I1HRRJHCEIV",
+    "Encrypted file extension .SafePay"
+   ],
+   "remediation": [
+    {
+     "text": "Patch known exploited vulnerabilities first, above all on internet-facing systems and edge devices (CVE-2020-3259, CVE-2023-20269, CVE-2023-27532, CVE-2024-40711, CVE-2024-40766).",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "harden"
+    },
+    {
+     "text": "Require MFA wherever possible, especially for webmail, VPNs and accounts that reach critical systems.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "harden"
+    },
+    {
+     "text": "Follow NIST password guidance: 15-64 characters, hashed and salted storage, no reuse, lockout after failed logins, no hints and no forced resets more than once a year.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "harden"
+    },
+    {
+     "text": "Keep offline, encrypted, immutable backups and test restores; keep copies of sensitive data in a separate, segmented location.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "harden"
+    },
+    {
+     "text": "Review domain controllers, servers, workstations and Active Directory for new, inactive or unrecognized accounts; audit admin accounts, apply least privilege and just-in-time admin access.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "investigate"
+    },
+    {
+     "text": "Segment networks, disable unused ports, block untrusted origins from internal remote services and restrict command-line and scripting activity where possible.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "harden"
+    },
+    {
+     "text": "Monitor traffic for lateral movement with EDR and test security controls against the advisory's ATT&CK techniques.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "detect"
+    },
+    {
+     "text": "Turn on Defender for Endpoint tamper protection and the attack surface reduction rule 'Use advanced protection against ransomware', and block or alert on PsExec and WMI process creation with the ASR rule 'Block process creations originating from PSExec and WMI commands'.",
+     "from": "ours",
+     "phase": "harden"
+    },
+    {
+     "text": "Run the three KQL hunts below for the advisory's IPs and hashes, tool use and OneDrive or Backblaze uploads; isolate any device that matches and reset credentials of accounts used on it.",
+     "from": "ours",
+     "phase": "investigate"
+    }
+   ],
+   "kql": [
+    {
+     "title": "SafePay indicators: IPs and file hashes from the advisory (Defender XDR)",
+     "query": "// #StopRansomware SafePay (20 Oct 2026) - network and file indicators from the advisory\n// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (DeviceNetworkEvents, DeviceFileEvents)\nlet SafePayIPs = dynamic([\"88.119.167.239\", \"167.235.225.149\", \"173.194.194.94\", \"5.255.11.134\", \"37.10.71.188\", \"77.37.49.40\"]);\nlet SafePaySha1 = dynamic([\"07353237350c35d6dc2c8f143b649cd07c71f62b\"]);\nlet SafePaySha256 = dynamic([\"921df888aaabcd828a3723f4c9f5fe8b8379c6b7067d16b2ea10152300417eae\"]);\nunion\n (DeviceNetworkEvents | where Timestamp > ago(30d) | where RemoteIP in (SafePayIPs)\n  | project Timestamp, DeviceName, Hit = RemoteIP, InitiatingProcessFileName, InitiatingProcessAccountName),\n (DeviceFileEvents | where Timestamp > ago(30d) | where SHA1 in (SafePaySha1) or SHA256 in (SafePaySha256) or FileName endswith \".SafePay\"\n  | project Timestamp, DeviceName, Hit = FileName, InitiatingProcessFileName, InitiatingProcessAccountName)\n| order by Timestamp desc"
+    },
+    {
+     "title": "SafePay tooling: shadow copy removal, PsExec, ShareFinder and RClone or b2 uploads (Defender XDR)",
+     "query": "// #StopRansomware SafePay (20 Oct 2026) - tools and recovery inhibition named in the advisory\n// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (DeviceProcessEvents)\nDeviceProcessEvents\n| where Timestamp > ago(14d)\n| where (FileName in~ (\"vssadmin.exe\", \"wmic.exe\") and ProcessCommandLine has_any (\"delete shadows\", \"shadowcopy delete\"))\n   or (FileName =~ \"net.exe\" and ProcessCommandLine has \"stop\" and ProcessCommandLine has_any (\"vss\", \"Volume Shadow Copy\"))\n   or FileName in~ (\"psexec.exe\", \"psexec64.exe\", \"psexesvc.exe\", \"rclone.exe\", \"b2.exe\", \"winscp.exe\", \"sharpshares.exe\")\n   or ProcessCommandLine has_any (\"ShareFinder.ps1\", \"Invoke-ShareFinder\", \"rclone copy\", \"b2 upload\")\n| project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName\n| order by Timestamp desc"
+    },
+    {
+     "title": "VPN-style password spray then success: many failed accounts from one IP, interactive and non-interactive (Microsoft Sentinel)",
+     "query": "// #StopRansomware SafePay (20 Oct 2026) - brute force / credential reuse against remote access federated to Entra ID\n// Microsoft Sentinel; diagnostic categories SignInLogs and NonInteractiveUserSignInLogs\nlet window = 1d;\nunion SigninLogs, AADNonInteractiveUserSignInLogs\n| where TimeGenerated > ago(window)\n| summarize Failed = countif(ResultType != \"0\"), Succeeded = countif(ResultType == \"0\"), Accounts = dcount(UserPrincipalName), SuccessUsers = make_set_if(UserPrincipalName, ResultType == \"0\", 20), Apps = make_set(AppDisplayName, 10) by IPAddress\n| where Accounts >= 10 and Failed >= 20\n| order by Failed desc"
+    }
+   ],
+   "kqlSearched": "2026-12-11",
+   "links": [
+    {
+     "text": "#StopRansomware: SafePay Ransomware (FBI IC3, joint advisory)",
+     "url": "https://www.ic3.gov/CSA/2026/261020.pdf",
+     "date": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "auto-fortibleed-operations-continue-targeting-2026-10-06",
+   "title": "FortiBleed: credential broker behind 86,000+ compromised FortiGate VPNs locks owners out and sprays Active Directory",
+   "match": [
+    "FortiBleed",
+    "JCSA-20261006-01"
+   ],
+   "areas": [
+    "Identity attacks",
+    "Vulnerabilities"
+   ],
+   "status": "active",
+   "updated": "2026-12-11",
+   "by": "morning routine",
+   "summary": "The joint FBI and U.S. Secret Service advisory JCSA-20261006-01 (6 Oct 2026) describes FortiBleed as a credential-harvesting and initial-access-broker operation against internet-facing FortiGate firewalls and SSL VPN gateways, not a single software flaw; it names no CVE. Citing SOCRadar, it counts more than 86,644 compromised devices in 194 countries. The operators scan for exposed SSL VPN portals, stuff and spray credentials from leaks and infostealer logs, dump FortiOS user databases and session tokens, crack hashes offline on rented GPUs and create new admin accounts; some victims are locked out when original accounts are deleted or their passwords changed. With valid VPN credentials they enumerate Active Directory and spray passwords inside the network, and sell the access; INC/Lynx and Payload ransomware affiliates are named as buyers.",
+   "timeline": [
+    {
+     "date": "2026-06-18",
+     "text": "Earliest activity date in the advisory's IP table (activity listed from 18 Jun to 23 Jul 2026).",
+     "src": "FBI IC3"
+    },
+    {
+     "date": "2026-07-23",
+     "text": "Latest activity date in the advisory's IP table.",
+     "src": "FBI IC3"
+    },
+    {
+     "date": "2026-10-06",
+     "text": "FBI and U.S. Secret Service publish JCSA-20261006-01 with IPs, compromised account names and mitigations.",
+     "src": "FBI IC3"
+    }
+   ],
+   "rootCause": "FortiGate SSL VPN and admin interfaces exposed to the internet with password-only logins, reused or leaked credentials and legacy password hashes let the operators log in, copy the user database and session tokens, and pivot into Active Directory with the same credentials.",
+   "attacker": [
+    "Scans the internet for exposed FortiGate SSL VPN portals.",
+    "Credential stuffing and password spraying with leak dumps and infostealer logs.",
+    "Dumps FortiOS user databases and session tokens; cracks the hashes offline with Hashcat and Hashtopolis on rented GPUs.",
+    "Creates new administrative accounts; deletes or re-passwords original accounts, locking owners out; may use SSH when the port is open.",
+    "Enumerates Active Directory accounts with valid credentials and sprays passwords to widen access.",
+    "Sells access as an initial access broker; INC/Lynx and Payload ransomware affiliates are named as downstream users."
+   ],
+   "iocs": [
+    "45.154.12[.]132 (C2 server)",
+    "154.202.59[.]169 (proxy node)",
+    "103.27.186[.]156 (proxy node)",
+    "45.155.250[.]158 (beacon relay)",
+    "85.11.187[.]8 (Hashtopolis-linked)",
+    "193.8.187[.]2, 193.8.187[.]42",
+    "185.136.15[.]43 (seen 27 Jun - 23 Jul 2026)",
+    "Beacon ports 4332 and 4432 (usually HTTPS)",
+    "Rogue or compromised admin names: adminin, forticloud-tech, gttadmin, Technical_support, my_admin, forti_support2, fortiAdmin, fgtsecure, districtadmin, roadmin, adminsslvpn, support_fortinet, forticloud-sync, pakedge, system_config, fgtsec"
+   ],
+   "remediation": [
+    {
+     "text": "Terminate all admin and VPN sessions and reset every Fortinet VPN and admin password.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "contain"
+    },
+    {
+     "text": "Isolate compromised hosts, report to FBI or USSS and apply eviction countermeasures (CISA Eviction Strategies Tool).",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "contain"
+    },
+    {
+     "text": "Validate the configuration against a known-good baseline and look for unrecognized accounts; review and rotate REST API keys, removing unknown ones.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "eradicate"
+    },
+    {
+     "text": "Review firewall, VPN, authentication and domain controller logs for lateral movement and unauthorized changes.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "investigate"
+    },
+    {
+     "text": "Restrict external management with trusted hosts, better a local-in policy, best no internet administration at all.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "harden"
+    },
+    {
+     "text": "Enable phishing-resistant MFA on remote access and admin accounts, including external gateways and admin interfaces.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "harden"
+    },
+    {
+     "text": "Confirm PBKDF2 hashing for admin credentials and remove legacy hashes (FortiOS 7.2.11 or later, per Fortinet).",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "harden"
+    },
+    {
+     "text": "Reset the Active Directory passwords of every account that used the FortiGate VPN in the exposure window, and if the VPN authenticates through Entra ID (SAML), revoke those users' sessions and require MFA through Conditional Access for the VPN app.",
+     "from": "ours",
+     "phase": "contain"
+    },
+    {
+     "text": "Send FortiGate logs to Microsoft Sentinel (Fortinet via CEF/AMA connector) and alert on new admin accounts and VPN logins from the advisory's IPs.",
+     "from": "ours",
+     "phase": "detect"
+    }
+   ],
+   "kql": [
+    {
+     "title": "FortiBleed IPs in sign-ins (interactive and non-interactive) and device traffic (Sentinel / Defender XDR)",
+     "query": "// FortiBleed JCSA-20261006-01 - advisory IPs in Entra sign-ins and endpoint traffic\n// Microsoft Sentinel with Defender XDR tables; diagnostic categories SignInLogs, NonInteractiveUserSignInLogs; Defender for Endpoint P2\nlet FortiBleedIPs = dynamic([\"45.154.12.132\", \"154.202.59.169\", \"103.27.186.156\", \"45.155.250.158\", \"85.11.187.8\", \"193.8.187.2\", \"193.8.187.42\", \"185.136.15.43\"]);\nunion\n (union SigninLogs, AADNonInteractiveUserSignInLogs | where TimeGenerated > ago(90d) | where IPAddress in (FortiBleedIPs)\n  | project TimeGenerated, Source = \"Entra sign-in\", Who = UserPrincipalName, IP = IPAddress, What = AppDisplayName, ResultType),\n (DeviceNetworkEvents | where Timestamp > ago(30d) | where RemoteIP in (FortiBleedIPs) or RemotePort in (4332, 4432)\n  | project TimeGenerated = Timestamp, Source = \"Device traffic\", Who = DeviceName, IP = RemoteIP, What = InitiatingProcessFileName, ResultType = tostring(RemotePort))\n| order by TimeGenerated desc"
+    },
+    {
+     "title": "Active Directory password spray from one source (Defender for Identity)",
+     "query": "// FortiBleed JCSA-20261006-01 - AD enumeration and password spraying with stolen VPN credentials\n// Defender XDR advanced hunting; Microsoft Defender for Identity sensors on domain controllers (IdentityLogonEvents)\nIdentityLogonEvents\n| where Timestamp > ago(7d)\n| where ActionType == \"LogonFailed\"\n| summarize Accounts = dcount(AccountName), Failures = count(), Sample = make_set(AccountName, 15), Protocols = make_set(Protocol) by IPAddress, DeviceName\n| where Accounts >= 10\n| order by Accounts desc"
+    },
+    {
+     "title": "FortiGate admin names from the advisory in firewall logs (Microsoft Sentinel)",
+     "query": "// FortiBleed JCSA-20261006-01 - rogue or compromised FortiGate admin accounts named in Table 2\n// Microsoft Sentinel; FortiGate logs via the Fortinet CEF/AMA data connector (CommonSecurityLog)\nlet RogueAdmins = dynamic([\"adminin\", \"forticloud-tech\", \"gttadmin\", \"Technical_support\", \"my_admin\", \"forti_support2\", \"fortiAdmin\", \"fgtsecure\", \"districtadmin\", \"roadmin\", \"adminsslvpn\", \"support_fortinet\", \"forticloud-sync\", \"pakedge\", \"system_config\", \"fgtsec\"]);\nCommonSecurityLog\n| where TimeGenerated > ago(90d)\n| where DeviceVendor == \"Fortinet\"\n| where SourceUserName in~ (RogueAdmins) or DestinationUserName in~ (RogueAdmins) or Message has_any (RogueAdmins)\n| project TimeGenerated, DeviceName, Activity, SourceIP, SourceUserName, DestinationUserName, Message\n| order by TimeGenerated desc"
+    }
+   ],
+   "kqlSearched": "2026-12-11",
+   "links": [
+    {
+     "text": "FortiBleed Operations Continue Targeting Exposed Systems Leading to Reports of Lockouts (FBI / USSS JCSA-20261006-01)",
+     "url": "https://www.ic3.gov/CSA/2026/261006.pdf",
+     "date": "2026-10-06"
+    }
+   ]
   }
  ]
 }
