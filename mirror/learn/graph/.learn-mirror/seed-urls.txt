@@ -179,6 +179,7 @@ https://learn.microsoft.com/en-us/graph/api/security-casemanagement-case-post-ac
 https://learn.microsoft.com/en-us/graph/api/security-incident-mergeincidents
 https://learn.microsoft.com/en-us/graph/api/security-security-gethuntingschema
 https://learn.microsoft.com/en-us/graph/api/security-security-gethuntingschematables
+https://learn.microsoft.com/en-us/graph/api/security-security-runhuntingquery
 https://learn.microsoft.com/en-us/graph/api/site-list
 https://learn.microsoft.com/en-us/graph/api/tenantprotectionscopecontainer-compute
 https://learn.microsoft.com/en-us/graph/api/unifiedroledefinition-delete
@@ -190,6 +191,7 @@ https://learn.microsoft.com/en-us/graph/applications-authenticationbehaviors
 https://learn.microsoft.com/en-us/graph/archive-mailbox-mail-api
 https://learn.microsoft.com/en-us/graph/best-practices-concept
 https://learn.microsoft.com/en-us/graph/changenotifications-for-presence
+https://learn.microsoft.com/en-us/graph/cloud-communication-online-meeting-application-access-policy
 https://learn.microsoft.com/en-us/graph/connecting-external-content-manage-connections
 https://learn.microsoft.com/en-us/graph/control-enhanced-personalization-privacy
 https://learn.microsoft.com/en-us/graph/identitygovernance-lifecycleworkflows-task-arguments

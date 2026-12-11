@@ -181,6 +181,7 @@ https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/direct-ea
 https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/direct-ea-azure-usage-charges-invoices
 https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/ea-pricing
 https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/elevate-access-global-admin
+https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/manage-office-subscriptions-azure-portal
 https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/mca-online-ea-transfer
 https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/mca-request-billing-ownership
 https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/mca-section-invoice
