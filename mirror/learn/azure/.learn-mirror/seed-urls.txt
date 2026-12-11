@@ -125,6 +125,7 @@ https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aaduserri
 https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs
 https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azfwnetworkrule
 https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azureactivity
+https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/intuneauditlogs
 https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/intunedevices
 https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs
 https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs
@@ -727,6 +728,7 @@ https://learn.microsoft.com/en-us/azure/virtual-machines/disks-redundancy
 https://learn.microsoft.com/en-us/azure/virtual-machines/disks-shared
 https://learn.microsoft.com/en-us/azure/virtual-machines/disks-shared-enable
 https://learn.microsoft.com/en-us/azure/virtual-machines/disks-understand-billing
+https://learn.microsoft.com/en-us/azure/virtual-machines/enable-nvme-remote-faqs
 https://learn.microsoft.com/en-us/azure/virtual-machines/enable-nvme-temp-faqs
 https://learn.microsoft.com/en-us/azure/virtual-machines/estimated-vm-create-cost-card
 https://learn.microsoft.com/en-us/azure/virtual-machines/extensions/agent-linux-fips
@@ -893,6 +895,7 @@ https://learn.microsoft.com/en-us/azure/virtual-machines/windows/connect-ssh
 https://learn.microsoft.com/en-us/azure/virtual-machines/windows/faq
 https://learn.microsoft.com/en-us/azure/virtual-machines/windows/n-series-amd-driver-setup
 https://learn.microsoft.com/en-us/azure/virtual-machines/windows/n-series-driver-setup
+https://learn.microsoft.com/en-us/azure/virtual-machines/windows/prepare-for-upload-vhd-image
 https://learn.microsoft.com/en-us/azure/virtual-machines/windows/recovery-environment-for-vm/apply-remediation
 https://learn.microsoft.com/en-us/azure/virtual-machines/windows/recovery-environment-for-vm/author-remediation
 https://learn.microsoft.com/en-us/azure/virtual-machines/windows/recovery-environment-for-vm/monitor-recovery

@@ -20,6 +20,7 @@ https://learn.microsoft.com/en-us/graph/api/filestoragecontainer-transferprincip
 https://learn.microsoft.com/en-us/graph/api/impactedresource-addtag
 https://learn.microsoft.com/en-us/graph/api/impactedresource-removetag
 https://learn.microsoft.com/en-us/graph/api/mes
+https://learn.microsoft.com/en-us/graph/api/me…
 https://learn.microsoft.com/en-us/graph/api/permission-revokegrants
 https://learn.microsoft.com/en-us/graph/api/recommendation-addtag
 https://learn.microsoft.com/en-us/graph/api/recommendation-removetag
@@ -95,6 +96,7 @@ https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-agentid
 https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-guestlifecyclepolicy
 https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-lifecyclepolicy
 https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-lifecyclepolicyrule
+https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-lifecyclepolicysubjectcompliance
 https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-lifecycleworkflows-overview
 https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-timebasedattributetriggerv2
 https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-workflowtemplate
@@ -144,6 +146,7 @@ https://learn.microsoft.com/en-us/graph/api/resources/security-detectionaction
 https://learn.microsoft.com/en-us/graph/api/resources/security-detectionrule
 https://learn.microsoft.com/en-us/graph/api/resources/security-ediscoveryHoldPolicy
 https://learn.microsoft.com/en-us/graph/api/resources/security-ediscoveryaddtoreviewsetoperation
+https://learn.microsoft.com/en-us/graph/api/resources/security-huntingsavedfunction
 https://learn.microsoft.com/en-us/graph/api/resources/security-incidentconfiguration
 https://learn.microsoft.com/en-us/graph/api/resources/security-processevidence
 https://learn.microsoft.com/en-us/graph/api/resources/security-ruleschedule
@@ -176,6 +179,7 @@ https://learn.microsoft.com/en-us/graph/api/security-casemanagement-activity-upd
 https://learn.microsoft.com/en-us/graph/api/security-casemanagement-attachment-download-content
 https://learn.microsoft.com/en-us/graph/api/security-casemanagement-attachment-upload-content
 https://learn.microsoft.com/en-us/graph/api/security-casemanagement-case-post-activities
+https://learn.microsoft.com/en-us/graph/api/security-case…
 https://learn.microsoft.com/en-us/graph/api/security-incident-mergeincidents
 https://learn.microsoft.com/en-us/graph/api/security-security-gethuntingschema
 https://learn.microsoft.com/en-us/graph/api/security-security-gethuntingschematables
@@ -221,6 +225,7 @@ https://learn.microsoft.com/en-us/graph/teams-send-activityfeednotifications
 https://learn.microsoft.com/en-us/graph/throttling-limits
 https://learn.microsoft.com/en-us/graph/toolkit/components/chat
 https://learn.microsoft.com/en-us/graph/unified-tenant-configuration-management-concept-overview
+https://learn.microsoft.com/en-us/graph/universal-print-webhook-notifications
 https://learn.microsoft.com/en-us/graph/utcm-agent-resources
 https://learn.microsoft.com/en-us/graph/utcm-authentication-setup
 https://learn.microsoft.com/en-us/graph/utcm-copilot-resources

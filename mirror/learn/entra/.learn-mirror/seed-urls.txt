@@ -422,6 +422,7 @@ https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-h
 https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-health-operations
 https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-passwordless-authentication
 https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-sso
+https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-sync-change-serviceacct-pass
 https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-sync-staging-server
 https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-syncservice-features
 https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/plan-connect-design-concepts
@@ -446,6 +447,8 @@ https://learn.microsoft.com/en-us/entra/identity/monitoring-health/understand-se
 https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure
 https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-overview
 https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/whats-new
+https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/admin-units-restricted-management
+https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/custom-administrative-unit-permissions
 https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/delegate-app-roles
 https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/my-staff-configure
 https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference
