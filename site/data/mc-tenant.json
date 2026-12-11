@@ -1,7 +1,7 @@
 {
- "read": "2026-12-10",
+ "read": "2026-12-11",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 684,
+ "count": 686,
  "note": null,
  "messages": [
   {
@@ -612,36 +612,6 @@
    "rm": [
     "529851"
    ]
-  },
-  {
-   "id": "MC1194065",
-   "title": "Latest on Windows quality updates out of the box – now disabled by default",
-   "services": [
-    "Windows"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2025-12-10",
-   "end": "2026-12-10",
-   "modified": "2025-12-10",
-   "tags": [
-    "Admin impact"
-   ],
-   "summary": "Starting with the January 2026 security update, the AllowOOBEUpdates CSP policy will be available and disabled by default. It shows up as a new setting on the Windows Autopilot Enrollment Status Page (ESP). This policy allows you to install the latest Windows quality updates during the out-of-box experience (OOBE) on eligible devices. Devices must be Microsoft Entra joined or Microsoft Entra hybri…",
-   "when": null,
-   "prepare": "Review the prerequisite criteria in",
-   "dates": [
-    "Starting with the January 2026 security update, the AllowOOBEUpdates CSP policy will be available and disabled by default.",
-    "When will this happen: January 2026: The AllowOOBEUpdates CSP policy will be available and disabled by default.",
-    "August 2025: The original announcement introduced this new capability.",
-    "Make sure that your devices are imaged with the November 2025 Windows non-security update or later or are automatically updated with the November 2025 OOBE zero-day patch (ZDP) update.",
-    "KB5071430: Out of Box Experience update for Windows 11, version 24H2 and 25H2, and Windows Server 2025: November 21, 2025.",
-    "KB5071892: Out of Box Experience update for Windows 11, version 22H2 and 23H2: November 20, 2025."
-   ],
-   "bodyHash": "700436b004ef166b",
-   "rm": []
   },
   {
    "id": "MC1194479",
@@ -10005,20 +9975,22 @@
    "major": true,
    "actionBy": null,
    "start": "2026-09-25",
-   "end": "2027-02-01",
-   "modified": "2026-11-30",
+   "end": "2027-02-08",
+   "modified": "2026-12-10",
    "tags": [
     "Admin impact",
     "Updated message",
     "User impact"
    ],
-   "summary": "Updated November 30, 2026: We are still finalizing rollout dates. Please update your settings by the first week of November to avoid any interruption. We will announce via Message center when we are ready to proceed. We apologize for the inconvenience. [What and why] We’re improving the file-sharing experience in Microsoft Teams external (federated) chats by making the Attach file (paperclip) and …",
+   "summary": "Updated December 10, 2026: We have updated the timeline. Thank you for your patience. [What and why] We’re improving the file-sharing experience in Microsoft Teams external (federated) chats by making the Attach file (paperclip) and drag-and-drop experiences available by default. This change only impacts tenants who have not adjusted the policy that controls file attachment in an external Teams ch…",
    "when": null,
    "prepare": null,
    "dates": [
-    "Updated November 30, 2026: We are still finalizing rollout dates."
+    "Updated December 10, 2026: We have updated the timeline.",
+    "Targeted Release: We will begin rolling out in early January 2027 and expect to complete early January 2027.",
+    "General Availability (Worldwide, GCC, GCC High, DoD): We will begin rolling out in early January 2027 and expect to complete early January 2027."
    ],
-   "bodyHash": "4528573ee4eecf93",
+   "bodyHash": "5315512fe02e71e7",
    "rm": []
   },
   {
@@ -11335,6 +11307,32 @@
     "General Availability (Worldwide): We will begin rolling out in early November 2026 (previously late October) and expect to complete by late November 2026."
    ],
    "bodyHash": "f879ba7dd659c9f2",
+   "rm": []
+  },
+  {
+   "id": "MC1502773",
+   "title": "Dynamics 365 Sales - Information regarding the retirement of the Dynamics 365 Sales Insights standalone add-on",
+   "services": [
+    "Dynamics 365 Apps"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-10-12",
+   "end": "2027-01-30",
+   "modified": "2026-12-10",
+   "tags": [
+    "Admin impact",
+    "User impact"
+   ],
+   "summary": "Effective November 1, 2026, the reservation option for Dynamics 365 Sales Insights standalone add-on licenses through Volume Licensing (VL) was discontinued. Customers using licenses obtained through reservations may have experienced an immediate loss of service, even before the end of their current contract term. Customers who have experienced a loss of service should contact their Microsoft Cust…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "Effective November 1, 2026, the reservation option for Dynamics 365 Sales Insights standalone add-on licenses through Volume Licensing (VL) was discontinued."
+   ],
+   "bodyHash": "f9f092ce39a36616",
    "rm": []
   },
   {
@@ -16545,23 +16543,23 @@
    "major": false,
    "actionBy": null,
    "start": "2026-11-17",
-   "end": "2027-03-01",
-   "modified": "2026-11-30",
+   "end": "2027-03-29",
+   "modified": "2026-12-10",
    "tags": [
     "Admin impact",
     "Feature update",
     "Updated message",
     "User impact"
    ],
-   "summary": "Updated November 30, 2026: We have updated the timeline. Thank you for your patience. [What and why] Starting in December, registration capacity for Microsoft Teams town halls and webinars scales with the event's attendee capacity, up to 20,000 registrations per event. Organizers with Teams Enterprise can allow up to 3,000 registrations. Organizers with Attendee Capacity Packs can allow up to 20,0…",
+   "summary": "Updated December 10, 2026: We have updated the timeline. Thank you for your patience. [What and why] Starting in December, registration capacity for Microsoft Teams town halls and webinars scales with the event's attendee capacity, up to 20,000 registrations per event. Organizers with Teams Enterprise can allow up to 3,000 registrations. Organizers with Attendee Capacity Packs can allow up to 20,0…",
    "when": null,
    "prepare": null,
    "dates": [
-    "Updated November 30, 2026: We have updated the timeline.",
+    "Updated December 10, 2026: We have updated the timeline.",
     "Public Preview : We will begin rolling out early January 2027 (previously mid-December 2026) and expect to complete by early January 2027 (previously late December 2026).",
-    "General Availability (Worldwide): We will begin rolling out in early January 2027 and expect to complete by late January 2027 ."
+    "General Availability (Worldwide): We will begin rolling out in early February 2027 (previously early January) and expect to complete by mid-February 2027 (previously late January)."
    ],
-   "bodyHash": "90af55f48054d73a",
+   "bodyHash": "63dc3f84d734caff",
    "rm": [
     "574110"
    ]
@@ -19239,6 +19237,59 @@
    "rm": []
   },
   {
+   "id": "MC1587046",
+   "title": "Take Action: Out-of-band update to address Internet Information Services (IIS) vulnerability",
+   "services": [
+    "Windows"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": true,
+   "actionBy": null,
+   "start": "2026-12-10",
+   "end": "2027-12-10",
+   "modified": "2026-12-10",
+   "tags": [
+    "Admin impact"
+   ],
+   "summary": "Microsoft has released a Windows out-of-band (OOB) security update to address a security vulnerability tracked as CVE-2026-105519 in Internet Information Services (IIS) that could allow an unauthenticated attacker to bypass certain application access restrictions. To learn more about this vulnerability and recommended actions, see Customer guidance for the out-of-band IIS security update (CVE-2026…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "If you haven't deployed the December 2026 Windows security update yet, install this OOB update instead."
+   ],
+   "bodyHash": "1a9d6bf193721ac7",
+   "rm": []
+  },
+  {
+   "id": "MC1587455",
+   "title": "An updated version of the December 2026 Scan Cab is available",
+   "services": [
+    "Windows"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-11",
+   "end": "2027-12-11",
+   "modified": "2026-12-11",
+   "tags": [
+    "Admin impact"
+   ],
+   "summary": "IMPORTANT: This notice applies only to environments where: Scan Cab is used to assess update compliance. The December 2026 Scan Cab was deployed before 6:00 PM PDT on December 10, 2026. What and why: An updated version of the December 2026 Scan Cab was made available at 6:00 PM PT on December 10, 2026. It includes new metadata corresponding to Windows out-of-band security updates that address a se…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "The December 2026 Scan Cab was deployed before 6:00 PM PDT on December 10, 2026.",
+    "What and why: An updated version of the December 2026 Scan Cab was made available at 6:00 PM PT on December 10, 2026.",
+    "Rollout schedule: The updated December 2026 Scan Cab was made available at 6:00 PM PT on December 10, 2026.",
+    "Who is affected: IT administrators who downloaded the Scan Cab before 6:00 PM PT on December 10, 2026, should re-acquire and re-deploy it if the Scan Cab is used to assess updates."
+   ],
+   "bodyHash": "e278a0ddca4429d2",
+   "rm": []
+  },
+  {
    "id": "MC676299",
    "title": "(Updated) Retirement of Exchange Web Services in Exchange Online",
    "services": [
@@ -19519,288 +19570,6 @@
   }
  ],
  "changes": [
-  {
-   "date": "2026-11-10",
-   "id": "MC1489971",
-   "type": "changed",
-   "title": "Microsoft Purview DLP: Improved setup and Intune multi-admin approval support for unmanaged apps in Edge for Business",
-   "fields": {
-    "end": [
-     "2026-12-16",
-     "2027-01-11"
-    ],
-    "tags": [
-     [
-      "Admin impact"
-     ],
-     [
-      "Admin impact",
-      "Updated message"
-     ]
-    ],
-    "bodyHash": [
-     "32c26a1067699654",
-     "b557439e0e1b13be"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-10",
-   "id": "MC1506730",
-   "type": "changed",
-   "title": "(Updated) Classic Outlook for Windows: Upcoming visual improvements and a more consistent Outlook experience",
-   "fields": {
-    "bodyHash": [
-     "1483eb305a75ec99",
-     "228c882e04599021"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-10",
-   "id": "MC1546409",
-   "type": "new",
-   "title": "Microsoft Teams: Retirement of off-network invitations to Teams Free",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-10",
-   "id": "MC1546411",
-   "type": "new",
-   "title": "Retirement of Viva Insights (personal insights) and Viva Learning usage reports",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-10",
-   "id": "MC1546429",
-   "type": "new",
-   "title": "Power BI retiring standalone Copilot experiences (preview)",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-10",
-   "id": "MC1546430",
-   "type": "new",
-   "title": "'Add explainer video' Skill in PPT Copilot",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-10",
-   "id": "MC1546438",
-   "type": "new",
-   "title": "Action may be required: Claude models in Copilot are coming into the EU Data Boundary and will be enabled by default",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-10",
-   "id": "MC1546447",
-   "type": "new",
-   "title": "Microsoft Defender for Office 365: Updated recipient inclusion logic for threat protection policies",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-10",
-   "id": "MC1403410",
-   "type": "removed",
-   "title": "Microsoft Viva: Agent flexible query in Analytics Workbench",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-10",
-   "id": "MC1446799",
-   "type": "removed",
-   "title": "(Updated) Microsoft Teams: Multilingual meeting recaps support personalized recap translation",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-10",
-   "id": "MC1381121",
-   "type": "changed",
-   "title": "(Updated) Microsoft Purview | Endpoint Data Loss Prevention: Policy sync and device health AI skill",
-   "fields": {
-    "end": [
-     "2026-12-31",
-     "2027-08-16"
-    ],
-    "bodyHash": [
-     "cd10d004792a2f4f",
-     "23c2d9256bfcacb0"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-10",
-   "id": "MC1465768",
-   "type": "changed",
-   "title": "(Updated) Microsoft Teams: Users can temporarily pause all notifications",
-   "fields": {
-    "title": [
-     "Microsoft Teams: Users can temporarily pause all notifications",
-     "(Updated) Microsoft Teams: Users can temporarily pause all notifications"
-    ],
-    "end": [
-     "2026-12-21",
-     "2026-12-31"
-    ],
-    "tags": [
-     [
-      "New feature",
-      "User impact"
-     ],
-     [
-      "New feature",
-      "Updated message",
-      "User impact"
-     ]
-    ],
-    "bodyHash": [
-     "4829d37a09e9970d",
-     "2e2a70be331e0c9f"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-10",
-   "id": "MC1506734",
-   "type": "changed",
-   "title": "(Updated) Microsoft Teams: Video sharing from OneDrive in Teams events",
-   "fields": {
-    "bodyHash": [
-     "04f4237301089806",
-     "70ed56a6289c240e"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-10",
-   "id": "MC1508234",
-   "type": "changed",
-   "title": "(Updated) Microsoft Teams: Automatic recording and transcription options align with admin policies",
-   "fields": {
-    "title": [
-     "Microsoft Teams: Automatic recording and transcription options align with admin policies",
-     "(Updated) Microsoft Teams: Automatic recording and transcription options align with admin policies"
-    ],
-    "tags": [
-     [
-      "Admin impact",
-      "Feature update",
-      "User impact"
-     ],
-     [
-      "Admin impact",
-      "Feature update",
-      "Updated message",
-      "User impact"
-     ]
-    ],
-    "bodyHash": [
-     "34e1ad82901c5ef5",
-     "ce8026a81a9fe420"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-10",
-   "id": "MC1526651",
-   "type": "changed",
-   "title": "(Updated) Microsoft Teams: Malicious QR code detection in messages",
-   "fields": {
-    "title": [
-     "Microsoft Teams: Malicious QR code detection in messages",
-     "(Updated) Microsoft Teams: Malicious QR code detection in messages"
-    ],
-    "end": [
-     "2026-12-13",
-     "2026-12-31"
-    ],
-    "tags": [
-     [
-      "Admin impact",
-      "New feature",
-      "User impact"
-     ],
-     [
-      "Admin impact",
-      "New feature",
-      "Updated message",
-      "User impact"
-     ]
-    ],
-    "bodyHash": [
-     "45abf8e3b76324e6",
-     "25abdf968579118d"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-10",
-   "id": "MC1530611",
-   "type": "changed",
-   "title": "(Updated) Office in Copilot brings the full power of Office into the Microsoft Copilot app",
-   "fields": {
-    "tags": [
-     [
-      "New feature",
-      "Updated message",
-      "User impact"
-     ],
-     [
-      "Deferred feature",
-      "New feature",
-      "Updated message",
-      "User impact"
-     ]
-    ],
-    "bodyHash": [
-     "961236e3aa8e39d0",
-     "2c0a2df2682f7354"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-10",
-   "id": "MC1537353",
-   "type": "changed",
-   "title": "(Updated) Microsoft Teams: Invite attendees to register",
-   "fields": {
-    "title": [
-     "Microsoft Teams: Invite attendees to register",
-     "(Updated) Microsoft Teams: Invite attendees to register"
-    ],
-    "tags": [
-     [
-      "Admin impact",
-      "New feature",
-      "User impact"
-     ],
-     [
-      "Admin impact",
-      "New feature",
-      "Updated message",
-      "User impact"
-     ]
-    ],
-    "bodyHash": [
-     "acb2c708e753dca6",
-     "c12ea51e4818ba2f"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-10",
-   "id": "MC1547648",
-   "type": "new",
-   "title": "The November 2026 Windows security update is now available",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-10",
-   "id": "MC1547649",
-   "type": "new",
-   "title": "Windows 11, version 23H2 Enterprise and Education editions have reached end of updates",
-   "fields": {}
-  },
   {
    "date": "2026-11-11",
    "id": "MC1488841",
@@ -24488,6 +24257,66 @@
    "id": "MC1567262",
    "type": "removed",
    "title": "Microsoft 365 Backup: Up to 10-year recovery windows for SharePoint and OneDrive",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-11",
+   "id": "MC1479514",
+   "type": "changed",
+   "title": "(Updated) Microsoft Teams: Improved file sharing experience in external chats",
+   "fields": {
+    "end": [
+     "2027-02-01",
+     "2027-02-08"
+    ],
+    "bodyHash": [
+     "4528573ee4eecf93",
+     "5315512fe02e71e7"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "id": "MC1502773",
+   "type": "new",
+   "title": "Dynamics 365 Sales - Information regarding the retirement of the Dynamics 365 Sales Insights standalone add-on",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-11",
+   "id": "MC1557760",
+   "type": "changed",
+   "title": "(Updated) Microsoft Teams: Registration capacity for town halls and webinars increases to 20,000",
+   "fields": {
+    "end": [
+     "2027-03-01",
+     "2027-03-29"
+    ],
+    "bodyHash": [
+     "90af55f48054d73a",
+     "63dc3f84d734caff"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "id": "MC1587046",
+   "type": "new",
+   "title": "Take Action: Out-of-band update to address Internet Information Services (IIS) vulnerability",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-11",
+   "id": "MC1587455",
+   "type": "new",
+   "title": "An updated version of the December 2026 Scan Cab is available",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-11",
+   "id": "MC1194065",
+   "type": "removed",
+   "title": "Latest on Windows quality updates out of the box – now disabled by default",
    "fields": {}
   }
  ]
