@@ -1,0 +1,19 @@
+// title: SafePay tooling: shadow copy removal, PsExec, ShareFinder and RClone or b2 uploads (Defender XDR)
+// date: 2026-12-11
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: Threat Research: #StopRansomware: SafePay - VPN brute force and edge-device CVEs, data stolen to OneDrive and Backblaze, backups wiped
+// source: https://www.ic3.gov/CSA/2026/261020.pdf
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// #StopRansomware SafePay (20 Oct 2026) - tools and recovery inhibition named in the advisory
+// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (DeviceProcessEvents)
+DeviceProcessEvents
+| where Timestamp > ago(14d)
+| where (FileName in~ ("vssadmin.exe", "wmic.exe") and ProcessCommandLine has_any ("delete shadows", "shadowcopy delete"))
+   or (FileName =~ "net.exe" and ProcessCommandLine has "stop" and ProcessCommandLine has_any ("vss", "Volume Shadow Copy"))
+   or FileName in~ ("psexec.exe", "psexec64.exe", "psexesvc.exe", "rclone.exe", "b2.exe", "winscp.exe", "sharpshares.exe")
+   or ProcessCommandLine has_any ("ShareFinder.ps1", "Invoke-ShareFinder", "rclone copy", "b2 upload")
+| project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
+| order by Timestamp desc

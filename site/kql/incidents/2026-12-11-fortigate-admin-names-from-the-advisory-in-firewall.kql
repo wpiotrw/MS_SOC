@@ -1,0 +1,18 @@
+// title: FortiGate admin names from the advisory in firewall logs (Microsoft Sentinel)
+// date: 2026-12-11
+// product: Sentinel
+// tables: CommonSecurityLog
+// purpose: Threat Research: FortiBleed: credential broker behind 86,000+ compromised FortiGate VPNs locks owners out and sprays Active Directory
+// source: https://www.ic3.gov/CSA/2026/261006.pdf
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// FortiBleed JCSA-20261006-01 - rogue or compromised FortiGate admin accounts named in Table 2
+// Microsoft Sentinel; FortiGate logs via the Fortinet CEF/AMA data connector (CommonSecurityLog)
+let RogueAdmins = dynamic(["adminin", "forticloud-tech", "gttadmin", "Technical_support", "my_admin", "forti_support2", "fortiAdmin", "fgtsecure", "districtadmin", "roadmin", "adminsslvpn", "support_fortinet", "forticloud-sync", "pakedge", "system_config", "fgtsec"]);
+CommonSecurityLog
+| where TimeGenerated > ago(90d)
+| where DeviceVendor == "Fortinet"
+| where SourceUserName in~ (RogueAdmins) or DestinationUserName in~ (RogueAdmins) or Message has_any (RogueAdmins)
+| project TimeGenerated, DeviceName, Activity, SourceIP, SourceUserName, DestinationUserName, Message
+| order by TimeGenerated desc

@@ -1,5 +1,93 @@
 [
  {
+  "file": "incidents/2026-12-11-vpn-style-password-spray-then-success-many-failed.kql",
+  "title": "VPN-style password spray then success: many failed accounts from one IP, interactive and non-interactive (Microsoft Sentinel)",
+  "date": "2026-12-11",
+  "product": "Entra",
+  "tables": [
+   "AADNonInteractiveUserSignInLogs",
+   "SigninLogs"
+  ],
+  "purpose": "Threat Research: #StopRansomware: SafePay - VPN brute force and edge-device CVEs, data stolen to OneDrive and Backblaze, backups wiped",
+  "source": "https://www.ic3.gov/CSA/2026/261020.pdf",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-stopransomware-safepay-ransomware-2026-10-20"
+ },
+ {
+  "file": "incidents/2026-12-11-safepay-tooling-shadow-copy-removal-psexec-sharefinder-and.kql",
+  "title": "SafePay tooling: shadow copy removal, PsExec, ShareFinder and RClone or b2 uploads (Defender XDR)",
+  "date": "2026-12-11",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "Threat Research: #StopRansomware: SafePay - VPN brute force and edge-device CVEs, data stolen to OneDrive and Backblaze, backups wiped",
+  "source": "https://www.ic3.gov/CSA/2026/261020.pdf",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-stopransomware-safepay-ransomware-2026-10-20"
+ },
+ {
+  "file": "incidents/2026-12-11-safepay-indicators-ips-and-file-hashes-from-the.kql",
+  "title": "SafePay indicators: IPs and file hashes from the advisory (Defender XDR)",
+  "date": "2026-12-11",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents",
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "Threat Research: #StopRansomware: SafePay - VPN brute force and edge-device CVEs, data stolen to OneDrive and Backblaze, backups wiped",
+  "source": "https://www.ic3.gov/CSA/2026/261020.pdf",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-stopransomware-safepay-ransomware-2026-10-20"
+ },
+ {
+  "file": "incidents/2026-12-11-fortigate-admin-names-from-the-advisory-in-firewall.kql",
+  "title": "FortiGate admin names from the advisory in firewall logs (Microsoft Sentinel)",
+  "date": "2026-12-11",
+  "product": "Sentinel",
+  "tables": [
+   "CommonSecurityLog"
+  ],
+  "purpose": "Threat Research: FortiBleed: credential broker behind 86,000+ compromised FortiGate VPNs locks owners out and sprays Active Directory",
+  "source": "https://www.ic3.gov/CSA/2026/261006.pdf",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-fortibleed-operations-continue-targeting-2026-10-06"
+ },
+ {
+  "file": "incidents/2026-12-11-fortibleed-ips-in-sign-ins-interactive-and-non.kql",
+  "title": "FortiBleed IPs in sign-ins (interactive and non-interactive) and device traffic (Sentinel / Defender XDR)",
+  "date": "2026-12-11",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "AADNonInteractiveUserSignInLogs",
+   "DeviceNetworkEvents",
+   "SigninLogs"
+  ],
+  "purpose": "Threat Research: FortiBleed: credential broker behind 86,000+ compromised FortiGate VPNs locks owners out and sprays Active Directory",
+  "source": "https://www.ic3.gov/CSA/2026/261006.pdf",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-fortibleed-operations-continue-targeting-2026-10-06"
+ },
+ {
+  "file": "incidents/2026-12-11-active-directory-password-spray-from-one-source-defender.kql",
+  "title": "Active Directory password spray from one source (Defender for Identity)",
+  "date": "2026-12-11",
+  "product": "Defender for Identity",
+  "tables": [
+   "IdentityLogonEvents"
+  ],
+  "purpose": "Threat Research: FortiBleed: credential broker behind 86,000+ compromised FortiGate VPNs locks owners out and sprays Active Directory",
+  "source": "https://www.ic3.gov/CSA/2026/261006.pdf",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-fortibleed-operations-continue-targeting-2026-10-06"
+ },
+ {
   "file": "incidents/2026-12-10-windows-script-host-running-javascript-from-downloads-or.kql",
   "title": "Windows Script Host running JavaScript from Downloads or an opened archive (Defender XDR)",
   "date": "2026-12-10",
@@ -216,7 +304,10 @@
   ],
   "purpose": "DeviceTvmSoftwareInventory rows for Microsoft 365 Apps on Windows 10, Windows Server 2019 and Windows Server 2022, one row per device with the installed build. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwareinventory-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-11"
+  ]
  },
  {
   "file": "2026-12-10-edge-extensions-installed-across-devices-the-inventory-to.kql",
@@ -228,7 +319,10 @@
   ],
   "purpose": "DeviceTvmBrowserExtensions rows for Microsoft Edge, one row per extension with the number of devices, versions and whether it is turned on, joined to DeviceTvmBrowserExtensionsKB for the risk level. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmbrowserextensions-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-11"
+  ]
  },
  {
   "file": "2026-12-10-copilot-cowork-and-copilot-browser-use-activity-in.kql",
@@ -240,7 +334,10 @@
   ],
   "purpose": "CloudAppEvents rows from the last 30 days whose application or raw record names Copilot and whose raw record mentions browser use, summarised per user and day with the sites named in the record. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-11"
+  ]
  },
  {
   "file": "incidents/2026-12-09-sign-ins-of-affected-users-from-new-ips.kql",
@@ -357,7 +454,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table",
   "kind": "brief",
   "reused": [
-   "2026-12-10"
+   "2026-12-10",
+   "2026-12-11"
   ]
  },
  {
@@ -372,7 +470,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table",
   "kind": "brief",
   "reused": [
-   "2026-12-10"
+   "2026-12-10",
+   "2026-12-11"
   ]
  },
  {
@@ -387,7 +486,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwarevulnerabilities-table",
   "kind": "brief",
   "reused": [
-   "2026-12-10"
+   "2026-12-10",
+   "2026-12-11"
   ]
  },
  {
@@ -535,7 +635,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-09",
-   "2026-12-10"
+   "2026-12-10",
+   "2026-12-11"
   ]
  },
  {
@@ -551,7 +652,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-09",
-   "2026-12-10"
+   "2026-12-10",
+   "2026-12-11"
   ]
  },
  {
@@ -567,7 +669,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-09",
-   "2026-12-10"
+   "2026-12-10",
+   "2026-12-11"
   ]
  },
  {
@@ -583,7 +686,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-09",
-   "2026-12-10"
+   "2026-12-10",
+   "2026-12-11"
   ]
  },
  {
@@ -791,7 +895,8 @@
   "reused": [
    "2026-12-08",
    "2026-12-09",
-   "2026-12-10"
+   "2026-12-10",
+   "2026-12-11"
   ]
  },
  {
@@ -808,7 +913,8 @@
   "reused": [
    "2026-12-08",
    "2026-12-09",
-   "2026-12-10"
+   "2026-12-10",
+   "2026-12-11"
   ]
  },
  {
@@ -825,7 +931,8 @@
   "reused": [
    "2026-12-08",
    "2026-12-09",
-   "2026-12-10"
+   "2026-12-10",
+   "2026-12-11"
   ]
  },
  {
@@ -901,7 +1008,8 @@
    "2026-12-07",
    "2026-12-08",
    "2026-12-09",
-   "2026-12-10"
+   "2026-12-10",
+   "2026-12-11"
   ]
  },
  {
@@ -936,7 +1044,8 @@
    "2026-12-07",
    "2026-12-08",
    "2026-12-09",
-   "2026-12-10"
+   "2026-12-10",
+   "2026-12-11"
   ]
  },
  {

@@ -1,0 +1,20 @@
+// title: SafePay indicators: IPs and file hashes from the advisory (Defender XDR)
+// date: 2026-12-11
+// product: Defender for Endpoint
+// tables: DeviceFileEvents, DeviceNetworkEvents
+// purpose: Threat Research: #StopRansomware: SafePay - VPN brute force and edge-device CVEs, data stolen to OneDrive and Backblaze, backups wiped
+// source: https://www.ic3.gov/CSA/2026/261020.pdf
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// #StopRansomware SafePay (20 Oct 2026) - network and file indicators from the advisory
+// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (DeviceNetworkEvents, DeviceFileEvents)
+let SafePayIPs = dynamic(["88.119.167.239", "167.235.225.149", "173.194.194.94", "5.255.11.134", "37.10.71.188", "77.37.49.40"]);
+let SafePaySha1 = dynamic(["07353237350c35d6dc2c8f143b649cd07c71f62b"]);
+let SafePaySha256 = dynamic(["921df888aaabcd828a3723f4c9f5fe8b8379c6b7067d16b2ea10152300417eae"]);
+union
+ (DeviceNetworkEvents | where Timestamp > ago(30d) | where RemoteIP in (SafePayIPs)
+  | project Timestamp, DeviceName, Hit = RemoteIP, InitiatingProcessFileName, InitiatingProcessAccountName),
+ (DeviceFileEvents | where Timestamp > ago(30d) | where SHA1 in (SafePaySha1) or SHA256 in (SafePaySha256) or FileName endswith ".SafePay"
+  | project Timestamp, DeviceName, Hit = FileName, InitiatingProcessFileName, InitiatingProcessAccountName)
+| order by Timestamp desc

@@ -1,0 +1,18 @@
+// title: FortiBleed IPs in sign-ins (interactive and non-interactive) and device traffic (Sentinel / Defender XDR)
+// date: 2026-12-11
+// product: Defender for Endpoint
+// tables: AADNonInteractiveUserSignInLogs, DeviceNetworkEvents, SigninLogs
+// purpose: Threat Research: FortiBleed: credential broker behind 86,000+ compromised FortiGate VPNs locks owners out and sprays Active Directory
+// source: https://www.ic3.gov/CSA/2026/261006.pdf
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// FortiBleed JCSA-20261006-01 - advisory IPs in Entra sign-ins and endpoint traffic
+// Microsoft Sentinel with Defender XDR tables; diagnostic categories SignInLogs, NonInteractiveUserSignInLogs; Defender for Endpoint P2
+let FortiBleedIPs = dynamic(["45.154.12.132", "154.202.59.169", "103.27.186.156", "45.155.250.158", "85.11.187.8", "193.8.187.2", "193.8.187.42", "185.136.15.43"]);
+union
+ (union SigninLogs, AADNonInteractiveUserSignInLogs | where TimeGenerated > ago(90d) | where IPAddress in (FortiBleedIPs)
+  | project TimeGenerated, Source = "Entra sign-in", Who = UserPrincipalName, IP = IPAddress, What = AppDisplayName, ResultType),
+ (DeviceNetworkEvents | where Timestamp > ago(30d) | where RemoteIP in (FortiBleedIPs) or RemotePort in (4332, 4432)
+  | project TimeGenerated = Timestamp, Source = "Device traffic", Who = DeviceName, IP = RemoteIP, What = InitiatingProcessFileName, ResultType = tostring(RemotePort))
+| order by TimeGenerated desc
