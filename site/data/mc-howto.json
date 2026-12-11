@@ -1640,6 +1640,45 @@
      "says": "The December 2026 security update is available for all supported Windows versions and should be installed promptly; there is no December non-security preview update, and normal servicing resumes in January 2027."
     }
    ]
+  },
+  {
+   "key": "iis-oob-update-cve-2026-105519",
+   "ids": [
+    "MC1587046"
+   ],
+   "title": "Out-of-band Windows update for the IIS access-restriction bypass (CVE-2026-105519)",
+   "scriptable": false,
+   "checked": "2026-12-11",
+   "why": "The fix is a cumulative out-of-band Windows update (or hotpatch) that installs from Windows Update or the Update Catalog through the tenant's existing update management; the post adds no setting with a Microsoft Graph, Exchange Online or Teams PowerShell surface.",
+   "sources": [
+    {
+     "t": "Message Center MC1587046",
+     "u": "https://deltapulse.app/item/MC1587046",
+     "says": "Microsoft released an out-of-band cumulative update (and hotpatch for enrolled devices) fixing CVE-2026-105519 in IIS, which could let an unauthenticated attacker bypass application access restrictions; install it instead of the December update if that is not yet deployed."
+    },
+    {
+     "t": "MSRC: CVE-2026-105519",
+     "u": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519",
+     "says": "Microsoft's advisory for the IIS vulnerability the out-of-band update fixes, with the affected Windows and Windows Server versions."
+    }
+   ]
+  },
+  {
+   "key": "teams-events-onedrive-video-sharing",
+   "ids": [
+    "MC1506734"
+   ],
+   "title": "Teams events: share videos from OneDrive with 'Manage what attendees see'",
+   "scriptable": false,
+   "checked": "2026-12-11",
+   "why": "A client feature for organizers and producers of Teams events; Microsoft says no action is required and the post names no policy or setting, so there is no Teams PowerShell or Microsoft Graph surface to script.",
+   "sources": [
+    {
+     "t": "Message Center MC1506734",
+     "u": "https://deltapulse.app/item/MC1506734",
+     "says": "Organizers and producers of events using 'Manage what attendees see' can load and present OneDrive videos on stage with built-in playback controls; general availability rolls out from early to end December 2026, no admin action required."
+    }
+   ]
   }
  ]
 }
