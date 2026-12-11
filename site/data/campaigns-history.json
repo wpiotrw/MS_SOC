@@ -1,6 +1,383 @@
 {
 "updated":"2026-12-11",
 "campaigns":{
+"c-mc1588533":{
+"firstSeen":"2026-12-11",
+"lastSeen":"2026-12-11",
+"name":"Frequently asked questions",
+"status":"No date",
+"members":[
+"MC1588533",
+"item:MC1588533"
+],
+"log":[
+{
+"date":"2026-12-11",
+"id":"MC1588533",
+"what":"Entered the brief (New)",
+"before":"",
+"after":"VBScript phase 2 in 2027: the next annual Windows 11 feature update turns the VBScript feature on demand off by default; Microsoft publishes an FAQ",
+"title":"VBScript phase 2 in 2027: the next annual Windows 11 feature update turns the VBScript feature on demand off by default; Microsoft publishes an FAQ",
+"link":"https://deltapulse.app/item/MC1588533"
+}
+],
+"milestones":{
+"MC1588533|posted":{
+"date":"2026-12-11",
+"label":"11 Dec 2026",
+"text":"Posted: VBScript deprecation: Frequently asked questions"
+}
+},
+"moves":[],
+"materials":{
+"https://deltapulse.app/item/MC1588533":{
+"title":"VBScript deprecation: Frequently asked questions",
+"link":"https://deltapulse.app/item/MC1588533",
+"source":"Message Center",
+"id":"MC1588533",
+"date":"2026-12-11",
+"updated":"2026-12-11",
+"group":"microsoft",
+"found":"2026-12-11"
+},
+"https://techcommunity.microsoft.com/t5/windows-it-pro-blog/vbscript-deprecation-frequently-asked-questions/ba-p/4581478":{
+"title":"VBScript deprecation: Frequently asked questions",
+"link":"https://techcommunity.microsoft.com/t5/windows-it-pro-blog/vbscript-deprecation-frequently-asked-questions/ba-p/4581478",
+"source":"Windows IT Pro Blog",
+"date":"2026-12-11",
+"group":"microsoft",
+"found":"2026-12-11"
+}
+},
+"final":null,
+"type":"Retirement",
+"tech":"Windows",
+"posts":[
+"MC1588533"
+]
+},
+"c-mc1235720":{
+"firstSeen":"2026-10-09",
+"lastSeen":"2026-12-11",
+"name":"Windows Server 2016 will reach end of updates on January 12, 2027",
+"status":"Active",
+"members":[
+"MC1507705",
+"item:MC1507705",
+"MC1551896",
+"item:MC1551896",
+"MC1588463",
+"item:MC1588463"
+],
+"log":[
+{
+"date":"2026-12-11",
+"id":"MC1588463",
+"what":"Entered the brief (Deadlines)",
+"before":"",
+"after":"Windows Server 2016 ends extended support on 13 January 2027 (30-day reminder): the January 2027 update is the last one outside ESU",
+"title":"Windows Server 2016 ends extended support on 13 January 2027 (30-day reminder): the January 2027 update is the last one outside ESU",
+"link":"https://deltapulse.app/item/MC1588463"
+},
+{
+"date":"2026-11-13",
+"id":"MC1551896",
+"what":"Entered the brief (Deadlines)",
+"before":"",
+"after":"Windows Server 2016 ends extended support on 13 January 2027 (60-day reminder) - the 90-day reminder MC1507705 said 12 January",
+"title":"Windows Server 2016 ends extended support on 13 January 2027 (60-day reminder) - the 90-day reminder MC1507705 said 12 January",
+"link":"https://deltapulse.app/item/MC1551896"
+},
+{
+"date":"2026-09-28",
+"id":"MC1235720",
+"what":"Entered the brief (Message Center)",
+"before":"",
+"after":"Plan for Windows Server 2016 and Windows 10 2016 LTSB end of support",
+"title":"Plan for Windows Server 2016 and Windows 10 2016 LTSB end of support",
+"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1235720"
+}
+],
+"milestones":{
+"MC1507705|posted":{
+"date":"2026-10-14",
+"label":"14 Oct 2026",
+"text":"Posted: Windows Server 2016 will reach end of updates on January 12, 2027"
+},
+"MC1551896|posted":{
+"date":"2026-11-13",
+"label":"13 Nov 2026",
+"text":"Posted: Windows Server 2016 reaches the end of extended support on January 13, 2027"
+},
+"MC1588463|posted":{
+"date":"2026-12-11",
+"label":"11 Dec 2026",
+"text":"Posted: Windows Server 2016 reaches the end of extended support on January 13, 2027"
+},
+"MC1507705|on windows server will reach end of updates#0":{
+"date":"2027-01-12",
+"label":"12 Jan 2027",
+"text":"On January 12, 2027, Windows Server 2016 will reach end of updates."
+},
+"MC1551896|on all editions of windows server will reach the end of exte#0":{
+"date":"2027-01-13",
+"label":"13 Jan 2027",
+"text":"On January 13, 2027, all editions of Windows Server 2016 will reach the end of extended support."
+},
+"MC1507705|the windows security update will be the last update availabl#0":{
+"date":"2027-01-15",
+"label":"Jan 2027",
+"text":"The January 2027 Windows security update will be the last update available for this version."
+}
+},
+"moves":[],
+"materials":{
+"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1235720":{
+"title":"Plan for Windows Server 2016 and Windows 10 2016 LTSB end of support",
+"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1235720",
+"source":"Message Center",
+"id":"MC1235720",
+"date":"2026-02-20",
+"updated":"2026-02-20",
+"group":"microsoft",
+"found":"2026-10-09"
+},
+"https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027":{
+"title":"Windows Server 2016 end of support",
+"link":"https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027",
+"source":"Main list source",
+"id":"windows-server-2016-eos",
+"date":"2026-01-01",
+"group":"microsoft",
+"found":"2026-10-09"
+},
+"https://mc.merill.net/message/MC1506289":{
+"title":"MC1506289: Windows 11, version 24H2 (Home and Pro) and Windows 10 LTSB 2016 have reached end of updates",
+"link":"https://mc.merill.net/message/MC1506289",
+"source":"MC - Merill",
+"date":"2026-10-13",
+"group":"community",
+"found":"2026-10-14"
+},
+"https://mc.merill.net/message/MC1507705":{
+"title":"Windows Server 2016 will reach end of updates on January 12, 2027",
+"link":"https://mc.merill.net/message/MC1507705",
+"source":"Message Center",
+"id":"MC1507705",
+"date":"2026-10-14",
+"updated":"2026-10-14",
+"group":"microsoft",
+"found":"2026-11-13"
+},
+"https://deltapulse.app/item/MC1551896":{
+"title":"Windows Server 2016 reaches the end of extended support on January 13, 2027",
+"link":"https://deltapulse.app/item/MC1551896",
+"source":"Message Center",
+"id":"MC1551896",
+"date":"2026-11-13",
+"updated":"2026-11-13",
+"group":"microsoft",
+"found":"2026-11-13"
+},
+"https://deltapulse.app/item/MC1507705":{
+"title":"Windows Server 2016 will reach end of updates on January 12, 2027",
+"link":"https://deltapulse.app/item/MC1507705",
+"source":"Main list source",
+"id":"MC1507705",
+"date":"2026-10-14",
+"group":"microsoft",
+"found":"2026-11-13"
+},
+"https://mc.merill.net/message/MC1551896":{
+"title":"Windows Server 2016 reaches the end of extended support on January 13, 2027",
+"link":"https://mc.merill.net/message/MC1551896",
+"source":"Message Center",
+"id":"MC1551896",
+"date":"2026-11-13",
+"updated":"2026-11-13",
+"group":"microsoft",
+"found":"2026-11-14"
+},
+"https://mc.merill.net/message/MC1551897":{
+"title":"MC1551897: 60-Day Reminder: Windows 10 Enterprise LTSC 2021 will reach end of updates on January 13, 2027",
+"link":"https://mc.merill.net/message/MC1551897",
+"source":"MC - Merill",
+"date":"2026-11-13",
+"group":"community",
+"found":"2026-11-14"
+},
+"https://www.bleepingcomputer.com/news/microsoft/microsoft-windows-server-2016-reaches-end-of-support-in-60-days/":{
+"title":"Microsoft: Windows Server 2016 reaches end of support in 60 days",
+"link":"https://www.bleepingcomputer.com/news/microsoft/microsoft-windows-server-2016-reaches-end-of-support-in-60-days/",
+"source":"BleepingComputer",
+"date":"2026-11-16",
+"group":"community",
+"found":"2026-11-17"
+},
+"https://techcommunity.microsoft.com/t5/azure-arc-blog/episode-3-extended-security-updates-for-windows-server-2016-with/ba-p/4578839":{
+"title":"Episode 3: Extended Security Updates for Windows Server 2016 with Azure Arc | The Azure Arc Check-In",
+"link":"https://techcommunity.microsoft.com/t5/azure-arc-blog/episode-3-extended-security-updates-for-windows-server-2016-with/ba-p/4578839",
+"source":"Azure Arc Blog",
+"date":"2026-12-08",
+"group":"microsoft",
+"found":"2026-12-08"
+},
+"https://deltapulse.app/item/MC1588463":{
+"title":"Windows Server 2016 reaches the end of extended support on January 13, 2027",
+"link":"https://deltapulse.app/item/MC1588463",
+"source":"Message Center",
+"id":"MC1588463",
+"date":"2026-12-11",
+"updated":"2026-12-11",
+"group":"microsoft",
+"found":"2026-12-11"
+}
+},
+"final":"2027-01-15",
+"type":"Support end",
+"tech":"Windows",
+"posts":[
+"MC1507705",
+"MC1551896",
+"MC1588463"
+]
+},
+"c-mc1506290":{
+"firstSeen":"2026-10-13",
+"lastSeen":"2026-12-11",
+"name":"Hardening changes for ReFS volumes on removable media",
+"status":"Active",
+"members":[
+"MC1506290",
+"MC1550797",
+"MC1588459",
+"item:MC1588459"
+],
+"log":[
+{
+"date":"2026-12-11",
+"id":"MC1588459",
+"what":"Entered the brief (New)",
+"before":"",
+"after":"ReFS volumes on removable media will be blocked by default from the January 2027 Windows security update unless an override is set (30-day reminder; audit phase since 13 October 2026)",
+"title":"ReFS volumes on removable media will be blocked by default from the January 2027 Windows security update unless an override is set (30-day reminder; audit phase since 13 October 2026)",
+"link":"https://deltapulse.app/item/MC1588459"
+},
+{
+"date":"2026-11-12",
+"id":"MC1550797",
+"what":"Entered the brief (New)",
+"before":"",
+"after":"ReFS on removable media: audit phase since the October 2026 update, blocking becomes the default with the January 2027 Windows security update",
+"title":"ReFS on removable media: audit phase since the October 2026 update, blocking becomes the default with the January 2027 Windows security update",
+"link":"https://deltapulse.app/item/MC1550797"
+},
+{
+"date":"2026-10-14",
+"id":"MC1506290",
+"what":"Entered the brief (New)",
+"before":"",
+"after":"ReFS on removable media: audit from the October update, blocking by default from the January 2027 update",
+"title":"ReFS on removable media: audit from the October update, blocking by default from the January 2027 update",
+"link":"https://mc.merill.net/message/MC1506290"
+}
+],
+"milestones":{
+"MC1506290|posted":{
+"date":"2026-10-13",
+"label":"13 Oct 2026",
+"text":"Posted: Hardening changes for ReFS volumes on removable media"
+},
+"MC1506290|update install the applicable windows security update releas#0":{
+"date":"2026-10-13",
+"label":"13 Oct 2026",
+"text":"Install the applicable Windows security update released on or after October 13, 2026 on supported devices."
+},
+"MC1550797|posted":{
+"date":"2026-11-12",
+"label":"12 Nov 2026",
+"text":"Posted: Hardening changes for ReFS volumes on removable media"
+},
+"MC1588459|posted":{
+"date":"2026-12-11",
+"label":"11 Dec 2026",
+"text":"Posted: Hardening changes for ReFS volumes on removable media"
+},
+"MC1506290|if you configure no override blocking becomes the default wi#0":{
+"date":"2027-01-15",
+"label":"Jan 2027",
+"text":"If you configure no override, blocking becomes the default with the January 2027 security update."
+}
+},
+"moves":[],
+"materials":{
+"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1506290":{
+"title":"Hardening changes for ReFS volumes on removable media",
+"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1506290",
+"source":"Message Center",
+"id":"MC1506290",
+"date":"2026-10-13",
+"updated":"2026-10-13",
+"group":"microsoft",
+"found":"2026-10-13"
+},
+"https://mc.merill.net/message/MC1506290":{
+"title":"Hardening changes for ReFS volumes on removable media",
+"link":"https://mc.merill.net/message/MC1506290",
+"source":"Message Center",
+"id":"MC1506290",
+"date":"2026-10-13",
+"updated":"2026-10-13",
+"group":"microsoft",
+"found":"2026-10-14"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/ADV260001":{
+"title":"ADV260001 ADV260001 Hardening changes for ReFS volumes on removable media",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/ADV260001",
+"source":"MSRC Security Update Guide",
+"date":"2026-10-13",
+"group":"microsoft",
+"found":"2026-10-14"
+},
+"https://mc.merill.net/message/MC1550797":{
+"title":"Hardening changes for ReFS volumes on removable media",
+"link":"https://mc.merill.net/message/MC1550797",
+"source":"Message Center",
+"id":"MC1550797",
+"date":"2026-11-12",
+"updated":"2026-11-12",
+"group":"microsoft",
+"found":"2026-11-12"
+},
+"https://deltapulse.app/item/MC1550797":{
+"title":"Hardening changes for ReFS volumes on removable media",
+"link":"https://deltapulse.app/item/MC1550797",
+"source":"Main list source",
+"id":"MC1550797",
+"date":"2026-11-12",
+"group":"microsoft",
+"found":"2026-11-12"
+},
+"https://deltapulse.app/item/MC1588459":{
+"title":"Hardening changes for ReFS volumes on removable media",
+"link":"https://deltapulse.app/item/MC1588459",
+"source":"Message Center",
+"id":"MC1588459",
+"date":"2026-12-11",
+"updated":"2026-12-11",
+"group":"microsoft",
+"found":"2026-12-11"
+}
+},
+"final":"2027-01-15",
+"type":"Enforcement",
+"tech":"Windows",
+"posts":[
+"MC1506290",
+"MC1550797",
+"MC1588459"
+]
+},
 "c-mc1584662":{
 "firstSeen":"2026-12-09",
 "lastSeen":"2026-12-11",
@@ -2190,287 +2567,6 @@
 "tech":"Defender",
 "posts":[
 "MC1552387"
-]
-},
-"c-mc1235720":{
-"firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
-"name":"Plan for Windows Server 2016 and Windows 10 2016 LTSB end of support",
-"status":"Active",
-"members":[
-"item:windows-server-2016-eos",
-"MC1235720",
-"MC1507705",
-"item:MC1507705",
-"MC1551896",
-"item:MC1551896"
-],
-"log":[
-{
-"date":"2026-11-13",
-"id":"MC1551896",
-"what":"Entered the brief (Deadlines)",
-"before":"",
-"after":"Windows Server 2016 ends extended support on 13 January 2027 (60-day reminder) - the 90-day reminder MC1507705 said 12 January",
-"title":"Windows Server 2016 ends extended support on 13 January 2027 (60-day reminder) - the 90-day reminder MC1507705 said 12 January",
-"link":"https://deltapulse.app/item/MC1551896"
-},
-{
-"date":"2026-09-28",
-"id":"MC1235720",
-"what":"Entered the brief (Message Center)",
-"before":"",
-"after":"Plan for Windows Server 2016 and Windows 10 2016 LTSB end of support",
-"title":"Plan for Windows Server 2016 and Windows 10 2016 LTSB end of support",
-"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1235720"
-}
-],
-"milestones":{
-"MC1235720|posted":{
-"date":"2026-02-20",
-"label":"20 Feb 2026",
-"text":"Posted: Plan for Windows Server 2016 and Windows 10 2016 LTSB end of support"
-},
-"MC1235720|here are the upcoming end of support dates to note windows e#0":{
-"date":"2026-10-13",
-"label":"13 Oct 2026",
-"text":"Here are the upcoming end-of-support dates to note: Windows 10 Enterprise LTSB 2016 : October 13, 2026."
-},
-"MC1507705|posted":{
-"date":"2026-10-14",
-"label":"14 Oct 2026",
-"text":"Posted: Windows Server 2016 will reach end of updates on January 12, 2027"
-},
-"MC1551896|posted":{
-"date":"2026-11-13",
-"label":"13 Nov 2026",
-"text":"Posted: Windows Server 2016 reaches the end of extended support on January 13, 2027"
-},
-"MC1235720|#0":{
-"date":"2027-01-12",
-"label":"12 Jan 2027",
-"text":"January 12, 2027."
-},
-"MC1551896|on all editions of windows server will reach the end of exte#0":{
-"date":"2027-01-13",
-"label":"13 Jan 2027",
-"text":"On January 13, 2027, all editions of Windows Server 2016 will reach the end of extended support."
-},
-"MC1507705|the windows security update will be the last update availabl#0":{
-"date":"2027-01-15",
-"label":"Jan 2027",
-"text":"The January 2027 Windows security update will be the last update available for this version."
-}
-},
-"moves":[],
-"materials":{
-"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1235720":{
-"title":"Plan for Windows Server 2016 and Windows 10 2016 LTSB end of support",
-"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1235720",
-"source":"Message Center",
-"id":"MC1235720",
-"date":"2026-02-20",
-"updated":"2026-02-20",
-"group":"microsoft",
-"found":"2026-10-09"
-},
-"https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027":{
-"title":"Windows Server 2016 end of support",
-"link":"https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027",
-"source":"Main list source",
-"id":"windows-server-2016-eos",
-"date":"2026-01-01",
-"group":"microsoft",
-"found":"2026-10-09"
-},
-"https://mc.merill.net/message/MC1506289":{
-"title":"MC1506289: Windows 11, version 24H2 (Home and Pro) and Windows 10 LTSB 2016 have reached end of updates",
-"link":"https://mc.merill.net/message/MC1506289",
-"source":"MC - Merill",
-"date":"2026-10-13",
-"group":"community",
-"found":"2026-10-14"
-},
-"https://mc.merill.net/message/MC1507705":{
-"title":"Windows Server 2016 will reach end of updates on January 12, 2027",
-"link":"https://mc.merill.net/message/MC1507705",
-"source":"Message Center",
-"id":"MC1507705",
-"date":"2026-10-14",
-"updated":"2026-10-14",
-"group":"microsoft",
-"found":"2026-11-13"
-},
-"https://deltapulse.app/item/MC1551896":{
-"title":"Windows Server 2016 reaches the end of extended support on January 13, 2027",
-"link":"https://deltapulse.app/item/MC1551896",
-"source":"Message Center",
-"id":"MC1551896",
-"date":"2026-11-13",
-"updated":"2026-11-13",
-"group":"microsoft",
-"found":"2026-11-13"
-},
-"https://deltapulse.app/item/MC1507705":{
-"title":"Windows Server 2016 will reach end of updates on January 12, 2027",
-"link":"https://deltapulse.app/item/MC1507705",
-"source":"Main list source",
-"id":"MC1507705",
-"date":"2026-10-14",
-"group":"microsoft",
-"found":"2026-11-13"
-},
-"https://mc.merill.net/message/MC1551896":{
-"title":"Windows Server 2016 reaches the end of extended support on January 13, 2027",
-"link":"https://mc.merill.net/message/MC1551896",
-"source":"Message Center",
-"id":"MC1551896",
-"date":"2026-11-13",
-"updated":"2026-11-13",
-"group":"microsoft",
-"found":"2026-11-14"
-},
-"https://mc.merill.net/message/MC1551897":{
-"title":"MC1551897: 60-Day Reminder: Windows 10 Enterprise LTSC 2021 will reach end of updates on January 13, 2027",
-"link":"https://mc.merill.net/message/MC1551897",
-"source":"MC - Merill",
-"date":"2026-11-13",
-"group":"community",
-"found":"2026-11-14"
-},
-"https://www.bleepingcomputer.com/news/microsoft/microsoft-windows-server-2016-reaches-end-of-support-in-60-days/":{
-"title":"Microsoft: Windows Server 2016 reaches end of support in 60 days",
-"link":"https://www.bleepingcomputer.com/news/microsoft/microsoft-windows-server-2016-reaches-end-of-support-in-60-days/",
-"source":"BleepingComputer",
-"date":"2026-11-16",
-"group":"community",
-"found":"2026-11-17"
-},
-"https://techcommunity.microsoft.com/t5/azure-arc-blog/episode-3-extended-security-updates-for-windows-server-2016-with/ba-p/4578839":{
-"title":"Episode 3: Extended Security Updates for Windows Server 2016 with Azure Arc | The Azure Arc Check-In",
-"link":"https://techcommunity.microsoft.com/t5/azure-arc-blog/episode-3-extended-security-updates-for-windows-server-2016-with/ba-p/4578839",
-"source":"Azure Arc Blog",
-"date":"2026-12-08",
-"group":"microsoft",
-"found":"2026-12-08"
-}
-},
-"final":"2027-01-15",
-"type":"Support end",
-"tech":"Windows",
-"posts":[
-"MC1235720",
-"MC1507705",
-"MC1551896"
-]
-},
-"c-mc1506290":{
-"firstSeen":"2026-10-13",
-"lastSeen":"2026-12-11",
-"name":"Hardening changes for ReFS volumes on removable media",
-"status":"Active",
-"members":[
-"MC1506290",
-"MC1550797"
-],
-"log":[
-{
-"date":"2026-11-12",
-"id":"MC1550797",
-"what":"Entered the brief (New)",
-"before":"",
-"after":"ReFS on removable media: audit phase since the October 2026 update, blocking becomes the default with the January 2027 Windows security update",
-"title":"ReFS on removable media: audit phase since the October 2026 update, blocking becomes the default with the January 2027 Windows security update",
-"link":"https://deltapulse.app/item/MC1550797"
-},
-{
-"date":"2026-10-14",
-"id":"MC1506290",
-"what":"Entered the brief (New)",
-"before":"",
-"after":"ReFS on removable media: audit from the October update, blocking by default from the January 2027 update",
-"title":"ReFS on removable media: audit from the October update, blocking by default from the January 2027 update",
-"link":"https://mc.merill.net/message/MC1506290"
-}
-],
-"milestones":{
-"MC1506290|posted":{
-"date":"2026-10-13",
-"label":"13 Oct 2026",
-"text":"Posted: Hardening changes for ReFS volumes on removable media"
-},
-"MC1506290|update install the applicable windows security update releas#0":{
-"date":"2026-10-13",
-"label":"13 Oct 2026",
-"text":"Install the applicable Windows security update released on or after October 13, 2026 on supported devices."
-},
-"MC1550797|posted":{
-"date":"2026-11-12",
-"label":"12 Nov 2026",
-"text":"Posted: Hardening changes for ReFS volumes on removable media"
-},
-"MC1506290|if you configure no override blocking becomes the default wi#0":{
-"date":"2027-01-15",
-"label":"Jan 2027",
-"text":"If you configure no override, blocking becomes the default with the January 2027 security update."
-}
-},
-"moves":[],
-"materials":{
-"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1506290":{
-"title":"Hardening changes for ReFS volumes on removable media",
-"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1506290",
-"source":"Message Center",
-"id":"MC1506290",
-"date":"2026-10-13",
-"updated":"2026-10-13",
-"group":"microsoft",
-"found":"2026-10-13"
-},
-"https://mc.merill.net/message/MC1506290":{
-"title":"Hardening changes for ReFS volumes on removable media",
-"link":"https://mc.merill.net/message/MC1506290",
-"source":"Message Center",
-"id":"MC1506290",
-"date":"2026-10-13",
-"updated":"2026-10-13",
-"group":"microsoft",
-"found":"2026-10-14"
-},
-"https://msrc.microsoft.com/update-guide/vulnerability/ADV260001":{
-"title":"ADV260001 ADV260001 Hardening changes for ReFS volumes on removable media",
-"link":"https://msrc.microsoft.com/update-guide/vulnerability/ADV260001",
-"source":"MSRC Security Update Guide",
-"date":"2026-10-13",
-"group":"microsoft",
-"found":"2026-10-14"
-},
-"https://mc.merill.net/message/MC1550797":{
-"title":"Hardening changes for ReFS volumes on removable media",
-"link":"https://mc.merill.net/message/MC1550797",
-"source":"Message Center",
-"id":"MC1550797",
-"date":"2026-11-12",
-"updated":"2026-11-12",
-"group":"microsoft",
-"found":"2026-11-12"
-},
-"https://deltapulse.app/item/MC1550797":{
-"title":"Hardening changes for ReFS volumes on removable media",
-"link":"https://deltapulse.app/item/MC1550797",
-"source":"Main list source",
-"id":"MC1550797",
-"date":"2026-11-12",
-"group":"microsoft",
-"found":"2026-11-12"
-}
-},
-"final":"2027-01-15",
-"type":"Enforcement",
-"tech":"Windows",
-"posts":[
-"MC1506290",
-"MC1550797"
 ]
 },
 "c-mc1540345":{
@@ -5150,14 +5246,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-07",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-08",
 "text":"August 1, 2026."
 },
@@ -5263,6 +5351,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-10",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-11",
 "text":"August 1, 2026."
 },
 {
@@ -5440,6 +5536,52 @@
 "posts":[
 "MC1293480",
 "MC1574657"
+]
+},
+"c-mc1235720-2":{
+"firstSeen":"2026-12-11",
+"lastSeen":"2026-12-11",
+"name":"Plan for Windows Server 2016 and Windows 10 2016 LTSB end of support",
+"status":"Active",
+"members":[
+"MC1235720"
+],
+"log":[],
+"milestones":{
+"MC1235720|posted":{
+"date":"2026-02-20",
+"label":"20 Feb 2026",
+"text":"Posted: Plan for Windows Server 2016 and Windows 10 2016 LTSB end of support"
+},
+"MC1235720|here are the upcoming end of support dates to note windows e#0":{
+"date":"2026-10-13",
+"label":"13 Oct 2026",
+"text":"Here are the upcoming end-of-support dates to note: Windows 10 Enterprise LTSB 2016 : October 13, 2026."
+},
+"MC1235720|#0":{
+"date":"2027-01-12",
+"label":"12 Jan 2027",
+"text":"January 12, 2027."
+}
+},
+"moves":[],
+"materials":{
+"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1235720":{
+"title":"Plan for Windows Server 2016 and Windows 10 2016 LTSB end of support",
+"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1235720",
+"source":"Message Center",
+"id":"MC1235720",
+"date":"2026-02-20",
+"updated":"2026-02-20",
+"group":"microsoft",
+"found":"2026-12-11"
+}
+},
+"final":"2027-01-12",
+"type":"Support end",
+"tech":"Windows",
+"posts":[
+"MC1235720"
 ]
 },
 "c-mc1230889":{
@@ -5931,22 +6073,6 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-09",
-"text":"early February 2026."
-},
-{
-"src":"MC1182696",
-"key":"#0",
-"was":"Jul 2027",
-"now":"Feb 2027",
-"seen":"2026-12-09",
-"text":"February 2027."
-},
-{
-"src":"MC1182696",
-"key":"early#0",
-"was":"early Dec 2026",
-"now":"early Feb 2026",
 "seen":"2026-12-10",
 "text":"early February 2026."
 },
@@ -6004,6 +6130,22 @@
 "was":"Jul 2027",
 "now":"Feb 2027",
 "seen":"2026-12-10",
+"text":"February 2027."
+},
+{
+"src":"MC1182696",
+"key":"early#0",
+"was":"early Dec 2026",
+"now":"early Feb 2026",
+"seen":"2026-12-11",
+"text":"early February 2026."
+},
+{
+"src":"MC1182696",
+"key":"#0",
+"was":"Jul 2027",
+"now":"Feb 2027",
+"seen":"2026-12-11",
 "text":"February 2027."
 },
 {
@@ -6866,6 +7008,39 @@
 "posts":[
 "MC1387814"
 ]
+},
+"c-item-windows-server-2016-eos":{
+"firstSeen":"2026-12-11",
+"lastSeen":"2026-12-11",
+"name":"Windows Server 2016 end of support",
+"status":"Active",
+"members":[
+"item:windows-server-2016-eos"
+],
+"log":[],
+"milestones":{
+"windows-server-2016-eos|deadline":{
+"date":"2027-01-12",
+"label":"12 Jan 2027",
+"text":"Windows Server 2016 end of support"
+}
+},
+"moves":[],
+"materials":{
+"https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027":{
+"title":"Windows Server 2016 end of support",
+"link":"https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027",
+"source":"Main list source",
+"id":"windows-server-2016-eos",
+"date":"2026-01-01",
+"group":"microsoft",
+"found":"2026-12-11"
+}
+},
+"final":"2027-01-12",
+"type":"Support end",
+"tech":"Windows",
+"posts":[]
 },
 "c-item-mdi-auto-sensor-v3-windows-auditing-default":{
 "firstSeen":"2026-10-09",
@@ -8041,6 +8216,7 @@
 "item:MC1426371",
 "item:entra-sms-voice-full-retirement",
 "MC1465763",
+"item:MC1465763",
 "MC1474104",
 "item:MC1474104",
 "MC1519855",
@@ -8055,6 +8231,24 @@
 "item:MC1550537"
 ],
 "log":[
+{
+"date":"2026-12-11",
+"id":"MC1465763",
+"what":"Microsoft revised the post",
+"before":"2026-09-01",
+"after":"2026-12-11",
+"title":"Entra keeps switching off SMS first-factor sign-in in tenants that do not use it, now until the end of December 2026 (was end of November)",
+"link":"https://mc.merill.net/message/MC1465763"
+},
+{
+"date":"2026-12-11",
+"id":"MC1465763",
+"what":"Microsoft moved the date",
+"before":"end of Nov 2026",
+"after":"end of Dec 2026",
+"title":"Entra keeps switching off SMS first-factor sign-in in tenants that do not use it, now until the end of December 2026 (was end of November)",
+"link":"https://mc.merill.net/message/MC1465763"
+},
 {
 "date":"2026-11-28",
 "id":"MC1465763",
@@ -8263,6 +8457,11 @@
 "date":"2026-11-12",
 "label":"12 Nov 2026",
 "text":"Posted: Prepare custom authentication strengths for SMS and voice retirement"
+},
+"MC1465763|no action date microsoft now expects the rollout to complete#0":{
+"date":"2026-12-31",
+"label":"end of Dec 2026",
+"text":"Microsoft now expects the rollout to complete by the end of December 2026 (previously end of November)"
 },
 "MC1426371|as part of this transition sms and voice will no longer be a#0":{
 "date":"2027-02-01",
@@ -9632,6 +9831,14 @@
 "date":"2026-12-11",
 "group":"community",
 "found":"2026-12-11"
+},
+"https://thehackernews.com/2026/12/thai-opposition-leaders-iphone-hacked.html":{
+"title":"Thai Opposition Leader's iPhone Hacked With Spyware Built to Survive Reboots and iOS Updates",
+"link":"https://thehackernews.com/2026/12/thai-opposition-leaders-iphone-hacked.html",
+"source":"Hacker News",
+"date":"2026-12-11",
+"group":"community",
+"found":"2026-12-11"
 }
 },
 "final":"2027-07-01",
@@ -10475,22 +10682,6 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-09",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#1",
-"was":"late Jun 2026",
-"now":"late Mar 2026",
-"seen":"2026-12-09",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#0",
-"was":"early May 2026",
-"now":"early Mar 2026",
 "seen":"2026-12-10",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
@@ -10548,6 +10739,22 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "seen":"2026-12-10",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#0",
+"was":"early May 2026",
+"now":"early Mar 2026",
+"seen":"2026-12-11",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#1",
+"was":"late Jun 2026",
+"now":"late Mar 2026",
+"seen":"2026-12-11",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -24321,6 +24528,55 @@
 "title":"Field-tested supplier audit checklist for qualifying bare OEM turnstile mechanisms before cutting stainless cabinets",
 "source":"NeonTiger12",
 "link":"https://dev.to/rebekka_mirek_6cc35016b76/field-tested-supplier-audit-checklist-for-qualifying-bare-oem-turnstile-mechanisms-before-cutting-a2l"
+},
+{
+"day":"2026-12-11",
+"cid":"c-mc1588533",
+"type":"new",
+"name":"Frequently asked questions",
+"ctype":"Retirement",
+"tech":"Windows",
+"next":null,
+"text":"VBScript phase 2 in 2027: the next annual Windows 11 feature update turns the VBScript feature on demand off by default; Microsoft publishes an FAQ"
+},
+{
+"day":"2026-12-11",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-122187 Microsoft QUIC Spoofing Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122187"
+},
+{
+"day":"2026-12-11",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"community",
+"title":"CVE-2026-141122: Configuration Drift and the Console Patch Lifecycle",
+"source":"NeonTiger12",
+"link":"https://dev.to/stark_zhuang_df5076f35c68/cve-2026-141122-configuration-drift-and-the-console-patch-lifecycle-2f19"
+},
+{
+"day":"2026-12-11",
+"cid":"c-sms-voice-retirement",
+"type":"milestone",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"src":"MC1465763",
+"now":"end of Dec 2026",
+"text":"Microsoft now expects the rollout to complete by the end of December 2026 (previously end of November)"
+},
+{
+"day":"2026-12-11",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"Thai Opposition Leader's iPhone Hacked With Spyware Built to Survive Reboots and iOS Updates",
+"source":"Hacker News",
+"link":"https://thehackernews.com/2026/12/thai-opposition-leaders-iphone-hacked.html"
 }
 ],
 "archive":{
@@ -31419,6 +31675,22 @@
 "source":"MSRC Security Update Guide",
 "date":"2026-12-10",
 "group":"microsoft",
+"found":"2026-12-11"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122187":{
+"title":"CVE-2026-122187 Microsoft QUIC Spoofing Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122187",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-11",
+"group":"microsoft",
+"found":"2026-12-11"
+},
+"https://dev.to/stark_zhuang_df5076f35c68/cve-2026-141122-configuration-drift-and-the-console-patch-lifecycle-2f19":{
+"title":"CVE-2026-141122: Configuration Drift and the Console Patch Lifecycle",
+"link":"https://dev.to/stark_zhuang_df5076f35c68/cve-2026-141122-configuration-drift-and-the-console-patch-lifecycle-2f19",
+"source":"NeonTiger12",
+"date":"2026-12-11",
+"group":"community",
 "found":"2026-12-11"
 }
 },
