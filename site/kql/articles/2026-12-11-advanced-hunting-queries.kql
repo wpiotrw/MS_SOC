@@ -1,0 +1,14 @@
+// title: Advanced hunting queries
+// date: 2026-12-11
+// product: Defender for Endpoint
+// tables: DeviceTvmSoftwareVulnerabilities
+// purpose: From the article: Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft Defender guidance
+// source: https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/
+// kind: article
+// author: Jeremiah Jasmin · Microsoft Threat Intelligence
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+DeviceTvmSoftwareVulnerabilities
+| where CveId in~ ("CVE-2026-142748", "CVE-2026-105519")
+| project DeviceId, DeviceName, OSPlatform, OSVersion,
+          SoftwareVendor, SoftwareName, SoftwareVersion,
+          RecommendedSecurityUpdate

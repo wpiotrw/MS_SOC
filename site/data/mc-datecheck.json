@@ -1,16 +1,275 @@
 {
- "generated": "2026-12-11T22:25:30Z",
+ "generated": "2026-12-11T23:28:01Z",
  "day": "2026-12-11",
  "spec": "5gf",
  "source": "site/data/campaigns.json (2026-12-11)",
  "count": 46,
  "byMc": {
+  "MC1221452": {
+   "says": [
+    "2026-06-25"
+   ],
+   "others": [
+    {
+     "date": "2026-12-15",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in mid-December 2026 (previously early November 2026) and expect to complete by late January 2027 (previously late November 2026).",
+     "post": "2026-08-07",
+     "later": true,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2026-12-31",
+     "src": "MC1545694",
+     "text": "Beginning in early December 2026 (previously mid-November) and expected to complete by end of December 2026 (previously end-November 2027).",
+     "post": "2026-11-09",
+     "later": true,
+     "link": "https://mc.merill.net/message/MC1545694"
+    },
+    {
+     "date": "2027-01-05",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027).",
+     "post": "2026-08-07",
+     "later": true,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2027-01-25",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in mid-December 2026 (previously early November 2026) and expect to complete by late January 2027 (previously late November 2026).",
+     "post": "2026-08-07",
+     "later": true,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2027-02-15",
+     "src": "MC1450133",
+     "text": "Security Defaults MFA registration prompts will adopt this experience in January–February 2027.",
+     "post": "2026-08-07",
+     "later": true,
+     "link": "https://mc.merill.net/message/MC1450133"
+    }
+   ],
+   "moved": [],
+   "newer": [
+    {
+     "id": "MC1459133",
+     "date": "2026-08-21",
+     "title": "Microsoft Entra ID: Passkey support for B2B users"
+    },
+    {
+     "id": "MC1469555",
+     "date": "2026-09-09",
+     "title": "Microsoft Entra: Optimized passkey registration campaign experience"
+    },
+    {
+     "id": "MC1545694",
+     "date": "2026-11-09",
+     "title": "Microsoft Entra: Updated passkey registration experience in My Sign-ins"
+    }
+   ],
+   "why": [],
+   "campaigns": [
+    {
+     "id": "c-passkeys-by-default",
+     "name": "Passkeys by default in Microsoft Entra ID"
+    }
+   ],
+   "verdict": "moved"
+  },
+  "MC1282568": {
+   "says": [
+    "2027-05-05",
+    "2027-05-25"
+   ],
+   "others": [
+    {
+     "date": "2026-12-15",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in mid-December 2026 (previously early November 2026) and expect to complete by late January 2027 (previously late November 2026).",
+     "post": "2026-08-07",
+     "later": false,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2026-12-31",
+     "src": "MC1545694",
+     "text": "Beginning in early December 2026 (previously mid-November) and expected to complete by end of December 2026 (previously end-November 2027).",
+     "post": "2026-11-09",
+     "later": false,
+     "link": "https://mc.merill.net/message/MC1545694"
+    },
+    {
+     "date": "2027-01-05",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027).",
+     "post": "2026-08-07",
+     "later": false,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2027-01-25",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in mid-December 2026 (previously early November 2026) and expect to complete by late January 2027 (previously late November 2026).",
+     "post": "2026-08-07",
+     "later": false,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2027-02-15",
+     "src": "MC1450133",
+     "text": "Security Defaults MFA registration prompts will adopt this experience in January–February 2027.",
+     "post": "2026-08-07",
+     "later": false,
+     "link": "https://mc.merill.net/message/MC1450133"
+    }
+   ],
+   "moved": [],
+   "newer": [
+    {
+     "id": "MC1459133",
+     "date": "2026-08-21",
+     "title": "Microsoft Entra ID: Passkey support for B2B users"
+    },
+    {
+     "id": "MC1469555",
+     "date": "2026-09-09",
+     "title": "Microsoft Entra: Optimized passkey registration campaign experience"
+    },
+    {
+     "id": "MC1545694",
+     "date": "2026-11-09",
+     "title": "Microsoft Entra: Updated passkey registration experience in My Sign-ins"
+    }
+   ],
+   "why": [],
+   "campaigns": [
+    {
+     "id": "c-passkeys-by-default",
+     "name": "Passkeys by default in Microsoft Entra ID"
+    }
+   ],
+   "verdict": "differs"
+  },
+  "MC1423108": {
+   "says": [],
+   "others": [
+    {
+     "date": "2026-12-15",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in mid-December 2026 (previously early November 2026) and expect to complete by late January 2027 (previously late November 2026).",
+     "post": "2026-08-07",
+     "later": false,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2026-12-31",
+     "src": "MC1545694",
+     "text": "Beginning in early December 2026 (previously mid-November) and expected to complete by end of December 2026 (previously end-November 2027).",
+     "post": "2026-11-09",
+     "later": false,
+     "link": "https://mc.merill.net/message/MC1545694"
+    },
+    {
+     "date": "2027-01-05",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027).",
+     "post": "2026-08-07",
+     "later": false,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2027-01-25",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in mid-December 2026 (previously early November 2026) and expect to complete by late January 2027 (previously late November 2026).",
+     "post": "2026-08-07",
+     "later": false,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2027-02-15",
+     "src": "MC1450133",
+     "text": "Security Defaults MFA registration prompts will adopt this experience in January–February 2027.",
+     "post": "2026-08-07",
+     "later": false,
+     "link": "https://mc.merill.net/message/MC1450133"
+    }
+   ],
+   "moved": [],
+   "newer": [
+    {
+     "id": "MC1459133",
+     "date": "2026-08-21",
+     "title": "Microsoft Entra ID: Passkey support for B2B users"
+    },
+    {
+     "id": "MC1469555",
+     "date": "2026-09-09",
+     "title": "Microsoft Entra: Optimized passkey registration campaign experience"
+    },
+    {
+     "id": "MC1545694",
+     "date": "2026-11-09",
+     "title": "Microsoft Entra: Updated passkey registration experience in My Sign-ins"
+    }
+   ],
+   "why": [],
+   "campaigns": [
+    {
+     "id": "c-passkeys-by-default",
+     "name": "Passkeys by default in Microsoft Entra ID"
+    }
+   ],
+   "verdict": "differs"
+  },
   "MC1426371": {
    "says": [
+    "2026-09-01",
     "2027-02-01",
     "2027-07-01"
    ],
    "others": [
+    {
+     "date": "2026-12-15",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in mid-December 2026 (previously early November 2026) and expect to complete by late January 2027 (previously late November 2026).",
+     "post": "2026-08-07",
+     "later": true,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2026-12-31",
+     "src": "MC1545694",
+     "text": "Beginning in early December 2026 (previously mid-November) and expected to complete by end of December 2026 (previously end-November 2027).",
+     "post": "2026-11-09",
+     "later": true,
+     "link": "https://mc.merill.net/message/MC1545694"
+    },
+    {
+     "date": "2027-01-05",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027).",
+     "post": "2026-08-07",
+     "later": true,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2027-01-25",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in mid-December 2026 (previously early November 2026) and expect to complete by late January 2027 (previously late November 2026).",
+     "post": "2026-08-07",
+     "later": true,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2027-02-15",
+     "src": "MC1450133",
+     "text": "Security Defaults MFA registration prompts will adopt this experience in January–February 2027.",
+     "post": "2026-08-07",
+     "later": true,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
     {
      "date": "2026-12-31",
      "src": "MC1465763",
@@ -34,50 +293,25 @@
      "post": "2026-11-03",
      "later": false,
      "link": "https://deltapulse.app/item/MC1536049"
-    },
-    {
-     "date": "2026-12-31",
-     "src": "MC1545694",
-     "text": "Beginning in early December 2026 (previously mid-November) and expected to complete by end of December 2026 (previously end-November 2027).",
-     "post": "2026-11-09",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1545694"
-    },
-    {
-     "date": "2027-01-05",
-     "src": "MC1450133",
-     "text": "We will begin rolling out in early November 2026 (previously late October) and expect to complete by early January 2027 (previously late November 2026).",
-     "post": "2026-08-07",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1450133"
-    },
-    {
-     "date": "2027-02-15",
-     "src": "MC1450133",
-     "text": "Security Defaults MFA registration prompts will adopt this experience in January–February 2027.",
-     "post": "2026-08-07",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1450133"
-    },
-    {
-     "date": "2027-02-25",
-     "src": "MC1450133",
-     "text": "We will begin rolling out in early January 2026 and expect to complete by late February 2027.",
-     "post": "2026-08-07",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1450133"
-    },
-    {
-     "date": "2027-05-05",
-     "src": "MC1282568",
-     "text": "We will begin rolling out in early May 2027 and expect to complete by late May 2027 .",
-     "post": "2026-04-16",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1282568"
     }
    ],
    "moved": [],
    "newer": [
+    {
+     "id": "MC1459133",
+     "date": "2026-08-21",
+     "title": "Microsoft Entra ID: Passkey support for B2B users"
+    },
+    {
+     "id": "MC1469555",
+     "date": "2026-09-09",
+     "title": "Microsoft Entra: Optimized passkey registration campaign experience"
+    },
+    {
+     "id": "MC1545694",
+     "date": "2026-11-09",
+     "title": "Microsoft Entra: Updated passkey registration experience in My Sign-ins"
+    },
     {
      "id": "MC1536049",
      "date": "2026-11-03",
@@ -92,7 +326,71 @@
      "id": "MC1550537",
      "date": "2026-11-12",
      "title": "Prepare custom authentication strengths for SMS and voice retirement"
+    }
+   ],
+   "why": [
+    "Entra keeps switching off SMS first-factor sign-in in tenants that do not use it, now until the end of December 2026 (was end of November)"
+   ],
+   "campaigns": [
+    {
+     "id": "c-passkeys-by-default",
+     "name": "Passkeys by default in Microsoft Entra ID"
     },
+    {
+     "id": "c-sms-voice-retirement",
+     "name": "Microsoft-provided SMS and voice MFA retirement"
+    }
+   ],
+   "verdict": "moved"
+  },
+  "MC1437671": {
+   "says": [
+    "2026-10-31"
+   ],
+   "others": [
+    {
+     "date": "2026-12-15",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in mid-December 2026 (previously early November 2026) and expect to complete by late January 2027 (previously late November 2026).",
+     "post": "2026-08-07",
+     "later": true,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2026-12-31",
+     "src": "MC1545694",
+     "text": "Beginning in early December 2026 (previously mid-November) and expected to complete by end of December 2026 (previously end-November 2027).",
+     "post": "2026-11-09",
+     "later": true,
+     "link": "https://mc.merill.net/message/MC1545694"
+    },
+    {
+     "date": "2027-01-05",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027).",
+     "post": "2026-08-07",
+     "later": true,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2027-01-25",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in mid-December 2026 (previously early November 2026) and expect to complete by late January 2027 (previously late November 2026).",
+     "post": "2026-08-07",
+     "later": true,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2027-02-15",
+     "src": "MC1450133",
+     "text": "Security Defaults MFA registration prompts will adopt this experience in January–February 2027.",
+     "post": "2026-08-07",
+     "later": true,
+     "link": "https://mc.merill.net/message/MC1450133"
+    }
+   ],
+   "moved": [],
+   "newer": [
     {
      "id": "MC1459133",
      "date": "2026-08-21",
@@ -109,14 +407,356 @@
      "title": "Microsoft Entra: Updated passkey registration experience in My Sign-ins"
     }
    ],
-   "why": [
-    "Entra keeps switching off SMS first-factor sign-in in tenants that do not use it, now until the end of December 2026 (was end of November)"
-   ],
+   "why": [],
    "campaigns": [
     {
-     "id": "c-sms-voice-retirement",
-     "name": "Microsoft-provided SMS and voice MFA retirement"
+     "id": "c-passkeys-by-default",
+     "name": "Passkeys by default in Microsoft Entra ID"
+    }
+   ],
+   "verdict": "moved"
+  },
+  "MC1440968": {
+   "says": [],
+   "others": [
+    {
+     "date": "2026-12-15",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in mid-December 2026 (previously early November 2026) and expect to complete by late January 2027 (previously late November 2026).",
+     "post": "2026-08-07",
+     "later": false,
+     "link": "https://mc.merill.net/message/MC1450133"
     },
+    {
+     "date": "2026-12-31",
+     "src": "MC1545694",
+     "text": "Beginning in early December 2026 (previously mid-November) and expected to complete by end of December 2026 (previously end-November 2027).",
+     "post": "2026-11-09",
+     "later": false,
+     "link": "https://mc.merill.net/message/MC1545694"
+    },
+    {
+     "date": "2027-01-05",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027).",
+     "post": "2026-08-07",
+     "later": false,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2027-01-25",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in mid-December 2026 (previously early November 2026) and expect to complete by late January 2027 (previously late November 2026).",
+     "post": "2026-08-07",
+     "later": false,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2027-02-15",
+     "src": "MC1450133",
+     "text": "Security Defaults MFA registration prompts will adopt this experience in January–February 2027.",
+     "post": "2026-08-07",
+     "later": false,
+     "link": "https://mc.merill.net/message/MC1450133"
+    }
+   ],
+   "moved": [],
+   "newer": [
+    {
+     "id": "MC1459133",
+     "date": "2026-08-21",
+     "title": "Microsoft Entra ID: Passkey support for B2B users"
+    },
+    {
+     "id": "MC1469555",
+     "date": "2026-09-09",
+     "title": "Microsoft Entra: Optimized passkey registration campaign experience"
+    },
+    {
+     "id": "MC1545694",
+     "date": "2026-11-09",
+     "title": "Microsoft Entra: Updated passkey registration experience in My Sign-ins"
+    }
+   ],
+   "why": [],
+   "campaigns": [
+    {
+     "id": "c-passkeys-by-default",
+     "name": "Passkeys by default in Microsoft Entra ID"
+    }
+   ],
+   "verdict": "differs"
+  },
+  "MC1450133": {
+   "says": [
+    "2026-12-15",
+    "2027-01-05",
+    "2027-01-25",
+    "2027-02-15"
+   ],
+   "others": [
+    {
+     "date": "2026-12-31",
+     "src": "MC1545694",
+     "text": "Beginning in early December 2026 (previously mid-November) and expected to complete by end of December 2026 (previously end-November 2027).",
+     "post": "2026-11-09",
+     "later": false,
+     "link": "https://mc.merill.net/message/MC1545694"
+    },
+    {
+     "date": "2027-05-05",
+     "src": "MC1282568",
+     "text": "We will begin rolling out in early May 2027 and expect to complete by late May 2027 .",
+     "post": "2026-04-16",
+     "later": true,
+     "link": "https://mc.merill.net/message/MC1282568"
+    },
+    {
+     "date": "2027-05-25",
+     "src": "MC1282568",
+     "text": "We will begin rolling out in early May 2027 and expect to complete by late May 2027 .",
+     "post": "2026-04-16",
+     "later": true,
+     "link": "https://mc.merill.net/message/MC1282568"
+    },
+    {
+     "date": "2027-11-15",
+     "src": "MC1545694",
+     "text": "Beginning in early December 2026 (previously mid-November) and expected to complete by end of December 2026 (previously end-November 2027).",
+     "post": "2026-11-09",
+     "later": true,
+     "link": "https://mc.merill.net/message/MC1545694"
+    }
+   ],
+   "moved": [
+    {
+     "was": "early Nov 2026",
+     "now": "2026-12-15",
+     "text": "We will begin rolling out in mid-December 2026 (previously early November 2026) and expect to complete by late January 2027 (previously late November 2026)."
+    },
+    {
+     "was": "late Nov 2026",
+     "now": "2027-01-25",
+     "text": "We will begin rolling out in mid-December 2026 (previously early November 2026) and expect to complete by late January 2027 (previously late November 2026)."
+    },
+    {
+     "was": "late Feb 2027",
+     "now": "2027-03-25",
+     "text": "We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027)."
+    }
+   ],
+   "newer": [
+    {
+     "id": "MC1459133",
+     "date": "2026-08-21",
+     "title": "Microsoft Entra ID: Passkey support for B2B users"
+    },
+    {
+     "id": "MC1469555",
+     "date": "2026-09-09",
+     "title": "Microsoft Entra: Optimized passkey registration campaign experience"
+    },
+    {
+     "id": "MC1545694",
+     "date": "2026-11-09",
+     "title": "Microsoft Entra: Updated passkey registration experience in My Sign-ins"
+    }
+   ],
+   "why": [],
+   "campaigns": [
+    {
+     "id": "c-passkeys-by-default",
+     "name": "Passkeys by default in Microsoft Entra ID"
+    }
+   ],
+   "verdict": "moved"
+  },
+  "MC1459133": {
+   "says": [
+    "2026-11-25"
+   ],
+   "others": [
+    {
+     "date": "2026-12-15",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in mid-December 2026 (previously early November 2026) and expect to complete by late January 2027 (previously late November 2026).",
+     "post": "2026-08-07",
+     "later": true,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2026-12-31",
+     "src": "MC1545694",
+     "text": "Beginning in early December 2026 (previously mid-November) and expected to complete by end of December 2026 (previously end-November 2027).",
+     "post": "2026-11-09",
+     "later": true,
+     "link": "https://mc.merill.net/message/MC1545694"
+    },
+    {
+     "date": "2027-01-05",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027).",
+     "post": "2026-08-07",
+     "later": true,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2027-01-25",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in mid-December 2026 (previously early November 2026) and expect to complete by late January 2027 (previously late November 2026).",
+     "post": "2026-08-07",
+     "later": true,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2027-02-15",
+     "src": "MC1450133",
+     "text": "Security Defaults MFA registration prompts will adopt this experience in January–February 2027.",
+     "post": "2026-08-07",
+     "later": true,
+     "link": "https://mc.merill.net/message/MC1450133"
+    }
+   ],
+   "moved": [],
+   "newer": [
+    {
+     "id": "MC1469555",
+     "date": "2026-09-09",
+     "title": "Microsoft Entra: Optimized passkey registration campaign experience"
+    },
+    {
+     "id": "MC1545694",
+     "date": "2026-11-09",
+     "title": "Microsoft Entra: Updated passkey registration experience in My Sign-ins"
+    }
+   ],
+   "why": [],
+   "campaigns": [
+    {
+     "id": "c-passkeys-by-default",
+     "name": "Passkeys by default in Microsoft Entra ID"
+    }
+   ],
+   "verdict": "moved"
+  },
+  "MC1469555": {
+   "says": [],
+   "others": [
+    {
+     "date": "2026-12-15",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in mid-December 2026 (previously early November 2026) and expect to complete by late January 2027 (previously late November 2026).",
+     "post": "2026-08-07",
+     "later": false,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2026-12-31",
+     "src": "MC1545694",
+     "text": "Beginning in early December 2026 (previously mid-November) and expected to complete by end of December 2026 (previously end-November 2027).",
+     "post": "2026-11-09",
+     "later": false,
+     "link": "https://mc.merill.net/message/MC1545694"
+    },
+    {
+     "date": "2027-01-05",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027).",
+     "post": "2026-08-07",
+     "later": false,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2027-01-25",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in mid-December 2026 (previously early November 2026) and expect to complete by late January 2027 (previously late November 2026).",
+     "post": "2026-08-07",
+     "later": false,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2027-02-15",
+     "src": "MC1450133",
+     "text": "Security Defaults MFA registration prompts will adopt this experience in January–February 2027.",
+     "post": "2026-08-07",
+     "later": false,
+     "link": "https://mc.merill.net/message/MC1450133"
+    }
+   ],
+   "moved": [],
+   "newer": [
+    {
+     "id": "MC1545694",
+     "date": "2026-11-09",
+     "title": "Microsoft Entra: Updated passkey registration experience in My Sign-ins"
+    }
+   ],
+   "why": [],
+   "campaigns": [
+    {
+     "id": "c-passkeys-by-default",
+     "name": "Passkeys by default in Microsoft Entra ID"
+    }
+   ],
+   "verdict": "differs"
+  },
+  "MC1545694": {
+   "says": [
+    "2026-12-31",
+    "2027-11-15"
+   ],
+   "others": [
+    {
+     "date": "2026-12-15",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in mid-December 2026 (previously early November 2026) and expect to complete by late January 2027 (previously late November 2026).",
+     "post": "2026-08-07",
+     "later": false,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2027-01-05",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027).",
+     "post": "2026-08-07",
+     "later": false,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2027-01-25",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in mid-December 2026 (previously early November 2026) and expect to complete by late January 2027 (previously late November 2026).",
+     "post": "2026-08-07",
+     "later": false,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2027-02-15",
+     "src": "MC1450133",
+     "text": "Security Defaults MFA registration prompts will adopt this experience in January–February 2027.",
+     "post": "2026-08-07",
+     "later": false,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2027-02-25",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027).",
+     "post": "2026-08-07",
+     "later": false,
+     "link": "https://mc.merill.net/message/MC1450133"
+    }
+   ],
+   "moved": [
+    {
+     "was": "Nov 2027",
+     "now": "2026-12-31",
+     "text": "Beginning in early December 2026 (previously mid-November) and expected to complete by end of December 2026 (previously end-November 2027)."
+    }
+   ],
+   "newer": [],
+   "why": [],
+   "campaigns": [
     {
      "id": "c-passkeys-by-default",
      "name": "Passkeys by default in Microsoft Entra ID"
@@ -531,634 +1171,6 @@
    ],
    "verdict": "differs"
   },
-  "MC1221452": {
-   "says": [
-    "2026-06-25"
-   ],
-   "others": [
-    {
-     "date": "2026-12-31",
-     "src": "MC1545694",
-     "text": "Beginning in early December 2026 (previously mid-November) and expected to complete by end of December 2026 (previously end-November 2027).",
-     "post": "2026-11-09",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1545694"
-    },
-    {
-     "date": "2027-01-05",
-     "src": "MC1450133",
-     "text": "We will begin rolling out in early November 2026 (previously late October) and expect to complete by early January 2027 (previously late November 2026).",
-     "post": "2026-08-07",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1450133"
-    },
-    {
-     "date": "2027-02-15",
-     "src": "MC1450133",
-     "text": "Security Defaults MFA registration prompts will adopt this experience in January–February 2027.",
-     "post": "2026-08-07",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1450133"
-    },
-    {
-     "date": "2027-02-25",
-     "src": "MC1450133",
-     "text": "We will begin rolling out in early January 2026 and expect to complete by late February 2027.",
-     "post": "2026-08-07",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1450133"
-    },
-    {
-     "date": "2027-05-05",
-     "src": "MC1282568",
-     "text": "We will begin rolling out in early May 2027 and expect to complete by late May 2027 .",
-     "post": "2026-04-16",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1282568"
-    }
-   ],
-   "moved": [],
-   "newer": [
-    {
-     "id": "MC1459133",
-     "date": "2026-08-21",
-     "title": "Microsoft Entra ID: Passkey support for B2B users"
-    },
-    {
-     "id": "MC1469555",
-     "date": "2026-09-09",
-     "title": "Microsoft Entra: Optimized passkey registration campaign experience"
-    },
-    {
-     "id": "MC1545694",
-     "date": "2026-11-09",
-     "title": "Microsoft Entra: Updated passkey registration experience in My Sign-ins"
-    }
-   ],
-   "why": [],
-   "campaigns": [
-    {
-     "id": "c-passkeys-by-default",
-     "name": "Passkeys by default in Microsoft Entra ID"
-    }
-   ],
-   "verdict": "moved"
-  },
-  "MC1282568": {
-   "says": [
-    "2027-05-05",
-    "2027-05-25"
-   ],
-   "others": [
-    {
-     "date": "2026-12-31",
-     "src": "MC1545694",
-     "text": "Beginning in early December 2026 (previously mid-November) and expected to complete by end of December 2026 (previously end-November 2027).",
-     "post": "2026-11-09",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1545694"
-    },
-    {
-     "date": "2027-01-05",
-     "src": "MC1450133",
-     "text": "We will begin rolling out in early November 2026 (previously late October) and expect to complete by early January 2027 (previously late November 2026).",
-     "post": "2026-08-07",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1450133"
-    },
-    {
-     "date": "2027-02-15",
-     "src": "MC1450133",
-     "text": "Security Defaults MFA registration prompts will adopt this experience in January–February 2027.",
-     "post": "2026-08-07",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1450133"
-    },
-    {
-     "date": "2027-02-25",
-     "src": "MC1450133",
-     "text": "We will begin rolling out in early January 2026 and expect to complete by late February 2027.",
-     "post": "2026-08-07",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1450133"
-    },
-    {
-     "date": "2027-11-15",
-     "src": "MC1545694",
-     "text": "Beginning in early December 2026 (previously mid-November) and expected to complete by end of December 2026 (previously end-November 2027).",
-     "post": "2026-11-09",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1545694"
-    }
-   ],
-   "moved": [],
-   "newer": [
-    {
-     "id": "MC1459133",
-     "date": "2026-08-21",
-     "title": "Microsoft Entra ID: Passkey support for B2B users"
-    },
-    {
-     "id": "MC1469555",
-     "date": "2026-09-09",
-     "title": "Microsoft Entra: Optimized passkey registration campaign experience"
-    },
-    {
-     "id": "MC1545694",
-     "date": "2026-11-09",
-     "title": "Microsoft Entra: Updated passkey registration experience in My Sign-ins"
-    }
-   ],
-   "why": [],
-   "campaigns": [
-    {
-     "id": "c-passkeys-by-default",
-     "name": "Passkeys by default in Microsoft Entra ID"
-    }
-   ],
-   "verdict": "moved"
-  },
-  "MC1423108": {
-   "says": [],
-   "others": [
-    {
-     "date": "2026-12-31",
-     "src": "MC1545694",
-     "text": "Beginning in early December 2026 (previously mid-November) and expected to complete by end of December 2026 (previously end-November 2027).",
-     "post": "2026-11-09",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1545694"
-    },
-    {
-     "date": "2027-01-05",
-     "src": "MC1450133",
-     "text": "We will begin rolling out in early November 2026 (previously late October) and expect to complete by early January 2027 (previously late November 2026).",
-     "post": "2026-08-07",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1450133"
-    },
-    {
-     "date": "2027-02-15",
-     "src": "MC1450133",
-     "text": "Security Defaults MFA registration prompts will adopt this experience in January–February 2027.",
-     "post": "2026-08-07",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1450133"
-    },
-    {
-     "date": "2027-02-25",
-     "src": "MC1450133",
-     "text": "We will begin rolling out in early January 2026 and expect to complete by late February 2027.",
-     "post": "2026-08-07",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1450133"
-    },
-    {
-     "date": "2027-05-05",
-     "src": "MC1282568",
-     "text": "We will begin rolling out in early May 2027 and expect to complete by late May 2027 .",
-     "post": "2026-04-16",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1282568"
-    }
-   ],
-   "moved": [],
-   "newer": [
-    {
-     "id": "MC1459133",
-     "date": "2026-08-21",
-     "title": "Microsoft Entra ID: Passkey support for B2B users"
-    },
-    {
-     "id": "MC1469555",
-     "date": "2026-09-09",
-     "title": "Microsoft Entra: Optimized passkey registration campaign experience"
-    },
-    {
-     "id": "MC1545694",
-     "date": "2026-11-09",
-     "title": "Microsoft Entra: Updated passkey registration experience in My Sign-ins"
-    }
-   ],
-   "why": [],
-   "campaigns": [
-    {
-     "id": "c-passkeys-by-default",
-     "name": "Passkeys by default in Microsoft Entra ID"
-    }
-   ],
-   "verdict": "differs"
-  },
-  "MC1437671": {
-   "says": [
-    "2026-10-31"
-   ],
-   "others": [
-    {
-     "date": "2026-12-31",
-     "src": "MC1545694",
-     "text": "Beginning in early December 2026 (previously mid-November) and expected to complete by end of December 2026 (previously end-November 2027).",
-     "post": "2026-11-09",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1545694"
-    },
-    {
-     "date": "2027-01-05",
-     "src": "MC1450133",
-     "text": "We will begin rolling out in early November 2026 (previously late October) and expect to complete by early January 2027 (previously late November 2026).",
-     "post": "2026-08-07",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1450133"
-    },
-    {
-     "date": "2027-02-15",
-     "src": "MC1450133",
-     "text": "Security Defaults MFA registration prompts will adopt this experience in January–February 2027.",
-     "post": "2026-08-07",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1450133"
-    },
-    {
-     "date": "2027-02-25",
-     "src": "MC1450133",
-     "text": "We will begin rolling out in early January 2026 and expect to complete by late February 2027.",
-     "post": "2026-08-07",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1450133"
-    },
-    {
-     "date": "2027-05-05",
-     "src": "MC1282568",
-     "text": "We will begin rolling out in early May 2027 and expect to complete by late May 2027 .",
-     "post": "2026-04-16",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1282568"
-    }
-   ],
-   "moved": [],
-   "newer": [
-    {
-     "id": "MC1459133",
-     "date": "2026-08-21",
-     "title": "Microsoft Entra ID: Passkey support for B2B users"
-    },
-    {
-     "id": "MC1469555",
-     "date": "2026-09-09",
-     "title": "Microsoft Entra: Optimized passkey registration campaign experience"
-    },
-    {
-     "id": "MC1545694",
-     "date": "2026-11-09",
-     "title": "Microsoft Entra: Updated passkey registration experience in My Sign-ins"
-    }
-   ],
-   "why": [],
-   "campaigns": [
-    {
-     "id": "c-passkeys-by-default",
-     "name": "Passkeys by default in Microsoft Entra ID"
-    }
-   ],
-   "verdict": "moved"
-  },
-  "MC1440968": {
-   "says": [],
-   "others": [
-    {
-     "date": "2026-12-31",
-     "src": "MC1545694",
-     "text": "Beginning in early December 2026 (previously mid-November) and expected to complete by end of December 2026 (previously end-November 2027).",
-     "post": "2026-11-09",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1545694"
-    },
-    {
-     "date": "2027-01-05",
-     "src": "MC1450133",
-     "text": "We will begin rolling out in early November 2026 (previously late October) and expect to complete by early January 2027 (previously late November 2026).",
-     "post": "2026-08-07",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1450133"
-    },
-    {
-     "date": "2027-02-15",
-     "src": "MC1450133",
-     "text": "Security Defaults MFA registration prompts will adopt this experience in January–February 2027.",
-     "post": "2026-08-07",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1450133"
-    },
-    {
-     "date": "2027-02-25",
-     "src": "MC1450133",
-     "text": "We will begin rolling out in early January 2026 and expect to complete by late February 2027.",
-     "post": "2026-08-07",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1450133"
-    },
-    {
-     "date": "2027-05-05",
-     "src": "MC1282568",
-     "text": "We will begin rolling out in early May 2027 and expect to complete by late May 2027 .",
-     "post": "2026-04-16",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1282568"
-    }
-   ],
-   "moved": [],
-   "newer": [
-    {
-     "id": "MC1459133",
-     "date": "2026-08-21",
-     "title": "Microsoft Entra ID: Passkey support for B2B users"
-    },
-    {
-     "id": "MC1469555",
-     "date": "2026-09-09",
-     "title": "Microsoft Entra: Optimized passkey registration campaign experience"
-    },
-    {
-     "id": "MC1545694",
-     "date": "2026-11-09",
-     "title": "Microsoft Entra: Updated passkey registration experience in My Sign-ins"
-    }
-   ],
-   "why": [],
-   "campaigns": [
-    {
-     "id": "c-passkeys-by-default",
-     "name": "Passkeys by default in Microsoft Entra ID"
-    }
-   ],
-   "verdict": "differs"
-  },
-  "MC1450133": {
-   "says": [
-    "2027-01-05",
-    "2027-02-15",
-    "2027-02-25"
-   ],
-   "others": [
-    {
-     "date": "2026-12-31",
-     "src": "MC1545694",
-     "text": "Beginning in early December 2026 (previously mid-November) and expected to complete by end of December 2026 (previously end-November 2027).",
-     "post": "2026-11-09",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1545694"
-    },
-    {
-     "date": "2027-05-05",
-     "src": "MC1282568",
-     "text": "We will begin rolling out in early May 2027 and expect to complete by late May 2027 .",
-     "post": "2026-04-16",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1282568"
-    },
-    {
-     "date": "2027-05-25",
-     "src": "MC1282568",
-     "text": "We will begin rolling out in early May 2027 and expect to complete by late May 2027 .",
-     "post": "2026-04-16",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1282568"
-    },
-    {
-     "date": "2027-11-15",
-     "src": "MC1545694",
-     "text": "Beginning in early December 2026 (previously mid-November) and expected to complete by end of December 2026 (previously end-November 2027).",
-     "post": "2026-11-09",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1545694"
-    }
-   ],
-   "moved": [
-    {
-     "was": "late Nov 2026",
-     "now": "2027-01-05",
-     "text": "We will begin rolling out in early November 2026 (previously late October) and expect to complete by early January 2027 (previously late November 2026)."
-    }
-   ],
-   "newer": [
-    {
-     "id": "MC1459133",
-     "date": "2026-08-21",
-     "title": "Microsoft Entra ID: Passkey support for B2B users"
-    },
-    {
-     "id": "MC1469555",
-     "date": "2026-09-09",
-     "title": "Microsoft Entra: Optimized passkey registration campaign experience"
-    },
-    {
-     "id": "MC1545694",
-     "date": "2026-11-09",
-     "title": "Microsoft Entra: Updated passkey registration experience in My Sign-ins"
-    }
-   ],
-   "why": [],
-   "campaigns": [
-    {
-     "id": "c-passkeys-by-default",
-     "name": "Passkeys by default in Microsoft Entra ID"
-    }
-   ],
-   "verdict": "moved"
-  },
-  "MC1459133": {
-   "says": [
-    "2026-11-25"
-   ],
-   "others": [
-    {
-     "date": "2026-12-31",
-     "src": "MC1545694",
-     "text": "Beginning in early December 2026 (previously mid-November) and expected to complete by end of December 2026 (previously end-November 2027).",
-     "post": "2026-11-09",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1545694"
-    },
-    {
-     "date": "2027-01-05",
-     "src": "MC1450133",
-     "text": "We will begin rolling out in early November 2026 (previously late October) and expect to complete by early January 2027 (previously late November 2026).",
-     "post": "2026-08-07",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1450133"
-    },
-    {
-     "date": "2027-02-15",
-     "src": "MC1450133",
-     "text": "Security Defaults MFA registration prompts will adopt this experience in January–February 2027.",
-     "post": "2026-08-07",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1450133"
-    },
-    {
-     "date": "2027-02-25",
-     "src": "MC1450133",
-     "text": "We will begin rolling out in early January 2026 and expect to complete by late February 2027.",
-     "post": "2026-08-07",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1450133"
-    },
-    {
-     "date": "2027-05-05",
-     "src": "MC1282568",
-     "text": "We will begin rolling out in early May 2027 and expect to complete by late May 2027 .",
-     "post": "2026-04-16",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1282568"
-    }
-   ],
-   "moved": [],
-   "newer": [
-    {
-     "id": "MC1469555",
-     "date": "2026-09-09",
-     "title": "Microsoft Entra: Optimized passkey registration campaign experience"
-    },
-    {
-     "id": "MC1545694",
-     "date": "2026-11-09",
-     "title": "Microsoft Entra: Updated passkey registration experience in My Sign-ins"
-    }
-   ],
-   "why": [],
-   "campaigns": [
-    {
-     "id": "c-passkeys-by-default",
-     "name": "Passkeys by default in Microsoft Entra ID"
-    }
-   ],
-   "verdict": "moved"
-  },
-  "MC1469555": {
-   "says": [],
-   "others": [
-    {
-     "date": "2026-12-31",
-     "src": "MC1545694",
-     "text": "Beginning in early December 2026 (previously mid-November) and expected to complete by end of December 2026 (previously end-November 2027).",
-     "post": "2026-11-09",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1545694"
-    },
-    {
-     "date": "2027-01-05",
-     "src": "MC1450133",
-     "text": "We will begin rolling out in early November 2026 (previously late October) and expect to complete by early January 2027 (previously late November 2026).",
-     "post": "2026-08-07",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1450133"
-    },
-    {
-     "date": "2027-02-15",
-     "src": "MC1450133",
-     "text": "Security Defaults MFA registration prompts will adopt this experience in January–February 2027.",
-     "post": "2026-08-07",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1450133"
-    },
-    {
-     "date": "2027-02-25",
-     "src": "MC1450133",
-     "text": "We will begin rolling out in early January 2026 and expect to complete by late February 2027.",
-     "post": "2026-08-07",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1450133"
-    },
-    {
-     "date": "2027-05-05",
-     "src": "MC1282568",
-     "text": "We will begin rolling out in early May 2027 and expect to complete by late May 2027 .",
-     "post": "2026-04-16",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1282568"
-    }
-   ],
-   "moved": [],
-   "newer": [
-    {
-     "id": "MC1545694",
-     "date": "2026-11-09",
-     "title": "Microsoft Entra: Updated passkey registration experience in My Sign-ins"
-    }
-   ],
-   "why": [],
-   "campaigns": [
-    {
-     "id": "c-passkeys-by-default",
-     "name": "Passkeys by default in Microsoft Entra ID"
-    }
-   ],
-   "verdict": "differs"
-  },
-  "MC1545694": {
-   "says": [
-    "2026-12-31",
-    "2027-11-15"
-   ],
-   "others": [
-    {
-     "date": "2027-01-05",
-     "src": "MC1450133",
-     "text": "We will begin rolling out in early November 2026 (previously late October) and expect to complete by early January 2027 (previously late November 2026).",
-     "post": "2026-08-07",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1450133"
-    },
-    {
-     "date": "2027-02-15",
-     "src": "MC1450133",
-     "text": "Security Defaults MFA registration prompts will adopt this experience in January–February 2027.",
-     "post": "2026-08-07",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1450133"
-    },
-    {
-     "date": "2027-02-25",
-     "src": "MC1450133",
-     "text": "We will begin rolling out in early January 2026 and expect to complete by late February 2027.",
-     "post": "2026-08-07",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1450133"
-    },
-    {
-     "date": "2027-05-05",
-     "src": "MC1282568",
-     "text": "We will begin rolling out in early May 2027 and expect to complete by late May 2027 .",
-     "post": "2026-04-16",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1282568"
-    },
-    {
-     "date": "2027-05-25",
-     "src": "MC1282568",
-     "text": "We will begin rolling out in early May 2027 and expect to complete by late May 2027 .",
-     "post": "2026-04-16",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1282568"
-    }
-   ],
-   "moved": [
-    {
-     "was": "Nov 2027",
-     "now": "2026-12-31",
-     "text": "Beginning in early December 2026 (previously mid-November) and expected to complete by end of December 2026 (previously end-November 2027)."
-    }
-   ],
-   "newer": [],
-   "why": [],
-   "campaigns": [
-    {
-     "id": "c-passkeys-by-default",
-     "name": "Passkeys by default in Microsoft Entra ID"
-    }
-   ],
-   "verdict": "moved"
-  },
   "MC1467356": {
    "says": [
     "2027-01-05",
@@ -1267,7 +1279,8 @@
   },
   "MC1588463": {
    "says": [
-    "2027-01-13"
+    "2027-01-13",
+    "2027-01-15"
    ],
    "others": [
     {
@@ -1276,14 +1289,6 @@
      "text": "On January 12, 2027, Windows Server 2016 will reach end of updates.",
      "post": "2026-10-14",
      "later": false,
-     "link": "https://mc.merill.net/message/MC1507705"
-    },
-    {
-     "date": "2027-01-15",
-     "src": "MC1507705",
-     "text": "The January 2027 Windows security update will be the last update available for this version.",
-     "post": "2026-10-14",
-     "later": true,
      "link": "https://mc.merill.net/message/MC1507705"
     }
    ],

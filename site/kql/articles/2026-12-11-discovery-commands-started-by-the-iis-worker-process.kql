@@ -1,0 +1,20 @@
+// title: Discovery commands started by the IIS worker process
+// date: 2026-12-11
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: From the article: Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft Defender guidance
+// source: https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/
+// kind: article
+// author: Jeremiah Jasmin · Microsoft Threat Intelligence
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+DeviceProcessEvents
+| where Timestamp >= ago(14d)
+| where InitiatingProcessFileName =~ "w3wp.exe"
+| extend Cmd = tolower(tostring(ProcessCommandLine))
+| where FileName in~ ("whoami.exe","hostname.exe","ipconfig.exe","tasklist.exe","netstat.exe","net.exe","route.exe")
+   or (FileName in~ ("cmd.exe","powershell.exe","pwsh.exe") and (
+        Cmd has "whoami" or Cmd has "hostname" or Cmd has "ipconfig" or Cmd has "tasklist"
+        or Cmd contains "netstat -ano" or Cmd contains "net user" or Cmd contains "route print"))
+| project Timestamp, DeviceName, FileName, ProcessCommandLine,
+          InitiatingProcessFileName, InitiatingProcessCommandLine
+| order by Timestamp desc

@@ -5222,14 +5222,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-07",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-08",
 "text":"August 1, 2026."
 },
@@ -5335,6 +5327,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-10",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-11",
 "text":"August 1, 2026."
 },
 {
@@ -6025,22 +6025,6 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-09",
-"text":"early February 2026."
-},
-{
-"src":"MC1182696",
-"key":"#0",
-"was":"Jul 2027",
-"now":"Feb 2027",
-"seen":"2026-12-09",
-"text":"February 2027."
-},
-{
-"src":"MC1182696",
-"key":"early#0",
-"was":"early Dec 2026",
-"now":"early Feb 2026",
 "seen":"2026-12-10",
 "text":"early February 2026."
 },
@@ -6098,6 +6082,22 @@
 "was":"Jul 2027",
 "now":"Feb 2027",
 "seen":"2026-12-10",
+"text":"February 2027."
+},
+{
+"src":"MC1182696",
+"key":"early#0",
+"was":"early Dec 2026",
+"now":"early Feb 2026",
+"seen":"2026-12-11",
+"text":"early February 2026."
+},
+{
+"src":"MC1182696",
+"key":"#0",
+"was":"Jul 2027",
+"now":"Feb 2027",
+"seen":"2026-12-11",
 "text":"February 2027."
 },
 {
@@ -9878,6 +9878,15 @@
 ],
 "log":[
 {
+"date":"2026-12-11",
+"id":"MC1450133",
+"what":"Message Center end date",
+"before":"2027-03-29",
+"after":"2027-05-03",
+"title":"Users can register a passkey or passwordless sign-in as their first MFA method; phase 1 now starts early November and ends early January",
+"link":"https://mc.merill.net/message/MC1450133"
+},
+{
 "date":"2026-12-08",
 "id":"RM569432",
 "what":"Entered the brief (Message Center)",
@@ -10439,6 +10448,33 @@
 "date":"2026-08-07",
 "id":"MC1450133",
 "what":"Microsoft moved the date",
+"before":"early Nov 2026",
+"after":"mid Dec 2026",
+"title":"Users can register a passkey or passwordless sign-in as their first MFA method; phase 1 now starts early November and ends early January",
+"link":"https://mc.merill.net/message/MC1450133"
+},
+{
+"date":"2026-08-07",
+"id":"MC1450133",
+"what":"Microsoft moved the date",
+"before":"late Nov 2026",
+"after":"late Jan 2027",
+"title":"Users can register a passkey or passwordless sign-in as their first MFA method; phase 1 now starts early November and ends early January",
+"link":"https://mc.merill.net/message/MC1450133"
+},
+{
+"date":"2026-08-07",
+"id":"MC1450133",
+"what":"Microsoft moved the date",
+"before":"late Feb 2027",
+"after":"late Mar 2027",
+"title":"Users can register a passkey or passwordless sign-in as their first MFA method; phase 1 now starts early November and ends early January",
+"link":"https://mc.merill.net/message/MC1450133"
+},
+{
+"date":"2026-08-07",
+"id":"MC1450133",
+"what":"Microsoft moved the date",
 "before":"late Oct 2026",
 "after":"early Nov 2026",
 "title":"Users can register a passkey or passwordless sign-in as their first MFA method; phase 1 now starts early November and ends early January",
@@ -10482,11 +10518,6 @@
 }
 ],
 "milestones":{
-"MC1450133|we will begin rolling out in early and expect to complete by#0":{
-"date":"2026-01-05",
-"label":"early Jan 2026",
-"text":"We will begin rolling out in early January 2026 and expect to complete by late February 2027."
-},
 "MC1221452|posted":{
 "date":"2026-01-23",
 "label":"23 Jan 2026",
@@ -10562,10 +10593,10 @@
 "label":"end of Oct 2026",
 "text":"Microsoft gives the end of October 2026 for the start of rollout, not a calendar date"
 },
-"MC1450133|we will begin rolling out in early previously late and expec#0":{
+"MC1450133|we will begin rolling out in mid previously early and expect#1":{
 "date":"2026-11-05",
 "label":"early Nov 2026",
-"text":"We will begin rolling out in early November 2026 (previously late October) and expect to complete by early January 2027 (previously late November 2026)."
+"text":"We will begin rolling out in mid-December 2026 (previously early November 2026) and expect to complete by late January 2027 (previously late November 2026)."
 },
 "MC1545694|posted":{
 "date":"2026-11-09",
@@ -10592,25 +10623,40 @@
 "label":"early Dec 2026",
 "text":"Beginning in early December 2026 (previously mid-November) and expected to complete by end of December 2026 (previously end-November 2027)."
 },
+"MC1450133|we will begin rolling out in mid previously early and expect#0":{
+"date":"2026-12-15",
+"label":"mid Dec 2026",
+"text":"We will begin rolling out in mid-December 2026 (previously early November 2026) and expect to complete by late January 2027 (previously late November 2026)."
+},
 "MC1545694|beginning in early previously mid and expected to complete b#1":{
 "date":"2026-12-31",
 "label":"end of Dec 2026",
 "text":"Beginning in early December 2026 (previously mid-November) and expected to complete by end of December 2026 (previously end-November 2027)."
 },
-"MC1450133|we will begin rolling out in early previously late and expec#1":{
+"MC1450133|we will begin rolling out in late previously early and expec#1":{
 "date":"2027-01-05",
 "label":"early Jan 2027",
-"text":"We will begin rolling out in early November 2026 (previously late October) and expect to complete by early January 2027 (previously late November 2026)."
+"text":"We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027)."
+},
+"MC1450133|we will begin rolling out in mid previously early and expect#2":{
+"date":"2027-01-25",
+"label":"late Jan 2027",
+"text":"We will begin rolling out in mid-December 2026 (previously early November 2026) and expect to complete by late January 2027 (previously late November 2026)."
 },
 "MC1450133|security defaults mfa registration prompts will adopt this e#0":{
 "date":"2027-02-15",
 "label":"Feb 2027",
 "text":"Security Defaults MFA registration prompts will adopt this experience in January–February 2027."
 },
-"MC1450133|we will begin rolling out in early and expect to complete by#1":{
+"MC1450133|we will begin rolling out in late previously early and expec#3":{
 "date":"2027-02-25",
 "label":"late Feb 2027",
-"text":"We will begin rolling out in early January 2026 and expect to complete by late February 2027."
+"text":"We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027)."
+},
+"MC1450133|we will begin rolling out in late previously early and expec#2":{
+"date":"2027-03-25",
+"label":"late Mar 2027",
+"text":"We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027)."
 },
 "MC1282568|we will begin rolling out in early and expect to complete by#0":{
 "date":"2027-05-05",
@@ -10634,22 +10680,6 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-09",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#1",
-"was":"late Jun 2026",
-"now":"late Mar 2026",
-"seen":"2026-12-09",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#0",
-"was":"early May 2026",
-"now":"early Mar 2026",
 "seen":"2026-12-10",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
@@ -10707,6 +10737,22 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "seen":"2026-12-10",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#0",
+"was":"early May 2026",
+"now":"early Mar 2026",
+"seen":"2026-12-11",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#1",
+"was":"late Jun 2026",
+"now":"late Mar 2026",
+"seen":"2026-12-11",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {

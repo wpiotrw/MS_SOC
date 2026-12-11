@@ -1,0 +1,27 @@
+// title: Web server recon followed by payload retrieval
+// date: 2026-12-11
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: From the article: Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft Defender guidance
+// source: https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/
+// kind: article
+// author: Jeremiah Jasmin · Microsoft Threat Intelligence
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let lookback = 3d;
+let WebServerProcs = dynamic(["php-cgi.exe", "w3wp.exe", "iisexpress.exe"]);
+DeviceProcessEvents
+| where Timestamp >= ago(lookback)
+| where InitiatingProcessFileName in~ (WebServerProcs)
+| where ProcessCommandLine contains "whoami"
+     or ProcessCommandLine contains @'echo "==='
+     or ProcessCommandLine contains "HELLO_"
+     or ProcessCommandLine contains "MARKER_"
+| where ProcessCommandLine !startswith @'cmd.exe" /c whoami /priv'
+| summarize Hits = dcount(ProcessCommandLine),
+            HttpHits = countif(ProcessCommandLine contains "http"),
+            CommandLines = make_set(ProcessCommandLine),
+            ParentProcesses = make_set(InitiatingProcessFileName),
+            FirstSeen = min(Timestamp), LastSeen = max(Timestamp),
+            take_any(*) by TenantId, DeviceId
+| where HttpHits > 0
+| order by Hits desc

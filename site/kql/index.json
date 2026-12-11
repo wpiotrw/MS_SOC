@@ -88,6 +88,175 @@
   "incident": "auto-fortibleed-operations-continue-targeting-2026-10-06"
  },
  {
+  "file": "articles/2026-12-11-web-server-recon-followed-by-payload-retrieval.kql",
+  "title": "Web server recon followed by payload retrieval",
+  "date": "2026-12-11",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft Defender guidance",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+  "kind": "article",
+  "author": "Jeremiah Jasmin · Microsoft Threat Intelligence",
+  "link": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-11-protection-and-mitigation-guidance.kql",
+  "title": "Protection and Mitigation Guidance",
+  "date": "2026-12-11",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceEvents"
+  ],
+  "purpose": "From the article: Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft Defender guidance",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+  "kind": "article",
+  "author": "Jeremiah Jasmin · Microsoft Threat Intelligence",
+  "link": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-11-discovery-commands-started-by-the-iis-worker-process.kql",
+  "title": "Discovery commands started by the IIS worker process",
+  "date": "2026-12-11",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft Defender guidance",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+  "kind": "article",
+  "author": "Jeremiah Jasmin · Microsoft Threat Intelligence",
+  "link": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-11-detection-4-netgear-cve-2024-12847-outbound-connections.kql",
+  "title": "Detection 4: Netgear CVE-2024-12847 - Outbound Connections to Monero Mining Pool Infrastructure from Network Edge",
+  "date": "2026-12-11",
+  "product": "Sentinel",
+  "tables": [
+   "CommonSecurityLog"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Friday, December 11, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-11-detection-engineering-brief-friday-december-11-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-11-detection-engineering-brief-friday-december-11-2026/"
+ },
+ {
+  "file": "articles/2026-12-11-detection-3-nemesiis-cve-2026-142748-iis-worker.kql",
+  "title": "Detection 3: NemesIIS CVE-2026-142748 - IIS Worker Process Initiating Outbound Network Connection",
+  "date": "2026-12-11",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Friday, December 11, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-11-detection-engineering-brief-friday-december-11-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-11-detection-engineering-brief-friday-december-11-2026/",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-11-detection-2-nemesiis-cve-2026-142748-web-shell.kql",
+  "title": "Detection 2: NemesIIS CVE-2026-142748 - Web Shell or Script Drop in IIS Web Root Following Anomalous HTTP Request",
+  "date": "2026-12-11",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Friday, December 11, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-11-detection-engineering-brief-friday-december-11-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-11-detection-engineering-brief-friday-december-11-2026/",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-11-detection-1-nemesiis-cve-2026-142748-suspicious-child.kql",
+  "title": "Detection 1: NemesIIS CVE-2026-142748 - Suspicious Child Process Spawned by IIS Worker Process",
+  "date": "2026-12-11",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Friday, December 11, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-11-detection-engineering-brief-friday-december-11-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-11-detection-engineering-brief-friday-december-11-2026/",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-11-cve-2026-142748-compile-and-child-process-footprint.kql",
+  "title": "CVE-2026-142748: Compile-and-child-process footprint (hourly device count)",
+  "date": "2026-12-11",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceImageLoadEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft Defender guidance",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+  "kind": "article",
+  "author": "Jeremiah Jasmin · Microsoft Threat Intelligence",
+  "link": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-11-cve-2026-105519-request-shape-hunting-in-iis.kql",
+  "title": "CVE-2026-105519: Request-shape hunting in IIS logs (Microsoft Sentinel)",
+  "date": "2026-12-11",
+  "product": "Sentinel",
+  "tables": [
+   "W3CIISLog"
+  ],
+  "purpose": "From the article: Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft Defender guidance",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+  "kind": "article",
+  "author": "Jeremiah Jasmin · Microsoft Threat Intelligence",
+  "link": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-11-cve-2026-105519-iis-crash-and-error-indicators.kql",
+  "title": "CVE-2026-105519: IIS crash and error indicators",
+  "date": "2026-12-11",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceEvents"
+  ],
+  "purpose": "From the article: Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft Defender guidance",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+  "kind": "article",
+  "author": "Jeremiah Jasmin · Microsoft Threat Intelligence",
+  "link": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-11-advanced-hunting-queries.kql",
+  "title": "Advanced hunting queries",
+  "date": "2026-12-11",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceTvmSoftwareVulnerabilities"
+  ],
+  "purpose": "From the article: Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft Defender guidance",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+  "kind": "article",
+  "author": "Jeremiah Jasmin · Microsoft Threat Intelligence",
+  "link": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11",
+  "cves": [
+   "CVE-2026-105519",
+   "CVE-2026-142748"
+  ]
+ },
+ {
   "file": "incidents/2026-12-10-windows-script-host-running-javascript-from-downloads-or.kql",
   "title": "Windows Script Host running JavaScript from Downloads or an opened archive (Defender XDR)",
   "date": "2026-12-10",
@@ -263,7 +432,8 @@
   "source": "https://devsecopsdadattack.com/2026-12-10-detection-engineering-brief-thursday-december-10-2026/",
   "kind": "article",
   "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
-  "link": "https://devsecopsdadattack.com/2026-12-10-detection-engineering-brief-thursday-december-10-2026/"
+  "link": "https://devsecopsdadattack.com/2026-12-10-detection-engineering-brief-thursday-december-10-2026/",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
  },
  {
   "file": "articles/2026-12-10-detection-2-cve-2026-142748-nemesiis-anomalous-http.kql",
@@ -277,7 +447,8 @@
   "source": "https://devsecopsdadattack.com/2026-12-10-detection-engineering-brief-thursday-december-10-2026/",
   "kind": "article",
   "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
-  "link": "https://devsecopsdadattack.com/2026-12-10-detection-engineering-brief-thursday-december-10-2026/"
+  "link": "https://devsecopsdadattack.com/2026-12-10-detection-engineering-brief-thursday-december-10-2026/",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
  },
  {
   "file": "articles/2026-12-10-detection-1-cve-2026-142748-nemesiis-iis-500.kql",
@@ -292,7 +463,8 @@
   "source": "https://devsecopsdadattack.com/2026-12-10-detection-engineering-brief-thursday-december-10-2026/",
   "kind": "article",
   "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
-  "link": "https://devsecopsdadattack.com/2026-12-10-detection-engineering-brief-thursday-december-10-2026/"
+  "link": "https://devsecopsdadattack.com/2026-12-10-detection-engineering-brief-thursday-december-10-2026/",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
  },
  {
   "file": "2026-12-10-microsoft-365-apps-on-windows-10-windows-server.kql",
@@ -411,7 +583,8 @@
   "source": "https://devsecopsdadattack.com/2026-12-09-detection-engineering-brief-wednesday-december-9-2026/",
   "kind": "article",
   "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
-  "link": "https://devsecopsdadattack.com/2026-12-09-detection-engineering-brief-wednesday-december-9-2026/"
+  "link": "https://devsecopsdadattack.com/2026-12-09-detection-engineering-brief-wednesday-december-9-2026/",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
  },
  {
   "file": "articles/2026-12-09-detection-2-cve-2026-142748-nemesiis-suspicious-file.kql",
@@ -426,7 +599,8 @@
   "source": "https://devsecopsdadattack.com/2026-12-09-detection-engineering-brief-wednesday-december-9-2026/",
   "kind": "article",
   "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
-  "link": "https://devsecopsdadattack.com/2026-12-09-detection-engineering-brief-wednesday-december-9-2026/"
+  "link": "https://devsecopsdadattack.com/2026-12-09-detection-engineering-brief-wednesday-december-9-2026/",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
  },
  {
   "file": "articles/2026-12-09-detection-1-cve-2026-142748-nemesiis-iis-worker.kql",
@@ -440,7 +614,8 @@
   "source": "https://devsecopsdadattack.com/2026-12-09-detection-engineering-brief-wednesday-december-9-2026/",
   "kind": "article",
   "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
-  "link": "https://devsecopsdadattack.com/2026-12-09-detection-engineering-brief-wednesday-december-9-2026/"
+  "link": "https://devsecopsdadattack.com/2026-12-09-detection-engineering-brief-wednesday-december-9-2026/",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
  },
  {
   "file": "2026-12-09-teams-voicephishingdetection-setting-changes-and-who-made-them.kql",
