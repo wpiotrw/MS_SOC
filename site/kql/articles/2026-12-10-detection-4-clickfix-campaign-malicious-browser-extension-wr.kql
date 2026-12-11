@@ -1,0 +1,42 @@
+// title: Detection 4: ClickFix Campaign - Malicious Browser Extension Written by Non-Browser Process
+// date: 2026-12-10
+// product: Defender for Endpoint
+// tables: DeviceFileEvents
+// purpose: From the article: Detection Engineering Brief - Thursday, December 10, 2026
+// source: https://devsecopsdadattack.com/2026-12-10-detection-engineering-brief-thursday-december-10-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let lookback = 24h;
+let browserProcesses = dynamic(["chrome.exe", "msedge.exe", "firefox.exe", "brave.exe", "opera.exe", "GoogleUpdate.exe", "MicrosoftEdgeUpdate.exe", "EdgeUpdate.exe", "BraveBrowserUpdate.exe"]);
+let extensionPaths = dynamic([
+    "\\AppData\\Local\\Google\\Chrome\\User Data\\",
+    "\\AppData\\Local\\Microsoft\\Edge\\User Data\\",
+    "\\AppData\\Roaming\\Mozilla\\Firefox\\Profiles\\"
+]);
+let suspiciousInstallers = dynamic(["cmd.exe", "powershell.exe", "pwsh.exe", "cscript.exe", "wscript.exe", "mshta.exe", "curl.exe", "wget.exe", "python.exe", "python3.exe", "node.exe", "bitsadmin.exe", "certutil.exe"]);
+let knownBenignSystemProcesses = dynamic(["svchost.exe", "explorer.exe", "msiexec.exe", "TrustedInstaller.exe"]);
+DeviceFileEvents
+| where Timestamp >= ago(lookback)
+| where ActionType in ("FileCreated", "FileModified")
+| where FolderPath has_any (extensionPaths)
+| where FolderPath has "Extensions"
+| where FileName endswith ".js"
+    or FileName endswith ".json"
+    or FileName endswith ".crx"
+    or FileName endswith ".xpi"
+| where InitiatingProcessFileName !in~ (browserProcesses)
+| where InitiatingProcessFileName !in~ (knownBenignSystemProcesses)
+| where InitiatingProcessFileName in~ (suspiciousInstallers)
+    or InitiatingProcessFileName !in~ (browserProcesses)
+| project
+    Timestamp,
+    DeviceName,
+    AccountUpn,
+    ActionType,
+    FileName,
+    FolderPath,
+    InstallerProcess = InitiatingProcessFileName,
+    InstallerCommandLine = InitiatingProcessCommandLine,
+    SHA256
+| sort by Timestamp desc

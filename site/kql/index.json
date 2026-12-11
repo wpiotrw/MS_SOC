@@ -148,6 +148,65 @@
   "repo": "Microsoft Sentinel (Azure-Sentinel) - recent hunting queries and detections"
  },
  {
+  "file": "articles/2026-12-10-detection-4-clickfix-campaign-malicious-browser-extension-wr.kql",
+  "title": "Detection 4: ClickFix Campaign - Malicious Browser Extension Written by Non-Browser Process",
+  "date": "2026-12-10",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Thursday, December 10, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-10-detection-engineering-brief-thursday-december-10-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-10-detection-engineering-brief-thursday-december-10-2026/",
+  "incident": "auto-clickfix-campaign-targets-crypto-users-w-2026-12-08"
+ },
+ {
+  "file": "articles/2026-12-10-detection-3-cve-2026-142748-nemesiis-suspicious-child.kql",
+  "title": "Detection 3: CVE-2026-142748 NemesIIS - Suspicious Child Process Spawned by IIS Worker Process Post-Exploitation",
+  "date": "2026-12-10",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Thursday, December 10, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-10-detection-engineering-brief-thursday-december-10-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-10-detection-engineering-brief-thursday-december-10-2026/"
+ },
+ {
+  "file": "articles/2026-12-10-detection-2-cve-2026-142748-nemesiis-anomalous-http.kql",
+  "title": "Detection 2: CVE-2026-142748 NemesIIS - Anomalous HTTP POST to ASP.NET Compilation Endpoints from Unauthenticated Sources",
+  "date": "2026-12-10",
+  "product": "Sentinel",
+  "tables": [
+   "W3CIISLog"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Thursday, December 10, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-10-detection-engineering-brief-thursday-december-10-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-10-detection-engineering-brief-thursday-december-10-2026/"
+ },
+ {
+  "file": "articles/2026-12-10-detection-1-cve-2026-142748-nemesiis-iis-500.kql",
+  "title": "Detection 1: CVE-2026-142748 NemesIIS - IIS 500 Error Followed by w3wp.exe Child Process Spawn",
+  "date": "2026-12-10",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents",
+   "W3CIISLog"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Thursday, December 10, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-10-detection-engineering-brief-thursday-december-10-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-10-detection-engineering-brief-thursday-december-10-2026/"
+ },
+ {
   "file": "2026-12-10-microsoft-365-apps-on-windows-10-windows-server.kql",
   "title": "Microsoft 365 Apps on Windows 10, Windows Server 2019 and 2022 above version 2608, the devices MC1585908 rolls back New today",
   "date": "2026-12-10",
