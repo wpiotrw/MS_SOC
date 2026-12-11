@@ -1,7 +1,7 @@
 {
  "read": "2026-12-11",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 686,
+ "count": 687,
  "note": null,
  "messages": [
   {
@@ -261,25 +261,26 @@
    "major": true,
    "actionBy": null,
    "start": "2025-10-06",
-   "end": "2027-03-31",
-   "modified": "2026-10-02",
+   "end": "2027-02-15",
+   "modified": "2026-12-11",
    "tags": [
     "Admin impact",
     "New feature",
     "Updated message"
    ],
-   "summary": "Updated October 2, 2026: We have updated the timeline. Thank you for your patience. [Introduction] We’re introducing the Agent Dashboard , a new dashboard available as part of Copilot Analytics in Microsoft Viva. This dashboard provides visibility into key agent adoption trends and associated Copilot credit usage. It supports insights into agents used within Microsoft 365 Copilot, which may be: Bu…",
-   "when": "Public Preview (Worldwide): Begins rolling out in early February 2026 (previously January), expected to complete by mid-February 2026 (previously end of January). General Availability (Worldwide): Begins rolling out in February 2026 (previously late October), expected to complete February 2026 (previously early November).",
-   "prepare": "Review and assess the impact for your organization. Manage access to the Agent Dashboard using VFAM controls at user, group, and tenant levels (nested under Viva Insights Web app VFAM controls). Consider reviewing with your works council. Update training and documentation as needed. Additional details will be available on MS Learn once this functionality is released, in a separate Agent Dashboard section : Copilot Analytics introduction. .",
+   "summary": "Updated December 11, 2026: We will not be moving the Copilot Agent Dashboard to general availability. The Copilot Agent Dashboard will remain in preview until the preview ends on January 15, 2027. After this date, the Copilot Agent Dashboard, its export, and the agent insights and entry points in the Adoption tab of the Copilot Dashboard will no longer be available. To keep historical data, export…",
+   "when": "Public Preview (Worldwide): Begins rolling out in early February 2026 (previously January), expected to complete by January 15, 2027 (previously mid-February 2026). General Availability (Worldwide): This feature will not move to general availability (previously February 2026). The preview ends on January 15, 2027.",
+   "prepare": "Review your use of the Copilot Agent Dashboard and download data before the preview ends on January 15, 2027. Manage access to the Agent Dashboard using VFAM controls at user, group, and tenant levels (nested under Viva Insights Web app VFAM controls). Consider reviewing with your works council. Update training and documentation as needed. Additional details will be available on MS Learn once this functionality is released, in a separate Agent Da…",
    "dates": [
-    "Updated October 2, 2026: We have updated the timeline.",
-    "Public Preview (Worldwide): Begins rolling out in early February 2026 (previously January), expected to complete by mid-February 2026 (previously end of January).",
-    "General Availability (Worldwide): Begins rolling out in February 2026 (previously late October), expected to complete February 2026 (previously early November)."
+    "Updated December 11, 2026: We will not be moving the Copilot Agent Dashboard to general availability.",
+    "The Copilot Agent Dashboard will remain in preview until the preview ends on January 15, 2027.",
+    "To keep historical data, export it before January 15, 2027.",
+    "This means that you will not have access to the following dashboard after January 15, 2027: We planned to introduce the Agent Dashboard , a new dashboard available as part of Copilot Analytics in Microsoft Viva.",
+    "Public Preview (Worldwide): Begins rolling out in early February 2026 (previously January), expected to complete by January 15, 2027 (previously mid-February 2026).",
+    "General Availability (Worldwide): This feature will not move to general availability (previously February 2026)."
    ],
-   "bodyHash": "155400cb916efa4f",
-   "rm": [
-    "506749"
-   ]
+   "bodyHash": "713164dcce309b9d",
+   "rm": []
   },
   {
    "id": "MC1173208",
@@ -612,29 +613,6 @@
    "rm": [
     "529851"
    ]
-  },
-  {
-   "id": "MC1194479",
-   "title": "Windows Office Hours: December 18, 2025\t",
-   "services": [
-    "Windows"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2025-12-11",
-   "end": "2026-12-11",
-   "modified": "2025-12-11",
-   "tags": [
-    "Admin impact"
-   ],
-   "summary": "If you are an IT admin with questions about managing and updating Windows, we want to help. Every third Thursday of the month, we host a live chat-based event on the Tech Community called Windows Office Hours. Members of the Windows, Microsoft Intune, Windows Autopilot, Windows Autopatch, and Windows 365 engineering teams will be standing by to answer your questions. We also have experts from Fast…",
-   "when": null,
-   "prepare": null,
-   "dates": [],
-   "bodyHash": "8e03e520008ac2d5",
-   "rm": []
   },
   {
    "id": "MC1199746",
@@ -1009,23 +987,23 @@
    "major": false,
    "actionBy": null,
    "start": "2026-01-23",
-   "end": "2027-02-01",
-   "modified": "2026-08-14",
+   "end": "2027-08-30",
+   "modified": "2026-12-11",
    "tags": [
     "Admin impact",
     "New feature",
     "Updated message",
     "User impact"
    ],
-   "summary": "Updated August 14, 2026: We have updated the timeline. Thank you for your patience. [Introduction] We’re introducing the Advanced Review Set Explorer (public preview) for review sets in Microsoft Purview eDiscovery (Premium) . eDiscovery has long supported Keyword Query Language (KeyQL) because it provides a familiar, approachable, and powerful way to search and filter content—while working consis…",
-   "when": "Public Preview (Worldwide, excluding government clouds): We will start rolling out in February 2026 and expect to complete in February 2026 . General Availability (Worldwide, GCC, GCCH, and DoD): We will start rolling out in late December 2026 (previously late August) and expect to complete in late December 2026 (previously late August).",
+   "summary": "Updated December 11, 2026: We have updated the timeline. Thank you for your patience. [Introduction] We’re introducing the Advanced Review Set Explorer (public preview) for review sets in Microsoft Purview eDiscovery (Premium) . eDiscovery has long supported Keyword Query Language (KeyQL) because it provides a familiar, approachable, and powerful way to search and filter content—while working cons…",
+   "when": "Public Preview (Worldwide, excluding government clouds): We will start rolling out in February 2026 and expect to complete in February 2026 . General Availability (Worldwide, GCC, GCCH, and DoD): We will start rolling out in early July 2027 (previously late December 2026) and expect to complete in late July 2027 (previously late December 2026).",
    "prepare": "Inform eDiscovery teams that both KeyQL and KQL are supported, and users can choose the option that best fits their needs. Consider providing KQL training or reference materials. Update internal documentation or workflows as needed. Inform eDiscovery teams about this new capability. Review Microsoft Learn content on eDiscovery solutions.",
    "dates": [
-    "Updated August 14, 2026: We have updated the timeline.",
+    "Updated December 11, 2026: We have updated the timeline.",
     "Public Preview (Worldwide, excluding government clouds): We will start rolling out in February 2026 and expect to complete in February 2026 .",
-    "General Availability (Worldwide, GCC, GCCH, and DoD): We will start rolling out in late December 2026 (previously late August) and expect to complete in late December 2026 (previously late August)."
+    "General Availability (Worldwide, GCC, GCCH, and DoD): We will start rolling out in early July 2027 (previously late December 2026) and expect to complete in late July 2027 (previously late December 2026)."
    ],
-   "bodyHash": "0202254afc911539",
+   "bodyHash": "803a0e95079b7266",
    "rm": [
     "484086"
    ]
@@ -3065,23 +3043,26 @@
    "major": true,
    "actionBy": null,
    "start": "2026-04-22",
-   "end": "2027-02-01",
-   "modified": "2026-12-08",
+   "end": "2027-02-15",
+   "modified": "2026-12-11",
    "tags": [
     "Admin impact",
     "New feature",
     "Updated message",
     "User impact"
    ],
-   "summary": "Updated December 8, 2026: We have updated the timeline. Thank you for your patience. [Introduction] To support deeper analysis of Copilot agent adoption and usage across your organization, Microsoft will introduce a new export capability in the Agent Dashboard . This feature will allow eligible users to download de‑identified Copilot agent usage data for analysis, helping organizations track adopt…",
-   "when": "Public Preview: We will begin rolling out in late May 2026 and expect to complete rollout by early June 2026 . General Availability (Worldwide): We will begin rolling out in mid-November 2026 (previously late October) and expect to complete rollout by end of December 2026 (previously end of November).",
-   "prepare": "No action is required to enable this feature. If you do not want this feature enabled by default, you can disable it at the tenant or group level using Viva Feature Access Management (VFAM) . Review which users have full company‑level access to the Agent Dashboard. Communicate the upcoming change to eligible users so they understand the new export capability and its intended use.",
+   "summary": "Updated December 11, 2026: We will not be moving this feature to general availability. Export of Copilot agent data from the Copilot Agent Dashboard will remain in preview until the Copilot Agent Dashboard preview ends on January 15, 2027. After this date, this export will no longer be available. To keep historical data, export it before January 15, 2027. Agent 365 export remains available in the …",
+   "when": "Public Preview: We will begin rolling out in late May 2026 and will complete on January 15, 2027 (previously June 2026). General Availability (Worldwide): This feature will not move to general availability. The preview ends on January 15, 2027.",
+   "prepare": "Review your use of the Copilot Agent Dashboard and download data before the preview ends on January 15, 2027. No action is required to enable this feature. If you do not want this feature enabled by default, you can disable it at the tenant or group level using Viva Feature Access Management (VFAM) . Review which users have full company‑level access to the Agent Dashboard. Communicate the upcoming change to eligible users so they understand the n…",
    "dates": [
-    "Updated December 8, 2026: We have updated the timeline.",
-    "Public Preview: We will begin rolling out in late May 2026 and expect to complete rollout by early June 2026 .",
-    "General Availability (Worldwide): We will begin rolling out in mid-November 2026 (previously late October) and expect to complete rollout by end of December 2026 (previously end of November)."
+    "Updated December 11, 2026: We will not be moving this feature to general availability.",
+    "Export of Copilot agent data from the Copilot Agent Dashboard will remain in preview until the Copilot Agent Dashboard preview ends on January 15, 2027.",
+    "To keep historical data, export it before January 15, 2027.",
+    "This means that you will not have access to the following dashboard after January 15, 2027: To support deeper analysis of Copilot agent adoption and usage across your organization, Microsoft planned to introduce a new export capability in the Agent Dashboard .",
+    "Public Preview: We will begin rolling out in late May 2026 and will complete on January 15, 2027 (previously June 2026).",
+    "The preview ends on January 15, 2027."
    ],
-   "bodyHash": "339dc6234a4ebfdb",
+   "bodyHash": "c6e244b2f5aa1e8e",
    "rm": [
     "560538"
    ]
@@ -6473,24 +6454,24 @@
    "major": false,
    "actionBy": null,
    "start": "2026-08-07",
-   "end": "2027-03-29",
-   "modified": "2026-10-26",
+   "end": "2027-05-03",
+   "modified": "2026-12-11",
    "tags": [
     "Admin impact",
     "New feature",
     "Updated message",
     "User impact"
    ],
-   "summary": "Updated October 26, 2026: We have updated the timeline. Thank you for your patience. [What and why] Users will soon be able to register a passkey as their first multifactor authentication method. Previously, people had to set up an alternate MFA method like SMS or Voice before they could add a passkey (FIDO2), Windows Hello for Business, macOS Platform SSO. That extra step pushed users toward weak…",
+   "summary": "Updated December 11, 2026: We have updated the timeline. Thank you for your patience. [What and why] Users will soon be able to register a passkey as their first multifactor authentication method. Previously, people had to set up an alternate MFA method like SMS or Voice before they could add a passkey (FIDO2), Windows Hello for Business, macOS Platform SSO. That extra step pushed users toward wea…",
    "when": null,
    "prepare": null,
    "dates": [
-    "Updated October 26, 2026: We have updated the timeline.",
-    "General Availability (Worldwide, GCC): We will begin rolling out in early November 2026 (previously late October) and expect to complete by early January 2027 (previously late November 2026).",
-    "General Availability (Worldwide, GCC): We will begin rolling out in early January 2026 and expect to complete by late February 2027.",
+    "Updated December 11, 2026: We have updated the timeline.",
+    "General Availability (Worldwide, GCC): We will begin rolling out in mid-December 2026 (previously early November 2026) and expect to complete by late January 2027 (previously late November 2026).",
+    "General Availability (Worldwide, GCC): We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027).",
     "Security Defaults MFA registration prompts will adopt this experience in January–February 2027."
    ],
-   "bodyHash": "319a21b72eac987b",
+   "bodyHash": "94df25438b5598e8",
    "rm": []
   },
   {
@@ -6504,22 +6485,23 @@
    "major": false,
    "actionBy": null,
    "start": "2026-08-07",
-   "end": "2027-01-29",
-   "modified": "2026-10-27",
+   "end": "2027-03-01",
+   "modified": "2026-12-11",
    "tags": [
     "Admin impact",
     "Feature update",
     "Updated message",
     "User impact"
    ],
-   "summary": "Updated October 27, 2026: We have updated the timeline. Thank you for your patience. [What and why] Microsoft Entra will soon recognize Windows Hello for Business (WHfB) and macOS Platform Single Sign-On (PSSO) as standalone multifactor authentication (MFA) factors in supported authentication scenarios. Today, WHfB and macOS PSSO can satisfy MFA requirements during primary sign-in, but users may s…",
+   "summary": "Updated December 11, 2026: We have updated the timeline. Thank you for your patience. [What and why] Microsoft Entra will soon recognize Windows Hello for Business (WHfB) and macOS Platform Single Sign-On (PSSO) as standalone multifactor authentication (MFA) factors in supported authentication scenarios. Today, WHfB and macOS PSSO can satisfy MFA requirements during primary sign-in, but users may …",
    "when": null,
    "prepare": null,
    "dates": [
-    "Updated October 27, 2026: We have updated the timeline.",
-    "General Availability (Worldwide, GCC): Beginning in early November 2026 (previously early October) and expected to complete in late December 2026 (previously mid-December)."
+    "Updated December 11, 2026: We have updated the timeline.",
+    "Phase 1 : WHfB or macOS PSSO satisfy supported MFA requirements at sign-in, including step-up prompts, Authentication Strength policies and sign-in frequency checks General Availability (Worldwide and GCC): Beginning in early December 2026 (previously early No",
+    "Phase 2 : WHfB or macOS PSSO count toward a user being MFA-capable in My Security Info General Availability (Worldwide and GCC): Beginning in early January 2027 (previously early November 2026) and expected to complete in late January 2027 (previously late Dec"
    ],
-   "bodyHash": "48a641b277eb1c7b",
+   "bodyHash": "24d5792c94ccf420",
    "rm": []
   },
   {
@@ -6894,32 +6876,6 @@
    "rm": []
   },
   {
-   "id": "MC1456780",
-   "title": "(Updated) Plan for Change: New device page experience will become the default view",
-   "services": [
-    "Microsoft Intune"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-08-17",
-   "end": "2026-12-11",
-   "modified": "2026-10-23",
-   "tags": [
-    "Admin impact",
-    "Updated message"
-   ],
-   "summary": "Updated October 23, 2026: The content has been updated to provide additional clarity on admin permissions for the new device experience. Earlier this year , we released the new single device experience that provides a single, consolidated view for device management, making it easier to access device information, monitor activity, use management tools, and perform device actions The new single devi…",
-   "when": null,
-   "prepare": "Update your documentation and review your admin permissions for device management actions as needed. We recommend becoming familiar with the updated interface before it becomes the default view. To preview the new experience today: In the Microsoft Intune admin center, navigate to Devices > All devices . Select a device to view device-specific information, such as device properties, device activity, tools, and reports.",
-   "dates": [
-    "Updated October 23, 2026: The content has been updated to provide additional clarity on admin permissions for the new device experience."
-   ],
-   "bodyHash": "cc592700dd1679b3",
-   "rm": []
-  },
-  {
    "id": "MC1457106",
    "title": "Windows device recovery in 2026: A guide for IT pros",
    "services": [
@@ -7159,37 +7115,6 @@
     "General Availability (GCC, Worldwide): Beginning in late October 2026, with a phased rollout as outlined below: Internal guest users: Beginning in late October 2026 (previously early October) and is expected to complete by late November 2026 (previously late O"
    ],
    "bodyHash": "e80a484b03fcaef2",
-   "rm": []
-  },
-  {
-   "id": "MC1459138",
-   "title": "(Updated) Microsoft Teams: Local Pan-tilt-zoom (PTZ) controls for Microsoft Teams Rooms on Windows",
-   "services": [
-    "Microsoft Teams"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-08-21",
-   "end": "2026-12-11",
-   "modified": "2026-09-28",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated September 28, 2026: We have updated the timeline. Thank you for your patience. [What and why:] Microsoft Teams Rooms on Windows will introduce native Pan-Tilt-Zoom (PTZ) camera controls directly from the in-room console for compatible cameras. This enhancement enables room users to manually pan, tilt, and zoom supported cameras during meetings without requiring a separate remote control or…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated September 28, 2026: We have updated the timeline.",
-    "Public Preview (Worldwide): Rollout begins in early September 2026 and is expected to complete by mid-October 2026.",
-    "General Availability (Worldwide): Rollout begins in early October 2026 (previously late September) and is expected to complete by late October 2026 (previously mid-October).",
-    "General Availability (GCC): Rollout begins in mid-October 2026 (previously mid-September) and is expected to complete by early November 2026 (previously mid-October)."
-   ],
-   "bodyHash": "ec8731fa4cdf0e15",
    "rm": []
   },
   {
@@ -9538,35 +9463,6 @@
    "rm": []
   },
   {
-   "id": "MC1476319",
-   "title": "Microsoft SharePoint: Changes to the FAQ web part authoring experience",
-   "services": [
-    "SharePoint Online"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": true,
-   "actionBy": null,
-   "start": "2026-09-21",
-   "end": "2026-12-11",
-   "modified": "2026-09-21",
-   "tags": [
-    "Feature update",
-    "New feature",
-    "User impact"
-   ],
-   "summary": "[What and why] We are updating the SharePoint FAQ web part authoring experience. The FAQ web part will provide a standard, non-AI experience for manually creating, editing, and managing FAQ content. AI-assisted FAQ creation and import capabilities will move to the Copilot in SharePoint authoring experience, where authors can use natural language prompts and selected grounding sources to generate F…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "General Availability (Worldwide and GCC): Rollout begins in late October 2026 and is expected to complete in early November 2026."
-   ],
-   "bodyHash": "5d76e0c61813d634",
-   "rm": [
-    "570647"
-   ]
-  },
-  {
    "id": "MC1477005",
    "title": "(Updated) The September 2026 Windows non-security preview update is now available",
    "services": [
@@ -11218,36 +11114,6 @@
    ],
    "bodyHash": "7a9ff07d867ebfd5",
    "rm": []
-  },
-  {
-   "id": "MC1492955",
-   "title": "Microsoft Planner: Introducing Local Custom Fields",
-   "services": [
-    "Planner"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": true,
-   "actionBy": null,
-   "start": "2026-10-09",
-   "end": "2026-12-11",
-   "modified": "2026-10-09",
-   "tags": [
-    "Admin impact",
-    "Feature update",
-    "New feature",
-    "User impact"
-   ],
-   "summary": "[What and why] We are introducing Custom Fields in Microsoft Planner, enabling users to tailor plans to match the way their teams work. Users can add Text, Number, Date, Yes/No, and Choice fields to capture information that matters to their workflows and manage that information across Board, Grid, and Task details. [Rollout schedule] General Availability (Worldwide): Rollout begins in late October…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "General Availability (Worldwide): Rollout begins in late October 2026 and is expected to complete by early November 2026."
-   ],
-   "bodyHash": "564cedacdec63c01",
-   "rm": [
-    "566867"
-   ]
   },
   {
    "id": "MC1492958",
@@ -14442,22 +14308,22 @@
    "major": false,
    "actionBy": null,
    "start": "2026-10-30",
-   "end": "2027-03-01",
-   "modified": "2026-12-09",
+   "end": "2027-04-05",
+   "modified": "2026-12-11",
    "tags": [
     "Admin impact",
     "Feature update",
     "Updated message"
    ],
-   "summary": "Updated December 9, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] Microsoft Teams is updating how administrators and meeting organizers configure AI for Teams meetings. The existing Copilot meeting policy is being replaced by two more specific policies: MeetingAI - controls whether Copilot, Facilitator, Intelligent Recap, and other AI features are available in me…",
+   "summary": "Updated December 11, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] Microsoft Teams is updating how administrators and meeting organizers configure AI for Teams meetings. The existing Copilot meeting policy is being replaced by two more specific policies: MeetingAI - controls whether Copilot, Facilitator, Intelligent Recap, and other AI features are available in m…",
    "when": null,
    "prepare": null,
    "dates": [
-    "Updated December 9, 2026: We have updated the timeline.",
-    "Public Preview (Worldwide): We will begin rolling out in mid-January 2027 (previously early December 2026) and expect to complete by end of January 2027 (previously mid-December 2026).",
-    "General Availability (Worldwide): We will begin rolling out in mid-January 2027 (previously early January) and expect to complete by end of January 2027 (previously mid-January)."
+    "Updated December 11, 2026: We have updated the timeline.",
+    "Public Preview (Worldwide): We will begin rolling out in late January 2027 (previously mid-January) and expect to complete by early February 2027 (previously end of January).",
+    "General Availability (Worldwide): We will begin rolling out in mid-February 2027 (previously mid-January) and expect to complete by end of February 2027 (previously end of January)."
    ],
-   "bodyHash": "cfa1d49b7c68a766",
+   "bodyHash": "b9562af473009762",
    "rm": [
     "577399"
    ]
@@ -19287,6 +19153,162 @@
     "Who is affected: IT administrators who downloaded the Scan Cab before 6:00 PM PT on December 10, 2026, should re-acquire and re-deploy it if the Scan Cab is used to assess updates."
    ],
    "bodyHash": "e278a0ddca4429d2",
+   "rm": []
+  },
+  {
+   "id": "MC1588459",
+   "title": "30-day reminder: Hardening changes for ReFS volumes on removable media",
+   "services": [
+    "Windows"
+   ],
+   "category": "preventOrFixIssue",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-11",
+   "end": "2027-12-11",
+   "modified": "2026-12-11",
+   "tags": [
+    "Admin impact"
+   ],
+   "summary": "What and why: Microsoft is making hardening changes to the Resilient File System (ReFS) . The changes improve the security posture of Windows by adding visibility into unsupported external ReFS configurations and by providing controls to block affected volumes. The changes apply to all supported Windows platforms in phases to allow your organization to review audit data and address dependencies. R…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "Rollout schedule: October 2026 Windows security update (Audit phase; began October 13, 2026).",
+    "January 2027 Windows security update (Enforcement phase).",
+    "Action required/recommendations: UPDATE: Install the applicable Windows security update released on or after October 13, 2026, on supported devices.",
+    "If you configure no override, blocking becomes the default with the January 2027 security update."
+   ],
+   "bodyHash": "5c26319886af354a",
+   "rm": []
+  },
+  {
+   "id": "MC1588460",
+   "title": "30-Day Reminder: Windows 10 Enterprise LTSC 2021 will reach end of updates on January 13, 2027",
+   "services": [
+    "Windows"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-11",
+   "end": "2027-12-11",
+   "modified": "2026-12-11",
+   "tags": [
+    "Admin impact"
+   ],
+   "summary": "On January 13, 2027, Windows 10 Enterprise LTSC 2021 and Windows 10 IoT Enterprise LTSC 2021 will reach the end of mainstream support. The January 2027 Windows security update will be the last update provided during mainstream support. After that date: Windows 10 Enterprise LTSC 2021: Monthly security updates will continue only for devices enrolled in Extended Security Updates (ESU) . Windows 10 I…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "On January 13, 2027, Windows 10 Enterprise LTSC 2021 and Windows 10 IoT Enterprise LTSC 2021 will reach the end of mainstream support.",
+    "The January 2027 Windows security update will be the last update provided during mainstream support.",
+    "Windows 10 IoT Enterprise LTSC 2021: Devices will continue to receive monthly security updates until extended support ends on January 14, 2032.",
+    "If your organization cannot complete its transition before January 13, 2027, ESU options are available for up to three years to help keep eligible devices protected while you complete your transition."
+   ],
+   "bodyHash": "e20b40ee1e2e5fc0",
+   "rm": []
+  },
+  {
+   "id": "MC1588463",
+   "title": "30-Day Reminder: Windows Server 2016 reaches the end of extended support on January 13, 2027",
+   "services": [
+    "Windows"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-11",
+   "end": "2027-12-11",
+   "modified": "2026-12-11",
+   "tags": [
+    "Admin impact"
+   ],
+   "summary": "On January 13, 2027, all editions of Windows Server 2016 will reach the end of extended support. The January 2027 Windows security update will be the last update provided during extended support. After that date, monthly security updates will continue only for Windows Server 2016 devices enrolled in Extended Security Updates (ESU) . Support for Windows Server 2016 Essentials features , including R…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "On January 13, 2027, all editions of Windows Server 2016 will reach the end of extended support.",
+    "The January 2027 Windows security update will be the last update provided during extended support.",
+    "Support for Windows Server 2016 Essentials features , including Remote Web Access and related Essentials-specific capabilities, also ends on January 13, 2027."
+   ],
+   "bodyHash": "688c133c3daf6c10",
+   "rm": []
+  },
+  {
+   "id": "MC1588533",
+   "title": "VBScript deprecation: Frequently asked questions ",
+   "services": [
+    "Windows"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-11",
+   "end": "2027-12-11",
+   "modified": "2026-12-11",
+   "tags": [
+    "Admin impact"
+   ],
+   "summary": "What and why: If you use Visual Basic Scripting Edition (VBScript), prepare for phase 2 of its deprecation. Phase 2 will begin in 2027 with the next annual feature update for Windows 11. At that point, VBScript will be available as a feature on demand (FOD) disabled by default. A new article with frequently asked questions can help you understand and prepare for the upcoming changes. Rollout sched…",
+   "when": null,
+   "prepare": null,
+   "dates": [],
+   "bodyHash": "3be28bdbf9aab3b3",
+   "rm": []
+  },
+  {
+   "id": "MC1588605",
+   "title": "Dynamics 365 Contact Center - Configure agent non-response timeout rules",
+   "services": [
+    "Dynamics 365 Apps"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-11",
+   "end": "2027-01-11",
+   "modified": "2026-12-11",
+   "tags": [
+    "New feature"
+   ],
+   "summary": "We are announcing the ability to configure agent non-response timeout rules in Dynamics 365 Contact Center. This feature will reach public preview on January 11, 2027. How does this affect me? With this feature, administrators can configure a timer for an agent's unanswered turn and automatically send informational messages and route the conversation to a human-support path or end the conversation…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "This feature will reach public preview on January 11, 2027."
+   ],
+   "bodyHash": "028dc13d70347d12",
+   "rm": []
+  },
+  {
+   "id": "MC1588616",
+   "title": "Out-of-band update released to address an issue affecting applications using Bluetooth hands-free calling",
+   "services": [
+    "Windows"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-11",
+   "end": "2027-12-11",
+   "modified": "2026-12-11",
+   "tags": [
+    "Admin impact"
+   ],
+   "summary": "Microsoft has released a Windows out-of-band (OOB) update to address an issue affecting applications using Bluetooth hands-free calling. After installing the December 2026 Windows security update, devices which use Bluetooth Hands-Free Profile (HFP) might be unable to make or receive calls. This includes Microsoft Phone Link. This cumulative non-security OOB update is available as an optional upda…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "After installing the December 2026 Windows security update, devices which use Bluetooth Hands-Free Profile (HFP) might be unable to make or receive calls."
+   ],
+   "bodyHash": "8630ea68982e4201",
    "rm": []
   },
   {
@@ -24317,6 +24339,179 @@
    "id": "MC1194065",
    "type": "removed",
    "title": "Latest on Windows quality updates out of the box – now disabled by default",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-11",
+   "id": "MC1166852",
+   "type": "changed",
+   "title": "(Updated) Microsoft Viva Copilot Analytics launches new agent dashboard",
+   "fields": {
+    "end": [
+     "2027-03-31",
+     "2027-02-15"
+    ],
+    "bodyHash": [
+     "155400cb916efa4f",
+     "713164dcce309b9d"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "id": "MC1221453",
+   "type": "changed",
+   "title": "(Updated) Microsoft Purview | eDiscovery – Advanced review set explorer",
+   "fields": {
+    "end": [
+     "2027-02-01",
+     "2027-08-30"
+    ],
+    "bodyHash": [
+     "0202254afc911539",
+     "803a0e95079b7266"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "id": "MC1288531",
+   "type": "changed",
+   "title": "(Updated) Microsoft Viva - Copilot Analytics: Export agent data from the Agent Dashboard",
+   "fields": {
+    "end": [
+     "2027-02-01",
+     "2027-02-15"
+    ],
+    "bodyHash": [
+     "339dc6234a4ebfdb",
+     "c6e244b2f5aa1e8e"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "id": "MC1450133",
+   "type": "changed",
+   "title": "Microsoft Entra: Users can register a passkey or passwordless sign-in as their first multifactor authentication method",
+   "fields": {
+    "end": [
+     "2027-03-29",
+     "2027-05-03"
+    ],
+    "bodyHash": [
+     "319a21b72eac987b",
+     "94df25438b5598e8"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "id": "MC1450134",
+   "type": "changed",
+   "title": "(Updated) Microsoft Entra: Windows Hello for Business and macOS Platform SSO as standalone MFA factors",
+   "fields": {
+    "end": [
+     "2027-01-29",
+     "2027-03-01"
+    ],
+    "bodyHash": [
+     "48a641b277eb1c7b",
+     "24d5792c94ccf420"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "id": "MC1532253",
+   "type": "changed",
+   "title": "(Updated) Enhanced Copilot and AI controls for meetings",
+   "fields": {
+    "end": [
+     "2027-03-01",
+     "2027-04-05"
+    ],
+    "bodyHash": [
+     "cfa1d49b7c68a766",
+     "b9562af473009762"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "id": "MC1588459",
+   "type": "new",
+   "title": "30-day reminder: Hardening changes for ReFS volumes on removable media",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-11",
+   "id": "MC1588460",
+   "type": "new",
+   "title": "30-Day Reminder: Windows 10 Enterprise LTSC 2021 will reach end of updates on January 13, 2027",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-11",
+   "id": "MC1588463",
+   "type": "new",
+   "title": "30-Day Reminder: Windows Server 2016 reaches the end of extended support on January 13, 2027",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-11",
+   "id": "MC1588533",
+   "type": "new",
+   "title": "VBScript deprecation: Frequently asked questions ",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-11",
+   "id": "MC1588605",
+   "type": "new",
+   "title": "Dynamics 365 Contact Center - Configure agent non-response timeout rules",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-11",
+   "id": "MC1588616",
+   "type": "new",
+   "title": "Out-of-band update released to address an issue affecting applications using Bluetooth hands-free calling",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-11",
+   "id": "MC1194479",
+   "type": "removed",
+   "title": "Windows Office Hours: December 18, 2025\t",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-11",
+   "id": "MC1456780",
+   "type": "removed",
+   "title": "(Updated) Plan for Change: New device page experience will become the default view",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-11",
+   "id": "MC1459138",
+   "type": "removed",
+   "title": "(Updated) Microsoft Teams: Local Pan-tilt-zoom (PTZ) controls for Microsoft Teams Rooms on Windows",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-11",
+   "id": "MC1476319",
+   "type": "removed",
+   "title": "Microsoft SharePoint: Changes to the FAQ web part authoring experience",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-11",
+   "id": "MC1492955",
+   "type": "removed",
+   "title": "Microsoft Planner: Introducing Local Custom Fields",
    "fields": {}
   }
  ]
