@@ -1,0 +1,19 @@
+// title: New ASPX/ASHX/ASMX files or GodPotato written by the IIS worker, and the published file hashes
+// date: 2026-12-12
+// product: Defender for Endpoint
+// tables: DeviceFileEvents
+// purpose: Threat Research: NemesIIS (CVE-2026-142748) and CVE-2026-105519: exploited one-request RCE in classic ASP.NET on IIS, machine keys stolen, patch and restart
+// source: https://www.helpnetsecurity.com/2026/12/09/nemesiis-cve-2026-142748/
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// NemesIIS CVE-2026-142748: web shells and tools dropped on IIS servers
+// Defender XDR advanced hunting or Sentinel with the Defender XDR connector (DeviceFileEvents, Defender for Endpoint P1/P2)
+let hashes = dynamic(["99d8cac47b4375cc521d625fdbb3ef80dd735fb0b698c79b5d43dac1fb974820", "904f2ba6d5a4d7d1987170f87d21b6d8c2cb32dc17bb2a3576e168ea2fd6dbb9", "9a8e9d587b570d4074f1c8317b163aa8d0c566efd88f294d9d85bc7776352a28"]);
+DeviceFileEvents
+| where Timestamp > datetime(2026-12-08)
+| where ActionType in ("FileCreated", "FileRenamed", "FileModified")
+| where SHA256 in (hashes)
+    or (InitiatingProcessFileName in~ ("w3wp.exe", "certutil.exe", "cmd.exe", "powershell.exe") and (FileName matches regex @"(?i)\.(aspx|ashx|asmx)$" or FileName matches regex @"(?i)^(_vti_[0-9a-f]{6}\.aspx|gp\.exe|godpotato.*\.exe|m15\.dll)$"))
+| project Timestamp, DeviceName, FolderPath, FileName, SHA256, InitiatingProcessFileName, InitiatingProcessCommandLine
+| order by Timestamp desc

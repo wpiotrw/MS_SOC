@@ -1,0 +1,17 @@
+// title: IIS worker process starting shells, discovery tools or certutil since the patch day
+// date: 2026-12-12
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: Threat Research: NemesIIS (CVE-2026-142748) and CVE-2026-105519: exploited one-request RCE in classic ASP.NET on IIS, machine keys stolen, patch and restart
+// source: https://www.helpnetsecurity.com/2026/12/09/nemesiis-cve-2026-142748/
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// NemesIIS CVE-2026-142748: post-exploitation from w3wp.exe
+// Defender XDR advanced hunting or Sentinel with the Defender XDR connector (DeviceProcessEvents, Defender for Endpoint P1/P2)
+DeviceProcessEvents
+| where Timestamp > datetime(2026-12-08)
+| where InitiatingProcessFileName =~ "w3wp.exe" or InitiatingProcessParentFileName =~ "w3wp.exe"
+| where FileName in~ ("cmd.exe", "powershell.exe", "pwsh.exe", "whoami.exe", "hostname.exe", "ipconfig.exe", "tasklist.exe", "netstat.exe", "net.exe", "net1.exe", "route.exe", "certutil.exe", "schtasks.exe")
+| project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine
+| order by Timestamp desc

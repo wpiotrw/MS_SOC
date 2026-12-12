@@ -1,5 +1,47 @@
 [
  {
+  "file": "incidents/2026-12-12-new-aspx-ashx-asmx-files-or-godpotato-written.kql",
+  "title": "New ASPX/ASHX/ASMX files or GodPotato written by the IIS worker, and the published file hashes",
+  "date": "2026-12-12",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents"
+  ],
+  "purpose": "Threat Research: NemesIIS (CVE-2026-142748) and CVE-2026-105519: exploited one-request RCE in classic ASP.NET on IIS, machine keys stolen, patch and restart",
+  "source": "https://www.helpnetsecurity.com/2026/12/09/nemesiis-cve-2026-142748/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "incidents/2026-12-12-iis-worker-process-starting-shells-discovery-tools-or.kql",
+  "title": "IIS worker process starting shells, discovery tools or certutil since the patch day",
+  "date": "2026-12-12",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "Threat Research: NemesIIS (CVE-2026-142748) and CVE-2026-105519: exploited one-request RCE in classic ASP.NET on IIS, machine keys stolen, patch and restart",
+  "source": "https://www.helpnetsecurity.com/2026/12/09/nemesiis-cve-2026-142748/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "incidents/2026-12-12-iis-servers-that-defender-vulnerability-management-lists-as.kql",
+  "title": "IIS servers that Defender Vulnerability Management lists as exposed to NemesIIS or CVE-2026-105519",
+  "date": "2026-12-12",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceTvmSoftwareVulnerabilities"
+  ],
+  "purpose": "Threat Research: NemesIIS (CVE-2026-142748) and CVE-2026-105519: exploited one-request RCE in classic ASP.NET on IIS, machine keys stolen, patch and restart",
+  "source": "https://www.helpnetsecurity.com/2026/12/09/nemesiis-cve-2026-142748/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
   "file": "2026-12-12-who-still-changes-microsoft-sentinel-analytics-rules-automat.kql",
   "title": "Who still changes Microsoft Sentinel analytics rules, automation rules and playbooks through Azure Resource Manager, before Sentinel pages redirect to the Defen",
   "date": "2026-12-12",
@@ -302,7 +344,10 @@
   ],
   "purpose": "IntuneAuditLogs operations on role definitions and role assignments in the last 30 days, flagged when the record mentions Remote Help or unattended control. Needs the Intune diagnostic setting sending audit logs to Log Analytics. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/intuneauditlogs",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-12"
+  ]
  },
  {
   "file": "2026-12-11-iis-worker-processes-on-non-exchange-servers-spawning.kql",
@@ -314,7 +359,10 @@
   ],
   "purpose": "Child processes of w3wp.exe that are shells, scripting hosts or common LOLBins, on hosts whose worker process is not Exchange, since 1 December. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-12"
+  ]
  },
  {
   "file": "2026-12-11-devices-defender-vulnerability-management-still-lists-as-exp.kql",
@@ -326,7 +374,10 @@
   ],
   "purpose": "Current exposure records for the CVE, one row per device with OS and the recommended KB. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwarevulnerabilities-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-12"
+  ]
  },
  {
   "file": "incidents/2026-12-10-windows-script-host-running-javascript-from-downloads-or.kql",
