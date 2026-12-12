@@ -1679,6 +1679,110 @@
      "says": "Organizers and producers of events using 'Manage what attendees see' can load and present OneDrive videos on stage with built-in playback controls; general availability rolls out from early to end December 2026, no admin action required."
     }
    ]
+  },
+  {
+   "key": "vbscript-fod-phase2",
+   "ids": [
+    "MC1588533"
+   ],
+   "title": "VBScript phase 2: the feature on demand is disabled by default in the 2027 Windows 11 feature update - find what still needs it",
+   "scriptable": true,
+   "checked": "2026-12-12",
+   "blocks": [
+    {
+     "t": "Is the VBScript feature on demand installed on this device?",
+     "kind": "read",
+     "scopes": "Local administrator (elevated Windows PowerShell; Dism module)",
+     "code": "# Run elevated on Windows 11 24H2+ or Windows Server 2025\nGet-WindowsCapability -Online | Where-Object Name -like 'VBSCRIPT*' | Select-Object Name, State",
+     "src": "https://learn.microsoft.com/powershell/module/dism/get-windowscapability?view=windowsserver2025-ps"
+    },
+    {
+     "t": "Scheduled tasks that start wscript.exe or cscript.exe, or run a .vbs file",
+     "kind": "read",
+     "scopes": "Local administrator (ScheduledTasks module)",
+     "code": "Get-ScheduledTask | ForEach-Object {\n    $task = $_\n    foreach ($a in $task.Actions) {\n        if (\"$($a.Execute) $($a.Arguments)\" -match '(?i)wscript|cscript|\\.vbs\\b') {\n            [pscustomobject]@{ Task = $task.TaskPath + $task.TaskName; Execute = $a.Execute; Arguments = $a.Arguments }\n        }\n    }\n}",
+     "src": "https://techcommunity.microsoft.com/blog/windows-itpro-blog/vbscript-deprecation-detection-strategies-for-windows/4414325"
+    },
+    {
+     "t": ".vbs files in the usual script locations (logon scripts, ProgramData, the public profile)",
+     "kind": "read",
+     "scopes": "Local administrator; read access to SYSVOL for the NETLOGON path",
+     "code": "$paths = @(\"$env:ProgramData\", \"$env:PUBLIC\", \"\\\\<domain>\\NETLOGON\")\nGet-ChildItem -Path $paths -Filter *.vbs -Recurse -File -ErrorAction SilentlyContinue |\n    Select-Object FullName, LastWriteTime, Length",
+     "src": "https://techcommunity.microsoft.com/blog/windows-itpro-blog/vbscript-deprecation-frequently-asked-questions/4581478"
+    }
+   ],
+   "sources": [
+    {
+     "t": "Message Center MC1588533",
+     "u": "https://deltapulse.app/item/MC1588533",
+     "says": "Phase 2 begins in 2027 with the next annual Windows 11 feature update: the VBScript feature on demand becomes disabled by default; only vbscript.dll is in scope, on Windows 11 24H2 and Windows Server 2025 onward. It can be re-enabled in Settings > System > Optional features or with Add-WindowsCapability -Online -Name 'VBSCRIPT~~~~'."
+    },
+    {
+     "t": "VBScript deprecation: Frequently asked questions (Windows IT Pro Blog)",
+     "u": "https://techcommunity.microsoft.com/blog/windows-itpro-blog/vbscript-deprecation-frequently-asked-questions/4581478",
+     "says": "The FAQ the post points to for the phase 2 change and for preparing the migration to PowerShell, JavaScript or ASP.NET."
+    },
+    {
+     "t": "VBScript deprecation: detection strategies for Windows",
+     "u": "https://techcommunity.microsoft.com/blog/windows-itpro-blog/vbscript-deprecation-detection-strategies-for-windows/4414325",
+     "says": "Microsoft's guidance for finding apps and services that still depend on VBScript, named by the post together with the Event Viewer."
+    },
+    {
+     "t": "Get-WindowsCapability (Dism module)",
+     "u": "https://learn.microsoft.com/powershell/module/dism/get-windowscapability?view=windowsserver2025-ps",
+     "says": "Gets the Windows capabilities installed in a running operating system with -Online; used to read the state of the VBScript feature on demand."
+    }
+   ]
+  },
+  {
+   "key": "viva-agent-dashboard-export-ends",
+   "ids": [
+    "MC1288531"
+   ],
+   "title": "Copilot Agent Dashboard export stays in preview and ends on 15 January 2027 - export history first; the feature is managed with Viva feature access policies",
+   "scriptable": true,
+   "checked": "2026-12-12",
+   "blocks": [
+    {
+     "t": "Viva Insights features and the feature id of Agent Metrics Export",
+     "kind": "read",
+     "scopes": "Exchange Online PowerShell 3.2.0+ (Connect-ExchangeOnline); Global Administrator or the role assigned at the feature level",
+     "code": "Connect-ExchangeOnline\nGet-VivaModuleFeature -ModuleId VivaInsights | Format-List",
+     "src": "https://learn.microsoft.com/viva/manage-access-policies"
+    },
+    {
+     "t": "Existing access policies for the export feature",
+     "kind": "read",
+     "scopes": "Exchange Online PowerShell 3.2.0+; Global Administrator or the feature-level role",
+     "code": "Get-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId <AgentMetricsExportFeatureId>",
+     "src": "https://learn.microsoft.com/viva/manage-access-policies"
+    },
+    {
+     "t": "Turn the export off for the whole tenant until the preview ends",
+     "kind": "write",
+     "warn": "Only after the eligible users have exported the historical data they need - the export disappears on 15 January 2027 anyway; one tenant-wide policy per feature.",
+     "scopes": "Exchange Online PowerShell 3.2.0+; Global Administrator or the feature-level role",
+     "code": "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId <AgentMetricsExportFeatureId> -Name DisableAgentMetricsExport -IsFeatureEnabled $false -Everyone -WhatIf",
+     "src": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy?view=exchange-ps"
+    }
+   ],
+   "sources": [
+    {
+     "t": "Message Center MC1288531",
+     "u": "https://deltapulse.app/item/MC1288531",
+     "says": "Updated 11 December 2026: the Agent Dashboard export of de-identified Copilot agent data will not reach general availability and ends with the preview on 15 January 2027; export history before then. The feature (module Viva Insights, feature Agent Metrics Export) is on by default and can be disabled per tenant or group with Viva Feature Access Management."
+    },
+    {
+     "t": "Control access to features in Microsoft 365 using PowerShell",
+     "u": "https://learn.microsoft.com/viva/manage-access-policies",
+     "says": "Find the feature id with Get-VivaModuleFeature, then create a policy with Add-VivaModuleFeaturePolicy; -Everyone makes the tenant-wide default and only one tenant-wide policy per feature is allowed."
+    },
+    {
+     "t": "Add-VivaModuleFeaturePolicy",
+     "u": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy?view=exchange-ps",
+     "says": "Exchange Online PowerShell 3.2.0+ cmdlet with -FeatureId, -ModuleId, -Name, -IsFeatureEnabled, -Everyone and -WhatIf; Example 1 disables a Viva Insights feature for all users."
+    }
+   ]
   }
  ]
 }
