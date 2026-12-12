@@ -4829,6 +4829,175 @@
      "date": "2026-10-06"
     }
    ]
+  },
+  {
+   "id": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11",
+   "title": "NemesIIS (CVE-2026-142748) and CVE-2026-105519: exploited one-request RCE in classic ASP.NET on IIS, machine keys stolen, patch and restart",
+   "match": [
+    "NemesIIS",
+    "CVE-2026-142748",
+    "CVE-2026-105519"
+   ],
+   "areas": [
+    "Vulnerabilities"
+   ],
+   "status": "active",
+   "updated": "2026-12-12",
+   "by": "morning routine",
+   "summary": "Microsoft fixed CVE-2026-142748 (NemesIIS), a pre-authentication remote code execution in classic ASP.NET on .NET Framework under IIS, in the .NET Framework updates of 8 December 2026. One crafted HTTP request makes ASP.NET compile attacker code, which runs in the IIS worker process (w3wp.exe) with the web application's rights; SharePoint and Exchange use the same pipeline. Exploitation began on 9 December and became widespread; CISA added the CVE to its KEV catalog the same day. While investigating it Microsoft found a second exploited IIS flaw, CVE-2026-105519 (path equivalence, CVSS 8.1, needs Forms authentication with configuration-based access rules), and shipped out-of-band cumulative updates on 10 December that also carry the NemesIIS fix. Attackers ran discovery commands, escalated with GodPotato, dropped web shells and stole ASP.NET machine keys, which keep working after the patch; patching alone does not remove an intruder.",
+   "timeline": [
+    {
+     "date": "2026-12-08",
+     "text": "Microsoft releases the December .NET Framework security updates fixing CVE-2026-142748 (NemesIIS), found by Adam Kues of Searchlight Cyber (Assetnote).",
+     "src": "Help Net Security"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "First exploitation observed; CISA adds CVE-2026-142748 to its Known Exploited Vulnerabilities catalog.",
+     "src": "Huntress"
+    },
+    {
+     "date": "2026-12-10",
+     "text": "Out-of-band cumulative Windows updates (KB5143578-KB5143588) fix CVE-2026-105519, found while investigating NemesIIS, and include the NemesIIS fix; Microsoft confirms active exploitation.",
+     "src": "BleepingComputer"
+    },
+    {
+     "date": "2026-12-11",
+     "text": "Microsoft Threat Intelligence publishes exploitation, mitigation and Defender guidance for both flaws.",
+     "src": "Microsoft Threat Intelligence"
+    }
+   ],
+   "rootCause": "A logic flaw in classic ASP.NET runtime compilation: text from the request URL path reaches the source ASP.NET compiles dynamically, so one unauthenticated request runs code in w3wp.exe (CVE-2026-142748). CVE-2026-105519 is an improper path-equivalence resolution in IIS that bypasses configuration-based access restrictions of Forms-authenticated applications.",
+   "attacker": [
+    "Sends one crafted HTTP request to an internet-facing IIS server running classic ASP.NET and gets code execution as the application pool identity.",
+    "Confirms execution and runs discovery from w3wp.exe: whoami, hostname, ipconfig, tasklist, netstat -ano, net user, route print; output written to text files in Windows\\Temp.",
+    "Fetches GodPotato with certutil (saved as C:\\Windows\\Temp\\gp.exe) to escalate from the app pool account to SYSTEM.",
+    "Searches web.config files and the registry for machineKey, connection strings and cloud secrets, and steals the ASP.NET machine key - usable to forge authentication cookies and ViewState after patching.",
+    "Drops keyed web shells named _vti_<6hex>.aspx in writable subfolders (aspnet_client, system_web, Config, App_Start) and a backdoor with a scheduled task MicrosoftEdgeUpdateTask<4hex>; payloads include XMRig miners, NukeRAT and Invoke-ConPtyShell."
+   ],
+   "iocs": [
+    "kaquanhao.oss-cn-hongkong[.]aliyuncs[.]com",
+    "c05.45-39-198-18.sslip[.]io",
+    "td-pool-01.f1push-eino.workers[.]dev",
+    "129.226.91[.]205",
+    "38.102.85[.]181",
+    "45.39.198[.]18",
+    "104.243.43[.]115",
+    "99d8cac47b4375cc521d625fdbb3ef80dd735fb0b698c79b5d43dac1fb974820",
+    "904f2ba6d5a4d7d1987170f87d21b6d8c2cb32dc17bb2a3576e168ea2fd6dbb9",
+    "9a8e9d587b570d4074f1c8317b163aa8d0c566efd88f294d9d85bc7776352a28"
+   ],
+   "remediation": [
+    {
+     "text": "Install the December 2026 .NET Framework security update (separate from the Windows cumulative update) or the 10 December out-of-band cumulative update, internet-facing IIS servers first, and restart - you are not protected until the restart is complete.",
+     "from": "source",
+     "src": "BleepingComputer",
+     "phase": "contain"
+    },
+    {
+     "text": "Until the servers are patched, block exploit requests with the Azure WAF custom rules Microsoft published for Azure Front Door and Application Gateway - a temporary measure only.",
+     "from": "source",
+     "src": "Help Net Security",
+     "phase": "contain"
+    },
+    {
+     "text": "Hunt every IIS server for w3wp.exe starting cmd.exe or powershell.exe and for new .aspx, .ashx or .asmx files in web directories since 8 December 2026.",
+     "from": "source",
+     "src": "Sophos",
+     "phase": "investigate"
+    },
+    {
+     "text": "On a suspected server: isolate it, preserve IIS logs and the o_*.txt output files, remove web shells and scheduled-task persistence.",
+     "from": "source",
+     "src": "Huntress",
+     "phase": "eradicate"
+    },
+    {
+     "text": "Generate new ASP.NET machine keys on exposed servers (explicit and auto-generated), invalidate existing sessions and rotate service credentials and connection strings - rotation alone does not remediate an existing breach.",
+     "from": "source",
+     "src": "Sophos",
+     "phase": "eradicate"
+    },
+    {
+     "text": "Update third-party ASP.NET applications, retire or isolate Windows Server 2012/2012 R2, stop W3SVC where IIS is not needed and run application pools with least privilege.",
+     "from": "source",
+     "src": "Huntress",
+     "phase": "harden"
+    },
+    {
+     "text": "List every IIS server that runs classic ASP.NET and is reachable from the internet, and compare it with the patched-and-restarted list from the first KQL query before closing the incident.",
+     "from": "ours",
+     "phase": "investigate"
+    },
+    {
+     "text": "Turn on Defender for Endpoint on every IIS server and alert on the Defender detection Exploit:Win32/IISMemLeak.BT and on w3wp.exe child shells.",
+     "from": "ours",
+     "phase": "detect"
+    }
+   ],
+   "kql": [
+    {
+     "title": "IIS servers that Defender Vulnerability Management lists as exposed to NemesIIS or CVE-2026-105519",
+     "query": "// NemesIIS CVE-2026-142748 / CVE-2026-105519: exposed devices\n// Defender XDR advanced hunting (Defender for Endpoint P2 / Defender Vulnerability Management)\nDeviceTvmSoftwareVulnerabilities\n| where CveId in (\"CVE-2026-142748\", \"CVE-2026-105519\", \"CVE-2026-145705\")\n| summarize CVEs = make_set(CveId), Software = make_set(SoftwareName) by DeviceName, OSPlatform\n| order by DeviceName asc"
+    },
+    {
+     "title": "IIS worker process starting shells, discovery tools or certutil since the patch day",
+     "query": "// NemesIIS CVE-2026-142748: post-exploitation from w3wp.exe\n// Defender XDR advanced hunting or Sentinel with the Defender XDR connector (DeviceProcessEvents, Defender for Endpoint P1/P2)\nDeviceProcessEvents\n| where Timestamp > datetime(2026-12-08)\n| where InitiatingProcessFileName =~ \"w3wp.exe\" or InitiatingProcessParentFileName =~ \"w3wp.exe\"\n| where FileName in~ (\"cmd.exe\", \"powershell.exe\", \"pwsh.exe\", \"whoami.exe\", \"hostname.exe\", \"ipconfig.exe\", \"tasklist.exe\", \"netstat.exe\", \"net.exe\", \"net1.exe\", \"route.exe\", \"certutil.exe\", \"schtasks.exe\")\n| project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine\n| order by Timestamp desc"
+    },
+    {
+     "title": "New ASPX/ASHX/ASMX files or GodPotato written by the IIS worker, and the published file hashes",
+     "query": "// NemesIIS CVE-2026-142748: web shells and tools dropped on IIS servers\n// Defender XDR advanced hunting or Sentinel with the Defender XDR connector (DeviceFileEvents, Defender for Endpoint P1/P2)\nlet hashes = dynamic([\"99d8cac47b4375cc521d625fdbb3ef80dd735fb0b698c79b5d43dac1fb974820\", \"904f2ba6d5a4d7d1987170f87d21b6d8c2cb32dc17bb2a3576e168ea2fd6dbb9\", \"9a8e9d587b570d4074f1c8317b163aa8d0c566efd88f294d9d85bc7776352a28\"]);\nDeviceFileEvents\n| where Timestamp > datetime(2026-12-08)\n| where ActionType in (\"FileCreated\", \"FileRenamed\", \"FileModified\")\n| where SHA256 in (hashes)\n    or (InitiatingProcessFileName in~ (\"w3wp.exe\", \"certutil.exe\", \"cmd.exe\", \"powershell.exe\") and (FileName matches regex @\"(?i)\\.(aspx|ashx|asmx)$\" or FileName matches regex @\"(?i)^(_vti_[0-9a-f]{6}\\.aspx|gp\\.exe|godpotato.*\\.exe|m15\\.dll)$\"))\n| project Timestamp, DeviceName, FolderPath, FileName, SHA256, InitiatingProcessFileName, InitiatingProcessCommandLine\n| order by Timestamp desc"
+    }
+   ],
+   "kqlSearched": "2026-12-12",
+   "microsoft": [
+    {
+     "what": "Microsoft Threat Intelligence blog",
+     "title": "Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft Defender guidance",
+     "link": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+     "date": "2026-12-11"
+    },
+    {
+     "what": "MSRC Security Update Guide",
+     "title": "CVE-2026-142748 .NET Framework Remote Code Execution Vulnerability",
+     "link": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748",
+     "date": "2026-12-09"
+    },
+    {
+     "what": "MSRC Security Update Guide",
+     "title": "CVE-2026-105519 Microsoft Internet Information Services Remote Code Execution Vulnerability",
+     "link": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519",
+     "date": "2026-12-11"
+    },
+    {
+     "what": "MSRC blog",
+     "title": "Customer guidance for the out-of-band IIS security update CVE-2026-105519",
+     "link": "https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519/",
+     "date": "2026-12-10"
+    }
+   ],
+   "links": [
+    {
+     "text": "Help Net Security - Microsoft fixes NemesIIS, a one-request RCE hitting IIS, SharePoint and Exchange",
+     "url": "https://www.helpnetsecurity.com/2026/12/09/nemesiis-cve-2026-142748/",
+     "date": "2026-12-09"
+    },
+    {
+     "text": "BleepingComputer - Microsoft releases emergency patch for new IIS zero-day exploited in attacks",
+     "url": "https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/",
+     "date": "2026-12-10"
+    },
+    {
+     "text": "Sophos advisory SA-20261210 NemesIIS",
+     "url": "https://www.sophos.com/en-us/security-advisories/sophos-sa-20261210-nemesiis",
+     "date": "2026-12-10"
+    },
+    {
+     "text": "Huntress - Exploitation of NemesIIS (CVE-2026-142748) targets IIS servers running ASP.NET",
+     "url": "https://huntress.com/blog/nemesiis-exploitation-iis-aspnet",
+     "date": "2026-12-10"
+    }
+   ]
   }
  ]
 }
