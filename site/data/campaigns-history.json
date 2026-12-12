@@ -47,6 +47,14 @@
 "date":"2026-12-11",
 "group":"microsoft",
 "found":"2026-12-11"
+},
+"https://mc.merill.net/message/MC1588533":{
+"title":"MC1588533: VBScript deprecation: Frequently asked questions",
+"link":"https://mc.merill.net/message/MC1588533",
+"source":"MC - Merill",
+"date":"2026-12-11",
+"group":"community",
+"found":"2026-12-12"
 }
 },
 "final":null,
@@ -231,6 +239,14 @@
 "updated":"2026-12-11",
 "group":"microsoft",
 "found":"2026-12-11"
+},
+"https://mc.merill.net/message/MC1588463":{
+"title":"MC1588463: 30-Day Reminder: Windows Server 2016 reaches the end of extended support on January 13, 2027",
+"link":"https://mc.merill.net/message/MC1588463",
+"source":"MC - Merill",
+"date":"2026-12-11",
+"group":"community",
+"found":"2026-12-12"
 }
 },
 "final":"2027-01-15",
@@ -367,6 +383,14 @@
 "updated":"2026-12-11",
 "group":"microsoft",
 "found":"2026-12-11"
+},
+"https://mc.merill.net/message/MC1588459":{
+"title":"MC1588459: 30-day reminder: Hardening changes for ReFS volumes on removable media",
+"link":"https://mc.merill.net/message/MC1588459",
+"source":"MC - Merill",
+"date":"2026-12-11",
+"group":"community",
+"found":"2026-12-12"
 }
 },
 "final":"2027-01-15",
@@ -4829,6 +4853,14 @@
 "date":"2026-11-13",
 "group":"community",
 "found":"2026-11-14"
+},
+"https://mc.merill.net/message/MC1588460":{
+"title":"MC1588460: 30-Day Reminder: Windows 10 Enterprise LTSC 2021 will reach end of updates on January 13, 2027",
+"link":"https://mc.merill.net/message/MC1588460",
+"source":"MC - Merill",
+"date":"2026-12-11",
+"group":"community",
+"found":"2026-12-12"
 }
 },
 "final":"2027-01-12",
@@ -5230,14 +5262,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-08",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-09",
 "text":"August 1, 2026."
 },
@@ -5351,6 +5375,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-11",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-12",
 "text":"August 1, 2026."
 },
 {
@@ -6137,7 +6169,7 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-11",
+"seen":"2026-12-12",
 "text":"early February 2026."
 },
 {
@@ -6145,7 +6177,7 @@
 "key":"#0",
 "was":"Jul 2027",
 "now":"Feb 2027",
-"seen":"2026-12-11",
+"seen":"2026-12-12",
 "text":"February 2027."
 },
 {
@@ -10872,7 +10904,7 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-11",
+"seen":"2026-12-12",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -10880,7 +10912,7 @@
 "key":"rollout begins in early and is expected to complete by late#1",
 "was":"late Jun 2026",
 "now":"late Mar 2026",
-"seen":"2026-12-11",
+"seen":"2026-12-12",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -24826,6 +24858,56 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"day":"2026-12-12",
+"cid":"c-mc1588533",
+"type":"material",
+"name":"Frequently asked questions",
+"group":"community",
+"title":"MC1588533: VBScript deprecation: Frequently asked questions",
+"source":"MC - Merill",
+"link":"https://mc.merill.net/message/MC1588533"
+},
+{
+"day":"2026-12-12",
+"cid":"c-mc1235720",
+"type":"material",
+"name":"Windows Server 2016 will reach end of updates on January 12, 2027",
+"group":"community",
+"title":"MC1588463: 30-Day Reminder: Windows Server 2016 reaches the end of extended support on January 13, 2027",
+"source":"MC - Merill",
+"link":"https://mc.merill.net/message/MC1588463"
+},
+{
+"day":"2026-12-12",
+"cid":"c-mc1506290",
+"type":"material",
+"name":"Hardening changes for ReFS volumes on removable media",
+"group":"community",
+"title":"MC1588459: 30-day reminder: Hardening changes for ReFS volumes on removable media",
+"source":"MC - Merill",
+"link":"https://mc.merill.net/message/MC1588459"
+},
+{
+"day":"2026-12-12",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"community",
+"title":"Why CVE-2026-141111 Must Stay Separate From the Other NetScaler CVEs",
+"source":"NeonTiger12",
+"link":"https://dev.to/ioneyrezende/why-cve-2026-141111-must-stay-separate-from-the-other-netscaler-cves-13m1"
+},
+{
+"day":"2026-12-12",
+"cid":"c-mc1448328",
+"type":"material",
+"name":"Plan for Windows 10 Enterprise LTSC 2021 end of support",
+"group":"community",
+"title":"MC1588460: 30-Day Reminder: Windows 10 Enterprise LTSC 2021 will reach end of updates on January 13, 2027",
+"source":"MC - Merill",
+"link":"https://mc.merill.net/message/MC1588460"
 }
 ],
 "archive":{
@@ -31941,6 +32023,14 @@
 "date":"2026-12-11",
 "group":"community",
 "found":"2026-12-11"
+},
+"https://dev.to/ioneyrezende/why-cve-2026-141111-must-stay-separate-from-the-other-netscaler-cves-13m1":{
+"title":"Why CVE-2026-141111 Must Stay Separate From the Other NetScaler CVEs",
+"link":"https://dev.to/ioneyrezende/why-cve-2026-141111-must-stay-separate-from-the-other-netscaler-cves-13m1",
+"source":"NeonTiger12",
+"date":"2026-12-12",
+"group":"community",
+"found":"2026-12-12"
 }
 },
 "final":"2026-10-13",
