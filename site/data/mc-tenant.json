@@ -1,7 +1,7 @@
 {
- "read": "2026-12-11",
+ "read": "2026-12-12",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 687,
+ "count": 689,
  "note": null,
  "messages": [
   {
@@ -19312,6 +19312,63 @@
    "rm": []
   },
   {
+   "id": "MC1588801",
+   "title": "Microsoft Purview: Introducing a new role and role group to support long-running operations",
+   "services": [
+    "Microsoft Purview"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-12",
+   "end": "2027-02-19",
+   "modified": "2026-12-12",
+   "tags": [
+    "Admin impact",
+    "Feature update"
+   ],
+   "summary": "[What and why] We are introducing a new Microsoft Purview role, Data Classification Contributor , and role group, Data Classification Contributors , to support long-running operations such as recurring content scans and classification. The new role is intended exclusively for a Purview-managed agent created after a tenant's Global Administrator grants consent in Microsoft Purview. Administrators s…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "Worldwide: Rollout will begin in early January 2027 and is expected to complete by mid-January 2027."
+   ],
+   "bodyHash": "63634b333a6fc366",
+   "rm": [
+    "582702"
+   ]
+  },
+  {
+   "id": "MC1588807",
+   "title": "Microsoft SharePoint: Create sites with Copilot using Site Builder",
+   "services": [
+    "SharePoint Online"
+   ],
+   "category": "planForChange",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-12",
+   "end": "2027-02-05",
+   "modified": "2026-12-12",
+   "tags": [
+    "New feature",
+    "User impact"
+   ],
+   "summary": "[What and why] We are introducing Site Builder in Microsoft SharePoint, enabling users to create SharePoint sites with Copilot. Users can describe the site they want to create, review a proposed site plan, and confirm the plan before Copilot builds the site. [Rollout schedule] Public Preview: Rollout began in mid-October 2026 and is expected to complete by late December 2026. General Availability …",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "Public Preview: Rollout began in mid-October 2026 and is expected to complete by late December 2026.",
+    "General Availability (Worldwide): Rollout will begin in mid-December 2026 and is expected to complete by late December 2026."
+   ],
+   "bodyHash": "09df852727d752ab",
+   "rm": [
+    "576708"
+   ]
+  },
+  {
    "id": "MC676299",
    "title": "(Updated) Retirement of Exchange Web Services in Exchange Online",
    "services": [
@@ -19592,164 +19649,6 @@
   }
  ],
  "changes": [
-  {
-   "date": "2026-11-11",
-   "id": "MC1488841",
-   "type": "changed",
-   "title": "(Updated) Microsoft Outlook: Update to default blocked file types in OwaMailboxPolicy",
-   "fields": {
-    "title": [
-     "Microsoft Outlook: Update to default blocked file types in OwaMailboxPolicy",
-     "(Updated) Microsoft Outlook: Update to default blocked file types in OwaMailboxPolicy"
-    ],
-    "end": [
-     "2026-12-18",
-     "2027-01-25"
-    ],
-    "tags": [
-     [
-      "Admin impact",
-      "Feature update",
-      "User impact"
-     ],
-     [
-      "Admin impact",
-      "Feature update",
-      "Updated message",
-      "User impact"
-     ]
-    ],
-    "bodyHash": [
-     "40b655c09dc7e814",
-     "966752f52e21db7b"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-11",
-   "id": "MC1548054",
-   "type": "new",
-   "title": "Updates available for Microsoft 365 Apps for all channels",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-11",
-   "id": "MC1470885",
-   "type": "changed",
-   "title": "(Updated) M365 Copilot: Tell Copilot what you need directly from the Copilot button in Word, Excel, and PowerPoint",
-   "fields": {
-    "title": [
-     "M365 Copilot: Tell Copilot what you need directly from the Copilot button in Word, Excel, and PowerPoint",
-     "(Updated) M365 Copilot: Tell Copilot what you need directly from the Copilot button in Word, Excel, and PowerPoint"
-    ],
-    "tags": [
-     [
-      "New feature",
-      "User impact"
-     ],
-     [
-      "New feature",
-      "Updated message",
-      "User impact"
-     ]
-    ],
-    "bodyHash": [
-     "ab25af585a629a1a",
-     "b5ede0caee46d9e7"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-11",
-   "id": "MC1529467",
-   "type": "changed",
-   "title": "(Updated) Microsoft Windows: Updates to address compromised eMudhra certificate authority keys",
-   "fields": {
-    "title": [
-     "Microsoft Windows: Updates to address compromised eMudhra certificate authority keys",
-     "(Updated) Microsoft Windows: Updates to address compromised eMudhra certificate authority keys"
-    ],
-    "tags": [
-     [
-      "Admin impact",
-      "User impact"
-     ],
-     [
-      "Admin impact",
-      "Updated message",
-      "User impact"
-     ]
-    ],
-    "bodyHash": [
-     "b606a8c6bb2041ef",
-     "49e33c42b284ca8f"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-11",
-   "id": "MC1546430",
-   "type": "changed",
-   "title": "(Updated) 'Add explainer video' Skill in PPT Copilot",
-   "fields": {
-    "title": [
-     "'Add explainer video' Skill in PPT Copilot",
-     "(Updated) 'Add explainer video' Skill in PPT Copilot"
-    ],
-    "end": [
-     "2026-12-10",
-     "2027-02-01"
-    ],
-    "tags": [
-     [
-      "New feature"
-     ],
-     [
-      "New feature",
-      "Updated message"
-     ]
-    ],
-    "bodyHash": [
-     "983b8a1f9ba96086",
-     "325b603adee09259"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-11",
-   "id": "MC1549242",
-   "type": "new",
-   "title": "NTLM signing security improvements in Windows",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-11",
-   "id": "MC1183612",
-   "type": "removed",
-   "title": "Action Required to Enable Extended Security Update for local devices accessing Windows 365",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-11",
-   "id": "MC1184889",
-   "type": "removed",
-   "title": "The November 2025 Windows security update is now available",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-11",
-   "id": "MC1184890",
-   "type": "removed",
-   "title": "Take Action: Out-of-band update to address ESU enrollment issue on Windows 10, version 22H2 devices",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-11",
-   "id": "MC1184891",
-   "type": "removed",
-   "title": "Windows 11, version 23H2 (Home and Pro editions) has reached end of servicing",
-   "fields": {}
-  },
   {
    "date": "2026-11-12",
    "id": "MC1529501",
@@ -24512,6 +24411,20 @@
    "id": "MC1492955",
    "type": "removed",
    "title": "Microsoft Planner: Introducing Local Custom Fields",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-12",
+   "id": "MC1588801",
+   "type": "new",
+   "title": "Microsoft Purview: Introducing a new role and role group to support long-running operations",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-12",
+   "id": "MC1588807",
+   "type": "new",
+   "title": "Microsoft SharePoint: Create sites with Copilot using Site Builder",
    "fields": {}
   }
  ]
