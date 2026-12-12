@@ -42,6 +42,82 @@
   "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
  },
  {
+  "file": "articles/2026-12-12-detection-5-secret-blizzard-net-implant-persistence-via.kql",
+  "title": "Detection 5: Secret Blizzard - .NET Implant Persistence via Registry Run Key Modification",
+  "date": "2026-12-12",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents",
+   "DeviceRegistryEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Saturday, December 12, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-12-detection-engineering-brief-saturday-december-12-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-12-detection-engineering-brief-saturday-december-12-2026/"
+ },
+ {
+  "file": "articles/2026-12-12-detection-4-nemesiis-post-exploitation-lateral-movement-foll.kql",
+  "title": "Detection 4: NemesIIS - Post-Exploitation Lateral Movement Following IIS Worker Process Anomaly",
+  "date": "2026-12-12",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Saturday, December 12, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-12-detection-engineering-brief-saturday-december-12-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-12-detection-engineering-brief-saturday-december-12-2026/",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-12-detection-3-nemesiis-webshell-file-drop-under-iis.kql",
+  "title": "Detection 3: NemesIIS - Webshell File Drop Under IIS Web Root by Worker Process",
+  "date": "2026-12-12",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Saturday, December 12, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-12-detection-engineering-brief-saturday-december-12-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-12-detection-engineering-brief-saturday-december-12-2026/",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-12-detection-2-nemesiis-iis-worker-process-launching-user.kql",
+  "title": "Detection 2: NemesIIS - IIS Worker Process Launching User Enumeration Commands Post-Exploitation",
+  "date": "2026-12-12",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Saturday, December 12, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-12-detection-engineering-brief-saturday-december-12-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-12-detection-engineering-brief-saturday-december-12-2026/",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-12-detection-1-nemesiis-iis-worker-process-spawning-command.kql",
+  "title": "Detection 1: NemesIIS - IIS Worker Process Spawning Command Shell for Reconnaissance",
+  "date": "2026-12-12",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Saturday, December 12, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-12-detection-engineering-brief-saturday-december-12-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-12-detection-engineering-brief-saturday-december-12-2026/",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
   "file": "2026-12-12-who-still-changes-microsoft-sentinel-analytics-rules-automat.kql",
   "title": "Who still changes Microsoft Sentinel analytics rules, automation rules and playbooks through Azure Resource Manager, before Sentinel pages redirect to the Defen",
   "date": "2026-12-12",

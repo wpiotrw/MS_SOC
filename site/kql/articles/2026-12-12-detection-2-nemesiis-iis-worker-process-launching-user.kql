@@ -1,0 +1,37 @@
+// title: Detection 2: NemesIIS - IIS Worker Process Launching User Enumeration Commands Post-Exploitation
+// date: 2026-12-12
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: From the article: Detection Engineering Brief - Saturday, December 12, 2026
+// source: https://devsecopsdadattack.com/2026-12-12-detection-engineering-brief-saturday-december-12-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+DeviceProcessEvents
+| where Timestamp > ago(24h)
+| where InitiatingProcessFileName =~ "w3wp.exe"
+| where InitiatingProcessFolderPath has_any (
+    "\\Windows\\System32\\inetsrv",
+    "\\inetpub"
+  )
+| where FileName in~ (
+    "whoami.exe",
+    "net.exe",
+    "net1.exe",
+    "nltest.exe",
+    "ipconfig.exe",
+    "systeminfo.exe",
+    "quser.exe",
+    "wmic.exe"
+  )
+| project
+    Timestamp,
+    DeviceName,
+    AccountName,
+    InitiatingProcessFileName,
+    InitiatingProcessFolderPath,
+    InitiatingProcessCommandLine,
+    FileName,
+    FolderPath,
+    ProcessCommandLine,
+    SHA256

@@ -1,0 +1,31 @@
+// title: Detection 3: NemesIIS - Webshell File Drop Under IIS Web Root by Worker Process
+// date: 2026-12-12
+// product: Defender for Endpoint
+// tables: DeviceFileEvents
+// purpose: From the article: Detection Engineering Brief - Saturday, December 12, 2026
+// source: https://devsecopsdadattack.com/2026-12-12-detection-engineering-brief-saturday-december-12-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+DeviceFileEvents
+| where Timestamp > ago(7d)
+| where InitiatingProcessFileName =~ "w3wp.exe"
+| where InitiatingProcessFolderPath has_any (
+    "\\Windows\\System32\\inetsrv",
+    "\\inetpub"
+  )
+| where ActionType in ("FileCreated", "FileModified")
+| where FileName endswith ".aspx"
+    or FileName endswith ".ashx"
+    or FileName endswith ".asmx"
+| where FolderPath has_any ("inetpub", "wwwroot")
+| project
+    Timestamp,
+    DeviceName,
+    InitiatingProcessFileName,
+    InitiatingProcessFolderPath,
+    InitiatingProcessAccountName,
+    FileName,
+    FolderPath,
+    ActionType,
+    SHA256
