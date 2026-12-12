@@ -35,6 +35,12 @@
 "ocr": "\nCreate policy\n\nCreate rule\n\u00a9 Template or custom policy\nA Conditions\nFS Define the conditions that must be met for this policy to be applied. Include specific content, senders, and recipients that you went the rule to detect.\n\nFor more complex rules, create groups to exclude or include items. Learn how the condition builder works\n\n@\u00ae Buick summary\n\n\u00a9 Admin units\n/ Content contains a\n\nGroup name * Group operator\n\na\nEnal abe ] [emvettnee ~]\n\u00a9 Policy settings\n\nSensitivity labels\n\n\u00a9 Advanced DLP rules\n\nCopilot_You.Cant.Touch,This! i\n\nO Policy mode Add Y\n\nEvaluate predicate for (available for Exchange workload only)\nO Finish\n\n76 Create group\n\n+ Add condition Y \u00abAdd group\n\nA Actions\n\nUse actions to protect content when the conditions are met.\n\n/\\ Prevent Copilot from processing content (preview)\n\nContent that matches your conditions won\u2019 be usa by Copilot to generate redonses. This action is supportad for specific contant that\u2019s processed across various Copilot\nexperiences. Lgam more about this action\n\n[a Prevent Coplt from processing content\n",
 "text": "MC1088731: Microsoft Purview Data Loss Prevention will soon prevent Microsoft 365 Copilot from processing emails with sensitivity labels, effective for emails sent on or after January 1, 2025. The public preview starts in June 2025, with general availability in August 2025. https://t.co/7ksrHEp2Ao"
 },
+"1937543664991109327": {
+"author": "Steven Lim",
+"date": "2025-06-24",
+"ocr": "\nAdvanced hunting\n\n\u2018 New query* +\n\n\u00bb. > Run query Set in query Vv Save Y |& Share link\n\n\u201c\\ Query\n\na // FileFix - Social Engineering Attack Detection\n\nlet MonitoredCommands = dynamic([\"\u201cpowershell\", \u201cpwsh\", \u201cregsvr32\",\u201cbitsadmin\", \u201ccertutil\"]);\nlet BrowserList = dynamic([\"\u201cchrome\", \u201cmsedge\", \"firefox\", \u201cbrave\"]);\n\nDeviceProcessEvents\n\n| where Timestamp > ago(1h)\n\n| where FileName has_any(MonitoredCommands) and InitiatingProcessFileName has_any(BrowserList)\n\nAu BWHN\n",
+"text": "\ud83d\udea8 FileFix \u2014 a stealthy alternative to ClickFix.\n\nInstead of abusing the Run dialog, FileFix leverages the File Explorer address bar via a file upload prompt to execute OS commands. Just clever social engineering.\nhttps://t.co/8cqVqOlQBT\n\nKQL Detection:\nhttps://t.co/iPZcqoIVit https://t.co/r1mOzzdKfg"
+},
 "1946791814222242107": {
 "author": "Steven Lim",
 "date": "2025-07-20",
