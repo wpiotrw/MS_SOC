@@ -1,5 +1,41 @@
 [
  {
+  "file": "2026-12-12-who-still-changes-microsoft-sentinel-analytics-rules-automat.kql",
+  "title": "Who still changes Microsoft Sentinel analytics rules, automation rules and playbooks through Azure Resource Manager, before Sentinel pages redirect to the Defen",
+  "date": "2026-12-12",
+  "product": "Sentinel",
+  "tables": [
+   "AzureActivity"
+  ],
+  "purpose": "Succeeded Microsoft.SecurityInsights write and delete operations over 30 days, by caller and operation: the people and service principals whose runbooks and tooling must work in the Defender portal. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azureactivity",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-12-users-who-satisfy-mfa-with-windows-hello-for.kql",
+  "title": "Users who satisfy MFA with Windows Hello for Business or macOS Platform SSO, and whether they ever used a portable method, before the two become standalone MFA ",
+  "date": "2026-12-12",
+  "product": "Entra",
+  "tables": [
+   "SigninLogs"
+  ],
+  "purpose": "30 days of successful interactive sign-ins with MFA required, expanded over AuthenticationDetails; per user, the device-bound methods seen and whether any other method succeeded. Method names are matched by substring because Microsoft prints them as display text. Not run against a tenant in this pas",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-12-security-info-registrations-that-add-a-passkey-or.kql",
+  "title": "Security info registrations that add a passkey or Authenticator passwordless sign-in, by user and day, to watch passkeys become the first MFA method New today",
+  "date": "2026-12-12",
+  "product": "Entra",
+  "tables": [
+   "AuditLogs"
+  ],
+  "purpose": "AuditLogs in the Authentication Methods category over 14 days, filtered to registrations whose result text names a passkey, FIDO2 or passwordless sign-in, with the initiating IP. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
+  "kind": "brief"
+ },
+ {
   "file": "incidents/2026-12-11-vpn-style-password-spray-then-success-many-failed.kql",
   "title": "VPN-style password spray then success: many failed accounts from one IP, interactive and non-interactive (Microsoft Sentinel)",
   "date": "2026-12-11",
@@ -257,6 +293,42 @@
   ]
  },
  {
+  "file": "2026-12-11-intune-role-definitions-created-or-changed-to-catch.kql",
+  "title": "Intune role definitions created or changed, to catch the Remote Help unattended remote sign-in permission being granted",
+  "date": "2026-12-11",
+  "product": "Intune",
+  "tables": [
+   "IntuneAuditLogs"
+  ],
+  "purpose": "IntuneAuditLogs operations on role definitions and role assignments in the last 30 days, flagged when the record mentions Remote Help or unattended control. Needs the Intune diagnostic setting sending audit logs to Log Analytics. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/intuneauditlogs",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-11-iis-worker-processes-on-non-exchange-servers-spawning.kql",
+  "title": "IIS worker processes on non-Exchange servers spawning shells or scripting hosts since the IIS out-of-band update of 10 December",
+  "date": "2026-12-11",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "Child processes of w3wp.exe that are shells, scripting hosts or common LOLBins, on hosts whose worker process is not Exchange, since 1 December. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-11-devices-defender-vulnerability-management-still-lists-as-exp.kql",
+  "title": "Devices Defender Vulnerability Management still lists as exposed to the exploited IIS flaw CVE-2026-105519, by device and OS",
+  "date": "2026-12-11",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceTvmSoftwareVulnerabilities"
+  ],
+  "purpose": "Current exposure records for the CVE, one row per device with OS and the recommended KB. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwarevulnerabilities-table",
+  "kind": "brief"
+ },
+ {
   "file": "incidents/2026-12-10-windows-script-host-running-javascript-from-downloads-or.kql",
   "title": "Windows Script Host running JavaScript from Downloads or an opened archive (Defender XDR)",
   "date": "2026-12-10",
@@ -478,7 +550,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwareinventory-table",
   "kind": "brief",
   "reused": [
-   "2026-12-11"
+   "2026-12-11",
+   "2026-12-12"
   ]
  },
  {
@@ -493,7 +566,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmbrowserextensions-table",
   "kind": "brief",
   "reused": [
-   "2026-12-11"
+   "2026-12-11",
+   "2026-12-12"
   ]
  },
  {
@@ -508,7 +582,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table",
   "kind": "brief",
   "reused": [
-   "2026-12-11"
+   "2026-12-11",
+   "2026-12-12"
   ]
  },
  {
@@ -630,7 +705,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-10",
-   "2026-12-11"
+   "2026-12-11",
+   "2026-12-12"
   ]
  },
  {
@@ -646,7 +722,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-10",
-   "2026-12-11"
+   "2026-12-11",
+   "2026-12-12"
   ]
  },
  {
@@ -662,7 +739,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-10",
-   "2026-12-11"
+   "2026-12-11",
+   "2026-12-12"
   ]
  },
  {
@@ -811,7 +889,8 @@
   "reused": [
    "2026-12-09",
    "2026-12-10",
-   "2026-12-11"
+   "2026-12-11",
+   "2026-12-12"
   ]
  },
  {
@@ -828,7 +907,8 @@
   "reused": [
    "2026-12-09",
    "2026-12-10",
-   "2026-12-11"
+   "2026-12-11",
+   "2026-12-12"
   ]
  },
  {
@@ -845,7 +925,8 @@
   "reused": [
    "2026-12-09",
    "2026-12-10",
-   "2026-12-11"
+   "2026-12-11",
+   "2026-12-12"
   ]
  },
  {

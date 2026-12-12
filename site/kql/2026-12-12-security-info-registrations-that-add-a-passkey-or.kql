@@ -1,0 +1,18 @@
+// title: Security info registrations that add a passkey or Authenticator passwordless sign-in, by user and day, to watch passkeys become the first MFA method New today
+// date: 2026-12-12
+// product: Entra
+// tables: AuditLogs
+// purpose: AuditLogs in the Authentication Methods category over 14 days, filtered to registrations whose result text names a passkey, FIDO2 or passwordless sign-in, with the initiating IP. Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 12 Dec 2026 - passkey / passwordless registrations (MC1450133)
+// Table and columns: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs
+// Not run against a tenant in this pass.
+AuditLogs
+| where TimeGenerated > ago(14d)
+| where Category == "UserManagement" or LoggedByService == "Authentication Methods"
+| where OperationName has "security info" or OperationName has "passkey" or OperationName has "FIDO"
+| extend Target = tostring(TargetResources[0].userPrincipalName), Ip = tostring(InitiatedBy.user.ipAddress)
+| where ResultReason has_any ("passkey", "FIDO", "passwordless") or OperationName has_any ("passkey", "FIDO")
+| summarize Registrations = count(), Ops = make_set(OperationName, 10), Ips = make_set(Ip, 10) by Target, Day = bin(TimeGenerated, 1d)
+| order by Day desc, Registrations desc

@@ -1,0 +1,18 @@
+// title: Intune role definitions created or changed, to catch the Remote Help unattended remote sign-in permission being granted
+// date: 2026-12-11
+// product: Intune
+// tables: IntuneAuditLogs
+// purpose: IntuneAuditLogs operations on role definitions and role assignments in the last 30 days, flagged when the record mentions Remote Help or unattended control. Needs the Intune diagnostic setting sending audit logs to Log Analytics. Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/intuneauditlogs
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 11 Dec 2026 - Intune role changes that may grant Remote Help unattended remote sign-in
+// Intune blog, 10 Dec 2026: permission 'Remote Help app > Windows unattended control remote sign-in', custom roles only.
+// Table and columns: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/intuneauditlogs
+// Property names inside Properties are not stated by Microsoft for this permission (inferred filter).
+// Not run against a tenant in this pass.
+IntuneAuditLogs
+| where TimeGenerated > ago(30d)
+| where OperationName has_any ("RoleDefinition", "RoleAssignment")
+| extend RemoteHelp = Properties has_any ("RemoteHelp", "Remote Help", "Unattended")
+| project TimeGenerated, OperationName, Identity, ResultType, RemoteHelp, Properties
+| order by RemoteHelp desc, TimeGenerated desc

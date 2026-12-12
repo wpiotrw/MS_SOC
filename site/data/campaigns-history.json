@@ -1,9 +1,9 @@
 {
-"updated":"2026-12-11",
+"updated":"2026-12-12",
 "campaigns":{
 "c-mc1588533":{
 "firstSeen":"2026-12-11",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Frequently asked questions",
 "status":"No date",
 "members":[
@@ -58,7 +58,7 @@
 },
 "c-mc1235720":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Windows Server 2016 will reach end of updates on January 12, 2027",
 "status":"Active",
 "members":[
@@ -244,7 +244,7 @@
 },
 "c-mc1506290":{
 "firstSeen":"2026-10-13",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Hardening changes for ReFS volumes on removable media",
 "status":"Active",
 "members":[
@@ -380,7 +380,7 @@
 },
 "c-mc1584662":{
 "firstSeen":"2026-12-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Updates to reading and exporting Researcher reports",
 "status":"Active",
 "members":[
@@ -441,7 +441,7 @@
 },
 "c-mc1584388":{
 "firstSeen":"2026-12-08",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Windows Server 2025 hotpatch update: Action required if you manually enabled the optional SMI-S feature, off by default",
 "status":"Active",
 "members":[
@@ -516,7 +516,7 @@
 },
 "c-mc1578588":{
 "firstSeen":"2026-12-04",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"SaaS Security Posture recommendations enabled by default for supported app connectors",
 "status":"Active",
 "members":[
@@ -600,7 +600,7 @@
 },
 "c-mc1577060":{
 "firstSeen":"2026-12-02",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Client Broker retirement and optional removal",
 "status":"Active",
 "members":[
@@ -667,7 +667,7 @@
 },
 "c-mc1575964":{
 "firstSeen":"2026-12-02",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Welcome email option will be removed from Copilot license assignment",
 "status":"Active",
 "members":[
@@ -736,7 +736,7 @@
 },
 "c-mc1575960":{
 "firstSeen":"2026-12-02",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"We’re retiring the legacy Connector Analytics experience in the Search",
 "status":"Active",
 "members":[
@@ -810,7 +810,7 @@
 },
 "c-mc1481315":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"DSPM-Copilot Readiness and Data Explorer",
 "status":"Active",
 "members":[
@@ -1137,7 +1137,7 @@
 },
 "c-mc1567258":{
 "firstSeen":"2026-11-25",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Update to the latest app version to maintain file access",
 "status":"Active",
 "members":[
@@ -1214,7 +1214,7 @@
 },
 "c-mc676299":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Exchange Web Services (EWS) retirement update",
 "status":"Active",
 "members":[
@@ -2068,7 +2068,7 @@
 },
 "c-mc1448373":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Teams device management transition from Teams admin center to Teams Rooms Pro management portal",
 "status":"No date",
 "members":[
@@ -2256,7 +2256,7 @@
 },
 "c-mc1556088":{
 "firstSeen":"2026-11-17",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"End of support for iOS 17 and iPadOS 17",
 "status":"Active",
 "members":[
@@ -2360,7 +2360,7 @@
 },
 "c-mc1547994":{
 "firstSeen":"2026-11-11",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Update your iOS/iPadOS and macOS Company Portal minimum version to v5.2608.0",
 "status":"No date",
 "members":[
@@ -2445,6 +2445,14 @@
 "date":"2026-11-23",
 "group":"microsoft",
 "found":"2026-12-01"
+},
+"https://call4cloud.nl/company-portal-store-error-0x87d30017-and-rollback/":{
+"title":"Company Portal Store Error 0x87D30017 and Rollback",
+"link":"https://call4cloud.nl/company-portal-store-error-0x87d30017-and-rollback/",
+"source":"Call4Cloud - M365",
+"date":"2026-12-11",
+"group":"community",
+"found":"2026-12-12"
 }
 },
 "final":null,
@@ -2456,7 +2464,7 @@
 },
 "c-mc1552387":{
 "firstSeen":"2026-11-14",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Microsoft Defender for Identity classic alerts (Remote code execution attempt and pass-the-hash)",
 "status":"Recently closed",
 "members":[
@@ -2571,7 +2579,7 @@
 },
 "c-mc1540345":{
 "firstSeen":"2026-11-05",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Update permissions for Exchange Online Admin API",
 "status":"Recently closed",
 "members":[
@@ -2651,7 +2659,7 @@
 },
 "c-mc1488834":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"MemberOf rule operator retires",
 "status":"Active",
 "members":[
@@ -2816,7 +2824,7 @@
 },
 "c-mc1528013":{
 "firstSeen":"2026-10-28",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"SharePoint Server access through the mobile apps will be retired",
 "status":"Recently closed",
 "members":[
@@ -2877,7 +2885,7 @@
 },
 "c-mc1528009":{
 "firstSeen":"2026-10-28",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Retirement of selected Search Analytics capabilities",
 "status":"Active",
 "members":[
@@ -2951,7 +2959,7 @@
 },
 "c-mc1528007":{
 "firstSeen":"2026-10-28",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Join button will require HTTPS meeting links",
 "status":"Active",
 "members":[
@@ -3070,7 +3078,7 @@
 },
 "c-mc1519861":{
 "firstSeen":"2026-10-21",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Copilot Prioritize feature will be retired",
 "status":"Active",
 "members":[
@@ -3195,7 +3203,7 @@
 },
 "c-mc1515929":{
 "firstSeen":"2026-10-20",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"GitHub app consolidation and legacy GitHub app deprecation",
 "status":"Recently closed",
 "members":[
@@ -3275,7 +3283,7 @@
 },
 "c-mc1511071":{
 "firstSeen":"2026-10-16",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Review property changes for Exchange Online scenarios",
 "status":"Active",
 "members":[
@@ -3355,7 +3363,7 @@
 },
 "c-mc1509780":{
 "firstSeen":"2026-10-16",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Intune ending support for Windows MDM-only enrollment CNAME auto-discovery",
 "status":"Active",
 "members":[
@@ -3434,7 +3442,7 @@
 },
 "c-item-mc1476122":{
 "firstSeen":"2026-10-12",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Microsoft‑managed CA policy will be enforced soon — Require risk remediation for high‑risk users",
 "status":"No date",
 "members":[
@@ -3531,7 +3539,7 @@
 },
 "c-mc1506733":{
 "firstSeen":"2026-10-13",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Review who can create agents in Microsoft Entra",
 "status":"Recently closed",
 "members":[
@@ -3602,7 +3610,7 @@
 },
 "c-mc1506728":{
 "firstSeen":"2026-10-13",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Changes to AgentIdentity.CreateAsManager permission for agent identities",
 "status":"Recently closed",
 "members":[
@@ -3704,7 +3712,7 @@
 },
 "c-item-win11-26h2-security-baseline-v2-2026-10-08":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Manage Administrator protection within Windows 11 security baseline",
 "status":"Released",
 "members":[
@@ -3778,7 +3786,7 @@
 },
 "c-mc1505599":{
 "firstSeen":"2026-10-13",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"AuditLogQuery API generally available and Search-UnifiedAuditLog retiring",
 "status":"Active",
 "members":[
@@ -3853,7 +3861,7 @@
 },
 "c-mc1492958":{
 "firstSeen":"2026-10-10",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"New tenant controls for retirement of non-standard file API tokens",
 "status":"Active",
 "members":[
@@ -3934,7 +3942,7 @@
 },
 "c-mc1492954":{
 "firstSeen":"2026-10-10",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Themes by Copilot retirement",
 "status":"No date",
 "members":[
@@ -3990,7 +3998,7 @@
 },
 "c-mc1490899":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Targeted Release retirement",
 "status":"Active",
 "members":[
@@ -4046,7 +4054,7 @@
 },
 "c-mc1481317":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Microsoft Purview | Insider Risk Management: Retirement of Data Risk Graph",
 "status":"Recently closed",
 "members":[
@@ -4169,7 +4177,7 @@
 },
 "c-mc1479516":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Link preview retirement",
 "status":"No date",
 "members":[
@@ -4269,7 +4277,7 @@
 },
 "c-mc1478463":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Teams user reporting enabled by default",
 "status":"No date",
 "members":[
@@ -4324,7 +4332,7 @@
 },
 "c-mc1474124":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"A SpaceXAI subprocessor setting appears in the admin center, off by default, unlocking Grok models in Office apps",
 "status":"No date",
 "members":[
@@ -4396,7 +4404,7 @@
 },
 "c-mc1278920":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Office 2021 desktop apps and LTSC 2021 reach end of support",
 "status":"No date",
 "members":[
@@ -4463,7 +4471,7 @@
 },
 "c-mc1278920-2":{
 "firstSeen":"2026-10-21",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Support for Office LTSC 2021, and additional apps will end on October 13, 2026",
 "status":"Active",
 "members":[
@@ -4531,7 +4539,7 @@
 },
 "c-windows-11-24h2-end-of-servicing":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Windows 11, version 24H2 and Windows 10 LTSB 2016 reaching end of updates on October 13, 2026",
 "status":"Active",
 "members":[
@@ -4696,7 +4704,7 @@
 },
 "c-mc1452374":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Retirement of the Other features page in Exchange admin center",
 "status":"Active",
 "members":[
@@ -4752,7 +4760,7 @@
 },
 "c-mc1448328":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Plan for Windows 10 Enterprise LTSC 2021 end of support",
 "status":"Active",
 "members":[
@@ -4832,7 +4840,7 @@
 },
 "c-mc1429010":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Instances policy location in Microsoft Purview Data Loss Prevention",
 "status":"Active",
 "members":[
@@ -4997,7 +5005,7 @@
 },
 "c-mc1248389":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Retirement of -Credential parameter when connecting to Exchange Online PowerShell",
 "status":"Active",
 "members":[
@@ -5057,7 +5065,7 @@
 },
 "c-mc1422061":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Conditional Access custom controls become read-only",
 "status":"Active",
 "members":[
@@ -5113,7 +5121,7 @@
 },
 "c-mc1293480":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Retirement of legacy TLS versions for POP and IMAP connections",
 "status":"Active",
 "members":[
@@ -5254,14 +5262,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-08",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-09",
 "text":"August 1, 2026."
 },
@@ -5375,6 +5375,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-11",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-12",
 "text":"August 1, 2026."
 }
 ],
@@ -5540,7 +5548,7 @@
 },
 "c-mc1235720-2":{
 "firstSeen":"2026-12-11",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Plan for Windows Server 2016 and Windows 10 2016 LTSB end of support",
 "status":"Active",
 "members":[
@@ -5586,7 +5594,7 @@
 },
 "c-mc1230889":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Outlook for Windows report retirement in the Exchange admin center",
 "status":"Active",
 "members":[
@@ -5729,7 +5737,7 @@
 },
 "c-mc1220762":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"MDE and XDR Advanced Hunting APIs retiring; migrate to Microsoft Graph Security API",
 "status":"Active",
 "members":[
@@ -5841,6 +5849,30 @@
 "date":"2026-11-16T00:00:00.0000000Z",
 "group":"microsoft",
 "found":"2026-11-22"
+},
+"https://learn.microsoft.com/en-us/defender-office-365/defender-for-office-365-whats-new":{
+"title":"Continue your investigation in Advanced Hunting",
+"link":"https://learn.microsoft.com/en-us/defender-office-365/defender-for-office-365-whats-new",
+"source":"Microsoft Learn · What's new · Defender for Office 365",
+"date":"2026-10-28T00:00:00.0000000Z",
+"group":"microsoft",
+"found":"2026-12-12"
+},
+"https://learn.microsoft.com/en-us/graph/whats-new-overview":{
+"title":"Security | Advanced hunting",
+"link":"https://learn.microsoft.com/en-us/graph/whats-new-overview",
+"source":"Microsoft Learn · What's new · Microsoft Graph Security",
+"date":"2026-12-01",
+"group":"microsoft",
+"found":"2026-12-12"
+},
+"https://mc.merill.net/message/MC1484009":{
+"title":"MC1484009: Microsoft Defender for Office 365: New email submissions data in Advanced Hunting",
+"link":"https://mc.merill.net/message/MC1484009",
+"source":"MC - Merill",
+"date":"2026-12-09",
+"group":"community",
+"found":"2026-12-12"
 }
 },
 "final":"2027-02-01",
@@ -5852,7 +5884,7 @@
 },
 "c-mc1188230":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Retirement of duplicative properties in passkey (FIDO2) authentication methods policy",
 "status":"Active",
 "members":[
@@ -5967,7 +5999,7 @@
 },
 "c-mc1182696":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Application Guard for Office is being removed",
 "status":"Active",
 "members":[
@@ -6073,22 +6105,6 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-10",
-"text":"early February 2026."
-},
-{
-"src":"MC1182696",
-"key":"#0",
-"was":"Jul 2027",
-"now":"Feb 2027",
-"seen":"2026-12-10",
-"text":"February 2027."
-},
-{
-"src":"MC1182696",
-"key":"early#0",
-"was":"early Dec 2026",
-"now":"early Feb 2026",
 "seen":"2026-12-11",
 "text":"early February 2026."
 },
@@ -6178,6 +6194,22 @@
 "was":"Jul 2027",
 "now":"Feb 2027",
 "seen":"2026-12-11",
+"text":"February 2027."
+},
+{
+"src":"MC1182696",
+"key":"early#0",
+"was":"early Dec 2026",
+"now":"early Feb 2026",
+"seen":"2026-12-12",
+"text":"early February 2026."
+},
+{
+"src":"MC1182696",
+"key":"#0",
+"was":"Jul 2027",
+"now":"Feb 2027",
+"seen":"2026-12-12",
 "text":"February 2027."
 }
 ],
@@ -6202,7 +6234,7 @@
 },
 "c-mc985483":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"New default passcode in the Create Meeting API",
 "status":"Active",
 "members":[
@@ -6258,7 +6290,7 @@
 },
 "c-mc1430531":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Meeting Insight is retiring",
 "status":"No date",
 "members":[
@@ -6304,7 +6336,7 @@
 },
 "c-mc1409303":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Microsoft Edge enforces screen capture restrictions for sensitivity-labeled PDFs in OneDrive and SharePoint",
 "status":"No date",
 "members":[
@@ -6366,7 +6398,7 @@
 },
 "c-mc1303719":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Upcoming changes to federatedTokenValidationPolicy default settings",
 "status":"No date",
 "members":[
@@ -6421,7 +6453,7 @@
 },
 "c-mc1223829":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Upcoming Conditional Access change: Improved enforcement for policies with resource exclusions",
 "status":"No date",
 "members":[
@@ -6501,7 +6533,7 @@
 },
 "c-mc1215070":{
 "firstSeen":"2026-12-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Microsoft 365 admin center multifactor authentication enforcement",
 "status":"No date",
 "members":[
@@ -6537,7 +6569,7 @@
 },
 "c-mc1172447":{
 "firstSeen":"2026-10-14",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Windows 10 has reached end of support",
 "status":"No date",
 "members":[
@@ -6579,9 +6611,142 @@
 "MC1172447"
 ]
 },
+"c-item-mc1588800":{
+"firstSeen":"2026-12-12",
+"lastSeen":"2026-12-12",
+"name":"Update to the latest Intune App SDK for iOS and Intune App Wrapper for iOS",
+"status":"Active",
+"members":[
+"MC1588800",
+"item:MC1588800"
+],
+"log":[
+{
+"date":"2026-12-12",
+"id":"MC1588800",
+"what":"Entered the brief (Deadlines)",
+"before":"",
+"after":"iOS apps under Intune app protection must use Intune App SDK or App Wrapping Tool 21.8.0+ (Xcode 26) or 22.1.0+ (Xcode 27) by 1 March 2027 or may be blocked from launching",
+"title":"iOS apps under Intune app protection must use Intune App SDK or App Wrapping Tool 21.8.0+ (Xcode 26) or 22.1.0+ (Xcode 27) by 1 March 2027 or may be blocked from launching",
+"link":"https://deltapulse.app/item/MC1588800"
+}
+],
+"milestones":{
+"MC1588800|posted":{
+"date":"2026-12-12",
+"label":"12 Dec 2026",
+"text":"Posted: Take Action: Update to the latest Intune App SDK for iOS and Intune App Wrapper for iOS"
+},
+"MC1588800|apps below the minimum intune app sdk or app wrapping tool v#1":{
+"date":"2027-02-01",
+"label":"1 Feb 2027",
+"text":"Warnings from 1 February 2027"
+},
+"MC1588800|apps below the minimum intune app sdk or app wrapping tool v#0":{
+"date":"2027-03-01",
+"label":"1 Mar 2027",
+"text":"1 March 2027: apps below the minimum Intune App SDK or App Wrapping Tool version may be blocked from launching"
+}
+},
+"moves":[],
+"materials":{
+"https://msmessagecenter.com/MC1588800":{
+"title":"Take Action: Update to the latest Intune App SDK for iOS and Intune App Wrapper for iOS",
+"link":"https://msmessagecenter.com/MC1588800",
+"source":"Message Center",
+"id":"MC1588800",
+"date":"2026-12-12",
+"updated":"2026-12-12",
+"group":"microsoft",
+"found":"2026-12-12"
+},
+"https://deltapulse.app/item/MC1588800":{
+"title":"Take Action: Update to the latest Intune App SDK for iOS and Intune App Wrapper for iOS",
+"link":"https://deltapulse.app/item/MC1588800",
+"source":"Main list source",
+"id":"MC1588800",
+"date":"2026-12-12",
+"group":"microsoft",
+"found":"2026-12-12"
+}
+},
+"final":"2027-03-01",
+"type":"Enforcement",
+"tech":"Intune",
+"posts":[
+"MC1588800"
+]
+},
+"c-item-sentinel-azure-portal-retirement-2027":{
+"firstSeen":"2026-10-09",
+"lastSeen":"2026-12-12",
+"name":"Welcome to Microsoft Sentinel in the Defender portal",
+"status":"Active",
+"members":[
+"item:sentinel-azure-portal-retirement-2027",
+"MC1588806",
+"item:MC1588806"
+],
+"log":[
+{
+"date":"2026-12-12",
+"id":"MC1588806",
+"what":"Entered the brief (Deadlines)",
+"before":"",
+"after":"Sentinel pages in the Azure portal now redirect to the Defender portal by default (rollout early December 2026 to late March 2027); Azure portal support ends 31 March 2027",
+"title":"Sentinel pages in the Azure portal now redirect to the Defender portal by default (rollout early December 2026 to late March 2027); Azure portal support ends 31 March 2027",
+"link":"https://deltapulse.app/item/MC1588806"
+}
+],
+"milestones":{
+"MC1588806|posted":{
+"date":"2026-12-12",
+"label":"12 Dec 2026",
+"text":"Posted: Welcome to Microsoft Sentinel in the Defender portal"
+},
+"MC1588806|microsoft sentinel support in the azure portal ends with aut#1":{
+"date":"2026-12-15",
+"label":"Dec 2026",
+"text":"Microsoft Sentinel support in the Azure portal ends March 31, 2027, with automatic redirection to the Microsoft Defender portal starting December 2026."
+},
+"MC1588806|microsoft sentinel support in the azure portal ends with aut#0":{
+"date":"2027-03-31",
+"label":"31 Mar 2027",
+"text":"Microsoft Sentinel support in the Azure portal ends March 31, 2027, with automatic redirection to the Microsoft Defender portal starting December 2026."
+}
+},
+"moves":[],
+"materials":{
+"https://learn.microsoft.com/en-us/azure/sentinel/sentinel-solutions-catalog":{
+"title":"Microsoft Sentinel in the Azure portal retires",
+"link":"https://learn.microsoft.com/en-us/azure/sentinel/sentinel-solutions-catalog",
+"source":"Main list source",
+"id":"sentinel-azure-portal-retirement-2027",
+"date":"2026-01-01",
+"group":"microsoft",
+"found":"2026-10-09"
+},
+"https://deltapulse.app/item/MC1588806":{
+"title":"Welcome to Microsoft Sentinel in the Defender portal",
+"link":"https://deltapulse.app/item/MC1588806",
+"source":"Message Center",
+"id":"MC1588806",
+"date":"2026-12-12",
+"updated":"2026-12-12",
+"group":"microsoft",
+"found":"2026-12-12"
+}
+},
+"final":"2027-03-31",
+"type":"Retirement",
+"tech":"Defender",
+"posts":[
+"MC1588806"
+]
+},
 "c-item-defender-cross-tenant-delegated-admin-ga-2026-10-20":{
 "firstSeen":"2026-10-21",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Cross-tenant delegated administration in Defender is generally available, extends to Sentinel and runs on…",
 "status":"No date",
 "members":[
@@ -6618,7 +6783,7 @@
 },
 "c-item-azure-arc-akv-secrets-provider-extension-retirement-202":{
 "firstSeen":"2026-10-11",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Azure Key Vault Secrets Provider extension for Arc-enabled Kubernetes retires on 9 October 2027; the Secret…",
 "status":"Active",
 "members":[
@@ -6733,7 +6898,7 @@
 },
 "c-item-mda-file-policies-retirement":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Defender for Cloud Apps file policies retire",
 "status":"Active",
 "members":[
@@ -6777,7 +6942,7 @@
 },
 "c-item-sentinel-automatic-onboarding-managed-customers":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Microsoft starts onboarding Sentinel tenants to the Defender portal automatically and picks the primary…",
 "status":"Active",
 "members":[
@@ -6808,42 +6973,9 @@
 "tech":"Defender",
 "posts":[]
 },
-"c-item-sentinel-azure-portal-retirement-2027":{
-"firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
-"name":"Microsoft Sentinel in the Azure portal retires",
-"status":"Active",
-"members":[
-"item:sentinel-azure-portal-retirement-2027"
-],
-"log":[],
-"milestones":{
-"sentinel-azure-portal-retirement-2027|deadline":{
-"date":"2027-03-31",
-"label":"31 Mar 2027",
-"text":"Microsoft Sentinel in the Azure portal retires"
-}
-},
-"moves":[],
-"materials":{
-"https://learn.microsoft.com/en-us/azure/sentinel/sentinel-solutions-catalog":{
-"title":"Microsoft Sentinel in the Azure portal retires",
-"link":"https://learn.microsoft.com/en-us/azure/sentinel/sentinel-solutions-catalog",
-"source":"Main list source",
-"id":"sentinel-azure-portal-retirement-2027",
-"date":"2026-01-01",
-"group":"microsoft",
-"found":"2026-10-09"
-}
-},
-"final":"2027-03-31",
-"type":"Retirement",
-"tech":"Defender",
-"posts":[]
-},
 "c-item-azure-linux-osguard-aks-retirement":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Azure Linux with OS Guard support in AKS ends",
 "status":"Recently closed",
 "members":[
@@ -6876,7 +7008,7 @@
 },
 "c-item-mc1474111":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Retirement of Microsoft 365 Companion apps",
 "status":"Active",
 "members":[
@@ -6932,7 +7064,7 @@
 },
 "c-item-mc1387814":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"RTMP-In port and domain changes required",
 "status":"Active",
 "members":[
@@ -7011,7 +7143,7 @@
 },
 "c-item-windows-server-2016-eos":{
 "firstSeen":"2026-12-11",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Windows Server 2016 end of support",
 "status":"Active",
 "members":[
@@ -7044,7 +7176,7 @@
 },
 "c-item-mdi-auto-sensor-v3-windows-auditing-default":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Microsoft Defender for Identity auto-activation and auto-auditing automatic enablement",
 "status":"No date",
 "members":[
@@ -7127,7 +7259,7 @@
 },
 "c-item-mc1483974":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Upgrade ExchangeOnlineManagement PowerShell Module to Version 3.10.1 or Later",
 "status":"Active",
 "members":[
@@ -7217,7 +7349,7 @@
 },
 "c-item-mc1546409":{
 "firstSeen":"2026-11-10",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Retirement of off-network invitations to Teams Free",
 "status":"Active",
 "members":[
@@ -7288,7 +7420,7 @@
 },
 "c-item-mc1546438":{
 "firstSeen":"2026-11-10",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Claude models in Copilot are coming into the EU Data Boundary and will be enabled by default",
 "status":"Recently closed",
 "members":[
@@ -7397,67 +7529,9 @@
 "MC1546438"
 ]
 },
-"c-item-mc1539001":{
-"firstSeen":"2026-11-10",
-"lastSeen":"2026-12-11",
-"name":"Microsoft 365 admin center retires the Project usage report on 4 December 2026 - export what you need by 20…",
-"status":"Recently closed",
-"members":[
-"item:MC1539001"
-],
-"log":[
-{
-"date":"2026-11-05",
-"id":"MC1539001",
-"what":"Entered the brief (Message Center)",
-"before":"",
-"after":"Microsoft 365 admin center: Project usage report retirement",
-"title":"Microsoft 365 admin center retires the Project usage report on 4 December 2026 - export what you need by 20 November",
-"link":"https://mc.merill.net/message/MC1539001"
-}
-],
-"milestones":{
-"MC1539001|is the retirement date and act by date on the post microsoft#1":{
-"date":"2026-11-20",
-"label":"20 Nov 2026",
-"text":"Microsoft recommends exporting data by 20 November 2026."
-},
-"MC1539001|is the retirement date and act by date on the post microsoft#0":{
-"date":"2026-12-04",
-"label":"4 Dec 2026",
-"text":"4 December 2026 is the retirement date and act-by date on the post"
-}
-},
-"moves":[],
-"materials":{
-"https://mc.merill.net/message/MC1539001":{
-"title":"Microsoft 365 admin center: Project usage report retirement",
-"link":"https://mc.merill.net/message/MC1539001",
-"source":"Main list source",
-"id":"MC1539001",
-"date":"2026-11-05",
-"group":"microsoft",
-"found":"2026-11-10"
-},
-"https://www.microsoft.com/microsoft-365/roadmap?id=577854":{
-"title":"Dynamics 365 Finance: Build reports with Project to profit data model",
-"link":"https://www.microsoft.com/microsoft-365/roadmap?id=577854",
-"source":"Microsoft 365 Roadmap",
-"date":"2026-11-13",
-"group":"community",
-"found":"2026-11-14"
-}
-},
-"final":"2026-12-04",
-"type":"Retirement",
-"tech":"Microsoft 365",
-"posts":[
-"MC1539001"
-]
-},
 "c-item-mc1558030":{
 "firstSeen":"2026-11-18",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Node_modules folders will be excluded from sync by default",
 "status":"Active",
 "members":[
@@ -7519,7 +7593,7 @@
 },
 "c-item-mc1560922":{
 "firstSeen":"2026-11-20",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"In-app browsing will be enabled by default in the desktop app",
 "status":"Active",
 "members":[
@@ -7585,7 +7659,7 @@
 },
 "c-item-azure-functions-openai-extension-retirement-2027-04-20":{
 "firstSeen":"2026-11-22",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"OpenAI models will soon be available as a subprocessor in Microsoft 365 Copilot",
 "status":"Active",
 "members":[
@@ -7720,7 +7794,7 @@
 },
 "c-item-mc1574655":{
 "firstSeen":"2026-12-01",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Microsoft Purview | Data Lifecycle Management - Support version trimming for retained data in OneDrive and SharePoint",
 "status":"Active",
 "members":[
@@ -7896,7 +7970,7 @@
 },
 "c-item-mc1575961":{
 "firstSeen":"2026-12-02",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Update legacy Silent Test runners to use runner keys",
 "status":"Active",
 "members":[
@@ -7985,7 +8059,7 @@
 },
 "c-item-entra-datadog-provisioning-authcode-retirement-2027-03":{
 "firstSeen":"2026-12-03",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Entra provisioning to Datadog retires OAuth 2.0 Authorization Code Grant: move the job to workload identity…",
 "status":"Active",
 "members":[
@@ -8028,7 +8102,7 @@
 },
 "c-item-mc1585902":{
 "firstSeen":"2026-12-10",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Browser on by default in Copilot Cowork",
 "status":"Active",
 "members":[
@@ -8104,7 +8178,7 @@
 },
 "c-item-mc1585913":{
 "firstSeen":"2026-12-10",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Deprecation for Manifest V2 (MV2) browser extensions support in Microsoft Edge",
 "status":"Active",
 "members":[
@@ -8207,7 +8281,7 @@
 },
 "c-sms-voice-retirement":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Microsoft-provided SMS and voice MFA retirement",
 "status":"Active",
 "members":[
@@ -9839,6 +9913,46 @@
 "date":"2026-12-11",
 "group":"community",
 "found":"2026-12-11"
+},
+"https://dev.to/voice_developer/8-voice-ai-features-most-developers-overlook-k0h":{
+"title":"8 Voice AI Features Most Developers Overlook",
+"link":"https://dev.to/voice_developer/8-voice-ai-features-most-developers-overlook-k0h",
+"source":"NeonTiger12",
+"date":"2026-12-12",
+"group":"community",
+"found":"2026-12-12"
+},
+"https://dev.to/renolu/a-7-board-lets-an-ai-agent-use-a-real-iphone-5h1a":{
+"title":"A $7 board lets an AI agent use a real iPhone",
+"link":"https://dev.to/renolu/a-7-board-lets-an-ai-agent-use-a-real-iphone-5h1a",
+"source":"NeonTiger12",
+"date":"2026-12-12",
+"group":"community",
+"found":"2026-12-12"
+},
+"https://daily.entra.news/day/2026-12-12/":{
+"title":"February 1, 2027 deadline drives Entra’s customer-owned SMS and voice guidance — 12 December 2026",
+"link":"https://daily.entra.news/day/2026-12-12/",
+"source":"Daily Entra News",
+"date":"2026-12-12",
+"group":"community",
+"found":"2026-12-12"
+},
+"https://www.microsoft.com/microsoft-365/roadmap?id=581722":{
+"title":"Microsoft Clipchamp: A seamless new recording experience with voiceovers in Clipchamp",
+"link":"https://www.microsoft.com/microsoft-365/roadmap?id=581722",
+"source":"Microsoft 365 Roadmap",
+"date":"2026-12-11",
+"group":"community",
+"found":"2026-12-12"
+},
+"https://ms365news.com/blogs/f/teams-detecteert-voice-phishing-bij-externe-gesprekken":{
+"title":"Teams detecteert voice phishing bij externe gesprekken",
+"link":"https://ms365news.com/blogs/f/teams-detecteert-voice-phishing-bij-externe-gesprekken",
+"source":"MS365 News",
+"date":"2026-12-09",
+"group":"community",
+"found":"2026-12-12"
 }
 },
 "final":"2027-07-01",
@@ -9855,7 +9969,7 @@
 },
 "c-passkeys-by-default":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Passkeys by default in Microsoft Entra ID",
 "status":"Active",
 "members":[
@@ -9873,10 +9987,18 @@
 "MC1469555",
 "item:entra-external-idp-passkeys-system-browser-ga",
 "item:569432",
-"MC1545694",
-"item:MC1545694"
+"MC1545694"
 ],
 "log":[
+{
+"date":"2026-12-12",
+"id":"MC1450133",
+"what":"Microsoft revised the post",
+"before":"2026-08-07",
+"after":"2026-12-11",
+"title":"Users can register a passkey or passwordless sign-in as their first MFA method; phase 1 now starts early November and ends early January",
+"link":"https://mc.merill.net/message/MC1450133"
+},
 {
 "date":"2026-12-11",
 "id":"MC1450133",
@@ -9928,8 +10050,8 @@
 "what":"Title",
 "before":"Microsoft Entra: Updated passkey registration experience in My Sign-ins",
 "after":"(Updated) Microsoft Entra: Updated passkey registration experience in My Sign-ins",
-"title":"My Sign-ins changes how users register a passkey in Microsoft Authenticator, with a WebAuthn fallback link",
-"link":"https://deltapulse.app/item/MC1545694"
+"title":"Microsoft Entra: Updated passkey registration experience in My Sign-ins",
+"link":"https://mc.merill.net/message/MC1545694"
 },
 {
 "date":"2026-11-20",
@@ -9937,8 +10059,8 @@
 "what":"Message Center end date",
 "before":"2027-12-12",
 "after":"2027-02-01",
-"title":"My Sign-ins changes how users register a passkey in Microsoft Authenticator, with a WebAuthn fallback link",
-"link":"https://deltapulse.app/item/MC1545694"
+"title":"Microsoft Entra: Updated passkey registration experience in My Sign-ins",
+"link":"https://mc.merill.net/message/MC1545694"
 },
 {
 "date":"2026-11-20",
@@ -9946,8 +10068,8 @@
 "what":"Microsoft edited the post text",
 "before":"",
 "after":"see the post",
-"title":"My Sign-ins changes how users register a passkey in Microsoft Authenticator, with a WebAuthn fallback link",
-"link":"https://deltapulse.app/item/MC1545694"
+"title":"Microsoft Entra: Updated passkey registration experience in My Sign-ins",
+"link":"https://mc.merill.net/message/MC1545694"
 },
 {
 "date":"2026-11-20",
@@ -9955,8 +10077,8 @@
 "what":"Microsoft's update note",
 "before":"",
 "after":"We have updated the timeline.",
-"title":"My Sign-ins changes how users register a passkey in Microsoft Authenticator, with a WebAuthn fallback link",
-"link":"https://deltapulse.app/item/MC1545694"
+"title":"Microsoft Entra: Updated passkey registration experience in My Sign-ins",
+"link":"https://mc.merill.net/message/MC1545694"
 },
 {
 "date":"2026-11-20",
@@ -10603,16 +10725,6 @@
 "label":"9 Nov 2026",
 "text":"Posted: Microsoft Entra: Updated passkey registration experience in My Sign-ins"
 },
-"MC1545694|rollout early to end of revised was mid to end#2":{
-"date":"2026-11-15",
-"label":"mid Nov 2026",
-"text":"Was mid-November 2026 to end-November 2027)"
-},
-"MC1545694|rollout early to end of revised was mid to end#3":{
-"date":"2026-11-20",
-"label":"20 Nov 2026",
-"text":"Rollout early December 2026 to end of December 2026 (revised 20 Nov 2026"
-},
 "MC1459133|beginning in late with a phased rollout as outlined below in#2":{
 "date":"2026-11-25",
 "label":"late Nov 2026",
@@ -10728,22 +10840,6 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-10",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#1",
-"was":"late Jun 2026",
-"now":"late Mar 2026",
-"seen":"2026-12-10",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#0",
-"was":"early May 2026",
-"now":"early Mar 2026",
 "seen":"2026-12-11",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
@@ -10833,6 +10929,22 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "seen":"2026-12-11",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#0",
+"was":"early May 2026",
+"now":"early Mar 2026",
+"seen":"2026-12-12",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#1",
+"was":"late Jun 2026",
+"now":"late Mar 2026",
+"seen":"2026-12-12",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 }
 ],
@@ -11595,7 +11707,7 @@
 },
 "c-item-mc1519855":{
 "firstSeen":"2026-10-22",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"SSPR requires registered authentication methods",
 "status":"Active",
 "members":[
@@ -12116,7 +12228,7 @@
 },
 "c-comp-entra-connect-sync":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Entra Connect Sync — version support",
 "status":"Active",
 "members":[],
@@ -12313,73 +12425,6 @@
 }
 },
 "events":[
-{
-"day":"2026-10-12",
-"cid":"c-mc1293480",
-"type":"moved",
-"name":"Retirement of legacy TLS versions for POP and IMAP connections",
-"src":"MC1293480",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
-"text":"August 1, 2026."
-},
-{
-"day":"2026-10-12",
-"cid":"c-mc1182696",
-"type":"moved",
-"name":"Application Guard for Office is being removed",
-"src":"MC1182696",
-"was":"early Dec 2026",
-"now":"early Feb 2026",
-"text":"early February 2026."
-},
-{
-"day":"2026-10-12",
-"cid":"c-mc1182696",
-"type":"moved",
-"name":"Application Guard for Office is being removed",
-"src":"MC1182696",
-"was":"Jul 2027",
-"now":"Feb 2027",
-"text":"February 2027."
-},
-{
-"day":"2026-10-12",
-"cid":"c-item-mdc-va-solution-recommendation-deprecation",
-"type":"closed",
-"name":"Defender for Cloud retires the grouped 'vulnerability assessment solution' recommendation on 11 Oct 2026",
-"final":"11 Oct 2026"
-},
-{
-"day":"2026-10-12",
-"cid":"c-passkeys-by-default",
-"type":"moved",
-"name":"Passkeys by default in Microsoft Entra ID",
-"src":"MC1221452",
-"was":"early May 2026",
-"now":"early Mar 2026",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"day":"2026-10-12",
-"cid":"c-passkeys-by-default",
-"type":"moved",
-"name":"Passkeys by default in Microsoft Entra ID",
-"src":"MC1221452",
-"was":"late Jun 2026",
-"now":"late Mar 2026",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"day":"2026-10-12",
-"cid":"c-item-mc1476122",
-"type":"new",
-"name":"Microsoft-managed CA policy coming to your tenant: Require risk remediation for high-risk users",
-"ctype":"Enforcement",
-"tech":"Entra",
-"next":"28 Oct 2026",
-"text":"A Microsoft-managed Conditional Access policy, Require risk remediation for high-risk users, starts in report-only mode and switches On the week of 28 October"
-},
 {
 "day":"2026-10-13",
 "cid":"c-mc1465771",
@@ -24623,12 +24668,170 @@
 "title":"Thai Opposition Leader's iPhone Hacked With Spyware Built to Survive Reboots and iOS Updates",
 "source":"Hacker News",
 "link":"https://thehackernews.com/2026/12/thai-opposition-leaders-iphone-hacked.html"
+},
+{
+"day":"2026-12-12",
+"cid":"c-mc1547994",
+"type":"material",
+"name":"Update your iOS/iPadOS and macOS Company Portal minimum version to v5.2608.0",
+"group":"community",
+"title":"Company Portal Store Error 0x87D30017 and Rollback",
+"source":"Call4Cloud - M365",
+"link":"https://call4cloud.nl/company-portal-store-error-0x87d30017-and-rollback/"
+},
+{
+"day":"2026-12-12",
+"cid":"c-mc1293480",
+"type":"moved",
+"name":"Retirement of legacy TLS versions for POP and IMAP connections",
+"src":"MC1293480",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"text":"August 1, 2026."
+},
+{
+"day":"2026-12-12",
+"cid":"c-mc1220762",
+"type":"material",
+"name":"MDE and XDR Advanced Hunting APIs retiring; migrate to Microsoft Graph Security API",
+"group":"microsoft",
+"title":"Security | Advanced hunting",
+"source":"Microsoft Learn · What's new · Microsoft Graph Security",
+"link":"https://learn.microsoft.com/en-us/graph/whats-new-overview"
+},
+{
+"day":"2026-12-12",
+"cid":"c-mc1220762",
+"type":"material",
+"name":"MDE and XDR Advanced Hunting APIs retiring; migrate to Microsoft Graph Security API",
+"group":"community",
+"title":"MC1484009: Microsoft Defender for Office 365: New email submissions data in Advanced Hunting",
+"source":"MC - Merill",
+"link":"https://mc.merill.net/message/MC1484009"
+},
+{
+"day":"2026-12-12",
+"cid":"c-mc1182696",
+"type":"moved",
+"name":"Application Guard for Office is being removed",
+"src":"MC1182696",
+"was":"early Dec 2026",
+"now":"early Feb 2026",
+"text":"early February 2026."
+},
+{
+"day":"2026-12-12",
+"cid":"c-mc1182696",
+"type":"moved",
+"name":"Application Guard for Office is being removed",
+"src":"MC1182696",
+"was":"Jul 2027",
+"now":"Feb 2027",
+"text":"February 2027."
+},
+{
+"day":"2026-12-12",
+"cid":"c-item-mc1588800",
+"type":"new",
+"name":"Update to the latest Intune App SDK for iOS and Intune App Wrapper for iOS",
+"ctype":"Enforcement",
+"tech":"Intune",
+"next":"1 Feb 2027",
+"text":"iOS apps under Intune app protection must use Intune App SDK or App Wrapping Tool 21.8.0+ (Xcode 26) or 22.1.0+ (Xcode 27) by 1 March 2027 or may be blocked from launching"
+},
+{
+"day":"2026-12-12",
+"cid":"c-item-sentinel-azure-portal-retirement-2027",
+"type":"milestone",
+"name":"Welcome to Microsoft Sentinel in the Defender portal",
+"src":"MC1588806",
+"now":"Dec 2026",
+"text":"Microsoft Sentinel support in the Azure portal ends March 31, 2027, with automatic redirection to the Microsoft Defender portal starting December 2026."
+},
+{
+"day":"2026-12-12",
+"cid":"c-item-sentinel-azure-portal-retirement-2027",
+"type":"milestone",
+"name":"Welcome to Microsoft Sentinel in the Defender portal",
+"src":"MC1588806",
+"now":"31 Mar 2027",
+"text":"Microsoft Sentinel support in the Azure portal ends March 31, 2027, with automatic redirection to the Microsoft Defender portal starting December 2026."
+},
+{
+"day":"2026-12-12",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"8 Voice AI Features Most Developers Overlook",
+"source":"NeonTiger12",
+"link":"https://dev.to/voice_developer/8-voice-ai-features-most-developers-overlook-k0h"
+},
+{
+"day":"2026-12-12",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"A $7 board lets an AI agent use a real iPhone",
+"source":"NeonTiger12",
+"link":"https://dev.to/renolu/a-7-board-lets-an-ai-agent-use-a-real-iphone-5h1a"
+},
+{
+"day":"2026-12-12",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"February 1, 2027 deadline drives Entra’s customer-owned SMS and voice guidance — 12 December 2026",
+"source":"Daily Entra News",
+"link":"https://daily.entra.news/day/2026-12-12/"
+},
+{
+"day":"2026-12-12",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"Microsoft Clipchamp: A seamless new recording experience with voiceovers in Clipchamp",
+"source":"Microsoft 365 Roadmap",
+"link":"https://www.microsoft.com/microsoft-365/roadmap?id=581722"
+},
+{
+"day":"2026-12-12",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"Teams detecteert voice phishing bij externe gesprekken",
+"source":"MS365 News",
+"link":"https://ms365news.com/blogs/f/teams-detecteert-voice-phishing-bij-externe-gesprekken"
+},
+{
+"day":"2026-12-12",
+"cid":"c-passkeys-by-default",
+"type":"moved",
+"name":"Passkeys by default in Microsoft Entra ID",
+"src":"MC1221452",
+"was":"early May 2026",
+"now":"early Mar 2026",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"day":"2026-12-12",
+"cid":"c-passkeys-by-default",
+"type":"moved",
+"name":"Passkeys by default in Microsoft Entra ID",
+"src":"MC1221452",
+"was":"late Jun 2026",
+"now":"late Mar 2026",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 }
 ],
 "archive":{
 "c-mc1478819":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Windows Deployment Services (WDS) deprecation in the next Windows Server release",
 "status":"Archive",
 "members":[
@@ -25690,7 +25893,7 @@
 },
 "c-mc1483538":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Windows settings backup is now enabled by default for eligible devices",
 "status":"Archive",
 "members":[
@@ -26818,7 +27021,7 @@
 },
 "c-mc1465771":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"DLP alerts will be set as behaviors by default",
 "status":"Archive",
 "members":[
@@ -26912,7 +27115,7 @@
 },
 "c-mc1508562":{
 "firstSeen":"2026-10-15",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"NTLMv1 hardening changes might affect network connections on devices without Credential Guard",
 "status":"Archive",
 "members":[
@@ -29448,7 +29651,7 @@
 },
 "c-mc1462922":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Admin app retiring in Teams, Outlook and Microsoft365.com",
 "status":"Archive",
 "members":[
@@ -29962,7 +30165,7 @@
 },
 "c-mc1459132":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Windows Information Protection and Application Guard retire in Microsoft Edge",
 "status":"Archive",
 "members":[
@@ -30653,7 +30856,7 @@
 },
 "c-mc1462813":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Prepare for the removal of WMIC from Windows 11",
 "status":"Archive",
 "members":[
@@ -30886,7 +31089,7 @@
 },
 "c-mc1456735":{
 "firstSeen":"2026-11-27",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"AD FS DKM container ACL hardening begins in October 2026",
 "status":"Archive",
 "members":[
@@ -31753,7 +31956,7 @@
 },
 "c-mc1458474":{
 "firstSeen":"2026-11-29",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Retirement of custom CSS positioning properties in custom branding",
 "status":"Archive",
 "members":[
@@ -32097,7 +32300,7 @@
 },
 "c-mc1526468":{
 "firstSeen":"2026-10-26",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Canada 2026 time zone changes — Microsoft 365 impact and required admin actions",
 "status":"Archive",
 "members":[
@@ -32561,7 +32764,7 @@
 },
 "c-mc1490911":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Retiring legacy sign-in implementation on Windows",
 "status":"Archive",
 "members":[
@@ -32658,7 +32861,7 @@
 },
 "c-mc1469565":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"Microsoft Purview | Data Lifecycle Management - Graph API Support for archive mailboxes",
 "status":"Archive",
 "members":[
@@ -32747,7 +32950,7 @@
 },
 "c-mc1470871":{
 "firstSeen":"2026-10-09",
-"lastSeen":"2026-12-11",
+"lastSeen":"2026-12-12",
 "name":"User.ReadBasic.All will no longer allow reading user app role assignments and license details",
 "status":"Archive",
 "members":[
@@ -32781,6 +32984,64 @@
 "MC1470871"
 ],
 "archivedOn":"2026-12-11"
+},
+"c-item-mc1539001":{
+"firstSeen":"2026-11-10",
+"lastSeen":"2026-12-11",
+"name":"Microsoft 365 admin center retires the Project usage report on 4 December 2026 - export what you need by 20…",
+"status":"Archive",
+"members":[
+"item:MC1539001"
+],
+"log":[
+{
+"date":"2026-11-05",
+"id":"MC1539001",
+"what":"Entered the brief (Message Center)",
+"before":"",
+"after":"Microsoft 365 admin center: Project usage report retirement",
+"title":"Microsoft 365 admin center retires the Project usage report on 4 December 2026 - export what you need by 20 November",
+"link":"https://mc.merill.net/message/MC1539001"
+}
+],
+"milestones":{
+"MC1539001|is the retirement date and act by date on the post microsoft#1":{
+"date":"2026-11-20",
+"label":"20 Nov 2026",
+"text":"Microsoft recommends exporting data by 20 November 2026."
+},
+"MC1539001|is the retirement date and act by date on the post microsoft#0":{
+"date":"2026-12-04",
+"label":"4 Dec 2026",
+"text":"4 December 2026 is the retirement date and act-by date on the post"
+}
+},
+"moves":[],
+"materials":{
+"https://mc.merill.net/message/MC1539001":{
+"title":"Microsoft 365 admin center: Project usage report retirement",
+"link":"https://mc.merill.net/message/MC1539001",
+"source":"Main list source",
+"id":"MC1539001",
+"date":"2026-11-05",
+"group":"microsoft",
+"found":"2026-11-10"
+},
+"https://www.microsoft.com/microsoft-365/roadmap?id=577854":{
+"title":"Dynamics 365 Finance: Build reports with Project to profit data model",
+"link":"https://www.microsoft.com/microsoft-365/roadmap?id=577854",
+"source":"Microsoft 365 Roadmap",
+"date":"2026-11-13",
+"group":"community",
+"found":"2026-11-14"
+}
+},
+"final":"2026-12-04",
+"type":"Retirement",
+"tech":"Microsoft 365",
+"posts":[
+"MC1539001"
+]
 }
 }
 }

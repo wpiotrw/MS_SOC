@@ -1,0 +1,22 @@
+// title: Users who satisfy MFA with Windows Hello for Business or macOS Platform SSO, and whether they ever used a portable method, before the two become standalone MFA 
+// date: 2026-12-12
+// product: Entra
+// tables: SigninLogs
+// purpose: 30 days of successful interactive sign-ins with MFA required, expanded over AuthenticationDetails; per user, the device-bound methods seen and whether any other method succeeded. Method names are matched by substring because Microsoft prints them as display text. Not run against a tenant in this pas
+// source: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 12 Dec 2026 - WHfB / macOS Platform SSO as the only MFA method seen (MC1450134)
+// Table and columns: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs
+// Not run against a tenant in this pass. Method display names matched by substring.
+SigninLogs
+| where TimeGenerated > ago(30d)
+| where ResultType == 0 and AuthenticationRequirement == "multiFactorAuthentication"
+| mv-expand d = todynamic(AuthenticationDetails)
+| extend Method = tostring(d.authenticationMethod), Ok = tobool(d.succeeded)
+| where Ok
+| extend DeviceBound = Method has "Windows Hello" or Method has "Platform" 
+| summarize DeviceBoundMethods = make_set_if(Method, DeviceBound), OtherMethods = make_set_if(Method, not(DeviceBound) and Method !in ("Password", "Previously satisfied")),
+    SignIns = count() by UserPrincipalName
+| where array_length(DeviceBoundMethods) > 0
+| extend PortableMethodSeen = array_length(OtherMethods) > 0
+| order by PortableMethodSeen asc, SignIns desc
