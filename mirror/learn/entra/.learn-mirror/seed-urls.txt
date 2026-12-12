@@ -4,6 +4,7 @@ https://learn.microsoft.com/en-us/entra/agent-id/client-id-metadata-documents
 https://learn.microsoft.com/en-us/entra/agent-id/configure-client-id-metadata-document
 https://learn.microsoft.com/en-us/entra/agent-id/create-blueprint
 https://learn.microsoft.com/en-us/entra/agent-id/disable-agent-identities
+https://learn.microsoft.com/en-us/entra/agent-id/discovered-agents
 https://learn.microsoft.com/en-us/entra/agent-id/error-codes
 https://learn.microsoft.com/en-us/entra/agent-id/faq
 https://learn.microsoft.com/en-us/entra/agent-id/govern-agent-access-azure-postgresql
@@ -317,6 +318,7 @@ https://learn.microsoft.com/en-us/entra/identity/authentication/concept-certific
 https://learn.microsoft.com/en-us/entra/identity/authentication/concept-certificate-based-authentication-technical-deep-dive
 https://learn.microsoft.com/en-us/entra/identity/authentication/concept-fido2-hardware-vendor
 https://learn.microsoft.com/en-us/entra/identity/authentication/concept-mandatory-multifactor-authentication
+https://learn.microsoft.com/en-us/entra/identity/authentication/concept-mfa-telephony-fraud
 https://learn.microsoft.com/en-us/entra/identity/authentication/concept-passkey-browser-authentication-federated-identity-provider
 https://learn.microsoft.com/en-us/entra/identity/authentication/concept-password-ban-bad
 https://learn.microsoft.com/en-us/entra/identity/authentication/concept-phone-providers

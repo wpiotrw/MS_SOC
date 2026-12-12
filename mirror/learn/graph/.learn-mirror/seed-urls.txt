@@ -10,6 +10,7 @@ https://learn.microsoft.com/en-us/graph/api/backuprestoreroot-list-activitylogs
 https://learn.microsoft.com/en-us/graph/api/crosstenantaccesspolicyconfigurationdefault-list-m365capabilities
 https://learn.microsoft.com/en-us/graph/api/crosstenantaccesspolicyconfigurationdefault-post-m365capabilities
 https://learn.microsoft.com/en-us/graph/api/crosstenantaccesspolicyconfigurationdefault-update-m365capabilities
+https://learn.microsoft.com/en-us/graph/api/delegatedadmincustomer-filterbycurrentuser
 https://learn.microsoft.com/en-us/graph/api/device-provision
 https://learn.microsoft.com/en-us/graph/api/driveitem-assignsensitivitylabel
 https://learn.microsoft.com/en-us/graph/api/entitlementmanagement-post-externaloriginresourceconnectors
@@ -68,6 +69,7 @@ https://learn.microsoft.com/en-us/graph/api/resources/conditionalaccessgrantcont
 https://learn.microsoft.com/en-us/graph/api/resources/conditionalaccesspolicyplan
 https://learn.microsoft.com/en-us/graph/api/resources/contentactivity
 https://learn.microsoft.com/en-us/graph/api/resources/contentmanagementroot
+https://learn.microsoft.com/en-us/graph/api/resources/delegatedadmincustomer
 https://learn.microsoft.com/en-us/graph/api/resources/deleteditemcontainer
 https://learn.microsoft.com/en-us/graph/api/resources/device
 https://learn.microsoft.com/en-us/graph/api/resources/directory
@@ -146,6 +148,7 @@ https://learn.microsoft.com/en-us/graph/api/resources/security-detectionaction
 https://learn.microsoft.com/en-us/graph/api/resources/security-detectionrule
 https://learn.microsoft.com/en-us/graph/api/resources/security-ediscoveryHoldPolicy
 https://learn.microsoft.com/en-us/graph/api/resources/security-ediscoveryaddtoreviewsetoperation
+https://learn.microsoft.com/en-us/graph/api/resources/security-huntingqueryresults
 https://learn.microsoft.com/en-us/graph/api/resources/security-huntingsavedfunction
 https://learn.microsoft.com/en-us/graph/api/resources/security-incidentconfiguration
 https://learn.microsoft.com/en-us/graph/api/resources/security-processevidence
@@ -183,6 +186,7 @@ https://learn.microsoft.com/en-us/graph/api/security-case…
 https://learn.microsoft.com/en-us/graph/api/security-incident-mergeincidents
 https://learn.microsoft.com/en-us/graph/api/security-security-gethuntingschema
 https://learn.microsoft.com/en-us/graph/api/security-security-gethuntingschematables
+https://learn.microsoft.com/en-us/graph/api/security-security-getrunhuntingquery
 https://learn.microsoft.com/en-us/graph/api/security-security-runhuntingquery
 https://learn.microsoft.com/en-us/graph/api/site-list
 https://learn.microsoft.com/en-us/graph/api/tenantprotectionscopecontainer-compute
@@ -218,6 +222,7 @@ https://learn.microsoft.com/en-us/graph/query-parameters
 https://learn.microsoft.com/en-us/graph/sdks/create-client
 https://learn.microsoft.com/en-us/graph/security-concept-overview
 https://learn.microsoft.com/en-us/graph/social-intel-concept-overview
+https://learn.microsoft.com/en-us/graph/system-messages
 https://learn.microsoft.com/en-us/graph/teams-change-notification-in-microsoft-teams-overview
 https://learn.microsoft.com/en-us/graph/teams-embed-within-own-app
 https://learn.microsoft.com/en-us/graph/teams-licenses
