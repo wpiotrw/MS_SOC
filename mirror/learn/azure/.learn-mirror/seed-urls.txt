@@ -128,6 +128,7 @@ https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azureacti
 https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/intuneauditlogs
 https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/intunedevices
 https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs
+https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/officeactivity
 https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs
 https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/usage
 https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/pri
@@ -731,6 +732,7 @@ https://learn.microsoft.com/en-us/azure/virtual-machines/disks-understand-billin
 https://learn.microsoft.com/en-us/azure/virtual-machines/enable-nvme-remote-faqs
 https://learn.microsoft.com/en-us/azure/virtual-machines/enable-nvme-temp-faqs
 https://learn.microsoft.com/en-us/azure/virtual-machines/estimated-vm-create-cost-card
+https://learn.microsoft.com/en-us/azure/virtual-machines/extensions/agent-linux
 https://learn.microsoft.com/en-us/azure/virtual-machines/extensions/agent-linux-fips
 https://learn.microsoft.com/en-us/azure/virtual-machines/extensions/chef
 https://learn.microsoft.com/en-us/azure/virtual-machines/extensions/dsc-overview
@@ -749,6 +751,7 @@ https://learn.microsoft.com/en-us/azure/virtual-machines/lasv5-series
 https://learn.microsoft.com/en-us/azure/virtual-machines/linux/attach-disk-portal
 https://learn.microsoft.com/en-us/azure/virtual-machines/linux/azure-hybrid-benefit-linux
 https://learn.microsoft.com/en-us/azure/virtual-machines/linux/azure-n-series-amd-gpu-driver-linux-installation-guide
+https://learn.microsoft.com/en-us/azure/virtual-machines/linux/cloudinit-configure-swapfile
 https://learn.microsoft.com/en-us/azure/virtual-machines/linux/endorsed-distros
 https://learn.microsoft.com/en-us/azure/virtual-machines/linux/expand-disks
 https://learn.microsoft.com/en-us/azure/virtual-machines/linux/faq
@@ -906,6 +909,7 @@ https://learn.microsoft.com/en-us/azure/virtual-machines/windows/tutorial-disast
 https://learn.microsoft.com/en-us/azure/virtual-machines/workloads/canonical/ubuntu-pro-in-place-scale-sets-upgrade
 https://learn.microsoft.com/en-us/azure/virtual-machines/workloads/centos/centos-end-of-life
 https://learn.microsoft.com/en-us/azure/virtual-machines/workloads/oracle
+https://learn.microsoft.com/en-us/azure/virtual-machines/workloads/oracle/oracle-vm-solutions
 https://learn.microsoft.com/en-us/azure/virtual-machines/workloads/redhat/byos
 https://learn.microsoft.com/en-us/azure/virtual-machines/workloads/redhat/jboss-eap-azure-vm
 https://learn.microsoft.com/en-us/azure/virtual-machines/zone-resilience
