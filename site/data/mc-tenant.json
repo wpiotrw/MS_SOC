@@ -1,7 +1,7 @@
 {
- "read": "2026-12-12",
+ "read": "2026-12-13",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 689,
+ "count": 687,
  "note": null,
  "messages": [
   {
@@ -15720,61 +15720,6 @@
    "rm": []
   },
   {
-   "id": "MC1551147",
-   "title": "Microsoft Word: Retirement of legacy compatibility settings",
-   "services": [
-    "Microsoft 365 apps"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-11-13",
-   "end": "2026-12-13",
-   "modified": "2026-11-13",
-   "tags": [
-    "Retirement",
-    "User impact"
-   ],
-   "summary": "[What and Why:] We are retiring a set of compatibility options in Microsoft Word (desktop app) for documents in Compatibility Mode. These settings help preserve how documents were laid out in older versions of Word. We are introducing this change in phases to simplify how Word handles document layout and provide a more consistent experience across platforms. Learn more . Rollout schedule: Word for…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Rollout schedule: Word for Windows starting December 2026; Word for Mac starting early 2027.",
-    "We will begin rolling out on early December 2026 and expect to complete by late December 2026.",
-    "General Availability (GCC): We will begin rolling out on late December 2026 and expect to complete by early January 2027.",
-    "General Availability (GCC High): We will begin rolling out on late December 2026 and expect to complete by early January 2027.",
-    "General Availability (DoD): We will begin rolling out on late December 2026 and expect to complete by early January 2027."
-   ],
-   "bodyHash": "ef3ce521b3587b60",
-   "rm": []
-  },
-  {
-   "id": "MC1551148",
-   "title": "[Outlook for iOS and Android] Copilot Chat in Outlook UX improvements",
-   "services": [
-    "Exchange Online"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-11-13",
-   "end": "2026-12-13",
-   "modified": "2026-11-24",
-   "tags": [
-    "Feature update"
-   ],
-   "summary": "[What and Why:] Copilot Chat in Outlook on iOS and Android is getting updated! We are refreshing the Microsoft 365 Copilot Chat experience in Outlook mobile to deliver a more consistent and intuitive experience across Microsoft 365 apps, with improvements to the chat interface, suggested prompts, response presentation, and navigation between chat views - making it easier for users to interact with…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "General Availability (Worldwide): We will begin rolling out on mid December 2026 and expect to complete by late January 2027."
-   ],
-   "bodyHash": "ce0940444a84b132",
-   "rm": []
-  },
-  {
    "id": "MC1551151",
    "title": "(Updated) Microsoft Entra ID: Risk-based anti-bot verification (CAPTCHA) for SMS and voice multi-factor authentication",
    "services": [
@@ -19649,166 +19594,6 @@
   }
  ],
  "changes": [
-  {
-   "date": "2026-11-12",
-   "id": "MC1529501",
-   "type": "removed",
-   "title": "Updates available for Microsoft 365 Apps for Current Channel",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-12",
-   "id": "MC1387578",
-   "type": "changed",
-   "title": "(Updated) Microsoft Defender for Office 365: Localized default mark and notify email template",
-   "fields": {
-    "end": [
-     "2026-11-30",
-     "2027-02-01"
-    ],
-    "bodyHash": [
-     "2f7f773a8fcf97ec",
-     "d6e1dca07a478671"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-12",
-   "id": "MC1409304",
-   "type": "changed",
-   "title": "(Updated) Microsoft Teams: Facilitator proactively detects and resolves knowledge gaps in meetings",
-   "fields": {
-    "end": [
-     "2027-02-22",
-     "2027-04-12"
-    ],
-    "bodyHash": [
-     "f6b09006efc5f87b",
-     "5c84c441b73bf8fd"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-12",
-   "id": "MC1509796",
-   "type": "changed",
-   "title": "(Updated) Microsoft Teams: Enhanced channel meeting experience",
-   "fields": {
-    "title": [
-     "Microsoft Teams: Enhanced channel meeting experience",
-     "(Updated) Microsoft Teams: Enhanced channel meeting experience"
-    ],
-    "tags": [
-     [
-      "New feature",
-      "User impact"
-     ],
-     [
-      "New feature",
-      "Updated message",
-      "User impact"
-     ]
-    ],
-    "bodyHash": [
-     "9b42de70607988e0",
-     "bae48af0de2e5bcc"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-12",
-   "id": "MC1550540",
-   "type": "new",
-   "title": "Microsoft 365 Copilot: Copilot Workspaces is replacing standalone agent selection with agentic chat",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-12",
-   "id": "MC1550542",
-   "type": "new",
-   "title": "Microsoft Teams: Updated recording and transcript access setting behavior for town halls and webinars",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-12",
-   "id": "MC1454373",
-   "type": "removed",
-   "title": "Frontier =COPILOT function in Excel will no longer be available",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-12",
-   "id": "MC1470883",
-   "type": "removed",
-   "title": "Microsoft Outlook for iPad: Minimize email drafts and return to them later",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-12",
-   "id": "MC1476237",
-   "type": "removed",
-   "title": "Microsoft Defender for Office 365: Remediation actions from the Teams message entity flyout",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-12",
-   "id": "MC1502773",
-   "type": "removed",
-   "title": "Dynamics 365 Sales - Information regarding the retirement of the Dynamics 365 Sales Insights standalone add-on",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-12",
-   "id": "MC1491832",
-   "type": "changed",
-   "title": "(UPDATED) Take action to prevent RD Web Access rendering failures",
-   "fields": {
-    "title": [
-     "Take action to prevent RD Web Access rendering failures",
-     "(UPDATED) Take action to prevent RD Web Access rendering failures"
-    ],
-    "start": [
-     "2026-10-08",
-     "2026-11-12"
-    ],
-    "end": [
-     "2027-10-08",
-     "2027-11-12"
-    ],
-    "bodyHash": [
-     "177c3a13a126354d",
-     "1c24b4038669e30d"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-12",
-   "id": "MC1550796",
-   "type": "new",
-   "title": "Windows Office Hours: November 19, 2026",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-12",
-   "id": "MC1550797",
-   "type": "new",
-   "title": "60-day reminder: Hardening changes for ReFS volumes on removable media",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-12",
-   "id": "MC1551001",
-   "type": "new",
-   "title": "Prevent issues with NetApp SMB shares: Learn about new Windows Server security requirements",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-12",
-   "id": "MC1185309",
-   "type": "removed",
-   "title": "Windows Autopatch for the US government: How to get started",
-   "fields": {}
-  },
   {
    "date": "2026-11-13",
    "id": "MC1551147",
@@ -24425,6 +24210,20 @@
    "id": "MC1588807",
    "type": "new",
    "title": "Microsoft SharePoint: Create sites with Copilot using Site Builder",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-13",
+   "id": "MC1551147",
+   "type": "removed",
+   "title": "Microsoft Word: Retirement of legacy compatibility settings",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-13",
+   "id": "MC1551148",
+   "type": "removed",
+   "title": "[Outlook for iOS and Android] Copilot Chat in Outlook UX improvements",
    "fields": {}
   }
  ]
