@@ -425,7 +425,7 @@
     "M365 workloads"
    ],
    "status": "active",
-   "updated": "2026-12-06",
+   "updated": "2026-12-13",
    "by": "morning routine",
    "summary": "On 21 October Microsoft Threat Intelligence published its analysis of a large, AI-automated campaign by Storm-0940, which it describes as a China-state aligned actor active since 2021, using the open-source ARTEX penetration-testing framework. Microsoft says it assesses that Storm-0940 was responsible for the ConnectWise supply-chain compromise of the multi-tenant Cloud Backup application, and that the actor reached privileged cloud access in some cases less than three hours after first targeting. After taking control of ConnectWise application identities, the actor signed in to more than 2,250 downstream tenants through applications those customers had already trusted, and in some tenants moved on to Graph reconnaissance, credential additions to applications and privileged role changes, including one application that gave itself Global Administrator. Microsoft states this was not caused by a vulnerability in or compromise of Microsoft systems, and that a sign-in does not by itself prove data was accessed. The page does not say how the ConnectWise identities were first compromised. On 6 November Microsoft reported a second, unrelated actor (Storm-3358) using the same ARTEX framework against the financial sector, so ARTEX tooling alone does not identify Storm-0940. On 25 November Microsoft published a defender guide to ARTEX itself: an AI penetration-testing framework released in July 2026, whose agents use common tools (nmap, sqlmap, hydra, Metasploit, hashcat) and by default do not hide their activity; it names Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon and Salt Typhoon as actors integrating it, and lists the default user agents artex-enrich/* and norma/*. On 5 December the FBI (IC3 PSA I-120526-PSA) warned that ARTEX and similar frameworks are used against government and critical-infrastructure organizations since at least October 2026, including testing of ADFS, Azure AD and Exchange EWS sign-in and the hijacking of service accounts and API tokens; the PSA does not name Storm-0940.",
    "timeline": [
@@ -468,6 +468,11 @@
      "date": "2026-12-05",
      "text": "FBI and IC3 publish PSA I-120526-PSA on ARTEX and other 'super intelligence' frameworks automating intrusions against government, law enforcement and critical infrastructure since at least October 2026: discovery and testing of ADFS, Azure AD and Exchange EWS authentication, password spraying through proxies, hijacking of non-human identities, service accounts and API tokens. It lists IP addresses to vet before blocking and does not name Storm-0940.",
      "src": "https://www.ic3.gov/PSA/2026/PSA261205"
+    },
+    {
+     "date": "2026-12-11",
+     "text": "Microsoft Security (Ron Pessner) reports that attackers use ARTEX and similar frameworks to exploit NemesIIS (CVE-2026-142748) and CVE-2026-105519 in IIS/ASP.NET; in one campaign they went from initial targeting to highly privileged cloud access in under three hours, and stolen machine keys can keep access after patching. The post does not name Storm-0940 or ConnectWise.",
+     "src": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/"
     }
    ],
    "rootCause": "Microsoft names no software vulnerability. The contributing factors it lists are compromised multi-tenant application identities holding high privileges, the trust and consent customers had already granted to those applications, password spraying against Microsoft 365 accounts, and machine-speed automation. It does not describe how the ConnectWise identities were initially compromised.",
@@ -569,6 +574,24 @@
      "text": "Hunt user agents containing 'artex' (e.g. artex-auth-pentest) or 'security-scan'/'authorized' in sign-in and web logs, and vet the IP addresses listed in the FBI PSA before blocking them.",
      "from": "ours",
      "phase": "investigate"
+    },
+    {
+     "text": "Patch IIS/ASP.NET servers for CVE-2026-142748 and CVE-2026-105519 and restart; find unpatched, internet-facing servers with Defender Vulnerability Management; where compromise is suspected, isolate the server and preserve IIS logs before restarting, then rotate ASP.NET machine keys and application secrets.",
+     "phase": "eradicate",
+     "from": "source",
+     "src": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/"
+    },
+    {
+     "text": "In Entra ID require phishing-resistant MFA, block legacy authentication and high-risk device code flows and authentication transfers, restrict user consent and block new application password credentials (Baseline Security Mode), and limit app credential lifetime.",
+     "phase": "harden",
+     "from": "source",
+     "src": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/"
+    },
+    {
+     "text": "If ARTEX-driven access is suspected, follow Microsoft DART: cut access to exploited infrastructure first, secure break-glass accounts with phishing-resistant keys, revoke all user sessions, reset passwords of administrative role holders and review access at tenant root and billing scopes.",
+     "phase": "contain",
+     "from": "source",
+     "src": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/"
     }
    ],
    "kql": [
@@ -605,6 +628,12 @@
      "title": "Defending against ARTEX with Microsoft Perception",
      "link": "https://www.microsoft.com/en-us/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception/",
      "date": "2026-11-29"
+    },
+    {
+     "what": "described",
+     "title": "Beyond patching: protecting your business against AI-enabled attacks like ARTEX",
+     "link": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
+     "date": "2026-12-11"
     }
    ],
    "links": [
@@ -637,6 +666,11 @@
      "text": "FBI IC3 PSA: Cyber Actors Use Super Intelligence to Automate Attacks Against US Government and Private Sector",
      "url": "https://www.ic3.gov/PSA/2026/PSA261205",
      "date": "2026-12-05"
+    },
+    {
+     "text": "Beyond patching: protecting your business against AI-enabled attacks like ARTEX (Microsoft Security blog)",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
+     "date": "2026-12-11"
     }
    ],
    "apps": [
