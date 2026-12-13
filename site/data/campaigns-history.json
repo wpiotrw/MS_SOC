@@ -2592,6 +2592,14 @@
 "date":"2026-12-07",
 "group":"community",
 "found":"2026-12-07"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519":{
+"title":"CVE-2026-105519 Microsoft Internet Information Services Remote Code Execution Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-12",
+"group":"microsoft",
+"found":"2026-12-13"
 }
 },
 "final":"2026-11-30",
@@ -5212,14 +5220,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-09",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-10",
 "text":"August 1, 2026."
 },
@@ -5333,6 +5333,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-12",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-13",
 "text":"August 1, 2026."
 },
 {
@@ -6063,22 +6071,6 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-11",
-"text":"early February 2026."
-},
-{
-"src":"MC1182696",
-"key":"#0",
-"was":"Jul 2027",
-"now":"Feb 2027",
-"seen":"2026-12-11",
-"text":"February 2027."
-},
-{
-"src":"MC1182696",
-"key":"early#0",
-"was":"early Dec 2026",
-"now":"early Feb 2026",
 "seen":"2026-12-12",
 "text":"early February 2026."
 },
@@ -6152,6 +6144,22 @@
 "was":"Jul 2027",
 "now":"Feb 2027",
 "seen":"2026-12-12",
+"text":"February 2027."
+},
+{
+"src":"MC1182696",
+"key":"early#0",
+"was":"early Dec 2026",
+"now":"early Feb 2026",
+"seen":"2026-12-13",
+"text":"early February 2026."
+},
+{
+"src":"MC1182696",
+"key":"#0",
+"was":"Jul 2027",
+"now":"Feb 2027",
+"seen":"2026-12-13",
 "text":"February 2027."
 },
 {
@@ -7478,6 +7486,14 @@
 "date":"2026-12-09",
 "group":"community",
 "found":"2026-12-09"
+},
+"https://ourcloudnetwork.com/microsoft-updates-eu-rollout-rules-for-anthropics-claude-in-copilot/":{
+"title":"Microsoft Updates EU Rollout Rules for Anthropic’s Claude in Copilot",
+"link":"https://ourcloudnetwork.com/microsoft-updates-eu-rollout-rules-for-anthropics-claude-in-copilot/",
+"source":"Ourcloudnetwork",
+"date":"2026-12-09",
+"group":"community",
+"found":"2026-12-13"
 }
 },
 "final":"2026-12-09",
@@ -10798,22 +10814,6 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-11",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#1",
-"was":"late Jun 2026",
-"now":"late Mar 2026",
-"seen":"2026-12-11",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#0",
-"was":"early May 2026",
-"now":"early Mar 2026",
 "seen":"2026-12-12",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
@@ -10887,6 +10887,22 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "seen":"2026-12-12",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#0",
+"was":"early May 2026",
+"now":"early Mar 2026",
+"seen":"2026-12-13",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#1",
+"was":"late Jun 2026",
+"now":"late Mar 2026",
+"seen":"2026-12-13",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -11649,6 +11665,14 @@
 "date":"2026-12-08",
 "group":"community",
 "found":"2026-12-08"
+},
+"https://dev.to/crawlhabor/how-to-query-greenhouse-lever-ashby-4-other-ats-boards-in-one-api-call-plus-b2b-domain-231e":{
+"title":"How to Query Greenhouse, Lever, Ashby & 4 Other ATS Boards in One API Call (Plus B2B Domain Enrichment)",
+"link":"https://dev.to/crawlhabor/how-to-query-greenhouse-lever-ashby-4-other-ats-boards-in-one-api-call-plus-b2b-domain-231e",
+"source":"NeonTiger12",
+"date":"2026-12-13",
+"group":"community",
+"found":"2026-12-13"
 }
 },
 "final":"2027-11-15",
@@ -24658,6 +24682,46 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"day":"2026-12-13",
+"cid":"c-mc1552387",
+"type":"material",
+"name":"Microsoft Defender for Identity classic alerts (Remote code execution attempt and pass-the-hash)",
+"group":"microsoft",
+"title":"CVE-2026-105519 Microsoft Internet Information Services Remote Code Execution Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519"
+},
+{
+"day":"2026-12-13",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"community",
+"title":"NemesIIS CVE-2026-142748: patch and rethink legacy IIS",
+"source":"Ourcloudnetwork",
+"link":"https://ourcloudnetwork.com/nemesiis-cve-2026-142748-patch-and-rethink-legacy-iis/"
+},
+{
+"day":"2026-12-13",
+"cid":"c-item-mc1546438",
+"type":"material",
+"name":"Claude models in Copilot are coming into the EU Data Boundary and will be enabled by default",
+"group":"community",
+"title":"Microsoft Updates EU Rollout Rules for Anthropic’s Claude in Copilot",
+"source":"Ourcloudnetwork",
+"link":"https://ourcloudnetwork.com/microsoft-updates-eu-rollout-rules-for-anthropics-claude-in-copilot/"
+},
+{
+"day":"2026-12-13",
+"cid":"c-passkeys-by-default",
+"type":"material",
+"name":"Passkeys by default in Microsoft Entra ID",
+"group":"community",
+"title":"How to Query Greenhouse, Lever, Ashby & 4 Other ATS Boards in One API Call (Plus B2B Domain Enrichment)",
+"source":"NeonTiger12",
+"link":"https://dev.to/crawlhabor/how-to-query-greenhouse-lever-ashby-4-other-ats-boards-in-one-api-call-plus-b2b-domain-231e"
 }
 ],
 "archive":{
@@ -31781,6 +31845,14 @@
 "date":"2026-12-12",
 "group":"community",
 "found":"2026-12-12"
+},
+"https://ourcloudnetwork.com/nemesiis-cve-2026-142748-patch-and-rethink-legacy-iis/":{
+"title":"NemesIIS CVE-2026-142748: patch and rethink legacy IIS",
+"link":"https://ourcloudnetwork.com/nemesiis-cve-2026-142748-patch-and-rethink-legacy-iis/",
+"source":"Ourcloudnetwork",
+"date":"2026-12-10",
+"group":"community",
+"found":"2026-12-13"
 }
 },
 "final":"2026-10-13",
@@ -32948,6 +33020,43 @@
 "updated":"2026-10-13",
 "group":"microsoft",
 "found":"2026-10-14"
+}
+},
+"final":null,
+"type":"Baseline",
+"tech":"Windows",
+"posts":[
+"MC1506291"
+],
+"archivedOn":"2026-12-13"
+},
+"c-mc1506291":{
+"firstSeen":"2026-12-13",
+"lastSeen":"2026-12-13",
+"name":"Manage Administrator protection within Windows 11 security baseline",
+"status":"Archive",
+"members":[
+"MC1506291"
+],
+"log":[],
+"milestones":{
+"MC1506291|posted":{
+"date":"2026-10-13",
+"label":"13 Oct 2026",
+"text":"Posted: Manage Administrator protection within Windows 11 security baseline"
+}
+},
+"moves":[],
+"materials":{
+"https://mc.merill.net/message/MC1506291":{
+"title":"Manage Administrator protection within Windows 11 security baseline",
+"link":"https://mc.merill.net/message/MC1506291",
+"source":"Message Center",
+"id":"MC1506291",
+"date":"2026-10-13",
+"updated":"2026-10-13",
+"group":"microsoft",
+"found":"2026-12-13"
 }
 },
 "final":null,

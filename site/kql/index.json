@@ -127,7 +127,10 @@
   ],
   "purpose": "Succeeded Microsoft.SecurityInsights write and delete operations over 30 days, by caller and operation: the people and service principals whose runbooks and tooling must work in the Defender portal. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azureactivity",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-13"
+  ]
  },
  {
   "file": "2026-12-12-users-who-satisfy-mfa-with-windows-hello-for.kql",
@@ -139,7 +142,10 @@
   ],
   "purpose": "30 days of successful interactive sign-ins with MFA required, expanded over AuthenticationDetails; per user, the device-bound methods seen and whether any other method succeeded. Method names are matched by substring because Microsoft prints them as display text. Not run against a tenant in this pas",
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-13"
+  ]
  },
  {
   "file": "2026-12-12-security-info-registrations-that-add-a-passkey-or.kql",
@@ -151,7 +157,10 @@
   ],
   "purpose": "AuditLogs in the Authentication Methods category over 14 days, filtered to registrations whose result text names a passkey, FIDO2 or passwordless sign-in, with the initiating IP. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-13"
+  ]
  },
  {
   "file": "incidents/2026-12-11-vpn-style-password-spray-then-success-many-failed.kql",
@@ -422,7 +431,8 @@
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/intuneauditlogs",
   "kind": "brief",
   "reused": [
-   "2026-12-12"
+   "2026-12-12",
+   "2026-12-13"
   ]
  },
  {
@@ -437,7 +447,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table",
   "kind": "brief",
   "reused": [
-   "2026-12-12"
+   "2026-12-12",
+   "2026-12-13"
   ]
  },
  {
@@ -452,7 +463,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwarevulnerabilities-table",
   "kind": "brief",
   "reused": [
-   "2026-12-12"
+   "2026-12-12",
+   "2026-12-13"
   ]
  },
  {
@@ -678,7 +690,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-11",
-   "2026-12-12"
+   "2026-12-12",
+   "2026-12-13"
   ]
  },
  {
@@ -694,7 +707,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-11",
-   "2026-12-12"
+   "2026-12-12",
+   "2026-12-13"
   ]
  },
  {
@@ -710,7 +724,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-11",
-   "2026-12-12"
+   "2026-12-12",
+   "2026-12-13"
   ]
  },
  {
@@ -833,7 +848,8 @@
   "reused": [
    "2026-12-10",
    "2026-12-11",
-   "2026-12-12"
+   "2026-12-12",
+   "2026-12-13"
   ]
  },
  {
@@ -850,7 +866,8 @@
   "reused": [
    "2026-12-10",
    "2026-12-11",
-   "2026-12-12"
+   "2026-12-12",
+   "2026-12-13"
   ]
  },
  {
@@ -867,7 +884,8 @@
   "reused": [
    "2026-12-10",
    "2026-12-11",
-   "2026-12-12"
+   "2026-12-12",
+   "2026-12-13"
   ]
  },
  {
@@ -1017,7 +1035,8 @@
    "2026-12-09",
    "2026-12-10",
    "2026-12-11",
-   "2026-12-12"
+   "2026-12-12",
+   "2026-12-13"
   ]
  },
  {
@@ -1035,7 +1054,8 @@
    "2026-12-09",
    "2026-12-10",
    "2026-12-11",
-   "2026-12-12"
+   "2026-12-12",
+   "2026-12-13"
   ]
  },
  {
@@ -1053,7 +1073,8 @@
    "2026-12-09",
    "2026-12-10",
    "2026-12-11",
-   "2026-12-12"
+   "2026-12-12",
+   "2026-12-13"
   ]
  },
  {
