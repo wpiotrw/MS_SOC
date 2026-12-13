@@ -1783,6 +1783,98 @@
      "says": "Exchange Online PowerShell 3.2.0+ cmdlet with -FeatureId, -ModuleId, -Name, -IsFeatureEnabled, -Everyone and -WhatIf; Example 1 disables a Viva Insights feature for all users."
     }
    ]
+  },
+  {
+   "key": "viva-agent-dashboard-preview-ends",
+   "ids": [
+    "MC1166852"
+   ],
+   "title": "Copilot Agent Dashboard stays in preview and is removed on 15 January 2027 - check who has it and switch it off with the AgentDashboard feature policy",
+   "scriptable": true,
+   "checked": "2026-12-13",
+   "blocks": [
+    {
+     "t": "Who the Agent Dashboard is switched on or off for today",
+     "kind": "read",
+     "scopes": "Exchange Online PowerShell 3.2.0+ (Connect-ExchangeOnline); AI Administrator or Global Administrator",
+     "code": "Connect-ExchangeOnline\nGet-VivaModuleFeature -ModuleId VivaInsights -FeatureId AgentDashboard | Format-List\nGet-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId AgentDashboard",
+     "src": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard"
+    },
+    {
+     "t": "Is the dashboard on for one user",
+     "kind": "read",
+     "scopes": "Exchange Online PowerShell 3.2.0+ (Connect-ExchangeOnline); AI Administrator or Global Administrator",
+     "code": "Get-VivaModuleFeatureEnablement -ModuleId VivaInsights -FeatureId AgentDashboard -Identity <user@contoso.com>",
+     "src": "https://learn.microsoft.com/viva/manage-access-policies"
+    },
+    {
+     "t": "Turn the Agent Dashboard off for the whole tenant",
+     "kind": "write",
+     "warn": "Only after leaders and analysts have exported the history they need - the dashboard, its export and the agent insights in the Copilot Dashboard Adoption tab disappear on 15 January 2027 anyway; one tenant-wide policy per feature.",
+     "scopes": "Exchange Online PowerShell 3.2.0+ (Connect-ExchangeOnline); AI Administrator or Global Administrator",
+     "code": "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId AgentDashboard -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone -WhatIf",
+     "src": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy?view=exchange-ps"
+    }
+   ],
+   "sources": [
+    {
+     "t": "Message Center MC1166852",
+     "u": "https://deltapulse.app/item/MC1166852",
+     "says": "Updated 11 December 2026: the Copilot Agent Dashboard will not reach general availability; the preview ends on 15 January 2027 and the dashboard, its export and the agent insights in the Copilot Dashboard Adoption tab go with it - export history before then; access is managed with VFAM controls."
+    },
+    {
+     "t": "Manage settings for the Microsoft Copilot Dashboard, Agent Dashboard, Consumption Dashboard, and Viva Insights web app",
+     "u": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
+     "says": "The Agent Dashboard is on by default; the AI admin turns it on or off at tenant, group or user level with the VFAM control ModuleId VivaInsights, FeatureId AgentDashboard; both the Viva Insights web app control and this one must be enabled."
+    },
+    {
+     "t": "Add-VivaModuleFeaturePolicy",
+     "u": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy?view=exchange-ps",
+     "says": "Adds an access policy for a Viva feature (Exchange Online PowerShell 3.2.0+); -Everyone applies it to the whole tenant, and user or group policies take priority over it."
+    }
+   ]
+  },
+  {
+   "key": "teams-meeting-memory-files",
+   "ids": [
+    "MC1429018"
+   ],
+   "title": "Teams meeting memory (.meeting) files for Copilot and Facilitator - find a meeting's memory container and review the Copilot meeting policy",
+   "scriptable": true,
+   "checked": "2026-12-13",
+   "blocks": [
+    {
+     "t": "Container URL of one meeting's memory file (for eDiscovery or a retention policy scope)",
+     "kind": "read",
+     "scopes": "MicrosoftTeams PowerShell (Connect-MicrosoftTeams); Teams Administrator",
+     "code": "Connect-MicrosoftTeams\nGet-AIGeneratedKnowledgeContainer -ThreadId <meeting thread id> -CallId <call id>",
+     "src": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings"
+    },
+    {
+     "t": "Copilot setting of every Teams meeting policy (memory is created only for meetings with Intelligent Recap)",
+     "kind": "read",
+     "scopes": "MicrosoftTeams PowerShell (Connect-MicrosoftTeams); Teams Administrator",
+     "code": "Get-CsTeamsMeetingPolicy | Select-Object Identity, Copilot",
+     "src": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription"
+    }
+   ],
+   "sources": [
+    {
+     "t": "Message Center MC1429018",
+     "u": "https://deltapulse.app/item/MC1429018",
+     "says": "Updated 8 December 2026: Teams introduces AI-generated meeting memory files (formerly archive files) for Microsoft 365 Copilot and Facilitator; public preview moves to early-mid February 2027 and general availability to mid-late February 2027."
+    },
+    {
+     "t": "Memory for Microsoft Teams Meetings",
+     "u": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
+     "says": "Memory is on by default and controlled by the 'Meeting memory' setting in Teams admin center meeting policies (all meetings, only with transcription, or off); files live in Teams-owned SharePoint Embedded containers, Purview retention overrides the expiry, and Get-AIGeneratedKnowledgeContainer / Remove-AIGeneratedKnowledge find or delete a meeting's memory."
+    },
+    {
+     "t": "Manage Teams meeting transcription",
+     "u": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
+     "says": "The -Copilot parameter of the CsTeamsMeetingPolicy cmdlets sets how Copilot can be used in meetings (Enabled, EnabledWithTranscriptDefaultOn, Disabled)."
+    }
+   ]
   }
  ]
 }
