@@ -1,0 +1,19 @@
+// title: Medusa defence evasion: Windows Defender exclusions and RDP opened in the registry (Defender XDR)
+// date: 2026-12-14
+// product: Defender for Endpoint
+// tables: DeviceRegistryEvents
+// purpose: Threat Research: #StopRansomware: Medusa - over 500 victims, N-day exploits of ScreenConnect, Fortinet EMS, GoAnywhere and BeyondTrust, RMM tools and Rclone exfiltration
+// source: https://www.ic3.gov/CSA/2026/260818.pdf
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// #StopRansomware Medusa (AA25-071A) - Defender exclusions and RDP enabled, as described in the advisory and by Microsoft (Storm-1175)
+// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (DeviceRegistryEvents)
+DeviceRegistryEvents
+| where Timestamp > ago(14d)
+| where ActionType in ("RegistryValueSet","RegistryKeyCreated")
+| where RegistryKey has @"Microsoft\Windows Defender\Exclusions"
+    or (RegistryKey has @"Control\Terminal Server" and RegistryValueName == "fDenyTSConnections" and RegistryValueData == "0")
+| where InitiatingProcessFileName !in~ ("MsMpEng.exe","MpCmdRun.exe")
+| project Timestamp, DeviceName, RegistryKey, RegistryValueName, RegistryValueData, InitiatingProcessFileName, InitiatingProcessCommandLine, InitiatingProcessAccountName
+| sort by Timestamp desc

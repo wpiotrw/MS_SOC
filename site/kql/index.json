@@ -1,5 +1,48 @@
 [
  {
+  "file": "incidents/2026-12-14-medusa-tradecraft-lsass-dump-with-comsvcs-dll-shadow.kql",
+  "title": "Medusa tradecraft: LSASS dump with comsvcs.dll, shadow copy of ntds.dit, Rclone and tunnelling tools (Defender XDR)",
+  "date": "2026-12-14",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "Threat Research: #StopRansomware: Medusa - over 500 victims, N-day exploits of ScreenConnect, Fortinet EMS, GoAnywhere and BeyondTrust, RMM tools and Rclone exfiltration",
+  "source": "https://www.ic3.gov/CSA/2026/260818.pdf",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-stopransomware-medusa-ransomware-2026-08-18"
+ },
+ {
+  "file": "incidents/2026-12-14-medusa-indicators-ips-urls-and-file-hashes-from.kql",
+  "title": "Medusa indicators: IPs, URLs and file hashes from the 18 Aug 2026 advisory (Defender XDR)",
+  "date": "2026-12-14",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents",
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "Threat Research: #StopRansomware: Medusa - over 500 victims, N-day exploits of ScreenConnect, Fortinet EMS, GoAnywhere and BeyondTrust, RMM tools and Rclone exfiltration",
+  "source": "https://www.ic3.gov/CSA/2026/260818.pdf",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-stopransomware-medusa-ransomware-2026-08-18"
+ },
+ {
+  "file": "incidents/2026-12-14-medusa-defence-evasion-windows-defender-exclusions-and-rdp.kql",
+  "title": "Medusa defence evasion: Windows Defender exclusions and RDP opened in the registry (Defender XDR)",
+  "date": "2026-12-14",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceRegistryEvents"
+  ],
+  "purpose": "Threat Research: #StopRansomware: Medusa - over 500 victims, N-day exploits of ScreenConnect, Fortinet EMS, GoAnywhere and BeyondTrust, RMM tools and Rclone exfiltration",
+  "source": "https://www.ic3.gov/CSA/2026/260818.pdf",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-stopransomware-medusa-ransomware-2026-08-18"
+ },
+ {
   "file": "2026-12-13-who-joined-purview-role-groups-in-the-last.kql",
   "title": "Who joined Purview role groups in the last 30 days, with the new Data Classification Contributor role group flagged before Microsoft starts assigning it to its ",
   "date": "2026-12-13",
@@ -9,7 +52,10 @@
   ],
   "purpose": "Security & Compliance role group membership and role group changes over 30 days, by role group and actor; a human or app added to Data Classification Contributor is the anomaly. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/officeactivity",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-14"
+  ]
  },
  {
   "file": "2026-12-13-service-principals-calling-microsoft-graph-app-only-from.kql",
@@ -21,7 +67,10 @@
   ],
   "purpose": "App-only Graph requests in the last day from IPs the same service principal did not use in the 14 days before, with request counts and sample URIs. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-14"
+  ]
  },
  {
   "file": "2026-12-13-credentials-added-to-applications-and-service-principals-in.kql",
@@ -33,7 +82,10 @@
   ],
   "purpose": "Entra audit records for certificate and secret changes on applications and service principals over 7 days, with the initiating user or app and the target. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-14"
+  ]
  },
  {
   "file": "incidents/2026-12-12-new-aspx-ashx-asmx-files-or-godpotato-written.kql",

@@ -1,0 +1,20 @@
+// title: Medusa tradecraft: LSASS dump with comsvcs.dll, shadow copy of ntds.dit, Rclone and tunnelling tools (Defender XDR)
+// date: 2026-12-14
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: Threat Research: #StopRansomware: Medusa - over 500 victims, N-day exploits of ScreenConnect, Fortinet EMS, GoAnywhere and BeyondTrust, RMM tools and Rclone exfiltration
+// source: https://www.ic3.gov/CSA/2026/260818.pdf
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// #StopRansomware Medusa (AA25-071A) - credential theft, exfiltration and tunnelling tools named in the advisory
+// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (DeviceProcessEvents)
+DeviceProcessEvents
+| where Timestamp > ago(14d)
+| where (ProcessCommandLine has "comsvcs" and ProcessCommandLine has "MiniDump")
+    or (FileName =~ "vssadmin.exe" and ProcessCommandLine has "create shadow")
+    or (ProcessCommandLine has_any ("ntds.dit", "\\SYSTEM", "\\SECURITY") and FileName in~ ("cmd.exe","powershell.exe","esentutl.exe","reg.exe"))
+    or FileName in~ ("rclone.exe","cloudflared.exe","nezha-agent.exe","gaze.exe","lsp.exe","storm.exe","schost.exe")
+    or ProcessCommandLine has_any ("ngconf.txt","ligolo","interact.sh","oast.")
+| project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName, SHA1
+| sort by Timestamp desc

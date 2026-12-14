@@ -1,0 +1,24 @@
+// title: Medusa indicators: IPs, URLs and file hashes from the 18 Aug 2026 advisory (Defender XDR)
+// date: 2026-12-14
+// product: Defender for Endpoint
+// tables: DeviceFileEvents, DeviceNetworkEvents
+// purpose: Threat Research: #StopRansomware: Medusa - over 500 victims, N-day exploits of ScreenConnect, Fortinet EMS, GoAnywhere and BeyondTrust, RMM tools and Rclone exfiltration
+// source: https://www.ic3.gov/CSA/2026/260818.pdf
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// #StopRansomware Medusa (AA25-071A, updated 18 Aug 2026) - network and file indicators from the advisory
+// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (DeviceNetworkEvents, DeviceFileEvents)
+let MedusaIPs = dynamic(["143.244.47.89","167.88.166.173","143.110.243.154","37.221.66.239","185.135.86.185","85.155.186.121","83.138.53.139","94.156.67.145","45.61.150.94","185.238.231.16","185.238.231.4","185.238.231.77","185.238.231.85","185.238.231.98","23.234.89.195","23.234.106.242","23.234.93.112","146.70.172.247","155.2.215.69","155.2.215.71","37.19.21.180"]);
+let MedusaHosts = dynamic(["requestcatcher.com","erp.ranasons.com"]);
+let MedusaMD5 = dynamic(["2c7f328feeb94608aaaf99ec70cb0323","d796259c44be852327623fd2e40c47f2","4d0b6e3c9c33550a005e41663a1977cb","eb05429d25fc57b476428cdb0a134b2f","44370f5c977e415981febf7dbb87a85c","8f11d9067da087cb4185fa804caac2df"]);
+union
+(DeviceNetworkEvents
+ | where Timestamp > ago(30d)
+ | where RemoteIP in (MedusaIPs) or RemoteUrl has_any (MedusaHosts)
+ | project Timestamp, DeviceName, Hit = strcat(RemoteIP, " ", RemoteUrl), InitiatingProcessFileName, InitiatingProcessAccountName),
+(DeviceFileEvents
+ | where Timestamp > ago(30d)
+ | where MD5 in (MedusaMD5) or SHA1 == "2df705c9be0465f1c73a9f5d35147723deb16b5e" or FileName =~ "!!!READ_ME_MEDUSA!!!.txt"
+ | project Timestamp, DeviceName, Hit = strcat(FileName, " ", MD5), InitiatingProcessFileName, InitiatingProcessAccountName)
+| sort by Timestamp desc
