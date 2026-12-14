@@ -43,6 +43,278 @@
   "incident": "auto-stopransomware-medusa-ransomware-2026-08-18"
  },
  {
+  "file": "articles/2026-12-14-scenario-2.kql",
+  "title": "Scenario #2",
+  "date": "2026-12-14",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Ho, Ho, Homoglyph Attacks, and How to Detect Them",
+  "source": "https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-ho-ho-homoglyph-attacks-and-how-to-detec-2026-12-14"
+ },
+ {
+  "file": "articles/2026-12-14-scenario-1.kql",
+  "title": "Scenario #1",
+  "date": "2026-12-14",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Ho, Ho, Homoglyph Attacks, and How to Detect Them",
+  "source": "https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-ho-ho-homoglyph-attacks-and-how-to-detec-2026-12-14"
+ },
+ {
+  "file": "articles/2026-12-14-original-ascii-and-latin-lookalikes.kql",
+  "title": "Original ASCII and Latin lookalikes",
+  "date": "2026-12-14",
+  "product": "",
+  "tables": [],
+  "purpose": "From the article: Ho, Ho, Homoglyph Attacks, and How to Detect Them",
+  "source": "https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-ho-ho-homoglyph-attacks-and-how-to-detec-2026-12-14"
+ },
+ {
+  "file": "articles/2026-12-14-ho-ho-homoglyph-attacks-and-how-to-detect.kql",
+  "title": "Ho, Ho, Homoglyph Attacks, and How to Detect Them",
+  "date": "2026-12-14",
+  "product": "",
+  "tables": [],
+  "purpose": "From the article: Ho, Ho, Homoglyph Attacks, and How to Detect Them",
+  "source": "https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-ho-ho-homoglyph-attacks-and-how-to-detec-2026-12-14"
+ },
+ {
+  "file": "articles/2026-12-14-ho-ho-homoglyph-attacks-and-how-to-detect-9.kql",
+  "title": "Ho, Ho, Homoglyph Attacks, and How to Detect Them",
+  "date": "2026-12-14",
+  "product": "",
+  "tables": [],
+  "purpose": "From the article: Ho, Ho, Homoglyph Attacks, and How to Detect Them",
+  "source": "https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-ho-ho-homoglyph-attacks-and-how-to-detec-2026-12-14"
+ },
+ {
+  "file": "articles/2026-12-14-ho-ho-homoglyph-attacks-and-how-to-detect-8.kql",
+  "title": "Ho, Ho, Homoglyph Attacks, and How to Detect Them",
+  "date": "2026-12-14",
+  "product": "",
+  "tables": [],
+  "purpose": "From the article: Ho, Ho, Homoglyph Attacks, and How to Detect Them",
+  "source": "https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-ho-ho-homoglyph-attacks-and-how-to-detec-2026-12-14"
+ },
+ {
+  "file": "articles/2026-12-14-ho-ho-homoglyph-attacks-and-how-to-detect-7.kql",
+  "title": "Ho, Ho, Homoglyph Attacks, and How to Detect Them",
+  "date": "2026-12-14",
+  "product": "",
+  "tables": [],
+  "purpose": "From the article: Ho, Ho, Homoglyph Attacks, and How to Detect Them",
+  "source": "https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-ho-ho-homoglyph-attacks-and-how-to-detec-2026-12-14"
+ },
+ {
+  "file": "articles/2026-12-14-ho-ho-homoglyph-attacks-and-how-to-detect-6.kql",
+  "title": "Ho, Ho, Homoglyph Attacks, and How to Detect Them",
+  "date": "2026-12-14",
+  "product": "",
+  "tables": [],
+  "purpose": "From the article: Ho, Ho, Homoglyph Attacks, and How to Detect Them",
+  "source": "https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-ho-ho-homoglyph-attacks-and-how-to-detec-2026-12-14"
+ },
+ {
+  "file": "articles/2026-12-14-ho-ho-homoglyph-attacks-and-how-to-detect-5.kql",
+  "title": "Ho, Ho, Homoglyph Attacks, and How to Detect Them",
+  "date": "2026-12-14",
+  "product": "",
+  "tables": [],
+  "purpose": "From the article: Ho, Ho, Homoglyph Attacks, and How to Detect Them",
+  "source": "https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-ho-ho-homoglyph-attacks-and-how-to-detec-2026-12-14"
+ },
+ {
+  "file": "articles/2026-12-14-ho-ho-homoglyph-attacks-and-how-to-detect-4.kql",
+  "title": "Ho, Ho, Homoglyph Attacks, and How to Detect Them",
+  "date": "2026-12-14",
+  "product": "",
+  "tables": [],
+  "purpose": "From the article: Ho, Ho, Homoglyph Attacks, and How to Detect Them",
+  "source": "https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-ho-ho-homoglyph-attacks-and-how-to-detec-2026-12-14"
+ },
+ {
+  "file": "articles/2026-12-14-ho-ho-homoglyph-attacks-and-how-to-detect-3.kql",
+  "title": "Ho, Ho, Homoglyph Attacks, and How to Detect Them",
+  "date": "2026-12-14",
+  "product": "",
+  "tables": [],
+  "purpose": "From the article: Ho, Ho, Homoglyph Attacks, and How to Detect Them",
+  "source": "https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-ho-ho-homoglyph-attacks-and-how-to-detec-2026-12-14"
+ },
+ {
+  "file": "articles/2026-12-14-ho-ho-homoglyph-attacks-and-how-to-detect-2.kql",
+  "title": "Ho, Ho, Homoglyph Attacks, and How to Detect Them",
+  "date": "2026-12-14",
+  "product": "",
+  "tables": [],
+  "purpose": "From the article: Ho, Ho, Homoglyph Attacks, and How to Detect Them",
+  "source": "https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-ho-ho-homoglyph-attacks-and-how-to-detec-2026-12-14"
+ },
+ {
+  "file": "articles/2026-12-14-ho-ho-homoglyph-attacks-and-how-to-detect-10.kql",
+  "title": "Ho, Ho, Homoglyph Attacks, and How to Detect Them",
+  "date": "2026-12-14",
+  "product": "",
+  "tables": [],
+  "purpose": "From the article: Ho, Ho, Homoglyph Attacks, and How to Detect Them",
+  "source": "https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-ho-ho-homoglyph-attacks-and-how-to-detec-2026-12-14"
+ },
+ {
+  "file": "articles/2026-12-14-detection-4-html-attachment-phishing-with-salary-or.kql",
+  "title": "Detection 4: HTML Attachment Phishing with Salary or Bonus Themed Lure Delivering Credential-Stealing Kit",
+  "date": "2026-12-14",
+  "product": "Defender for Office 365",
+  "tables": [
+   "EmailAttachmentInfo",
+   "EmailEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Monday, December 14, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-14-detection-engineering-brief-monday-december-14-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-14-detection-engineering-brief-monday-december-14-2026/"
+ },
+ {
+  "file": "articles/2026-12-14-detection-3-nemesiis-unexpected-process-execution-chain-from.kql",
+  "title": "Detection 3: NemesIIS - Unexpected Process Execution Chain from IIS Worker Process Post-Compromise",
+  "date": "2026-12-14",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Monday, December 14, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-14-detection-engineering-brief-monday-december-14-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-14-detection-engineering-brief-monday-december-14-2026/",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-14-detection-2-nemesiis-webshell-post-exploitation-discovery-co.kql",
+  "title": "Detection 2: NemesIIS - Webshell Post-Exploitation Discovery Commands from IIS Worker Process",
+  "date": "2026-12-14",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Monday, December 14, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-14-detection-engineering-brief-monday-december-14-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-14-detection-engineering-brief-monday-december-14-2026/",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-14-detection-1-nemesiis-iis-worker-process-spawning-command.kql",
+  "title": "Detection 1: NemesIIS - IIS Worker Process Spawning Command Shell (CVE-2026-142748)",
+  "date": "2026-12-14",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Monday, December 14, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-14-detection-engineering-brief-monday-december-14-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-14-detection-engineering-brief-monday-december-14-2026/",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-14-default-ignorable-code-points.kql",
+  "title": "default-ignorable code points",
+  "date": "2026-12-14",
+  "product": "",
+  "tables": [],
+  "purpose": "From the article: Ho, Ho, Homoglyph Attacks, and How to Detect Them",
+  "source": "https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-ho-ho-homoglyph-attacks-and-how-to-detec-2026-12-14"
+ },
+ {
+  "file": "articles/2026-12-14-building-a-script-analysis-function-in-kql.kql",
+  "title": "Building a Script Analysis Function in KQL",
+  "date": "2026-12-14",
+  "product": "",
+  "tables": [],
+  "purpose": "From the article: Ho, Ho, Homoglyph Attacks, and How to Detect Them",
+  "source": "https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-ho-ho-homoglyph-attacks-and-how-to-detec-2026-12-14"
+ },
+ {
+  "file": "articles/2026-12-14-analyze-homoglyphs-function-in-kql.kql",
+  "title": "Analyze Homoglyphs Function in KQL",
+  "date": "2026-12-14",
+  "product": "",
+  "tables": [],
+  "purpose": "From the article: Ho, Ho, Homoglyph Attacks, and How to Detect Them",
+  "source": "https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-ho-ho-homoglyph-attacks-and-how-to-detec-2026-12-14"
+ },
+ {
   "file": "2026-12-13-who-joined-purview-role-groups-in-the-last.kql",
   "title": "Who joined Purview role groups in the last 30 days, with the new Data Classification Contributor role group flagged before Microsoft starts assigning it to its ",
   "date": "2026-12-13",
@@ -9708,7 +9980,8 @@
   "source": "https://devsecopsdadattack.com/2026-11-02-detection-engineering-brief-monday-november-2-2026/",
   "kind": "article",
   "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
-  "link": "https://devsecopsdadattack.com/2026-11-02-detection-engineering-brief-monday-november-2-2026/"
+  "link": "https://devsecopsdadattack.com/2026-11-02-detection-engineering-brief-monday-november-2-2026/",
+  "incident": "auto-stopransomware-medusa-ransomware-2026-08-18"
  },
  {
   "file": "articles/2026-11-02-detection-4-ad-cs-esc1-abuse-low-privileged.kql",
@@ -9892,7 +10165,8 @@
   "source": "https://devsecopsdadattack.com/2026-11-01-detection-engineering-brief-sunday-november-1-2026/",
   "kind": "article",
   "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
-  "link": "https://devsecopsdadattack.com/2026-11-01-detection-engineering-brief-sunday-november-1-2026/"
+  "link": "https://devsecopsdadattack.com/2026-11-01-detection-engineering-brief-sunday-november-1-2026/",
+  "incident": "auto-stopransomware-medusa-ransomware-2026-08-18"
  },
  {
   "file": "articles/2026-11-01-detection-4-kerberos-ticket-request-anomaly-following-ad.kql",
@@ -10039,7 +10313,8 @@
   "source": "https://devsecopsdadattack.com/2026-10-31-detection-engineering-brief-saturday-october-31-2026/",
   "kind": "article",
   "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
-  "link": "https://devsecopsdadattack.com/2026-10-31-detection-engineering-brief-saturday-october-31-2026/"
+  "link": "https://devsecopsdadattack.com/2026-10-31-detection-engineering-brief-saturday-october-31-2026/",
+  "incident": "auto-stopransomware-medusa-ransomware-2026-08-18"
  },
  {
   "file": "articles/2026-10-31-detection-2-kerberos-pkinit-authentication-following-ad-cs.kql",

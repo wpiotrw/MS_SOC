@@ -1,0 +1,28 @@
+// title: Ho, Ho, Homoglyph Attacks, and How to Detect Them
+// date: 2026-12-14
+// product: 
+// tables: 
+// purpose: From the article: Ho, Ho, Homoglyph Attacks, and How to Detect Them
+// source: https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let DefaultIgnorables = materialize (
+    externaldata (Line: string)
+    [
+        h@"https://www.unicode.org/Public/UCD/latest/ucd/DerivedCoreProperties.txt"
+    ]
+    with (format = "txt")
+    | where Line !startswith "#" and isnotempty(Line)
+    | extend Line = trim(@" \t", replace_regex(Line, @"#.*$", ""))
+    | extend Parts = split(Line, ";")
+    | extend CodePointRange = trim(@"\s+", tostring(Parts[0]))
+    | extend Property = trim(@"\s+", tostring(Parts[1]))
+    | where Property == "Default_Ignorable_Code_Point"
+    | extend RangeParts = split(CodePointRange, "..")
+    | extend RangeStart = tolong(strcat("0x", tostring(RangeParts[0])))
+    | extend RangeEnd = tolong(strcat("0x", tostring(RangeParts[ array_length(RangeParts) - 1 ])))
+    | mv-expand CodePointDec = range(RangeStart, RangeEnd, 1) to typeof(long)
+    | extend CodePointHex = tohex(CodePointDec, 4)
+    | project CodePointHex, CodePointDec, RangeParts, RangeStart, RangeEnd
+);

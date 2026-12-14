@@ -1,0 +1,72 @@
+// title: Original ASCII and Latin lookalikes
+// date: 2026-12-14
+// product: 
+// tables: 
+// purpose: From the article: Ho, Ho, Homoglyph Attacks, and How to Detect Them
+// source: https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let TestData = datatable(Variant:string)
+[
+    // Original ASCII and Latin lookalikes
+    "paypal.com",        // Original ASCII Latin lowercase
+    "paypa1.com",        // Digit one instead of lowercase l (U+0031)
+    "paypa|.com",        // Vertical line instead of lowercase l (U+007C)
+    "paypaⅼ.com",        // Small Roman numeral fifty (U+217C)
+    // Cyrillic and Greek confusables
+    "раураl.com",        // Cyrillic р а у р а + Latin l
+    "pаypаl.com",        // Cyrillic а characters (U+0430) instead of Latin a
+    "раураӏ.com",        // Cyrillic р а у р а + Cyrillic palochka ӏ (U+04CF)
+    "pаyрal.com",        // Mixed Cyrillic а (U+0430), р (U+0440) and Latin
+    "pαypal.com",        // Greek alpha α (U+03B1) instead of Latin a
+    "pаypаl.com",        // Cyrillic а characters in multiple positions
+    // Precomposed accented Latin characters
+    "páypal.com",        // Latin a with acute accent (U+00E1)
+    "pàypal.com",        // Latin a with grave accent (U+00E0)
+    "päypal.com",        // Latin a with diaeresis (U+00E4)
+    "pâypal.com",        // Latin a with circumflex (U+00E2)
+    "pǎypal.com",        // Latin a with caron (U+01CE)
+    "pãypal.com",        // Latin a with tilde (U+00E3)
+    "paypál.com",        // Latin a with acute accent (U+00E1)
+    "paypàl.com",        // Latin a with grave accent (U+00E0)
+    "paypäl.com",        // Latin a with diaeresis (U+00E4)
+    "paypâl.com",        // Latin a with circumflex (U+00E2)
+    "paypǎl.com",        // Latin a with caron (U+01CE)
+    // Combining marks
+    "payp̃al.com",       // Combining tilde applied to p (U+0303)
+    "paypál.com",       // Combining acute accent applied to a (U+0301)
+    "paypäl.com",       // Combining diaeresis applied to a (U+0308)
+    "pа́ypal.com",       // Cyrillic а followed by combining acute accent
+    // Multi-level canonical decomposition
+    "pạypal.com",        // Latin a with dot below (U+1EA1)
+    "pậypal.com",        // Latin a with circumflex and dot below (U+1EAD)
+    "pặypal.com",        // Latin a with breve and dot below (U+1EB7)
+    "pắypal.com",        // Latin a with breve and acute (U+1EAF)
+    "pằypal.com",        // Latin a with breve and grave (U+1EB1)
+    "pẳypal.com",        // Latin a with breve and hook above (U+1EB3)
+    "pẵypal.com",        // Latin a with breve and tilde (U+1EB5)
+    "pấypal.com",        // Latin a with circumflex and acute (U+1EA5)
+    "pầypal.com",        // Latin a with circumflex and grave (U+1EA7)
+    "pẩypal.com",        // Latin a with circumflex and hook above (U+1EA9)
+    "pẫypal.com",        // Latin a with circumflex and tilde (U+1EAB)
+    "pǻypal.com",        // Latin a with ring above and acute (U+01FB)
+    "pǟypal.com",        // Latin a with diaeresis and macron (U+01DF)
+    "pǡypal.com",        // Latin a with dot above and macron (U+01E1)
+    // Compatibility decomposition
+    "ｐａｙｐａｌ.com",   // Fullwidth Latin letters
+    "ⓟⓐⓨⓟⓐⓛ.com",      // Circled Latin lowercase letters
+    "𝐩𝐚𝐲𝐩𝐚𝐥.com",      // Mathematical bold Latin lowercase letters
+    "𝖕𝖆𝖞𝖕𝖆𝖑.com",      // Mathematical Fraktur Latin lowercase letters
+    "𝕡𝕒𝕪𝕡𝕒𝕝.com",      // Double-struck Latin letters
+    "paypaℓ.com",        // Script small l (U+2113)
+    "p⒜ypal.com",        // Parenthesized Latin small a (U+249C)
+    "pₐypal.com",        // Subscript Latin small a (U+2090)
+    "pªypal.com",        // Feminine ordinal indicator (U+00AA)
+    // Default_Ignorable_Code_Point characters
+    "pay​pal.com",  // Zero-width space (U+200B)
+    "pay‍pal.com", // Zero-width joiner (U+200D)
+    "pay­pal.com",  // Soft hyphen (U+00AD)
+];
+TestData
+| invoke CustomSkeleton("Variant")

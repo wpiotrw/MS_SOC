@@ -1,0 +1,32 @@
+// title: Ho, Ho, Homoglyph Attacks, and How to Detect Them
+// date: 2026-12-14
+// product: 
+// tables: 
+// purpose: From the article: Ho, Ho, Homoglyph Attacks, and How to Detect Them
+// source: https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let UnicodeScripts = materialize(
+    externaldata(Line:string)
+    [
+        h@"https://www.unicode.org/Public/UCD/latest/ucd/Scripts.txt"
+    ]
+    with (format="txt")
+    | where Line !startswith "#" and isnotempty(Line)
+    | extend Line = replace_regex(Line, @"#.*$", "")
+    | extend Parts = split(Line, ";")
+    | extend CodePointsRangeHex = trim(@"\s+", tostring(Parts[0]))
+    | extend Script = trim(@"\s+", tostring(Parts[1]))
+    | extend RangeParts = split(CodePointsRangeHex, "..")
+    | extend StartCodePointHex = tostring(RangeParts[0])
+    | extend StartCodePointDec = tolong(strcat("0x", StartCodePointHex))
+    | extend EndCodeCodePointHex = tostring(RangeParts[-1])
+    | extend EndCodeCodePointDec = tolong(strcat("0x", EndCodeCodePointHex))
+    | project StartCodePointHex, EndCodeCodePointHex, StartCodePointDec, EndCodeCodePointDec, Script
+    | extend CodePointsDec = range(StartCodePointDec, EndCodeCodePointDec, 1)
+    | mv-expand CodePointDec = CodePointsDec to typeof(long)
+    | extend CodePointHex = substring(strcat("000000", toupper(tohex(CodePointDec))), -4)
+    | extend Character = unicode_codepoints_to_string(CodePointDec)
+    | project CodePointHex, CodePointDec, Character, Script
+);

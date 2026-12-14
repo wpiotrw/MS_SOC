@@ -1,0 +1,21 @@
+// title: Ho, Ho, Homoglyph Attacks, and How to Detect Them
+// date: 2026-12-14
+// product: 
+// tables: 
+// purpose: From the article: Ho, Ho, Homoglyph Attacks, and How to Detect Them
+// source: https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let Decompose = (InputT:(RowId:long, item_index:string, CP:long)) {
+    InputT
+    | join kind=leftouter (
+        Decompositions
+        | project CP=CodePointDec, Decomposition=DecompositionCodePointsDec
+    ) on CP
+    | extend Decomposition = iff(array_length(Decomposition) == 0, pack_array(CP), Decomposition)
+    | mv-expand with_itemindex=DecomposeIndex DCP=Decomposition to typeof(long)
+    | extend item_index = strcat(item_index, ".", Pad(tostring(DecomposeIndex)))
+    | project RowId, item_index, CP=DCP
+};
+let T1 = materialize(Decompose(T0));

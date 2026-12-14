@@ -1,0 +1,102 @@
+// title: Building a Script Analysis Function in KQL
+// date: 2026-12-14
+// product: 
+// tables: 
+// purpose: From the article: Ho, Ho, Homoglyph Attacks, and How to Detect Them
+// source: https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let AnalyzeScript = (tbl: (*), ColumnA: string) {
+    let UnicodeScripts = materialize(
+        externaldata(Line:string)
+        [
+            h@"https://www.unicode.org/Public/UCD/latest/ucd/Scripts.txt"
+        ]
+        with (format="txt")
+        | where Line !startswith "#" and isnotempty(Line)
+        | extend Line = replace_regex(Line, @"#.*$", "")
+        | extend Parts = split(Line, ";")
+        | extend CodePointsRangeHex = trim(@"\s+", tostring(Parts[0]))
+        | extend Script = trim(@"\s+", tostring(Parts[1]))
+        | extend RangeParts = split(CodePointsRangeHex, "..")
+        | extend StartCodePointHex = tostring(RangeParts[0])
+        | extend StartCodePointDec = tolong(strcat("0x", StartCodePointHex))
+        | extend EndCodeCodePointHex = tostring(RangeParts[-1])
+        | extend EndCodeCodePointDec = tolong(strcat("0x", EndCodeCodePointHex))
+        | project StartCodePointHex, EndCodeCodePointHex, StartCodePointDec, EndCodeCodePointDec, Script
+        | extend CodePointsDec = range(StartCodePointDec, EndCodeCodePointDec, 1)
+        | mv-expand CodePointDec = CodePointsDec to typeof(long)
+        | extend CodePointHex = substring(strcat("000000", toupper(tohex(CodePointDec))), -4)
+        | extend Character = unicode_codepoints_to_string(CodePointDec)
+        | project CodePointHex, CodePointDec, Character, Script
+    );
+    let Confusables = materialize (
+        externaldata (Line: string)
+        [
+            h@"https://www.unicode.org/Public/security/latest/confusables.txt"
+        ]
+        with (format = "txt")
+        | where Line !startswith "#" and isnotempty(Line)
+        | extend Parts = split(Line, ";")
+        | extend SourceCodePointHex = trim(@"\s+", tostring(Parts[0]))
+        | extend TargetCodePointHex = trim(@"\s+", tostring(Parts[1]))
+        | extend SourceCodePointDec = tolong(strcat("0x", SourceCodePointHex))
+        | extend SourceCharacter = unicode_codepoints_to_string(SourceCodePointDec)
+        | mv-apply with_itemindex = i Hex = split(TargetCodePointHex, " ") to typeof(string) on (
+            order by i asc
+            | extend TargetCodePointDec = tolong(strcat("0x", Hex))
+            | summarize
+                TargetCodePointsDec = make_list(TargetCodePointDec),
+                TargetCharacters = strcat_array(
+                    make_list(unicode_codepoints_to_string(TargetCodePointDec)), ""
+                )
+        )
+        | project
+            SourceCodePointHex,
+            SourceCodePointDec,
+            SourceCharacter,
+            TargetCodePointHex,
+            TargetCodePointsDec,
+            TargetCharacters
+    );
+    let T = materialize(
+        tbl
+        | serialize
+        | extend RowId = row_number()
+        | extend ColumnA = tostring(column_ifexists(ColumnA, ""))
+        | extend CodePoints = unicode_codepoints_from_string(ColumnA)
+    );
+    let T11 = materialize (T
+    | mv-expand CodePointDec = CodePoints to typeof(long)
+    | lookup kind=leftouter (UnicodeScripts) on CodePointDec
+    | lookup kind=leftouter (Confusables) on $left.CodePointDec == $right.SourceCodePointDec
+    | summarize
+        Characters = make_set(unicode_codepoints_to_string(pack_array(CodePointDec))),
+        ConfusableCharacters = make_set_if(
+            unicode_codepoints_to_string(pack_array(CodePointDec)),
+            isnotempty(TargetCodePointsDec)
+        ),
+        ConfusableCharacterMappings = make_set_if(
+            strcat(
+                unicode_codepoints_to_string(pack_array(CodePointDec)),
+                " -> ",
+                unicode_codepoints_to_string(TargetCodePointsDec)
+            ),
+            isnotempty(TargetCodePointsDec)
+        ),
+        ConfusableScripts = make_set_if(Script, isnotempty(TargetCodePointsDec)),
+        arg_max(RowId, *)
+        by RowId, Script
+    | summarize
+        Scripts = make_set(Script),
+        CharactersPerScript = make_bag(pack(Script, Characters)),
+        ConfusableCharacters = make_set(ConfusableCharacters),
+        ConfusableCharacterMappings = make_set(ConfusableCharacterMappings),
+        ConfusableScripts = make_set(ConfusableScripts)
+        by RowId
+    );
+    T
+    | join kind=inner (T11) on RowId
+    | project-away RowId, RowId1, ColumnA
+};

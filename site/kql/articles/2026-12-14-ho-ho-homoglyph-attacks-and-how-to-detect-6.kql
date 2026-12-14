@@ -1,0 +1,38 @@
+// title: Ho, Ho, Homoglyph Attacks, and How to Detect Them
+// date: 2026-12-14
+// product: 
+// tables: 
+// purpose: From the article: Ho, Ho, Homoglyph Attacks, and How to Detect Them
+// source: https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let Confusables = materialize (
+    externaldata (Line: string)
+    [
+        h@"https://www.unicode.org/Public/security/latest/confusables.txt"
+    ]
+    with (format = "txt")
+    | where Line !startswith "#" and isnotempty(Line)
+    | extend Parts = split(Line, ";")
+    | extend SourceCodePointHex = trim(@"\s+", tostring(Parts[0]))
+    | extend TargetCodePointHex = trim(@"\s+", tostring(Parts[1]))
+    | extend SourceCodePointDec = tolong(strcat("0x", SourceCodePointHex))
+    | extend SourceCharacter = unicode_codepoints_to_string(SourceCodePointDec)
+    | mv-apply with_itemindex = i Hex = split(TargetCodePointHex, " ") to typeof(string) on (
+        order by i asc
+        | extend TargetCodePointDec = tolong(strcat("0x", Hex))
+        | summarize
+            TargetCodePointsDec = make_list(TargetCodePointDec),
+            TargetCharacters = strcat_array(
+                make_list(unicode_codepoints_to_string(TargetCodePointDec)), ""
+            )
+    )
+    | project
+        SourceCodePointHex,
+        SourceCodePointDec,
+        SourceCharacter,
+        TargetCodePointHex,
+        TargetCodePointsDec,
+        TargetCharacters
+);

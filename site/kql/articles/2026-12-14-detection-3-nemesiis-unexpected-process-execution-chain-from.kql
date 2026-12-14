@@ -1,0 +1,31 @@
+// title: Detection 3: NemesIIS - Unexpected Process Execution Chain from IIS Worker Process Post-Compromise
+// date: 2026-12-14
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: From the article: Detection Engineering Brief - Monday, December 14, 2026
+// source: https://devsecopsdadattack.com/2026-12-14-detection-engineering-brief-monday-december-14-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let KnownIISChildren = dynamic([
+    "iisreset.exe",
+    "appcmd.exe",
+    "wermgr.exe",
+    "conhost.exe",
+    "WerFault.exe",
+    "aspnet_compiler.exe",
+    "aspnet_state.exe",
+    "w3wp.exe"
+]);
+DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where InitiatingProcessFileName in~ ("w3wp.exe", "aspnet_wp.exe")
+| where not(FileName in~(KnownIISChildren))
+| summarize
+    SpawnedProcesses = make_set(FileName, 50),
+    CommandLines = make_set(ProcessCommandLine, 50),
+    FirstSeen = min(Timestamp),
+    LastSeen = max(Timestamp),
+    EventCount = count()
+    by DeviceName, DeviceId, AccountName, AccountSid, InitiatingProcessFileName
+| order by EventCount desc

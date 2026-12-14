@@ -1,0 +1,18 @@
+// title: default-ignorable code points
+// date: 2026-12-14
+// product: 
+// tables: 
+// purpose: From the article: Ho, Ho, Homoglyph Attacks, and How to Detect Them
+// source: https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let T5 = T4
+| join kind=leftanti (DefaultIgnorables| project CP = CodePointDec) on CP
+| join kind=leftouter (Decompositions | project CP=CodePointDec, Category) on CP
+| where Category !in ("Mn", "Mc", "Me")
+| join kind=leftouter (Confusables | project CP = SourceCodePointDec, ConfusableTarget = TargetCodePointsDec) on CP
+| extend ConfusableTarget = iff(isnull(ConfusableTarget), pack_array(CP), ConfusableTarget)
+| mv-expand with_itemindex = ConfusableIndex CP2 = ConfusableTarget to typeof(long)
+| extend item_index = strcat(item_index, ".", Pad(tostring(ConfusableIndex)))
+| project RowId, item_index, CP = CP2;

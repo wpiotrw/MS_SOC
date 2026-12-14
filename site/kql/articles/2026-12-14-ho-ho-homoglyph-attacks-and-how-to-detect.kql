@@ -1,0 +1,145 @@
+// title: Ho, Ho, Homoglyph Attacks, and How to Detect Them
+// date: 2026-12-14
+// product: 
+// tables: 
+// purpose: From the article: Ho, Ho, Homoglyph Attacks, and How to Detect Them
+// source: https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let CustomSkeleton = (tbl: (*), ColumnA: string) {
+    let Decompositions = materialize (
+      externaldata (Line: string)
+      [
+      h@"https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt"
+      ]
+      with (format = "txt")
+      | extend Parts = split(Line, ";")
+      | extend CodePointHex = tostring(Parts[0])
+      | extend CodePointDec = tolong(strcat("0x", CodePointHex))
+      | extend Character = unicode_codepoints_to_string(CodePointDec)
+      | extend CCC = tostring(Parts[3])
+      | extend Category = tostring(Parts[2])
+      | extend DecompositionHex = tostring(Parts[5])
+      | extend CleanDecompositionHex = replace_regex(DecompositionHex, @"^<[^>]+>\s*", "")
+      | extend DecompositionCodePointsHex = CleanDecompositionHex
+      | mv-apply with_itemindex = i Hex = split(CleanDecompositionHex, " ") to typeof (string) on (
+          order by i asc
+          | summarize DecompositionCodePointsDec = make_list(tolong(strcat("0x", Hex)))
+          )
+      | mv-apply with_itemindex=Index CodePoint=DecompositionCodePointsDec on (
+          extend Character = unicode_codepoints_to_string(pack_array(toint(CodePoint)))
+          | order by Index asc
+          | summarize DecompositionCharacters = strcat_array(make_list(Character), " ")
+      )
+      | project
+          CodePointHex,
+          DecompositionCodePointsHex,
+          CodePointDec,
+          DecompositionCodePointsDec,
+          Character,
+          DecompositionCharacters,
+          CCC,
+          Category
+    );
+    let Confusables = materialize (
+        externaldata (Line: string)
+        [
+            h@"https://www.unicode.org/Public/security/latest/confusables.txt"
+        ]
+        with (format = "txt")
+        | where Line !startswith "#" and isnotempty(Line)
+        | extend Parts = split(Line, ";")
+        | extend SourceCodePointHex = trim(@"\s+", tostring(Parts[0]))
+        | extend TargetCodePointHex = trim(@"\s+", tostring(Parts[1]))
+        | extend SourceCodePointDec = tolong(strcat("0x", SourceCodePointHex))
+        | extend SourceCharacter = unicode_codepoints_to_string(SourceCodePointDec)
+        | mv-apply with_itemindex = i Hex = split(TargetCodePointHex, " ") to typeof(string) on (
+            order by i asc
+            | extend TargetCodePointDec = tolong(strcat("0x", Hex))
+            | summarize
+                TargetCodePointsDec = make_list(TargetCodePointDec),
+                TargetCharacters = strcat_array(
+                    make_list(unicode_codepoints_to_string(TargetCodePointDec)), ""
+                )
+        )
+        | project
+            SourceCodePointHex,
+            SourceCodePointDec,
+            SourceCharacter,
+            TargetCodePointHex,
+            TargetCodePointsDec,
+            TargetCharacters
+    );
+    let DefaultIgnorables = materialize (
+        externaldata (Line: string)
+        [
+            h@"https://www.unicode.org/Public/UCD/latest/ucd/DerivedCoreProperties.txt"
+        ]
+        with (format = "txt")
+        | where Line !startswith "#" and isnotempty(Line)
+        | extend Line = trim(@" \t", replace_regex(Line, @"#.*$", ""))
+        | extend Parts = split(Line, ";")
+        | extend CodePointRange = trim(@"\s+", tostring(Parts[0]))
+        | extend Property = trim(@"\s+", tostring(Parts[1]))
+        | where Property == "Default_Ignorable_Code_Point"
+        | extend RangeParts = split(CodePointRange, "..")
+        | extend RangeStart = tolong(strcat("0x", tostring(RangeParts[0])))
+        | extend RangeEnd = tolong(strcat("0x", tostring(RangeParts[ array_length(RangeParts) - 1 ])))
+        | mv-expand CodePointDec = range(RangeStart, RangeEnd, 1) to typeof(long)
+        | extend CodePointHex = tohex(CodePointDec, 4)
+        | project CodePointHex, CodePointDec, RangeParts, RangeStart, RangeEnd
+    );
+    let T = materialize(
+        tbl
+        | serialize
+        | extend RowId = row_number()
+        | extend ColumnA = tostring(column_ifexists(ColumnA, ""))
+        | extend CodePoints = unicode_codepoints_from_string(ColumnA)
+    );
+    let Pad = (i: long) { substring(strcat("0000", tostring(i)), -4) };
+    let T0 = materialize(
+        T
+        | mv-expand with_itemindex=item_index CP=CodePoints to typeof(long)
+        | project RowId, item_index = Pad(tostring(item_index)), CP
+    );
+    let Decompose = (InputT:(RowId:long, item_index:string, CP:long)) {
+        InputT
+        | join kind=leftouter (
+            Decompositions
+            | project CP=CodePointDec, Decomposition=DecompositionCodePointsDec
+        ) on CP
+        | extend Decomposition = iff(array_length(Decomposition) == 0, pack_array(CP), Decomposition)
+        | mv-expand with_itemindex=DecomposeIndex DCP=Decomposition to typeof(long)
+        | extend item_index = strcat(item_index, ".", Pad(tostring(DecomposeIndex)))
+        | project RowId, item_index, CP=DCP
+    };
+    let T1 = materialize(Decompose(T0));
+    let T2 = materialize(Decompose(T1));
+    let T3 = materialize(Decompose(T2));
+    let T4 = materialize(Decompose(T3));
+    let T5 = T4
+    | join kind=leftanti (DefaultIgnorables| project CP = CodePointDec) on CP
+    | join kind=leftouter (Decompositions | project CP=CodePointDec, Category) on CP
+    | where Category !in ("Mn", "Mc", "Me")
+    | join kind=leftouter (Confusables | project CP = SourceCodePointDec, ConfusableTarget = TargetCodePointsDec) on CP
+    | extend ConfusableTarget = iff(isnull(ConfusableTarget), pack_array(CP), ConfusableTarget)
+    | mv-expand with_itemindex = ConfusableIndex CP2 = ConfusableTarget to typeof(long)
+    | extend item_index = strcat(item_index, ".", Pad(tostring(ConfusableIndex)))
+    | project RowId, item_index, CP = CP2;
+    let T6 = materialize(Decompose(T5));
+    let T7 = materialize(Decompose(T6));
+    let T8 = materialize(Decompose(T7));
+    let T9 = materialize(Decompose(T8));
+    let T10 = materialize(
+    T9
+    | sort by RowId asc, item_index asc
+    | summarize
+        CustomSkeleton = unicode_codepoints_to_string(make_list(CP)),
+        CustomSkeletonCodePointsDec = make_list(CP),
+        CustomSkeletonCodePoints = make_list(strcat("U+", substring(strcat("000000", toupper(tohex(CP))), -4)))
+    by RowId);
+    T
+    | join kind=inner (T10) on RowId
+    | project-away RowId, RowId1, ColumnA
+};

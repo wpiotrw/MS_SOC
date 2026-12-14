@@ -1,0 +1,25 @@
+// title: Detection 1: NemesIIS - IIS Worker Process Spawning Command Shell (CVE-2026-142748)
+// date: 2026-12-14
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: From the article: Detection Engineering Brief - Monday, December 14, 2026
+// source: https://devsecopsdadattack.com/2026-12-14-detection-engineering-brief-monday-december-14-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+DeviceProcessEvents
+| where Timestamp > ago(1h)
+| where InitiatingProcessFileName in~ ("w3wp.exe", "aspnet_wp.exe")
+| where FileName in~ ("cmd.exe", "powershell.exe", "powershell_ise.exe", "pwsh.exe")
+| project
+    Timestamp,
+    DeviceId,
+    DeviceName,
+    AccountName,
+    InitiatingProcessFileName,
+    InitiatingProcessCommandLine,
+    InitiatingProcessParentFileName,
+    FileName,
+    ProcessCommandLine,
+    FolderPath
+| order by Timestamp desc

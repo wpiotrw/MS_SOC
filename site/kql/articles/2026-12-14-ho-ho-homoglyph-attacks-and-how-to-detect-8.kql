@@ -1,0 +1,43 @@
+// title: Ho, Ho, Homoglyph Attacks, and How to Detect Them
+// date: 2026-12-14
+// product: 
+// tables: 
+// purpose: From the article: Ho, Ho, Homoglyph Attacks, and How to Detect Them
+// source: https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let Decompositions = materialize (
+    externaldata (Line: string)
+    [
+    h@"https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt"
+    ]
+    with (format = "txt")
+    | extend Parts = split(Line, ";")
+    | extend CodePointHex = tostring(Parts[0])
+    | extend CodePointDec = tolong(strcat("0x", CodePointHex))
+    | extend Character = unicode_codepoints_to_string(CodePointDec)
+    | extend CCC = tostring(Parts[3])
+    | extend Category = tostring(Parts[2])
+    | extend DecompositionHex = tostring(Parts[5])
+    | extend CleanDecompositionHex = replace_regex(DecompositionHex, @"^<[^>]+>\s*", "")
+    | extend DecompositionCodePointsHex = CleanDecompositionHex
+    | mv-apply with_itemindex = i Hex = split(CleanDecompositionHex, " ") to typeof (string) on (
+        order by i asc
+        | summarize DecompositionCodePointsDec = make_list(tolong(strcat("0x", Hex)))
+        )
+    | mv-apply with_itemindex=Index CodePoint=DecompositionCodePointsDec on (
+        extend Character = unicode_codepoints_to_string(pack_array(toint(CodePoint)))
+        | order by Index asc
+        | summarize DecompositionCharacters = strcat_array(make_list(Character), " ")
+    )
+    | project
+        CodePointHex,
+        DecompositionCodePointsHex,
+        CodePointDec,
+        DecompositionCodePointsDec,
+        Character,
+        DecompositionCharacters,
+        CCC,
+        Category
+    );

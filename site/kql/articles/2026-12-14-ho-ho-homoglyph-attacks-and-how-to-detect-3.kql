@@ -1,0 +1,14 @@
+// title: Ho, Ho, Homoglyph Attacks, and How to Detect Them
+// date: 2026-12-14
+// product: 
+// tables: 
+// purpose: From the article: Ho, Ho, Homoglyph Attacks, and How to Detect Them
+// source: https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: Stamatis Chatzimangou · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let T11 = materialize (T
+| mv-expand CodePointDec = CodePoints to typeof(long)
+| lookup kind=leftouter (UnicodeScripts) on CodePointDec
+| lookup kind=leftouter (Confusables) on $left.CodePointDec == $right.SourceCodePointDec
+...
