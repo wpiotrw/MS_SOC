@@ -1,0 +1,17 @@
+// title: Who joined Purview role groups in the last 30 days, with the new Data Classification Contributor role group flagged before Microsoft starts assigning it to its 
+// date: 2026-12-13
+// product: Microsoft 365
+// tables: OfficeActivity
+// purpose: Security & Compliance role group membership and role group changes over 30 days, by role group and actor; a human or app added to Data Classification Contributor is the anomaly. Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/officeactivity
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 13 Dec 2026 - Purview role group membership changes (MC1588801)
+// Table and columns: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/officeactivity
+// Not run against a tenant in this pass.
+OfficeActivity
+| where TimeGenerated > ago(30d)
+| where OfficeWorkload =~ "SecurityComplianceCenter"
+| where Operation in~ ("Add-RoleGroupMember", "Remove-RoleGroupMember", "Update-RoleGroupMember", "New-RoleGroup", "Set-RoleGroup")
+| extend IsNewRoleGroup = Parameters has "Data Classification Contributor"
+| project TimeGenerated, Operation, Actor = UserId, IsNewRoleGroup, Parameters
+| order by IsNewRoleGroup desc, TimeGenerated desc

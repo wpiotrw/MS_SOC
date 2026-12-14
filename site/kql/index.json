@@ -1,5 +1,41 @@
 [
  {
+  "file": "2026-12-13-who-joined-purview-role-groups-in-the-last.kql",
+  "title": "Who joined Purview role groups in the last 30 days, with the new Data Classification Contributor role group flagged before Microsoft starts assigning it to its ",
+  "date": "2026-12-13",
+  "product": "Microsoft 365",
+  "tables": [
+   "OfficeActivity"
+  ],
+  "purpose": "Security & Compliance role group membership and role group changes over 30 days, by role group and actor; a human or app added to Data Classification Contributor is the anomaly. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/officeactivity",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-13-service-principals-calling-microsoft-graph-app-only-from.kql",
+  "title": "Service principals calling Microsoft Graph app-only from an IP address not seen for them in the previous 14 days (ARTEX-style app-only access)",
+  "date": "2026-12-13",
+  "product": "Entra",
+  "tables": [
+   "MicrosoftGraphActivityLogs"
+  ],
+  "purpose": "App-only Graph requests in the last day from IPs the same service principal did not use in the 14 days before, with request counts and sample URIs. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-13-credentials-added-to-applications-and-service-principals-in.kql",
+  "title": "Credentials added to applications and service principals in the last 7 days, by who added them (persistence before or after an ARTEX-style intrusion)",
+  "date": "2026-12-13",
+  "product": "Entra",
+  "tables": [
+   "AuditLogs"
+  ],
+  "purpose": "Entra audit records for certificate and secret changes on applications and service principals over 7 days, with the initiating user or app and the target. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
+  "kind": "brief"
+ },
+ {
   "file": "incidents/2026-12-12-new-aspx-ashx-asmx-files-or-godpotato-written.kql",
   "title": "New ASPX/ASHX/ASMX files or GodPotato written by the IIS worker, and the published file hashes",
   "date": "2026-12-12",
@@ -129,7 +165,8 @@
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azureactivity",
   "kind": "brief",
   "reused": [
-   "2026-12-13"
+   "2026-12-13",
+   "2026-12-14"
   ]
  },
  {
@@ -144,7 +181,8 @@
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs",
   "kind": "brief",
   "reused": [
-   "2026-12-13"
+   "2026-12-13",
+   "2026-12-14"
   ]
  },
  {
@@ -159,7 +197,8 @@
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
   "kind": "brief",
   "reused": [
-   "2026-12-13"
+   "2026-12-13",
+   "2026-12-14"
   ]
  },
  {
@@ -432,7 +471,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-12",
-   "2026-12-13"
+   "2026-12-13",
+   "2026-12-14"
   ]
  },
  {
@@ -448,7 +488,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-12",
-   "2026-12-13"
+   "2026-12-13",
+   "2026-12-14"
   ]
  },
  {
@@ -464,7 +505,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-12",
-   "2026-12-13"
+   "2026-12-13",
+   "2026-12-14"
   ]
  },
  {
@@ -691,7 +733,8 @@
   "reused": [
    "2026-12-11",
    "2026-12-12",
-   "2026-12-13"
+   "2026-12-13",
+   "2026-12-14"
   ]
  },
  {
@@ -708,7 +751,8 @@
   "reused": [
    "2026-12-11",
    "2026-12-12",
-   "2026-12-13"
+   "2026-12-13",
+   "2026-12-14"
   ]
  },
  {
@@ -725,7 +769,8 @@
   "reused": [
    "2026-12-11",
    "2026-12-12",
-   "2026-12-13"
+   "2026-12-13",
+   "2026-12-14"
   ]
  },
  {
@@ -849,7 +894,8 @@
    "2026-12-10",
    "2026-12-11",
    "2026-12-12",
-   "2026-12-13"
+   "2026-12-13",
+   "2026-12-14"
   ]
  },
  {
@@ -867,7 +913,8 @@
    "2026-12-10",
    "2026-12-11",
    "2026-12-12",
-   "2026-12-13"
+   "2026-12-13",
+   "2026-12-14"
   ]
  },
  {
@@ -885,7 +932,8 @@
    "2026-12-10",
    "2026-12-11",
    "2026-12-12",
-   "2026-12-13"
+   "2026-12-13",
+   "2026-12-14"
   ]
  },
  {

@@ -1,0 +1,20 @@
+// title: Service principals calling Microsoft Graph app-only from an IP address not seen for them in the previous 14 days (ARTEX-style app-only access)
+// date: 2026-12-13
+// product: Entra
+// tables: MicrosoftGraphActivityLogs
+// purpose: App-only Graph requests in the last day from IPs the same service principal did not use in the 14 days before, with request counts and sample URIs. Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 13 Dec 2026 - app-only Graph callers from new IPs (ARTEX guidance)
+// Table and columns: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs
+// Not run against a tenant in this pass.
+let baseline = MicrosoftGraphActivityLogs
+    | where TimeGenerated between (ago(15d) .. ago(1d))
+    | where isempty(UserId) and isnotempty(ServicePrincipalId)
+    | distinct ServicePrincipalId, IPAddress;
+MicrosoftGraphActivityLogs
+| where TimeGenerated > ago(1d)
+| where isempty(UserId) and isnotempty(ServicePrincipalId)
+| join kind=leftanti baseline on ServicePrincipalId, IPAddress
+| summarize Requests = count(), Uris = make_set(RequestUri, 5), Statuses = make_set(ResponseStatusCode) by ServicePrincipalId, AppId, IPAddress
+| order by Requests desc
