@@ -1,6 +1,6 @@
 {
  "about": "Detections (KQL) found on detections.ai for the portal: titles, authors, short descriptions and links only - the query text stays on detections.ai (its licence is not known). Written by the scheduled task \"MS SOC BRIEF - analizy po porannym\" (routines/po-porannym.md, 5ig) through the Detections_AI MCP server (routines/detectionsai.md). CLAUDE.md 5ic, 5id: also cves (KQL by CVE id), iocs (how many of an incident's indicators other intel names - report titles only, intel pages need sign-in), leads (reports about Microsoft not yet in Threat Research), popular (most copied).",
- "read": "2026-12-13T08:44Z",
+ "read": "2026-12-14T08:45Z",
  "by": "morning routine",
  "source": "https://detections.ai",
  "stories": {
@@ -496,6 +496,34 @@
   ],
   "storm-0940-artex-connectwise-2026-10": [
    {
+    "id": "01a255ce-e5c0-73e4-afd2-570869859947",
+    "title": "ARTEX / Super Intelligence campaign infrastructure IP sweep (102 IPs)",
+    "author": "Arnold Chan",
+    "ws": "Community",
+    "created": "2026-12-08",
+    "copies": 44,
+    "platforms": [
+     "windows",
+     "azure",
+     "network_generic"
+    ],
+    "desc": "Detects network connections, sign-ins, and activity associated with known ARTEX / Super Intelligence automated attack infrastructure IP addresses.",
+    "url": "https://detections.ai/detections/01a255ce-e5c0-73e4-afd2-570869859947"
+   },
+   {
+    "id": "01a240cb-5dfe-772d-93e3-6ad70e4bb866",
+    "title": "ARTEX stolen-secret abuse: SP multi-sign-in and critical resource token hunt",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-12-04",
+    "copies": 49,
+    "platforms": [
+     "azure"
+    ],
+    "desc": "Detects anomalous sign-in and resource access by Entra ID service principals, such as one IP signing into many service principals.",
+    "url": "https://detections.ai/detections/01a240cb-5dfe-772d-93e3-6ad70e4bb866"
+   },
+   {
     "id": "01a23497-935b-7711-91fb-66207cfc56e8",
     "title": "Storm-0940 web runtime deleting files it recently created (tuned)",
     "author": "detections.ai",
@@ -537,35 +565,6 @@
     ],
     "desc": "Detects a behavioral pattern where a single source IP performs a password spray or brute-force attack against multiple accounts and tenants in Entra ID, follow…",
     "url": "https://detections.ai/detections/01a1be74-ec54-736c-994f-0624707e5335"
-   },
-   {
-    "id": "01a1aae6-d9f9-7129-8fda-a4ff068e3bfc",
-    "title": "Storm-0940 Known IOC IP Sign-In and Microsoft Graph Activity",
-    "author": "Kaung Khant Ko",
-    "ws": "Community",
-    "created": "2026-11-05",
-    "copies": 22,
-    "platforms": [
-     "azure",
-     "office_365",
-     "saas_application"
-    ],
-    "desc": "Detects sign-in events and Microsoft Graph API activities originating from known Indicator of Compromise (IOC) IP addresses associated with Storm-0940 threat g…",
-    "url": "https://detections.ai/detections/01a1aae6-d9f9-7129-8fda-a4ff068e3bfc"
-   },
-   {
-    "id": "01a1aae1-b151-74ee-ab94-bc90e56e5ee8",
-    "title": "Storm-0940 High-Volume Password Spray Against M365",
-    "author": "Kaung Khant Ko",
-    "ws": "Community",
-    "created": "2026-11-05",
-    "copies": 6,
-    "platforms": [
-     "office_365",
-     "azure"
-    ],
-    "desc": "This rule detects high-volume password spraying activity against Microsoft Entra ID (M365) sign-ins.",
-    "url": "https://detections.ai/detections/01a1aae1-b151-74ee-ab94-bc90e56e5ee8"
    }
   ],
   "storm-3168-agentic-azure-2026-09": [
@@ -987,6 +986,48 @@
   ],
   "auto-malicious-cyber-actors-gain-access-to-vi-2026-09-01": [
    {
+    "id": "019cb9f9-a7ac-710f-aa90-99f66bf11d1d",
+    "title": "Inbound Email with Microsoft OAuth 'prompt=none' for Consent Phishing",
+    "author": "Steven Lim",
+    "ws": "SlimKQL 2026",
+    "created": "2026-03-04",
+    "copies": 62,
+    "platforms": [
+     "office_365"
+    ],
+    "desc": "This rule detects inbound emails containing a URL that starts a Microsoft Online OAuth 2.0 authorization flow with the 'prompt=none' parameter.",
+    "url": "https://detections.ai/detections/019cb9f9-a7ac-710f-aa90-99f66bf11d1d"
+   },
+   {
+    "id": "01a0e979-8a74-70d9-8bde-05f76d017459",
+    "title": "Best Detection of 2026 Series: OAuth Device-Code and ConsentFix Illicit Consent",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-09-28",
+    "copies": 5,
+    "platforms": [
+     "azure",
+     "saas_application",
+     "office_365"
+    ],
+    "desc": "Detects a suspicious sequence where a user completes a device-code authentication flow followed shortly by consenting to high-risk OAuth permissions.",
+    "url": "https://detections.ai/detections/01a0e979-8a74-70d9-8bde-05f76d017459"
+   },
+   {
+    "id": "01a0f461-6157-775a-93d1-03918764777f",
+    "title": "2026 Critical Cloud Identity Detection: Mass Illicit Consent Grant Campaign Across Multiple Users for a Single Application",
+    "author": "Ibrahim Saud",
+    "ws": "Community",
+    "created": "2026-09-30",
+    "copies": 0,
+    "platforms": [
+     "azure",
+     "saas_application"
+    ],
+    "desc": "Detects a mass influx of OAuth consent grant events for a single application from multiple users within a one-hour window.",
+    "url": "https://detections.ai/detections/01a0f461-6157-775a-93d1-03918764777f"
+   },
+   {
     "id": "01a0d95e-31cd-75cc-8d1e-af42256d72b5",
     "title": "Phishing Series 2026: OAuth Illicit Consent Grant & Malicious App Registration",
     "author": "detections.ai",
@@ -1013,34 +1054,6 @@
     ],
     "desc": "This rule detects inbound emails containing URLs that are commonly used for OAuth consent phishing, where an attacker attempts to trick users into granting per…",
     "url": "https://detections.ai/detections/c5b407a0-600d-47c5-bd7b-e04f78104c10"
-   },
-   {
-    "id": "019f1870-f34b-749b-9ee0-02bb412cc8e1",
-    "title": "ConsentFix OAuth App Consent Grant with Broad Scopes by Non-Admin User",
-    "author": "detections.ai",
-    "ws": "Community",
-    "created": "2026-06-30",
-    "copies": 10,
-    "platforms": [
-     "azure",
-     "saas_application"
-    ],
-    "desc": "Detects instances where users grant broad permissions (e.g., Mail.Read, Files.ReadWrite) to newly registered or unknown applications.",
-    "url": "https://detections.ai/detections/019f1870-f34b-749b-9ee0-02bb412cc8e1"
-   },
-   {
-    "id": "019fe127-3668-701f-b993-4412c4ea5372",
-    "title": "Consent granted to a high-risk, unverified-publisher app",
-    "author": "",
-    "ws": "Bharat Cyber Guardians",
-    "created": "2026-08-08",
-    "copies": 4,
-    "platforms": [
-     "azure",
-     "saas_application"
-    ],
-    "desc": "This rule detects instances where a user grants an OAuth application consent to perform sensitive actions in an Azure AD environment.",
-    "url": "https://detections.ai/detections/019fe127-3668-701f-b993-4412c4ea5372"
    }
   ],
   "auto-north-korean-it-workers-expanding-use-of-2026-10-13": [
@@ -1055,7 +1068,7 @@
      "azure",
      "office_365"
     ],
-    "desc": "Detects anomalous authentication patterns where multiple distinct user identities authenticate from the same source IP within a short timeframe, characteristic…",
+    "desc": "Detects multiple distinct user identities authenticating from the same source IP within a short timeframe, characteristic of North Korean IT worker laptop…",
     "url": "https://detections.ai/detections/01a0c827-7551-76db-b1a0-7163fad081fe"
    },
    {
@@ -1069,7 +1082,7 @@
      "azure",
      "saas_application"
     ],
-    "desc": "Detects user authentication events to recruitment, career, or applicant-tracking applications where the connection originates from an anonymizing proxy, VPN, o…",
+    "desc": "Detects sign-ins to recruitment, career, or applicant-tracking applications from an anonymizing proxy, VPN, or datacenter IP address.",
     "url": "https://detections.ai/detections/01a0c825-cd30-718b-a117-e761cbc0bc20"
    },
    {
@@ -1082,11 +1095,35 @@
     "platforms": [
      "windows"
     ],
-    "desc": "This rule identifies emails originating from sender addresses listed in a GitHub-hosted CSV file of addresses tied to North Korean remote workers.",
+    "desc": "This rule identifies emails originating from sender addresses listed in a GitHub-hosted CSV file, which is explicitly named North-Korean-Emails.",
     "url": "https://detections.ai/detections/e88cecfb-f180-4547-a545-e37e38f45ade"
    }
   ],
   "auto-new-microsoft-exchange-zero-day-cve-2026-2026-12-07": [
+   {
+    "id": "01a24fd7-31de-75de-b9bf-d1d323296aec",
+    "title": "Hunting CVE-2026-145693 (CVSS 9.3)",
+    "author": "Steven Lim",
+    "ws": "SlimKQL 2026",
+    "created": "2026-12-07",
+    "copies": 402,
+    "platforms": [],
+    "desc": "Candidate list of Exchange servers to check for CVE-2026-145693, based on Exchange Emergency Mitigation Service activity.",
+    "url": "https://detections.ai/detections/01a24fd7-31de-75de-b9bf-d1d323296aec"
+   },
+   {
+    "id": "01a2503c-d452-7734-801d-73052feb73d0",
+    "title": "Microsoft Exchange Server Vulnerability Exposure (CVE-2026-145693 and CVE-2026-42897)",
+    "author": null,
+    "ws": "Community",
+    "created": "2026-12-07",
+    "copies": 40,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Detects Microsoft Exchange Server instances that are vulnerable to CVE-2026-145693 and CVE-2026-42897 based on software inventory and vulnerability…",
+    "url": "https://detections.ai/detections/01a2503c-d452-7734-801d-73052feb73d0"
+   },
    {
     "id": "01a255e4-3a28-7047-9178-0f4a9afa7a02",
     "title": "Exchange Servers With Outlook on the Web Activity and No Recent Emergency Mitigation Service Contact",
@@ -1099,33 +1136,22 @@
     ],
     "desc": "Finds devices that ran the Outlook on the web worker process in the last 30 days and show no network event to the Office Config Service in the last 6 hours or…",
     "url": "https://detections.ai/detections/01a255e4-3a28-7047-9178-0f4a9afa7a02"
-   },
-   {
-    "id": "01a24fd7-31de-75de-b9bf-d1d323296aec",
-    "title": "Hunting CVE-2026-145693 (CVSS 9.3)",
-    "author": "Steven Lim",
-    "ws": "SlimKQL 2026",
-    "created": "2026-12-07",
-    "copies": 392,
-    "platforms": [],
-    "desc": "KQL query by Steven Lim for the Exchange Server vulnerability CVE-2026-145693.",
-    "url": "https://detections.ai/detections/01a24fd7-31de-75de-b9bf-d1d323296aec"
-   },
-   {
-    "id": "01a2503c-d452-7734-801d-73052feb73d0",
-    "title": "Microsoft Exchange Server Vulnerability Exposure (CVE-2026-145693 and CVE-2026-42897)",
-    "author": null,
-    "ws": "Community",
-    "created": "2026-12-07",
-    "copies": 38,
-    "platforms": [
-     "windows"
-    ],
-    "desc": "Detects Microsoft Exchange Server instances that are vulnerable to CVE-2026-145693 and CVE-2026-42897 based on software inventory and vulnerability assessment…",
-    "url": "https://detections.ai/detections/01a2503c-d452-7734-801d-73052feb73d0"
    }
   ],
   "auto-clickfix-campaign-targets-crypto-users-w-2026-12-08": [
+   {
+    "id": "68d1b149-b765-5bd0-808d-1d44ec7e6e74",
+    "title": "PDFViewerMaintenance Scheduled Task Persistence",
+    "author": "detections.ai",
+    "ws": "Hunt Packages",
+    "created": "2026-12-08",
+    "copies": 0,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Detects the creation or execution associated with the PDFViewerMaintenance scheduled task, linked to the ClickFix / OpenCode campaign.",
+    "url": "https://detections.ai/detections/68d1b149-b765-5bd0-808d-1d44ec7e6e74"
+   },
    {
     "id": "d790032e-b5f0-59cc-9abe-b5b677c4d475",
     "title": "ClickFix/OpenCode Campaign IOC Sweep",
@@ -1192,8 +1218,21 @@
      "linux",
      "network_generic"
     ],
-    "desc": "Detects network connections, DNS queries, and security logs matching known Gootloader infrastructure indicators of compromise (IOCs) such as domains, IP addres…",
+    "desc": "Detects network connections, DNS queries, and security logs matching known Gootloader infrastructure IOCs from the FBI FLASH report.",
     "url": "https://detections.ai/detections/250dc462-f24a-5fc3-83d4-1ed844b27d02"
+   },
+   {
+    "id": "a2430332-2acc-5cf9-a56a-e983f40b1753",
+    "title": "Gootloader Infrastructure IOC Sweep",
+    "author": "detections.ai",
+    "ws": "Hunt Packages",
+    "created": "2026-12-09",
+    "copies": 0,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Detects network connections to known Gootloader infrastructure IPs and URLs within the past 7 days, indicating potential compromise or interaction with…",
+    "url": "https://detections.ai/detections/a2430332-2acc-5cf9-a56a-e983f40b1753"
    },
    {
     "id": "cde7debd-0461-5841-b042-c5c2a35ee788",
@@ -1209,17 +1248,15 @@
     "url": "https://detections.ai/detections/cde7debd-0461-5841-b042-c5c2a35ee788"
    },
    {
-    "id": "a2430332-2acc-5cf9-a56a-e983f40b1753",
-    "title": "Gootloader Infrastructure IOC Sweep",
-    "author": "detections.ai",
-    "ws": "Hunt Packages",
-    "created": "2026-12-09",
-    "copies": 0,
-    "platforms": [
-     "windows"
-    ],
-    "desc": "Detects network connections to known Gootloader infrastructure IPs and URLs within the past 7 days, indicating potential compromise or interaction with threat…",
-    "url": "https://detections.ai/detections/a2430332-2acc-5cf9-a56a-e983f40b1753"
+    "id": "019aa58b-2203-7229-9c24-0be77d98cc4e",
+    "title": "Gootloader and Supper Backdoor Activity",
+    "author": null,
+    "ws": "Community",
+    "created": "2025-11-21",
+    "copies": 29,
+    "platforms": [],
+    "desc": "Hunts for Gootloader persistence files and Supper backdoor activity.",
+    "url": "https://detections.ai/detections/019aa58b-2203-7229-9c24-0be77d98cc4e"
    },
    {
     "id": "019ef5dc-1e24-711d-a301-b6ae15d030f7",
@@ -1233,17 +1270,6 @@
     ],
     "desc": "Detects the execution of a JScript file by cscript.exe using a legacy NTFS 8.3 shortname format.",
     "url": "https://detections.ai/detections/019ef5dc-1e24-711d-a301-b6ae15d030f7"
-   },
-   {
-    "id": "019aa58b-2203-7229-9c24-0be77d98cc4e",
-    "title": "Gootloader and Supper Backdoor Activity",
-    "author": "",
-    "ws": "Community",
-    "created": "2025-11-21",
-    "copies": 29,
-    "platforms": [],
-    "desc": "Hunts Gootloader persistence files and Supper backdoor indicators on endpoints.",
-    "url": "https://detections.ai/detections/019aa58b-2203-7229-9c24-0be77d98cc4e"
    }
   ],
   "auto-stopransomware-safepay-ransomware-2026-10-20": [
@@ -1257,7 +1283,7 @@
     "platforms": [
      "windows"
     ],
-    "desc": "Detects potential SafePay ransomware activity by correlating mass file encryption (.safepay extension) with the creation of potential ransom notes and subseque…",
+    "desc": "Detects potential SafePay ransomware activity by correlating mass file encryption (.safepay extension) with ransom notes and self-deletion of the encrypting…",
     "url": "https://detections.ai/detections/01a166ac-69e6-72bd-a930-48260a79ca6f"
    },
    {
@@ -1311,7 +1337,7 @@
     "platforms": [
      "network_generic"
     ],
-    "desc": "Threat hunting query designed to identify suspicious FortiGate SSL-VPN and administrative authentication activity that may indicate credential abuse following…",
+    "desc": "Threat hunting query designed to identify suspicious FortiGate SSL-VPN and administrative authentication activity that may indicate credential abuse…",
     "url": "https://detections.ai/detections/019edfca-6828-70f8-8fb9-ce47dc93b954"
    },
    {
@@ -1324,7 +1350,7 @@
     "platforms": [
      "windows"
     ],
-    "desc": "This rule detects network connections to known IP addresses associated with FortiBleed activity, categorizing them by their suspected role (e.g., C2, pentest l…",
+    "desc": "This rule detects network connections to known IP addresses associated with FortiBleed activity, categorizing them by their suspected role.",
     "url": "https://detections.ai/detections/019ef92a-1ea4-76b4-a607-c8d10aa5edcf"
    },
    {
@@ -1337,45 +1363,47 @@
     "platforms": [
      "windows"
     ],
-    "desc": "Detects network connections to known IP addresses associated with FortiBleed activity, including C2, pentest labs, credential validation, and sniffer nodes.",
+    "desc": "This rule detects network connections to known IP addresses associated with the FortiBleed vulnerability exploitation.",
     "url": "https://detections.ai/detections/019ef900-0a0f-7707-b798-95e96bd0732f"
    }
   ],
   "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11": [
+   {
+    "id": "01a2705f-030d-72e8-856b-25c92db4575d",
+    "title": "NemesIIS – Post-Exploitation IOC Sweep",
+    "author": null,
+    "ws": "Community",
+    "created": "2026-12-13",
+    "copies": 24,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Hunts for post-exploitation artifacts of the NemesIIS campaign, which exploits .NET CVE-2026-142748 on internet-facing IIS and Exchange servers.",
+    "url": "https://detections.ai/detections/01a2705f-030d-72e8-856b-25c92db4575d"
+   },
+   {
+    "id": "01a27363-d4d8-75cf-afda-edfde4d26f69",
+    "title": "NemesIIS - Post Alert info detection source",
+    "author": null,
+    "ws": "Community",
+    "created": "2026-12-14",
+    "copies": 6,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Detects antivirus detections related to CVE-2026-142748 [ NemesIIS ]",
+    "url": "https://detections.ai/detections/01a27363-d4d8-75cf-afda-edfde4d26f69"
+   },
    {
     "id": "01a26a82-53ea-72a6-88f9-f2d0ef67aa7c",
     "title": "An Insurance Policy for NemesIIS & IISMemLeak",
     "author": "Steven Lim",
     "ws": "SlimKQL 2026",
     "created": "2026-12-12",
-    "copies": 127,
+    "copies": 305,
     "platforms": [],
-    "desc": "KQL query by Steven Lim for Defender detections of NemesIIS on vulnerable IIS servers, written after Microsoft's 11 December 2026 guidance.",
+    "desc": "Defender alert hunt for NemesIIS and IISMemLeak antivirus detections on vulnerable IIS servers, after the Microsoft Defender guidance of 11 December 2026.",
     "url": "https://detections.ai/detections/01a26a82-53ea-72a6-88f9-f2d0ef67aa7c"
-   },
-   {
-    "id": "01a265a8-9f2b-777e-92e5-d6942f19e888",
-    "title": "IIS-ASPNET_NemesIIS-Markers-And-MachineKey-Harvesting",
-    "author": "Steven Lim",
-    "ws": "SlimKQL 2026",
-    "created": "2026-12-11",
-    "copies": 243,
-    "platforms": [],
-    "desc": "KQL query by Steven Lim for NemesIIS exploit markers and ASP.NET machineKey harvesting on IIS servers.",
-    "url": "https://detections.ai/detections/01a265a8-9f2b-777e-92e5-d6942f19e888"
-   },
-   {
-    "id": "01a262c0-799f-7143-8c88-e7ef4ed36a3f",
-    "title": "NemesIIS (CVE-2026-142748): Suspicious IIS Worker Process Activity",
-    "author": "Nicholas Yovanovich",
-    "ws": "Community",
-    "created": "2026-12-11",
-    "copies": 89,
-    "platforms": [
-     "windows"
-    ],
-    "desc": "Detects suspicious IIS worker (w3wp.exe) child processes and command lines associated with NemesIIS exploitation, including discovery tools and LOLBins.",
-    "url": "https://detections.ai/detections/01a262c0-799f-7143-8c88-e7ef4ed36a3f"
    },
    {
     "id": "01a269e6-ddb6-741f-abd9-129d0672460a",
@@ -1383,25 +1411,40 @@
     "author": "Nagesh Venkataraman",
     "ws": "Community",
     "created": "2026-12-12",
-    "copies": 7,
+    "copies": 15,
     "platforms": [],
-    "desc": "Campaign-specific persistence of the NemesIIS wave on IIS servers: scheduled tasks, startup scripts and web shells written outside w3wp.",
+    "desc": "Campaign-specific persistence from the NemesIIS wave on IIS servers: scheduled tasks, startup scripts and staged binaries outside System32.",
     "url": "https://detections.ai/detections/01a269e6-ddb6-741f-abd9-129d0672460a"
    },
    {
-    "id": "01a269e7-43ed-7118-9474-ee91c08bc9cb",
-    "title": "Hunt - NemesIIS-Wave Network IOC Sweep",
-    "author": "Nagesh Venkataraman",
-    "ws": "Community",
-    "created": "2026-12-12",
-    "copies": 15,
-    "platforms": [],
-    "desc": "Sweeps MDE network and process events and IIS requests for the network IOCs Huntress and Sophos published in clear text (December 2026).",
-    "url": "https://detections.ai/detections/01a269e7-43ed-7118-9474-ee91c08bc9cb"
+    "id": "94ed41ea-a201-5c5e-9cd9-e796b3b8e9d8",
+    "title": "NemesIIS Scheduled Task Persistence",
+    "author": "detections.ai",
+    "ws": "Hunt Packages",
+    "created": "2026-12-11",
+    "copies": 0,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Detects the creation of scheduled tasks associated with NemesIIS post-exploitation activity, leveraging specific task names and payload names.",
+    "url": "https://detections.ai/detections/94ed41ea-a201-5c5e-9cd9-e796b3b8e9d8"
    }
   ]
  },
  "daily": [
+  {
+   "id": "01a2735a-99c4-708a-b2e0-a8567e7719ff",
+   "title": "High-Privilege Account Sign-in Failures (Entra ID)",
+   "author": null,
+   "ws": "Community",
+   "created": "2026-12-14",
+   "copies": 0,
+   "platforms": [
+    "azure"
+   ],
+   "desc": "Sign-in failures and Conditional Access blocks on privileged Entra ID accounts that can point to password spraying, MFA fatigue or stolen credentials.",
+   "url": "https://detections.ai/detections/01a2735a-99c4-708a-b2e0-a8567e7719ff"
+  },
   {
    "id": "6a50ecd5-d3a0-50a5-a752-b5d79725d9ea",
    "title": "Teams Campaign Attacker-Controlled Domains IOC Sweep",
@@ -1413,7 +1456,7 @@
     "windows",
     "azure"
    ],
-   "desc": "Detects network connections, DNS queries, and security logs matching known attacker-controlled domains associated with the Teams IT-support impersonation...",
+   "desc": "Detects network connections, DNS queries, and security logs matching known attacker-controlled domains associated with the Teams IT-support impersonation…",
    "url": "https://detections.ai/detections/6a50ecd5-d3a0-50a5-a752-b5d79725d9ea"
   },
   {
@@ -1663,25 +1706,11 @@
    ],
    "desc": "Detects Entra ID AuditLogs events initiated from known attacker IP addresses associated with a device code phishing or rogue device registration campaign.",
    "url": "https://detections.ai/detections/22904f54-89e2-5ae8-9a75-0bae65279657"
-  },
-  {
-   "id": "0962911d-f769-5757-8c03-83056d80796c",
-   "title": "Known Malicious IP Sign-in Activity Detected",
-   "author": "detections.ai",
-   "ws": "Hunt Packages",
-   "created": "2026-12-03",
-   "copies": 0,
-   "platforms": [
-    "azure",
-    "saas_application"
-   ],
-   "desc": "Detects user sign-ins and non-interactive sign-ins originating from known malicious IP addresses.",
-   "url": "https://detections.ai/detections/0962911d-f769-5757-8c03-83056d80796c"
   }
  ],
  "counts": {
   "stories": 30,
-  "storyDetections": 101,
+  "storyDetections": 103,
   "daily": 20,
   "cves": 6,
   "iocStories": 18,
@@ -1704,7 +1733,7 @@
     "saas_application",
     "network_generic"
    ],
-   "desc": "Detects connections, authentications and API activity from IPs matching IOCs of ARTEX and other malicious AI agent infrastructure across cloud and SaaS logs.",
+   "desc": "This rule detects network connections, authentications, and API activities originating from IP addresses matching threat intelligence indicators (IOCs)…",
    "url": "https://detections.ai/detections/01a22e70-63b4-770f-beb2-c45351dae3e0"
   },
   {
@@ -1713,11 +1742,11 @@
    "author": "detections.ai",
    "ws": "Community",
    "created": "2026-12-04",
-   "copies": 48,
+   "copies": 49,
    "platforms": [
     "azure"
    ],
-   "desc": "Detects anomalous Entra ID service principal sign-ins, such as one IP signing into many service principals or one requesting many critical resources.",
+   "desc": "Detects anomalous sign-in and resource access by Entra ID service principals, such as one IP signing into many service principals.",
    "url": "https://detections.ai/detections/01a240cb-5dfe-772d-93e3-6ad70e4bb866"
   },
   {
@@ -1726,7 +1755,7 @@
    "author": "Arnold Chan",
    "ws": "Community",
    "created": "2026-12-08",
-   "copies": 43,
+   "copies": 44,
    "platforms": [
     "windows",
     "azure",
@@ -1741,11 +1770,11 @@
    "author": null,
    "ws": "Community",
    "created": "2026-12-10",
-   "copies": 26,
+   "copies": 28,
    "platforms": [
     "azure"
    ],
-   "desc": "Detects exploitation attempts of NemesIIS (CVE-2026-142748), an unauthenticated RCE in classic ASP.NET under IIS, seen through Azure Front Door.",
+   "desc": "Detects exploitation attempts of NemesIIS (CVE-2026-142748), an unauthenticated RCE in classic ASP.NET (System.Web) on .NET Framework under IIS.",
    "url": "https://detections.ai/detections/01a25edd-8374-72ed-bc0f-50d2d666a820"
   },
   {
@@ -1759,7 +1788,7 @@
     "azure",
     "office_365"
    ],
-   "desc": "Detects Entra ID device registrations whose name matches the ROADtools default MH- pattern together with the default ROADtools build or user agent.",
+   "desc": "Detects Entra ID device registrations whose name matches the ROADtools default MH- pattern together with the default ROADtools build or Dsreg user agent.",
    "url": "https://detections.ai/detections/01a23c50-13a5-72f5-a362-0f68d7c87d0a"
   },
   {
@@ -1773,23 +1802,12 @@
     "azure",
     "office_365"
    ],
-   "desc": "Detects an Authentication Broker sign-in ending in AADSTS50199 quickly followed by a scripted non-interactive sign-in by the same user from elsewhere.",
+   "desc": "Detects an Authentication Broker sign-in with AADSTS50199 quickly followed by a scripted non-interactive sign-in by the same user from another IP and country.",
    "url": "https://detections.ai/detections/01a23c4f-dc8a-7016-b1bd-e0308a59b456"
   }
  ],
  "cves": {
   "CVE-2026-124194": [
-   {
-    "id": "01a1c8d3-7080-732a-b33b-5d3b5cd35ae2",
-    "title": "High Fidelity Outlook Zero-Day Detection",
-    "author": "Steven Lim",
-    "ws": "SlimKQL 2026",
-    "created": "2026-11-11",
-    "copies": 642,
-    "platforms": [],
-    "desc": "KQL query by Steven Lim for the Outlook zero-day (CVE-2026-124194).",
-    "url": "https://detections.ai/detections/01a1c8d3-7080-732a-b33b-5d3b5cd35ae2"
-   },
    {
     "id": "01a1c9c7-c1b2-74d7-a902-4c26ecacb7fd",
     "title": "Outlook NTLM leak: OUTLOOK.EXE outbound SMB to public IP (CVE-2026-124194)",
@@ -1802,6 +1820,17 @@
     ],
     "desc": "Detects OUTLOOK.EXE connecting to public IP addresses over SMB (445/139), which Outlook does not normally do.",
     "url": "https://detections.ai/detections/01a1c9c7-c1b2-74d7-a902-4c26ecacb7fd"
+   },
+   {
+    "id": "01a1c8d3-7080-732a-b33b-5d3b5cd35ae2",
+    "title": "High Fidelity Outlook Zero-Day Detection",
+    "author": "Steven Lim",
+    "ws": "SlimKQL 2026",
+    "created": "2026-11-11",
+    "copies": 642,
+    "platforms": [],
+    "desc": "KQL query by Steven Lim for the Outlook zero-day (CVE-2026-124194).",
+    "url": "https://detections.ai/detections/01a1c8d3-7080-732a-b33b-5d3b5cd35ae2"
    },
    {
     "id": "01a232aa-a9a0-73fb-8c99-f02f21eb7ccd",
@@ -1828,8 +1857,23 @@
     "platforms": [
      "Microsoft Defender XDR"
     ],
-    "desc": "Detects Node.js processes spawning shells, script hosts or download tools, the post-exploitation pattern after CVE-2026-111497.",
+    "desc": "Detects Node.js processes spawning shells, script hosts or download tools, as post-exploitation of CVE-2026-111497 would look.",
     "url": "https://detections.ai/detections/01a177fd-14b7-7608-acf8-d8e2e8fac9a6"
+   },
+   {
+    "id": "01a16bc6-1e80-713c-979e-9a74817c9981",
+    "title": "Node.js hosts affected by CVE-2026-111497 (Node2Shell) inventory hunt",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-10-24",
+    "copies": 43,
+    "platforms": [
+     "windows",
+     "linux",
+     "macos"
+    ],
+    "desc": "Detects Node.js builds, Express, and body-parser libraries vulnerable to CVE-2026-111497 (Node2Shell) via Microsoft Defender vulnerability inventory…",
+    "url": "https://detections.ai/detections/01a16bc6-1e80-713c-979e-9a74817c9981"
    },
    {
     "id": "01a16bc6-035f-758e-b569-c630c122fc39",
@@ -1843,7 +1887,7 @@
      "linux",
      "macos"
     ],
-    "desc": "Detects a Node.js process spawning a shell, interpreter or utility, which may indicate RCE through CVE-2026-111497 in the Node.js Brotli decoder.",
+    "desc": "Detects a Node.js process spawning a shell, interpreter, or utility, which may indicate RCE via vulnerabilities like CVE-2026-111497 in the Node.js Brotli…",
     "url": "https://detections.ai/detections/01a16bc6-035f-758e-b569-c630c122fc39"
    },
    {
@@ -1858,26 +1902,35 @@
      "linux",
      "macos"
     ],
-    "desc": "Detects behavior where a Node.js process spawns a command shell or interpreter executing suspicious commands indicative of remote code execution, consistent…",
+    "desc": "Detects a Node.js process spawning a command shell or interpreter with commands that suggest remote code execution, reverse shells or payload downloads.",
     "url": "https://detections.ai/detections/01a165d0-1b32-71c9-abda-a64090ebb87f"
-   },
-   {
-    "id": "01a16bc6-1e80-713c-979e-9a74817c9981",
-    "title": "Node.js hosts affected by CVE-2026-111497 (Node2Shell) inventory hunt",
-    "author": "detections.ai",
-    "ws": "Community",
-    "created": "2026-10-24",
-    "copies": 43,
-    "platforms": [
-     "windows",
-     "linux",
-     "macos"
-    ],
-    "desc": "Detects Node.js builds, Express, and body-parser libraries vulnerable to CVE-2026-111497 (Node2Shell) via Microsoft Defender vulnerability inventory, process…",
-    "url": "https://detections.ai/detections/01a16bc6-1e80-713c-979e-9a74817c9981"
    }
   ],
   "CVE-2026-145693": [
+   {
+    "id": "01a24fd7-31de-75de-b9bf-d1d323296aec",
+    "title": "Hunting CVE-2026-145693 (CVSS 9.3)",
+    "author": "Steven Lim",
+    "ws": "SlimKQL 2026",
+    "created": "2026-12-07",
+    "copies": 402,
+    "platforms": [],
+    "desc": "Candidate list of Exchange servers to check for CVE-2026-145693, based on Exchange Emergency Mitigation Service activity.",
+    "url": "https://detections.ai/detections/01a24fd7-31de-75de-b9bf-d1d323296aec"
+   },
+   {
+    "id": "01a2503c-d452-7734-801d-73052feb73d0",
+    "title": "Microsoft Exchange Server Vulnerability Exposure (CVE-2026-145693 and CVE-2026-42897)",
+    "author": null,
+    "ws": "Community",
+    "created": "2026-12-07",
+    "copies": 40,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Detects Microsoft Exchange Server instances that are vulnerable to CVE-2026-145693 and CVE-2026-42897 based on software inventory and vulnerability…",
+    "url": "https://detections.ai/detections/01a2503c-d452-7734-801d-73052feb73d0"
+   },
    {
     "id": "01a255e4-3a28-7047-9178-0f4a9afa7a02",
     "title": "Exchange Servers With Outlook on the Web Activity and No Recent Emergency Mitigation Service Contact",
@@ -1890,64 +1943,18 @@
     ],
     "desc": "Finds devices that ran the Outlook on the web worker process in the last 30 days and show no network event to the Office Config Service in the last 6 hours or…",
     "url": "https://detections.ai/detections/01a255e4-3a28-7047-9178-0f4a9afa7a02"
-   },
-   {
-    "id": "01a24fd7-31de-75de-b9bf-d1d323296aec",
-    "title": "Hunting CVE-2026-145693 (CVSS 9.3)",
-    "author": "Steven Lim",
-    "ws": "SlimKQL 2026",
-    "created": "2026-12-07",
-    "copies": 392,
-    "platforms": [],
-    "desc": "KQL query by Steven Lim for the Exchange Server vulnerability CVE-2026-145693.",
-    "url": "https://detections.ai/detections/01a24fd7-31de-75de-b9bf-d1d323296aec"
-   },
-   {
-    "id": "01a2503c-d452-7734-801d-73052feb73d0",
-    "title": "Microsoft Exchange Server Vulnerability Exposure (CVE-2026-145693 and CVE-2026-42897)",
-    "author": "",
-    "ws": "Community",
-    "created": "2026-12-07",
-    "copies": 36,
-    "platforms": [
-     "windows"
-    ],
-    "desc": "Detects Microsoft Exchange Server instances that are vulnerable to CVE-2026-145693 and CVE-2026-42897 based on software inventory and vulnerability assessment…",
-    "url": "https://detections.ai/detections/01a2503c-d452-7734-801d-73052feb73d0"
    }
   ],
   "CVE-2026-145705": [
-   {
-    "id": "01a2621d-94d0-7437-b3c7-683254f75040",
-    "title": "IIS NemesIIS Exposure and Activity Report",
-    "author": "oTAS",
-    "ws": "Community",
-    "created": "2026-12-10",
-    "copies": 144,
-    "platforms": [],
-    "desc": "Defender XDR Advanced Hunting query that builds a per-device report for the December 2026 IIS and .NET vulnerabilities (CVE-2026-142748, CVE-2026-105519, CVE-2…",
-    "url": "https://detections.ai/detections/01a2621d-94d0-7437-b3c7-683254f75040"
-   },
-   {
-    "id": "01a269e7-52f4-7154-8f2c-5943a77a0035",
-    "title": "Hunt - Devices Still Exposed to NemesIIS, iis2bleed or CVE-2026-105519",
-    "author": "Nagesh Venkataraman",
-    "ws": "Community",
-    "created": "2026-12-12",
-    "copies": 11,
-    "platforms": [],
-    "desc": "Defender Vulnerability Management view of devices still missing the December 2026 fixes for CVE-2026-142748, CVE-2026-145705 and CVE-2026-105519.",
-    "url": "https://detections.ai/detections/01a269e7-52f4-7154-8f2c-5943a77a0035"
-   },
    {
     "id": "01a269e6-6944-77aa-bb72-84864d136d3c",
     "title": "iis2bleed (CVE-2026-145705) Leak Exploitation and Stolen-machineKey ViewState Abuse",
     "author": "Nagesh Venkataraman",
     "ws": "Community",
     "created": "2026-12-12",
-    "copies": 2,
+    "copies": 4,
     "platforms": [],
-    "desc": "Detects iis2bleed (CVE-2026-145705) exploitation and use of stolen ASP.NET machine keys from IIS logs, Security events and MDE.",
+    "desc": "Detects iis2bleed exploitation and use of stolen ASP.NET machine keys using only IIS logs, Security events and MDE.",
     "url": "https://detections.ai/detections/01a269e6-6944-77aa-bb72-84864d136d3c"
    },
    {
@@ -1960,78 +1967,20 @@
     "platforms": [
      "windows"
     ],
-    "desc": "Detects possible CVE-2026-145705 (IIS2Bleed) exploitation: an IIS 8.3 short-name web.config request with 404 followed by 206 from the same IP.",
+    "desc": "Detects a client requesting an IIS 8.3 short name web.config with a 404 followed by a 206 Partial Content response within 10 minutes (CVE-2026-145705).",
     "url": "https://detections.ai/detections/5fc05305-a61f-5d39-a7c4-481b231f79e9"
-   }
-  ],
-  "CVE-2026-142748": [
+   },
    {
-    "id": "01a25918-534e-7746-949d-c45bf64d48cd",
-    "title": "Defending against NemesIIS (CVE-2026-142748 - CVSS 9.8): RCE in Microsoft IIS",
-    "author": "Steven Lim",
-    "ws": "SlimKQL 2026",
-    "created": "2026-12-09",
-    "copies": 1736,
+    "id": "01a269e7-52f4-7154-8f2c-5943a77a0035",
+    "title": "Hunt - Devices Still Exposed to NemesIIS, iis2bleed or CVE-2026-105519",
+    "author": "Nagesh Venkataraman",
+    "ws": "Community",
+    "created": "2026-12-12",
+    "copies": 18,
     "platforms": [],
-    "desc": "KQL query by Steven Lim for NemesIIS (CVE-2026-142748), an RCE in Microsoft IIS.",
-    "url": "https://detections.ai/detections/01a25918-534e-7746-949d-c45bf64d48cd"
+    "desc": "Defender Vulnerability Management view of devices still missing the December 2026 fixes for CVE-2026-142748, CVE-2026-145705 and CVE-2026-105519.",
+    "url": "https://detections.ai/detections/01a269e7-52f4-7154-8f2c-5943a77a0035"
    },
-   {
-    "id": "01a25b68-4cd8-702f-95cd-d821aca64556",
-    "title": "NemesIIS - IIS Worker Running New Discovery Commands",
-    "author": "AwaisM",
-    "ws": "Community",
-    "created": "2026-12-09",
-    "copies": 295,
-    "platforms": [
-     "windows"
-    ],
-    "desc": "After exploiting NemesIIS, attackers confirmed their code had run and then ran basic discovery commands from the IIS worker process.",
-    "url": "https://detections.ai/detections/01a25b68-4cd8-702f-95cd-d821aca64556"
-   },
-   {
-    "id": "01a25a88-d33b-74f9-ab80-1cc7eb3cc899",
-    "title": "NemesIIS Vulnerability - CVE-2026-142748",
-    "author": null,
-    "ws": "Community",
-    "created": "2026-12-09",
-    "copies": 217,
-    "platforms": [
-     "windows",
-     "linux",
-     "macos"
-    ],
-    "desc": "This rule identifies devices in the environment that are affected by a specific software vulnerability (CVE-2026-142748).",
-    "url": "https://detections.ai/detections/01a25a88-d33b-74f9-ab80-1cc7eb3cc899"
-   },
-   {
-    "id": "01a25b63-e6ff-739f-a869-9e031c445418",
-    "title": "NemesIIS - IIS App Pool Compiling VB.NET for the First Time",
-    "author": "AwaisM",
-    "ws": "Community",
-    "created": "2026-12-09",
-    "copies": 178,
-    "platforms": [
-     "windows"
-    ],
-    "desc": "NemesIIS is a remote code execution flaw in classic ASP.NET on IIS that needs no login.",
-    "url": "https://detections.ai/detections/01a25b63-e6ff-739f-a869-9e031c445418"
-   },
-   {
-    "id": "01a25f8f-e081-71c9-82cc-cc1a5995d112",
-    "title": "NemesIIS - IIS Worker Downloading or Running Payloads",
-    "author": "AwaisM",
-    "ws": "Community",
-    "created": "2026-12-10",
-    "copies": 159,
-    "platforms": [
-     "windows"
-    ],
-    "desc": "After exploiting NemesIIS, attackers have delivered payloads from the IIS worker process (w3wp.exe).",
-    "url": "https://detections.ai/detections/01a25f8f-e081-71c9-82cc-cc1a5995d112"
-   }
-  ],
-  "CVE-2026-105519": [
    {
     "id": "01a2621d-94d0-7437-b3c7-683254f75040",
     "title": "IIS NemesIIS Exposure and Activity Report",
@@ -2042,27 +1991,83 @@
     "platforms": [],
     "desc": "Defender XDR Advanced Hunting query that builds a per-device report for the December 2026 IIS and .NET vulnerabilities (CVE-2026-142748, CVE-2026-105519, CVE-2…",
     "url": "https://detections.ai/detections/01a2621d-94d0-7437-b3c7-683254f75040"
+   }
+  ],
+  "CVE-2026-142748": [
+   {
+    "id": "01a27366-6f76-7759-82ed-d291304cf168",
+    "title": "NemesIIS (CVE-2026-142748) – Burst of App_Web_*.vb Files in Temporary ASP.NET Files",
+    "author": null,
+    "ws": "Community",
+    "created": "2026-12-14",
+    "copies": 9,
+    "platforms": [],
+    "desc": "Detects NemesIIS (CVE-2026-142748) exploit attempts by finding bursts of ASP.NET-generated VB.NET source files (App_Web_*.vb) in Temporary ASP.NET Files.",
+    "url": "https://detections.ai/detections/01a27366-6f76-7759-82ed-d291304cf168"
    },
    {
-    "id": "01a269e7-52f4-7154-8f2c-5943a77a0035",
-    "title": "Hunt - Devices Still Exposed to NemesIIS, iis2bleed or CVE-2026-105519",
-    "author": "Nagesh Venkataraman",
+    "id": "01a2706a-6714-730e-afc1-2a3b0bbb1a32",
+    "title": "NemesIIS (CVE-2026-142748) – Attacker IP Sweep Across Defender XDR",
+    "author": null,
+    "ws": "Community",
+    "created": "2026-12-13",
+    "copies": 33,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Hunts in Defender XDR for 45 IP addresses observed exploiting CVE-2026-142748 (NemesIIS), the critical ASP.NET RCE patched on 8 December 2026.",
+    "url": "https://detections.ai/detections/01a2706a-6714-730e-afc1-2a3b0bbb1a32"
+   },
+   {
+    "id": "01a2705f-030d-72e8-856b-25c92db4575d",
+    "title": "NemesIIS – Post-Exploitation IOC Sweep",
+    "author": null,
+    "ws": "Community",
+    "created": "2026-12-13",
+    "copies": 24,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Hunts for post-exploitation artifacts of the NemesIIS campaign, which exploits .NET CVE-2026-142748 on internet-facing IIS and Exchange servers.",
+    "url": "https://detections.ai/detections/01a2705f-030d-72e8-856b-25c92db4575d"
+   },
+   {
+    "id": "01a26c4f-7b78-7792-b3e8-b21d543f502a",
+    "title": "CVE-2026-142748- NemesIIS- Suspicious process execution initiated by IIS Worker Process",
+    "author": null,
     "ws": "Community",
     "created": "2026-12-12",
-    "copies": 11,
-    "platforms": [],
-    "desc": "Defender Vulnerability Management view of devices still missing the December 2026 fixes for CVE-2026-142748, CVE-2026-145705 and CVE-2026-105519.",
-    "url": "https://detections.ai/detections/01a269e7-52f4-7154-8f2c-5943a77a0035"
+    "copies": 47,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "This rule detects suspicious process execution originating from the Internet Information Services (IIS) worker process (w3wp.exe).",
+    "url": "https://detections.ai/detections/01a26c4f-7b78-7792-b3e8-b21d543f502a"
    },
+   {
+    "id": "01a27363-d4d8-75cf-afda-edfde4d26f69",
+    "title": "NemesIIS - Post Alert info detection source",
+    "author": null,
+    "ws": "Community",
+    "created": "2026-12-14",
+    "copies": 6,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Detects antivirus detections related to CVE-2026-142748 [ NemesIIS ]",
+    "url": "https://detections.ai/detections/01a27363-d4d8-75cf-afda-edfde4d26f69"
+   }
+  ],
+  "CVE-2026-105519": [
    {
     "id": "01a269e6-76f4-776e-950e-274418ce69bb",
     "title": "IIS Path-Equivalence Access-Rule Bypass (CVE-2026-105519 Behaviour)",
     "author": "Nagesh Venkataraman",
     "ws": "Community",
     "created": "2026-12-12",
-    "copies": 1,
+    "copies": 5,
     "platforms": [],
-    "desc": "Behavioural detection for CVE-2026-105519, an IIS path-equivalence flaw that bypasses ASP.NET Forms-authentication access rules.",
+    "desc": "Behavioural detection for CVE-2026-105519 (IIS path equivalence bypassing ASP.NET Forms-authentication access rules; exploited, CISA KEV).",
     "url": "https://detections.ai/detections/01a269e6-76f4-776e-950e-274418ce69bb"
    },
    {
@@ -2075,8 +2080,30 @@
     "platforms": [
      "windows"
     ],
-    "desc": "Detects HTTP requests to IIS that match CVE-2026-105519 path-equivalence patterns with cookieless session tokens and directory traversal.",
+    "desc": "Detects HTTP requests to IIS that match path-equivalence exploitation patterns with cookieless session tokens followed by parent directory traversal.",
     "url": "https://detections.ai/detections/eb8c6c92-6422-565b-b63d-c581ebcb8349"
+   },
+   {
+    "id": "01a269e7-52f4-7154-8f2c-5943a77a0035",
+    "title": "Hunt - Devices Still Exposed to NemesIIS, iis2bleed or CVE-2026-105519",
+    "author": "Nagesh Venkataraman",
+    "ws": "Community",
+    "created": "2026-12-12",
+    "copies": 18,
+    "platforms": [],
+    "desc": "Defender Vulnerability Management view of devices still missing the December 2026 fixes for CVE-2026-142748, CVE-2026-145705 and CVE-2026-105519.",
+    "url": "https://detections.ai/detections/01a269e7-52f4-7154-8f2c-5943a77a0035"
+   },
+   {
+    "id": "01a2621d-94d0-7437-b3c7-683254f75040",
+    "title": "IIS NemesIIS Exposure and Activity Report",
+    "author": "oTAS",
+    "ws": "Community",
+    "created": "2026-12-10",
+    "copies": 144,
+    "platforms": [],
+    "desc": "Defender XDR Advanced Hunting query that builds a per-device report for the December 2026 IIS and .NET vulnerabilities (CVE-2026-142748, CVE-2026-105519, CVE-2…",
+    "url": "https://detections.ai/detections/01a2621d-94d0-7437-b3c7-683254f75040"
    }
   ]
  },
@@ -2338,8 +2365,8 @@
  "coverage": {
   "stories": 25,
   "withQueries": 23,
-  "cves": 85,
-  "cvesWithQueries": 6
+  "cves": 130,
+  "cvesWithQueries": 4
  },
  "intel": {
   "storm-0940-artex-connectwise-2026-10": [
@@ -2703,28 +2730,28 @@
   ],
   "CVE-2026-142748": [
    {
-    "id": "01a25dea-9b3f-7229-8ee9-8400a3532f43",
-    "title": "Mass Exploitation of NemesIIS Vulnerability CVE-2026-142748",
+    "id": "01a26843-1ce5-7059-88a7-d1b6ea34ed26",
+    "title": "NemesIIS CVE-2026-142748 Post-Exploitation and Machine Key Theft",
     "ws": "Community",
-    "created": "2026-12-10",
-    "desc": "Unauthenticated threat actors are actively exploiting a critical RCE in classic ASP.NET (NemesIIS) to compromise Microsoft IIS servers globally.",
-    "url": "https://detections.ai/intel-exchange/01a25dea-9b3f-7229-8ee9-8400a3532f43"
-   },
-   {
-    "id": "01a25e3d-42a5-7350-b26b-06c08c1e9368",
-    "title": "NemesIIS: Critical Unauthenticated RCE in Microsoft IIS",
-    "ws": "Community",
-    "created": "2026-12-10",
-    "desc": "A logic-based code injection in the ASP.NET dynamic compilation pipeline allows unauthenticated remote code execution on IIS servers.",
-    "url": "https://detections.ai/intel-exchange/01a25e3d-42a5-7350-b26b-06c08c1e9368"
+    "created": "2026-12-12",
+    "desc": "Several actors exploit CVE-2026-142748 (NemesIIS) to steal ASP.NET machine keys and deploy ransomware, cryptominers and EDR killers.",
+    "url": "https://detections.ai/intel-exchange/01a26843-1ce5-7059-88a7-d1b6ea34ed26"
    },
    {
     "id": "01a25a91-a2e3-7019-bce6-c9fedbf7a77b",
-    "title": "NemesIIS: Critical Pre-Auth RCE in Microsoft IIS",
+    "title": "NemesIIS Pre-Authentication RCE in Microsoft IIS",
     "ws": "Community",
     "created": "2026-12-09",
-    "desc": "NemesIIS (CVE-2026-142748) is a critical pre-authentication RCE in ASP.NET on .NET Framework, triggered by crafted HTTP requests to IIS.",
+    "desc": "Unauthenticated one-shot RCE on IIS servers through logic flaws in the ASP.NET compilation pipeline and URL parsing, dubbed NemesIIS.",
     "url": "https://detections.ai/intel-exchange/01a25a91-a2e3-7019-bce6-c9fedbf7a77b"
+   },
+   {
+    "id": "01a26daf-19b5-7719-9d3e-01a4c145895b",
+    "title": "Critical ASP.NET and IIS Vulnerabilities Exploited via ARTEX",
+    "ws": "Community",
+    "created": "2026-12-13",
+    "desc": "Threat actors use the ARTEX offensive framework to exploit critical RCE and authorization bypass vulnerabilities in ASP.NET and IIS.",
+    "url": "https://detections.ai/intel-exchange/01a26daf-19b5-7719-9d3e-01a4c145895b"
    }
   ],
   "auto-stopransomware-safepay-ransomware-2026-10-20": [
@@ -2765,27 +2792,27 @@
   ],
   "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11": [
    {
+    "id": "01a26daf-19b5-7719-9d3e-01a4c145895b",
+    "title": "Critical ASP.NET and IIS Vulnerabilities Exploited via ARTEX",
+    "ws": "Community",
+    "created": "2026-12-13",
+    "desc": "Threat actors use the ARTEX offensive framework to exploit critical RCE and authorization bypass vulnerabilities in ASP.NET and IIS.",
+    "url": "https://detections.ai/intel-exchange/01a26daf-19b5-7719-9d3e-01a4c145895b"
+   },
+   {
     "id": "01a26843-1ce5-7059-88a7-d1b6ea34ed26",
     "title": "NemesIIS CVE-2026-142748 Post-Exploitation and Machine Key Theft",
     "ws": "Community",
     "created": "2026-12-12",
-    "desc": "Several actors exploit NemesIIS to steal ASP.NET machine keys for lasting authentication bypass and to deploy ransomware, miners and EDR killers.",
+    "desc": "Several actors exploit CVE-2026-142748 (NemesIIS) to steal ASP.NET machine keys and deploy ransomware, cryptominers and EDR killers.",
     "url": "https://detections.ai/intel-exchange/01a26843-1ce5-7059-88a7-d1b6ea34ed26"
-   },
-   {
-    "id": "01a25e3d-42a5-7350-b26b-06c08c1e9368",
-    "title": "NemesIIS: Critical Unauthenticated RCE in Microsoft IIS",
-    "ws": "Community",
-    "created": "2026-12-10",
-    "desc": "NemesIIS (CVE-2026-142748) is a code injection flaw in the ASP.NET dynamic compilation pipeline giving unauthenticated RCE on IIS servers.",
-    "url": "https://detections.ai/intel-exchange/01a25e3d-42a5-7350-b26b-06c08c1e9368"
    },
    {
     "id": "01a25a91-a2e3-7019-bce6-c9fedbf7a77b",
     "title": "NemesIIS Pre-Authentication RCE in Microsoft IIS",
     "ws": "Community",
     "created": "2026-12-09",
-    "desc": "Unauthenticated attackers can get one-shot RCE on IIS servers through logic flaws in ASP.NET compilation and URL parsing, dubbed NemesIIS.",
+    "desc": "Unauthenticated one-shot RCE on IIS servers through logic flaws in the ASP.NET compilation pipeline and URL parsing, dubbed NemesIIS.",
     "url": "https://detections.ai/intel-exchange/01a25a91-a2e3-7019-bce6-c9fedbf7a77b"
    }
   ]
