@@ -1,7 +1,7 @@
 {
- "read": "2026-12-13",
+ "read": "2026-12-14",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 686,
+ "count": 677,
  "note": null,
  "messages": [
   {
@@ -3385,37 +3385,6 @@
    ]
   },
   {
-   "id": "MC1307512",
-   "title": "(Updated) Microsoft Teams: AI-powered notes for in-person meetings with Facilitator in Teams Rooms on Windows",
-   "services": [
-    "Microsoft Teams"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-05-11",
-   "end": "2026-12-14",
-   "modified": "2026-08-27",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated August 27, 2026: We have updated the timeline. Thank you for your patience. [Introduction] To support more effective in-person collaboration, Microsoft Teams is expanding AI-powered meeting notes with the Facilitator agent to Teams Rooms on Windows . This enhancement allows teams meeting in a physical room to capture real-time notes, decisions, and action items—without requiring a schedule…",
-   "when": "General Availability. Worldwide and GCC: We will begin rolling out in late October 2026 (previously early September) and expect to complete by mid-November 2026 (previously late September).",
-   "prepare": "No immediate action is required if your organization already meets the prerequisites. To prepare: Confirm Teams Rooms Pro licenses are assigned to applicable rooms. Ensure Facilitator is enabled in your tenant. Verify Loop components are enabled: IsLoopEnabled. IsCollabMeetingNotesFluidEnabled. Ensure meeting transcription is enabled in Teams meeting policies . Consider notifying helpdesk staff and users about: How to start notes in an in-person …",
-   "dates": [
-    "Updated August 27, 2026: We have updated the timeline.",
-    "Worldwide and GCC: We will begin rolling out in late October 2026 (previously early September) and expect to complete by mid-November 2026 (previously late September)."
-   ],
-   "bodyHash": "0167aa420780718a",
-   "rm": [
-    "560318"
-   ]
-  },
-  {
    "id": "MC1307636",
    "title": "Configuring firewall and proxies for smooth Windows updates",
    "services": [
@@ -4891,40 +4860,6 @@
    "rm": []
   },
   {
-   "id": "MC1404321",
-   "title": "(Updated) Microsoft Teams: Emoji shortcuts expand to iOS and Android",
-   "services": [
-    "Microsoft Teams"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-06-25",
-   "end": "2026-12-14",
-   "modified": "2026-10-05",
-   "tags": [
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated October 5, 2026: We have updated the timeline. Thank you for your patience. [What and Why] We are bringing desktop-style emoji shortcuts to Microsoft Teams on iOS and Android. Users can insert emojis directly in the compose box by typing a keyword between colons (for example, :smile: → 😊). This update improves consistency across platforms and enhances user productivity by making emoji inpu…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated October 5, 2026: We have updated the timeline.",
-    "Targeted Release (Worldwide): We began rolling out in early August 2026 (previously late March) and expect to complete by mid-August 2026 (previously early July).",
-    "General Availability (Worldwide): We will begin rolling out in mid-August 2026 (previously early July) and expect to complete by early November 2026 (previously late August).",
-    "General Availability (GCC): We will begin rolling out in mid-August 2026 (previously mid-July) and expect to complete by early November 2026 (previously early September).",
-    "General Availability (GCC High): We will begin rolling out in late August 2026 (previously late July) and expect to complete by early November 2026 (previously mid-September).",
-    "General Availability (DoD): We will begin rolling out in early September 2026 (previously early August) and expect to complete by early November 2026 (previously late September)."
-   ],
-   "bodyHash": "6e859549ea4de0cd",
-   "rm": [
-    "565370"
-   ]
-  },
-  {
    "id": "MC1405506",
    "title": "(Updated) Microsoft OneNote: Multimodal recording in Copilot Notebooks on Windows",
    "services": [
@@ -5071,37 +5006,6 @@
    ],
    "bodyHash": "4ae9e9d13f5070b3",
    "rm": []
-  },
-  {
-   "id": "MC1411727",
-   "title": "(Updated) Copilot Notebooks: Suggested artifacts for faster content creation",
-   "services": [
-    "Microsoft 365 apps"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": true,
-   "actionBy": null,
-   "start": "2026-07-01",
-   "end": "2026-12-14",
-   "modified": "2026-10-16",
-   "tags": [
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated October 16, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] Copilot Notebooks will intelligently recommend relevant artifacts based on your Microsoft 365 knowledge and the content in your notebook, helping you move work forward faster without leaving the notebook experience. By automatically leveraging existing context and background information, Copilot re…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated October 16, 2026: We have updated the timeline.",
-    "Public Preview (Worldwide): Beginning in early July 2026 ; expected to complete by late August 2026 .",
-    "General Availability (Worldwide): Beginning in late August 2026; (previously late July) expected to complete by early November 2026 (previously late September)."
-   ],
-   "bodyHash": "cbb0b99e2a4ba4fe",
-   "rm": [
-    "566870"
-   ]
   },
   {
    "id": "MC1412655",
@@ -5804,39 +5708,6 @@
    ],
    "bodyHash": "756d6ac1d30841b1",
    "rm": []
-  },
-  {
-   "id": "MC1440972",
-   "title": "(Updated) Microsoft Edge: Upgraded Copilot new tab page",
-   "services": [
-    "Microsoft 365 suite"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-07-27",
-   "end": "2026-12-14",
-   "modified": "2026-10-13",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated October 13, 2026: We have updated the timeline. Thank you for your patience. [What and why] Microsoft Edge is introducing an upgraded Copilot new tab page that brings Microsoft 365 Copilot chat, web search, and work content into a single experience. Users can search the web, navigate to websites, interact with Microsoft 365 Copilot, and access relevant work content from a single experience…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated October 13, 2026: We have updated the timeline.",
-    "Public Preview: Beginning in late September 2026 (previously early September) and expected to complete by mid-October 2026 (previously mid-September).",
-    "General Availability (Worldwide): Beginning in early November 2026 (previously mid-October).",
-    "Starting in September 2026, Discover feed and feed toggle functionality will be limited."
-   ],
-   "bodyHash": "9ca342977f1972aa",
-   "rm": [
-    "566703"
-   ]
   },
   {
    "id": "MC1441670",
@@ -6979,34 +6850,6 @@
    "rm": []
   },
   {
-   "id": "MC1458481",
-   "title": "(Updated) Improved OneDrive experience in Apple Files app",
-   "services": [
-    "Microsoft OneDrive"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-08-21",
-   "end": "2026-12-14",
-   "modified": "2026-08-28",
-   "tags": [
-    "Feature update",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated August 28, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] We're improving the OneDrive integration with the Apple Files app on iOS to provide a more reliable file experience, including clearer upload status and progress indicators. As part of this update, OneDrive Shared and SharePoint Libraries locations that users can access only with read-only permissio…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated August 28, 2026: We have updated the timeline.",
-    "General Availability (Worldwide): Rollout will begin in mid-August 2026 and is expected to complete by early November 2026 (previously mid-September)."
-   ],
-   "bodyHash": "7f7b1d35ee3dede5",
-   "rm": []
-  },
-  {
    "id": "MC1458483",
    "title": "(Updated) OneDrive macOS Native Sync Engine",
    "services": [
@@ -7505,35 +7348,6 @@
    ]
   },
   {
-   "id": "MC1462470",
-   "title": "Microsoft Teams: Clearer text highlighting in dark mode and high contrast mode",
-   "services": [
-    "Microsoft Teams"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-08-26",
-   "end": "2026-12-14",
-   "modified": "2026-08-26",
-   "tags": [
-    "New feature",
-    "User impact"
-   ],
-   "summary": "[What and why:] Microsoft is improving the appearance of highlighted text while users compose messages in dark mode and high contrast mode. This update provides a more consistent and accessible editing experience by improving the visual presentation of highlighted content across supported themes. [Rollout schedule:] Targeted Release (Worldwide): Rollout will begin in mid-September 2026 and is expe…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Targeted Release (Worldwide): Rollout will begin in mid-September 2026 and is expected to be complete by late September 2026.",
-    "General Availability (Worldwide, GCC, GCC High, DoD): Rollout will begin in late September 2026 and is expected to be complete by early October 2026."
-   ],
-   "bodyHash": "a8bee2c38654fe8d",
-   "rm": [
-    "566858"
-   ]
-  },
-  {
    "id": "MC1462473",
    "title": "(Updated) Microsoft Teams: PowerPoint Live introduces light mode for presenters",
    "services": [
@@ -7613,36 +7427,6 @@
     "The removal is reflected in Windows Insider Preview builds and is part of the August 2026 preview update for Windows 11, versions 24H2 and 25H2."
    ],
    "bodyHash": "03773b02442e5ef0",
-   "rm": []
-  },
-  {
-   "id": "MC1462915",
-   "title": "(Updated) Allow connections to copilot.cloud.microsoft before the Copilot URL redirect",
-   "services": [
-    "Microsoft 365 Copilot Chat"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-08-27",
-   "end": "2026-12-14",
-   "modified": "2026-10-08",
-   "tags": [
-    "Admin impact",
-    "Updated message"
-   ],
-   "summary": "Updated October 8, 2026: We have updated the content. thank you for your patience. [What and why:] As communicated in MC1454108, beginning in early September, 2026, Microsoft will start redirecting users from m365.cloud.microsoft to copilot.cloud.microsoft in organizations where access to copilot.cloud.microsoft is available. Organizations who may have blocked connection to copilot.cloud.microsoft…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated October 8, 2026: We have updated the content.",
-    "As communicated in MC1454108, beginning in early September, 2026, Microsoft will start redirecting users from m365.cloud.microsoft to copilot.cloud.microsoft in organizations where access to copilot.cloud.microsoft is available.",
-    "In early September, 2026, Microsoft will redirect users from m365.cloud.microsoft to copilot.cloud.microsoft in organizations where access to copilot.cloud.microsoft is available.",
-    "In early November, 2026 Microsoft will redirect the remaining users who had not been redirected in early September.",
-    "If you find out your organization blocks connection to *.cloud.microsoft, contact your Microsoft account representative before September 10, 2026 to discuss available options."
-   ],
-   "bodyHash": "cc5ccb4e293c4f41",
    "rm": []
   },
   {
@@ -9209,37 +8993,6 @@
    ]
   },
   {
-   "id": "MC1473155",
-   "title": "(Updated) Microsoft Purview: permissions audit log improvements",
-   "services": [
-    "Microsoft Purview"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-09-16",
-   "end": "2026-12-14",
-   "modified": "2026-11-09",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated November 9, 2026: We have updated the timeline. Thank you for your patience. [What and why] To improve transparency and troubleshooting for Microsoft Purview role-based access control (RBAC), we are enhancing audit logging for permission checks performed in the Microsoft Purview portal. These new audit records will provide administrators with clearer visibility into role and scoped-role au…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated November 9, 2026: We have updated the timeline.",
-    "General Availability (Worldwide): Beginning in late September 2026 and expected to complete by mid-November 2026 (previously late October)."
-   ],
-   "bodyHash": "f034d524b2173b3a",
-   "rm": [
-    "569363"
-   ]
-  },
-  {
    "id": "MC1473156",
    "title": "Plan for Change: Intune migration for Windows Health Attestation to Microsoft Azure Attestation for Windows 11 devices",
    "services": [
@@ -9345,39 +9098,6 @@
    ],
    "bodyHash": "380d410705d0ed01",
    "rm": []
-  },
-  {
-   "id": "MC1474110",
-   "title": "(Updated) Microsoft Planner: Capacity view",
-   "services": [
-    "Planner"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-09-18",
-   "end": "2026-12-14",
-   "modified": "2026-10-15",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated October 15, 2026: We have updated the timeline. Thank you for your patience. [What and why] Capacity view is a new view in Planner that presents a live staffing matrix built from existing Planner task data. It shows a timeline of who is working on what, so team leads can see how work is distributed across the team and spot overallocation or open capacity at a glance, without exporting data…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated October 15, 2026: We have updated the timeline.",
-    "Targeted Release: Beginning in late October 2026 (previously early October) and expected to complete late October 2026 (previously mid-October).",
-    "General availability (Worldwide): Beginning in late October 2026 (previously mid-October) and expected to complete by early November 2026 (previously late October).",
-    "To get value from the view, consider the following: Notify Planner users that a new Capacity view will appear on their plans in early October 2026."
-   ],
-   "bodyHash": "289fb5215bfdbb6c",
-   "rm": [
-    "569733"
-   ]
   },
   {
    "id": "MC1474111",
@@ -19563,107 +19283,6 @@
  ],
  "changes": [
   {
-   "date": "2026-11-13",
-   "id": "MC1551147",
-   "type": "new",
-   "title": "Microsoft Word: Retirement of legacy compatibility settings",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-13",
-   "id": "MC1551148",
-   "type": "new",
-   "title": "[Outlook for iOS and Android] Copilot Chat in Outlook UX improvements",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-13",
-   "id": "MC1551151",
-   "type": "new",
-   "title": "Microsoft Entra ID: Risk-based anti-bot verification (CAPTCHA) for SMS and voice multi-factor authentication",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-13",
-   "id": "MC1192260",
-   "type": "removed",
-   "title": "(Updated) Microsoft Purview | Compliance Manager - AI Powered Regulatory Templates",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-13",
-   "id": "MC1317839",
-   "type": "removed",
-   "title": "(Updated) Microsoft Teams: Attend Microsoft webinars from Teams Rooms on Android",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-13",
-   "id": "MC1462469",
-   "type": "removed",
-   "title": "Microsoft Teams and Google Calendar sync retirement",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-13",
-   "id": "MC1486295",
-   "type": "changed",
-   "title": "(Updated) Microsoft OneDrive and SharePoint: Generate smart tables of contents for PDFs on the web with Copilot",
-   "fields": {
-    "title": [
-     "Microsoft OneDrive and SharePoint: Generate smart tables of contents for PDFs on the web with Copilot",
-     "(Updated) Microsoft OneDrive and SharePoint: Generate smart tables of contents for PDFs on the web with Copilot"
-    ],
-    "end": [
-     "2027-01-29",
-     "2026-11-20"
-    ],
-    "tags": [
-     [
-      "New feature",
-      "User impact"
-     ],
-     [
-      "New feature",
-      "Updated message",
-      "User impact"
-     ]
-    ],
-    "bodyHash": [
-     "e2d4b9fec41c1e40",
-     "6da540be9b03c205"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-13",
-   "id": "MC1551896",
-   "type": "new",
-   "title": "60-Day Reminder: Windows Server 2016 reaches the end of extended support on January 13, 2027",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-13",
-   "id": "MC1551897",
-   "type": "new",
-   "title": "60-Day Reminder: Windows 10 Enterprise LTSC 2021 will reach end of updates on January 13, 2027",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-13",
-   "id": "MC1551898",
-   "type": "new",
-   "title": "Out-of-band update released to address Windows licensing and activation errors",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-13",
-   "id": "MC1552365",
-   "type": "new",
-   "title": "Dynamics 365 Field Service: Preserve actual booking End Time when completion is recorded later",
-   "fields": {}
-  },
-  {
    "date": "2026-11-14",
    "id": "MC1450128",
    "type": "changed",
@@ -24199,6 +23818,69 @@
    "id": "MC1509797",
    "type": "removed",
    "title": "Support for Office LTSC 2021 and additional apps ended on October 13, 2026",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-14",
+   "id": "MC1307512",
+   "type": "removed",
+   "title": "(Updated) Microsoft Teams: AI-powered notes for in-person meetings with Facilitator in Teams Rooms on Windows",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-14",
+   "id": "MC1404321",
+   "type": "removed",
+   "title": "(Updated) Microsoft Teams: Emoji shortcuts expand to iOS and Android",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-14",
+   "id": "MC1411727",
+   "type": "removed",
+   "title": "(Updated) Copilot Notebooks: Suggested artifacts for faster content creation",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-14",
+   "id": "MC1440972",
+   "type": "removed",
+   "title": "(Updated) Microsoft Edge: Upgraded Copilot new tab page",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-14",
+   "id": "MC1458481",
+   "type": "removed",
+   "title": "(Updated) Improved OneDrive experience in Apple Files app",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-14",
+   "id": "MC1462470",
+   "type": "removed",
+   "title": "Microsoft Teams: Clearer text highlighting in dark mode and high contrast mode",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-14",
+   "id": "MC1462915",
+   "type": "removed",
+   "title": "(Updated) Allow connections to copilot.cloud.microsoft before the Copilot URL redirect",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-14",
+   "id": "MC1473155",
+   "type": "removed",
+   "title": "(Updated) Microsoft Purview: permissions audit log improvements",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-14",
+   "id": "MC1474110",
+   "type": "removed",
+   "title": "(Updated) Microsoft Planner: Capacity view",
    "fields": {}
   }
  ]
