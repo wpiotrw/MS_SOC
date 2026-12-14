@@ -5032,6 +5032,175 @@
      "date": "2026-12-10"
     }
    ]
+  },
+  {
+   "id": "auto-stopransomware-medusa-ransomware-2026-08-18",
+   "title": "#StopRansomware: Medusa - over 500 victims, N-day exploits of ScreenConnect, Fortinet EMS, GoAnywhere and BeyondTrust, RMM tools and Rclone exfiltration",
+   "match": [
+    "Medusa ransomware",
+    "Storm-1175"
+   ],
+   "areas": [
+    "Vulnerabilities",
+    "Identity attacks"
+   ],
+   "status": "active",
+   "updated": "2026-12-14",
+   "by": "morning routine",
+   "summary": "The FBI, CISA and HHS updated the #StopRansomware: Medusa advisory (AA25-071A) on 18 Aug 2026 with FBI findings through April 2026. Medusa is a ransomware-as-a-service operation first seen in June 2021, run with affiliates since early 2023, that has hit more than 500 victims, often in healthcare. Affiliates buy access from initial access brokers, phish credentials and exploit internet-facing flaws within 24 hours of disclosure: CVE-2024-1709 (ScreenConnect), CVE-2023-48788 (Fortinet EMS), CVE-2025-10035 (GoAnywhere) and CVE-2026-1731 (BeyondTrust). Inside they install RMM tools, dump LSASS and ntds.dit, move with RDP, PsExec and WMI, add Windows Defender exclusions, take data out with Bandizip and Rclone and encrypt it for double extortion. Microsoft tracks the actor deploying Medusa as Storm-1175; the advisory does not mention Entra ID or Microsoft 365.",
+   "timeline": [
+    {
+     "date": "2021-06-01",
+     "text": "Medusa ransomware first identified (the advisory gives June 2021, no day).",
+     "src": "FBI IC3"
+    },
+    {
+     "date": "2025-03-12",
+     "text": "FBI, CISA and MS-ISAC publish the original #StopRansomware: Medusa advisory AA25-071A.",
+     "src": "FBI IC3"
+    },
+    {
+     "date": "2026-04-06",
+     "text": "Microsoft Threat Intelligence describes Storm-1175 deploying Medusa within days of exploiting web-facing systems.",
+     "src": "Microsoft Security Blog"
+    },
+    {
+     "date": "2026-08-18",
+     "text": "FBI, CISA and HHS update the advisory with findings through April 2026: over 500 victims, new CVEs and indicators.",
+     "src": "FBI IC3"
+    }
+   ],
+   "rootCause": "Internet-facing remote-access and file-transfer products left unpatched after a known exploited CVE is published, plus passwords phished or bought from access brokers without phishing-resistant MFA, give affiliates a foothold; broad admin rights and RMM tools that are allowed by default let them spread and disable defences.",
+   "attacker": [
+    "Buys access from initial access brokers and phishes credentials.",
+    "Exploits CVE-2024-1709 (ScreenConnect), CVE-2023-48788 (Fortinet EMS), CVE-2025-10035 (GoAnywhere) and CVE-2026-1731 (BeyondTrust), sometimes within 24 hours of disclosure, and checks success with Interactsh URLs.",
+    "Installs RMM and tunnelling tools: AnyDesk, Atera, ConnectWise, N-able, SimpleHelp, Splashtop, MeshAgent, Ligolo-ng, Cloudflared, Nezha and GSocket.",
+    "Steals credentials with Mimikatz, comsvcs.dll LSASS dumps, mimilib.dll and vssadmin copies of ntds.dit and the SYSTEM and SECURITY hives.",
+    "Moves with RDP, PsExec and WMI, deploys with PDQ Deploy and BigFix, opens RDP in the registry and firewall and adds Windows Defender exclusions.",
+    "Archives data with Bandizip, sends it out with Rclone, then encrypts and threatens to publish it (ransom note !!!READ_ME_MEDUSA!!!.txt)."
+   ],
+   "iocs": [
+    "143.244.47[.]89 (PHP web shell)",
+    "167.88.166[.]173 (Ligolo proxy)",
+    "hxxps://3324.requestcatcher[.]com/hihi (Ligolo)",
+    "143.110.243[.]154 / erp.ranasons[.]com (exfiltration)",
+    "37.221.66[.]239 (bash reverse shell)",
+    "185.135.86[.]185 (SimpleHelp)",
+    "85.155.186[.]121 (SimpleHelp)",
+    "83.138.53[.]139 (Nezha)",
+    "94.156.67[.]145 (backdoor)",
+    "hxxp://45.61.150[.]94:8000/storm.exe (SimpleHelp download)",
+    "185.238.231[.]16, 185.238.231[.]4, 185.238.231[.]77, 185.238.231[.]85, 185.238.231[.]98",
+    "23.234.89[.]195, 23.234.106[.]242, 23.234.93[.]112, 146.70.172[.]247, 155.2.215[.]69, 155.2.215[.]71, 37.19.21[.]180",
+    "MD5 2c7f328feeb94608aaaf99ec70cb0323 (j.exe, MeshAgent)",
+    "MD5 d796259c44be852327623fd2e40c47f2 (def.exe, rootkit)",
+    "MD5 4d0b6e3c9c33550a005e41663a1977cb (nezha-agent.exe)",
+    "MD5 eb05429d25fc57b476428cdb0a134b2f (mimilib.dll)",
+    "MD5 44370f5c977e415981febf7dbb87a85c (openrdp.bat)",
+    "MD5 8f11d9067da087cb4185fa804caac2df (ngconf.txt, Rclone config)",
+    "SHA-1 2df705c9be0465f1c73a9f5d35147723deb16b5e (Main_new.exe, SimpleHelp)",
+    "Ransom note !!!READ_ME_MEDUSA!!!.txt"
+   ],
+   "remediation": [
+    {
+     "text": "Patch known exploited vulnerabilities first, above all on internet-facing systems (CVE-2024-1709, CVE-2023-48788, CVE-2025-10035, CVE-2026-1731).",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "harden"
+    },
+    {
+     "text": "Require phishing-resistant MFA wherever possible, especially for webmail, VPNs and access to critical systems.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "harden"
+    },
+    {
+     "text": "Require VPNs or jump hosts for remote access, block untrusted origins to internal remote services and disable unused ports.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "harden"
+    },
+    {
+     "text": "Review domain controllers, servers, workstations and Active Directory for unrecognized accounts and apply least privilege to admin accounts.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "investigate"
+    },
+    {
+     "text": "Keep offline, encrypted, immutable backups of the whole environment and test restores.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "harden"
+    },
+    {
+     "text": "Monitor network traffic and use EDR to detect lateral movement, unauthorized scanning and access attempts.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "detect"
+    },
+    {
+     "text": "Turn on Credential Guard, tamper protection and DisableLocalAdminMerge, and the ASR rules that block LSASS credential stealing and PsExec/WMI process creation.",
+     "from": "source",
+     "src": "Microsoft Security Blog",
+     "phase": "harden"
+    },
+    {
+     "text": "If an RMM tool you did not approve is found, reset passwords; require MFA on the RMM tools you do approve.",
+     "from": "source",
+     "src": "Microsoft Security Blog",
+     "phase": "contain"
+    },
+    {
+     "text": "Block the RMM and tunnelling tools you do not use (Atera, SimpleHelp, MeshAgent, Splashtop, Cloudflared, Nezha) with Defender for Endpoint indicators or App Control, and alert on any new install.",
+     "from": "ours",
+     "phase": "harden"
+    },
+    {
+     "text": "Run the three KQL hunts below; isolate any device that matches and reset the credentials of every account used on it, starting with domain admins.",
+     "from": "ours",
+     "phase": "investigate"
+    }
+   ],
+   "kql": [
+    {
+     "title": "Medusa indicators: IPs, URLs and file hashes from the 18 Aug 2026 advisory (Defender XDR)",
+     "query": "// #StopRansomware Medusa (AA25-071A, updated 18 Aug 2026) - network and file indicators from the advisory\n// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (DeviceNetworkEvents, DeviceFileEvents)\nlet MedusaIPs = dynamic([\"143.244.47.89\",\"167.88.166.173\",\"143.110.243.154\",\"37.221.66.239\",\"185.135.86.185\",\"85.155.186.121\",\"83.138.53.139\",\"94.156.67.145\",\"45.61.150.94\",\"185.238.231.16\",\"185.238.231.4\",\"185.238.231.77\",\"185.238.231.85\",\"185.238.231.98\",\"23.234.89.195\",\"23.234.106.242\",\"23.234.93.112\",\"146.70.172.247\",\"155.2.215.69\",\"155.2.215.71\",\"37.19.21.180\"]);\nlet MedusaHosts = dynamic([\"requestcatcher.com\",\"erp.ranasons.com\"]);\nlet MedusaMD5 = dynamic([\"2c7f328feeb94608aaaf99ec70cb0323\",\"d796259c44be852327623fd2e40c47f2\",\"4d0b6e3c9c33550a005e41663a1977cb\",\"eb05429d25fc57b476428cdb0a134b2f\",\"44370f5c977e415981febf7dbb87a85c\",\"8f11d9067da087cb4185fa804caac2df\"]);\nunion\n(DeviceNetworkEvents\n | where Timestamp > ago(30d)\n | where RemoteIP in (MedusaIPs) or RemoteUrl has_any (MedusaHosts)\n | project Timestamp, DeviceName, Hit = strcat(RemoteIP, \" \", RemoteUrl), InitiatingProcessFileName, InitiatingProcessAccountName),\n(DeviceFileEvents\n | where Timestamp > ago(30d)\n | where MD5 in (MedusaMD5) or SHA1 == \"2df705c9be0465f1c73a9f5d35147723deb16b5e\" or FileName =~ \"!!!READ_ME_MEDUSA!!!.txt\"\n | project Timestamp, DeviceName, Hit = strcat(FileName, \" \", MD5), InitiatingProcessFileName, InitiatingProcessAccountName)\n| sort by Timestamp desc"
+    },
+    {
+     "title": "Medusa tradecraft: LSASS dump with comsvcs.dll, shadow copy of ntds.dit, Rclone and tunnelling tools (Defender XDR)",
+     "query": "// #StopRansomware Medusa (AA25-071A) - credential theft, exfiltration and tunnelling tools named in the advisory\n// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (DeviceProcessEvents)\nDeviceProcessEvents\n| where Timestamp > ago(14d)\n| where (ProcessCommandLine has \"comsvcs\" and ProcessCommandLine has \"MiniDump\")\n    or (FileName =~ \"vssadmin.exe\" and ProcessCommandLine has \"create shadow\")\n    or (ProcessCommandLine has_any (\"ntds.dit\", \"\\\\SYSTEM\", \"\\\\SECURITY\") and FileName in~ (\"cmd.exe\",\"powershell.exe\",\"esentutl.exe\",\"reg.exe\"))\n    or FileName in~ (\"rclone.exe\",\"cloudflared.exe\",\"nezha-agent.exe\",\"gaze.exe\",\"lsp.exe\",\"storm.exe\",\"schost.exe\")\n    or ProcessCommandLine has_any (\"ngconf.txt\",\"ligolo\",\"interact.sh\",\"oast.\")\n| project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName, SHA1\n| sort by Timestamp desc"
+    },
+    {
+     "title": "Medusa defence evasion: Windows Defender exclusions and RDP opened in the registry (Defender XDR)",
+     "query": "// #StopRansomware Medusa (AA25-071A) - Defender exclusions and RDP enabled, as described in the advisory and by Microsoft (Storm-1175)\n// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (DeviceRegistryEvents)\nDeviceRegistryEvents\n| where Timestamp > ago(14d)\n| where ActionType in (\"RegistryValueSet\",\"RegistryKeyCreated\")\n| where RegistryKey has @\"Microsoft\\Windows Defender\\Exclusions\"\n    or (RegistryKey has @\"Control\\Terminal Server\" and RegistryValueName == \"fDenyTSConnections\" and RegistryValueData == \"0\")\n| where InitiatingProcessFileName !in~ (\"MsMpEng.exe\",\"MpCmdRun.exe\")\n| project Timestamp, DeviceName, RegistryKey, RegistryValueName, RegistryValueData, InitiatingProcessFileName, InitiatingProcessCommandLine, InitiatingProcessAccountName\n| sort by Timestamp desc"
+    }
+   ],
+   "kqlSearched": "2026-12-14",
+   "microsoft": [
+    {
+     "what": "Microsoft Threat Intelligence blog on Storm-1175, the actor deploying Medusa",
+     "title": "Storm-1175 focuses gaze on vulnerable web-facing assets in high-tempo Medusa ransomware operations",
+     "link": "https://microsoft.com/en-us/security/blog/2026/04/06/storm-1175-focuses-gaze-on-vulnerable-web-facing-assets-in-high-tempo-medusa-ransomware-operations",
+     "date": "2026-04-06"
+    }
+   ],
+   "links": [
+    {
+     "text": "FBI, CISA and HHS - #StopRansomware: Medusa Ransomware (AA25-071A, updated)",
+     "url": "https://www.ic3.gov/CSA/2026/260818.pdf",
+     "date": "2026-08-18"
+    },
+    {
+     "text": "Microsoft Security Blog - Storm-1175 and Medusa ransomware operations",
+     "url": "https://microsoft.com/en-us/security/blog/2026/04/06/storm-1175-focuses-gaze-on-vulnerable-web-facing-assets-in-high-tempo-medusa-ransomware-operations",
+     "date": "2026-04-06"
+    },
+    {
+     "text": "ransomware.live - KQL: Medusa reboot into Safe Mode followed by security service stop (community query, not copied)",
+     "url": "https://pro.ransomware.live/kql/view/12",
+     "date": "2026-07-23"
+    }
+   ]
   }
  ]
 }
