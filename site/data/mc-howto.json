@@ -1875,6 +1875,55 @@
      "says": "The -Copilot parameter of the CsTeamsMeetingPolicy cmdlets sets how Copilot can be used in meetings (Enabled, EnabledWithTranscriptDefaultOn, Disabled)."
     }
    ]
+  },
+  {
+   "key": "copilot-code-ga-admin-controls",
+   "ids": [
+    "MC1587361"
+   ],
+   "title": "Copilot Code general availability: execution location, auto-approve, Work IQ and plugin data controls",
+   "scriptable": false,
+   "checked": "2026-12-14",
+   "why": "Copilot Code is turned on through a Copilot Credits spending policy and its controls (execution location, auto-approve, GitHub connection, Work IQ and plugin data in local sessions) are Microsoft 365 admin center policies; Learn documents no Microsoft Graph, Exchange Online or Teams PowerShell surface for them, only a device registry policy for pre-installing the components.",
+   "sources": [
+    {
+     "t": "Message Center MC1587361",
+     "u": "https://deltapulse.app/item/MC1587361",
+     "says": "Copilot Code reaches general availability for Microsoft 365 Copilot users covered by a spending policy, Standard Release from mid-December 2026; Work IQ is on by default for cloud sessions and organizations with local plugins must set the plugins policy first."
+    },
+    {
+     "t": "Manage Copilot Code for your organization (Microsoft Learn)",
+     "u": "https://learn.microsoft.com/copilot/code/code-admin",
+     "says": "Lists the organization-level controls with their defaults (auto-approve On, execution location cloud only, Work IQ data in local sessions On, plugin data in local sessions Off) and the registry value CopilotDeviceCodeTabPreInstall under SOFTWARE\\Policies\\Microsoft\\Copilot; access and spend limits come from a Copilot Credits spending policy."
+    }
+   ]
+  },
+  {
+   "key": "copilot-cowork-browser-use-default",
+   "ids": [
+    "MC1585902"
+   ],
+   "title": "Copilot Cowork: browser use in Edge on by default",
+   "scriptable": false,
+   "checked": "2026-12-14",
+   "why": "Browser use is controlled by the tenant browser permission in the Microsoft 365 admin center and by the Edge policies CopilotCoworkToolActionsEnabled, CopilotBrowserUseAllowList and CopilotBrowserUseBlockList (deployed through Intune or Group Policy); Learn documents no Microsoft Graph, Exchange Online or Teams PowerShell cmdlet for the tenant setting and does not name the audit record type to search.",
+   "sources": [
+    {
+     "t": "Message Center MC1585902",
+     "u": "https://deltapulse.app/item/MC1585902",
+     "says": "Browser use in Copilot Cowork turns on by default so the agent can act on the web in Edge with the user's own sign-ins; Frontier from 15 December 2026, worldwide from 21 January 2027, and a tenant setting changed earlier is kept."
+    },
+    {
+     "t": "Manage local browser use for Copilot Cowork (Microsoft Learn)",
+     "u": "https://learn.microsoft.com/copilot/cowork/cowork-manage-local-browser",
+     "says": "The Edge policy CopilotCoworkToolActionsEnabled (Edge 152+, per profile) enables or blocks browser actions and stops users changing the preference; enabling it does not turn on the tenant browser setting."
+    },
+    {
+     "t": "Manage Copilot Cowork for your organization (Microsoft Learn)",
+     "u": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance#browser-use",
+     "says": "Admins set the tenant browser permission in the Microsoft 365 admin center for all or selected users and groups, limit sites with CopilotBrowserUseAllowList and CopilotBrowserUseBlockList (Edge 158+), and each browser task is recorded in the unified audit log."
+    }
+   ]
   }
  ]
 }
