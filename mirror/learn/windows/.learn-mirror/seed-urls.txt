@@ -16,6 +16,9 @@ https://learn.microsoft.com/en-us/windows/deployment/do/waas-delivery-optimizati
 https://learn.microsoft.com/en-us/windows/deployment…
 https://learn.microsoft.com/en-us/windows/deploymen…
 https://learn.microsoft.com/en-us/windows/deployme…
+https://learn.microsoft.com/en-us/windows/package-manager/winget
+https://learn.microsoft.com/en-us/windows/package-manager/winget/list
+https://learn.microsoft.com/en-us/windows/package-manager/winget/show
 https://learn.microsoft.com/en-us/windows/release-health
 https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-25h2
 https://learn.microsoft.com/en-us/windows/release-health/windows-message-center
