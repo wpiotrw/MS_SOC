@@ -1,0 +1,17 @@
+// title: Hotpatch-enrolled devices that have not yet installed the December 2026 out-of-band hotpatch (KB5144098 / KB5143994) that fixes boot failure 0xC0000428
+// date: 2026-12-15
+// product: Microsoft 365
+// tables: 
+// purpose: Latest Windows Update for Business reports state per device for the two OOB hotpatch KBs; anything not in the Installed state is a device to check before its next restart. Needs Windows Update for Business reports in the workspace. Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/ucclientupdatestatus
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 15 Dec 2026 - OOB hotpatch KB5144098 / KB5143994 not yet installed (MC1592379)
+// Table and columns: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/ucclientupdatestatus
+// Not run against a tenant in this pass.
+UCClientUpdateStatus
+| where TimeGenerated > ago(2d)
+| where TargetKBNumber in ("5144098", "KB5144098", "5143994", "KB5143994")
+| summarize arg_max(TimeGenerated, *) by AzureADDeviceId, TargetKBNumber
+| where ClientState != "Installed"
+| project TimeGenerated, DeviceName, TargetKBNumber, IsHotpatchUpdate, ClientState, ClientSubstate, ClientSubstateTime, UpdateHealthGroupL2
+| order by ClientSubstateTime asc

@@ -1,0 +1,20 @@
+// title: Inbound mail from sender domains or display names with non-ASCII or punycode characters
+// date: 2026-12-15
+// product: Defender for Office 365
+// tables: EmailEvents
+// purpose: Threat Research: Homoglyph (lookalike Unicode) attacks: detecting mixed-script names in Defender XDR with KQL
+// source: https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Homoglyph attacks (Detect FYI, 14 Dec 2026) - lookalike sender domains and display names
+// Defender XDR advanced hunting, EmailEvents (Microsoft Defender for Office 365 Plan 1 or 2)
+EmailEvents
+| where Timestamp > ago(30d)
+| where EmailDirection == "Inbound"
+| where SenderFromDomain has "xn--" or SenderMailFromDomain has "xn--"
+    or SenderFromDomain matches regex @"[^\x00-\x7F]"
+    or SenderDisplayName matches regex @"[\x{0370}-\x{03FF}\x{0400}-\x{04FF}]"
+| summarize Messages = count(), Recipients = dcount(RecipientEmailAddress), Delivered = countif(DeliveryAction == "Delivered"), FirstSeen = min(Timestamp), LastSeen = max(Timestamp)
+    by SenderFromDomain, SenderMailFromDomain, SenderDisplayName
+| order by Delivered desc

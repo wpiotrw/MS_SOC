@@ -1,0 +1,16 @@
+// title: Devices with Visual Studio 2017 to 2026 installed, the hosts an offline Scan Cab scan with the pre-14 December cab misreports
+// date: 2026-12-15
+// product: Defender for Endpoint
+// tables: DeviceTvmSoftwareInventory
+// purpose: Defender Vulnerability Management software inventory: every device with a Visual Studio 2017-2026 product and its version, to re-scan with the new cab. Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwareinventory-table
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 15 Dec 2026 - Visual Studio hosts to re-scan with the updated December Scan Cab (MC1592943)
+// Table and columns: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwareinventory-table
+// Not run against a tenant in this pass.
+DeviceTvmSoftwareInventory
+| where SoftwareVendor =~ "microsoft"
+| where SoftwareName has "visual_studio"
+| where SoftwareName has_any ("2017", "2019", "2022", "2026")
+| summarize Versions = make_set(SoftwareVersion, 10), Products = make_set(SoftwareName, 10) by DeviceId, DeviceName, OSPlatform
+| order by DeviceName asc

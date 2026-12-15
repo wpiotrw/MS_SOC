@@ -1,5 +1,116 @@
 [
  {
+  "file": "incidents/2026-12-15-safe-links-clicks-on-urls-with-punycode-or.kql",
+  "title": "Safe Links clicks on URLs with punycode or non-ASCII host names",
+  "date": "2026-12-15",
+  "product": "Defender for Office 365",
+  "tables": [
+   "UrlClickEvents"
+  ],
+  "purpose": "Threat Research: Homoglyph (lookalike Unicode) attacks: detecting mixed-script names in Defender XDR with KQL",
+  "source": "https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-ho-ho-homoglyph-attacks-and-how-to-detec-2026-12-14"
+ },
+ {
+  "file": "incidents/2026-12-15-process-names-mixing-latin-with-greek-or-cyrillic.kql",
+  "title": "Process names mixing Latin with Greek or Cyrillic letters",
+  "date": "2026-12-15",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "Threat Research: Homoglyph (lookalike Unicode) attacks: detecting mixed-script names in Defender XDR with KQL",
+  "source": "https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-ho-ho-homoglyph-attacks-and-how-to-detec-2026-12-14"
+ },
+ {
+  "file": "incidents/2026-12-15-inbound-mail-from-sender-domains-or-display-names.kql",
+  "title": "Inbound mail from sender domains or display names with non-ASCII or punycode characters",
+  "date": "2026-12-15",
+  "product": "Defender for Office 365",
+  "tables": [
+   "EmailEvents"
+  ],
+  "purpose": "Threat Research: Homoglyph (lookalike Unicode) attacks: detecting mixed-script names in Defender XDR with KQL",
+  "source": "https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-ho-ho-homoglyph-attacks-and-how-to-detec-2026-12-14"
+ },
+ {
+  "file": "community/2026-12-15-netapi-compromised-domains-and-attacker-ips-devicenetworkeve.kql",
+  "title": "NetAPI Compromised Domains and Attacker IPs DeviceNetworkEvents",
+  "date": "2026-12-15",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "NetAPI Compromised Domains and Attacker IPs DeviceNetworkEvents",
+  "source": "https://github.com/jkerai1/KQL-Queries/blob/c0a1cfcb33c6edc0a475a66d791cf6a8b7c3b4e4/Defender/NetAPI%20Compromised%20Domains%20and%20Attacker%20IPs%20DeviceNetworkEvents.kql",
+  "kind": "repo",
+  "author": "Jay Kerai",
+  "link": "https://github.com/jkerai1/KQL-Queries/blob/c0a1cfcb33c6edc0a475a66d791cf6a8b7c3b4e4/Defender/NetAPI%20Compromised%20Domains%20and%20Attacker%20IPs%20DeviceNetworkEvents.kql",
+  "license": "MIT",
+  "repo": "jkerai1 KQL Queries"
+ },
+ {
+  "file": "community/2026-12-15-anomaly-sign-in-event-from-an-ip.kql",
+  "title": "Anomaly Sign In Event from an IP",
+  "date": "2026-12-15",
+  "product": "Entra",
+  "tables": [
+   "SigninLogs"
+  ],
+  "purpose": "Identifies sign-in anomalies from an IP in the last hour, targeting multiple users where the password is correct after multiple attempts",
+  "source": "https://github.com/Azure/Azure-Sentinel/blob/b1b97a2752f6a3ee0efcd591590e9027b242ce80/Detections/Anomalies/SignInAnomaly.yaml",
+  "kind": "repo",
+  "author": "Microsoft and contributors",
+  "link": "https://github.com/Azure/Azure-Sentinel/blob/b1b97a2752f6a3ee0efcd591590e9027b242ce80/Detections/Anomalies/SignInAnomaly.yaml",
+  "license": "MIT",
+  "mitre": [
+   "T1078"
+  ],
+  "repo": "Microsoft Sentinel (Azure-Sentinel) - recent hunting queries and detections"
+ },
+ {
+  "file": "2026-12-15-hotpatch-enrolled-devices-that-have-not-yet-installed.kql",
+  "title": "Hotpatch-enrolled devices that have not yet installed the December 2026 out-of-band hotpatch (KB5144098 / KB5143994) that fixes boot failure 0xC0000428",
+  "date": "2026-12-15",
+  "product": "Microsoft 365",
+  "tables": [],
+  "purpose": "Latest Windows Update for Business reports state per device for the two OOB hotpatch KBs; anything not in the Installed state is a device to check before its next restart. Needs Windows Update for Business reports in the workspace. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/ucclientupdatestatus",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-15-devices-with-visual-studio-2017-to-2026-installed.kql",
+  "title": "Devices with Visual Studio 2017 to 2026 installed, the hosts an offline Scan Cab scan with the pre-14 December cab misreports",
+  "date": "2026-12-15",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceTvmSoftwareInventory"
+  ],
+  "purpose": "Defender Vulnerability Management software inventory: every device with a Visual Studio 2017-2026 product and its version, to re-scan with the new cab. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwareinventory-table",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-15-apple-devices-onboarded-to-defender-still-below-ios.kql",
+  "title": "Apple devices onboarded to Defender still below iOS / iPadOS / macOS 27.3 or the 26.7.4 branch after Apple shipped the 14 December 2026 security releases",
+  "date": "2026-12-15",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceInfo"
+  ],
+  "purpose": "Latest DeviceInfo row per macOS and iOS device with its OS version, flagging devices on neither the 27.3 nor the 26.7.4 build. Covers only devices onboarded to Defender for Endpoint. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceinfo-table",
+  "kind": "brief"
+ },
+ {
   "file": "incidents/2026-12-14-medusa-tradecraft-lsass-dump-with-comsvcs-dll-shadow.kql",
   "title": "Medusa tradecraft: LSASS dump with comsvcs.dll, shadow copy of ntds.dit, Rclone and tunnelling tools (Defender XDR)",
   "date": "2026-12-14",
@@ -41,6 +152,21 @@
   "kind": "incident-note",
   "author": "Threat Research analysis (the morning analysis)",
   "incident": "auto-stopransomware-medusa-ransomware-2026-08-18"
+ },
+ {
+  "file": "articles/2026-12-14-startup-script-execution-and-native-helper-handoff.kql",
+  "title": "Startup script execution and native helper handoff",
+  "date": "2026-12-14",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Agentic offensive framework used in software supply chain attack affecting hundreds",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+  "kind": "article",
+  "author": "Microsoft Security Research · Microsoft Security Blog",
+  "link": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+  "incident": "auto-agentic-offensive-framework-used-in-soft-2026-12-14"
  },
  {
   "file": "articles/2026-12-14-scenario-2.kql",
@@ -289,6 +415,36 @@
   "incident": "auto-ho-ho-homoglyph-attacks-and-how-to-detec-2026-12-14"
  },
  {
+  "file": "articles/2026-12-14-credential-discovery-launched-from-script-hosts.kql",
+  "title": "Credential discovery launched from script hosts",
+  "date": "2026-12-14",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Agentic offensive framework used in software supply chain attack affecting hundreds",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+  "kind": "article",
+  "author": "Microsoft Security Research · Microsoft Security Blog",
+  "link": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+  "incident": "auto-agentic-offensive-framework-used-in-soft-2026-12-14"
+ },
+ {
+  "file": "articles/2026-12-14-connections-to-the-collector.kql",
+  "title": "Connections to the collector",
+  "date": "2026-12-14",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "From the article: Agentic offensive framework used in software supply chain attack affecting hundreds",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+  "kind": "article",
+  "author": "Microsoft Security Research · Microsoft Security Blog",
+  "link": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+  "incident": "auto-agentic-offensive-framework-used-in-soft-2026-12-14"
+ },
+ {
   "file": "articles/2026-12-14-building-a-script-analysis-function-in-kql.kql",
   "title": "Building a Script Analysis Function in KQL",
   "date": "2026-12-14",
@@ -315,6 +471,21 @@
   "incident": "auto-ho-ho-homoglyph-attacks-and-how-to-detec-2026-12-14"
  },
  {
+  "file": "articles/2026-12-14-advanced-hunting-queries.kql",
+  "title": "Advanced hunting queries",
+  "date": "2026-12-14",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents"
+  ],
+  "purpose": "From the article: Agentic offensive framework used in software supply chain attack affecting hundreds",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+  "kind": "article",
+  "author": "Microsoft Security Research · Microsoft Security Blog",
+  "link": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+  "incident": "auto-agentic-offensive-framework-used-in-soft-2026-12-14"
+ },
+ {
   "file": "2026-12-13-who-joined-purview-role-groups-in-the-last.kql",
   "title": "Who joined Purview role groups in the last 30 days, with the new Data Classification Contributor role group flagged before Microsoft starts assigning it to its ",
   "date": "2026-12-13",
@@ -326,7 +497,8 @@
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/officeactivity",
   "kind": "brief",
   "reused": [
-   "2026-12-14"
+   "2026-12-14",
+   "2026-12-15"
   ]
  },
  {
@@ -341,7 +513,8 @@
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs",
   "kind": "brief",
   "reused": [
-   "2026-12-14"
+   "2026-12-14",
+   "2026-12-15"
   ]
  },
  {
@@ -356,7 +529,8 @@
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
   "kind": "brief",
   "reused": [
-   "2026-12-14"
+   "2026-12-14",
+   "2026-12-15"
   ]
  },
  {
@@ -490,7 +664,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-13",
-   "2026-12-14"
+   "2026-12-14",
+   "2026-12-15"
   ]
  },
  {
@@ -506,7 +681,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-13",
-   "2026-12-14"
+   "2026-12-14",
+   "2026-12-15"
   ]
  },
  {
@@ -522,7 +698,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-13",
-   "2026-12-14"
+   "2026-12-14",
+   "2026-12-15"
   ]
  },
  {
@@ -796,7 +973,8 @@
   "reused": [
    "2026-12-12",
    "2026-12-13",
-   "2026-12-14"
+   "2026-12-14",
+   "2026-12-15"
   ]
  },
  {
@@ -813,7 +991,8 @@
   "reused": [
    "2026-12-12",
    "2026-12-13",
-   "2026-12-14"
+   "2026-12-14",
+   "2026-12-15"
   ]
  },
  {
@@ -830,7 +1009,8 @@
   "reused": [
    "2026-12-12",
    "2026-12-13",
-   "2026-12-14"
+   "2026-12-14",
+   "2026-12-15"
   ]
  },
  {
@@ -1058,7 +1238,8 @@
    "2026-12-11",
    "2026-12-12",
    "2026-12-13",
-   "2026-12-14"
+   "2026-12-14",
+   "2026-12-15"
   ]
  },
  {
@@ -1076,7 +1257,8 @@
    "2026-12-11",
    "2026-12-12",
    "2026-12-13",
-   "2026-12-14"
+   "2026-12-14",
+   "2026-12-15"
   ]
  },
  {
@@ -1094,7 +1276,8 @@
    "2026-12-11",
    "2026-12-12",
    "2026-12-13",
-   "2026-12-14"
+   "2026-12-14",
+   "2026-12-15"
   ]
  },
  {

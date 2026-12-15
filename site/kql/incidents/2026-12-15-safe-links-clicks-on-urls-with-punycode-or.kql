@@ -1,0 +1,18 @@
+// title: Safe Links clicks on URLs with punycode or non-ASCII host names
+// date: 2026-12-15
+// product: Defender for Office 365
+// tables: UrlClickEvents
+// purpose: Threat Research: Homoglyph (lookalike Unicode) attacks: detecting mixed-script names in Defender XDR with KQL
+// source: https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Homoglyph attacks (Detect FYI, 14 Dec 2026) - clicks on lookalike URLs
+// Defender XDR advanced hunting, UrlClickEvents (Microsoft Defender for Office 365, Safe Links)
+UrlClickEvents
+| where Timestamp > ago(30d)
+| extend Host = tostring(parse_url(Url).Host)
+| where Host has "xn--" or Host matches regex @"[^\x00-\x7F]"
+| summarize Clicks = count(), Users = make_set(AccountUpn, 20), ClickedThrough = countif(IsClickedThrough == true), Allowed = countif(ActionType == "ClickAllowed")
+    by Host, Workload
+| order by Allowed desc

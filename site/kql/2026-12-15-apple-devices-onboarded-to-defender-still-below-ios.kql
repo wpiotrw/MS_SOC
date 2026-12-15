@@ -1,0 +1,18 @@
+// title: Apple devices onboarded to Defender still below iOS / iPadOS / macOS 27.3 or the 26.7.4 branch after Apple shipped the 14 December 2026 security releases
+// date: 2026-12-15
+// product: Defender for Endpoint
+// tables: DeviceInfo
+// purpose: Latest DeviceInfo row per macOS and iOS device with its OS version, flagging devices on neither the 27.3 nor the 26.7.4 build. Covers only devices onboarded to Defender for Endpoint. Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceinfo-table
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 15 Dec 2026 - Apple devices below 27.3 / 26.7.4 (Apple security releases 14 Dec 2026)
+// Table and columns: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceinfo-table
+// Not run against a tenant in this pass.
+DeviceInfo
+| where Timestamp > ago(7d)
+| where OSPlatform in~ ("macOS", "iOS")
+| summarize arg_max(Timestamp, OSPlatform, OSVersion, OSBuild) by DeviceId, DeviceName
+| extend Patched = OSVersion startswith "27.3" or OSVersion startswith "26.7.4"
+| where not(Patched)
+| project DeviceName, OSPlatform, OSVersion, OSBuild, LastSeen = Timestamp
+| order by OSPlatform asc, OSVersion asc

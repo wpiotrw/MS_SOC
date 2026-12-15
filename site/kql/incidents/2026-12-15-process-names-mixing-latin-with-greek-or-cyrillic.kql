@@ -1,0 +1,17 @@
+// title: Process names mixing Latin with Greek or Cyrillic letters
+// date: 2026-12-15
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: Threat Research: Homoglyph (lookalike Unicode) attacks: detecting mixed-script names in Defender XDR with KQL
+// source: https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Homoglyph attacks (Detect FYI, 14 Dec 2026) - lookalike process and file names
+// Defender XDR advanced hunting, DeviceProcessEvents (Microsoft Defender for Endpoint Plan 2)
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName matches regex @"[A-Za-z]" and FileName matches regex @"[\x{0370}-\x{03FF}\x{0400}-\x{04FF}]"
+| summarize Executions = count(), Devices = dcount(DeviceId), Paths = make_set(FolderPath, 10), Hashes = make_set(SHA256, 10)
+    by FileName
+| order by Devices desc
