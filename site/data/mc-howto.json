@@ -1924,6 +1924,88 @@
      "says": "Admins set the tenant browser permission in the Microsoft 365 admin center for all or selected users and groups, limit sites with CopilotBrowserUseAllowList and CopilotBrowserUseBlockList (Edge 158+), and each browser task is recorded in the unified audit log."
     }
    ]
+  },
+  {
+   "key": "teams-explicit-consent-pstn-copilot",
+   "ids": [
+    "MC1593027"
+   ],
+   "title": "Teams explicit consent for recording, transcription and Copilot extended to PSTN participants in meetings and 1:1 calls",
+   "scriptable": true,
+   "checked": "2026-12-15",
+   "sdk": "MicrosoftTeams PowerShell module (Connect-MicrosoftTeams; Teams Administrator role)",
+   "blocks": [
+    {
+     "t": "Find meeting policies that require explicit consent (meetings and Audio Conferencing)",
+     "kind": "read",
+     "scopes": "Teams Administrator (Entra role)",
+     "code": "# Read only. ExplicitRecordingConsent in the meeting policy also governs Audio Conferencing (dial-in) participants.\nConnect-MicrosoftTeams\nGet-CsTeamsMeetingPolicy |\n    Select-Object Identity, ExplicitRecordingConsent |\n    Sort-Object ExplicitRecordingConsent, Identity",
+     "src": [
+      "https://learn.microsoft.com/microsoftteams/meeting-recording#powershell",
+      "https://learn.microsoft.com/microsoftteams/conferencing-recording-consent"
+     ]
+    },
+    {
+     "t": "Find calling policies that require explicit consent (1:1 VoIP and PSTN calls)",
+     "kind": "read",
+     "scopes": "Teams Administrator (Entra role)",
+     "code": "# Read only. ExplicitRecordingConsent in the calling policy covers Teams 1:1 VoIP and PSTN calls.\nConnect-MicrosoftTeams\nGet-CsTeamsCallingPolicy |\n    Select-Object Identity, ExplicitRecordingConsent |\n    Sort-Object ExplicitRecordingConsent, Identity",
+     "src": [
+      "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions#require-participant-agreement-for-recording-and-transcription",
+      "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps"
+     ]
+    },
+    {
+     "t": "Turn explicit consent on for one meeting policy and one calling policy",
+     "kind": "write",
+     "scopes": "Teams Administrator (Entra role)",
+     "warn": "From mid-January 2027 every participant covered by these policies, including dial-in callers, must press 1 before speaking when recording, transcription or Copilot runs. Tell legal and the helpdesk first; -WhatIf shows the change without making it.",
+     "code": "# WRITE. Remove -WhatIf only after the change is agreed.\nConnect-MicrosoftTeams\nSet-CsTeamsMeetingPolicy -Identity '<meeting policy name>' -ExplicitRecordingConsent Enabled -WhatIf\nSet-CsTeamsCallingPolicy -Identity '<calling policy name>' -ExplicitRecordingConsent Enabled -WhatIf",
+     "src": [
+      "https://learn.microsoft.com/microsoftteams/meeting-recording#powershell",
+      "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions#require-participant-agreement-for-recording-and-transcription"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "t": "Message Center MC1593027",
+     "u": "https://deltapulse.app/item/MC1593027",
+     "says": "From mid-January 2027 PSTN participants get one consent prompt covering recording, transcription and Copilot (press 1 to consent, 2 to decline and stay muted) when the meeting or calling explicit-consent policy is enabled."
+    },
+    {
+     "t": "Manage Teams recording policies for meetings and events (Microsoft Learn)",
+     "u": "https://learn.microsoft.com/microsoftteams/meeting-recording#powershell",
+     "says": "Set-CsTeamsMeetingPolicy -ExplicitRecordingConsent Enabled requires explicit consent in meetings; the parameter also controls consent for Audio Conferencing."
+    },
+    {
+     "t": "Configure call recording, transcription, and captions in Teams (Microsoft Learn)",
+     "u": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions#require-participant-agreement-for-recording-and-transcription",
+     "says": "The calling policy's -ExplicitRecordingConsent parameter manages recording consent for Teams 1:1 VoIP and PSTN calls; consent choices appear in the Purview audit log."
+    }
+   ]
+  },
+  {
+   "key": "power-platform-xslt-browser-removal",
+   "ids": [
+    "MC1592704"
+   ],
+   "title": "Power Platform and Dynamics 365 legacy features degrade after browsers remove XSLT support",
+   "scriptable": false,
+   "checked": "2026-12-15",
+   "why": "The change is in the browser (XSLT removed) and the fix is to move to modern Power Apps experiences or temporarily set the Edge or Chrome XSLTEnabled browser policy; there is no Graph, Exchange Online or Teams PowerShell surface for it.",
+   "sources": [
+    {
+     "t": "Message Center MC1592704",
+     "u": "https://deltapulse.app/item/MC1592704",
+     "says": "Legacy Advanced Find, Report viewer and on-premises Form Editor and Manage Roles render incorrectly without browser XSLT; move to modern experiences or temporarily re-enable XSLT with the Edge or Chrome policy."
+    },
+    {
+     "t": "Chrome Enterprise policy XSLTEnabled",
+     "u": "https://chromeenterprise.google/policies/xslt-enabled/",
+     "says": "The Chrome policy linked by the post as the temporary workaround to re-enable XSLT."
+    }
+   ]
   }
  ]
 }
