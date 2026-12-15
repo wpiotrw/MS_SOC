@@ -1,6 +1,862 @@
 {
 "updated":"2026-12-15",
 "campaigns":{
+"c-mc676299":{
+"firstSeen":"2026-10-09",
+"lastSeen":"2026-12-15",
+"name":"Exchange Web Services (EWS) retirement update",
+"status":"Active",
+"members":[
+"MC1227454",
+"item:MC1446796",
+"MC1446796",
+"MC1447678",
+"MC1469960",
+"item:exchange-crosstenant-freebusy-to-cta",
+"MC1477180",
+"MC1485116",
+"MC1486282",
+"MC1486288",
+"item:exchange-online-ews-disablement-starts-2026-10-21"
+],
+"log":[
+{
+"date":"2026-11-23",
+"id":"MC1446796",
+"what":"Message Center end date",
+"before":"2026-12-28",
+"after":"2027-01-11",
+"title":"Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
+"link":"https://mc.merill.net/message/MC1446796"
+},
+{
+"date":"2026-11-23",
+"id":"MC1446796",
+"what":"Date moved",
+"before":"23 Nov 2026",
+"after":"4 Dec 2026",
+"title":"Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
+"link":"https://mc.merill.net/message/MC1446796"
+},
+{
+"date":"2026-11-23",
+"id":"MC1446796",
+"what":"Date moved",
+"before":"late Nov 2026",
+"after":"early Dec 2026",
+"title":"Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
+"link":"https://mc.merill.net/message/MC1446796"
+},
+{
+"date":"2026-11-23",
+"id":"MC1446796",
+"what":"Microsoft revised the post",
+"before":"2026-11-09",
+"after":"2026-11-23",
+"title":"Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
+"link":"https://mc.merill.net/message/MC1446796"
+},
+{
+"date":"2026-11-09",
+"id":"MC1446796",
+"what":"Date moved",
+"before":"6 Nov 2026",
+"after":"23 Nov 2026",
+"title":"Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
+"link":"https://mc.merill.net/message/MC1446796"
+},
+{
+"date":"2026-11-09",
+"id":"MC1446796",
+"what":"Date moved",
+"before":"early Nov 2026",
+"after":"late Nov 2026",
+"title":"Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
+"link":"https://mc.merill.net/message/MC1446796"
+},
+{
+"date":"2026-11-09",
+"id":"MC1446796",
+"what":"Microsoft's update note",
+"before":"",
+"after":"We have updated the timeline.",
+"title":"Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
+"link":"https://mc.merill.net/message/MC1446796"
+},
+{
+"date":"2026-11-09",
+"id":"MC1446796",
+"what":"Microsoft revised the post",
+"before":"2026-10-30",
+"after":"2026-11-09",
+"title":"Cross-tenant calendar sharing on Cross-Tenant Access Policy slips again, to 6 November; EWS-based Free/Busy, MailTips and calendar sharing keep breaking as EWS is disabled",
+"link":"https://deltapulse.app/item/MC1446796"
+},
+{
+"date":"2026-10-30",
+"id":"MC1446796",
+"what":"Date moved",
+"before":"20 Oct 2026",
+"after":"30 Oct 2026",
+"title":"Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
+"link":"https://mc.merill.net/message/MC1446796"
+},
+{
+"date":"2026-10-30",
+"id":"MC1446796",
+"what":"Deadline",
+"before":"2026-10-30",
+"after":"2026-11-06",
+"title":"Cross-tenant calendar sharing on Cross-Tenant Access Policy slips again, to 6 November; EWS-based Free/Busy, MailTips and calendar sharing keep breaking as EWS is disabled",
+"link":"https://deltapulse.app/item/MC1446796"
+},
+{
+"date":"2026-10-30",
+"id":"MC1446796",
+"what":"Microsoft revised the post",
+"before":"2026-10-20",
+"after":"2026-10-30",
+"title":"Cross-tenant calendar sharing on Cross-Tenant Access Policy slips again, to 6 November; EWS-based Free/Busy, MailTips and calendar sharing keep breaking as EWS is disabled",
+"link":"https://deltapulse.app/item/MC1446796"
+},
+{
+"date":"2026-10-24",
+"id":"MC1477180",
+"what":"Microsoft revised the post",
+"before":"2026-09-23",
+"after":"2026-09-22",
+"title":"Microsoft Defender for Cloud Apps: Retirement of EWS detections in App Governance",
+"link":"https://mc.merill.net/message/MC1477180"
+},
+{
+"date":"2026-10-22",
+"id":"exchange-online-ews-disablement-starts-2026-10-21",
+"what":"Entered the brief (New)",
+"before":"",
+"after":"Exchange Online starts turning EWS off: the Exchange team says deprecation begins now, blocked EWS apps can be unblocked only until April 2027",
+"title":"Exchange Online starts turning EWS off: the Exchange team says deprecation begins now, blocked EWS apps can be unblocked only until April 2027",
+"link":"https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/deprecation-of-ews-exchange-online"
+},
+{
+"date":"2026-10-20",
+"id":"MC1469960",
+"what":"Microsoft revised the post",
+"before":"2026-09-18",
+"after":"2026-09-09",
+"title":"Microsoft Exchange Online: Review and configure EWSAllowedAppIDs before Exchange Web Services access changes",
+"link":"https://mc.merill.net/message/MC1469960"
+},
+{
+"date":"2026-10-20",
+"id":"MC1446796",
+"what":"Microsoft moved the date",
+"before":"15 Oct 2026",
+"after":"30 Oct 2026",
+"title":"Cross-tenant calendar sharing on Cross-Tenant Access Policy slips to 30 October; EWS-based Free/Busy, MailTips and calendar sharing keep breaking as EWS is disabled",
+"link":"https://deltapulse.app/item/MC1446796"
+},
+{
+"date":"2026-10-20",
+"id":"MC1446796",
+"what":"Microsoft moved the date",
+"before":"Oct 2026",
+"after":"early Nov 2026",
+"title":"Cross-tenant calendar sharing on Cross-Tenant Access Policy slips to 30 October; EWS-based Free/Busy, MailTips and calendar sharing keep breaking as EWS is disabled",
+"link":"https://deltapulse.app/item/MC1446796"
+},
+{
+"date":"2026-10-20",
+"id":"MC1446796",
+"what":"Microsoft moved the date",
+"before":"30 Oct 2026",
+"after":"6 Nov 2026",
+"title":"Cross-tenant calendar sharing on Cross-Tenant Access Policy slips to 30 October; EWS-based Free/Busy, MailTips and calendar sharing keep breaking as EWS is disabled",
+"link":"https://deltapulse.app/item/MC1446796"
+},
+{
+"date":"2026-10-20",
+"id":"MC1446796",
+"what":"Microsoft revised the post",
+"before":"2026-10-05",
+"after":"2026-10-20",
+"title":"Cross-tenant calendar sharing on Cross-Tenant Access Policy slips to 30 October; EWS-based Free/Busy, MailTips and calendar sharing keep breaking as EWS is disabled",
+"link":"https://deltapulse.app/item/MC1446796"
+},
+{
+"date":"2026-10-16",
+"id":"MC1191578",
+"what":"Message Center end date",
+"before":"2026-11-02",
+"after":"2026-10-21",
+"title":"Update to EWS Access for Kiosk / Frontline Worker Licenses",
+"link":"https://mc.merill.net/message/MC1191578"
+},
+{
+"date":"2026-10-16",
+"id":"MC1191578",
+"what":"Microsoft edited the post text",
+"before":"",
+"after":"see the post",
+"title":"Update to EWS Access for Kiosk / Frontline Worker Licenses",
+"link":"https://mc.merill.net/message/MC1191578"
+},
+{
+"date":"2026-10-16",
+"id":"MC1191578",
+"what":"Microsoft's update note",
+"before":"",
+"after":"We have decided not to move forward with this change.",
+"title":"Microsoft cancels the EWS block for Kiosk, F1 and F3 mailboxes that was due on 1 October 2026",
+"link":"https://deltapulse.app/item/MC1191578"
+},
+{
+"date":"2026-10-12",
+"id":"MC1477180",
+"what":"Entered the brief (Message Center)",
+"before":"",
+"after":"Microsoft Defender for Cloud Apps: Retirement of EWS detections in App Governance",
+"title":"Microsoft Defender for Cloud Apps: Retirement of EWS detections in App Governance",
+"link":"https://mc.merill.net/message/MC1477180"
+},
+{
+"date":"2026-10-07",
+"id":"573701",
+"what":"Entered the brief (New)",
+"before":"",
+"after":"Archive mailboxes, main and auxiliary, become readable through Microsoft Graph as EWS is retired (roadmap, government clouds, November 2026)",
+"title":"Archive mailboxes, main and auxiliary, become readable through Microsoft Graph as EWS is retired (roadmap, government clouds, November 2026)",
+"link":"https://deltapulse.app/item/573701"
+},
+{
+"date":"2026-10-06",
+"id":"MC1446796",
+"what":"Microsoft revised the post",
+"before":"2026-09-29",
+"after":"2026-10-05",
+"title":"Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
+"link":"https://mc.merill.net/message/MC1446796"
+},
+{
+"date":"2026-10-05",
+"id":"MC1446796",
+"what":"Microsoft's update note",
+"before":"",
+"after":"Gov rollout of this feature is paused at this time.",
+"title":"Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
+"link":"https://mc.merill.net/message/MC1446796"
+},
+{
+"date":"2026-10-03",
+"id":"MC1486288",
+"what":"Entered the brief (New)",
+"before":"",
+"after":"Teams Rooms on Android, Teams phones and panels below the February 2026 app version lose their calendar as EWS is switched off from October",
+"title":"Teams Rooms on Android, Teams phones and panels below the February 2026 app version lose their calendar as EWS is switched off from October",
+"link":"https://deltapulse.app/item/MC1486288"
+},
+{
+"date":"2026-10-03",
+"id":"MC1486282",
+"what":"Entered the brief (Message Center)",
+"before":"",
+"after":"Action required: Update Teams devices to a minimum app version ahead of the retirement of Exchange Web Services (EWS)",
+"title":"Update Teams devices to a minimum app version ahead of the retirement of Exchange Web Services (EWS)",
+"link":"https://mc.merill.net/message/MC1486282"
+},
+{
+"date":"2026-10-02",
+"id":"MC1485116",
+"what":"Entered the brief (Deadlines)",
+"before":"",
+"after":"EWS needs an EWSAllowedAppIDs allow list from 10 October; EWSEnabled=True alone stops being enough",
+"title":"EWS needs an EWSAllowedAppIDs allow list from 10 October; EWSEnabled=True alone stops being enough",
+"link":"https://deltapulse.app/item/MC1485116"
+},
+{
+"date":"2026-10-02",
+"id":"MC1469960",
+"what":"Deadline",
+"before":"2026-10-01",
+"after":"2026-10-10",
+"title":"EWS starts requiring a configured EWSAllowedAppIDs list, and Microsoft will generate one from 60 days of observed usage where none exists",
+"link":"https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/deprecation-of-ews-exchange-online"
+},
+{
+"date":"2026-10-01",
+"id":"exchange-ews-hybrid-coexistence-2026-09-30",
+"what":"Entered the brief (New)",
+"before":"",
+"after":"Hybrid tenants with on-premises mailboxes and online archives, and tenants sharing free/busy with on-premises orgs, must keep EWS on",
+"title":"Hybrid tenants with on-premises mailboxes and online archives, and tenants sharing free/busy with on-premises orgs, must keep EWS on",
+"link":"https://techcommunity.microsoft.com/t5/exchange-team-blog/impact-of-exchange-online-ews-deprecation-on-hybrid-rich/ba-p/4561161"
+},
+{
+"date":"2026-09-29",
+"id":"MC1447678",
+"what":"Act-by date",
+"before":"",
+"after":"2026-09-30",
+"title":"EWS retirement and EWSAllowedAppIDs enforcement",
+"link":"https://mc.merill.net/message/MC1447678"
+},
+{
+"date":"2026-09-29",
+"id":"MC1446796",
+"what":"Microsoft edited the post text",
+"before":"",
+"after":"see the post",
+"title":"Cross-tenant calendar sharing on Cross-Tenant Access Policy slips to 30 October; EWS-based Free/Busy, MailTips and calendar sharing keep breaking as EWS is disabled",
+"link":"https://deltapulse.app/item/MC1446796"
+},
+{
+"date":"2026-09-29",
+"id":"MC1446796",
+"what":"Act-by date",
+"before":"",
+"after":"2026-10-01",
+"title":"Cross-tenant Calendar Sharing on Cross-Tenant Access slips to 15 October, two weeks after EWS starts switching off on 1 October",
+"link":"https://deltapulse.app/item/MC1446796"
+},
+{
+"date":"2026-09-28",
+"id":"MC676299",
+"what":"Entered the brief (Message Center)",
+"before":"",
+"after":"(Updated) Retirement of Exchange Web Services in Exchange Online",
+"title":"Retirement of Exchange Web Services in Exchange Online",
+"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC676299"
+},
+{
+"date":"2026-09-28",
+"id":"MC1446796",
+"what":"Entered the brief (Message Center)",
+"before":"",
+"after":"(Updated) Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
+"title":"Cross-tenant Calendar Sharing on Cross-Tenant Access slips to 15 October, two weeks after EWS starts switching off on 1 October",
+"link":"https://deltapulse.app/item/MC1446796"
+},
+{
+"date":"2026-09-28",
+"id":"MC1227454",
+"what":"Entered the brief (Message Center)",
+"before":"",
+"after":"Exchange Web Services (EWS) retirement update",
+"title":"Exchange Web Services (EWS) retirement update",
+"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1227454"
+},
+{
+"date":"2026-09-28",
+"id":"MC1191578",
+"what":"Entered the brief (Message Center)",
+"before":"",
+"after":"(Updated) Update to EWS Access for Kiosk / Frontline Worker Licenses",
+"title":"Update to EWS Access for Kiosk / Frontline Worker Licenses",
+"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1191578"
+},
+{
+"date":"2026-09-18",
+"id":"MC1469960",
+"what":"Microsoft's update note",
+"before":"",
+"after":"We have updated the content.",
+"title":"Microsoft Exchange Online: Review and configure EWSAllowedAppIDs before Exchange Web Services access changes",
+"link":"https://mc.merill.net/message/MC1469960"
+},
+{
+"date":"2026-08-24",
+"id":"MC1447678",
+"what":"Microsoft's update note",
+"before":"",
+"after":"We have updated the content.",
+"title":"EWS retirement and EWSAllowedAppIDs enforcement",
+"link":"https://mc.merill.net/message/MC1447678"
+},
+{
+"date":"2026-06-10",
+"id":"MC1191578",
+"what":"Microsoft's update note",
+"before":"",
+"after":"We have updated the timeline.",
+"title":"Update to EWS Access for Kiosk / Frontline Worker Licenses",
+"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1191578"
+},
+{
+"date":"2026-06-10",
+"id":"MC1191578",
+"what":"Microsoft moved the date",
+"before":"30 Jun 2026",
+"after":"1 Oct 2026",
+"title":"Update to EWS Access for Kiosk / Frontline Worker Licenses",
+"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1191578"
+},
+{
+"date":"2025-04-18",
+"id":"MC676299",
+"what":"Microsoft's update note",
+"before":"",
+"after":"We have updated the content.",
+"title":"Retirement of Exchange Web Services in Exchange Online",
+"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC676299"
+}
+],
+"milestones":{
+"MC1227454|posted":{
+"date":"2026-02-05",
+"label":"5 Feb 2026",
+"text":"Posted: Exchange Web Services (EWS) retirement update"
+},
+"MC1447678|available as of late#0":{
+"date":"2026-07-25",
+"label":"late Jul 2026",
+"text":"Available as of late July 2026."
+},
+"MC1446796|posted":{
+"date":"2026-08-03",
+"label":"3 Aug 2026",
+"text":"Posted: Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation"
+},
+"MC1447678|posted":{
+"date":"2026-08-05",
+"label":"5 Aug 2026",
+"text":"Posted: EWS retirement and EWSAllowedAppIDs enforcement"
+},
+"MC1469960|posted":{
+"date":"2026-09-09",
+"label":"9 Sep 2026",
+"text":"Posted: Microsoft Exchange Online: Review and configure EWSAllowedAppIDs before Exchange Web Services access changes"
+},
+"MC1446796|we will begin rolling out in and expect to complete by for f#0":{
+"date":"2026-09-15",
+"label":"15 Sep 2026",
+"text":"We will begin rolling out in August 2026 and expect to complete by September 15, 2026 for Free/Busy"
+},
+"MC1477180|posted":{
+"date":"2026-09-22",
+"label":"22 Sep 2026",
+"text":"Posted: Microsoft Defender for Cloud Apps: Retirement of EWS detections in App Governance"
+},
+"MC1447678|actionBy":{
+"date":"2026-09-30",
+"label":"30 Sep 2026",
+"text":"Act by this date (Message Center)"
+},
+"MC1485116|posted":{
+"date":"2026-10-01",
+"label":"1 Oct 2026",
+"text":"Posted: Microsoft Exchange Online: Exchange Web Services (EWS) enforcement update for EWSAllowedAppIDs"
+},
+"MC1227454|beginning ews will be blocked unless the tenant configures a#0":{
+"date":"2026-10-01",
+"label":"1 Oct 2026",
+"text":"Beginning October 1, 2026 , EWS will be blocked unless the tenant configures an AppID AllowList and sets EWSEnabled=True."
+},
+"MC1486282|posted":{
+"date":"2026-10-02",
+"label":"2 Oct 2026",
+"text":"Posted: Update Teams devices to a minimum app version ahead of the retirement of Exchange Web Services (EWS)"
+},
+"MC1486288|posted":{
+"date":"2026-10-02",
+"label":"2 Oct 2026",
+"text":"Posted: Update Teams devices to a minimum app version ahead of the retirement of Exchange Web Services (EWS)"
+},
+"MC1485116|#0":{
+"date":"2026-10-02",
+"label":"2 Oct 2026",
+"text":"October 2, 2026."
+},
+"MC1485116|for identified worldwide tenants with ewsenabled true and no#0":{
+"date":"2026-10-03",
+"label":"3 Oct 2026",
+"text":"For identified Worldwide tenants with EWSEnabled=True and no configured EWSAllowedAppIDs list on October 3 2026, Microsoft creates and populates an allow list u"
+},
+"MC1469960|beginning in early and expected to complete by late#0":{
+"date":"2026-10-05",
+"label":"early Oct 2026",
+"text":"Beginning in early October 2026 and expected to complete by late April 2027."
+},
+"MC1485116|starting exchange online tenants must configure ewsallowedap#0":{
+"date":"2026-10-10",
+"label":"10 Oct 2026",
+"text":"Starting October 10, 2026, Exchange Online tenants must configure EWSAllowedAppIDs to allow Exchange Web Services (EWS) access; EWSEnabled=True alone will no lo"
+},
+"MC1446796|we will begin rolling out in and expect to complete by for f#1":{
+"date":"2026-12-04",
+"label":"4 Dec 2026",
+"text":"Mailtips and December 4, 2026 (previously November 23) for Calendar Sharing."
+},
+"MC1446796|cross tenant free busy mailtips will be available by and cal#0":{
+"date":"2026-12-05",
+"label":"early Dec 2026",
+"text":"MailTips will be available by September 2026 and Calendar Sharing will be available by early December 2026 (previously late November) via Microsoft 365 Cross-Te"
+},
+"MC1227454|after ews access will be permanently removed with no re enab#0":{
+"date":"2027-04-01",
+"label":"1 Apr 2027",
+"text":"After April 1, 2027 , EWS access will be permanently removed with no re-enablement."
+},
+"MC1469960|beginning in early and expected to complete by late#1":{
+"date":"2027-04-25",
+"label":"late Apr 2027",
+"text":"Beginning in early October 2026 and expected to complete by late April 2027."
+},
+"MC1485116|beginning in early and expected to complete by early#1":{
+"date":"2027-07-05",
+"label":"early Jul 2027",
+"text":"Beginning in early October 2026 and expected to complete by early July 2027."
+}
+},
+"moves":[
+{
+"src":"MC1446796",
+"key":"updated calendar sharing via microsoft cross tenant access p#0",
+"was":"20 Oct 2026",
+"now":"30 Oct 2026",
+"seen":"2026-10-30",
+"text":"Updated 30 October 2026: Calendar Sharing via Microsoft 365 Cross-Tenant Access Policy completes rolling out by 6 November 2026 (previously 30 October)."
+},
+{
+"src":"MC1446796",
+"key":"we will begin rolling out in and expect to complete by for f#1",
+"was":"6 Nov 2026",
+"now":"23 Nov 2026",
+"seen":"2026-11-09",
+"text":"Mailtips and November 23, 2026 (previously November 3) for Calendar Sharing."
+},
+{
+"src":"MC1446796",
+"key":"cross tenant free busy mailtips will be available by and cal#0",
+"was":"early Nov 2026",
+"now":"late Nov 2026",
+"seen":"2026-11-09",
+"text":"MailTips will be available by September 2026 and Calendar Sharing will be available by late November 2026 (previously early November) via Microsoft 365 Cross-Te"
+},
+{
+"src":"MC1446796",
+"key":"we will begin rolling out in and expect to complete by for f#1",
+"was":"23 Nov 2026",
+"now":"4 Dec 2026",
+"seen":"2026-11-23",
+"text":"Mailtips and December 4, 2026 (previously November 23) for Calendar Sharing."
+},
+{
+"src":"MC1446796",
+"key":"cross tenant free busy mailtips will be available by and cal#0",
+"was":"late Nov 2026",
+"now":"early Dec 2026",
+"seen":"2026-11-23",
+"text":"MailTips will be available by September 2026 and Calendar Sharing will be available by early December 2026 (previously late November) via Microsoft 365 Cross-Te"
+}
+],
+"materials":{
+"https://admin.microsoft.com/#/MessageCenter/:/messages/MC676299":{
+"title":"Retirement of Exchange Web Services in Exchange Online",
+"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC676299",
+"source":"Message Center",
+"id":"MC676299",
+"date":"2023-09-21",
+"updated":"2025-04-18",
+"group":"microsoft",
+"found":"2026-10-09"
+},
+"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1227454":{
+"title":"Exchange Web Services (EWS) retirement update",
+"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1227454",
+"source":"Message Center",
+"id":"MC1227454",
+"date":"2026-02-05",
+"updated":"2026-02-05",
+"group":"microsoft",
+"found":"2026-10-09"
+},
+"https://mc.merill.net/message/MC1446796":{
+"title":"Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
+"link":"https://mc.merill.net/message/MC1446796",
+"source":"Message Center",
+"id":"MC1446796",
+"date":"2026-08-03",
+"updated":"2026-10-05",
+"group":"microsoft",
+"found":"2026-10-09"
+},
+"https://mc.merill.net/message/MC1447678":{
+"title":"EWS retirement and EWSAllowedAppIDs enforcement",
+"link":"https://mc.merill.net/message/MC1447678",
+"source":"Message Center",
+"id":"MC1447678",
+"date":"2026-08-05",
+"updated":"2026-08-05",
+"group":"microsoft",
+"found":"2026-10-09"
+},
+"https://mc.merill.net/message/MC1485116":{
+"title":"Microsoft Exchange Online: Exchange Web Services (EWS) enforcement update for EWSAllowedAppIDs",
+"link":"https://mc.merill.net/message/MC1485116",
+"source":"Message Center",
+"id":"MC1485116",
+"date":"2026-10-01",
+"updated":"2026-10-01",
+"group":"microsoft",
+"found":"2026-10-09"
+},
+"https://mc.merill.net/message/MC1486282":{
+"title":"Update Teams devices to a minimum app version ahead of the retirement of Exchange Web Services (EWS)",
+"link":"https://mc.merill.net/message/MC1486282",
+"source":"Message Center",
+"id":"MC1486282",
+"date":"2026-10-02",
+"updated":"2026-10-02",
+"group":"microsoft",
+"found":"2026-10-09"
+},
+"https://deltapulse.app/item/MC1486288":{
+"title":"Update Teams devices to a minimum app version ahead of the retirement of Exchange Web Services (EWS)",
+"link":"https://deltapulse.app/item/MC1486288",
+"source":"Message Center",
+"id":"MC1486288",
+"date":"2026-10-02",
+"updated":"2026-10-02",
+"group":"microsoft",
+"found":"2026-10-09"
+},
+"https://deltapulse.app/item/MC1446796":{
+"title":"Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
+"link":"https://deltapulse.app/item/MC1446796",
+"source":"Main list source",
+"id":"MC1446796",
+"date":"2026-08-03",
+"group":"microsoft",
+"found":"2026-10-09"
+},
+"https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/deprecation-of-ews-exchange-online":{
+"title":"Microsoft Exchange Online: Review and configure EWSAllowedAppIDs before Exchange Web Services access changes",
+"link":"https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/deprecation-of-ews-exchange-online",
+"source":"Main list source",
+"id":"MC1469960",
+"date":"2026-09-09",
+"group":"microsoft",
+"found":"2026-10-09"
+},
+"https://techcommunity.microsoft.com/blog/exchange/cross-tenant-freebusy-mailtips-and-calendar-sharing-are-moving-to-cross-tenant-a/4545169":{
+"title":"Cross-tenant Free/Busy, MailTips, and Calendar Sharing are moving to Cross-Tenant Access",
+"link":"https://techcommunity.microsoft.com/blog/exchange/cross-tenant-freebusy-mailtips-and-calendar-sharing-are-moving-to-cross-tenant-a/4545169",
+"source":"Main list source",
+"id":"exchange-crosstenant-freebusy-to-cta",
+"date":"2026-09-16",
+"group":"microsoft",
+"found":"2026-10-09"
+},
+"https://techcommunity.microsoft.com/t5/exchange-team-blog/impact-of-exchange-online-ews-deprecation-on-hybrid-rich/ba-p/4561161":{
+"title":"Impact of Exchange Online EWS Deprecation on Hybrid Rich Coexistence and Cross-org Sharing",
+"link":"https://techcommunity.microsoft.com/t5/exchange-team-blog/impact-of-exchange-online-ews-deprecation-on-hybrid-rich/ba-p/4561161",
+"source":"Main list source",
+"id":"exchange-ews-hybrid-coexistence-2026-09-30",
+"date":"2026-09-30",
+"group":"microsoft",
+"found":"2026-10-09"
+},
+"https://deltapulse.app/item/MC1485116":{
+"title":"Microsoft Exchange Online: Exchange Web Services (EWS) enforcement update for EWSAllowedAppIDs",
+"link":"https://deltapulse.app/item/MC1485116",
+"source":"Main list source",
+"id":"MC1485116",
+"date":"2026-10-01",
+"group":"microsoft",
+"found":"2026-10-09"
+},
+"https://techcommunity.microsoft.com/t5/exchange-team-blog/cross-tenant-free-busy-mailtips-and-calendar-sharing-are-moving/ba-p/4545169":{
+"title":"Cross-tenant Free/Busy, MailTips, and Calendar Sharing are moving to Cross-Tenant Access Policy",
+"link":"https://techcommunity.microsoft.com/t5/exchange-team-blog/cross-tenant-free-busy-mailtips-and-calendar-sharing-are-moving/ba-p/4545169",
+"source":"Exchange Team Blog",
+"date":"2026-09-29",
+"group":"microsoft",
+"found":"2026-10-09"
+},
+"https://techcommunity.microsoft.com/t5/exchange-team-blog/take-control-of-your-ewsallowedappids-list-before-ews-access/ba-p/4553534":{
+"title":"Take control of your EWSAllowedAppIDs list before EWS access changes",
+"link":"https://techcommunity.microsoft.com/t5/exchange-team-blog/take-control-of-your-ewsallowedappids-list-before-ews-access/ba-p/4553534",
+"source":"Exchange Team Blog",
+"date":"2026-09-04",
+"group":"microsoft",
+"found":"2026-10-09"
+},
+"https://techcommunity.microsoft.com/t5/exchange-team-blog/help-us-shape-exchange-server-on-premises-to-different-online/ba-p/4549691":{
+"title":"Help us shape Exchange Server on-premises to different online org Free/Busy after EWS retirement",
+"link":"https://techcommunity.microsoft.com/t5/exchange-team-blog/help-us-shape-exchange-server-on-premises-to-different-online/ba-p/4549691",
+"source":"Exchange Team Blog",
+"date":"2026-08-24",
+"group":"microsoft",
+"found":"2026-10-09"
+},
+"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1191578":{
+"title":"Update to EWS Access for Kiosk / Frontline Worker Licenses",
+"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1191578",
+"source":"Message Center",
+"id":"MC1191578",
+"date":"2025-12-02",
+"updated":"2026-06-10",
+"group":"microsoft",
+"found":"2026-10-09"
+},
+"https://mc.merill.net/message/MC1469960":{
+"title":"Microsoft Exchange Online: Review and configure EWSAllowedAppIDs before Exchange Web Services access changes",
+"link":"https://mc.merill.net/message/MC1469960",
+"source":"Message Center",
+"id":"MC1469960",
+"date":"2026-09-09",
+"updated":"2026-09-18",
+"group":"microsoft",
+"found":"2026-10-09"
+},
+"https://deltapulse.app/item/573701":{
+"title":"Microsoft Purview: Data Lifecycle Management-Graph API Support for Archive Mailboxes",
+"link":"https://deltapulse.app/item/573701",
+"source":"Main list source",
+"id":"573701",
+"date":"2026-10-06",
+"group":"microsoft",
+"found":"2026-10-09"
+},
+"https://techcommunity.microsoft.com/discussions/windows11/windows-11-file-explorer-opens-to-quick-access-instead-of-this-pc-every-time/4557000":{
+"title":"Cross-tenant Free/Busy, MailTips, and Calendar Sharing are moving to Cross-Tenant Access",
+"link":"https://techcommunity.microsoft.com/discussions/windows11/windows-11-file-explorer-opens-to-quick-access-instead-of-this-pc-every-time/4557000",
+"source":"Main list source",
+"id":"exchange-crosstenant-freebusy-to-cta",
+"date":"2026-09-16",
+"group":"microsoft",
+"found":"2026-10-09"
+},
+"https://cloudsecop.com/cross-tenant-free-busy-after-ews-migrating-to-microsoft-365-cross-tenant-access-policy/":{
+"title":"Cross-Tenant Free/Busy After EWS : Migrating to Microsoft 365 Cross-Tenant Access Policy",
+"link":"https://cloudsecop.com/cross-tenant-free-busy-after-ews-migrating-to-microsoft-365-cross-tenant-access-policy/",
+"source":"Cloud Secop - M365",
+"date":"2026-10-09",
+"group":"community",
+"found":"2026-10-09"
+},
+"https://mc.merill.net/message/MC1477180":{
+"title":"Microsoft Defender for Cloud Apps: Retirement of EWS detections in App Governance",
+"link":"https://mc.merill.net/message/MC1477180",
+"source":"Message Center",
+"id":"MC1477180",
+"date":"2026-10-12",
+"updated":"2026-09-23",
+"group":"microsoft",
+"found":"2026-10-12"
+},
+"https://mc.merill.net/message/MC1191578":{
+"title":"Update to EWS Access for Kiosk / Frontline Worker Licenses",
+"link":"https://mc.merill.net/message/MC1191578",
+"source":"Message Center",
+"id":"MC1191578",
+"date":"2025-12-02",
+"updated":"2026-10-16",
+"group":"microsoft",
+"found":"2026-10-17"
+},
+"https://deltapulse.app/item/MC1191578":{
+"title":"Update to EWS Access for Kiosk / Frontline Worker Licenses",
+"link":"https://deltapulse.app/item/MC1191578",
+"source":"Main list source",
+"id":"MC1191578",
+"date":"2025-12-02",
+"group":"microsoft",
+"found":"2026-10-17"
+},
+"https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/whats-new":{
+"title":"Enable opaque origins for data URLs in Web Workers",
+"link":"https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/whats-new",
+"source":"Microsoft Learn · What's new · Microsoft Intune",
+"date":"2026-10-12T00:00:00.0000000Z",
+"group":"microsoft",
+"found":"2026-10-17"
+},
+"https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/deprecation-of-ews-exchange-online":{
+"title":"EWS Deprecation Is Here – What This Means To You",
+"link":"https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/deprecation-of-ews-exchange-online",
+"source":"Main list source",
+"id":"exchange-online-ews-disablement-starts-2026-10-21",
+"date":"2026-10-21",
+"group":"microsoft",
+"found":"2026-10-22"
+},
+"https://techcommunity.microsoft.com/t5/exchange-team-blog/exchange-online-ews-application-stopped-working-do-this/ba-p/4566215":{
+"title":"Exchange Online EWS application stopped working? Do this.",
+"link":"https://techcommunity.microsoft.com/t5/exchange-team-blog/exchange-online-ews-application-stopped-working-do-this/ba-p/4566215",
+"source":"Exchange Team Blog",
+"date":"2026-10-21",
+"group":"microsoft",
+"found":"2026-10-22"
+},
+"https://techcommunity.microsoft.com/t5/exchange-team-blog/ews-deprecation-is-here-what-this-means-to-you/ba-p/4561431":{
+"title":"EWS Deprecation Is Here – What This Means To You",
+"link":"https://techcommunity.microsoft.com/t5/exchange-team-blog/ews-deprecation-is-here-what-this-means-to-you/ba-p/4561431",
+"source":"Exchange Team Blog",
+"date":"2026-10-21",
+"group":"microsoft",
+"found":"2026-10-22"
+},
+"https://learn.microsoft.com/en-us/entra/fundamentals/whats-new":{
+"title":"What this means for you",
+"link":"https://learn.microsoft.com/en-us/entra/fundamentals/whats-new",
+"source":"Microsoft Learn · What's new · Entra",
+"date":"2026-06-26",
+"group":"microsoft",
+"found":"2026-10-22"
+},
+"https://office365itpros.com/2026/10/23/exchange-web-services-final/?utm_source=rss&utm_medium=rss&utm_campaign=exchange-web-services-final":{
+"title":"Exchange Web Services Enters the Final Mile",
+"link":"https://office365itpros.com/2026/10/23/exchange-web-services-final/?utm_source=rss&utm_medium=rss&utm_campaign=exchange-web-services-final",
+"source":"Office 365 IT Pros",
+"date":"2026-10-23",
+"group":"community",
+"found":"2026-10-27"
+},
+"https://dev.to/amrithesh_dev/mistrals-1-trillion-parameter-model-is-open-source-what-this-means-for-your-business-pd5":{
+"title":"Mistral’s 1‑Trillion‑Parameter Model Is Open‑Source—What This Means for Your Business",
+"link":"https://dev.to/amrithesh_dev/mistrals-1-trillion-parameter-model-is-open-source-what-this-means-for-your-business-pd5",
+"source":"NeonTiger12",
+"date":"2026-10-30",
+"group":"community",
+"found":"2026-10-30"
+},
+"https://daily.entra.news/day/2026-11-14/":{
+"title":"Tenant Governance preview guidance ties reusable baselines to cross-tenant deployments — 14 November 2026",
+"link":"https://daily.entra.news/day/2026-11-14/",
+"source":"Daily Entra News",
+"date":"2026-11-14",
+"group":"community",
+"found":"2026-11-18"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-7532":{
+"title":"Chromium: CVE-2024-7533 Use after free in Sharing",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-7532",
+"source":"MSRC Security Update Guide",
+"date":"2026-11-20",
+"group":"microsoft",
+"found":"2026-11-20"
+},
+"https://www.bleepingcomputer.com/news/security/webzio-launches-self-service-dark-web-apis-with-free-monthly-credits/":{
+"title":"Webz.io launches self-service dark web APIs with free monthly credits",
+"link":"https://www.bleepingcomputer.com/news/security/webzio-launches-self-service-dark-web-apis-with-free-monthly-credits/",
+"source":"BleepingComputer",
+"date":"2026-11-29",
+"group":"community",
+"found":"2026-11-30"
+}
+},
+"final":"2027-07-05",
+"type":"Retirement",
+"tech":"Exchange",
+"posts":[
+"MC1227454",
+"MC1446796",
+"MC1447678",
+"MC1469960",
+"MC1477180",
+"MC1485116"
+]
+},
 "c-mc1588533":{
 "firstSeen":"2026-12-11",
 "lastSeen":"2026-12-15",
@@ -1241,860 +2097,6 @@
 "tech":"Teams",
 "posts":[
 "MC1567258"
-]
-},
-"c-mc676299":{
-"firstSeen":"2026-10-09",
-"lastSeen":"2026-12-15",
-"name":"Exchange Web Services (EWS) retirement update",
-"status":"Active",
-"members":[
-"MC1227454",
-"MC1446796",
-"MC1447678",
-"MC1469960",
-"MC1477180",
-"MC1485116",
-"MC1486282",
-"MC1486288",
-"item:exchange-online-ews-disablement-starts-2026-10-21"
-],
-"log":[
-{
-"date":"2026-11-23",
-"id":"MC1446796",
-"what":"Message Center end date",
-"before":"2026-12-28",
-"after":"2027-01-11",
-"title":"Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
-"link":"https://mc.merill.net/message/MC1446796"
-},
-{
-"date":"2026-11-23",
-"id":"MC1446796",
-"what":"Date moved",
-"before":"23 Nov 2026",
-"after":"4 Dec 2026",
-"title":"Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
-"link":"https://mc.merill.net/message/MC1446796"
-},
-{
-"date":"2026-11-23",
-"id":"MC1446796",
-"what":"Date moved",
-"before":"late Nov 2026",
-"after":"early Dec 2026",
-"title":"Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
-"link":"https://mc.merill.net/message/MC1446796"
-},
-{
-"date":"2026-11-23",
-"id":"MC1446796",
-"what":"Microsoft revised the post",
-"before":"2026-11-09",
-"after":"2026-11-23",
-"title":"Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
-"link":"https://mc.merill.net/message/MC1446796"
-},
-{
-"date":"2026-11-09",
-"id":"MC1446796",
-"what":"Date moved",
-"before":"6 Nov 2026",
-"after":"23 Nov 2026",
-"title":"Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
-"link":"https://mc.merill.net/message/MC1446796"
-},
-{
-"date":"2026-11-09",
-"id":"MC1446796",
-"what":"Date moved",
-"before":"early Nov 2026",
-"after":"late Nov 2026",
-"title":"Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
-"link":"https://mc.merill.net/message/MC1446796"
-},
-{
-"date":"2026-11-09",
-"id":"MC1446796",
-"what":"Microsoft's update note",
-"before":"",
-"after":"We have updated the timeline.",
-"title":"Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
-"link":"https://mc.merill.net/message/MC1446796"
-},
-{
-"date":"2026-11-09",
-"id":"MC1446796",
-"what":"Microsoft revised the post",
-"before":"2026-10-30",
-"after":"2026-11-09",
-"title":"Cross-tenant calendar sharing on Cross-Tenant Access Policy slips again, to 6 November; EWS-based Free/Busy, MailTips and calendar sharing keep breaking as EWS is disabled",
-"link":"https://deltapulse.app/item/MC1446796"
-},
-{
-"date":"2026-10-30",
-"id":"MC1446796",
-"what":"Date moved",
-"before":"20 Oct 2026",
-"after":"30 Oct 2026",
-"title":"Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
-"link":"https://mc.merill.net/message/MC1446796"
-},
-{
-"date":"2026-10-30",
-"id":"MC1446796",
-"what":"Deadline",
-"before":"2026-10-30",
-"after":"2026-11-06",
-"title":"Cross-tenant calendar sharing on Cross-Tenant Access Policy slips again, to 6 November; EWS-based Free/Busy, MailTips and calendar sharing keep breaking as EWS is disabled",
-"link":"https://deltapulse.app/item/MC1446796"
-},
-{
-"date":"2026-10-30",
-"id":"MC1446796",
-"what":"Microsoft revised the post",
-"before":"2026-10-20",
-"after":"2026-10-30",
-"title":"Cross-tenant calendar sharing on Cross-Tenant Access Policy slips again, to 6 November; EWS-based Free/Busy, MailTips and calendar sharing keep breaking as EWS is disabled",
-"link":"https://deltapulse.app/item/MC1446796"
-},
-{
-"date":"2026-10-24",
-"id":"MC1477180",
-"what":"Microsoft revised the post",
-"before":"2026-09-23",
-"after":"2026-09-22",
-"title":"Microsoft Defender for Cloud Apps: Retirement of EWS detections in App Governance",
-"link":"https://mc.merill.net/message/MC1477180"
-},
-{
-"date":"2026-10-22",
-"id":"exchange-online-ews-disablement-starts-2026-10-21",
-"what":"Entered the brief (New)",
-"before":"",
-"after":"Exchange Online starts turning EWS off: the Exchange team says deprecation begins now, blocked EWS apps can be unblocked only until April 2027",
-"title":"Exchange Online starts turning EWS off: the Exchange team says deprecation begins now, blocked EWS apps can be unblocked only until April 2027",
-"link":"https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/deprecation-of-ews-exchange-online"
-},
-{
-"date":"2026-10-20",
-"id":"MC1469960",
-"what":"Microsoft revised the post",
-"before":"2026-09-18",
-"after":"2026-09-09",
-"title":"Microsoft Exchange Online: Review and configure EWSAllowedAppIDs before Exchange Web Services access changes",
-"link":"https://mc.merill.net/message/MC1469960"
-},
-{
-"date":"2026-10-20",
-"id":"MC1446796",
-"what":"Microsoft moved the date",
-"before":"15 Oct 2026",
-"after":"30 Oct 2026",
-"title":"Cross-tenant calendar sharing on Cross-Tenant Access Policy slips to 30 October; EWS-based Free/Busy, MailTips and calendar sharing keep breaking as EWS is disabled",
-"link":"https://deltapulse.app/item/MC1446796"
-},
-{
-"date":"2026-10-20",
-"id":"MC1446796",
-"what":"Microsoft moved the date",
-"before":"Oct 2026",
-"after":"early Nov 2026",
-"title":"Cross-tenant calendar sharing on Cross-Tenant Access Policy slips to 30 October; EWS-based Free/Busy, MailTips and calendar sharing keep breaking as EWS is disabled",
-"link":"https://deltapulse.app/item/MC1446796"
-},
-{
-"date":"2026-10-20",
-"id":"MC1446796",
-"what":"Microsoft moved the date",
-"before":"30 Oct 2026",
-"after":"6 Nov 2026",
-"title":"Cross-tenant calendar sharing on Cross-Tenant Access Policy slips to 30 October; EWS-based Free/Busy, MailTips and calendar sharing keep breaking as EWS is disabled",
-"link":"https://deltapulse.app/item/MC1446796"
-},
-{
-"date":"2026-10-20",
-"id":"MC1446796",
-"what":"Microsoft revised the post",
-"before":"2026-10-05",
-"after":"2026-10-20",
-"title":"Cross-tenant calendar sharing on Cross-Tenant Access Policy slips to 30 October; EWS-based Free/Busy, MailTips and calendar sharing keep breaking as EWS is disabled",
-"link":"https://deltapulse.app/item/MC1446796"
-},
-{
-"date":"2026-10-16",
-"id":"MC1191578",
-"what":"Message Center end date",
-"before":"2026-11-02",
-"after":"2026-10-21",
-"title":"Update to EWS Access for Kiosk / Frontline Worker Licenses",
-"link":"https://mc.merill.net/message/MC1191578"
-},
-{
-"date":"2026-10-16",
-"id":"MC1191578",
-"what":"Microsoft edited the post text",
-"before":"",
-"after":"see the post",
-"title":"Update to EWS Access for Kiosk / Frontline Worker Licenses",
-"link":"https://mc.merill.net/message/MC1191578"
-},
-{
-"date":"2026-10-16",
-"id":"MC1191578",
-"what":"Microsoft's update note",
-"before":"",
-"after":"We have decided not to move forward with this change.",
-"title":"Microsoft cancels the EWS block for Kiosk, F1 and F3 mailboxes that was due on 1 October 2026",
-"link":"https://deltapulse.app/item/MC1191578"
-},
-{
-"date":"2026-10-12",
-"id":"MC1477180",
-"what":"Entered the brief (Message Center)",
-"before":"",
-"after":"Microsoft Defender for Cloud Apps: Retirement of EWS detections in App Governance",
-"title":"Microsoft Defender for Cloud Apps: Retirement of EWS detections in App Governance",
-"link":"https://mc.merill.net/message/MC1477180"
-},
-{
-"date":"2026-10-07",
-"id":"573701",
-"what":"Entered the brief (New)",
-"before":"",
-"after":"Archive mailboxes, main and auxiliary, become readable through Microsoft Graph as EWS is retired (roadmap, government clouds, November 2026)",
-"title":"Archive mailboxes, main and auxiliary, become readable through Microsoft Graph as EWS is retired (roadmap, government clouds, November 2026)",
-"link":"https://deltapulse.app/item/573701"
-},
-{
-"date":"2026-10-06",
-"id":"MC1446796",
-"what":"Microsoft revised the post",
-"before":"2026-09-29",
-"after":"2026-10-05",
-"title":"Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
-"link":"https://mc.merill.net/message/MC1446796"
-},
-{
-"date":"2026-10-05",
-"id":"MC1446796",
-"what":"Microsoft's update note",
-"before":"",
-"after":"Gov rollout of this feature is paused at this time.",
-"title":"Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
-"link":"https://mc.merill.net/message/MC1446796"
-},
-{
-"date":"2026-10-03",
-"id":"MC1486288",
-"what":"Entered the brief (New)",
-"before":"",
-"after":"Teams Rooms on Android, Teams phones and panels below the February 2026 app version lose their calendar as EWS is switched off from October",
-"title":"Teams Rooms on Android, Teams phones and panels below the February 2026 app version lose their calendar as EWS is switched off from October",
-"link":"https://deltapulse.app/item/MC1486288"
-},
-{
-"date":"2026-10-03",
-"id":"MC1486282",
-"what":"Entered the brief (Message Center)",
-"before":"",
-"after":"Action required: Update Teams devices to a minimum app version ahead of the retirement of Exchange Web Services (EWS)",
-"title":"Update Teams devices to a minimum app version ahead of the retirement of Exchange Web Services (EWS)",
-"link":"https://mc.merill.net/message/MC1486282"
-},
-{
-"date":"2026-10-02",
-"id":"MC1485116",
-"what":"Entered the brief (Deadlines)",
-"before":"",
-"after":"EWS needs an EWSAllowedAppIDs allow list from 10 October; EWSEnabled=True alone stops being enough",
-"title":"EWS needs an EWSAllowedAppIDs allow list from 10 October; EWSEnabled=True alone stops being enough",
-"link":"https://deltapulse.app/item/MC1485116"
-},
-{
-"date":"2026-10-02",
-"id":"MC1469960",
-"what":"Deadline",
-"before":"2026-10-01",
-"after":"2026-10-10",
-"title":"EWS starts requiring a configured EWSAllowedAppIDs list, and Microsoft will generate one from 60 days of observed usage where none exists",
-"link":"https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/deprecation-of-ews-exchange-online"
-},
-{
-"date":"2026-10-01",
-"id":"exchange-ews-hybrid-coexistence-2026-09-30",
-"what":"Entered the brief (New)",
-"before":"",
-"after":"Hybrid tenants with on-premises mailboxes and online archives, and tenants sharing free/busy with on-premises orgs, must keep EWS on",
-"title":"Hybrid tenants with on-premises mailboxes and online archives, and tenants sharing free/busy with on-premises orgs, must keep EWS on",
-"link":"https://techcommunity.microsoft.com/t5/exchange-team-blog/impact-of-exchange-online-ews-deprecation-on-hybrid-rich/ba-p/4561161"
-},
-{
-"date":"2026-09-29",
-"id":"MC1447678",
-"what":"Act-by date",
-"before":"",
-"after":"2026-09-30",
-"title":"EWS retirement and EWSAllowedAppIDs enforcement",
-"link":"https://mc.merill.net/message/MC1447678"
-},
-{
-"date":"2026-09-29",
-"id":"MC1446796",
-"what":"Microsoft edited the post text",
-"before":"",
-"after":"see the post",
-"title":"Cross-tenant calendar sharing on Cross-Tenant Access Policy slips to 30 October; EWS-based Free/Busy, MailTips and calendar sharing keep breaking as EWS is disabled",
-"link":"https://deltapulse.app/item/MC1446796"
-},
-{
-"date":"2026-09-29",
-"id":"MC1446796",
-"what":"Act-by date",
-"before":"",
-"after":"2026-10-01",
-"title":"Cross-tenant Calendar Sharing on Cross-Tenant Access slips to 15 October, two weeks after EWS starts switching off on 1 October",
-"link":"https://deltapulse.app/item/MC1446796"
-},
-{
-"date":"2026-09-28",
-"id":"MC676299",
-"what":"Entered the brief (Message Center)",
-"before":"",
-"after":"(Updated) Retirement of Exchange Web Services in Exchange Online",
-"title":"Retirement of Exchange Web Services in Exchange Online",
-"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC676299"
-},
-{
-"date":"2026-09-28",
-"id":"MC1446796",
-"what":"Entered the brief (Message Center)",
-"before":"",
-"after":"(Updated) Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
-"title":"Cross-tenant Calendar Sharing on Cross-Tenant Access slips to 15 October, two weeks after EWS starts switching off on 1 October",
-"link":"https://deltapulse.app/item/MC1446796"
-},
-{
-"date":"2026-09-28",
-"id":"MC1227454",
-"what":"Entered the brief (Message Center)",
-"before":"",
-"after":"Exchange Web Services (EWS) retirement update",
-"title":"Exchange Web Services (EWS) retirement update",
-"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1227454"
-},
-{
-"date":"2026-09-28",
-"id":"MC1191578",
-"what":"Entered the brief (Message Center)",
-"before":"",
-"after":"(Updated) Update to EWS Access for Kiosk / Frontline Worker Licenses",
-"title":"Update to EWS Access for Kiosk / Frontline Worker Licenses",
-"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1191578"
-},
-{
-"date":"2026-09-18",
-"id":"MC1469960",
-"what":"Microsoft's update note",
-"before":"",
-"after":"We have updated the content.",
-"title":"Microsoft Exchange Online: Review and configure EWSAllowedAppIDs before Exchange Web Services access changes",
-"link":"https://mc.merill.net/message/MC1469960"
-},
-{
-"date":"2026-08-24",
-"id":"MC1447678",
-"what":"Microsoft's update note",
-"before":"",
-"after":"We have updated the content.",
-"title":"EWS retirement and EWSAllowedAppIDs enforcement",
-"link":"https://mc.merill.net/message/MC1447678"
-},
-{
-"date":"2026-06-10",
-"id":"MC1191578",
-"what":"Microsoft's update note",
-"before":"",
-"after":"We have updated the timeline.",
-"title":"Update to EWS Access for Kiosk / Frontline Worker Licenses",
-"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1191578"
-},
-{
-"date":"2026-06-10",
-"id":"MC1191578",
-"what":"Microsoft moved the date",
-"before":"30 Jun 2026",
-"after":"1 Oct 2026",
-"title":"Update to EWS Access for Kiosk / Frontline Worker Licenses",
-"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1191578"
-},
-{
-"date":"2025-04-18",
-"id":"MC676299",
-"what":"Microsoft's update note",
-"before":"",
-"after":"We have updated the content.",
-"title":"Retirement of Exchange Web Services in Exchange Online",
-"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC676299"
-}
-],
-"milestones":{
-"MC1227454|posted":{
-"date":"2026-02-05",
-"label":"5 Feb 2026",
-"text":"Posted: Exchange Web Services (EWS) retirement update"
-},
-"MC1447678|available as of late#0":{
-"date":"2026-07-25",
-"label":"late Jul 2026",
-"text":"Available as of late July 2026."
-},
-"MC1446796|posted":{
-"date":"2026-08-03",
-"label":"3 Aug 2026",
-"text":"Posted: Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation"
-},
-"MC1447678|posted":{
-"date":"2026-08-05",
-"label":"5 Aug 2026",
-"text":"Posted: EWS retirement and EWSAllowedAppIDs enforcement"
-},
-"MC1469960|posted":{
-"date":"2026-09-09",
-"label":"9 Sep 2026",
-"text":"Posted: Microsoft Exchange Online: Review and configure EWSAllowedAppIDs before Exchange Web Services access changes"
-},
-"MC1446796|we will begin rolling out in and expect to complete by for f#0":{
-"date":"2026-09-15",
-"label":"15 Sep 2026",
-"text":"We will begin rolling out in August 2026 and expect to complete by September 15, 2026 for Free/Busy"
-},
-"MC1477180|posted":{
-"date":"2026-09-22",
-"label":"22 Sep 2026",
-"text":"Posted: Microsoft Defender for Cloud Apps: Retirement of EWS detections in App Governance"
-},
-"MC1447678|actionBy":{
-"date":"2026-09-30",
-"label":"30 Sep 2026",
-"text":"Act by this date (Message Center)"
-},
-"MC1485116|posted":{
-"date":"2026-10-01",
-"label":"1 Oct 2026",
-"text":"Posted: Microsoft Exchange Online: Exchange Web Services (EWS) enforcement update for EWSAllowedAppIDs"
-},
-"MC1227454|beginning ews will be blocked unless the tenant configures a#0":{
-"date":"2026-10-01",
-"label":"1 Oct 2026",
-"text":"Beginning October 1, 2026 , EWS will be blocked unless the tenant configures an AppID AllowList and sets EWSEnabled=True."
-},
-"MC1486282|posted":{
-"date":"2026-10-02",
-"label":"2 Oct 2026",
-"text":"Posted: Update Teams devices to a minimum app version ahead of the retirement of Exchange Web Services (EWS)"
-},
-"MC1486288|posted":{
-"date":"2026-10-02",
-"label":"2 Oct 2026",
-"text":"Posted: Update Teams devices to a minimum app version ahead of the retirement of Exchange Web Services (EWS)"
-},
-"MC1485116|#0":{
-"date":"2026-10-02",
-"label":"2 Oct 2026",
-"text":"October 2, 2026."
-},
-"MC1485116|for identified worldwide tenants with ewsenabled true and no#0":{
-"date":"2026-10-03",
-"label":"3 Oct 2026",
-"text":"For identified Worldwide tenants with EWSEnabled=True and no configured EWSAllowedAppIDs list on October 3 2026, Microsoft creates and populates an allow list u"
-},
-"MC1469960|beginning in early and expected to complete by late#0":{
-"date":"2026-10-05",
-"label":"early Oct 2026",
-"text":"Beginning in early October 2026 and expected to complete by late April 2027."
-},
-"MC1485116|starting exchange online tenants must configure ewsallowedap#0":{
-"date":"2026-10-10",
-"label":"10 Oct 2026",
-"text":"Starting October 10, 2026, Exchange Online tenants must configure EWSAllowedAppIDs to allow Exchange Web Services (EWS) access; EWSEnabled=True alone will no lo"
-},
-"MC1446796|we will begin rolling out in and expect to complete by for f#1":{
-"date":"2026-12-04",
-"label":"4 Dec 2026",
-"text":"Mailtips and December 4, 2026 (previously November 23) for Calendar Sharing."
-},
-"MC1446796|cross tenant free busy mailtips will be available by and cal#0":{
-"date":"2026-12-05",
-"label":"early Dec 2026",
-"text":"MailTips will be available by September 2026 and Calendar Sharing will be available by early December 2026 (previously late November) via Microsoft 365 Cross-Te"
-},
-"MC1227454|after ews access will be permanently removed with no re enab#0":{
-"date":"2027-04-01",
-"label":"1 Apr 2027",
-"text":"After April 1, 2027 , EWS access will be permanently removed with no re-enablement."
-},
-"MC1469960|beginning in early and expected to complete by late#1":{
-"date":"2027-04-25",
-"label":"late Apr 2027",
-"text":"Beginning in early October 2026 and expected to complete by late April 2027."
-},
-"MC1485116|beginning in early and expected to complete by early#1":{
-"date":"2027-07-05",
-"label":"early Jul 2027",
-"text":"Beginning in early October 2026 and expected to complete by early July 2027."
-}
-},
-"moves":[
-{
-"src":"MC1446796",
-"key":"updated calendar sharing via microsoft cross tenant access p#0",
-"was":"20 Oct 2026",
-"now":"30 Oct 2026",
-"seen":"2026-10-30",
-"text":"Updated 30 October 2026: Calendar Sharing via Microsoft 365 Cross-Tenant Access Policy completes rolling out by 6 November 2026 (previously 30 October)."
-},
-{
-"src":"MC1446796",
-"key":"we will begin rolling out in and expect to complete by for f#1",
-"was":"6 Nov 2026",
-"now":"23 Nov 2026",
-"seen":"2026-11-09",
-"text":"Mailtips and November 23, 2026 (previously November 3) for Calendar Sharing."
-},
-{
-"src":"MC1446796",
-"key":"cross tenant free busy mailtips will be available by and cal#0",
-"was":"early Nov 2026",
-"now":"late Nov 2026",
-"seen":"2026-11-09",
-"text":"MailTips will be available by September 2026 and Calendar Sharing will be available by late November 2026 (previously early November) via Microsoft 365 Cross-Te"
-},
-{
-"src":"MC1446796",
-"key":"we will begin rolling out in and expect to complete by for f#1",
-"was":"23 Nov 2026",
-"now":"4 Dec 2026",
-"seen":"2026-11-23",
-"text":"Mailtips and December 4, 2026 (previously November 23) for Calendar Sharing."
-},
-{
-"src":"MC1446796",
-"key":"cross tenant free busy mailtips will be available by and cal#0",
-"was":"late Nov 2026",
-"now":"early Dec 2026",
-"seen":"2026-11-23",
-"text":"MailTips will be available by September 2026 and Calendar Sharing will be available by early December 2026 (previously late November) via Microsoft 365 Cross-Te"
-}
-],
-"materials":{
-"https://admin.microsoft.com/#/MessageCenter/:/messages/MC676299":{
-"title":"Retirement of Exchange Web Services in Exchange Online",
-"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC676299",
-"source":"Message Center",
-"id":"MC676299",
-"date":"2023-09-21",
-"updated":"2025-04-18",
-"group":"microsoft",
-"found":"2026-10-09"
-},
-"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1227454":{
-"title":"Exchange Web Services (EWS) retirement update",
-"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1227454",
-"source":"Message Center",
-"id":"MC1227454",
-"date":"2026-02-05",
-"updated":"2026-02-05",
-"group":"microsoft",
-"found":"2026-10-09"
-},
-"https://mc.merill.net/message/MC1446796":{
-"title":"Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
-"link":"https://mc.merill.net/message/MC1446796",
-"source":"Message Center",
-"id":"MC1446796",
-"date":"2026-08-03",
-"updated":"2026-10-05",
-"group":"microsoft",
-"found":"2026-10-09"
-},
-"https://mc.merill.net/message/MC1447678":{
-"title":"EWS retirement and EWSAllowedAppIDs enforcement",
-"link":"https://mc.merill.net/message/MC1447678",
-"source":"Message Center",
-"id":"MC1447678",
-"date":"2026-08-05",
-"updated":"2026-08-05",
-"group":"microsoft",
-"found":"2026-10-09"
-},
-"https://mc.merill.net/message/MC1485116":{
-"title":"Microsoft Exchange Online: Exchange Web Services (EWS) enforcement update for EWSAllowedAppIDs",
-"link":"https://mc.merill.net/message/MC1485116",
-"source":"Message Center",
-"id":"MC1485116",
-"date":"2026-10-01",
-"updated":"2026-10-01",
-"group":"microsoft",
-"found":"2026-10-09"
-},
-"https://mc.merill.net/message/MC1486282":{
-"title":"Update Teams devices to a minimum app version ahead of the retirement of Exchange Web Services (EWS)",
-"link":"https://mc.merill.net/message/MC1486282",
-"source":"Message Center",
-"id":"MC1486282",
-"date":"2026-10-02",
-"updated":"2026-10-02",
-"group":"microsoft",
-"found":"2026-10-09"
-},
-"https://deltapulse.app/item/MC1486288":{
-"title":"Update Teams devices to a minimum app version ahead of the retirement of Exchange Web Services (EWS)",
-"link":"https://deltapulse.app/item/MC1486288",
-"source":"Message Center",
-"id":"MC1486288",
-"date":"2026-10-02",
-"updated":"2026-10-02",
-"group":"microsoft",
-"found":"2026-10-09"
-},
-"https://deltapulse.app/item/MC1446796":{
-"title":"Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
-"link":"https://deltapulse.app/item/MC1446796",
-"source":"Main list source",
-"id":"MC1446796",
-"date":"2026-08-03",
-"group":"microsoft",
-"found":"2026-10-09"
-},
-"https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/deprecation-of-ews-exchange-online":{
-"title":"Microsoft Exchange Online: Review and configure EWSAllowedAppIDs before Exchange Web Services access changes",
-"link":"https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/deprecation-of-ews-exchange-online",
-"source":"Main list source",
-"id":"MC1469960",
-"date":"2026-09-09",
-"group":"microsoft",
-"found":"2026-10-09"
-},
-"https://techcommunity.microsoft.com/blog/exchange/cross-tenant-freebusy-mailtips-and-calendar-sharing-are-moving-to-cross-tenant-a/4545169":{
-"title":"Cross-tenant Free/Busy, MailTips, and Calendar Sharing are moving to Cross-Tenant Access",
-"link":"https://techcommunity.microsoft.com/blog/exchange/cross-tenant-freebusy-mailtips-and-calendar-sharing-are-moving-to-cross-tenant-a/4545169",
-"source":"Main list source",
-"id":"exchange-crosstenant-freebusy-to-cta",
-"date":"2026-09-16",
-"group":"microsoft",
-"found":"2026-10-09"
-},
-"https://techcommunity.microsoft.com/t5/exchange-team-blog/impact-of-exchange-online-ews-deprecation-on-hybrid-rich/ba-p/4561161":{
-"title":"Impact of Exchange Online EWS Deprecation on Hybrid Rich Coexistence and Cross-org Sharing",
-"link":"https://techcommunity.microsoft.com/t5/exchange-team-blog/impact-of-exchange-online-ews-deprecation-on-hybrid-rich/ba-p/4561161",
-"source":"Main list source",
-"id":"exchange-ews-hybrid-coexistence-2026-09-30",
-"date":"2026-09-30",
-"group":"microsoft",
-"found":"2026-10-09"
-},
-"https://deltapulse.app/item/MC1485116":{
-"title":"Microsoft Exchange Online: Exchange Web Services (EWS) enforcement update for EWSAllowedAppIDs",
-"link":"https://deltapulse.app/item/MC1485116",
-"source":"Main list source",
-"id":"MC1485116",
-"date":"2026-10-01",
-"group":"microsoft",
-"found":"2026-10-09"
-},
-"https://techcommunity.microsoft.com/t5/exchange-team-blog/cross-tenant-free-busy-mailtips-and-calendar-sharing-are-moving/ba-p/4545169":{
-"title":"Cross-tenant Free/Busy, MailTips, and Calendar Sharing are moving to Cross-Tenant Access Policy",
-"link":"https://techcommunity.microsoft.com/t5/exchange-team-blog/cross-tenant-free-busy-mailtips-and-calendar-sharing-are-moving/ba-p/4545169",
-"source":"Exchange Team Blog",
-"date":"2026-09-29",
-"group":"microsoft",
-"found":"2026-10-09"
-},
-"https://techcommunity.microsoft.com/t5/exchange-team-blog/take-control-of-your-ewsallowedappids-list-before-ews-access/ba-p/4553534":{
-"title":"Take control of your EWSAllowedAppIDs list before EWS access changes",
-"link":"https://techcommunity.microsoft.com/t5/exchange-team-blog/take-control-of-your-ewsallowedappids-list-before-ews-access/ba-p/4553534",
-"source":"Exchange Team Blog",
-"date":"2026-09-04",
-"group":"microsoft",
-"found":"2026-10-09"
-},
-"https://techcommunity.microsoft.com/t5/exchange-team-blog/help-us-shape-exchange-server-on-premises-to-different-online/ba-p/4549691":{
-"title":"Help us shape Exchange Server on-premises to different online org Free/Busy after EWS retirement",
-"link":"https://techcommunity.microsoft.com/t5/exchange-team-blog/help-us-shape-exchange-server-on-premises-to-different-online/ba-p/4549691",
-"source":"Exchange Team Blog",
-"date":"2026-08-24",
-"group":"microsoft",
-"found":"2026-10-09"
-},
-"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1191578":{
-"title":"Update to EWS Access for Kiosk / Frontline Worker Licenses",
-"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1191578",
-"source":"Message Center",
-"id":"MC1191578",
-"date":"2025-12-02",
-"updated":"2026-06-10",
-"group":"microsoft",
-"found":"2026-10-09"
-},
-"https://mc.merill.net/message/MC1469960":{
-"title":"Microsoft Exchange Online: Review and configure EWSAllowedAppIDs before Exchange Web Services access changes",
-"link":"https://mc.merill.net/message/MC1469960",
-"source":"Message Center",
-"id":"MC1469960",
-"date":"2026-09-09",
-"updated":"2026-09-18",
-"group":"microsoft",
-"found":"2026-10-09"
-},
-"https://deltapulse.app/item/573701":{
-"title":"Microsoft Purview: Data Lifecycle Management-Graph API Support for Archive Mailboxes",
-"link":"https://deltapulse.app/item/573701",
-"source":"Main list source",
-"id":"573701",
-"date":"2026-10-06",
-"group":"microsoft",
-"found":"2026-10-09"
-},
-"https://techcommunity.microsoft.com/discussions/windows11/windows-11-file-explorer-opens-to-quick-access-instead-of-this-pc-every-time/4557000":{
-"title":"Cross-tenant Free/Busy, MailTips, and Calendar Sharing are moving to Cross-Tenant Access",
-"link":"https://techcommunity.microsoft.com/discussions/windows11/windows-11-file-explorer-opens-to-quick-access-instead-of-this-pc-every-time/4557000",
-"source":"Main list source",
-"id":"exchange-crosstenant-freebusy-to-cta",
-"date":"2026-09-16",
-"group":"microsoft",
-"found":"2026-10-09"
-},
-"https://cloudsecop.com/cross-tenant-free-busy-after-ews-migrating-to-microsoft-365-cross-tenant-access-policy/":{
-"title":"Cross-Tenant Free/Busy After EWS : Migrating to Microsoft 365 Cross-Tenant Access Policy",
-"link":"https://cloudsecop.com/cross-tenant-free-busy-after-ews-migrating-to-microsoft-365-cross-tenant-access-policy/",
-"source":"Cloud Secop - M365",
-"date":"2026-10-09",
-"group":"community",
-"found":"2026-10-09"
-},
-"https://mc.merill.net/message/MC1477180":{
-"title":"Microsoft Defender for Cloud Apps: Retirement of EWS detections in App Governance",
-"link":"https://mc.merill.net/message/MC1477180",
-"source":"Message Center",
-"id":"MC1477180",
-"date":"2026-10-12",
-"updated":"2026-09-23",
-"group":"microsoft",
-"found":"2026-10-12"
-},
-"https://mc.merill.net/message/MC1191578":{
-"title":"Update to EWS Access for Kiosk / Frontline Worker Licenses",
-"link":"https://mc.merill.net/message/MC1191578",
-"source":"Message Center",
-"id":"MC1191578",
-"date":"2025-12-02",
-"updated":"2026-10-16",
-"group":"microsoft",
-"found":"2026-10-17"
-},
-"https://deltapulse.app/item/MC1191578":{
-"title":"Update to EWS Access for Kiosk / Frontline Worker Licenses",
-"link":"https://deltapulse.app/item/MC1191578",
-"source":"Main list source",
-"id":"MC1191578",
-"date":"2025-12-02",
-"group":"microsoft",
-"found":"2026-10-17"
-},
-"https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/whats-new":{
-"title":"Enable opaque origins for data URLs in Web Workers",
-"link":"https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/whats-new",
-"source":"Microsoft Learn · What's new · Microsoft Intune",
-"date":"2026-10-12T00:00:00.0000000Z",
-"group":"microsoft",
-"found":"2026-10-17"
-},
-"https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/deprecation-of-ews-exchange-online":{
-"title":"EWS Deprecation Is Here – What This Means To You",
-"link":"https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/deprecation-of-ews-exchange-online",
-"source":"Main list source",
-"id":"exchange-online-ews-disablement-starts-2026-10-21",
-"date":"2026-10-21",
-"group":"microsoft",
-"found":"2026-10-22"
-},
-"https://techcommunity.microsoft.com/t5/exchange-team-blog/exchange-online-ews-application-stopped-working-do-this/ba-p/4566215":{
-"title":"Exchange Online EWS application stopped working? Do this.",
-"link":"https://techcommunity.microsoft.com/t5/exchange-team-blog/exchange-online-ews-application-stopped-working-do-this/ba-p/4566215",
-"source":"Exchange Team Blog",
-"date":"2026-10-21",
-"group":"microsoft",
-"found":"2026-10-22"
-},
-"https://techcommunity.microsoft.com/t5/exchange-team-blog/ews-deprecation-is-here-what-this-means-to-you/ba-p/4561431":{
-"title":"EWS Deprecation Is Here – What This Means To You",
-"link":"https://techcommunity.microsoft.com/t5/exchange-team-blog/ews-deprecation-is-here-what-this-means-to-you/ba-p/4561431",
-"source":"Exchange Team Blog",
-"date":"2026-10-21",
-"group":"microsoft",
-"found":"2026-10-22"
-},
-"https://learn.microsoft.com/en-us/entra/fundamentals/whats-new":{
-"title":"What this means for you",
-"link":"https://learn.microsoft.com/en-us/entra/fundamentals/whats-new",
-"source":"Microsoft Learn · What's new · Entra",
-"date":"2026-06-26",
-"group":"microsoft",
-"found":"2026-10-22"
-},
-"https://office365itpros.com/2026/10/23/exchange-web-services-final/?utm_source=rss&utm_medium=rss&utm_campaign=exchange-web-services-final":{
-"title":"Exchange Web Services Enters the Final Mile",
-"link":"https://office365itpros.com/2026/10/23/exchange-web-services-final/?utm_source=rss&utm_medium=rss&utm_campaign=exchange-web-services-final",
-"source":"Office 365 IT Pros",
-"date":"2026-10-23",
-"group":"community",
-"found":"2026-10-27"
-},
-"https://dev.to/amrithesh_dev/mistrals-1-trillion-parameter-model-is-open-source-what-this-means-for-your-business-pd5":{
-"title":"Mistral’s 1‑Trillion‑Parameter Model Is Open‑Source—What This Means for Your Business",
-"link":"https://dev.to/amrithesh_dev/mistrals-1-trillion-parameter-model-is-open-source-what-this-means-for-your-business-pd5",
-"source":"NeonTiger12",
-"date":"2026-10-30",
-"group":"community",
-"found":"2026-10-30"
-},
-"https://daily.entra.news/day/2026-11-14/":{
-"title":"Tenant Governance preview guidance ties reusable baselines to cross-tenant deployments — 14 November 2026",
-"link":"https://daily.entra.news/day/2026-11-14/",
-"source":"Daily Entra News",
-"date":"2026-11-14",
-"group":"community",
-"found":"2026-11-18"
-},
-"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-7532":{
-"title":"Chromium: CVE-2024-7533 Use after free in Sharing",
-"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-7532",
-"source":"MSRC Security Update Guide",
-"date":"2026-11-20",
-"group":"microsoft",
-"found":"2026-11-20"
-},
-"https://www.bleepingcomputer.com/news/security/webzio-launches-self-service-dark-web-apis-with-free-monthly-credits/":{
-"title":"Webz.io launches self-service dark web APIs with free monthly credits",
-"link":"https://www.bleepingcomputer.com/news/security/webzio-launches-self-service-dark-web-apis-with-free-monthly-credits/",
-"source":"BleepingComputer",
-"date":"2026-11-29",
-"group":"community",
-"found":"2026-11-30"
-}
-},
-"final":"2027-07-05",
-"type":"Retirement",
-"tech":"Exchange",
-"posts":[
-"MC1227454",
-"MC1446796",
-"MC1447678",
-"MC1469960",
-"MC1477180",
-"MC1485116"
 ]
 },
 "c-mc1448373":{
@@ -5176,14 +5178,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-11",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-12",
 "text":"August 1, 2026."
 },
@@ -5305,6 +5299,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-14",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-15",
 "text":"August 1, 2026."
 },
 {
@@ -6035,22 +6037,6 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-13",
-"text":"early February 2026."
-},
-{
-"src":"MC1182696",
-"key":"#0",
-"was":"Jul 2027",
-"now":"Feb 2027",
-"seen":"2026-12-13",
-"text":"February 2027."
-},
-{
-"src":"MC1182696",
-"key":"early#0",
-"was":"early Dec 2026",
-"now":"early Feb 2026",
 "seen":"2026-12-14",
 "text":"early February 2026."
 },
@@ -6124,6 +6110,22 @@
 "was":"Jul 2027",
 "now":"Feb 2027",
 "seen":"2026-12-14",
+"text":"February 2027."
+},
+{
+"src":"MC1182696",
+"key":"early#0",
+"was":"early Dec 2026",
+"now":"early Feb 2026",
+"seen":"2026-12-15",
+"text":"early February 2026."
+},
+{
+"src":"MC1182696",
+"key":"#0",
+"was":"Jul 2027",
+"now":"Feb 2027",
+"seen":"2026-12-15",
 "text":"February 2027."
 },
 {
@@ -10723,22 +10725,6 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-13",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#1",
-"was":"late Jun 2026",
-"now":"late Mar 2026",
-"seen":"2026-12-13",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#0",
-"was":"early May 2026",
-"now":"early Mar 2026",
 "seen":"2026-12-14",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
@@ -10812,6 +10798,22 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "seen":"2026-12-14",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#0",
+"was":"early May 2026",
+"now":"early Mar 2026",
+"seen":"2026-12-15",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#1",
+"was":"late Jun 2026",
+"now":"late Mar 2026",
+"seen":"2026-12-15",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -24180,6 +24182,136 @@
 "title":"Entra’s Microsoft-provided SMS and voice methods enter retirement rollout February 1, 2027 — 15 December 2026",
 "source":"Daily Entra News",
 "link":"https://daily.entra.news/day/2026-12-15/"
+},
+{
+"day":"2026-12-15",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-142720 Windows Workstation Service Security Feature Bypass Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142720"
+},
+{
+"day":"2026-12-15",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-147965: Out of bounds write in Tint in Google Chrome on on Windows",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147965"
+},
+{
+"day":"2026-12-15",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-147917: Confused deputy in Network in Google Chrome",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147917"
+},
+{
+"day":"2026-12-15",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-147852: Improper input validation in FileSystem in Google Chrome",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147852"
+},
+{
+"day":"2026-12-15",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-147988: Security issue in Desktop in Google Chrome",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147988"
+},
+{
+"day":"2026-12-15",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-147918: UI misrepresentation in Browser in Google Chrome",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147918"
+},
+{
+"day":"2026-12-15",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-147990: Missing authorization in Enterprise in Google Chrome",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147990"
+},
+{
+"day":"2026-12-15",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-147853: Incorrect authorization in Paint in Google Chrome",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147853"
+},
+{
+"day":"2026-12-15",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-148060: Type confusion in V8 in Google Chrome",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-148060"
+},
+{
+"day":"2026-12-15",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-147991: Improper input validation in Sync in Google Chrome",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147991"
+},
+{
+"day":"2026-12-15",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-147919: Improper input validation in Save to Drive in Google Chrome",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147919"
+},
+{
+"day":"2026-12-15",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-147854: Improper input validation in Navigation in Google Chrome",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147854"
+},
+{
+"day":"2026-12-15",
+"cid":"c-mc1456735",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-148061: Improper authorization in Workers in Google Chrome",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-148061"
 }
 ],
 "archive":{
@@ -31327,6 +31459,110 @@
 "date":"2026-12-14",
 "group":"community",
 "found":"2026-12-14"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142720":{
+"title":"CVE-2026-142720 Windows Workstation Service Security Feature Bypass Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142720",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-15",
+"group":"microsoft",
+"found":"2026-12-15"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147965":{
+"title":"Chromium CVE-2026-147965: Out of bounds write in Tint in Google Chrome on on Windows",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147965",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-15",
+"group":"microsoft",
+"found":"2026-12-15"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147917":{
+"title":"Chromium CVE-2026-147917: Confused deputy in Network in Google Chrome",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147917",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-15",
+"group":"microsoft",
+"found":"2026-12-15"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147852":{
+"title":"Chromium CVE-2026-147852: Improper input validation in FileSystem in Google Chrome",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147852",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-15",
+"group":"microsoft",
+"found":"2026-12-15"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147988":{
+"title":"Chromium CVE-2026-147988: Security issue in Desktop in Google Chrome",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147988",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-15",
+"group":"microsoft",
+"found":"2026-12-15"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147918":{
+"title":"Chromium CVE-2026-147918: UI misrepresentation in Browser in Google Chrome",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147918",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-15",
+"group":"microsoft",
+"found":"2026-12-15"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147990":{
+"title":"Chromium CVE-2026-147990: Missing authorization in Enterprise in Google Chrome",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147990",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-15",
+"group":"microsoft",
+"found":"2026-12-15"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147853":{
+"title":"Chromium CVE-2026-147853: Incorrect authorization in Paint in Google Chrome",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147853",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-15",
+"group":"microsoft",
+"found":"2026-12-15"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-148060":{
+"title":"Chromium CVE-2026-148060: Type confusion in V8 in Google Chrome",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-148060",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-15",
+"group":"microsoft",
+"found":"2026-12-15"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147991":{
+"title":"Chromium CVE-2026-147991: Improper input validation in Sync in Google Chrome",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147991",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-15",
+"group":"microsoft",
+"found":"2026-12-15"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147919":{
+"title":"Chromium CVE-2026-147919: Improper input validation in Save to Drive in Google Chrome",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147919",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-15",
+"group":"microsoft",
+"found":"2026-12-15"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147854":{
+"title":"Chromium CVE-2026-147854: Improper input validation in Navigation in Google Chrome",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147854",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-15",
+"group":"microsoft",
+"found":"2026-12-15"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-148061":{
+"title":"Chromium CVE-2026-148061: Improper authorization in Workers in Google Chrome",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-148061",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-15",
+"group":"microsoft",
+"found":"2026-12-15"
 }
 },
 "final":"2026-10-13",
@@ -32670,6 +32906,37 @@
 "date":"2026-10-15",
 "group":"community",
 "found":"2026-10-16"
+}
+},
+"final":null,
+"type":"Support end",
+"tech":"Microsoft 365 apps",
+"posts":[
+"MC1472429"
+],
+"archivedOn":"2026-12-15"
+},
+"c-office-2021-retirement":{
+"firstSeen":"2026-12-15",
+"lastSeen":"2026-12-15",
+"name":"Office 2021 desktop apps and LTSC 2021 reach end of support",
+"status":"Archive",
+"members":[
+"office-2021-retirement"
+],
+"log":[],
+"milestones":{},
+"moves":[],
+"materials":{
+"https://mc.merill.net/message/MC1472429":{
+"title":"Office 2021 desktop apps and LTSC 2021 reach end of support",
+"link":"https://mc.merill.net/message/MC1472429",
+"source":"Message Center",
+"id":"office-2021-retirement",
+"date":"2026-09-15",
+"updated":"2026-09-15",
+"group":"microsoft",
+"found":"2026-12-15"
 }
 },
 "final":null,
