@@ -1,6 +1,6 @@
 {
  "about": "Detections (KQL) found on detections.ai for the portal: titles, authors, short descriptions and links only - the query text stays on detections.ai (its licence is not known). Written by the scheduled task \"MS SOC BRIEF - analizy po porannym\" (routines/po-porannym.md, 5ig) through the Detections_AI MCP server (routines/detectionsai.md). CLAUDE.md 5ic, 5id: also cves (KQL by CVE id), iocs (how many of an incident's indicators other intel names - report titles only, intel pages need sign-in), leads (reports about Microsoft not yet in Threat Research), popular (most copied).",
- "read": "2026-12-14T08:45Z",
+ "read": "2026-12-15T08:43Z",
  "by": "morning routine",
  "source": "https://detections.ai",
  "stories": {
@@ -1429,9 +1429,282 @@
     "desc": "Detects the creation of scheduled tasks associated with NemesIIS post-exploitation activity, leveraging specific task names and payload names.",
     "url": "https://detections.ai/detections/94ed41ea-a201-5c5e-9cd9-e796b3b8e9d8"
    }
+  ],
+  "auto-stopransomware-medusa-ransomware-2026-08-18": [
+   {
+    "id": "019d643a-35bf-76c3-9172-b516f48cda69",
+    "title": "Medusa Ransomware Script Execution",
+    "author": null,
+    "ws": "Community",
+    "created": "2026-04-06",
+    "copies": 10,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Medusa Ransomware Script Execution.",
+    "url": "https://detections.ai/detections/019d643a-35bf-76c3-9172-b516f48cda69"
+   },
+   {
+    "id": "019ef5f1-3eeb-77ad-8b25-fb8f644d2df2",
+    "title": "Medusa Ransomware C2 Communication",
+    "author": "Nomit Vyas",
+    "ws": "Community",
+    "created": "2026-06-23",
+    "copies": 1,
+    "platforms": [
+     "network_generic"
+    ],
+    "desc": "This query detects network communication to known C2 IP addresses used by the Medusa ransomware group, often via malicious SimpleHelp RMM servers.",
+    "url": "https://detections.ai/detections/019ef5f1-3eeb-77ad-8b25-fb8f644d2df2"
+   }
   ]
  },
  "daily": [
+  {
+   "id": "c2321e6a-4855-5bcd-a254-d87ffb78df3d",
+   "title": "Microsoft Login URLs With Abnormal Repeated Slashes Before OAuth Path",
+   "author": "detections.ai",
+   "ws": "Hunt Packages",
+   "created": "2026-12-15",
+   "copies": 0,
+   "platforms": [
+    "office_365",
+    "azure",
+    "windows",
+    "saas_application"
+   ],
+   "desc": "Detects Microsoft login and OAuth URLs containing an abnormal run of repeated slashes (5 or more) preceding the OAuth path.",
+   "url": "https://detections.ai/detections/c2321e6a-4855-5bcd-a254-d87ffb78df3d"
+  },
+  {
+   "id": "72c6c5a4-663c-5a6f-b5af-53c1d822368f",
+   "title": "Failed Authentication Followed by Success from Aurora IP",
+   "author": "detections.ai",
+   "ws": "Hunt Packages",
+   "created": "2026-12-15",
+   "copies": 0,
+   "platforms": [
+    "azure"
+   ],
+   "desc": "Detects failed authentication attempts or VPN logins followed by a successful login from a known Aurora-associated IP address within a 30-day window.",
+   "url": "https://detections.ai/detections/72c6c5a4-663c-5a6f-b5af-53c1d822368f"
+  },
+  {
+   "id": "f6638d86-a42f-5be7-9edf-b5412cac98f8",
+   "title": "IOC Sweep: Sign-ins from Attacker IPs Associated with Vishing Campaign",
+   "author": "detections.ai",
+   "ws": "Hunt Packages",
+   "created": "2026-12-15",
+   "copies": 0,
+   "platforms": [
+    "office_365",
+    "azure"
+   ],
+   "desc": "Detects Microsoft Entra ID (SigninLogs) sign-in activity originating from known malicious IP addresses associated with a vishing and M365 extortion campaign.",
+   "url": "https://detections.ai/detections/f6638d86-a42f-5be7-9edf-b5412cac98f8"
+  },
+  {
+   "id": "62e02b43-41ae-56cf-bf72-dd91b15c1000",
+   "title": "Entra ID Successful OAuth Device Code Flow Sign-In from Suspect IP",
+   "author": "detections.ai",
+   "ws": "Hunt Packages",
+   "created": "2026-12-15",
+   "copies": 0,
+   "platforms": [
+    "azure",
+    "office_365"
+   ],
+   "desc": "Detects successful Microsoft Entra ID user sign-ins using the OAuth device code flow from known suspicious or attacker IP addresses.",
+   "url": "https://detections.ai/detections/62e02b43-41ae-56cf-bf72-dd91b15c1000"
+  },
+  {
+   "id": "0c278344-f098-5329-9b02-8b4245a1a4d4",
+   "title": "Sign-in Activity from Known Attacker IP",
+   "author": "detections.ai",
+   "ws": "Hunt Packages",
+   "created": "2026-12-15",
+   "copies": 0,
+   "platforms": [
+    "azure",
+    "office_365"
+   ],
+   "desc": "Detects interactive and non-interactive user sign-in attempts originating from a specific known malicious IP address within the last 30 days.",
+   "url": "https://detections.ai/detections/0c278344-f098-5329-9b02-8b4245a1a4d4"
+  },
+  {
+   "id": "36bf1626-1476-58bf-b0ea-60698093779c",
+   "title": "Entra ID Successful Device Code Authorization",
+   "author": "detections.ai",
+   "ws": "Hunt Packages",
+   "created": "2026-12-15",
+   "copies": 0,
+   "platforms": [
+    "azure",
+    "office_365"
+   ],
+   "desc": "Detects successful sign-ins to Microsoft Entra ID using the device code authentication flow or transfer method.",
+   "url": "https://detections.ai/detections/36bf1626-1476-58bf-b0ea-60698093779c"
+  },
+  {
+   "id": "830f59b1-d5cf-5479-9583-6e6ad459c032",
+   "title": "Multiple Identity Portals Accessed in Short Timeframe",
+   "author": "detections.ai",
+   "ws": "Hunt Packages",
+   "created": "2026-12-14",
+   "copies": 1,
+   "platforms": [
+    "azure",
+    "office_365",
+    "saas_application"
+   ],
+   "desc": "Detects a single user session touching multiple identity management and profile portals within a 10-minute window.",
+   "url": "https://detections.ai/detections/830f59b1-d5cf-5479-9583-6e6ad459c032"
+  },
+  {
+   "id": "4078a633-8619-5783-86af-9598df8f5b80",
+   "title": "OAuth Device Code Phishing Campaign IOC Sweep",
+   "author": "detections.ai",
+   "ws": "Hunt Packages",
+   "created": "2026-12-14",
+   "copies": 0,
+   "platforms": [
+    "office_365"
+   ],
+   "desc": "Detects emails matching known indicators of OAuth device code phishing campaigns such as TA2723, SquarePhish2, Graphish and AcademicFlare.",
+   "url": "https://detections.ai/detections/4078a633-8619-5783-86af-9598df8f5b80"
+  },
+  {
+   "id": "a253120f-ad70-53ea-96a1-8e386749951f",
+   "title": "AitM Lure Followed by Successful Login from Different IP",
+   "author": "detections.ai",
+   "ws": "Hunt Packages",
+   "created": "2026-12-14",
+   "copies": 0,
+   "platforms": [
+    "azure",
+    "office_365",
+    "saas_application"
+   ],
+   "desc": "Detects possible AitM phishing: sign-in errors AADSTS7000229 or AADSTS50058 followed shortly by a successful sign-in from a different IP address.",
+   "url": "https://detections.ai/detections/a253120f-ad70-53ea-96a1-8e386749951f"
+  },
+  {
+   "id": "ac1c8364-61c3-53fc-8313-378de557431d",
+   "title": "Entra ID Software OATH Authenticator NO_DEVICE Registration",
+   "author": "detections.ai",
+   "ws": "Hunt Packages",
+   "created": "2026-12-14",
+   "copies": 0,
+   "platforms": [
+    "azure",
+    "office_365",
+    "saas_application"
+   ],
+   "desc": "Detects the registration of a Software OATH authenticator with the device name 'NO_DEVICE' in Entra ID, typical of AitM post-compromise persistence.",
+   "url": "https://detections.ai/detections/ac1c8364-61c3-53fc-8313-378de557431d"
+  },
+  {
+   "id": "92f8e8ff-2446-5a51-aa02-58dc2dfffdae",
+   "title": "Suspicious Outlook Inbox Rule with Dot-Only Name",
+   "author": "detections.ai",
+   "ws": "Hunt Packages",
+   "created": "2026-12-14",
+   "copies": 0,
+   "platforms": [
+    "office_365",
+    "saas_application"
+   ],
+   "desc": "Detects the creation or modification of an Outlook inbox rule with a dot-only name, which adversaries use to hide inbound mail.",
+   "url": "https://detections.ai/detections/92f8e8ff-2446-5a51-aa02-58dc2dfffdae"
+  },
+  {
+   "id": "cb05bc64-8e9b-5477-a68a-10f2f34d51fd",
+   "title": "Unauthorized MFA Persistence in Entra ID via Software Token or Passkey Registration",
+   "author": "detections.ai",
+   "ws": "Hunt Packages",
+   "created": "2026-12-14",
+   "copies": 0,
+   "platforms": [
+    "azure",
+    "saas_application"
+   ],
+   "desc": "Detects unauthorized MFA persistence in Entra ID: NO_DEVICE software token activation and suspicious security info or passkey (FIDO2) registration.",
+   "url": "https://detections.ai/detections/cb05bc64-8e9b-5477-a68a-10f2f34d51fd"
+  },
+  {
+   "id": "89f33fcd-328c-5c41-bfff-0169e9278edf",
+   "title": "MFA Interrupt Followed by Successful Login from Novel IP or ASN",
+   "author": "detections.ai",
+   "ws": "Hunt Packages",
+   "created": "2026-12-14",
+   "copies": 0,
+   "platforms": [
+    "azure",
+    "office_365",
+    "saas_application"
+   ],
+   "desc": "Detects an MFA interrupt (ResultType 50074) followed within one hour by a successful sign-in from an IP address or ASN not seen for that user in 30 days.",
+   "url": "https://detections.ai/detections/89f33fcd-328c-5c41-bfff-0169e9278edf"
+  },
+  {
+   "id": "02e447a6-f02b-5855-a364-63d255d8377a",
+   "title": "Entra ID Device Code Flow Sign-in Detection",
+   "author": "detections.ai",
+   "ws": "Hunt Packages",
+   "created": "2026-12-14",
+   "copies": 0,
+   "platforms": [
+    "azure",
+    "office_365",
+    "saas_application"
+   ],
+   "desc": "Detects successful interactive and non-interactive sign-ins to Microsoft Entra ID using the Device Code authentication flow.",
+   "url": "https://detections.ai/detections/02e447a6-f02b-5855-a364-63d255d8377a"
+  },
+  {
+   "id": "82c5a159-7a69-5807-a400-f7464d9105b0",
+   "title": "BlackFile Help Desk Vishing and Fake Passkey Campaign IOC Sweep",
+   "author": "detections.ai",
+   "ws": "Hunt Packages",
+   "created": "2026-12-14",
+   "copies": 0,
+   "platforms": [
+    "windows",
+    "linux",
+    "azure",
+    "office_365"
+   ],
+   "desc": "Detects network, sign-in and cloud activity matching known IP indicators of the BlackFile help desk vishing and fake passkey enrollment campaign.",
+   "url": "https://detections.ai/detections/82c5a159-7a69-5807-a400-f7464d9105b0"
+  },
+  {
+   "id": "6313c074-ee7d-5595-bff3-27dd5bd6245c",
+   "title": "Bulk SharePoint or OneDrive File Access Without Download",
+   "author": "detections.ai",
+   "ws": "Hunt Packages",
+   "created": "2026-12-14",
+   "copies": 0,
+   "platforms": [
+    "office_365"
+   ],
+   "desc": "Detects high volumes of FileAccessed operations in SharePoint or OneDrive with few or no FileDownloaded events.",
+   "url": "https://detections.ai/detections/6313c074-ee7d-5595-bff3-27dd5bd6245c"
+  },
+  {
+   "id": "321ebb86-53b7-5d3f-8d20-bbe301bbd6e1",
+   "title": "Rare Multitenant AppId Lure Errors Followed by Successful Sign-In from Different IP",
+   "author": "detections.ai",
+   "ws": "Hunt Packages",
+   "created": "2026-12-14",
+   "copies": 0,
+   "platforms": [
+    "azure",
+    "office_365",
+    "saas_application"
+   ],
+   "desc": "Detects rare multitenant AppIDs with error 7000229 or 50058 followed within 30 minutes by a successful sign-in from a different IP address.",
+   "url": "https://detections.ai/detections/321ebb86-53b7-5d3f-8d20-bbe301bbd6e1"
+  },
   {
    "id": "01a2735a-99c4-708a-b2e0-a8567e7719ff",
    "title": "High-Privilege Account Sign-in Failures (Entra ID)",
@@ -1471,246 +1744,11 @@
    ],
    "desc": "Detects Azure Web Application Firewall hits matching a custom rule for NemesIIS (CVE-2026-142748) across Azure Front Door and Application Gateway.",
    "url": "https://detections.ai/detections/01a25ef6-12df-7567-b1f5-d5d1750440c8"
-  },
-  {
-   "id": "01a25edd-8374-72ed-bc0f-50d2d666a820",
-   "title": "NemesIIS (CVE-2026-142748) - ASP.NET exploit attempt via Azure Front Door",
-   "author": null,
-   "ws": "Community",
-   "created": "2026-12-10",
-   "copies": 26,
-   "platforms": [
-    "azure"
-   ],
-   "desc": "Detects exploitation attempts of NemesIIS (CVE-2026-142748), an unauthenticated RCE in classic ASP.NET under IIS, seen through Azure Front Door.",
-   "url": "https://detections.ai/detections/01a25edd-8374-72ed-bc0f-50d2d666a820"
-  },
-  {
-   "id": "8e761c4f-5ba7-5d6c-a731-cb61b9af2658",
-   "title": "Cairn AI Agent and MONAI Label Campaign IOC Sweep",
-   "author": "detections.ai",
-   "ws": "Hunt Packages",
-   "created": "2026-12-10",
-   "copies": 0,
-   "platforms": [
-    "windows",
-    "linux",
-    "azure"
-   ],
-   "desc": "Detects network activity, IIS requests, sign-ins and device network events involving known attacker IPs of the Cairn AI agent / MONAI Label campaign.",
-   "url": "https://detections.ai/detections/8e761c4f-5ba7-5d6c-a731-cb61b9af2658"
-  },
-  {
-   "id": "85e6ed10-b1ff-5dff-a86e-8ebd81405ce6",
-   "title": "Bling Libra ShinyHunters Campaign IOC Sweep",
-   "author": "detections.ai",
-   "ws": "Hunt Packages",
-   "created": "2026-12-10",
-   "copies": 0,
-   "platforms": [
-    "windows",
-    "linux",
-    "azure"
-   ],
-   "desc": "Detects network connections to known infrastructure of the Bling Libra / ShinyHunters Oracle PeopleSoft campaign across several data sources.",
-   "url": "https://detections.ai/detections/85e6ed10-b1ff-5dff-a86e-8ebd81405ce6"
-  },
-  {
-   "id": "832c055a-5176-5e92-9b95-2bc086f7a787",
-   "title": "Entra ID Audit Activity Sweep for Device Code Phishing Attacker IPs",
-   "author": "detections.ai",
-   "ws": "Hunt Packages",
-   "created": "2026-12-10",
-   "copies": 0,
-   "platforms": [
-    "azure",
-    "saas_application"
-   ],
-   "desc": "Detects Entra ID audit activities, such as device registration, initiated by known IP addresses associated with device code phishing attackers.",
-   "url": "https://detections.ai/detections/832c055a-5176-5e92-9b95-2bc086f7a787"
-  },
-  {
-   "id": "8839344a-fe7c-5749-8ccf-9088ca164232",
-   "title": "Entra ID Sign-In Activity from Known Device Code Phishing Attacker IPs",
-   "author": "detections.ai",
-   "ws": "Hunt Packages",
-   "created": "2026-12-10",
-   "copies": 0,
-   "platforms": [
-    "azure",
-    "office_365",
-    "saas_application"
-   ],
-   "desc": "Detects interactive and non-interactive Entra ID sign-in attempts from known IP addresses associated with M365 device code phishing campaigns.",
-   "url": "https://detections.ai/detections/8839344a-fe7c-5749-8ccf-9088ca164232"
-  },
-  {
-   "id": "e705a3c7-e725-5705-b407-8811b2fa2b27",
-   "title": "KongTuke Teams Help-Desk Phishing Lure Sender Sweep",
-   "author": "detections.ai",
-   "ws": "Hunt Packages",
-   "created": "2026-12-09",
-   "copies": 0,
-   "platforms": [
-    "office_365"
-   ],
-   "desc": "Detects emails sent from known sender addresses associated with KongTuke external Microsoft Teams help-desk phishing lures.",
-   "url": "https://detections.ai/detections/e705a3c7-e725-5705-b407-8811b2fa2b27"
-  },
-  {
-   "id": "01a25a61-af0d-7138-bfaa-f37d19faae0a",
-   "title": "Entra ID – Possible MFA Fatigue or Bypass Followed by Successful Sign-In",
-   "author": "detections.ai",
-   "ws": "Community",
-   "created": "2026-12-09",
-   "copies": 13,
-   "platforms": [
-    "azure"
-   ],
-   "desc": "Detects potential MFA fatigue and bypass attempts in Entra ID sign-in events by identifying repeated multi-factor authentication rejections or challenges follo…",
-   "url": "https://detections.ai/detections/01a25a61-af0d-7138-bfaa-f37d19faae0a"
-  },
-  {
-   "id": "01a25940-9608-74a0-bc22-cc7c6a3f1824",
-   "title": "SSO sign-ins: many IPs/apps then single-factor success (CAS compromise)",
-   "author": "detections.ai",
-   "ws": "Community",
-   "created": "2026-12-09",
-   "copies": 7,
-   "platforms": [
-    "azure"
-   ],
-   "desc": "Detects a user who normally successfully authenticates using multi-factor authentication (MFA) but suddenly succeeds with single-factor authentication after ex…",
-   "url": "https://detections.ai/detections/01a25940-9608-74a0-bc22-cc7c6a3f1824"
-  },
-  {
-   "id": "01a255ce-e5c0-73e4-afd2-570869859947",
-   "title": "ARTEX / Super Intelligence campaign infrastructure IP sweep (102 IPs)",
-   "author": "Arnold Chan",
-   "ws": "Community",
-   "created": "2026-12-08",
-   "copies": 39,
-   "platforms": [
-    "windows",
-    "azure",
-    "network_generic"
-   ],
-   "desc": "Detects network connections, sign-ins, and activity associated with known ARTEX / Super Intelligence automated attack infrastructure IP addresses.",
-   "url": "https://detections.ai/detections/01a255ce-e5c0-73e4-afd2-570869859947"
-  },
-  {
-   "id": "283b1d5a-25d5-5e9d-ac97-198ff7319f08",
-   "title": "OWAReaper Persistence via Mailbox Folder Permission Tampering",
-   "author": "detections.ai",
-   "ws": "Hunt Packages",
-   "created": "2026-12-07",
-   "copies": 0,
-   "platforms": [
-    "office_365",
-    "windows"
-   ],
-   "desc": "Detects persistence attempts via mailbox folder permission tampering where the Default or Anonymous user is granted Owner permissions, observed via Exchange au…",
-   "url": "https://detections.ai/detections/283b1d5a-25d5-5e9d-ac97-198ff7319f08"
-  },
-  {
-   "id": "01a2427b-49b0-7109-b240-342ed4ff3c15",
-   "title": "Entra Device Registrations With a Known Rogue Campaign Name or Build",
-   "author": "Göksel Atakan",
-   "ws": "Community",
-   "created": "2026-12-04",
-   "copies": 19,
-   "platforms": [
-    "azure"
-   ],
-   "desc": "Flags Entra device registrations whose MH- name pattern or ROADtools default build 10.0.19041.928 matches the rogue-device campaign Huntress reported on 3…",
-   "url": "https://detections.ai/detections/01a2427b-49b0-7109-b240-342ed4ff3c15"
-  },
-  {
-   "id": "01a240cb-5dfe-772d-93e3-6ad70e4bb866",
-   "title": "ARTEX stolen-secret abuse: SP multi-sign-in and critical resource token hunt",
-   "author": "detections.ai",
-   "ws": "Community",
-   "created": "2026-12-04",
-   "copies": 47,
-   "platforms": [
-    "azure"
-   ],
-   "desc": "Detects anomalous sign-in and resource access activities by Entra ID service principals, such as one IP signing into multiple service principals.",
-   "url": "https://detections.ai/detections/01a240cb-5dfe-772d-93e3-6ad70e4bb866"
-  },
-  {
-   "id": "4c72f628-5a8b-5c92-ac95-fc1fc831e199",
-   "title": "Entra ID Device Registration via ROADtools or GraphSpy",
-   "author": "detections.ai",
-   "ws": "Hunt Packages",
-   "created": "2026-12-03",
-   "copies": 0,
-   "platforms": [
-    "azure",
-    "saas_application"
-   ],
-   "desc": "Detects device registration or update operations in Entra ID Audit Logs where the OS version matches the default values used by offensive security tools like…",
-   "url": "https://detections.ai/detections/4c72f628-5a8b-5c92-ac95-fc1fc831e199"
-  },
-  {
-   "id": "ad2f7a88-4533-5555-9f16-a9c38dd5bce2",
-   "title": "Suspicious Rogue Device Naming Convention in Audit Logs",
-   "author": "detections.ai",
-   "ws": "Hunt Packages",
-   "created": "2026-12-03",
-   "copies": 0,
-   "platforms": [
-    "azure",
-    "saas_application"
-   ],
-   "desc": "Detects device registration and manipulation activities in Microsoft Entra ID AuditLogs where the device name matches known campaign or tool naming conventions.",
-   "url": "https://detections.ai/detections/ad2f7a88-4533-5555-9f16-a9c38dd5bce2"
-  },
-  {
-   "id": "7a9c28f7-da03-5f91-b96b-1ae20c52327e",
-   "title": "Entra ID Audit Logs Sweep for Device-Code Phishing Attacker IPs",
-   "author": "detections.ai",
-   "ws": "Hunt Packages",
-   "created": "2026-12-03",
-   "copies": 0,
-   "platforms": [
-    "azure"
-   ],
-   "desc": "Detects Microsoft Entra ID audit log events where user or application IP addresses match known indicators of compromise associated with device-code phishing…",
-   "url": "https://detections.ai/detections/7a9c28f7-da03-5f91-b96b-1ae20c52327e"
-  },
-  {
-   "id": "54efbe9b-9d3a-5f52-9c84-07840192db21",
-   "title": "M365 Rogue Entra Device and Device-Code Phishing Campaign IP Sweep",
-   "author": "detections.ai",
-   "ws": "Hunt Packages",
-   "created": "2026-12-03",
-   "copies": 0,
-   "platforms": [
-    "azure",
-    "office_365"
-   ],
-   "desc": "Detects user sign-ins from known IP addresses associated with a M365 device-code phishing and rogue Entra device campaign using Microsoft Entra ID sign-in logs.",
-   "url": "https://detections.ai/detections/54efbe9b-9d3a-5f52-9c84-07840192db21"
-  },
-  {
-   "id": "22904f54-89e2-5ae8-9a75-0bae65279657",
-   "title": "Entra ID Audit Logs IOC Sweep for Phishing Campaign Attacker IPs",
-   "author": "detections.ai",
-   "ws": "Hunt Packages",
-   "created": "2026-12-03",
-   "copies": 0,
-   "platforms": [
-    "azure",
-    "saas_application"
-   ],
-   "desc": "Detects Entra ID AuditLogs events initiated from known attacker IP addresses associated with a device code phishing or rogue device registration campaign.",
-   "url": "https://detections.ai/detections/22904f54-89e2-5ae8-9a75-0bae65279657"
   }
  ],
  "counts": {
-  "stories": 30,
-  "storyDetections": 103,
+  "stories": 31,
+  "storyDetections": 105,
   "daily": 20,
   "cves": 6,
   "iocStories": 18,
@@ -1720,33 +1758,16 @@
  },
  "popular": [
   {
-   "id": "01a22e70-63b4-770f-beb2-c45351dae3e0",
-   "title": "Suspicious IP Detected in Critical Logs Source (Malicious AI Agents - ARTEX, CyberStrikeAI)",
-   "author": null,
-   "ws": "Community",
-   "created": "2026-11-30",
-   "copies": 78,
-   "platforms": [
-    "aws",
-    "azure",
-    "gcp",
-    "saas_application",
-    "network_generic"
-   ],
-   "desc": "This rule detects network connections, authentications, and API activities originating from IP addresses matching threat intelligence indicators (IOCs)…",
-   "url": "https://detections.ai/detections/01a22e70-63b4-770f-beb2-c45351dae3e0"
-  },
-  {
    "id": "01a240cb-5dfe-772d-93e3-6ad70e4bb866",
    "title": "ARTEX stolen-secret abuse: SP multi-sign-in and critical resource token hunt",
    "author": "detections.ai",
    "ws": "Community",
    "created": "2026-12-04",
-   "copies": 49,
+   "copies": 51,
    "platforms": [
     "azure"
    ],
-   "desc": "Detects anomalous sign-in and resource access by Entra ID service principals, such as one IP signing into many service principals.",
+   "desc": "Detects anomalous sign-in and resource access by Entra ID service principals, such as one IP signing into multiple service principals.",
    "url": "https://detections.ai/detections/01a240cb-5dfe-772d-93e3-6ad70e4bb866"
   },
   {
@@ -1755,13 +1776,13 @@
    "author": "Arnold Chan",
    "ws": "Community",
    "created": "2026-12-08",
-   "copies": 44,
+   "copies": 47,
    "platforms": [
     "windows",
     "azure",
     "network_generic"
    ],
-   "desc": "Detects network connections, sign-ins, and activity associated with known ARTEX / Super Intelligence automated attack infrastructure IP addresses.",
+   "desc": "Detects network connections, sign-ins and activity associated with known ARTEX / Super Intelligence attack infrastructure IP addresses.",
    "url": "https://detections.ai/detections/01a255ce-e5c0-73e4-afd2-570869859947"
   },
   {
@@ -1770,11 +1791,11 @@
    "author": null,
    "ws": "Community",
    "created": "2026-12-10",
-   "copies": 28,
+   "copies": 29,
    "platforms": [
     "azure"
    ],
-   "desc": "Detects exploitation attempts of NemesIIS (CVE-2026-142748), an unauthenticated RCE in classic ASP.NET (System.Web) on .NET Framework under IIS.",
+   "desc": "Detects exploitation attempts of NemesIIS (CVE-2026-142748), an unauthenticated RCE in classic ASP.NET on .NET Framework under IIS.",
    "url": "https://detections.ai/detections/01a25edd-8374-72ed-bc0f-50d2d666a820"
   },
   {
@@ -1788,7 +1809,7 @@
     "azure",
     "office_365"
    ],
-   "desc": "Detects Entra ID device registrations whose name matches the ROADtools default MH- pattern together with the default ROADtools build or Dsreg user agent.",
+   "desc": "Detects Entra ID device registrations whose name matches the ROADtools default pattern and carry the default ROADtools build or Dsreg user agent.",
    "url": "https://detections.ai/detections/01a23c50-13a5-72f5-a362-0f68d7c87d0a"
   },
   {
@@ -1802,8 +1823,21 @@
     "azure",
     "office_365"
    ],
-   "desc": "Detects an Authentication Broker sign-in with AADSTS50199 quickly followed by a scripted non-interactive sign-in by the same user from another IP and country.",
+   "desc": "Detects an Authentication Broker sign-in with AADSTS50199 quickly followed by a scripted non-interactive sign-in from a different IP and country.",
    "url": "https://detections.ai/detections/01a23c4f-dc8a-7016-b1bd-e0308a59b456"
+  },
+  {
+   "id": "01a2427b-49b0-7109-b240-342ed4ff3c15",
+   "title": "Entra Device Registrations With a Known Rogue Campaign Name or Build",
+   "author": "Göksel Atakan",
+   "ws": "Community",
+   "created": "2026-12-04",
+   "copies": 19,
+   "platforms": [
+    "azure"
+   ],
+   "desc": "Entra device registrations with the MH- name pattern or the default ROADtools build seen in the rogue device campaign Huntress reported on 3 Dec 2026.",
+   "url": "https://detections.ai/detections/01a2427b-49b0-7109-b240-342ed4ff3c15"
   }
  ],
  "cves": {
@@ -1995,6 +2029,32 @@
   ],
   "CVE-2026-142748": [
    {
+    "id": "01a27802-d31f-7637-a9ed-b872661f3a86",
+    "title": "CVE-2026-142748: Vulnerable Internet-Facing Hosts",
+    "author": "Nicholas Yovanovich",
+    "ws": "Community",
+    "created": "2026-12-15",
+    "copies": 18,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Identifies devices vulnerable to CVE-2026-142748 that Microsoft Defender classifies as internet-facing.",
+    "url": "https://detections.ai/detections/01a27802-d31f-7637-a9ed-b872661f3a86"
+   },
+   {
+    "id": "01a275ee-8fdd-750c-bc23-b14dd8e6c90c",
+    "title": "IIS Worker Hosts Still Carrying the CVE-2026-142748 .NET Framework Vulnerability",
+    "author": "Göksel ATAKAN",
+    "ws": "Community",
+    "created": "2026-12-14",
+    "copies": 11,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Lists devices that ran the IIS worker process (w3wp.exe) in the last 30 days and still have CVE-2026-142748 in Defender Vulnerability Management.",
+    "url": "https://detections.ai/detections/01a275ee-8fdd-750c-bc23-b14dd8e6c90c"
+   },
+   {
     "id": "01a27366-6f76-7759-82ed-d291304cf168",
     "title": "NemesIIS (CVE-2026-142748) – Burst of App_Web_*.vb Files in Temporary ASP.NET Files",
     "author": null,
@@ -2004,45 +2064,6 @@
     "platforms": [],
     "desc": "Detects NemesIIS (CVE-2026-142748) exploit attempts by finding bursts of ASP.NET-generated VB.NET source files (App_Web_*.vb) in Temporary ASP.NET Files.",
     "url": "https://detections.ai/detections/01a27366-6f76-7759-82ed-d291304cf168"
-   },
-   {
-    "id": "01a2706a-6714-730e-afc1-2a3b0bbb1a32",
-    "title": "NemesIIS (CVE-2026-142748) – Attacker IP Sweep Across Defender XDR",
-    "author": null,
-    "ws": "Community",
-    "created": "2026-12-13",
-    "copies": 33,
-    "platforms": [
-     "windows"
-    ],
-    "desc": "Hunts in Defender XDR for 45 IP addresses observed exploiting CVE-2026-142748 (NemesIIS), the critical ASP.NET RCE patched on 8 December 2026.",
-    "url": "https://detections.ai/detections/01a2706a-6714-730e-afc1-2a3b0bbb1a32"
-   },
-   {
-    "id": "01a2705f-030d-72e8-856b-25c92db4575d",
-    "title": "NemesIIS – Post-Exploitation IOC Sweep",
-    "author": null,
-    "ws": "Community",
-    "created": "2026-12-13",
-    "copies": 24,
-    "platforms": [
-     "windows"
-    ],
-    "desc": "Hunts for post-exploitation artifacts of the NemesIIS campaign, which exploits .NET CVE-2026-142748 on internet-facing IIS and Exchange servers.",
-    "url": "https://detections.ai/detections/01a2705f-030d-72e8-856b-25c92db4575d"
-   },
-   {
-    "id": "01a26c4f-7b78-7792-b3e8-b21d543f502a",
-    "title": "CVE-2026-142748- NemesIIS- Suspicious process execution initiated by IIS Worker Process",
-    "author": null,
-    "ws": "Community",
-    "created": "2026-12-12",
-    "copies": 47,
-    "platforms": [
-     "windows"
-    ],
-    "desc": "This rule detects suspicious process execution originating from the Internet Information Services (IIS) worker process (w3wp.exe).",
-    "url": "https://detections.ai/detections/01a26c4f-7b78-7792-b3e8-b21d543f502a"
    },
    {
     "id": "01a27363-d4d8-75cf-afda-edfde4d26f69",
@@ -2056,9 +2077,46 @@
     ],
     "desc": "Detects antivirus detections related to CVE-2026-142748 [ NemesIIS ]",
     "url": "https://detections.ai/detections/01a27363-d4d8-75cf-afda-edfde4d26f69"
+   },
+   {
+    "id": "01a2706a-6714-730e-afc1-2a3b0bbb1a32",
+    "title": "NemesIIS (CVE-2026-142748) – Attacker IP Sweep Across Defender XDR",
+    "author": null,
+    "ws": "Community",
+    "created": "2026-12-13",
+    "copies": 33,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Hunts in Defender XDR for 45 IP addresses observed exploiting CVE-2026-142748 (NemesIIS), the critical ASP.NET RCE patched on 8 December 2026.",
+    "url": "https://detections.ai/detections/01a2706a-6714-730e-afc1-2a3b0bbb1a32"
    }
   ],
   "CVE-2026-105519": [
+   {
+    "id": "623042c7-aef0-5bb0-9b87-e28b74c10234",
+    "title": "CVE-2026-105519 IIS Path Equivalence Access Bypass",
+    "author": "detections.ai",
+    "ws": "Hunt Packages",
+    "created": "2026-12-14",
+    "copies": 1,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Detects potential exploitation of CVE-2026-105519 involving IIS path equivalence access bypass.",
+    "url": "https://detections.ai/detections/623042c7-aef0-5bb0-9b87-e28b74c10234"
+   },
+   {
+    "id": "01a269e7-52f4-7154-8f2c-5943a77a0035",
+    "title": "Hunt - Devices Still Exposed to NemesIIS, iis2bleed or CVE-2026-105519",
+    "author": "Nagesh Venkataraman",
+    "ws": "Community",
+    "created": "2026-12-12",
+    "copies": 18,
+    "platforms": [],
+    "desc": "Defender Vulnerability Management view of devices still missing the December 2026 fixes for CVE-2026-142748, CVE-2026-145705 and CVE-2026-105519.",
+    "url": "https://detections.ai/detections/01a269e7-52f4-7154-8f2c-5943a77a0035"
+   },
    {
     "id": "01a269e6-76f4-776e-950e-274418ce69bb",
     "title": "IIS Path-Equivalence Access-Rule Bypass (CVE-2026-105519 Behaviour)",
@@ -2082,17 +2140,6 @@
     ],
     "desc": "Detects HTTP requests to IIS that match path-equivalence exploitation patterns with cookieless session tokens followed by parent directory traversal.",
     "url": "https://detections.ai/detections/eb8c6c92-6422-565b-b63d-c581ebcb8349"
-   },
-   {
-    "id": "01a269e7-52f4-7154-8f2c-5943a77a0035",
-    "title": "Hunt - Devices Still Exposed to NemesIIS, iis2bleed or CVE-2026-105519",
-    "author": "Nagesh Venkataraman",
-    "ws": "Community",
-    "created": "2026-12-12",
-    "copies": 18,
-    "platforms": [],
-    "desc": "Defender Vulnerability Management view of devices still missing the December 2026 fixes for CVE-2026-142748, CVE-2026-145705 and CVE-2026-105519.",
-    "url": "https://detections.ai/detections/01a269e7-52f4-7154-8f2c-5943a77a0035"
    },
    {
     "id": "01a2621d-94d0-7437-b3c7-683254f75040",
@@ -2280,6 +2327,38 @@
  },
  "leads": [
   {
+   "title": "Hostile Harbor Phishing Kit Automated Account Takeover",
+   "created": "2026-12-14",
+   "summary": "An AitM phishing kit that registers its own MFA authenticators, hides activity behind local residential proxies and inbox rules, and abuses lure apps registered in Microsoft Entra for OAuth redirects.",
+   "keywords": [
+    "Hostile Harbor",
+    "AitM",
+    "lure app"
+   ],
+   "verdict": {
+    "on": "2026-12-15",
+    "kind": "open",
+    "text": "no public source found yet"
+   }
+  },
+  {
+   "title": "Help Desk Vishing and Fake Passkey Enrollment",
+   "created": "2026-12-14",
+   "summary": "Callers posing as the help desk use the SMS-to-passkey transition as a pretext, steal session tokens, register their own MFA and take SharePoint, OneDrive and Exchange data for extortion.",
+   "keywords": [
+    "BlackFile",
+    "passkey",
+    "vishing"
+   ],
+   "related": "auto-passkey-themed-social-engineering-leads-2026-09-09",
+   "verdict": {
+    "on": "2026-12-15",
+    "kind": "covered",
+    "story": "auto-passkey-themed-social-engineering-leads-2026-09-09",
+    "text": "Passkey-themed social engineering leads to identity and cloud compromise"
+   }
+  },
+  {
    "title": "ACR Stealer Multi-Stage ClickFix Campaigns Targeting Enterprises",
    "created": "2026-12-12",
    "summary": "ClickFix lures and steganographic payloads deliver ACR Stealer (formerly Amatera) and the GhostPipe AiTM tool, stealing browser credentials, session tokens and Microsoft 365 documents.",
@@ -2313,22 +2392,6 @@
    "url": "https://detections.ai/intel-exchange/01a25efd-fc64-724e-878d-2a4b181a662b"
   },
   {
-   "title": "Kali365 Rebrand to Token Panel - Nova Edition",
-   "created": "2026-11-30",
-   "summary": "The Kali365 phishing-as-a-service kit is said to continue as \"Token Panel - Nova Edition\", still abusing the Microsoft device code flow to take over accounts despite MFA.",
-   "keywords": [
-    "Kali365",
-    "Token Panel",
-    "device code"
-   ],
-   "verdict": {
-    "on": "2026-12-03",
-    "kind": "noted",
-    "text": "FBI IC3 (PSA, May 2026) and Huntress document Kali365 as device-code PhaaS against Microsoft 365; the Nova Edition rebrand itself has no public source yet."
-   },
-   "url": "https://detections.ai/intel-exchange/01a22d66-3680-749d-9a1e-a5fdfc5fac14"
-  },
-  {
    "title": "Attacking Entra ID Access Packages for Escalation",
    "created": "2026-12-02",
    "summary": "Holders of limited roles such as Access Package Manager or Lifecycle Workflow Administrator can misuse access packages, eligibility rules and lifecycle workflows to grant themselves privileged Entra access.",
@@ -2343,30 +2406,13 @@
     "text": "Datadog Security Labs, Nov 2026: everyday access package configurations in Entra entitlement management can let an attacker elevate privileges."
    },
    "url": "https://detections.ai/intel-exchange/01a234a7-cfe5-7139-ac18-b407a8330241"
-  },
-  {
-   "title": "M365 Session-Theft Intrusion and Automated Email Hiding",
-   "created": "2026-11-24",
-   "summary": "Stolen Microsoft 365 sessions replayed within seconds: inbox rules with short names hide alerts, then bulk SharePoint sharing and outbound phishing.",
-   "keywords": [
-    "session theft",
-    "inbox rules",
-    "ARTEX"
-   ],
-   "related": "artex-agentic-secret-abuse-2026-11",
-   "verdict": {
-    "on": "2026-12-01",
-    "kind": "noted",
-    "text": "Reco, 18 Nov 2026: eight Microsoft 365 accounts taken over with stolen sessions; an inbox rule with a 1-3 character name and no conditions appeared 48 s after sign-in."
-   },
-   "url": "https://detections.ai/intel-exchange/01a20f94-b71e-755d-ba3d-11249830fb17"
   }
  ],
  "coverage": {
-  "stories": 25,
-  "withQueries": 23,
-  "cves": 130,
-  "cvesWithQueries": 4
+  "stories": 26,
+  "withQueries": 24,
+  "cves": 83,
+  "cvesWithQueries": 6
  },
  "intel": {
   "storm-0940-artex-connectwise-2026-10": [
