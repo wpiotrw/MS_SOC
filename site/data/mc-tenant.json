@@ -1,7 +1,7 @@
 {
- "read": "2026-12-14",
+ "read": "2026-12-15",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 677,
+ "count": 685,
  "note": null,
  "messages": [
   {
@@ -2396,22 +2396,22 @@
    "major": false,
    "actionBy": null,
    "start": "2026-03-31",
-   "end": "2026-12-31",
-   "modified": "2026-10-20",
+   "end": "2027-03-15",
+   "modified": "2026-12-14",
    "tags": [
     "Admin impact",
     "New feature",
     "Updated message",
     "User impact"
    ],
-   "summary": "Updated October 20, 2026: We have updated the timeline. Thank you for your patience. [Introduction] Intelligent summaries in Copilot Dashboard help you quickly understand what’s driving Copilot adoption in your organization. These AI‑generated insights highlight key usage trends, areas of success, and opportunities where focused attention can accelerate value. Suggested prompts guide deeper explor…",
-   "when": "General Availability (Worldwide): Rollout will begin in November 2026 (previously mid-August) and is expected to complete by end of November 2026 (previously late September).",
+   "summary": "Updated December 14, 2026: We have updated the timeline. Thank you for your patience. [Introduction] Intelligent summaries in Copilot Dashboard help you quickly understand what’s driving Copilot adoption in your organization. These AI‑generated insights highlight key usage trends, areas of success, and opportunities where focused attention can accelerate value. Suggested prompts guide deeper explo…",
+   "when": "General Availability (Worldwide): Rollout will begin in November 2026 (previously mid-August) and is expected to complete by mid-February 2027 (previously end of November 2026).",
    "prepare": "No action is required before rollout. If helpful for your organization, you may: Notify helpdesk or training teams about the new summaries. Update internal documentation that references the Copilot Dashboard. Review updated online documentation, which will be refreshed as rollout begins in late April. If you choose not to use this feature, you can roll back by disabling intelligent summaries using available admin controls.",
    "dates": [
-    "Updated October 20, 2026: We have updated the timeline.",
-    "General Availability (Worldwide): Rollout will begin in November 2026 (previously mid-August) and is expected to complete by end of November 2026 (previously late September)."
+    "Updated December 14, 2026: We have updated the timeline.",
+    "General Availability (Worldwide): Rollout will begin in November 2026 (previously mid-August) and is expected to complete by mid-February 2027 (previously end of November 2026)."
    ],
-   "bodyHash": "f1426b0ed02948d1",
+   "bodyHash": "a66f4fb433a44a35",
    "rm": [
     "557681"
    ]
@@ -4182,21 +4182,21 @@
    "major": false,
    "actionBy": null,
    "start": "2026-06-08",
-   "end": "2027-02-01",
-   "modified": "2026-09-18",
+   "end": "2027-06-07",
+   "modified": "2026-12-14",
    "tags": [
     "Admin impact",
     "Feature update",
     "Updated message"
    ],
-   "summary": "Updated September 18, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] Microsoft Purview Endpoint Data Loss Prevention (DLP) is improving how file extension conditions are configured to help ensure policies are accurate, reliable, and efficient. By limiting file extension selection to supported, scannable file types, this update reduces misconfiguration risk and imp…",
+   "summary": "Updated December 14, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] Microsoft Purview Endpoint Data Loss Prevention (DLP) is improving how file extension conditions are configured to help ensure policies are accurate, reliable, and efficient. By limiting file extension selection to supported, scannable file types, this update reduces misconfiguration risk and impr…",
    "when": null,
    "prepare": null,
    "dates": [
-    "Updated September 18, 2026: We have updated the timeline.",
-    "General Availability (Worldwide): We will begin rolling out in mid-December 2026 (previously mid-September) and expect to complete by end of December 2026 (previously end of September)."
+    "Updated December 14, 2026: We have updated the timeline.",
+    "General Availability (Worldwide): We will begin rolling out in April 2027 (previously mid-December 2026) and expect to complete by end of April 2027 (previously end of December 2026) ."
    ],
-   "bodyHash": "401034c778b309b4",
+   "bodyHash": "039529fcfcadd67e",
    "rm": [
     "562993"
    ]
@@ -4330,21 +4330,21 @@
    "major": false,
    "actionBy": null,
    "start": "2026-06-11",
-   "end": "2027-02-01",
-   "modified": "2026-09-14",
+   "end": "2027-06-07",
+   "modified": "2026-12-14",
    "tags": [
     "Admin impact",
     "New feature",
     "Updated message"
    ],
-   "summary": "Updated September 14, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] Admins can now scope which users and groups have their activities audited when Just-in-time protection is enabled in Microsoft Purview Endpoint Data Loss Prevention. Previously, when Just-in-time protection was turned on, user activities were logged automatically for users who were not targeted b…",
+   "summary": "Updated December 14, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] Admins can now scope which users and groups have their activities audited when Just-in-time protection is enabled in Microsoft Purview Endpoint Data Loss Prevention. Previously, when Just-in-time protection was turned on, user activities were logged automatically for users who were not targeted by…",
    "when": null,
    "prepare": null,
    "dates": [
-    "Updated September 14, 2026: We have updated the timeline.",
-    "Global: We will begin rolling out in mid-December 2026 (previously mid-September) and expect to complete by end of December 2026 (previously end of September)."
+    "Updated December 14, 2026: We have updated the timeline.",
+    "Global: We will begin rolling out in late April 2027 (previously mid-December 2026) and expect to complete by end of April 2027 (previously end of December 2026)."
    ],
-   "bodyHash": "1670e076b6110290",
+   "bodyHash": "c8fd71ff9b1e49a9",
    "rm": [
     "562991"
    ]
@@ -6058,35 +6058,6 @@
     "July 31, 2026, 6:42 PM PST: We are working to restore search functionality in the Microsoft Update Catalog following an issue affecting Catalog search operations."
    ],
    "bodyHash": "8eef8d4979e33589",
-   "rm": []
-  },
-  {
-   "id": "MC1446794",
-   "title": "Microsoft Teams: Report security concerns in Teams meetings",
-   "services": [
-    "Microsoft Defender XDR",
-    "Microsoft Teams"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-08-03",
-   "end": "2026-12-15",
-   "modified": "2026-08-05",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "User impact"
-   ],
-   "summary": "[What and why] Microsoft Teams is introducing a new Report a meeting capability that allows meeting participants to report suspicious, malicious, or potentially fraudulent activity directly from Teams meetings. This feature helps organizations identify and investigate threats such as phishing, impersonation, scams, and other suspicious behavior. Reported meeting information can help security teams…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Targeted Release: Beginning in early August 2026.",
-    "General Availability (Worldwide): Beginning in early October 2026."
-   ],
-   "bodyHash": "b6864dcb3a3fa9c0",
    "rm": []
   },
   {
@@ -8970,8 +8941,8 @@
    "major": false,
    "actionBy": null,
    "start": "2026-09-16",
-   "end": "2026-12-28",
-   "modified": "2026-10-19",
+   "end": "2027-03-01",
+   "modified": "2026-12-14",
    "tags": [
     "Feature update",
     "New feature",
@@ -8979,15 +8950,15 @@
     "Updated message",
     "User impact"
    ],
-   "summary": "Updated October 19, 2026: We have updated the timeline. Thank you for your patience. [What and why] We are introducing a more consistent way for users to access and manage important resources in Microsoft Teams chats and channels. Users will be able to pin frequently used resources directly below the chat or channel header, pin multiple messages alongside other resources, and organize them into fo…",
+   "summary": "Updated December 14, 2026: We have updated the timeline. Thank you for your patience. [What and why] We are introducing a more consistent way for users to access and manage important resources in Microsoft Teams chats and channels. Users will be able to pin frequently used resources directly below the chat or channel header, pin multiple messages alongside other resources, and organize them into f…",
    "when": null,
    "prepare": null,
    "dates": [
-    "Updated October 19, 2026: We have updated the timeline.",
-    "Targeted Release (Worldwide): Rollout begins in late September 2026 and is expected to complete by early October 2026.",
-    "General Availability (Worldwide, GCC, GCC High, and DoD): Rollout begins in early November 2026 (previously early October) and is expected to complete by mid-November 2026 (previously mid-October)."
+    "Updated December 14, 2026: We have updated the timeline.",
+    "Public Preview (Worldwide): Rollout begins in late September 2026 and is expected to complete by early October 2026.",
+    "General Availability (Worldwide, GCC, GCC High, and DoD): Rollout begins in January 2027 (previously early November 2026) and is expected to complete by end of January 2027 (previously mid-November 2026)."
    ],
-   "bodyHash": "733cb04717d0acf8",
+   "bodyHash": "264feccf609a70db",
    "rm": [
     "570646"
    ]
@@ -11377,36 +11348,6 @@
    ]
   },
   {
-   "id": "MC1506735",
-   "title": "Microsoft Planner: AI-generated status reports in Planner Agent",
-   "services": [
-    "Planner"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-10-13",
-   "end": "2026-12-15",
-   "modified": "2026-10-13",
-   "tags": [
-    "Admin impact",
-    "Feature update",
-    "New feature",
-    "User impact"
-   ],
-   "summary": "[What and why] We are introducing AI-generated status reports in Planner Agent. This feature uses Planner plan data to generate a status report that summarizes overall status, progress, risks, and next steps. Users can customize reports by specifying items such as audience, tone, length, reporting period, and report sections before reviewing and refining the generated content. [Rollout schedule] P…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "General Availability (Worldwide): Rollout begins in late October 2026 and is expected to complete by mid-November 2026."
-   ],
-   "bodyHash": "7d200eba943a059e",
-   "rm": [
-    "567886"
-   ]
-  },
-  {
    "id": "MC1507520",
    "title": "(Updated) The October 2026 Scan Cab is available",
    "services": [
@@ -12111,33 +12052,6 @@
    "rm": []
   },
   {
-   "id": "MC1515931",
-   "title": "Microsoft Teams: Simplified app enablement experience in Teams admin center",
-   "services": [
-    "Microsoft Teams"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-10-19",
-   "end": "2026-12-15",
-   "modified": "2026-10-19",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "User impact"
-   ],
-   "summary": "[What and why] Microsoft is introducing a simplified app enablement experience in Teams admin center . The new guided flow brings together key app management actions, including setting who can access an app, choosing who should have the app installed, reviewing and accepting required permissions, and allowing or blocking the app. The flow adapts to the app’s current state and highlights steps that…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "General Availability (Worldwide): Beginning in mid-October 2026 and is expected to complete by mid-November 2026."
-   ],
-   "bodyHash": "7660431d027b80a2",
-   "rm": []
-  },
-  {
    "id": "MC1515932",
    "title": "External Recipients Banner on Outlook Mobile",
    "services": [
@@ -12196,31 +12110,6 @@
    "rm": [
     "565222"
    ]
-  },
-  {
-   "id": "MC1515939",
-   "title": "Sending from Aliases",
-   "services": [
-    "Exchange Online"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-10-19",
-   "end": "2026-12-15",
-   "modified": "2026-10-19",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "User impact"
-   ],
-   "summary": "[What and Why:] We're pleased to announce that Sending from Aliases is now generally available for Exchange Online. We are continuing to investigate additional capabilities, including per-alias display names, further filtering and default controls, and calendar support post GA. For more details on the feature, review the blog post below. [Rollout Schedule:] Available now. [Impact on Your Organizat…",
-   "when": null,
-   "prepare": null,
-   "dates": [],
-   "bodyHash": "32939d6826afd5bd",
-   "rm": []
   },
   {
    "id": "MC1515940",
@@ -13984,6 +13873,35 @@
    "rm": [
     "576193"
    ]
+  },
+  {
+   "id": "MC1532248",
+   "title": "(Updated) Activity in other accounts and orgs panel improvements",
+   "services": [
+    "Microsoft Teams"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-10-30",
+   "end": "2027-04-05",
+   "modified": "2026-12-14",
+   "tags": [
+    "New feature",
+    "Updated message",
+    "User impact"
+   ],
+   "summary": "Updated December 14, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] Stay up-to-date with what's happening in your other accounts and organizations with the 'Activity in Other Accounts and Orgs' panel. Preview and open chats, channels, and other activity in other accounts and orgs from your main Teams window - no tenant switching required. [Rollout Schedule:] Publi…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "Updated December 14, 2026: We have updated the timeline.",
+    "Public Preview (Worldwide): We will begin rolling out in mid-November 2026 and expect to complete by late November 2026.",
+    "General Availability (Worldwide, GCC, GCC High, DoD): We will begin rolling out in early February 2027 (previously late January) and expect to complete by late February 2027 (previously early February)."
+   ],
+   "bodyHash": "5784cb9d5489cfc5",
+   "rm": []
   },
   {
    "id": "MC1532253",
@@ -19002,6 +18920,299 @@
    ]
   },
   {
+   "id": "MC1592076",
+   "title": "Power Apps - Information about a price increase for Power Apps Premium plans effective January 1, 2027",
+   "services": [
+    "Power Apps"
+   ],
+   "category": "planForChange",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-14",
+   "end": "2027-02-28",
+   "modified": "2026-12-14",
+   "tags": [
+    "Admin impact"
+   ],
+   "summary": "Reminder : as previously announced in MC1470566, on September 4, 2026, the prices for two Power Apps Premium plans increase on January 1, 2027. Each plan increases by $2 USD per user, per month, with comparable pricing in local currencies. No capabilities or entitlements are being removed from Power Apps Premium as part of this change. How does this affect me? We have identified that your organiza…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "Reminder : as previously announced in MC1470566, on September 4, 2026, the prices for two Power Apps Premium plans increase on January 1, 2027.",
+    "Effective January 1, 2027, Power Apps Premium list prices will be updated as follows.",
+    "table, td, tr, th {border: 1px solid #243a5e; border-collapse: collapse;} th {text-align: center; background-color: #243a5e; color: #fff;} SKU List price (USD) before January 1, 2027 List price (USD) as of January 1, 2027.",
+    "The updated prices will apply to new purchases, renewals, and co-terminations with subscription terms beginning on or after January 1, 2027.",
+    "Assess the budget impact for purchases or subscription terms beginning on or after January 1, 2027."
+   ],
+   "bodyHash": "d1e732c4fcb670c1",
+   "rm": []
+  },
+  {
+   "id": "MC1592117",
+   "title": "Windows Office Hours: December 17, 2026",
+   "services": [
+    "Windows"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-14",
+   "end": "2027-12-14",
+   "modified": "2026-12-14",
+   "tags": [
+    "Admin impact"
+   ],
+   "summary": "If you are an IT admin with questions about managing and updating Windows, we want to help. Every third Thursday of the month, we host a live chat-based event on the Tech Community called Windows Office Hours. Members of the Windows, Microsoft Intune, Windows Autopilot, Windows Autopatch, and Windows 365 engineering teams will be standing by to answer your questions. Want to attend the December 17…",
+   "when": null,
+   "prepare": null,
+   "dates": [],
+   "bodyHash": "27aceaf41edd35f4",
+   "rm": []
+  },
+  {
+   "id": "MC1592118",
+   "title": "Enhanced data sanitization in Windows",
+   "services": [
+    "Windows"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-14",
+   "end": "2027-12-14",
+   "modified": "2026-12-14",
+   "tags": [
+    "Admin impact"
+   ],
+   "summary": "What and why: A new IT capability is now available on Windows 11 as part of Cloud rebuild: enhanced data sanitization. With this capability, you can securely remove existing data before retiring, reassigning, or reusing Windows devices. Enhanced data sanitization is a stronger option than standard file removal designed to protect personal and organizational information. Rollout schedule: Enhanced …",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "Rollout schedule: Enhanced data sanitization is available on Windows 11 and Windows Server 2025 starting with the November 2026 Windows updates."
+   ],
+   "bodyHash": "27f120a30ef7a25f",
+   "rm": []
+  },
+  {
+   "id": "MC1592379",
+   "title": "Out-of-band hotpatch update released to address potential issue during Windows startup",
+   "services": [
+    "Windows"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-14",
+   "end": "2027-12-14",
+   "modified": "2026-12-14",
+   "tags": [
+    "Admin impact"
+   ],
+   "summary": "Microsoft has released a Windows out-of-band (OOB) non-security cumulative hotpatch update for enterprise devices enrolled in hotpatching to address an issue identified internally. After installing the December 2026 Windows hotpatch update, a limited number of enterprise devices failed to start and displayed error 0xC0000428. This issue occurs when a device restarts and Windows can't verify the si…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "After installing the December 2026 Windows hotpatch update, a limited number of enterprise devices failed to start and displayed error 0xC0000428."
+   ],
+   "bodyHash": "536a793d23442bdc",
+   "rm": []
+  },
+  {
+   "id": "MC1592943",
+   "title": "An updated version of the December 2026 Scan Cab is available",
+   "services": [
+    "Windows"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-15",
+   "end": "2027-12-15",
+   "modified": "2026-12-15",
+   "tags": [
+    "Admin impact"
+   ],
+   "summary": "IMPORTANT: This notice applies only to environments where: At least one of the following is installed or deployed: Visual Studio 2026, Visual Studio 2022, Visual Studio 2019, and Visual Studio 2017. Scan Cab is used to assess update compliance. The December 2026 Scan Cab was deployed before 7:30 PM PST on December 14, 2026. What and why: An updated version of the December 2026 Scan Cab was made av…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "The December 2026 Scan Cab was deployed before 7:30 PM PST on December 14, 2026.",
+    "What and why: An updated version of the December 2026 Scan Cab was made available at 7:30 PM PST on December 14, 2026.",
+    "Rollout schedule: The updated December 2026 Scan Cab was made available at 7:30 PM PST on December 14, 2026.",
+    "Who is affected: IT administrators who downloaded the Scan Cab before 7:30 PM PST on December 14, 2026, should reacquire and redeploy it if they use Scan Cab to assess updates for environments with: Visual Studio 2026, Visual Studio 2022, Visual Studio 2019, o"
+   ],
+   "bodyHash": "9b8e7c786be98dc3",
+   "rm": []
+  },
+  {
+   "id": "MC1592986",
+   "title": "Updates available for Microsoft 365 Apps for Current Channel",
+   "services": [
+    "Microsoft 365 apps"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-15",
+   "end": "2026-12-29",
+   "modified": "2026-12-15",
+   "tags": [
+    "Feature update"
+   ],
+   "summary": "We've released updates to the following update channel for Microsoft 365 Apps: Current Channel [When this will happen:] We'll be gradually rolling out this update of Microsoft 365 Apps to users on that update channel starting December 14th, 2026 (PST). [How this will affect your organization:] If your Microsoft 365 Apps clients are configured to automatically update from the Office Content Deliver…",
+   "when": "We'll be gradually rolling out this update of Microsoft 365 Apps to users on that update channel starting December 14th, 2026 (PST).",
+   "prepare": "To get more details about this update view the following release notes: Current Channel.",
+   "dates": [],
+   "bodyHash": "0e86cc77f2e23dd5",
+   "rm": []
+  },
+  {
+   "id": "MC1593027",
+   "title": "Microsoft Teams: Explicit consent for Copilot for PSTN participants in meetings and 1:1 calls",
+   "services": [
+    "Microsoft Teams"
+   ],
+   "category": "planForChange",
+   "severity": "normal",
+   "major": true,
+   "actionBy": null,
+   "start": "2026-12-15",
+   "end": "2027-03-19",
+   "modified": "2026-12-15",
+   "tags": [
+    "Admin impact",
+    "Feature update",
+    "User impact"
+   ],
+   "summary": "[What and why] We are extending Explicit Consent for Copilot to PSTN participants in Microsoft Teams meetings and 1:1 calls. Explicit Consent for recording and transcription is already available for PSTN participants in Teams meetings. With this update, consent will also cover Copilot, including scenarios where Copilot is used without recording or transcription. A single consent decision covers re…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "General Availability (Worldwide): Rollout will begin in mid-January 2027 and is expected to complete by late January 2027.",
+    "General Availability (GCC, GCC High, DoD): Rollout will begin in mid-January 2027 and is expected to complete by mid-February 2027."
+   ],
+   "bodyHash": "448d25df59227233",
+   "rm": [
+    "582700"
+   ]
+  },
+  {
+   "id": "MC1593030",
+   "title": "Microsoft Purview | Security Copilot contextual summarization turned off in Communication Compliance",
+   "services": [
+    "Microsoft Purview"
+   ],
+   "category": "preventOrFixIssue",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-15",
+   "end": "2027-01-15",
+   "modified": "2026-12-15",
+   "tags": [
+    "User impact"
+   ],
+   "summary": "[What and Why] Security Copilot contextual summarization in Microsoft Purview Communication Compliance is being turned off while Microsoft addresses content provenance requirements for AI-generated summaries. All other Communication Compliance capabilities remain available. We will provide a Message Center update when this capability is restored. [Rollout Schedule] Rollout began in late November 2…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "Rollout began in late November 2026 and completed in early December 2026."
+   ],
+   "bodyHash": "74e1488b73046ddc",
+   "rm": []
+  },
+  {
+   "id": "MC1593033",
+   "title": "Microsoft Excel: Review and undo Copilot edits with the new Review edits feature",
+   "services": [
+    "Microsoft 365 apps"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-15",
+   "end": "2027-03-05",
+   "modified": "2026-12-15",
+   "tags": [
+    "New feature",
+    "User impact"
+   ],
+   "summary": "[What and why] We are introducing Review edits in Microsoft Copilot in Excel to give users greater visibility and control over changes Copilot makes to their workbooks. Users can review changes, navigate to affected areas, and undo individual edits or all changes from a Copilot response. [Rollout schedule] General Availability (Worldwide): Rollout will begin in mid-December 2026 and complete by la…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "General Availability (Worldwide): Rollout will begin in mid-December 2026 and complete by late January 2027."
+   ],
+   "bodyHash": "c5a51b93e341fd02",
+   "rm": []
+  },
+  {
+   "id": "MC1593034",
+   "title": "Microsoft Teams: Set and manage meeting timers in Teams Rooms on Windows",
+   "services": [
+    "Microsoft Teams"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-15",
+   "end": "2027-03-05",
+   "modified": "2026-12-15",
+   "tags": [
+    "Admin impact",
+    "New feature",
+    "User impact"
+   ],
+   "summary": "[What and why] We are introducing a shared countdown timer in Microsoft Teams Rooms on Windows to help participants keep meetings on track. Users can start, pause, resume, or cancel a timer from the room's touch console. The countdown appears on the front-of-room display and in participants' meeting views. If meeting organizers use Copilot to create an agenda, that agenda will also be visible in t…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "General Availability (Worldwide): Rollout will begin in mid-January 2027 and is expected to complete by early February 2027."
+   ],
+   "bodyHash": "f2cf55364ca3f54a",
+   "rm": [
+    "581893"
+   ]
+  },
+  {
+   "id": "MC1593036",
+   "title": "Microsoft Teams: Pages (Loop) shared in chats and channels will open in Teams by default",
+   "services": [
+    "Microsoft Teams"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-15",
+   "end": "2027-03-19",
+   "modified": "2026-12-15",
+   "tags": [
+    "New feature",
+    "User impact"
+   ],
+   "summary": "[What and why] We are improving how users open and collaborate on Pages shared in Microsoft Teams chats and channels. When users open Pages shared in Teams chats and channels, the Pages will open in Teams by default. Users can edit and discuss content with teammates in the main Teams window or a separate window. [Rollout schedule] Public Preview: Rollout will begin in mid-January 2027 and is expec…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "Public Preview: Rollout will begin in mid-January 2027 and is expected to complete by mid-January 2027.",
+    "General Availability (Worldwide, GCC, GCC High): Rollout will begin in late January 2027 and is expected to complete by early February 2027.",
+    "General Availability (DoD): Rollout will begin in late January 2027 and is expected to complete by mid-February 2027."
+   ],
+   "bodyHash": "2731cd9871cf2c67",
+   "rm": [
+    "580886"
+   ]
+  },
+  {
    "id": "MC676299",
    "title": "(Updated) Retirement of Exchange Web Services in Exchange Online",
    "services": [
@@ -19282,166 +19493,6 @@
   }
  ],
  "changes": [
-  {
-   "date": "2026-11-14",
-   "id": "MC1450128",
-   "type": "changed",
-   "title": "(Updated) Microsoft Purview: Adaptive scopes add lifecycle status evaluation controls for recipients and site owners",
-   "fields": {
-    "title": [
-     "Microsoft Purview: Adaptive scopes add lifecycle status evaluation controls for recipients and site owners",
-     "(Updated) Microsoft Purview: Adaptive scopes add lifecycle status evaluation controls for recipients and site owners"
-    ],
-    "end": [
-     "2026-12-13",
-     "2027-05-31"
-    ],
-    "tags": [
-     [
-      "Admin impact",
-      "New feature",
-      "User impact"
-     ],
-     [
-      "Admin impact",
-      "New feature",
-      "Updated message",
-      "User impact"
-     ]
-    ],
-    "bodyHash": [
-     "589f2f9a36c5f319",
-     "3d47f0397ca3e500"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-14",
-   "id": "MC1461529",
-   "type": "changed",
-   "title": "Release Planner Retirement: D365, Power Platform, and Dataverse Move to AI at Work",
-   "fields": {
-    "tags": [
-     [
-      "Admin impact"
-     ],
-     [
-      "Admin impact",
-      "Updated message"
-     ]
-    ],
-    "bodyHash": [
-     "703826bd0b46e0e4",
-     "ca783e88944f2fa3"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-14",
-   "id": "MC1506734",
-   "type": "changed",
-   "title": "(Updated) Microsoft Teams: Video sharing from OneDrive in Teams events",
-   "fields": {
-    "bodyHash": [
-     "70ed56a6289c240e",
-     "e9a3d7dddd83f151"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-14",
-   "id": "MC1508238",
-   "type": "changed",
-   "title": "(Updated) Microsoft Purview | Information Protection: Sensitivity labels for Microsoft Entra security groups",
-   "fields": {
-    "title": [
-     "Microsoft Purview | Information Protection: Sensitivity labels for Microsoft Entra security groups",
-     "(Updated) Microsoft Purview | Information Protection: Sensitivity labels for Microsoft Entra security groups"
-    ],
-    "end": [
-     "2026-12-30",
-     "2027-02-26"
-    ],
-    "tags": [
-     [
-      "Admin impact",
-      "New feature",
-      "User impact"
-     ],
-     [
-      "Admin impact",
-      "New feature",
-      "Updated message",
-      "User impact"
-     ]
-    ],
-    "bodyHash": [
-     "944c78c06b3661cf",
-     "fe1bdacf5a58e697"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-14",
-   "id": "MC1552365",
-   "type": "changed",
-   "title": "Dynamics 365 Field Service - Preserve actual booking End Time when completion is recorded later",
-   "fields": {
-    "title": [
-     "Dynamics 365 Field Service: Preserve actual booking End Time when completion is recorded later",
-     "Dynamics 365 Field Service - Preserve actual booking End Time when completion is recorded later"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-14",
-   "id": "MC1552387",
-   "type": "new",
-   "title": "Retired: Microsoft Defender for Identity classic alerts (Remote code execution attempt and pass-the-hash)",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-14",
-   "id": "MC1552390",
-   "type": "new",
-   "title": "Microsoft Teams: Manage call groups on Mobile",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-14",
-   "id": "MC1552391",
-   "type": "new",
-   "title": "Microsoft Teams: Copilot in the Queues app on Mobile",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-14",
-   "id": "MC1552392",
-   "type": "new",
-   "title": "Microsoft Teams: Automatic recording indicator for call queue calls on Mobile",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-14",
-   "id": "MC1552394",
-   "type": "new",
-   "title": "Microsoft Viva Engage: Retirement of Teams town hall event creation",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-14",
-   "id": "MC1552397",
-   "type": "new",
-   "title": "Microsoft SharePoint: Resources web part and Announcements capabilities expand to all sites",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-14",
-   "id": "MC1478965",
-   "type": "removed",
-   "title": "(Updated) Microsoft Purview: Data Lifecycle Management – Retention for Copilot Memory",
-   "fields": {}
-  },
   {
    "date": "2026-11-15",
    "id": "MC1117115",
@@ -23881,6 +23932,182 @@
    "id": "MC1474110",
    "type": "removed",
    "title": "(Updated) Microsoft Planner: Capacity view",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-15",
+   "id": "MC1266912",
+   "type": "changed",
+   "title": "(Updated) Microsoft 365 Copilot: Intelligent Summaries in Copilot Dashboard",
+   "fields": {
+    "end": [
+     "2026-12-31",
+     "2027-03-15"
+    ],
+    "bodyHash": [
+     "f1426b0ed02948d1",
+     "a66f4fb433a44a35"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "id": "MC1384415",
+   "type": "changed",
+   "title": "(Updated) Microsoft Purview | Endpoint Data Loss Prevention now supports a pre‑curated file extension list",
+   "fields": {
+    "end": [
+     "2027-02-01",
+     "2027-06-07"
+    ],
+    "bodyHash": [
+     "401034c778b309b4",
+     "039529fcfcadd67e"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "id": "MC1387575",
+   "type": "changed",
+   "title": "(Updated) Microsoft Purview | Endpoint Data Loss Prevention: Scope Just-in-time audit by user or group",
+   "fields": {
+    "end": [
+     "2027-02-01",
+     "2027-06-07"
+    ],
+    "bodyHash": [
+     "1670e076b6110290",
+     "c8fd71ff9b1e49a9"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "id": "MC1473153",
+   "type": "changed",
+   "title": "(Updated) Microsoft Teams: New centralized experience for organizing important resources in chats and channels",
+   "fields": {
+    "end": [
+     "2026-12-28",
+     "2027-03-01"
+    ],
+    "bodyHash": [
+     "733cb04717d0acf8",
+     "264feccf609a70db"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "id": "MC1532248",
+   "type": "new",
+   "title": "(Updated) Activity in other accounts and orgs panel improvements",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-15",
+   "id": "MC1592076",
+   "type": "new",
+   "title": "Power Apps - Information about a price increase for Power Apps Premium plans effective January 1, 2027",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-15",
+   "id": "MC1592117",
+   "type": "new",
+   "title": "Windows Office Hours: December 17, 2026",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-15",
+   "id": "MC1592118",
+   "type": "new",
+   "title": "Enhanced data sanitization in Windows",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-15",
+   "id": "MC1592379",
+   "type": "new",
+   "title": "Out-of-band hotpatch update released to address potential issue during Windows startup",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-15",
+   "id": "MC1592943",
+   "type": "new",
+   "title": "An updated version of the December 2026 Scan Cab is available",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-15",
+   "id": "MC1592986",
+   "type": "new",
+   "title": "Updates available for Microsoft 365 Apps for Current Channel",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-15",
+   "id": "MC1593027",
+   "type": "new",
+   "title": "Microsoft Teams: Explicit consent for Copilot for PSTN participants in meetings and 1:1 calls",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-15",
+   "id": "MC1593030",
+   "type": "new",
+   "title": "Microsoft Purview | Security Copilot contextual summarization turned off in Communication Compliance",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-15",
+   "id": "MC1593033",
+   "type": "new",
+   "title": "Microsoft Excel: Review and undo Copilot edits with the new Review edits feature",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-15",
+   "id": "MC1593034",
+   "type": "new",
+   "title": "Microsoft Teams: Set and manage meeting timers in Teams Rooms on Windows",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-15",
+   "id": "MC1593036",
+   "type": "new",
+   "title": "Microsoft Teams: Pages (Loop) shared in chats and channels will open in Teams by default",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-15",
+   "id": "MC1446794",
+   "type": "removed",
+   "title": "Microsoft Teams: Report security concerns in Teams meetings",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-15",
+   "id": "MC1506735",
+   "type": "removed",
+   "title": "Microsoft Planner: AI-generated status reports in Planner Agent",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-15",
+   "id": "MC1515931",
+   "type": "removed",
+   "title": "Microsoft Teams: Simplified app enablement experience in Teams admin center",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-15",
+   "id": "MC1515939",
+   "type": "removed",
+   "title": "Sending from Aliases",
    "fields": {}
   }
  ]
