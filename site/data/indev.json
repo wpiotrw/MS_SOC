@@ -5,12 +5,21 @@
    "intune": 28,
    "w365-agents": 1,
    "w365-business": 1,
-   "w365-enterprise": 21
+   "w365-enterprise": 20
   },
-  "items": 51,
+  "items": 50,
   "notices": 14
  },
  "events": [
+  {
+   "area": "Device management",
+   "day": "2026-12-15",
+   "id": "w365-enterprise:multiple-group-assignment-for-windows-365-flex-in-shared-mode",
+   "kind": "removed",
+   "page": "w365-enterprise",
+   "product": "Windows 365",
+   "title": "Multiple group assignment for Windows 365 Flex in shared mode"
+  },
   {
    "area": "App management",
    "day": "2026-12-02",
@@ -31,6 +40,21 @@
   }
  ],
  "gone": [
+  {
+   "ado": "63123262",
+   "area": "Device management",
+   "day": "2026-12-15",
+   "first": "2026-11-29",
+   "h": "03033c45f80e",
+   "id": "w365-enterprise:multiple-group-assignment-for-windows-365-flex-in-shared-mode",
+   "kind": "removed",
+   "notice": false,
+   "page": "w365-enterprise",
+   "product": "Windows 365",
+   "text": "Windows 365 Flex in shared mode will support assigning more than one Microsoft Entra group to a provisioning policy and changing the assigned groups without deleting and recreating the Cloud PCs. Administrators will be able to update group assignments in place while preserving user experience sync data and configuration, reducing disruption and simplifying group management.",
+   "title": "Multiple group assignment for Windows 365 Flex in shared mode",
+   "url": "https://learn.microsoft.com/en-us/windows-365/enterprise/in-development#multiple-group-assignment-for-windows-365-flex-in-shared-mode"
+  },
   {
    "ado": "37369520",
    "area": "Device management",
@@ -448,18 +472,6 @@
    "url": "https://learn.microsoft.com/en-us/windows-365/enterprise/in-development#improved-place-a-cloud-pc-on-hold-for-windows-365"
   },
   {
-   "ado": "63123262",
-   "area": "Device management",
-   "first": "2026-11-29",
-   "id": "w365-enterprise:multiple-group-assignment-for-windows-365-flex-in-shared-mode",
-   "notice": false,
-   "page": "w365-enterprise",
-   "product": "Windows 365",
-   "text": "Windows 365 Flex in shared mode will support assigning more than one Microsoft Entra group to a provisioning policy and changing the assigned groups without deleting and recreating the Cloud PCs. Administrators will be able to update group assignments in place while preserving user experience sync data and configuration, reducing disruption and simplifying group management.",
-   "title": "Multiple group assignment for Windows 365 Flex in shared mode",
-   "url": "https://learn.microsoft.com/en-us/windows-365/enterprise/in-development#multiple-group-assignment-for-windows-365-flex-in-shared-mode"
-  },
-  {
    "ado": null,
    "area": "Device management",
    "first": "2026-11-29",
@@ -689,13 +701,13 @@
    "whatsnew": "https://learn.microsoft.com/en-us/intune/whats-new/"
   },
   {
-   "items": 21,
+   "items": 20,
    "key": "w365-enterprise",
-   "msDate": "2026-11-19",
+   "msDate": "2026-12-14",
    "name": "Windows 365 Enterprise and Flex - in development",
    "product": "Windows 365",
    "state": "ok",
-   "updated": "2026-11-17",
+   "updated": "2026-12-15",
    "url": "https://learn.microsoft.com/en-us/windows-365/enterprise/in-development",
    "whatsnew": "https://learn.microsoft.com/en-us/windows-365/enterprise/whats-new"
   },
@@ -722,5 +734,5 @@
    "whatsnew": "https://learn.microsoft.com/en-us/windows-365/agents/whats-new"
   }
  ],
- "read": "2026-12-14T19:59Z"
+ "read": "2026-12-15T23:46Z"
 }

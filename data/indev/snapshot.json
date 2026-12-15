@@ -491,18 +491,6 @@
   "title": "Improved Place a Cloud PC on hold for Windows 365",
   "url": "https://learn.microsoft.com/en-us/windows-365/enterprise/in-development#improved-place-a-cloud-pc-on-hold-for-windows-365"
  },
- "w365-enterprise:multiple-group-assignment-for-windows-365-flex-in-shared-mode": {
-  "ado": "63123262",
-  "area": "Device management",
-  "h": "03033c45f80e",
-  "id": "w365-enterprise:multiple-group-assignment-for-windows-365-flex-in-shared-mode",
-  "notice": false,
-  "page": "w365-enterprise",
-  "product": "Windows 365",
-  "text": "Windows 365 Flex in shared mode will support assigning more than one Microsoft Entra group to a provisioning policy and changing the assigned groups without deleting and recreating the Cloud PCs. Administrators will be able to update group assignments in place while preserving user experience sync data and configuration, reducing disruption and simplifying group management.",
-  "title": "Multiple group assignment for Windows 365 Flex in shared mode",
-  "url": "https://learn.microsoft.com/en-us/windows-365/enterprise/in-development#multiple-group-assignment-for-windows-365-flex-in-shared-mode"
- },
  "w365-enterprise:rdp-multipath-support-for-additional-client-platforms": {
   "ado": null,
   "area": "End user experience",
