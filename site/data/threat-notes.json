@@ -5201,6 +5201,102 @@
      "date": "2026-07-23"
     }
    ]
+  },
+  {
+   "id": "auto-ho-ho-homoglyph-attacks-and-how-to-detec-2026-12-14",
+   "title": "Homoglyph (lookalike Unicode) attacks: detecting mixed-script names in Defender XDR with KQL",
+   "match": [
+    "homoglyph",
+    "Homoglyph Attacks"
+   ],
+   "areas": [
+    "Identity attacks",
+    "M365 workloads"
+   ],
+   "status": "active",
+   "updated": "2026-12-15",
+   "by": "morning routine",
+   "summary": "Stamatis Chatzimangou (Detect FYI, 14 Dec 2026) explains homoglyph or homograph attacks: an attacker swaps one or a few characters for visually identical characters from another Unicode script, for example a Greek or Cyrillic letter in place of a Latin one, so a domain, e-mail address, URL or file name looks genuine. The post names no campaign; it is a detection-engineering method, not an incident report. It builds KQL functions that reduce a string to a Unicode 'skeleton' (UTS #39 confusables) and list the scripts a string mixes, then applies them to DeviceProcessEvents to find process names mixing Latin with Greek or Cyrillic and different names that share one skeleton (impersonation of names such as svchost.exe). The same idea applies to sender domains, display names and clicked URLs in Defender for Office 365 data.",
+   "timeline": [
+    {
+     "date": "2026-12-14",
+     "text": "Detect FYI publishes the method with KQL functions for skeletons and script analysis and two DeviceProcessEvents hunting scenarios.",
+     "src": "Detect FYI"
+    }
+   ],
+   "rootCause": "Humans and simple string filters compare what a name looks like, not its code points: characters from different Unicode scripts that render identically pass both.",
+   "attacker": [
+    "Registers or uses lookalike domains, sender addresses or URLs in which one or more Latin letters are replaced by Greek or Cyrillic confusables.",
+    "Names files and processes so that they look like trusted system binaries (the article's example: a lookalike svchost.exe)."
+   ],
+   "iocs": [],
+   "remediation": [
+    {
+     "text": "Judge mixed-script strings in context: some languages legitimately mix scripts, so tune the hunt to your organisation before alerting.",
+     "from": "source",
+     "src": "Detect FYI",
+     "phase": "detect"
+    },
+    {
+     "text": "Add string-similarity checks to catch variants the confusable mappings miss.",
+     "from": "source",
+     "src": "Detect FYI",
+     "phase": "detect"
+    },
+    {
+     "text": "Keep the Unicode reference files the functions load (UnicodeData, confusables, Scripts, DerivedCoreProperties) up to date, since updates change results.",
+     "from": "source",
+     "src": "Detect FYI",
+     "phase": "detect"
+    },
+    {
+     "text": "In Defender for Office 365 anti-phishing policies, turn on domain and user impersonation protection for your own domains, key partners and executives, and mailbox intelligence.",
+     "from": "ours",
+     "phase": "harden"
+    },
+    {
+     "text": "Run the three queries below over 30 days: inbound mail from sender domains or display names with non-ASCII or punycode (xn--) labels, Safe Links clicks on such URLs, and process names mixing Latin with Greek or Cyrillic letters.",
+     "from": "ours",
+     "phase": "investigate"
+    },
+    {
+     "text": "Add confirmed lookalike domains to the Tenant Allow/Block List (block) and as Defender for Endpoint URL/domain indicators.",
+     "from": "ours",
+     "phase": "contain"
+    }
+   ],
+   "kql": [
+    {
+     "title": "Inbound mail from sender domains or display names with non-ASCII or punycode characters",
+     "query": "// Homoglyph attacks (Detect FYI, 14 Dec 2026) - lookalike sender domains and display names\n// Defender XDR advanced hunting, EmailEvents (Microsoft Defender for Office 365 Plan 1 or 2)\nEmailEvents\n| where Timestamp > ago(30d)\n| where EmailDirection == \"Inbound\"\n| where SenderFromDomain has \"xn--\" or SenderMailFromDomain has \"xn--\"\n    or SenderFromDomain matches regex @\"[^\\x00-\\x7F]\"\n    or SenderDisplayName matches regex @\"[\\x{0370}-\\x{03FF}\\x{0400}-\\x{04FF}]\"\n| summarize Messages = count(), Recipients = dcount(RecipientEmailAddress), Delivered = countif(DeliveryAction == \"Delivered\"), FirstSeen = min(Timestamp), LastSeen = max(Timestamp)\n    by SenderFromDomain, SenderMailFromDomain, SenderDisplayName\n| order by Delivered desc"
+    },
+    {
+     "title": "Safe Links clicks on URLs with punycode or non-ASCII host names",
+     "query": "// Homoglyph attacks (Detect FYI, 14 Dec 2026) - clicks on lookalike URLs\n// Defender XDR advanced hunting, UrlClickEvents (Microsoft Defender for Office 365, Safe Links)\nUrlClickEvents\n| where Timestamp > ago(30d)\n| extend Host = tostring(parse_url(Url).Host)\n| where Host has \"xn--\" or Host matches regex @\"[^\\x00-\\x7F]\"\n| summarize Clicks = count(), Users = make_set(AccountUpn, 20), ClickedThrough = countif(IsClickedThrough == true), Allowed = countif(ActionType == \"ClickAllowed\")\n    by Host, Workload\n| order by Allowed desc"
+    },
+    {
+     "title": "Process names mixing Latin with Greek or Cyrillic letters",
+     "query": "// Homoglyph attacks (Detect FYI, 14 Dec 2026) - lookalike process and file names\n// Defender XDR advanced hunting, DeviceProcessEvents (Microsoft Defender for Endpoint Plan 2)\nDeviceProcessEvents\n| where Timestamp > ago(30d)\n| where FileName matches regex @\"[A-Za-z]\" and FileName matches regex @\"[\\x{0370}-\\x{03FF}\\x{0400}-\\x{04FF}]\"\n| summarize Executions = count(), Devices = dcount(DeviceId), Paths = make_set(FolderPath, 10), Hashes = make_set(SHA256, 10)\n    by FileName\n| order by Devices desc"
+    }
+   ],
+   "kqlSearched": "2026-12-15",
+   "links": [
+    {
+     "text": "Ho, Ho, Homoglyph Attacks, and How to Detect Them (Detect FYI)",
+     "url": "https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992",
+     "date": "2026-12-14"
+    },
+    {
+     "text": "EmailEvents table (Microsoft Learn)",
+     "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-emailevents-table",
+     "date": "2026-12-15"
+    },
+    {
+     "text": "UrlClickEvents table (Microsoft Learn)",
+     "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-urlclickevents-table",
+     "date": "2026-12-15"
+    }
+   ]
   }
  ]
 }
