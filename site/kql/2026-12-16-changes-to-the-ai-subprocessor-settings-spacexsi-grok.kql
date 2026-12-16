@@ -1,0 +1,15 @@
+// title: Changes to the AI subprocessor settings (SpaceXSI / Grok) in the Microsoft 365 admin center before they switch on by default on 21 January 2027
+// date: 2026-12-16
+// product: Defender for Cloud Apps
+// tables: CloudAppEvents
+// purpose: Microsoft 365 audit records that mention the SpaceXSI or subprocessor setting, with who changed it and from where. Microsoft does not state the operation name; widen or narrow the text match once a real record is seen. Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 16 Dec 2026 - AI subprocessor setting changes (MC1595002)
+// Table and columns: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table
+// Not run against a tenant in this pass.
+CloudAppEvents
+| where Timestamp > ago(30d)
+| where RawEventData has_any ("SpaceXSI", "SpaceXAI", "Subprocessor")
+| project Timestamp, ActionType, Application, AccountDisplayName, AccountObjectId, IPAddress, ObjectName, RawEventData
+| order by Timestamp desc

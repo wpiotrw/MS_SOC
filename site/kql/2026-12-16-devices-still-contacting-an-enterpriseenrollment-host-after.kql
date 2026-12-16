@@ -1,0 +1,15 @@
+// title: Devices still contacting an EnterpriseEnrollment host after Intune ended CNAME auto-discovery for Windows MDM-only enrollment on 15 December 2026
+// date: 2026-12-16
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents
+// purpose: Devices that connected to an enterpriseenrollment.* name in the last 7 days: the enrollments that still rely on the CNAME and the record that can be removed once they stop. Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicenetworkevents-table
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 16 Dec 2026 - devices still using EnterpriseEnrollment CNAME discovery (MC1509780)
+// Table and columns: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicenetworkevents-table
+// Not run against a tenant in this pass.
+DeviceNetworkEvents
+| where Timestamp > ago(7d)
+| where RemoteUrl startswith "enterpriseenrollment."
+| summarize Connections = count(), FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Urls = make_set(RemoteUrl, 10) by DeviceId, DeviceName
+| order by LastSeen desc

@@ -1,0 +1,16 @@
+// title: Classic Outlook for Windows starting script hosts or LOLBINs, the attack surface that now stays supported until 2035
+// date: 2026-12-16
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: Child processes of OUTLOOK.EXE that are script hosts or common living-off-the-land binaries over 7 days, a classic sign of a malicious attachment, macro or add-in. Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 16 Dec 2026 - OUTLOOK.EXE starting script hosts (MC1594989)
+// Table and columns: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table
+// Not run against a tenant in this pass.
+DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where InitiatingProcessFileName =~ "outlook.exe"
+| where FileName in~ ("powershell.exe", "pwsh.exe", "cmd.exe", "wscript.exe", "cscript.exe", "mshta.exe", "rundll32.exe", "regsvr32.exe", "certutil.exe", "bitsadmin.exe")
+| project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessCommandLine
+| order by Timestamp desc

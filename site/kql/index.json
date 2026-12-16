@@ -16,6 +16,42 @@
   "repo": "jkerai1 KQL Queries"
  },
  {
+  "file": "2026-12-16-devices-still-contacting-an-enterpriseenrollment-host-after.kql",
+  "title": "Devices still contacting an EnterpriseEnrollment host after Intune ended CNAME auto-discovery for Windows MDM-only enrollment on 15 December 2026",
+  "date": "2026-12-16",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "Devices that connected to an enterpriseenrollment.* name in the last 7 days: the enrollments that still rely on the CNAME and the record that can be removed once they stop. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicenetworkevents-table",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-16-classic-outlook-for-windows-starting-script-hosts-or.kql",
+  "title": "Classic Outlook for Windows starting script hosts or LOLBINs, the attack surface that now stays supported until 2035",
+  "date": "2026-12-16",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "Child processes of OUTLOOK.EXE that are script hosts or common living-off-the-land binaries over 7 days, a classic sign of a malicious attachment, macro or add-in. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-16-changes-to-the-ai-subprocessor-settings-spacexsi-grok.kql",
+  "title": "Changes to the AI subprocessor settings (SpaceXSI / Grok) in the Microsoft 365 admin center before they switch on by default on 21 January 2027",
+  "date": "2026-12-16",
+  "product": "Defender for Cloud Apps",
+  "tables": [
+   "CloudAppEvents"
+  ],
+  "purpose": "Microsoft 365 audit records that mention the SpaceXSI or subprocessor setting, with who changed it and from where. Microsoft does not state the operation name; widen or narrow the text match once a real record is seen. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table",
+  "kind": "brief"
+ },
+ {
   "file": "incidents/2026-12-15-safe-links-clicks-on-urls-with-punycode-or.kql",
   "title": "Safe Links clicks on URLs with punycode or non-ASCII host names",
   "date": "2026-12-15",
@@ -228,7 +264,10 @@
   "tables": [],
   "purpose": "Latest Windows Update for Business reports state per device for the two OOB hotpatch KBs; anything not in the Installed state is a device to check before its next restart. Needs Windows Update for Business reports in the workspace. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/ucclientupdatestatus",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-16"
+  ]
  },
  {
   "file": "2026-12-15-devices-with-visual-studio-2017-to-2026-installed.kql",
@@ -240,7 +279,10 @@
   ],
   "purpose": "Defender Vulnerability Management software inventory: every device with a Visual Studio 2017-2026 product and its version, to re-scan with the new cab. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwareinventory-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-16"
+  ]
  },
  {
   "file": "2026-12-15-apple-devices-onboarded-to-defender-still-below-ios.kql",
@@ -252,7 +294,10 @@
   ],
   "purpose": "Latest DeviceInfo row per macOS and iOS device with its OS version, flagging devices on neither the 27.3 nor the 26.7.4 build. Covers only devices onboarded to Defender for Endpoint. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceinfo-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-16"
+  ]
  },
  {
   "file": "incidents/2026-12-14-medusa-tradecraft-lsass-dump-with-comsvcs-dll-shadow.kql",
@@ -642,7 +687,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-14",
-   "2026-12-15"
+   "2026-12-15",
+   "2026-12-16"
   ]
  },
  {
@@ -658,7 +704,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-14",
-   "2026-12-15"
+   "2026-12-15",
+   "2026-12-16"
   ]
  },
  {
@@ -674,7 +721,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-14",
-   "2026-12-15"
+   "2026-12-15",
+   "2026-12-16"
   ]
  },
  {
@@ -809,7 +857,8 @@
   "reused": [
    "2026-12-13",
    "2026-12-14",
-   "2026-12-15"
+   "2026-12-15",
+   "2026-12-16"
   ]
  },
  {
@@ -826,7 +875,8 @@
   "reused": [
    "2026-12-13",
    "2026-12-14",
-   "2026-12-15"
+   "2026-12-15",
+   "2026-12-16"
   ]
  },
  {
@@ -843,7 +893,8 @@
   "reused": [
    "2026-12-13",
    "2026-12-14",
-   "2026-12-15"
+   "2026-12-15",
+   "2026-12-16"
   ]
  },
  {
@@ -1149,7 +1200,8 @@
    "2026-12-12",
    "2026-12-13",
    "2026-12-14",
-   "2026-12-15"
+   "2026-12-15",
+   "2026-12-16"
   ]
  },
  {
@@ -1167,7 +1219,8 @@
    "2026-12-12",
    "2026-12-13",
    "2026-12-14",
-   "2026-12-15"
+   "2026-12-15",
+   "2026-12-16"
   ]
  },
  {
@@ -1185,7 +1238,8 @@
    "2026-12-12",
    "2026-12-13",
    "2026-12-14",
-   "2026-12-15"
+   "2026-12-15",
+   "2026-12-16"
   ]
  },
  {
