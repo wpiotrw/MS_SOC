@@ -5185,14 +5185,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-12",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-13",
 "text":"August 1, 2026."
 },
@@ -5298,6 +5290,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-15",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-16",
 "text":"August 1, 2026."
 },
 {
@@ -6028,22 +6028,6 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-14",
-"text":"early February 2026."
-},
-{
-"src":"MC1182696",
-"key":"#0",
-"was":"Jul 2027",
-"now":"Feb 2027",
-"seen":"2026-12-14",
-"text":"February 2027."
-},
-{
-"src":"MC1182696",
-"key":"early#0",
-"was":"early Dec 2026",
-"now":"early Feb 2026",
 "seen":"2026-12-15",
 "text":"early February 2026."
 },
@@ -6085,6 +6069,22 @@
 "was":"Jul 2027",
 "now":"Feb 2027",
 "seen":"2026-12-15",
+"text":"February 2027."
+},
+{
+"src":"MC1182696",
+"key":"early#0",
+"was":"early Dec 2026",
+"now":"early Feb 2026",
+"seen":"2026-12-16",
+"text":"early February 2026."
+},
+{
+"src":"MC1182696",
+"key":"#0",
+"was":"Jul 2027",
+"now":"Feb 2027",
+"seen":"2026-12-16",
 "text":"February 2027."
 },
 {
@@ -10787,22 +10787,6 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-14",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#1",
-"was":"late Jun 2026",
-"now":"late Mar 2026",
-"seen":"2026-12-14",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#0",
-"was":"early May 2026",
-"now":"early Mar 2026",
 "seen":"2026-12-15",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
@@ -10844,6 +10828,22 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "seen":"2026-12-15",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#0",
+"was":"early May 2026",
+"now":"early Mar 2026",
+"seen":"2026-12-16",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#1",
+"was":"late Jun 2026",
+"now":"late Mar 2026",
+"seen":"2026-12-16",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -24430,6 +24430,26 @@
 "title":"Put Your Voice Agent on the Phone in Minutes with Microsoft Foundry",
 "source":"Azure AI Foundry Blog",
 "link":"https://techcommunity.microsoft.com/t5/microsoft-foundry-blog/put-your-voice-agent-on-the-phone-in-minutes-with-microsoft/ba-p/4577857"
+},
+{
+"day":"2026-12-16",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-118740 Aspire Security Feature Bypass Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118740"
+},
+{
+"day":"2026-12-16",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"community",
+"title":"Cisco FTD Hot Fixes for CVE-2026-131525: Release Train Decisions",
+"source":"NeonTiger12",
+"link":"https://dev.to/alexanderhollingsworth/cisco-ftd-hot-fixes-for-cve-2026-131525-release-train-decisions-4fgb"
 }
 ],
 "archive":{
@@ -33357,6 +33377,22 @@
 "link":"https://ourcloudnetwork.com/nemesiis-cve-2026-142748-patch-and-rethink-legacy-iis/?utm_source=rss&utm_medium=rss&utm_campaign=nemesiis-cve-2026-142748-patch-and-rethink-legacy-iis",
 "source":"Ourcloudnetwork",
 "date":"2026-12-10",
+"group":"community",
+"found":"2026-12-16"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118740":{
+"title":"CVE-2026-118740 Aspire Security Feature Bypass Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118740",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-16",
+"group":"microsoft",
+"found":"2026-12-16"
+},
+"https://dev.to/alexanderhollingsworth/cisco-ftd-hot-fixes-for-cve-2026-131525-release-train-decisions-4fgb":{
+"title":"Cisco FTD Hot Fixes for CVE-2026-131525: Release Train Decisions",
+"link":"https://dev.to/alexanderhollingsworth/cisco-ftd-hot-fixes-for-cve-2026-131525-release-train-decisions-4fgb",
+"source":"NeonTiger12",
+"date":"2026-12-16",
 "group":"community",
 "found":"2026-12-16"
 }
