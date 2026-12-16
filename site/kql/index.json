@@ -1,5 +1,21 @@
 [
  {
+  "file": "community/2026-12-16-netapi-compromised-domains-and-attacker-ips-devicenetworkeve.kql",
+  "title": "NetAPI Compromised Domains and Attacker IPs DeviceNetworkEvents",
+  "date": "2026-12-16",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "NetAPI Compromised Domains and Attacker IPs DeviceNetworkEvents",
+  "source": "https://github.com/jkerai1/KQL-Queries/blob/e3893fbb2e6fe44b92cbd7e9aff4dd4c9a07b7d0/Defender/NetAPI%20Compromised%20Domains%20and%20Attacker%20IPs%20DeviceNetworkEvents.kql",
+  "kind": "repo",
+  "author": "Jay Kerai",
+  "link": "https://github.com/jkerai1/KQL-Queries/blob/e3893fbb2e6fe44b92cbd7e9aff4dd4c9a07b7d0/Defender/NetAPI%20Compromised%20Domains%20and%20Attacker%20IPs%20DeviceNetworkEvents.kql",
+  "license": "MIT",
+  "repo": "jkerai1 KQL Queries"
+ },
+ {
   "file": "incidents/2026-12-15-safe-links-clicks-on-urls-with-punycode-or.kql",
   "title": "Safe Links clicks on URLs with punycode or non-ASCII host names",
   "date": "2026-12-15",

@@ -1,0 +1,25 @@
+// title: NetAPI Compromised Domains and Attacker IPs DeviceNetworkEvents
+// date: 2026-12-16
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents
+// purpose: NetAPI Compromised Domains and Attacker IPs DeviceNetworkEvents
+// source: https://github.com/jkerai1/KQL-Queries/blob/e3893fbb2e6fe44b92cbd7e9aff4dd4c9a07b7d0/Defender/NetAPI%20Compromised%20Domains%20and%20Attacker%20IPs%20DeviceNetworkEvents.kql
+// kind: repo
+// author: Jay Kerai
+// license: MIT (as stated by the repository)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+//This query checks network traffic against two free NetAPI lists (CC BY 4.0, no key): phishing, scam and malware domains (updated daily) and the IPv4 addresses that attacked NetAPI honeypot sensors in the last 48 hours (rebuilt hourly)
+//The IP list matches inbound connections as well as outbound ones, and the domain check also matches subdomains of a listed domain
+//Lists by Slava Olesik / NetAPI: https://netapi.com/compromised-urls/ and https://netapi.com/compromised-ips/
+let NetAPIIPs = externaldata(RemoteIP: string)[@"https://netapi.com/api2/netapi-compromised-ips.txt"] with (format="txt")
+| where RemoteIP !startswith "#" and isnotempty(RemoteIP);
+let NetAPIDomains = externaldata(Domain: string)[@"https://netapi.com/api2/netapi-compromised-domains-short.txt"] with (format="txt")
+| where Domain !startswith "#" and isnotempty(Domain);
+DeviceNetworkEvents
+| where Timestamp > ago(30d) // for Advanced Hunting/ISOC). Use TimeGenerated for Pure Sentinel Tables.
+| extend Domain = tolower(RemoteUrl)
+| extend Parent = strcat_array(array_slice(split(Domain, "."), -2, -1), ".")
+| where RemoteIP in (NetAPIIPs) or Domain in (NetAPIDomains) or Parent in (NetAPIDomains)
+| extend VT_domain = iff(isnotempty(RemoteUrl),strcat(@"https://www.virustotal.com/gui/domain/",RemoteUrl),RemoteUrl)
+| extend VT_IP = iff(isnotempty(RemoteIP),strcat(@"https://www.virustotal.com/gui/ip-address/",RemoteIP),RemoteIP)
+| summarize Connections = count(), Devices = make_set(DeviceName) by RemoteIP, RemoteUrl, VT_domain, VT_IP
