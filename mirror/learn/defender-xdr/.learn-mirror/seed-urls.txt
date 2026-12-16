@@ -26,6 +26,7 @@ https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmbrowser
 https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmbrowserextensionskb-table
 https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwareinventory-table
 https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwarevulnerabilities-table
+https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-disruptionandresponsee
 https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-disruptionandresponseevents-table
 https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-emailattachmentinfo-table
 https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-emailevents-table
@@ -125,6 +126,7 @@ https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/defender-security
 https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/get-started-defender-security-for-ai
 https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/protect-ai-agents-from-trusted-identity-attacks
 https://learn.microsoft.com/en-us/defender-xdr/shield-predict-threats
+https://learn.microsoft.com/en-us/defender-xdr/shield-predict-threats-manage
 https://learn.microsoft.com/en-us/defender-xdr/siem-defender-automation
 https://learn.microsoft.com/en-us/defender-xdr/siem-defender-automation-integrations
 https://learn.microsoft.com/en-us/defender-xdr/siem-defender-case-management

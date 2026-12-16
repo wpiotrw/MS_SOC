@@ -184,7 +184,10 @@ https://learn.microsoft.com/en-us/intune/device-security/compliance/create-custo
 https://learn.microsoft.com/en-us/intune/device-security/compliance/create-policy
 https://learn.microsoft.com/en-us/intune/device-security/compliance/custom-settings
 https://learn.microsoft.com/en-us/intune/device-security/compliance/monitor-policy
+https://learn.microsoft.com/en-us/intune/device-security/compliance/overview
 https://learn.microsoft.com/en-us/intune/device-security/compliance/quickstart-password-compliance-android
+https://learn.microsoft.com/en-us/intune/device-security/compliance/ref-windows-settings
+https://learn.microsoft.com/en-us/intune/device-security/compliance/software-compliance-policy-windows
 https://learn.microsoft.com/en-us/intune/device-security/compliance/third-party-partners
 https://learn.microsoft.com/en-us/intune/device-security/conditional-access-integration/block-no-modern-auth
 https://learn.microsoft.com/en-us/intune/device-security/endpoint-security-devices
@@ -237,6 +240,7 @@ https://learn.microsoft.com/en-us/intune/fundamentals/certificates/connector/set
 https://learn.microsoft.com/en-us/intune/fundamentals/certificates/overview
 https://learn.microsoft.com/en-us/intune/fundamentals/certificates/scep-infrastructure
 https://learn.microsoft.com/en-us/intune/fundamentals/china
+https://learn.microsoft.com/en-us/intune/fundamentals/deploy-compliance-step-3
 https://learn.microsoft.com/en-us/intune/fundamentals/endpoints
 https://learn.microsoft.com/en-us/intune/fundamentals/filters/overview
 https://learn.microsoft.com/en-us/intune/fundamentals/filters/ref-device-properties

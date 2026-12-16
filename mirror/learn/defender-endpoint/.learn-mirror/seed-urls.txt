@@ -73,6 +73,7 @@ https://learn.microsoft.com/en-us/defender-endpoint/mobile-resources-defender-en
 https://learn.microsoft.com/en-us/defender-endpoint/msda-updates-previous-versions-technical-upgrade-support
 https://learn.microsoft.com/en-us/defender-endpoint/mtd
 https://learn.microsoft.com/en-us/defender-endpoint/network-isolation-exclusions
+https://learn.microsoft.com/en-us/defender-endpoint/network-protection-linux
 https://learn.microsoft.com/en-us/defender-endpoint/offboard-machines
 https://learn.microsoft.com/en-us/defender-endpoint/onboard-downlevel
 https://learn.microsoft.com/en-us/defender-endpoint/onboard-server

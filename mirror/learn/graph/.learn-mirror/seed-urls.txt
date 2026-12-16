@@ -6,6 +6,7 @@ https://learn.microsoft.com/en-us/graph/api/accesspackageresourceenvironment-get
 https://learn.microsoft.com/en-us/graph/api/accessreviewstage-acceptrecommendations
 https://learn.microsoft.com/en-us/graph/api/agentidentity-update-communicationconfiguration
 https://learn.microsoft.com/en-us/graph/api/approverdelegate-get
+https://learn.microsoft.com/en-us/graph/api/authenticationfeaturetogglepolicy-get
 https://learn.microsoft.com/en-us/graph/api/backuprestoreroot-list-activitylogs
 https://learn.microsoft.com/en-us/graph/api/crosstenantaccesspolicyconfigurationdefault-list-m365capabilities
 https://learn.microsoft.com/en-us/graph/api/crosstenantaccesspolicyconfigurationdefault-post-m365capabilities
@@ -23,11 +24,13 @@ https://learn.microsoft.com/en-us/graph/api/impactedresource-removetag
 https://learn.microsoft.com/en-us/graph/api/mes
 https://learn.microsoft.com/en-us/graph/api/me…
 https://learn.microsoft.com/en-us/graph/api/permission-revokegrants
+https://learn.microsoft.com/en-us/graph/api/pullPrintPrinter-list-jobs
 https://learn.microsoft.com/en-us/graph/api/recommendation-addtag
 https://learn.microsoft.com/en-us/graph/api/recommendation-removetag
 https://learn.microsoft.com/en-us/graph/api/remotetena
 https://learn.microsoft.com/en-us/graph/api/remotetenant
 https://learn.microsoft.com/en-us/graph/api/res
+https://learn.microsoft.com/en-us/graph/api/resou
 https://learn.microsoft.com/en-us/graph/api/resources/accessdriftsummary
 https://learn.microsoft.com/en-us/graph/api/resources/accesspackageassignmentrequest
 https://learn.microsoft.com/en-us/graph/api/resources/accessreviewcatalogscope
@@ -56,6 +59,7 @@ https://learn.microsoft.com/en-us/graph/api/resources/appmanagementpolicy
 https://learn.microsoft.com/en-us/graph/api/resources/approverdelegate
 https://learn.microsoft.com/en-us/graph/api/resources/authentication
 https://learn.microsoft.com/en-us/graph/api/resources/authenticationbehaviors
+https://learn.microsoft.com/en-us/graph/api/resources/authenticationfe
 https://learn.microsoft.com/en-us/graph/api/resources/authenticationfeaturetogglepolicy
 https://learn.microsoft.com/en-us/graph/api/resources/authenticationinfo
 https://learn.microsoft.com/en-us/graph/api/resources/authenticationmethod
@@ -70,6 +74,7 @@ https://learn.microsoft.com/en-us/graph/api/resources/conditionalaccesspolicypla
 https://learn.microsoft.com/en-us/graph/api/resources/contentactivity
 https://learn.microsoft.com/en-us/graph/api/resources/contentmanagementroot
 https://learn.microsoft.com/en-us/graph/api/resources/delegatedadmincustomer
+https://learn.microsoft.com/en-us/graph/api/resources/delegatedadmincustomerviewpoint
 https://learn.microsoft.com/en-us/graph/api/resources/deleteditemcontainer
 https://learn.microsoft.com/en-us/graph/api/resources/device
 https://learn.microsoft.com/en-us/graph/api/resources/directory
@@ -91,6 +96,7 @@ https://learn.microsoft.com/en-us/graph/api/resources/externalsapacconnectioninf
 https://learn.microsoft.com/en-us/graph/api/resources/federatedtokenvalidationpolicy
 https://learn.microsoft.com/en-us/graph/api/resources/fido2authenticationmethod
 https://learn.microsoft.com/en-us/graph/api/resources/filestoragecontainercustompropertyvalue
+https://learn.microsoft.com/en-us/graph/api/resources/granularrestoreartifactbase
 https://learn.microsoft.com/en-us/graph/api/resources/group
 https://learn.microsoft.com/en-us/graph/api/resources/groupresource
 https://learn.microsoft.com/en-us/graph/api/resources/healthmonitoring-alert
@@ -124,8 +130,11 @@ https://learn.microsoft.com/en-us/graph/api/resources/privilegedaccessgroup
 https://learn.microsoft.com/en-us/graph/api/resources/processcont
 https://learn.microsoft.com/en-us/graph/api/resources/processcontentmetadatabase
 https://learn.microsoft.com/en-us/graph/api/resources/provisionresponse
+https://learn.microsoft.com/en-us/graph/api/resources/pullPrintPrinter
 https://learn.microsoft.com/en-us/graph/api/resources/relatedPerson
 https://learn.microsoft.com/en-us/graph/api/resources/resourceaccountkeyauthenticationmethod
+https://learn.microsoft.com/en-us/graph/api/resources/resourcepolicydefinition
+https://learn.microsoft.com/en-us/graph/api/resources/resourcepolicyroot
 https://learn.microsoft.com/en-us/graph/api/resources/resourcequota
 https://learn.microsoft.com/en-us/graph/api/resources/riskdetail
 https://learn.microsoft.com/en-us/graph/api/resources/rolemanagementcustomcalloutextension
@@ -142,13 +151,16 @@ https://learn.microsoft.com/en-us/graph/api/resources/security-casemanagement-co
 https://learn.microsoft.com/en-us/graph/api/resources/security-casemanagement-incidentcase
 https://learn.microsoft.com/en-us/graph/api/resources/security-casemanagement-slapolicydefinition
 https://learn.microsoft.com/en-us/graph/api/resources/security-casemanagementroot
+https://learn.microsoft.com/en-us/graph/api/resources/security-contentmanagement-contentitem
 https://learn.microsoft.com/en-us/graph/api/resources/security-contentmanagement-contentmanagementrepository
 https://learn.microsoft.com/en-us/graph/api/resources/security-contentmanagement-contentpackage
+https://learn.microsoft.com/en-us/graph/api/resources/security-contentmanagement-contentpackagebase
 https://learn.microsoft.com/en-us/graph/api/resources/security-detectionaction
 https://learn.microsoft.com/en-us/graph/api/resources/security-detectionrule
 https://learn.microsoft.com/en-us/graph/api/resources/security-ediscoveryHoldPolicy
 https://learn.microsoft.com/en-us/graph/api/resources/security-ediscoveryaddtoreviewsetoperation
 https://learn.microsoft.com/en-us/graph/api/resources/security-huntingqueryresults
+https://learn.microsoft.com/en-us/graph/api/resources/security-huntingrowresult
 https://learn.microsoft.com/en-us/graph/api/resources/security-huntingsavedfunction
 https://learn.microsoft.com/en-us/graph/api/resources/security-incidentconfiguration
 https://learn.microsoft.com/en-us/graph/api/resources/security-processevidence
@@ -165,6 +177,7 @@ https://learn.microsoft.com/en-us/graph/api/resources/synchronization-synchroniz
 https://learn.microsoft.com/en-us/graph/api/resources/teamworkcustomemoji
 https://learn.microsoft.com/en-us/graph/api/resources/telecomprovidersettings
 https://learn.microsoft.com/en-us/graph/api/resources/tenantgovernanceservices-actionstep
+https://learn.microsoft.com/en-us/graph/api/resources/tenantgovernanceservices-tenantgovernancepolicytemplate
 https://learn.microsoft.com/en-us/graph/api/resources/unifiedroledefinition
 https://learn.microsoft.com/en-us/graph/api/resources/unifiedroot
 https://learn.microsoft.com/en-us/graph/api/resources/user
