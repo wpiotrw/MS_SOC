@@ -1,0 +1,27 @@
+// title: Detection 3: Non-Image Process Reading JPEG File Followed by Anomalous Child Process Execution
+// date: 2026-12-16
+// product: Defender for Endpoint
+// tables: DeviceFileEvents, DeviceProcessEvents
+// purpose: From the article: Detection Engineering Brief - Wednesday, December 16, 2026
+// source: https://devsecopsdadattack.com/2026-12-16-detection-engineering-brief-wednesday-december-16-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let ImageViewers = dynamic(["photos.exe", "mspaint.exe", "irfanview.exe", "picasa.exe", "eog", "feh", "gimp"]);
+let TargetProcesses = dynamic(["extensionhost.exe", "code.exe", "node.exe", "python.exe", "powershell.exe", "cmd.exe", "wscript.exe", "cscript.exe"]);
+let JpegReaders = DeviceFileEvents
+| where Timestamp > ago(7d)
+| where ActionType == "FileRead"
+| where FileName endswith ".jpg" or FileName endswith ".jpeg"
+| where not(InitiatingProcessFileName in~ (ImageViewers))
+| where InitiatingProcessFileName in~ (TargetProcesses)
+| project DeviceId, ReadTime = Timestamp, ReaderProcess = InitiatingProcessFileName, ReaderProcessId = InitiatingProcessId, JpegFile = FileName, JpegPath = FolderPath;
+let ChildSpawns = DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where InitiatingProcessFileName in~ (TargetProcesses)
+| project DeviceId, DeviceName, SpawnTime = Timestamp, ParentProcess = InitiatingProcessFileName, ParentProcessId = InitiatingProcessId, ChildProcess = FileName, ChildCommandLine = ProcessCommandLine;
+JpegReaders
+| join kind=inner ChildSpawns on DeviceId, $left.ReaderProcessId == $right.ParentProcessId
+| where SpawnTime > ReadTime and datetime_diff('second', SpawnTime, ReadTime) <= 120
+| project DeviceId, DeviceName, ReadTime, SpawnTime, ReaderProcess, ReaderProcessId, JpegFile, JpegPath, ChildProcess, ChildCommandLine
+| order by ReadTime desc

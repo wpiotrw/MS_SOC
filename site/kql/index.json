@@ -16,6 +16,80 @@
   "repo": "jkerai1 KQL Queries"
  },
  {
+  "file": "articles/2026-12-16-detection-5-messenger-or-browser-process-spawning-script.kql",
+  "title": "Detection 5: Messenger or Browser Process Spawning Script Interpreter or Dropping Executable to User-Writable Directory",
+  "date": "2026-12-16",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Wednesday, December 16, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-16-detection-engineering-brief-wednesday-december-16-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-16-detection-engineering-brief-wednesday-december-16-2026/"
+ },
+ {
+  "file": "articles/2026-12-16-detection-4-python-loading-pickle-file-from-untrusted.kql",
+  "title": "Detection 4: Python Loading Pickle File from Untrusted Path Followed by Child Process Spawning",
+  "date": "2026-12-16",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Wednesday, December 16, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-16-detection-engineering-brief-wednesday-december-16-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-16-detection-engineering-brief-wednesday-december-16-2026/"
+ },
+ {
+  "file": "articles/2026-12-16-detection-3-non-image-process-reading-jpeg-file.kql",
+  "title": "Detection 3: Non-Image Process Reading JPEG File Followed by Anomalous Child Process Execution",
+  "date": "2026-12-16",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Wednesday, December 16, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-16-detection-engineering-brief-wednesday-december-16-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-16-detection-engineering-brief-wednesday-december-16-2026/"
+ },
+ {
+  "file": "articles/2026-12-16-detection-2-vs-code-extension-host-making-outbound.kql",
+  "title": "Detection 2: VS Code Extension Host Making Outbound Connections to Ethereum RPC Endpoints",
+  "date": "2026-12-16",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Wednesday, December 16, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-16-detection-engineering-brief-wednesday-december-16-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-16-detection-engineering-brief-wednesday-december-16-2026/"
+ },
+ {
+  "file": "articles/2026-12-16-detection-1-credential-stealer-child-process-spawned-by.kql",
+  "title": "Detection 1: Credential Stealer Child Process Spawned by Updater or Diagnostic Process",
+  "date": "2026-12-16",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Wednesday, December 16, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-16-detection-engineering-brief-wednesday-december-16-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-16-detection-engineering-brief-wednesday-december-16-2026/"
+ },
+ {
   "file": "2026-12-16-devices-still-contacting-an-enterpriseenrollment-host-after.kql",
   "title": "Devices still contacting an EnterpriseEnrollment host after Intune ended CNAME auto-discovery for Windows MDM-only enrollment on 15 December 2026",
   "date": "2026-12-16",

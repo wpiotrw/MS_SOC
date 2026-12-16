@@ -1,0 +1,26 @@
+// title: Detection 4: Python Loading Pickle File from Untrusted Path Followed by Child Process Spawning
+// date: 2026-12-16
+// product: Defender for Endpoint
+// tables: DeviceFileEvents, DeviceProcessEvents
+// purpose: From the article: Detection Engineering Brief - Wednesday, December 16, 2026
+// source: https://devsecopsdadattack.com/2026-12-16-detection-engineering-brief-wednesday-december-16-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let PickleLoads = DeviceFileEvents
+| where Timestamp > ago(7d)
+| where InitiatingProcessFileName =~ "python.exe"
+| where ActionType == "FileRead"
+| where FileName endswith ".pkl" or FileName endswith ".pickle"
+| where FolderPath matches regex @"(?i)(\\downloads\\|\\temp\\|\\appdata\\|\\tmp\\)"
+| project DeviceId, LoadTime = Timestamp, PklFile = FileName, PklPath = FolderPath, PythonCommandLine = InitiatingProcessCommandLine, PythonProcessId = InitiatingProcessId;
+let SuspiciousChildren = DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where InitiatingProcessFileName =~ "python.exe"
+| where FileName !in~ ("python.exe", "pythonw.exe", "python3.exe", "pip.exe", "pip3.exe", "pytest.exe", "conhost.exe")
+| project DeviceId, DeviceName, SpawnTime = Timestamp, ParentProcessId = InitiatingProcessId, ChildProcess = FileName, ChildCommandLine = ProcessCommandLine;
+PickleLoads
+| join kind=inner SuspiciousChildren on DeviceId, $left.PythonProcessId == $right.ParentProcessId
+| where SpawnTime > LoadTime and datetime_diff('second', SpawnTime, LoadTime) <= 180
+| project DeviceId, DeviceName, LoadTime, SpawnTime, PklFile, PklPath, PythonCommandLine, PythonProcessId, ChildProcess, ChildCommandLine
+| order by LoadTime desc

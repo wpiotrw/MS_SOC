@@ -1,0 +1,26 @@
+// title: Detection 2: VS Code Extension Host Making Outbound Connections to Ethereum RPC Endpoints
+// date: 2026-12-16
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents
+// purpose: From the article: Detection Engineering Brief - Wednesday, December 16, 2026
+// source: https://devsecopsdadattack.com/2026-12-16-detection-engineering-brief-wednesday-december-16-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let EthereumRpcDomains = dynamic(["mainnet.infura.io", "rpc.ankr.com", "eth-mainnet.alchemyapi.io", "cloudflare-eth.com", "api.mycryptoapi.com", "rpc.flashbots.net", "eth.llamarpc.com"]);
+let EthereumRpcPorts = dynamic([8545, 8546, 30303]);
+let VsCodeProcesses = dynamic(["extensionhost.exe", "code.exe", "code-server", "node.exe"]);
+let DomainBased = DeviceNetworkEvents
+| where Timestamp > ago(7d)
+| where InitiatingProcessFileName in~ (VsCodeProcesses)
+| where RemoteUrl has_any (EthereumRpcDomains)
+| extend DetectionBranch = "EthereumRpcDomain";
+let PortBased = DeviceNetworkEvents
+| where Timestamp > ago(7d)
+| where InitiatingProcessFileName in~ (VsCodeProcesses)
+| where RemotePort in (EthereumRpcPorts)
+| where not(RemoteUrl has_any (EthereumRpcDomains))
+| extend DetectionBranch = "EthereumRpcPort";
+union DomainBased, PortBased
+| project DeviceId, DeviceName, Timestamp, InitiatingProcessFileName, InitiatingProcessCommandLine, RemoteUrl, RemoteIP, RemotePort, DetectionBranch
+| order by Timestamp desc

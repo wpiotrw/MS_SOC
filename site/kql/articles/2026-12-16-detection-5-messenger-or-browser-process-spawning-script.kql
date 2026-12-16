@@ -1,0 +1,28 @@
+// title: Detection 5: Messenger or Browser Process Spawning Script Interpreter or Dropping Executable to User-Writable Directory
+// date: 2026-12-16
+// product: Defender for Endpoint
+// tables: DeviceFileEvents, DeviceProcessEvents
+// purpose: From the article: Detection Engineering Brief - Wednesday, December 16, 2026
+// source: https://devsecopsdadattack.com/2026-12-16-detection-engineering-brief-wednesday-december-16-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let MessengerBrowserProcesses = dynamic(["telegram.exe", "discord.exe", "slack.exe", "teams.exe", "viber.exe", "whatsapp.exe", "skype.exe", "chrome.exe", "msedge.exe", "firefox.exe", "opera.exe", "brave.exe"]);
+let ScriptInterpreters = dynamic(["cmd.exe", "powershell.exe", "wscript.exe", "cscript.exe", "mshta.exe", "rundll32.exe", "regsvr32.exe"]);
+let SpawnEvents = DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where InitiatingProcessFileName in~ (MessengerBrowserProcesses)
+| where FileName in~ (ScriptInterpreters)
+| extend EventType = "ScriptInterpreterSpawn", EventTime = Timestamp
+| project DeviceId, DeviceName, EventTime, EventType, ParentProcess = InitiatingProcessFileName, ParentProcessId = InitiatingProcessId, ChildProcess = FileName, ChildCommandLine = ProcessCommandLine, DroppedFile = "", DropPath = "";
+let DropEvents = DeviceFileEvents
+| where Timestamp > ago(7d)
+| where InitiatingProcessFileName in~ (MessengerBrowserProcesses)
+| where ActionType == "FileCreated"
+| where FolderPath matches regex @"(?i)(\\appdata\\|\\temp\\)"
+| where FileName endswith ".exe" or FileName endswith ".dll" or FileName endswith ".bat" or FileName endswith ".ps1"
+| extend EventType = "ExecutableDrop", EventTime = Timestamp
+| project DeviceId, DeviceName = "", EventTime, EventType, ParentProcess = InitiatingProcessFileName, ParentProcessId = InitiatingProcessId, ChildProcess = "", ChildCommandLine = "", DroppedFile = FileName, DropPath = FolderPath;
+union SpawnEvents, DropEvents
+| project DeviceId, DeviceName, EventTime, EventType, ParentProcess, ParentProcessId, ChildProcess, ChildCommandLine, DroppedFile, DropPath
+| order by EventTime desc
