@@ -1,7 +1,7 @@
 {
  "read": "2026-12-16",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 692,
+ "count": 685,
  "note": null,
  "messages": [
   {
@@ -9697,34 +9697,6 @@
    "rm": []
   },
   {
-   "id": "MC1481309",
-   "title": "Microsoft Entra ID: Enhance protection of the authentication experience by blocking external script injection",
-   "services": [
-    "Microsoft 365 suite",
-    "Microsoft Entra"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": false,
-   "actionBy": "2026-10-19",
-   "start": "2026-09-28",
-   "end": "2026-12-16",
-   "modified": "2026-09-28",
-   "tags": [
-    "Admin impact",
-    "Feature update",
-    "User impact"
-   ],
-   "summary": "[What and why] As part of Microsoft's Secure Future Initiative, we are strengthening the security of the Microsoft Entra ID sign-in experience by introducing additional Content Security Policy (CSP) protections. This change helps protect users from threats such as cross-site scripting (XSS) by allowing only trusted Microsoft-hosted scripts to run during authentication and blocking unauthorized or …",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "General Availability (Worldwide): Beginning in mid-October 2026 and expected to complete by late October 2026."
-   ],
-   "bodyHash": "8ed39bad5ce7caac",
-   "rm": []
-  },
-  {
    "id": "MC1481313",
    "title": "(Updated) Microsoft Purview | DLM: Legacy Teams retention policies that cover Copilot will be treated as Teams-only",
    "services": [
@@ -9784,36 +9756,6 @@
    "bodyHash": "07bd6353c8977910",
    "rm": [
     "570844"
-   ]
-  },
-  {
-   "id": "MC1481316",
-   "title": "Microsoft Teams: Enable Teams apps and agents for existing applications in your organization",
-   "services": [
-    "Microsoft Teams"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-09-28",
-   "end": "2026-12-16",
-   "modified": "2026-09-28",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "User impact"
-   ],
-   "summary": "[What and why] Organizations often use third-party applications such as ServiceNow, Workday, Jira, and others, but the corresponding Microsoft Teams apps and agents may not be enabled for users. As a result, users may switch between Teams and other applications even when an integrated Teams experience is available. With this feature, admins can discover Teams apps and agents that correspond to app…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Targeted Release: Beginning in early November 2026 and expected to complete by mid-November 2026.",
-    "General Availability (Worldwide, GCC): Beginning in early November 2026 and expected to complete by mid-November 2026."
-   ],
-   "bodyHash": "3b5c68f218dd36d0",
-   "rm": [
-    "569608"
    ]
   },
   {
@@ -9934,26 +9876,24 @@
     "Dynamics 365 Apps"
    ],
    "category": "planForChange",
-   "severity": "normal",
+   "severity": "high",
    "major": true,
    "actionBy": null,
    "start": "2026-09-30",
-   "end": "2027-12-31",
-   "modified": "2026-10-26",
+   "end": "2027-07-31",
+   "modified": "2026-12-16",
    "tags": [
     "Admin impact",
     "Updated message"
    ],
-   "summary": "Beginning November 9, 2026, we are introducing staged storage validation for supported Dynamics 365 applications. The change gives administrators clearer visibility into storage use, advance notice of potential restrictions, and several ways to remain within capacity, including removing unneeded data, adding capacity, or enabling pay-as-you-go for sandbox environments. If no corrective action is i…",
+   "summary": "Beginning January 13, 2027 , we will introduce storage validation for supported Dynamics 365 applications through a phased rollout across regions. The timing may vary by region, and not all eligible customers will be affected on the rollout start date. This change will give administrators clearer visibility into storage usage and advance notice of potential restrictions. To prepare, administrators…",
    "when": null,
    "prepare": null,
    "dates": [
-    "Beginning November 9, 2026, we are introducing staged storage validation for supported Dynamics 365 applications.",
-    "Deployment Timeline: Rollout begins : November 9, 2026.",
-    "Rollout completion : December 14, 2026.",
-    "Review your environment(s) and perform the following actions before November 9, 2026 : Review Database, File, and Log capacity in the Power Platform admin center ."
+    "Beginning January 13, 2027 , we will introduce storage validation for supported Dynamics 365 applications through a phased rollout across regions.",
+    "Review your environment(s) and perform the following actions before January 13, 2027 : Review Database, File, and Log capacity in the Power Platform admin center ."
    ],
-   "bodyHash": "175382a4f63d90cb",
+   "bodyHash": "9d0b0b1f39b9d2d3",
    "rm": []
   },
   {
@@ -11997,37 +11937,6 @@
    "rm": []
   },
   {
-   "id": "MC1515929",
-   "title": "Microsoft Teams: GitHub app consolidation and legacy GitHub app deprecation",
-   "services": [
-    "Microsoft Teams"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-10-19",
-   "end": "2026-12-16",
-   "modified": "2026-10-19",
-   "tags": [
-    "Admin impact",
-    "Retirement",
-    "User impact"
-   ],
-   "summary": "[What and Why:] We are consolidating GitHub Notifications and GitHub Copilot capabilities into a single GitHub app in Microsoft Teams. The new app brings repository updates and GitHub Copilot coding capabilities together, so users can follow GitHub activity and act on it within Teams. As part of this consolidation, the legacy GitHub app will be deprecated by November 16, 2026 and displayed as GitH…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "As part of this consolidation, the legacy GitHub app will be deprecated by November 16, 2026 and displayed as GitHub (deprecated) until it is retired.",
-    "General Availability (Worldwide): We will begin rolling out in mid-October 2026 and expect to complete by mid-November 2026.",
-    "Legacy GitHub app deprecation: The legacy app will be deprecated on November 16, 2026.",
-    "Users should remove it from their Teams conversations and add the new GitHub app to those conversations before November 16, 2026.",
-    "Notify affected users to remove the legacy GitHub app from Teams conversations and add the new GitHub app before November 16, 2026."
-   ],
-   "bodyHash": "9e306e0fb7994fa9",
-   "rm": []
-  },
-  {
    "id": "MC1515930",
    "title": "Cowork browser use setting renamed to Browser use in Microsoft Copilot",
    "services": [
@@ -12939,33 +12848,6 @@
    ]
   },
   {
-   "id": "MC1526679",
-   "title": "Microsoft Teams Default meeting template",
-   "services": [
-    "Microsoft Teams"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-10-26",
-   "end": "2026-12-16",
-   "modified": "2026-10-26",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "User impact"
-   ],
-   "summary": "[What and Why:] Default Meeting Templates enable IT admins to automatically apply their organization’s preferred meeting options whenever users schedule a Teams meeting through Outlook or Teams calendar. This helps organizations apply meeting options (including protection meeting options) at scale, and reduce the need for organizers to manually configure meeting options. [Rollout Schedule:] Genera…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "General Availability (Worldwide): We will begin rolling out in early November 2026 and expect to complete by mid November 2026."
-   ],
-   "bodyHash": "49c2d2697aaf82ce",
-   "rm": []
-  },
-  {
    "id": "MC1526780",
    "title": "New MSRC blog: Microsoft’s response to compromised eMudhra certificate authority keys",
    "services": [
@@ -13848,33 +13730,6 @@
    "rm": []
   },
   {
-   "id": "MC1532241",
-   "title": "Microsoft Defender XDR: Investigate suspicious Microsoft Teams calls and meetings with advanced hunting",
-   "services": [
-    "Microsoft Defender XDR"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-10-30",
-   "end": "2026-12-16",
-   "modified": "2026-10-30",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "User impact"
-   ],
-   "summary": "[What and why] When investigating a suspicious Microsoft Teams call or meeting, your security team needs to understand what happened, who initiated the activity, and the organization associated with the initiator. The CallActivityEvents table in Microsoft Defender XDR advanced hunting provides visibility into activities performed during Teams calls and meetings in your organization. Security teams…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "General Availability (Worldwide): Beginning in early November 2026 and expected to complete by mid-November 2026."
-   ],
-   "bodyHash": "b5d9be345b7652eb",
-   "rm": []
-  },
-  {
    "id": "MC1532242",
    "title": "(Updated) Microsoft Teams: Pinch to zoom in on shared screens",
    "services": [
@@ -14402,33 +14257,6 @@
    "rm": []
   },
   {
-   "id": "MC1537495",
-   "title": "Microsoft 365 Copilot: Discover featured AI Skills Navigator playlists in Learning Agent",
-   "services": [
-    "Microsoft 365 Copilot Chat"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-11-03",
-   "end": "2026-12-16",
-   "modified": "2026-11-03",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "User impact"
-   ],
-   "summary": "[What and why] Microsoft is bringing featured playlists from AI Skills Navigator into Learning Agent in Microsoft 365 Copilot. Featured playlists bring related learning resources together around a role, product, or skill. Users can discover these structured collections through natural language conversations in Learning Agent, helping them spend less time searching individual learning resources and…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "General Availability (Worldwide): Beginning in mid-November 2026 and expected to complete by mid-November 2026."
-   ],
-   "bodyHash": "a23dd503bd00e8e4",
-   "rm": []
-  },
-  {
    "id": "MC1537497",
    "title": "Microsoft Teams Rooms: Refreshed Analytics",
    "services": [
@@ -14509,33 +14337,6 @@
     "General Availability (Worldwide): We will begin rolling out in early January 2027 (previously late November 2026) and expect to complete by end of January 2027 (previously late December 2026)."
    ],
    "bodyHash": "3205e69505705220",
-   "rm": []
-  },
-  {
-   "id": "MC1539000",
-   "title": "Microsoft Outlook: Search within a selected folder",
-   "services": [
-    "Exchange Online"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-11-05",
-   "end": "2026-12-16",
-   "modified": "2026-11-05",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "User impact"
-   ],
-   "summary": "[What and why] Users can now select a mail folder and scope Outlook search results to that folder. This update gives users more control over their searches by helping them narrow results to a specific folder. [Rollout schedule] General Availability (Worldwide, GCC, GCC High, DoD): We will begin rolling out in mid-November 2026 and expect to complete in mid-November 2026 . [Impact on your organizat…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "General Availability (Worldwide, GCC, GCC High, DoD): We will begin rolling out in mid-November 2026 and expect to complete in mid-November 2026 ."
-   ],
-   "bodyHash": "e7149ffd62082194",
    "rm": []
   },
   {
@@ -24422,6 +24223,75 @@
    "id": "MC1575980",
    "type": "removed",
    "title": "Updates available for Microsoft 365 Apps for Current Channel",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-16",
+   "id": "MC1483528",
+   "type": "changed",
+   "title": "Dynamics 365 and Power Platform– Information about storage validation for Dataverse-only tenants",
+   "fields": {
+    "severity": [
+     "normal",
+     "high"
+    ],
+    "end": [
+     "2027-12-31",
+     "2027-07-31"
+    ],
+    "bodyHash": [
+     "175382a4f63d90cb",
+     "9d0b0b1f39b9d2d3"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "id": "MC1481309",
+   "type": "removed",
+   "title": "Microsoft Entra ID: Enhance protection of the authentication experience by blocking external script injection",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-16",
+   "id": "MC1481316",
+   "type": "removed",
+   "title": "Microsoft Teams: Enable Teams apps and agents for existing applications in your organization",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-16",
+   "id": "MC1515929",
+   "type": "removed",
+   "title": "Microsoft Teams: GitHub app consolidation and legacy GitHub app deprecation",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-16",
+   "id": "MC1526679",
+   "type": "removed",
+   "title": "Microsoft Teams Default meeting template",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-16",
+   "id": "MC1532241",
+   "type": "removed",
+   "title": "Microsoft Defender XDR: Investigate suspicious Microsoft Teams calls and meetings with advanced hunting",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-16",
+   "id": "MC1537495",
+   "type": "removed",
+   "title": "Microsoft 365 Copilot: Discover featured AI Skills Navigator playlists in Learning Agent",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-16",
+   "id": "MC1539000",
+   "type": "removed",
+   "title": "Microsoft Outlook: Search within a selected folder",
    "fields": {}
   }
  ]

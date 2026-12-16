@@ -1,35 +1,18 @@
 {
- "read": "2026-12-16T05:57Z",
+ "read": "2026-12-16T17:10Z",
  "source": "https://msadminroles.com/",
  "sourceLabel": "msadminroles.com",
  "sourceNote": "Daniel Bradley's msadminroles.com - built-in role definitions as his tenant reads them",
  "thereRead": null,
- "ourRead": "2026-12-09T20:49Z",
+ "ourRead": "2026-12-16T17:09Z",
  "keepDays": 90,
  "counts": {
   "rolesThere": 150,
-  "rolesDiffering": 1,
-  "thereOnly": 3,
+  "rolesDiffering": 0,
+  "thereOnly": 0,
   "oursOnly": 0
  },
- "roles": {
-  "Cloud Device Administrator": {
-   "templateId": "7698a772-787b-4ac8-901f-60d6b08affd2",
-   "there": [
-    "microsoft.directory/devices/extensionAttributeSet1/update",
-    "microsoft.directory/devices/extensionAttributeSet2/update",
-    "microsoft.directory/devices/extensionAttributeSet3/update"
-   ],
-   "ours": [],
-   "firstNoticed": {
-    "microsoft.directory/devices/extensionAttributeSet1/update": "2026-12-16",
-    "microsoft.directory/devices/extensionAttributeSet2/update": "2026-12-16",
-    "microsoft.directory/devices/extensionAttributeSet3/update": "2026-12-16"
-   },
-   "thereVersion": 2,
-   "thereSince": "2026-12-16"
-  }
- },
+ "roles": {},
  "events": [
   {
    "day": "2026-12-16",
