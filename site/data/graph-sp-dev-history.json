@@ -1,17 +1,138 @@
 {
- "updated": "2026-12-15T12:01Z",
+ "updated": "2026-12-16T05:56Z",
  "baseline": "2026-10-18T20:23Z",
- "lastRead": "2026-12-15T12:01Z",
+ "lastRead": "2026-12-16T05:56Z",
  "rolesNote": null,
  "keepDays": 90,
  "counts": {
-  "names": 1112,
-  "application": 801,
-  "delegated": 892,
+  "names": 1118,
+  "application": 810,
+  "delegated": 898,
   "rsc": 60,
   "roles": 150
  },
  "events": [
+  {
+   "seen": "2026-12-16T05:56Z",
+   "day": "2026-12-16",
+   "surface": "permission",
+   "name": "AppRegistration.Create",
+   "change": "added",
+   "type": "Application+Delegated",
+   "before": null,
+   "after": "Application, Delegated (consent: Admin)",
+   "text": "Allows the app to create new registrations for applications without a signed-in user."
+  },
+  {
+   "seen": "2026-12-16T05:56Z",
+   "day": "2026-12-16",
+   "surface": "permission",
+   "name": "AppRegistration.DeleteRestore.All",
+   "change": "added",
+   "type": "Application+Delegated",
+   "before": null,
+   "after": "Application, Delegated (consent: Admin)",
+   "text": "Allows the app to soft delete and restore application objects without a signed-in user."
+  },
+  {
+   "seen": "2026-12-16T05:56Z",
+   "day": "2026-12-16",
+   "surface": "permission",
+   "name": "AppRegistration.EnableDisable.All",
+   "change": "added",
+   "type": "Application+Delegated",
+   "before": null,
+   "after": "Application, Delegated (consent: Admin)",
+   "text": "Allows the app to enable or disable applications without a signed-in user."
+  },
+  {
+   "seen": "2026-12-16T05:56Z",
+   "day": "2026-12-16",
+   "surface": "permission",
+   "name": "DynamicPermissionAssignments.Read.All",
+   "change": "type-added",
+   "type": "Application",
+   "before": null,
+   "after": "Application",
+   "text": "Allows the app to read all governed Dynamic Access assignments and their lifecycle state in your organization for administrative inspection without a signed-in user. Does not authorize changes or linked request content, and is not an inventory of all native grants."
+  },
+  {
+   "seen": "2026-12-16T05:56Z",
+   "day": "2026-12-16",
+   "surface": "permission",
+   "name": "DynamicPermissionRequests.Read.All",
+   "change": "type-added",
+   "type": "Application",
+   "before": null,
+   "after": "Application",
+   "text": "Allows the app to read all Dynamic Access requests in your organization for administrative inspection without a signed-in user. Includes assessment and approval history. Does not allow approval decisions, other changes, or access to session conversations."
+  },
+  {
+   "seen": "2026-12-16T05:56Z",
+   "day": "2026-12-16",
+   "surface": "permission",
+   "name": "DynamicPermissionSessions.Read.All",
+   "change": "type-added",
+   "type": "Application",
+   "before": null,
+   "after": "Application",
+   "text": "Allows the app to read all Dynamic Access sessions in your organization for administrative inspection without a signed-in user. Includes intent and clarification content. Does not allow session creation, continuation, submission, or other changes."
+  },
+  {
+   "seen": "2026-12-16T05:56Z",
+   "day": "2026-12-16",
+   "surface": "permission",
+   "name": "DynamicPermissionSettings.Read.All",
+   "change": "added",
+   "type": "Application+Delegated",
+   "before": null,
+   "after": "Application, Delegated (consent: Admin)",
+   "text": "Allows the app to read tenant-wide Dynamic Permissions resource eligibility settings without a signed-in user. Does not allow changes or grant access to resources."
+  },
+  {
+   "seen": "2026-12-16T05:56Z",
+   "day": "2026-12-16",
+   "surface": "permission",
+   "name": "DynamicPermissionSettings.ReadWrite.All",
+   "change": "added",
+   "type": "Application+Delegated",
+   "before": null,
+   "after": "Application, Delegated (consent: Admin)",
+   "text": "Allows the app to read and update tenant-wide Dynamic Permissions resource eligibility settings without a signed-in user. Does not grant access to resources, register native resource providers, or bypass authorization policies."
+  },
+  {
+   "seen": "2026-12-16T05:56Z",
+   "day": "2026-12-16",
+   "surface": "permission",
+   "name": "ServicePrincipal.DeleteRestore.All",
+   "change": "added",
+   "type": "Application+Delegated",
+   "before": null,
+   "after": "Application, Delegated (consent: Admin)",
+   "text": "Allows the app to soft delete and restore service principals without a signed-in user."
+  },
+  {
+   "seen": "2026-12-16T05:56Z",
+   "day": "2026-12-16",
+   "surface": "permission",
+   "name": "ThreatHunting.ReadWrite.All",
+   "change": "text",
+   "type": "Application",
+   "before": "Allows the app to run hunting queries and to read and write shared hunting functions, without a signed-in user.",
+   "after": "Allows the app to run hunting queries, read, create, update, and delete the organization's shared Defender saved hunting queries, and read and write shared hunting functions, without a signed-in user.",
+   "text": ""
+  },
+  {
+   "seen": "2026-12-16T05:56Z",
+   "day": "2026-12-16",
+   "surface": "permission",
+   "name": "ThreatHunting.ReadWrite.All",
+   "change": "text",
+   "type": "Delegated",
+   "before": "Allows the app to run hunting queries and to read and write hunting functions, on behalf of the signed-in user.",
+   "after": "Allows the app to run hunting queries, read, create, update, and delete the signed-in user's private and the organization's shared Defender saved hunting queries, and read and write hunting functions, on behalf of the signed-in user.",
+   "text": ""
+  },
   {
    "seen": "2026-12-08T18:16Z",
    "day": "2026-12-08",

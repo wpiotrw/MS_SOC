@@ -1,5 +1,5 @@
 {
- "read": "2026-12-09T20:50Z",
+ "read": "2026-12-16T05:57Z",
  "source": "https://msadminroles.com/",
  "sourceLabel": "msadminroles.com",
  "sourceNote": "Daniel Bradley's msadminroles.com - built-in role definitions as his tenant reads them",
@@ -8,12 +8,40 @@
  "keepDays": 90,
  "counts": {
   "rolesThere": 150,
-  "rolesDiffering": 0,
-  "thereOnly": 0,
+  "rolesDiffering": 1,
+  "thereOnly": 3,
   "oursOnly": 0
  },
- "roles": {},
+ "roles": {
+  "Cloud Device Administrator": {
+   "templateId": "7698a772-787b-4ac8-901f-60d6b08affd2",
+   "there": [
+    "microsoft.directory/devices/extensionAttributeSet1/update",
+    "microsoft.directory/devices/extensionAttributeSet2/update",
+    "microsoft.directory/devices/extensionAttributeSet3/update"
+   ],
+   "ours": [],
+   "firstNoticed": {
+    "microsoft.directory/devices/extensionAttributeSet1/update": "2026-12-16",
+    "microsoft.directory/devices/extensionAttributeSet2/update": "2026-12-16",
+    "microsoft.directory/devices/extensionAttributeSet3/update": "2026-12-16"
+   },
+   "thereVersion": 2,
+   "thereSince": "2026-12-16"
+  }
+ },
  "events": [
+  {
+   "day": "2026-12-16",
+   "name": "Cloud Device Administrator",
+   "change": "there-only",
+   "actions": [
+    "microsoft.directory/devices/extensionAttributeSet1/update",
+    "microsoft.directory/devices/extensionAttributeSet2/update",
+    "microsoft.directory/devices/extensionAttributeSet3/update"
+   ],
+   "thereSince": "2026-12-16"
+  },
   {
    "day": "2026-11-14",
    "name": "AI Administrator",

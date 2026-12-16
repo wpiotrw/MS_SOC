@@ -1,7 +1,7 @@
 {
- "read": "2026-12-15",
+ "read": "2026-12-16",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 685,
+ "count": 692,
  "note": null,
  "messages": [
   {
@@ -6071,26 +6071,26 @@
    "major": true,
    "actionBy": "2026-10-01",
    "start": "2026-08-03",
-   "end": "2027-01-11",
-   "modified": "2026-11-23",
+   "end": "2027-02-15",
+   "modified": "2026-12-15",
    "tags": [
     "Admin impact",
     "Retirement",
     "Updated message",
     "User impact"
    ],
-   "summary": "Updated November 23, 2026: We have updated the timeline. Gov rollout of this feature is still paused at this time. We will communicate via Message center when we are ready to proceed. We apologize for any inconvenience. [What and Why:] Exchange Web Services (EWS) deprecation begins October 1, 2026 . Cross-tenant collaboration features — Free/Busy, MailTips, and Calendar Sharing — currently rely on…",
+   "summary": "Updated December 15, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] Exchange Web Services (EWS) deprecation begins October 1, 2026 . Cross-tenant collaboration features — Free/Busy, MailTips, and Calendar Sharing — currently rely on EWS. Cross-tenant Free/Busy, MailTips will be available by September 2026 and Calendar Sharing will be available by early December 20…",
    "when": null,
    "prepare": null,
    "dates": [
-    "Updated November 23, 2026: We have updated the timeline.",
+    "Updated December 15, 2026: We have updated the timeline.",
     "Exchange Web Services (EWS) deprecation begins October 1, 2026 .",
     "Cross-tenant Free/Busy, MailTips will be available by September 2026 and Calendar Sharing will be available by early December 2026 (previously late November) via Microsoft 365 Cross-Tenant Access Policy, which replaces EWS-based cross-tenant collaboration.",
-    "Worldwide: We will begin rolling out in August 2026 and expect to complete by September 15, 2026 for Free/Busy, Mailtips and December 4, 2026 (previously November 23) for Calendar Sharing.",
+    "GCC High, DoD: We have resumed rolling out and expect to complete by mid-January 2027 .",
     "What happens if I do nothing: Starting October 1, 2026, Exchange Web Services (EWS) will be gradually disabled in line with previous communications linked to this message.",
     "EWS access through this extension will remain available until the final EWS shutdown on April 1, 2027."
    ],
-   "bodyHash": "ecc8367bf164563c",
+   "bodyHash": "cea69b5336213088",
    "rm": []
   },
   {
@@ -7443,7 +7443,7 @@
    "actionBy": null,
    "start": "2026-08-31",
    "end": "2027-09-27",
-   "modified": "2026-08-31",
+   "modified": "2026-12-15",
    "tags": [
     "Admin impact",
     "Retirement",
@@ -7456,11 +7456,11 @@
     "Beginning March 1, 2027 , classic publishing site creation and publishing feature activation will be disabled for all existing tenants.",
     "Beginning October 1, 2028 , all existing classic user-created pages will be set to read-only and custom scripting enforcement will extend to all tenants.",
     "Worldwide: We will begin rolling out early March 2027 and expect to complete by early April 2027.",
-    "GCC: We will begin rolling out early May 2026 and expect to complete by late May 2027.",
+    "GCC: We will begin rolling out early May 2027 and expect to complete by late May 2027.",
     "GCC High: We will begin rolling out early May 2027 and expect to complete by late May 2027.",
     "DoD: We will begin rolling out mid-June 2027 and expect to complete by early July 2027."
    ],
-   "bodyHash": "b5ae33c64eeaaca8",
+   "bodyHash": "e75e7bfe6a0fab69",
    "rm": []
   },
   {
@@ -11637,29 +11637,31 @@
   },
   {
    "id": "MC1509780",
-   "title": "Intune ending support for Windows MDM-only enrollment CNAME auto-discovery",
+   "title": "(Updated) Intune ending support for Windows MDM-only enrollment CNAME auto-discovery",
    "services": [
     "Microsoft Intune"
    ],
    "category": "planForChange",
    "severity": "normal",
    "major": false,
-   "actionBy": "2027-01-15",
+   "actionBy": "2026-12-15",
    "start": "2026-10-15",
-   "end": "2027-03-31",
-   "modified": "2026-10-15",
+   "end": "2027-02-01",
+   "modified": "2026-12-16",
    "tags": [
     "Admin impact",
     "Retirement",
+    "Updated message",
     "User impact"
    ],
-   "summary": "Starting January 15, 2027 , or soon after, Intune will no longer support domain name server (DNS) CNAME-based auto-discovery for Windows MDM-only enrollment scenarios. Enrollments managed through Microsoft Entra ID or other identity platforms are not affected by this change. Organizations that currently rely on an EnterpriseEnrollment DNS CNAME record for Windows MDM-only enrollment will need user…",
+   "summary": "Updated December 15, 2026: We have updated the effective date. Thank you for your patience. Starting December 15, 2026 , or soon after, Intune will no longer support domain name server (DNS) CNAME-based auto-discovery for Windows MDM-only enrollment scenarios. Enrollments managed through Microsoft Entra ID or other identity platforms are not affected by this change. Organizations that currently re…",
    "when": null,
    "prepare": "If your organization uses Windows MDM-only enrollment with CNAME auto-discovery, review and update your enrollment guidance, documentation, provisioning instructions, or help desk procedures before this change. For more details, review the blog: Preparing for end of support for CNAME auto-discovery in Windows MDM-only enrollment.",
    "dates": [
-    "Starting January 15, 2027 , or soon after, Intune will no longer support domain name server (DNS) CNAME-based auto-discovery for Windows MDM-only enrollment scenarios."
+    "Updated December 15, 2026: We have updated the effective date.",
+    "Starting December 15, 2026 , or soon after, Intune will no longer support domain name server (DNS) CNAME-based auto-discovery for Windows MDM-only enrollment scenarios."
    ],
-   "bodyHash": "8d5d7198fc0af457",
+   "bodyHash": "0293bb5f4f766a98",
    "rm": []
   },
   {
@@ -13524,6 +13526,34 @@
     "General Availability (Worldwide): We will begin rolling out in mid-November 2026 and expect to complete by mid-November 2026."
    ],
    "bodyHash": "db8a2e7e560ba3a5",
+   "rm": []
+  },
+  {
+   "id": "MC1530610",
+   "title": "SharePoint Lists: Refreshed user experience",
+   "services": [
+    "SharePoint Online"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-10-29",
+   "end": "2027-03-01",
+   "modified": "2026-12-16",
+   "tags": [
+    "Feature update",
+    "Updated message",
+    "User impact"
+   ],
+   "summary": "Updated December 15, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] Microsoft is introducing a refreshed user experience for SharePoint Lists to make common actions easier to find, improve navigation, and provide greater visibility into views and active filters. The refreshed experience includes a reorganized command bar, clearer breadcrumb navigation for lists th…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "Updated December 15, 2026: We have updated the timeline.",
+    "General Availability (Worldwide): We will begin rolling out in mid-December 2026 and expect to complete by end of January 2027 (previously late December 2026)."
+   ],
+   "bodyHash": "a3e7ec5455bf071c",
    "rm": []
   },
   {
@@ -17245,7 +17275,7 @@
   },
   {
    "id": "MC1574658",
-   "title": "Reactions support for 100,000 person Events",
+   "title": "(Updated) Reactions support for 100,000 person Events",
    "services": [
     "Microsoft Teams"
    ],
@@ -17254,19 +17284,21 @@
    "major": false,
    "actionBy": null,
    "start": "2026-12-01",
-   "end": "2027-02-01",
-   "modified": "2026-12-01",
+   "end": "2027-03-01",
+   "modified": "2026-12-15",
    "tags": [
     "New feature",
+    "Updated message",
     "User impact"
    ],
-   "summary": "[What and Why:] With this new update, users in events that scale to 100,000 users can send reactions, and see reactions that are sent by others in the Event. This message is associated with Microsoft 365 Roadmap ID 581719. [Rollout Schedule:] General Availability (Worldwide): We will begin rolling out mid January 2026 and expect to complete by late January 2026. [Impact on Your Organization:] User…",
+   "summary": "Updated December 15, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] With this new update, users in events that scale to 100,000 users can send reactions, and see reactions that are sent by others in the Event. This message is associated with Microsoft 365 Roadmap ID 581719. [Rollout Schedule:] General Availability (Worldwide): We will begin rolling out mid-January…",
    "when": null,
    "prepare": null,
    "dates": [
-    "General Availability (Worldwide): We will begin rolling out mid January 2026 and expect to complete by late January 2026."
+    "Updated December 15, 2026: We have updated the timeline.",
+    "General Availability (Worldwide): We will begin rolling out mid-January 2027 and expect to complete by late January 2027."
    ],
-   "bodyHash": "a6c5620e21d70805",
+   "bodyHash": "0c4556ff6ce605fd",
    "rm": [
     "581719"
    ]
@@ -17679,29 +17711,6 @@
    "rm": []
   },
   {
-   "id": "MC1575980",
-   "title": "Updates available for Microsoft 365 Apps for Current Channel",
-   "services": [
-    "Microsoft 365 apps"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-12-02",
-   "end": "2026-12-16",
-   "modified": "2026-12-02",
-   "tags": [
-    "Feature update"
-   ],
-   "summary": "We've released updates to the following update channel for Microsoft 365 Apps: Current Channel [When this will happen:] We'll be gradually rolling out this update of Microsoft 365 Apps to users on that update channel starting December 1st, 2026 (PST). [How this will affect your organization:] If your Microsoft 365 Apps clients are configured to automatically update from the Office Content Delivery…",
-   "when": "We'll be gradually rolling out this update of Microsoft 365 Apps to users on that update channel starting December 1st, 2026 (PST).",
-   "prepare": "To get more details about this update view the following release notes: Current Channel.",
-   "dates": [],
-   "bodyHash": "e59749341c5d2c01",
-   "rm": []
-  },
-  {
    "id": "MC1577060",
    "title": "Windows Autopatch: Client Broker retirement and optional removal",
    "services": [
@@ -17767,7 +17776,7 @@
    "actionBy": null,
    "start": "2026-12-02",
    "end": "2027-02-14",
-   "modified": "2026-12-02",
+   "modified": "2026-12-16",
    "tags": [
     "Admin impact",
     "New feature",
@@ -17933,7 +17942,7 @@
    "actionBy": null,
    "start": "2026-12-04",
    "end": "2027-01-31",
-   "modified": "2026-12-04",
+   "modified": "2026-12-16",
    "tags": [
     "New feature",
     "User impact"
@@ -18091,7 +18100,7 @@
    "actionBy": null,
    "start": "2026-12-07",
    "end": "2027-01-25",
-   "modified": "2026-12-07",
+   "modified": "2026-12-16",
    "tags": [
     "Admin impact",
     "New feature"
@@ -18289,7 +18298,7 @@
    "actionBy": null,
    "start": "2026-12-08",
    "end": "2027-05-28",
-   "modified": "2026-12-08",
+   "modified": "2026-12-16",
    "tags": [
     "Admin impact",
     "New feature",
@@ -19213,6 +19222,187 @@
    ]
   },
   {
+   "id": "MC1594320",
+   "title": "Content Editor web part removes script from linked files",
+   "services": [
+    "SharePoint Online"
+   ],
+   "category": "preventOrFixIssue",
+   "severity": "high",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-15",
+   "end": "2027-02-15",
+   "modified": "2026-12-15",
+   "tags": [
+    "Admin impact",
+    "User impact"
+   ],
+   "summary": "[Note!] This Message Center communication may be updated as more details are confirmed. As mentioned in the Service Health Dashboard communication published under SP1585383, we're providing guidance on how admins can take action to restore the affected rendering functionality on any impacted SharePoint Classic sites. Summary To help protect SharePoint sites from malicious scripts, the classic Cont…",
+   "when": null,
+   "prepare": null,
+   "dates": [],
+   "bodyHash": "ae282efee3a029f8",
+   "rm": []
+  },
+  {
+   "id": "MC1594435",
+   "title": "Configure Windows quality update experience during OOBE",
+   "services": [
+    "Windows"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-15",
+   "end": "2027-12-15",
+   "modified": "2026-12-15",
+   "tags": [
+    "Admin impact"
+   ],
+   "summary": "What and why: A new policy is now available for you to manage the Windows out-of-box experience (OOBE). Normally, devices automatically install the necessary Windows quality updates right during the setup of a new device. However, if you’d like to let users skip this option during OOBE, you can. Configure when to show users the option to skip updates during OOBE with the policy ConfigureOOBEUpdate…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "Rollout schedule: January 2026: The option to install Windows quality updates during OOBE became available.",
+    "November 2026 Windows non-security update: Starting with this update, you can configure when users see the option to skip updates during OOBE."
+   ],
+   "bodyHash": "74a6caa9d90fd0e2",
+   "rm": []
+  },
+  {
+   "id": "MC1594482",
+   "title": "Updates available for Microsoft 365 Apps for Semi-Annual Enterprise Channel",
+   "services": [
+    "Microsoft 365 apps"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-15",
+   "end": "2026-12-29",
+   "modified": "2026-12-15",
+   "tags": [
+    "Feature update"
+   ],
+   "summary": "We've released updates to the following update channel for Microsoft 365 Apps: Semi-Annual Enterprise Channel [When this will happen:] We'll be gradually rolling out this update of Microsoft 365 Apps to users on that update channel starting December 15th, 2026 (PST). [How this will affect your organization:] If your Microsoft 365 Apps clients are configured to automatically update from the Office …",
+   "when": "We'll be gradually rolling out this update of Microsoft 365 Apps to users on that update channel starting December 15th, 2026 (PST).",
+   "prepare": "To get more details about this update view the following release notes: Semi-Annual Enterprise Channel.",
+   "dates": [],
+   "bodyHash": "2b194fbfa59560c2",
+   "rm": []
+  },
+  {
+   "id": "MC1594821",
+   "title": "Ask Microsoft Security: Defending against ARTEX and AI-powered attacks",
+   "services": [
+    "Windows"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-15",
+   "end": "2027-12-15",
+   "modified": "2026-12-15",
+   "tags": [
+    "Admin impact"
+   ],
+   "summary": "Threat actors are using agentic AI frameworks like ARTEX to accelerate real-world attacks, including the active exploitation of vulnerabilities in ASP.NET and IIS. While applying security updates is critical, organizations also need to assess their exposure, investigate potential compromise, and address persistent attacker access. Join experts from Microsoft Threat Intelligence, Microsoft Incident…",
+   "when": null,
+   "prepare": null,
+   "dates": [],
+   "bodyHash": "b2e190a8101b2a12",
+   "rm": []
+  },
+  {
+   "id": "MC1594987",
+   "title": "Microsoft Excel for Windows and Microsoft 365 Apps: 3D Maps retirement",
+   "services": [
+    "Microsoft 365 apps"
+   ],
+   "category": "planForChange",
+   "severity": "normal",
+   "major": true,
+   "actionBy": "2027-03-11",
+   "start": "2026-12-16",
+   "end": "2027-04-16",
+   "modified": "2026-12-16",
+   "tags": [
+    "Admin impact",
+    "Retirement",
+    "User impact"
+   ],
+   "summary": "[What and why] We are retiring 3D Maps (formerly Power Map) from Microsoft Excel for Windows because the Bings Maps REST Services that it relies on are being retired. As of the December 8, 2026 security update, 3D Maps is turned off by default . Starting in mid-March 2027, we will begin to retire 3D Maps from Microsoft 365 Apps, and users will no longer be able to turn it back on after retirement …",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "As of the December 8, 2026 security update, 3D Maps is turned off by default .",
+    "Starting in mid-March 2027, we will begin to retire 3D Maps from Microsoft 365 Apps, and users will no longer be able to turn it back on after retirement reaches a release.",
+    "General Availability (Worldwide): Retirement will begin in mid-March 2027 and is expected to complete by mid-March 2027; however, timing may vary by update channel.",
+    "Before mid-March 2027 , encourage users to export any 3D map tours they want to preserve as videos using the 3D Maps Create Video option or as screenshots of each scene.",
+    "Exporting requires temporarily re-enabling 3D Maps, which is disabled by default after the December 8, 2026 security update."
+   ],
+   "bodyHash": "b408e3a8200fbedb",
+   "rm": []
+  },
+  {
+   "id": "MC1594989",
+   "title": "Microsoft Outlook for Windows: Extended support timeline and migration updates",
+   "services": [
+    "Exchange Online"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-16",
+   "end": "2027-03-05",
+   "modified": "2026-12-16",
+   "tags": [
+    "Admin impact",
+    "Feature update",
+    "User impact"
+   ],
+   "summary": "[What and why] We are extending the support timeline for classic Outlook for Windows from 2029 to at least 2035, aligning with the extended support timeline for Exchange Server on-premises. Organizations can plan their transition to new Outlook around their business needs and readiness. Both Outlook desktop apps will remain fully supported as we continue to deliver Copilot capabilities, visual imp…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "General Availability (Worldwide): Rollout of the new launch button capability will begin in January 2027 and is expected to complete in January 2027.",
+    "Public blogs and documentation will be updated beginning in early January 2027, as described below.",
+    "Beginning in early January 2027, we will update the public blogs and documentation that currently reference support for classic Outlook until at least 2029.",
+    "Beginning in January 2027, administrators can configure classic Outlook to replace the existing toggle with a button that launches new Outlook without closing classic Outlook.",
+    "To give organizations more flexibility around migration timelines, we are no longer planning to automatically switch customers to new Outlook in March 2027 (previously communicated as the opt-out phase of migration in MC949965 )."
+   ],
+   "bodyHash": "be3d29d3ee7a92df",
+   "rm": []
+  },
+  {
+   "id": "MC1595013",
+   "title": "Updates available for Microsoft 365 Apps for Monthly Enterprise Channel",
+   "services": [
+    "Microsoft 365 apps"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-16",
+   "end": "2026-12-30",
+   "modified": "2026-12-16",
+   "tags": [
+    "Feature update"
+   ],
+   "summary": "We've released updates to the following update channel for Microsoft 365 Apps: Monthly Enterprise Channel [When this will happen:] We'll be gradually rolling out this update of Microsoft 365 Apps to users on that update channel starting December 15th, 2026 (PST). [How this will affect your organization:] If your Microsoft 365 Apps clients are configured to automatically update from the Office Cont…",
+   "when": "We'll be gradually rolling out this update of Microsoft 365 Apps to users on that update channel starting December 15th, 2026 (PST).",
+   "prepare": "To get more details about this update view the following release notes: Monthly Enterprise Channel.",
+   "dates": [],
+   "bodyHash": "4e68b657ef9b89af",
+   "rm": []
+  },
+  {
    "id": "MC676299",
    "title": "(Updated) Retirement of Exchange Web Services in Exchange Online",
    "services": [
@@ -19493,41 +19683,6 @@
   }
  ],
  "changes": [
-  {
-   "date": "2026-11-15",
-   "id": "MC1117115",
-   "type": "removed",
-   "title": "(Updated) Updates to custom scripting in sites and Classic Publishing site creation",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-15",
-   "id": "MC1173930",
-   "type": "removed",
-   "title": "Microsoft SharePoint and OneDrive: General availability of tenant rename with no scale limitations",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-15",
-   "id": "MC1324289",
-   "type": "removed",
-   "title": "[EDU] Free upgrade path to Windows 11 Pro Education for K-12",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-15",
-   "id": "MC1479508",
-   "type": "removed",
-   "title": "Microsoft Planner: Meeting-created plans will expire after 180 days of inactivity",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-15",
-   "id": "MC1509121",
-   "type": "removed",
-   "title": "Choose the data sources AI-powered Data Enrichment uses, including CRM notes",
-   "fields": {}
-  },
   {
    "date": "2026-11-16",
    "id": "MC1218713",
@@ -24108,6 +24263,165 @@
    "id": "MC1515939",
    "type": "removed",
    "title": "Sending from Aliases",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-16",
+   "id": "MC1446796",
+   "type": "changed",
+   "title": "(Updated) Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
+   "fields": {
+    "end": [
+     "2027-01-11",
+     "2027-02-15"
+    ],
+    "bodyHash": [
+     "ecc8367bf164563c",
+     "cea69b5336213088"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "id": "MC1464926",
+   "type": "changed",
+   "title": "Upcoming changes to classic publishing sites, classic user-created pages and custom scripting in SharePoint Online",
+   "fields": {
+    "bodyHash": [
+     "b5ae33c64eeaaca8",
+     "e75e7bfe6a0fab69"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "id": "MC1509780",
+   "type": "changed",
+   "title": "(Updated) Intune ending support for Windows MDM-only enrollment CNAME auto-discovery",
+   "fields": {
+    "title": [
+     "Intune ending support for Windows MDM-only enrollment CNAME auto-discovery",
+     "(Updated) Intune ending support for Windows MDM-only enrollment CNAME auto-discovery"
+    ],
+    "actionBy": [
+     "2027-01-15",
+     "2026-12-15"
+    ],
+    "end": [
+     "2027-03-31",
+     "2027-02-01"
+    ],
+    "tags": [
+     [
+      "Admin impact",
+      "Retirement",
+      "User impact"
+     ],
+     [
+      "Admin impact",
+      "Retirement",
+      "Updated message",
+      "User impact"
+     ]
+    ],
+    "bodyHash": [
+     "8d5d7198fc0af457",
+     "0293bb5f4f766a98"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "id": "MC1530610",
+   "type": "new",
+   "title": "SharePoint Lists: Refreshed user experience",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-16",
+   "id": "MC1574658",
+   "type": "changed",
+   "title": "(Updated) Reactions support for 100,000 person Events",
+   "fields": {
+    "title": [
+     "Reactions support for 100,000 person Events",
+     "(Updated) Reactions support for 100,000 person Events"
+    ],
+    "end": [
+     "2027-02-01",
+     "2027-03-01"
+    ],
+    "tags": [
+     [
+      "New feature",
+      "User impact"
+     ],
+     [
+      "New feature",
+      "Updated message",
+      "User impact"
+     ]
+    ],
+    "bodyHash": [
+     "a6c5620e21d70805",
+     "0c4556ff6ce605fd"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "id": "MC1594320",
+   "type": "new",
+   "title": "Content Editor web part removes script from linked files",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-16",
+   "id": "MC1594435",
+   "type": "new",
+   "title": "Configure Windows quality update experience during OOBE",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-16",
+   "id": "MC1594482",
+   "type": "new",
+   "title": "Updates available for Microsoft 365 Apps for Semi-Annual Enterprise Channel",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-16",
+   "id": "MC1594821",
+   "type": "new",
+   "title": "Ask Microsoft Security: Defending against ARTEX and AI-powered attacks",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-16",
+   "id": "MC1594987",
+   "type": "new",
+   "title": "Microsoft Excel for Windows and Microsoft 365 Apps: 3D Maps retirement",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-16",
+   "id": "MC1594989",
+   "type": "new",
+   "title": "Microsoft Outlook for Windows: Extended support timeline and migration updates",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-16",
+   "id": "MC1595013",
+   "type": "new",
+   "title": "Updates available for Microsoft 365 Apps for Monthly Enterprise Channel",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-16",
+   "id": "MC1575980",
+   "type": "removed",
+   "title": "Updates available for Microsoft 365 Apps for Current Channel",
    "fields": {}
   }
  ]

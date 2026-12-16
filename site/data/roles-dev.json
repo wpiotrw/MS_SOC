@@ -1,9 +1,9 @@
 {
- "read": "2026-12-09T20:50Z",
+ "read": "2026-12-16T05:57Z",
  "source": "our second tenant (tools/graph_sp.py)",
  "sourceLabel": "our developer tenant",
  "sourceNote": "built-in role definitions of our second (developer) tenant, read every 3 hours with the same app permissions",
- "thereRead": "2026-12-08T18:16Z",
+ "thereRead": "2026-12-16T05:56Z",
  "ourRead": "2026-12-09T20:49Z",
  "keepDays": 90,
  "counts": {
@@ -14,6 +14,19 @@
  },
  "roles": {},
  "events": [
+  {
+   "day": "2026-12-16",
+   "name": "Graph permissions",
+   "change": "perms-there-only",
+   "actions": [
+    "AppRegistration.Create",
+    "AppRegistration.DeleteRestore.All",
+    "AppRegistration.EnableDisable.All",
+    "DynamicPermissionSettings.Read.All",
+    "DynamicPermissionSettings.ReadWrite.All",
+    "ServicePrincipal.DeleteRestore.All"
+   ]
+  },
   {
    "day": "2026-11-26",
    "name": "Graph permissions",
@@ -51,10 +64,31 @@
    ]
   }
  ],
- "permsThereOnly": [],
- "permsFirst": {},
+ "permsThereOnly": [
+  "AppRegistration.Create",
+  "AppRegistration.DeleteRestore.All",
+  "AppRegistration.EnableDisable.All",
+  "DynamicPermissionSettings.Read.All",
+  "DynamicPermissionSettings.ReadWrite.All",
+  "ServicePrincipal.DeleteRestore.All"
+ ],
+ "permsFirst": {
+  "AppRegistration.Create": "2026-12-16",
+  "AppRegistration.DeleteRestore.All": "2026-12-16",
+  "AppRegistration.EnableDisable.All": "2026-12-16",
+  "DynamicPermissionSettings.Read.All": "2026-12-16",
+  "DynamicPermissionSettings.ReadWrite.All": "2026-12-16",
+  "ServicePrincipal.DeleteRestore.All": "2026-12-16"
+ },
  "actionsThereOnly": [],
  "actionsFirst": {},
- "permsText": {},
+ "permsText": {
+  "AppRegistration.Create": "Allows the app to create new registrations for applications without a signed-in user.",
+  "AppRegistration.DeleteRestore.All": "Allows the app to soft delete and restore application objects without a signed-in user.",
+  "AppRegistration.EnableDisable.All": "Allows the app to enable or disable applications without a signed-in user.",
+  "DynamicPermissionSettings.Read.All": "Allows the app to read tenant-wide Dynamic Permissions resource eligibility settings without a signed-in user. Does not allow changes or grant access to resources.",
+  "DynamicPermissionSettings.ReadWrite.All": "Allows the app to read and update tenant-wide Dynamic Permissions resource eligibility settings without a signed-in user. Does not grant access to resources, register native resource providers, or bypass authorization policies.",
+  "ServicePrincipal.DeleteRestore.All": "Allows the app to soft delete and restore service principals without a signed-in user."
+ },
  "actionsText": {}
 }
