@@ -2006,6 +2006,73 @@
      "says": "The Chrome policy linked by the post as the temporary workaround to re-enable XSLT."
     }
    ]
+  },
+  {
+   "key": "excel-3d-maps-retirement",
+   "ids": [
+    "MC1594987"
+   ],
+   "title": "Excel for Windows and Microsoft 365 Apps: 3D Maps retirement",
+   "scriptable": false,
+   "checked": "2026-12-16",
+   "why": "3D Maps is a feature of the Excel desktop client that is turned off by default since the 8 December 2026 security update and retires from mid-March 2027; the post names no Microsoft Graph, Exchange Online or Teams PowerShell surface to find or change it, so no script is offered.",
+   "dates": "08/12/2026 - 3D Maps is turned off by default with the December security update; mid-March 2027 - retirement starts in Microsoft 365 Apps (action required by 11/03/2027, timing may vary by update channel).",
+   "sources": [
+    {
+     "t": "Message Center MC1594987",
+     "u": "https://deltapulse.app/item/MC1594987",
+     "says": "3D Maps is off by default since the 8 December 2026 security update and retires from mid-March 2027; users should export tours as video before then."
+    },
+    {
+     "t": "3D Maps is being retired from Excel for Windows | Microsoft Support",
+     "u": "https://support.microsoft.com/excel/3d-maps-is-being-retired-from-excel-for-windows",
+     "says": "Linked from the post as the user-facing explanation of the retirement (not opened by this routine)."
+    }
+   ]
+  },
+  {
+   "key": "intune-windows-mdm-cname-autodiscovery",
+   "ids": [
+    "MC1509780"
+   ],
+   "title": "Intune ends CNAME auto-discovery for Windows MDM-only enrollment",
+   "scriptable": true,
+   "checked": "2026-12-16",
+   "sdk": "Microsoft Graph PowerShell SDK (Microsoft.Graph.Authentication, .Identity.DirectoryManagement, .DeviceManagement); DnsClient module of Windows",
+   "dates": "15/12/2026 or soon after - the effective date in the post as updated on 15/12/2026; existing enrolled devices are not affected.",
+   "blocks": [
+    {
+     "t": "Find domains that still publish an EnterpriseEnrollment CNAME",
+     "kind": "read",
+     "scopes": "Domain.Read.All",
+     "code": "# Read only. Lists the tenant's verified domains and checks which still publish an EnterpriseEnrollment CNAME,\n# the record Windows MDM-only enrollment used for auto-discovery until 15 December 2026 (MC1509780).\n# Resolve-DnsName is in the DnsClient module of Windows; run this on Windows.\nConnect-MgGraph -Scopes 'Domain.Read.All' -NoWelcome\n$domains = Get-MgDomain -All | Where-Object { $_.IsVerified }\nforeach ($d in $domains) {\n    $name = 'enterpriseenrollment.' + $d.Id\n    $rec = Resolve-DnsName -Name $name -Type CNAME -ErrorAction SilentlyContinue | Where-Object { $_.Type -eq 'CNAME' }\n    [pscustomobject]@{ Domain = $d.Id; Record = $name; CnameTarget = ($rec.NameHost -join ', ') }\n}",
+     "src": [
+      "https://deltapulse.app/item/MC1509780",
+      "https://learn.microsoft.com/graph/api/domain-list?view=graph-rest-1.0"
+     ]
+    },
+    {
+     "t": "See how Windows devices enroll today",
+     "kind": "read",
+     "scopes": "DeviceManagementManagedDevices.Read.All",
+     "code": "# Read only. Counts Windows devices in Intune by enrollment type and lists the newest enrollments,\n# so you can see which enrollment paths your users still take after the CNAME change.\nConnect-MgGraph -Scopes 'DeviceManagementManagedDevices.Read.All' -NoWelcome\n$win = Get-MgDeviceManagementManagedDevice -Filter \"operatingSystem eq 'Windows'\" -All `\n    -Property Id, DeviceName, DeviceEnrollmentType, EnrolledDateTime, UserPrincipalName\n$win | Group-Object DeviceEnrollmentType | Sort-Object Count -Descending | Select-Object Name, Count\n$win | Sort-Object EnrolledDateTime -Descending | Select-Object -First 20 DeviceName, DeviceEnrollmentType, EnrolledDateTime, UserPrincipalName",
+     "src": [
+      "https://learn.microsoft.com/graph/api/resources/intune-devices-manageddevice?view=graph-rest-1.0"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "t": "Message Center MC1509780",
+     "u": "https://deltapulse.app/item/MC1509780",
+     "says": "From 15 December 2026 Intune no longer supports EnterpriseEnrollment CNAME auto-discovery for Windows MDM-only enrollment; users enter https://enrollment.manage.microsoft.com/enrollmentserver/discovery.svc when prompted, and Entra-managed enrollments are not affected."
+    },
+    {
+     "t": "managedDevice resource type | Microsoft Learn",
+     "u": "https://learn.microsoft.com/graph/api/resources/intune-devices-manageddevice?view=graph-rest-1.0",
+     "says": "Lists the read-only deviceEnrollmentType property and its values (userEnrollment, windowsAzureADJoin, windowsAutoEnrollment, windowsCoManagement and others)."
+    }
+   ]
   }
  ]
 }
