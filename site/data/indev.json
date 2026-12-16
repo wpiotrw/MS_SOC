@@ -5,12 +5,39 @@
    "intune": 28,
    "w365-agents": 1,
    "w365-business": 1,
-   "w365-enterprise": 20
+   "w365-enterprise": 23
   },
-  "items": 50,
+  "items": 53,
   "notices": 14
  },
  "events": [
+  {
+   "area": "Device management",
+   "day": "2026-12-16",
+   "id": "w365-enterprise:extend-windows-365-reserve-access-with-additional-licenses",
+   "kind": "new",
+   "page": "w365-enterprise",
+   "product": "Windows 365",
+   "title": "Extend Windows 365 Reserve access with additional licenses"
+  },
+  {
+   "area": "Device security",
+   "day": "2026-12-16",
+   "id": "w365-enterprise:business-continuity-and-disaster-recovery-for-windows-365-flex-in-shared-mode",
+   "kind": "new",
+   "page": "w365-enterprise",
+   "product": "Windows 365",
+   "title": "Business continuity and disaster recovery for Windows 365 Flex in shared mode"
+  },
+  {
+   "area": "Device management",
+   "day": "2026-12-16",
+   "id": "w365-enterprise:assign-user-groups-to-cloud-apps",
+   "kind": "new",
+   "page": "w365-enterprise",
+   "product": "Windows 365",
+   "title": "Assign user groups to Cloud Apps"
+  },
   {
    "area": "Device management",
    "day": "2026-12-15",
@@ -448,6 +475,22 @@
    "url": "https://learn.microsoft.com/en-us/windows-365/business/in-development#end-user-manual-connectivity-check"
   },
   {
+   "ado": "64274834",
+   "area": "Device management",
+   "first": "2026-12-16",
+   "id": "w365-enterprise:assign-user-groups-to-cloud-apps",
+   "last": {
+    "day": "2026-12-16",
+    "kind": "new"
+   },
+   "notice": false,
+   "page": "w365-enterprise",
+   "product": "Windows 365",
+   "text": "An upcoming update to Windows 365 Flex in shared mode will let administrators publish Cloud Apps to selected user groups, instead of to every group assigned to the provisioning policy. Administrators will be able to choose one or more apps, select the groups, review the assignments, and publish or unpublish the apps together.",
+   "title": "Assign user groups to Cloud Apps",
+   "url": "https://learn.microsoft.com/en-us/windows-365/enterprise/in-development#assign-user-groups-to-cloud-apps"
+  },
+  {
    "ado": "63001472",
    "area": "Device management",
    "first": "2026-11-29",
@@ -458,6 +501,22 @@
    "text": "Administrators will be able to rename Cloud PCs after they're provisioned. A new name can include details such as a department or agency, which helps organizations apply their naming standards and keeps Cloud PCs compatible with the downstream services that depend on device names. Renames can be applied to a single Cloud PC, to many Cloud PCs at once through bulk device actions, or through the Microsoft Graph API.",
    "title": "Device rename for Windows 365 Enterprise and Windows 365 Flex dedicated Cloud PCs",
    "url": "https://learn.microsoft.com/en-us/windows-365/enterprise/in-development#device-rename-for-windows-365-enterprise-and-windows-365-flex-dedicated-cloud-pcs"
+  },
+  {
+   "ado": "64896068",
+   "area": "Device management",
+   "first": "2026-12-16",
+   "id": "w365-enterprise:extend-windows-365-reserve-access-with-additional-licenses",
+   "last": {
+    "day": "2026-12-16",
+    "kind": "new"
+   },
+   "notice": false,
+   "page": "w365-enterprise",
+   "product": "Windows 365",
+   "text": "Windows 365 Reserve will let administrators give users more time on their Cloud PCs by adding up to two more Reserve licenses per user. Each license adds 10 days of access, up to 30 days per user within the annual subscription term. This helps keep users working when recovering or replacing a device takes longer than the standard access period.",
+   "title": "Extend Windows 365 Reserve access with additional licenses",
+   "url": "https://learn.microsoft.com/en-us/windows-365/enterprise/in-development#extend-windows-365-reserve-access-with-additional-licenses"
   },
   {
    "ado": "59121047",
@@ -506,6 +565,22 @@
    "text": "Windows 365 will expand the regions available for business continuity and disaster recovery (BCDR) scenarios. Admins will be able to select additional alternate regions — Australia Southeast, Canada East, South India, West US — when configuring BCDR for Cloud PCs. This enhancement provides greater flexibility when planning disaster recovery strategies while maintaining existing supported region options.",
    "title": "Additional region options for business continuity and disaster recovery",
    "url": "https://learn.microsoft.com/en-us/windows-365/enterprise/in-development#additional-region-options-for-business-continuity-and-disaster-recovery"
+  },
+  {
+   "ado": "64877991",
+   "area": "Device security",
+   "first": "2026-12-16",
+   "id": "w365-enterprise:business-continuity-and-disaster-recovery-for-windows-365-flex-in-shared-mode",
+   "last": {
+    "day": "2026-12-16",
+    "kind": "new"
+   },
+   "notice": false,
+   "page": "w365-enterprise",
+   "product": "Windows 365",
+   "text": "Windows 365 Flex in shared mode will support business continuity and disaster recovery (BCDR) to help organizations keep users working if a region becomes unavailable. Administrators will be able to configure a backup region in the provisioning policy, fail over to that region, and fail back to the primary region. While a failover is in effect, users will see a notification that they're connecting to a Cloud PC in the backup region.",
+   "title": "Business continuity and disaster recovery for Windows 365 Flex in shared mode",
+   "url": "https://learn.microsoft.com/en-us/windows-365/enterprise/in-development#business-continuity-and-disaster-recovery-for-windows-365-flex-in-shared-mode"
   },
   {
    "ado": "48232935",
@@ -701,13 +776,13 @@
    "whatsnew": "https://learn.microsoft.com/en-us/intune/whats-new/"
   },
   {
-   "items": 20,
+   "items": 23,
    "key": "w365-enterprise",
-   "msDate": "2026-12-14",
+   "msDate": "2026-12-15",
    "name": "Windows 365 Enterprise and Flex - in development",
    "product": "Windows 365",
    "state": "ok",
-   "updated": "2026-12-15",
+   "updated": "2026-12-16",
    "url": "https://learn.microsoft.com/en-us/windows-365/enterprise/in-development",
    "whatsnew": "https://learn.microsoft.com/en-us/windows-365/enterprise/whats-new"
   },
@@ -734,5 +809,5 @@
    "whatsnew": "https://learn.microsoft.com/en-us/windows-365/agents/whats-new"
   }
  ],
- "read": "2026-12-16T08:59Z"
+ "read": "2026-12-16T14:49Z"
 }
