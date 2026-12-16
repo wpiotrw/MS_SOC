@@ -531,6 +531,7 @@ https://learn.microsoft.com/en-us/azure/governance/policy/samples/guest-configur
 https://learn.microsoft.com/en-us/azure/governance/policy/samples/guest-configuration-baseline-linux
 https://learn.microsoft.com/en-us/azure/governance/policy/samples/guest-configuration-baseline-stig-linux
 https://learn.microsoft.com/en-us/azure/governance/policy/samples/guest-configuration-baseline-windows
+https://learn.microsoft.com/en-us/azure/governance/policy/samples/guest-configuration-baseline-windows-server-2025
 https://learn.microsoft.com/en-us/azure/governance/policy/samples/resource-graph-samples-guest-configuration
 https://learn.microsoft.com/en-us/azure/governance/policy/samples/stig-linux/oracle-ado
 https://learn.microsoft.com/en-us/azure/governance/policy/samples/stig-linux/rhel-ado
@@ -824,6 +825,7 @@ https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/d
 https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/dpsv6-series
 https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/dpsv7-series
 https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/dsv6-series
+https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nc-rtxpro6000-bse-v6-series-overview
 https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/ncadsh100v5-series
 https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nd-gb200-v6-series
 https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nd-gb300-v6-series

@@ -21,11 +21,13 @@ https://learn.microsoft.com/en-us/defender-endpoint/android-support-signin
 https://learn.microsoft.com/en-us/defender-endpoint/api/download-assessment-export-files
 https://learn.microsoft.com/en-us/defender-endpoint/api/export-assessment-server-side-filtering
 https://learn.microsoft.com/en-us/defender-endpoint/api/get-all-vulnerabilities
+https://learn.microsoft.com/en-us/defender-endpoint/api/get-all-vulnerabilities-by-machines
 https://learn.microsoft.com/en-us/defender-endpoint/api/get-assessment-methods-properties
 https://learn.microsoft.com/en-us/defender-endpoint/api/get-assessment-non-cpe-software-inventory
 https://learn.microsoft.com/en-us/defender-endpoint/api/get-assessment-secure-config
 https://learn.microsoft.com/en-us/defender-endpoint/api/get-assessment-software-inventory
 https://learn.microsoft.com/en-us/defender-endpoint/api/get-assessment-software-vulnerabilities
+https://learn.microsoft.com/en-us/defender-endpoint/api/get-discovered-vulnerabilities
 https://learn.microsoft.com/en-us/defender-endpoint/api/offboard-machine-api
 https://learn.microsoft.com/en-us/defender-endpoint/azure-server-integration
 https://learn.microsoft.com/en-us/defender-endpoint/behavioral-blocking-containment
@@ -44,9 +46,11 @@ https://learn.microsoft.com/en-us/defender-endpoint/custom-data-collection
 https://learn.microsoft.com/en-us/defender-endpoint/defender-deployment-tool-windows
 https://learn.microsoft.com/en-us/defender-endpoint/defender-endpoint-demonstration-ai-agent-runtime-protection
 https://learn.microsoft.com/en-us/defender-endpoint/deploy-manage-report-microsoft-defender-antivirus
+https://learn.microsoft.com/en-us/defender-endpoint/device-health-reports
 https://learn.microsoft.com/en-us/defender-endpoint/device-inventory-field-reference
 https://learn.microsoft.com/en-us/defender-endpoint/discover-local-ai-agents
 https://learn.microsoft.com/en-us/defender-endpoint/gov
+https://learn.microsoft.com/en-us/defender-endpoint/health-dashboard
 https://learn.microsoft.com/en-us/defender-endpoint/investigate-machines
 https://learn.microsoft.com/en-us/defender-endpoint/linux-deploy-defender-for-endpoint-using-golden-images
 https://learn.microsoft.com/en-us/defender-endpoint/linux-install-with-defender-deployment-tool

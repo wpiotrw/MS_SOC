@@ -9,7 +9,9 @@ https://learn.microsoft.com/en-us/defender-office-365/attack-simulation-training
 https://learn.microsoft.com/en-us/defender-office-365/attack-simulation-training-faq
 https://learn.microsoft.com/en-us/defender-office-365/attack-simulation-training-insights
 https://learn.microsoft.com/en-us/defender-office-365/attack-simulation-training-landing-pages
+https://learn.microsoft.com/en-us/defender-office-365/attack-simulation-training-payloads
 https://learn.microsoft.com/en-us/defender-office-365/attack-simulation-training-simulations
+https://learn.microsoft.com/en-us/defender-office-365/attack-simulation-training-training-modules
 https://learn.microsoft.com/en-us/defender-office-365/campaigns
 https://learn.microsoft.com/en-us/defender-office-365/configuration-analyzer-for-security-policies
 https://learn.microsoft.com/en-us/defender-office-365/connection-filter-policies-configure
