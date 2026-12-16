@@ -1,0 +1,22 @@
+// title: Files and processes matching campaign hashes
+// date: 2026-12-11
+// product: Defender for Endpoint
+// tables: DeviceFileEvents, DeviceProcessEvents
+// purpose: From the article: Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance
+// source: https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/
+// kind: article
+// author: Jeremiah Jasmin · Microsoft Security Blog
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let FileHashes = dynamic([
+    "3915ffe2f8f9bf922b3c2932bc36567d3502eb3d4ea39c6227ebb178715e5647",
+    "9a58148e4e1c76300bfb963558d0c8a66bee0a7f8a724ec91b6b3b05c0081b83",
+    "02c28d2dc4913434607a15947b93dc7c6185f7009f190bac8fc648e2d681fd41",
+    "31ded54b265bfca16fcf092de87066e39c57c492a80ad967b5d4cc21998c7ac3"
+]);
+union withsource=EventTable DeviceFileEvents, DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where SHA256 in~ (FileHashes)
+| project Timestamp, DeviceId, DeviceName, EventTable, ActionType,
+    FileName, FolderPath, SHA256, InitiatingProcessFileName,
+    InitiatingProcessCommandLine
+| order by Timestamp desc

@@ -1,0 +1,21 @@
+// title: What the query text alone finds
+// date: 2026-12-15
+// product: 
+// tables: 
+// purpose: From the article: Why Valid KQL Fails in Production
+// source: https://detect.fyi/why-valid-kql-fails-in-production-b0035d277875?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: Eddie Allan · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let lbtime_14d = 14d;
+let lbtime_7d = 7d;
+let lbtime_24h = 24h;
+let known_users_14d = OracleDatabaseAuditEvent
+| where TimeGenerated between (ago(lbtime_14d) .. ago(lbtime_14d))   // one instant
+| summarize makeset(DstUserName);
+let known_users_7d = OracleDatabaseAuditEvent
+| where TimeGenerated between (ago(lbtime_7d) .. ago(lbtime_24h))
+| summarize makeset(DstUserName);
+OracleDatabaseAuditEvent
+| where DstUserName !in (known_users_7d)
+| where DstUserName in (known_users_14d)                             // always false

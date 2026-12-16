@@ -1,0 +1,17 @@
+// title: Connections to campaign infrastructure
+// date: 2026-12-11
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents
+// purpose: From the article: Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance
+// source: https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/
+// kind: article
+// author: Jeremiah Jasmin · Microsoft Security Blog
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+DeviceNetworkEvents
+| where Timestamp > ago(7d)
+| where RemoteUrl has_any (
+    "i.jiancai008.com",
+    "i.zhzy999.net",
+    "x.trustx.cc",
+    "i.vietnam852.com"
+)

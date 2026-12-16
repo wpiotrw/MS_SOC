@@ -1,0 +1,32 @@
+// title: Detection 4: ValleyRAT Behavioral Indicators: Persistence Mechanism Creation and Outbound C2 Network Activity
+// date: 2026-12-15
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents, DeviceProcessEvents
+// purpose: From the article: Detection Engineering Brief - Tuesday, December 15, 2026
+// source: https://devsecopsdadattack.com/2026-12-15-detection-engineering-brief-tuesday-december-15-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let SuspiciousExecPaths = DeviceProcessEvents
+| where Timestamp > ago(14d)
+| where FolderPath has_any ("AppData", "Temp", "ProgramData", "Users\\Public")
+| where FileName !in~ ("MicrosoftEdgeUpdate.exe", "OneDriveSetup.exe")
+| project ExecTime = Timestamp, DeviceId, DeviceName, FileName, FolderPath, ProcessCommandLine, AccountName;
+let PersistenceActivity = DeviceProcessEvents
+| where Timestamp > ago(14d)
+| where (ProcessCommandLine has "schtasks" and ProcessCommandLine has "/create")
+    or (ProcessCommandLine has "reg add" and ProcessCommandLine has_any ("CurrentVersion\\Run", "CurrentVersion\\RunOnce"))
+| project PersistTime = Timestamp, DeviceId, PersistCmd = ProcessCommandLine;
+let C2Network = DeviceNetworkEvents
+| where Timestamp > ago(14d)
+| where isnotempty(RemoteIP)
+| where RemotePort !in (80, 443, 53, 8080)
+| where not(ipv4_is_private(RemoteIP))
+| project NetTime = Timestamp, DeviceId, RemoteIP, RemotePort, C2ProcessName = InitiatingProcessFileName;
+SuspiciousExecPaths
+| join kind=inner (PersistenceActivity) on DeviceId
+| where PersistTime between (ExecTime .. (ExecTime + 10m))
+| join kind=inner (C2Network) on DeviceId
+| where NetTime between (ExecTime .. (ExecTime + 30m))
+| project ExecTime, DeviceName, AccountName, FileName, FolderPath, ProcessCommandLine, PersistCmd, RemoteIP, RemotePort, C2ProcessName
+| order by ExecTime desc

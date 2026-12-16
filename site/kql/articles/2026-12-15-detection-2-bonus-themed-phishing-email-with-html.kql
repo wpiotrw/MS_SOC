@@ -1,0 +1,19 @@
+// title: Detection 2: Bonus-Themed Phishing Email with HTML Attachment Received via Exchange Online
+// date: 2026-12-15
+// product: Microsoft 365
+// tables: OfficeActivity
+// purpose: From the article: Detection Engineering Brief - Tuesday, December 15, 2026
+// source: https://devsecopsdadattack.com/2026-12-15-detection-engineering-brief-tuesday-december-15-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+OfficeActivity
+| where TimeGenerated > ago(7d)
+| where Operation == "MessageReceived"
+| where isnotempty(Subject)
+| where Subject matches regex @"(?i)(salaris|salary|bonus|december.{0,10}(pay|loon|vergoeding))"
+| where AttachmentCount >= 1
+| extend SenderDomain = tostring(split(SenderAddress, "@")[1])
+| where isnotempty(SenderDomain)
+| where SenderDomain !endswith ".internal"
+| project TimeGenerated, SenderAddress, SenderDomain, RecipientAddress, Subject, AttachmentCount

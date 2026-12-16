@@ -93,6 +93,134 @@
   "repo": "Microsoft Sentinel (Azure-Sentinel) - recent hunting queries and detections"
  },
  {
+  "file": "articles/2026-12-15-why-valid-kql-fails-in-production.kql",
+  "title": "Why Valid KQL Fails in Production",
+  "date": "2026-12-15",
+  "product": "Entra",
+  "tables": [
+   "AuditLogs"
+  ],
+  "purpose": "From the article: Why Valid KQL Fails in Production",
+  "source": "https://detect.fyi/why-valid-kql-fails-in-production-b0035d277875?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Eddie Allan · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/why-valid-kql-fails-in-production-b0035d277875?source=rss----d5fd8f494f6a---4"
+ },
+ {
+  "file": "articles/2026-12-15-why-valid-kql-fails-in-production-2.kql",
+  "title": "Why Valid KQL Fails in Production",
+  "date": "2026-12-15",
+  "product": "",
+  "tables": [],
+  "purpose": "From the article: Why Valid KQL Fails in Production",
+  "source": "https://detect.fyi/why-valid-kql-fails-in-production-b0035d277875?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Eddie Allan · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/why-valid-kql-fails-in-production-b0035d277875?source=rss----d5fd8f494f6a---4"
+ },
+ {
+  "file": "articles/2026-12-15-what-the-syntax-tree-can-t-tell-you.kql",
+  "title": "What the syntax tree can’t tell you",
+  "date": "2026-12-15",
+  "product": "Entra",
+  "tables": [
+   "AuditLogs",
+   "SigninLogs"
+  ],
+  "purpose": "From the article: Why Valid KQL Fails in Production",
+  "source": "https://detect.fyi/why-valid-kql-fails-in-production-b0035d277875?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Eddie Allan · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/why-valid-kql-fails-in-production-b0035d277875?source=rss----d5fd8f494f6a---4"
+ },
+ {
+  "file": "articles/2026-12-15-what-the-query-text-alone-finds.kql",
+  "title": "What the query text alone finds",
+  "date": "2026-12-15",
+  "product": "",
+  "tables": [],
+  "purpose": "From the article: Why Valid KQL Fails in Production",
+  "source": "https://detect.fyi/why-valid-kql-fails-in-production-b0035d277875?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Eddie Allan · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/why-valid-kql-fails-in-production-b0035d277875?source=rss----d5fd8f494f6a---4"
+ },
+ {
+  "file": "articles/2026-12-15-detection-4-valleyrat-behavioral-indicators-persistence-mech.kql",
+  "title": "Detection 4: ValleyRAT Behavioral Indicators: Persistence Mechanism Creation and Outbound C2 Network Activity",
+  "date": "2026-12-15",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Tuesday, December 15, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-15-detection-engineering-brief-tuesday-december-15-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-15-detection-engineering-brief-tuesday-december-15-2026/"
+ },
+ {
+  "file": "articles/2026-12-15-detection-3-trusted-updater-process-spawning-credential-acce.kql",
+  "title": "Detection 3: Trusted Updater Process Spawning Credential-Access Child Process or Writing to Credential Store Paths",
+  "date": "2026-12-15",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents",
+   "DeviceNetworkEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Tuesday, December 15, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-15-detection-engineering-brief-tuesday-december-15-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-15-detection-engineering-brief-tuesday-december-15-2026/"
+ },
+ {
+  "file": "articles/2026-12-15-detection-2-bonus-themed-phishing-email-with-html.kql",
+  "title": "Detection 2: Bonus-Themed Phishing Email with HTML Attachment Received via Exchange Online",
+  "date": "2026-12-15",
+  "product": "Microsoft 365",
+  "tables": [
+   "OfficeActivity"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Tuesday, December 15, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-15-detection-engineering-brief-tuesday-december-15-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-15-detection-engineering-brief-tuesday-december-15-2026/"
+ },
+ {
+  "file": "articles/2026-12-15-detection-1-html-attachment-phishing-with-bonus-themed.kql",
+  "title": "Detection 1: HTML Attachment Phishing with Bonus-Themed Lure Delivering Credential-Stealing Kit",
+  "date": "2026-12-15",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents",
+   "IdentityInfo",
+   "OfficeActivity"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Tuesday, December 15, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-15-detection-engineering-brief-tuesday-december-15-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-15-detection-engineering-brief-tuesday-december-15-2026/"
+ },
+ {
+  "file": "articles/2026-12-15-blast-radius-and-unread-columns.kql",
+  "title": "Blast radius and unread columns",
+  "date": "2026-12-15",
+  "product": "Sentinel",
+  "tables": [
+   "ThreatIntelligenceIndicator"
+  ],
+  "purpose": "From the article: Why Valid KQL Fails in Production",
+  "source": "https://detect.fyi/why-valid-kql-fails-in-production-b0035d277875?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Eddie Allan · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/why-valid-kql-fails-in-production-b0035d277875?source=rss----d5fd8f494f6a---4"
+ },
+ {
   "file": "2026-12-15-hotpatch-enrolled-devices-that-have-not-yet-installed.kql",
   "title": "Hotpatch-enrolled devices that have not yet installed the December 2026 out-of-band hotpatch (KB5144098 / KB5143994) that fixes boot failure 0xC0000428",
   "date": "2026-12-15",
@@ -837,6 +965,22 @@
   "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
  },
  {
+  "file": "articles/2026-12-11-files-and-processes-matching-campaign-hashes.kql",
+  "title": "Files and processes matching campaign hashes",
+  "date": "2026-12-11",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+  "kind": "article",
+  "author": "Jeremiah Jasmin · Microsoft Security Blog",
+  "link": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
   "file": "articles/2026-12-11-discovery-commands-started-by-the-iis-worker-process.kql",
   "title": "Discovery commands started by the IIS worker process",
   "date": "2026-12-11",
@@ -953,6 +1097,21 @@
   "source": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
   "kind": "article",
   "author": "Jeremiah Jasmin · Microsoft Threat Intelligence",
+  "link": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-11-connections-to-campaign-infrastructure.kql",
+  "title": "Connections to campaign infrastructure",
+  "date": "2026-12-11",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "From the article: Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+  "kind": "article",
+  "author": "Jeremiah Jasmin · Microsoft Security Blog",
   "link": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
   "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
  },

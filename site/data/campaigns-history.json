@@ -21,6 +21,15 @@
 ],
 "log":[
 {
+"date":"2026-12-16",
+"id":"MC1446796",
+"what":"Message Center end date",
+"before":"2027-01-11",
+"after":"2027-02-15",
+"title":"Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
+"link":"https://mc.merill.net/message/MC1446796"
+},
+{
 "date":"2026-11-23",
 "id":"MC1446796",
 "what":"Message Center end date",
@@ -425,11 +434,6 @@
 "label":"9 Sep 2026",
 "text":"Posted: Microsoft Exchange Online: Review and configure EWSAllowedAppIDs before Exchange Web Services access changes"
 },
-"MC1446796|we will begin rolling out in and expect to complete by for f#0":{
-"date":"2026-09-15",
-"label":"15 Sep 2026",
-"text":"We will begin rolling out in August 2026 and expect to complete by September 15, 2026 for Free/Busy"
-},
 "MC1477180|posted":{
 "date":"2026-09-22",
 "label":"22 Sep 2026",
@@ -479,11 +483,6 @@
 "date":"2026-10-10",
 "label":"10 Oct 2026",
 "text":"Starting October 10, 2026, Exchange Online tenants must configure EWSAllowedAppIDs to allow Exchange Web Services (EWS) access; EWSEnabled=True alone will no lo"
-},
-"MC1446796|we will begin rolling out in and expect to complete by for f#1":{
-"date":"2026-12-04",
-"label":"4 Dec 2026",
-"text":"Mailtips and December 4, 2026 (previously November 23) for Calendar Sharing."
 },
 "MC1446796|cross tenant free busy mailtips will be available by and cal#0":{
 "date":"2026-12-05",
@@ -3413,6 +3412,51 @@
 ],
 "log":[
 {
+"date":"2026-12-16",
+"id":"MC1509780",
+"what":"Title",
+"before":"Intune ending support for Windows MDM-only enrollment CNAME auto-discovery",
+"after":"(Updated) Intune ending support for Windows MDM-only enrollment CNAME auto-discovery",
+"title":"Intune ends CNAME auto-discovery for Windows MDM-only enrollment on 15 January 2027",
+"link":"https://deltapulse.app/item/MC1509780"
+},
+{
+"date":"2026-12-16",
+"id":"MC1509780",
+"what":"Act-by date",
+"before":"2027-01-15",
+"after":"2026-12-15",
+"title":"Intune ends CNAME auto-discovery for Windows MDM-only enrollment on 15 January 2027",
+"link":"https://deltapulse.app/item/MC1509780"
+},
+{
+"date":"2026-12-16",
+"id":"MC1509780",
+"what":"Message Center end date",
+"before":"2027-03-31",
+"after":"2027-02-01",
+"title":"Intune ends CNAME auto-discovery for Windows MDM-only enrollment on 15 January 2027",
+"link":"https://deltapulse.app/item/MC1509780"
+},
+{
+"date":"2026-12-16",
+"id":"MC1509780",
+"what":"Microsoft edited the post text",
+"before":"",
+"after":"see the post",
+"title":"Intune ends CNAME auto-discovery for Windows MDM-only enrollment on 15 January 2027",
+"link":"https://deltapulse.app/item/MC1509780"
+},
+{
+"date":"2026-12-15",
+"id":"MC1509780",
+"what":"Microsoft's update note",
+"before":"",
+"after":"We have updated the effective date.",
+"title":"Intune ends CNAME auto-discovery for Windows MDM-only enrollment on 15 January 2027",
+"link":"https://deltapulse.app/item/MC1509780"
+},
+{
 "date":"2026-10-16",
 "id":"MC1509780",
 "what":"Entered the brief (New)",
@@ -3427,6 +3471,11 @@
 "date":"2026-10-15",
 "label":"15 Oct 2026",
 "text":"Posted: Intune ending support for Windows MDM-only enrollment CNAME auto-discovery"
+},
+"MC1509780|starting or soon after intune will no longer support domain #0":{
+"date":"2026-12-15",
+"label":"15 Dec 2026",
+"text":"Starting December 15, 2026 , or soon after, Intune will no longer support domain name server (DNS) CNAME-based auto-discovery for Windows MDM-only enrollment sc"
 },
 "MC1509780|starting intune will end support for dns cname auto discover#0":{
 "date":"2027-01-15",
@@ -5134,14 +5183,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-12",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-13",
 "text":"August 1, 2026."
 },
@@ -5247,6 +5288,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-15",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-16",
 "text":"August 1, 2026."
 },
 {
@@ -5929,22 +5978,6 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-13",
-"text":"early February 2026."
-},
-{
-"src":"MC1182696",
-"key":"#0",
-"was":"Jul 2027",
-"now":"Feb 2027",
-"seen":"2026-12-13",
-"text":"February 2027."
-},
-{
-"src":"MC1182696",
-"key":"early#0",
-"was":"early Dec 2026",
-"now":"early Feb 2026",
 "seen":"2026-12-14",
 "text":"early February 2026."
 },
@@ -6066,6 +6099,22 @@
 "was":"Jul 2027",
 "now":"Feb 2027",
 "seen":"2026-12-15",
+"text":"February 2027."
+},
+{
+"src":"MC1182696",
+"key":"early#0",
+"was":"early Dec 2026",
+"now":"early Feb 2026",
+"seen":"2026-12-16",
+"text":"early February 2026."
+},
+{
+"src":"MC1182696",
+"key":"#0",
+"was":"Jul 2027",
+"now":"Feb 2027",
+"seen":"2026-12-16",
 "text":"February 2027."
 },
 {
@@ -10617,22 +10666,6 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-13",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#1",
-"was":"late Jun 2026",
-"now":"late Mar 2026",
-"seen":"2026-12-13",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#0",
-"was":"early May 2026",
-"now":"early Mar 2026",
 "seen":"2026-12-14",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
@@ -10754,6 +10787,22 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "seen":"2026-12-15",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#0",
+"was":"early May 2026",
+"now":"early Mar 2026",
+"seen":"2026-12-16",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#1",
+"was":"late Jun 2026",
+"now":"late Mar 2026",
+"seen":"2026-12-16",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {

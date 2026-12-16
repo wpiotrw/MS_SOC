@@ -1,0 +1,22 @@
+// title: Why Valid KQL Fails in Production
+// date: 2026-12-15
+// product: 
+// tables: 
+// purpose: From the article: Why Valid KQL Fails in Production
+// source: https://detect.fyi/why-valid-kql-fails-in-production-b0035d277875?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: Eddie Allan · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let lbperiod = 14d;
+let lbtime = 15m;
+let knownAdminIpList =
+CiscoISEEvent
+| where TimeGenerated between (ago(lbperiod) .. ago(lbtime))   // 14d..15m ago, but the rule sees 5m
+| where PrivilegeLevel == '15'
+| summarize makelist(SrcIpAddr)                                // one row: []
+;
+CiscoISEEvent
+| where TimeGenerated > ago(lbtime)
+| where PrivilegeLevel == '15'
+| where SrcIpAddr !in (knownAdminIpList)                       // nothing is ever "known"
+| project TimeGenerated, SrcIpAddr, DstIpAddr, DstUserName, CmdSet

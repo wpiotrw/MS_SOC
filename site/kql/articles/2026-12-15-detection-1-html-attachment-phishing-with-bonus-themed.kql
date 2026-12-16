@@ -1,0 +1,35 @@
+// title: Detection 1: HTML Attachment Phishing with Bonus-Themed Lure Delivering Credential-Stealing Kit
+// date: 2026-12-15
+// product: Defender for Endpoint
+// tables: DeviceFileEvents, IdentityInfo, OfficeActivity
+// purpose: From the article: Detection Engineering Brief - Tuesday, December 15, 2026
+// source: https://devsecopsdadattack.com/2026-12-15-detection-engineering-brief-tuesday-december-15-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let BonusPhishEmails = OfficeActivity
+| where TimeGenerated > ago(7d)
+| where Operation == "MessageReceived"
+| where Subject matches regex @"(?i)(salaris|salary|bonus|loon|vergoeding)"
+| where AttachmentCount >= 1
+| extend SenderDomain = tostring(split(SenderAddress, "@")[1])
+| where SenderDomain !endswith ".internal"
+| project EmailTime = TimeGenerated, RecipientAddress, SenderAddress, SenderDomain, Subject;
+let UPNToDevice = IdentityInfo
+| where TimeGenerated > ago(7d)
+| where isnotempty(AccountUpn) and isnotempty(OnPremisesSid)
+| summarize DeviceName = take_any(AccountDisplayName) by AccountUpn
+| project RecipientAddress = tolower(AccountUpn), DeviceName;
+let HTMLDrops = DeviceFileEvents
+| where TimeGenerated > ago(7d)
+| where FileExtension =~ "html" or FileExtension =~ "htm"
+| where InitiatingProcessFileName in~ ("outlook.exe", "thunderbird.exe", "msedge.exe", "chrome.exe", "firefox.exe")
+| where FolderPath has_any ("Downloads", "Temp", "AppData")
+| project FileDropTime = TimeGenerated, DeviceName, FileName, FolderPath, InitiatingProcessFileName;
+BonusPhishEmails
+| extend RecipientAddressLower = tolower(RecipientAddress)
+| join kind=inner (UPNToDevice) on $left.RecipientAddressLower == $right.RecipientAddress
+| join kind=inner (HTMLDrops) on DeviceName
+| where FileDropTime between (EmailTime .. (EmailTime + 30m))
+| project EmailTime, FileDropTime, RecipientAddress, SenderAddress, SenderDomain, Subject, DeviceName, FileName, FolderPath, InitiatingProcessFileName
+| order by EmailTime desc
