@@ -1,5 +1,74 @@
 [
  {
+  "file": "community/2026-12-17-iis-aspnet-nemesiis-markers-and-machinekey-harvesting.kql",
+  "title": "IIS ASPNET NemesIIS Markers And MachineKey Harvesting",
+  "date": "2026-12-17",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceInfo",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "IIS ASPNET NemesIIS Markers And MachineKey Harvesting",
+  "source": "https://github.com/SlimKQL/Hunting-Queries-Detection-Rules/blob/ec56362d0bb5835838293deee357b87aff8a02e9/Detections.AI/IIS-ASPNET_NemesIIS-Markers-And-MachineKey-Harvesting.kql",
+  "kind": "repo",
+  "author": "Steven Lim",
+  "link": "https://github.com/SlimKQL/Hunting-Queries-Detection-Rules/blob/ec56362d0bb5835838293deee357b87aff8a02e9/Detections.AI/IIS-ASPNET_NemesIIS-Markers-And-MachineKey-Harvesting.kql",
+  "license": "BSD-3-Clause",
+  "repo": "SlimKQL Hunting Queries & Detection Rules (Steven Lim)"
+ },
+ {
+  "file": "community/2026-12-17-hunt-for-nemesiis-autohunt-worm.kql",
+  "title": "Hunt for NEMESIIS Autohunt Worm",
+  "date": "2026-12-17",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "Hunt for NEMESIIS Autohunt Worm",
+  "source": "https://github.com/SlimKQL/Hunting-Queries-Detection-Rules/blob/ec56362d0bb5835838293deee357b87aff8a02e9/Detections.AI/Hunt%20for%20NEMESIIS%20Autohunt%20Worm.kql",
+  "kind": "repo",
+  "author": "Steven Lim",
+  "link": "https://github.com/SlimKQL/Hunting-Queries-Detection-Rules/blob/ec56362d0bb5835838293deee357b87aff8a02e9/Detections.AI/Hunt%20for%20NEMESIIS%20Autohunt%20Worm.kql",
+  "license": "BSD-3-Clause",
+  "repo": "SlimKQL Hunting Queries & Detection Rules (Steven Lim)"
+ },
+ {
+  "file": "community/2026-12-17-cve-2026-105519-microsoft-iis-zero-day-exploited.kql",
+  "title": "CVE 2026 105519: Microsoft IIS Zero Day Exploited",
+  "date": "2026-12-17",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceEvents",
+   "DeviceInfo",
+   "DeviceProcessEvents",
+   "DeviceTvmSoftwareVulnerabilities"
+  ],
+  "purpose": "CVE 2026 105519: Microsoft IIS Zero Day Exploited",
+  "source": "https://github.com/SlimKQL/Hunting-Queries-Detection-Rules/blob/ec56362d0bb5835838293deee357b87aff8a02e9/Detections.AI/CVE-2026-105519:%20Microsoft%20IIS%20Zero-Day%20Exploited.kql",
+  "kind": "repo",
+  "author": "Steven Lim",
+  "link": "https://github.com/SlimKQL/Hunting-Queries-Detection-Rules/blob/ec56362d0bb5835838293deee357b87aff8a02e9/Detections.AI/CVE-2026-105519:%20Microsoft%20IIS%20Zero-Day%20Exploited.kql",
+  "license": "BSD-3-Clause",
+  "repo": "SlimKQL Hunting Queries & Detection Rules (Steven Lim)"
+ },
+ {
+  "file": "community/2026-12-17-an-insurance-policy-for-nemesiis-iismemleak.kql",
+  "title": "An Insurance Policy for NemesIIS & IISMemLeak",
+  "date": "2026-12-17",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceEvents",
+   "DeviceTvmSoftwareVulnerabilities"
+  ],
+  "purpose": "An Insurance Policy for NemesIIS & IISMemLeak",
+  "source": "https://github.com/SlimKQL/Hunting-Queries-Detection-Rules/blob/ec56362d0bb5835838293deee357b87aff8a02e9/Detections.AI/An%20Insurance%20Policy%20for%20NemesIIS%20&%20IISMemLeak.kql",
+  "kind": "repo",
+  "author": "Steven Lim",
+  "link": "https://github.com/SlimKQL/Hunting-Queries-Detection-Rules/blob/ec56362d0bb5835838293deee357b87aff8a02e9/Detections.AI/An%20Insurance%20Policy%20for%20NemesIIS%20&%20IISMemLeak.kql",
+  "license": "BSD-3-Clause",
+  "repo": "SlimKQL Hunting Queries & Detection Rules (Steven Lim)"
+ },
+ {
   "file": "community/2026-12-16-netapi-compromised-domains-and-attacker-ips-devicenetworkeve.kql",
   "title": "NetAPI Compromised Domains and Attacker IPs DeviceNetworkEvents",
   "date": "2026-12-16",
@@ -1086,6 +1155,21 @@
   "source": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
   "kind": "article",
   "author": "Jeremiah Jasmin · Microsoft Threat Intelligence",
+  "link": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-11-find-devices-that-are-potentially-exploitable.kql",
+  "title": "Find devices that are potentially exploitable",
+  "date": "2026-12-11",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceEvents"
+  ],
+  "purpose": "From the article: Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+  "kind": "article",
+  "author": "Jeremiah Jasmin · Microsoft Security Blog",
   "link": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
   "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
  },

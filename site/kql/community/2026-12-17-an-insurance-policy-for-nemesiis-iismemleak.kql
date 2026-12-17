@@ -1,0 +1,36 @@
+// title: An Insurance Policy for NemesIIS & IISMemLeak
+// date: 2026-12-17
+// product: Defender for Endpoint
+// tables: DeviceEvents, DeviceTvmSoftwareVulnerabilities
+// purpose: An Insurance Policy for NemesIIS & IISMemLeak
+// source: https://github.com/SlimKQL/Hunting-Queries-Detection-Rules/blob/ec56362d0bb5835838293deee357b87aff8a02e9/Detections.AI/An%20Insurance%20Policy%20for%20NemesIIS%20&%20IISMemLeak.kql
+// kind: repo
+// author: Steven Lim
+// license: BSD-3-Clause (as stated by the repository)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// An Insurance Policy for NemesIIS & IISMemLeak
+// https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/
+
+let lookback = 1h;
+let NemesIISThreats = dynamic([
+"IISNemes.A!gen",
+"IISNemes.A!exchg",
+"IISNemes.A!sp",
+"IISNemes.BB",
+"IISNemes.BC",
+"IISNemes.BD",
+"SuspSharePointInstance.G",
+"SharePointLoadShell.G",
+"IISMemLeak.BT",
+"IISLeak.A"
+]);
+let VulnerableIIS =
+DeviceTvmSoftwareVulnerabilities
+| where CveId == "CVE-2026-142748" or CveId == "CVE-2026-105519"
+| distinct DeviceId;
+DeviceEvents
+| where Timestamp >= ago(lookback)
+| where DeviceId has_any(VulnerableIIS)
+| where ActionType == "AntivirusDetection"
+| extend ParsedFields = parse_json(AdditionalFields)
+| where ParsedFields.ThreatName has_any(NemesIISThreats)
