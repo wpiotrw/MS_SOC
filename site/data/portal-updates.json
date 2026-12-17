@@ -2,6 +2,14 @@
  "about": "What changed in the Guardzilla portal itself - written for its readers, newest first. CLAUDE.md 5hz: every change of the portal that a reader can see adds one entry here (id = the section, date = the day it went live).",
  "updates": [
   {
+   "id": "5ij",
+   "date": "2026-12-17",
+   "type": "new",
+   "title": "Graph permissions · last 7 days",
+   "text": "The top of the Graph API tab now lists every Graph permission Microsoft added, changed or removed in the last 3, 7 or 14 days: the permission name first, what happened and when, what it allows in Microsoft's own words, and when our tenant saw it. /diff lists the changes our tenant saw too, and the morning brief now counts a permission that became grantable as new.",
+   "open": "graph"
+  },
+  {
    "id": "5ih",
    "date": "2026-12-01",
    "type": "new",

@@ -251,6 +251,18 @@ def extras(site, state, lo, hi):
                   "t": clip("%s · %s" % (e.get("id"), e.get("title") or c.get("title") or ""), 220),
                   "u": "https://msrc.microsoft.com/update-guide/vulnerability/%s" % e.get("id"), "p": e.get("product") or c.get("product") or "",
                   "w": None, "t0": k == "exploited", "f": f})
+    # 5ij (17 XII 2026): Graph permission changes our tenant saw (graph-sp-history.json, read every 3 h) - the briefs of
+    # 16-17 XII missed nine names that became grantable, so /diff takes the tenant's own record too
+    TK = {"added": ("added", "became grantable"), "removed": ("removed", "removed from the service"), "type-added": ("changed", "type added"),
+          "type-removed": ("changed", "type removed"), "consent": ("changed", "consent"), "enabled": ("changed", "enabled"), "text": ("changed", "consent text")}
+    gsh = load(os.path.join(site, "data", "graph-sp-history.json"), {}) or {}
+    for e in gsh.get("events") or []:
+        d = str(e.get("day") or "")[:10]
+        if e.get("surface") != "permission" or e.get("change") not in TK or not (lo <= d <= hi):
+            continue
+        k, lab = TK[e.get("change")]
+        X.append({"d": d, "tab": "Graph API", "k": k, "id": e.get("name"), "t": clip("%s · %s in our tenant" % (e.get("name"), lab), 200), "u": "",
+                  "p": "Microsoft Graph", "f": [[lab, clip(str(e.get("before") or ""), 80), clip(str(e.get("after") or ""), 120), "seen %s UTC" % str(e.get("seen") or "")[11:16]]]})
     pud = load(os.path.join(site, "data", "portal-updates.json"), {}) or {}
     for u in pud.get("updates") or []:
         d = str(u.get("date") or "")[:10]
