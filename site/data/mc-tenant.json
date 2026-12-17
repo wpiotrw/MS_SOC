@@ -1,7 +1,7 @@
 {
- "read": "2026-12-16",
+ "read": "2026-12-17",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 685,
+ "count": 691,
  "note": null,
  "messages": [
   {
@@ -16551,23 +16551,23 @@
    "major": false,
    "actionBy": null,
    "start": "2026-11-20",
-   "end": "2027-03-29",
-   "modified": "2026-11-30",
+   "end": "2027-05-03",
+   "modified": "2026-12-16",
    "tags": [
     "Admin impact",
     "Feature update",
     "Updated message",
     "User impact"
    ],
-   "summary": "Updated November 30, 2026: We have updated the timeline. Thank you for your patience. [What and why] Microsoft Teams is introducing an updated Markdown compose experience with expanded formatting support. Users can write and edit with Markdown syntax intact, without formatting automatically rendering as they type. A dedicated Markdown toolbar helps users insert formatting syntax, preview the rende…",
+   "summary": "Updated December 16, 2026: We have updated the timeline. Thank you for your patience. [What and why] Microsoft Teams is introducing an updated Markdown compose experience with expanded formatting support. Users can write and edit with Markdown syntax intact, without formatting automatically rendering as they type. A dedicated Markdown toolbar helps users insert formatting syntax, preview the rende…",
    "when": null,
    "prepare": null,
    "dates": [
-    "Updated November 30, 2026: We have updated the timeline.",
+    "Updated December 16, 2026: We have updated the timeline.",
     "Public preview: Beginning in early January 2027 (previously mid-December 2026) and expected to complete by mid-January 2027 (previously late December 2026).",
-    "General Availability (Worldwide, GCC, GCC High, DoD): Beginning in mid-January 2027 (previously early December 2026) and expected to complete by late February 2027 (previously mid-December 2026)."
+    "General Availability (Worldwide, GCC, GCC High, DoD): Beginning in early February 2027 (previously mid-January) and expected to complete by late March 2027 (previously late February)."
    ],
-   "bodyHash": "2c0f6874b7bb8c2c",
+   "bodyHash": "8d26a76c20706e87",
    "rm": [
     "576199"
    ]
@@ -16670,21 +16670,21 @@
    "actionBy": null,
    "start": "2026-11-24",
    "end": "2027-04-26",
-   "modified": "2026-11-25",
+   "modified": "2026-12-16",
    "tags": [
     "Admin impact",
     "Retirement",
     "Updated message",
     "User impact"
    ],
-   "summary": "Updated November 25, 2026: We have updated the content. Thank you for your patience. [What and Why:] Creating a video from a text prompt in Microsoft Clipchamp has moved. It's now in Clipchamp Home, the start page of the Clipchamp app, instead of Copilot Create and the 'Generate a video' option in the Clipchamp editor. The upgraded experience will be available to the same users as part of their ex…",
+   "summary": "Updated December 16, 2026: We have updated the content. Thank you for your patience. [What and Why:] Creating a video from a text prompt in Microsoft Clipchamp has moved. It's now in Clipchamp Home, the start page of the Clipchamp app, instead of Copilot Create and the 'Generate a video' option in the Clipchamp editor. The upgraded experience will be available to the same users as part of their ex…",
    "when": null,
    "prepare": null,
    "dates": [
-    "Updated November 25, 2026: We have updated the content.",
+    "Updated December 16, 2026: We have updated the content.",
     "By the end of February 2027: the upgraded experience replaces the current one."
    ],
-   "bodyHash": "0c9db3a3d539beb7",
+   "bodyHash": "80ca65e8241a7314",
    "rm": []
   },
   {
@@ -18119,7 +18119,7 @@
   },
   {
    "id": "MC1584670",
-   "title": "Microsoft Teams: AI-based Voice Phishing Detection for external calls can alert you to potential scams",
+   "title": "(Updated) Microsoft Teams: AI-based Voice Phishing Detection for external calls can alert you to potential scams",
    "services": [
     "Microsoft Teams"
    ],
@@ -18129,20 +18129,22 @@
    "actionBy": null,
    "start": "2026-12-08",
    "end": "2027-03-17",
-   "modified": "2026-12-08",
+   "modified": "2026-12-16",
    "tags": [
     "Admin impact",
-    "New feature"
+    "New feature",
+    "Updated message"
    ],
-   "summary": "[Introduction] Voice Phishing Detection can help users identify suspected social-engineering attempts by people outside their organization during inbound one-to-one Teams VoIP calls. When an admin enables the feature, AI checks the call transcript for signs that the caller may be trying to trick the recipient into sharing sensitive information. If a suspected attempt is detected, the recipient rec…",
-   "when": "General Availability (Worldwide): We will begin rolling out on early February 2027 and expect to complete by mid February 2027. Targeted Release (Worldwide): We will begin rolling out on mid December 2026 and expect to complete by late December 2026. .",
+   "summary": "Updated December 16, 2026: We have updated the timeline. Thank you for your patience. [Introduction] Voice Phishing Detection can help users identify suspected social-engineering attempts by people outside their organization during inbound one-to-one Teams VoIP calls. When an admin enables the feature, AI checks the call transcript for signs that the caller may be trying to trick the recipient int…",
+   "when": "General Availability (Worldwide): We will begin rolling out on early February 2027 and expect to complete by mid February 2027. Public Preview (Worldwide): We will begin rolling out on mid-January 2027 (previously mid-December 2026) and expect to complete by late January 2027 (previously late December 2026). .",
    "prepare": "This feature is off by default . To enable it, configure the VoicePhishingDetection setting in the Teams admin center. You can choose whether recipients are warned with a visual banner, an audio alert, or both. If the setting remains off, inbound one-to-one VoIP calls will not be evaluated for suspected social-engineering attempts. Audit log note: Between November 9 and November 13, 2026, your audit records may show the VoicePhishingDetection set…",
    "dates": [
+    "Updated December 16, 2026: We have updated the timeline.",
     "General Availability (Worldwide): We will begin rolling out on early February 2027 and expect to complete by mid February 2027.",
-    "Targeted Release (Worldwide): We will begin rolling out on mid December 2026 and expect to complete by late December 2026.",
+    "Public Preview (Worldwide): We will begin rolling out on mid-January 2027 (previously mid-December 2026) and expect to complete by late January 2027 (previously late December 2026).",
     "Audit log note: Between November 9 and November 13, 2026, your audit records may show the VoicePhishingDetection setting changing from BannerAndAudio to None, even if no admin in your organization changed it."
    ],
-   "bodyHash": "48ff55f209120aff",
+   "bodyHash": "11c5d7e777cfdde1",
    "rm": [
     "580443"
    ]
@@ -19204,6 +19206,175 @@
    "rm": []
   },
   {
+   "id": "MC1596377",
+   "title": "Microsoft Edge for macOS: Introducing Extended Stable channel support",
+   "services": [
+    "Microsoft 365 suite"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-16",
+   "end": "2027-02-19",
+   "modified": "2026-12-16",
+   "tags": [
+    "Admin impact",
+    "New feature"
+   ],
+   "summary": "[What and why] We are introducing support for the Microsoft Edge Extended Stable channel on macOS, starting with Microsoft Edge version 160. This option provides organizations managing macOS devices with a longer eight-week major release cycle, compared to the two-week major release cycle for the Stable channel. [Rollout schedule] General Availability (Worldwide): Rollout will begin in early Janua…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "General Availability (Worldwide): Rollout will begin in early January 2027 and is expected to complete by mid-January 2027."
+   ],
+   "bodyHash": "e6193a6b48be44ca",
+   "rm": [
+    "577861"
+   ]
+  },
+  {
+   "id": "MC1596378",
+   "title": "Microsoft Edge: Apply pending updates when users are idle or away",
+   "services": [
+    "Microsoft 365 suite"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-16",
+   "end": "2027-02-19",
+   "modified": "2026-12-16",
+   "tags": [
+    "Admin impact",
+    "New feature",
+    "User impact"
+   ],
+   "summary": "[What and why] We are updating Microsoft Edge to allow the browser to apply pending updates when users are idle or away when the RelaunchNotification policy is set to Smart . This update allows administrators to manage idle restarts for their organizations. [Rollout schedule] General Availability (Worldwide): Rollout will begin in early January 2027 and is expected to complete by mid-January 2027.…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "General Availability (Worldwide): Rollout will begin in early January 2027 and is expected to complete by mid-January 2027."
+   ],
+   "bodyHash": "01781be90c71f4df",
+   "rm": [
+    "581801"
+   ]
+  },
+  {
+   "id": "MC1596381",
+   "title": "Microsoft 365: Retirement of Highlights, Messages, and Files in profile cards",
+   "services": [
+    "Microsoft 365 suite"
+   ],
+   "category": "planForChange",
+   "severity": "normal",
+   "major": true,
+   "actionBy": null,
+   "start": "2026-12-16",
+   "end": "2027-06-04",
+   "modified": "2026-12-16",
+   "tags": [
+    "Retirement",
+    "User impact"
+   ],
+   "summary": "[What and why] We are retiring the Files, Messages, and Highlights sections from Microsoft 365 profile cards as part of our ongoing efforts to simplify the profile card experience. [Rollout schedule] General Availability (Worldwide, GCC, GCC High, DoD): Retirement will begin in early April 2027 and is expected to complete by late April 2027. [Impact on your organization] Who is affected Users who …",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "General Availability (Worldwide, GCC, GCC High, DoD): Retirement will begin in early April 2027 and is expected to complete by late April 2027."
+   ],
+   "bodyHash": "c363274bccbe91eb",
+   "rm": []
+  },
+  {
+   "id": "MC1596385",
+   "title": "Microsoft Outlook for iOS and iPadOS: View meeting details with the new calendar lock screen widget",
+   "services": [
+    "Exchange Online"
+   ],
+   "category": "planForChange",
+   "severity": "normal",
+   "major": true,
+   "actionBy": "2027-01-13",
+   "start": "2026-12-16",
+   "end": "2027-03-12",
+   "modified": "2026-12-16",
+   "tags": [
+    "Admin impact",
+    "New feature",
+    "User impact"
+   ],
+   "summary": "[What and why] We are introducing a calendar widget for the iPhone and iPad lock screen in Outlook for iOS and iPadOS. The widget lets users see their next meeting, including the start time and location, at a glance without opening Outlook. Tapping the widget takes users directly to the meeting details or their calendar. [Rollout schedule] General Availability (Worldwide, GCC, GCC High): Rollout w…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "General Availability (Worldwide, GCC, GCC High): Rollout will begin in mid-January 2027 and is expected to complete by early February 2027.",
+    "If your organization does not allow them, disable Outlook widgets using app configuration or Intune App Protection Policies before rollout begins in mid-January 2027 ."
+   ],
+   "bodyHash": "88128ea91e812b8a",
+   "rm": [
+    "582705"
+   ]
+  },
+  {
+   "id": "MC1596388",
+   "title": "Microsoft Outlook for mobile and Mac: Prepare for meetings with Copilot from invitations",
+   "services": [
+    "Exchange Online"
+   ],
+   "category": "planForChange",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-16",
+   "end": "2027-03-12",
+   "modified": "2026-12-16",
+   "tags": [
+    "New feature",
+    "User impact"
+   ],
+   "summary": "[What and why] We are adding a Copilot card to meeting invitation emails in Outlook for iOS, Android, and Mac to help users prepare for upcoming meetings without leaving their inbox. When a user taps the card, Copilot creates a short meeting brief with 3-4 key points based on related emails, documents, chats, and earlier meetings the user can access. Users can continue the conversation in Copilot …",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "General Availability (Worldwide, GCC, GCC High): Rollout will begin in mid-January 2027 and is expected to complete by early February 2027."
+   ],
+   "bodyHash": "3daa7201d592e87a",
+   "rm": [
+    "582703"
+   ]
+  },
+  {
+   "id": "MC1596389",
+   "title": "Microsoft 365 Copilot Workspaces: Skills and plugins",
+   "services": [
+    "Microsoft 365 apps"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-16",
+   "end": "2027-03-02",
+   "modified": "2026-12-16",
+   "tags": [
+    "Admin impact",
+    "New feature",
+    "User impact"
+   ],
+   "summary": "[What and Why:] Skills and plugins are coming to Microsoft 365 Copilot Workspaces. Users can run skills, which are reusable instructions for a task such as a variance analysis or an account brief, directly from a workspace chat. They can also turn on plugins from your organization's approved plugin catalog to bring in tools and data, such as Fabric IQ or Dynamics 365. [Rollout Schedule:] Frontier …",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "Frontier program: We will begin rolling out and expect to complete by late December 2026.",
+    "General Availability (Worldwide): We will be rolling out in mid-January 2027."
+   ],
+   "bodyHash": "4a5c5c44106a99f0",
+   "rm": []
+  },
+  {
    "id": "MC676299",
    "title": "(Updated) Retirement of Exchange Web Services in Exchange Online",
    "services": [
@@ -19484,193 +19655,6 @@
   }
  ],
  "changes": [
-  {
-   "date": "2026-11-16",
-   "id": "MC1218713",
-   "type": "removed",
-   "title": "(Updated) Microsoft Teams: Organization evaluation score for apps and agents",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-16",
-   "id": "MC1388706",
-   "type": "removed",
-   "title": "(Updated) Microsoft 365 Copilot: Legal agent available in Frontier worldwide",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-16",
-   "id": "MC1409042",
-   "type": "removed",
-   "title": "(Updated) Microsoft OneNote: Copilot notebook available in OneNote on Mac",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-16",
-   "id": "MC1413304",
-   "type": "removed",
-   "title": "(Updated) Viva Engage: New Recent feed in Home",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-16",
-   "id": "MC1420901",
-   "type": "removed",
-   "title": "(Updated) Notebooks in the M365 Copilot App",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-16",
-   "id": "MC1422060",
-   "type": "removed",
-   "title": "(Updated) Microsoft Defender for Office 365: Prompt injection protection for email",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-16",
-   "id": "MC1429017",
-   "type": "removed",
-   "title": "Microsoft Purview: Enhanced user profile in Insider Risk Management alerts",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-16",
-   "id": "MC1430534",
-   "type": "removed",
-   "title": "Microsoft Purview: Insider Risk Management - Expanding note capabilities across alerts and cases",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-16",
-   "id": "MC1449174",
-   "type": "removed",
-   "title": "Microsoft Teams: Microsoft Teams live chat retirement",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-16",
-   "id": "MC1454996",
-   "type": "removed",
-   "title": "(Updated) Copilot Chat can float over your Outlook iPad and Mac window",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-16",
-   "id": "MC1458484",
-   "type": "removed",
-   "title": "Filter Messages by Events on Outlook Mobile",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-16",
-   "id": "MC1461153",
-   "type": "removed",
-   "title": "(Updated) Microsoft Teams: Add multiple steps when building a workflow from scratch",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-16",
-   "id": "MC1466751",
-   "type": "removed",
-   "title": "(Updated) Microsoft Teams: Lobby visibility will align with the \"Who can admit from lobby\" meeting option",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-16",
-   "id": "MC1478467",
-   "type": "removed",
-   "title": "Microsoft Purview | Data Loss Prevention: Admin-configurable compliance URL in M365 Copilot data access messages",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-16",
-   "id": "MC1509803",
-   "type": "removed",
-   "title": "Microsoft PowerPoint: Publish and unpublish controls for official brand kits",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-16",
-   "id": "MC688109",
-   "type": "removed",
-   "title": "(Updated) Co-organizer experience updates in Teams Webinars and Townhalls",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-16",
-   "id": "MC1009930",
-   "type": "changed",
-   "title": "(Updated) Microsoft Teams: Distinguish invites among Attendee, Presenter, and Co-organizer emails",
-   "fields": {
-    "end": [
-     "2027-02-22",
-     "2027-03-01"
-    ],
-    "bodyHash": [
-     "b9fad6c11ecd9b39",
-     "a1039a8ee79a68b3"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-16",
-   "id": "MC1474106",
-   "type": "changed",
-   "title": "(Updated) Microsoft Defender for Office 365: New MessageContents table in Advanced Hunting for Microsoft Teams messages",
-   "fields": {
-    "bodyHash": [
-     "153464fe6e3e2c3c",
-     "380d410705d0ed01"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-16",
-   "id": "MC1489942",
-   "type": "changed",
-   "title": "(Updated) Microsoft Viva Insights: New Power BI report publishing capabilities for leaders",
-   "fields": {
-    "title": [
-     "Microsoft Viva Insights: New Power BI report publishing capabilities for leaders",
-     "(Updated) Microsoft Viva Insights: New Power BI report publishing capabilities for leaders"
-    ],
-    "end": [
-     "2026-12-25",
-     "2027-02-01"
-    ],
-    "tags": [
-     [
-      "Admin impact",
-      "Feature update",
-      "New feature",
-      "User impact"
-     ],
-     [
-      "Admin impact",
-      "Feature update",
-      "New feature",
-      "Updated message",
-      "User impact"
-     ]
-    ],
-    "bodyHash": [
-     "ce4d33411a559faa",
-     "f578a56d28928c1d"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-16",
-   "id": "MC1551151",
-   "type": "changed",
-   "title": "Microsoft Entra ID: Risk-based anti-bot verification (CAPTCHA) for SMS and voice multi-factor authentication",
-   "fields": {
-    "bodyHash": [
-     "f6cd304fec9cd16b",
-     "abf42b2557e7a3d6"
-    ]
-   }
-  },
   {
    "date": "2026-11-17",
    "id": "MC1466754",
@@ -24292,6 +24276,103 @@
    "id": "MC1539000",
    "type": "removed",
    "title": "Microsoft Outlook: Search within a selected folder",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-17",
+   "id": "MC1562278",
+   "type": "changed",
+   "title": "(Updated) Microsoft Teams: Expanded Markdown support in the compose box",
+   "fields": {
+    "end": [
+     "2027-03-29",
+     "2027-05-03"
+    ],
+    "bodyHash": [
+     "2c0f6874b7bb8c2c",
+     "8d26a76c20706e87"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "id": "MC1566260",
+   "type": "changed",
+   "title": "(Updated) Video creation from a prompt in Microsoft Clipchamp: now in Video Hub, with an upgraded experience coming",
+   "fields": {
+    "bodyHash": [
+     "0c9db3a3d539beb7",
+     "80ca65e8241a7314"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "id": "MC1584670",
+   "type": "changed",
+   "title": "(Updated) Microsoft Teams: AI-based Voice Phishing Detection for external calls can alert you to potential scams",
+   "fields": {
+    "title": [
+     "Microsoft Teams: AI-based Voice Phishing Detection for external calls can alert you to potential scams",
+     "(Updated) Microsoft Teams: AI-based Voice Phishing Detection for external calls can alert you to potential scams"
+    ],
+    "tags": [
+     [
+      "Admin impact",
+      "New feature"
+     ],
+     [
+      "Admin impact",
+      "New feature",
+      "Updated message"
+     ]
+    ],
+    "bodyHash": [
+     "48ff55f209120aff",
+     "11c5d7e777cfdde1"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "id": "MC1596377",
+   "type": "new",
+   "title": "Microsoft Edge for macOS: Introducing Extended Stable channel support",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-17",
+   "id": "MC1596378",
+   "type": "new",
+   "title": "Microsoft Edge: Apply pending updates when users are idle or away",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-17",
+   "id": "MC1596381",
+   "type": "new",
+   "title": "Microsoft 365: Retirement of Highlights, Messages, and Files in profile cards",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-17",
+   "id": "MC1596385",
+   "type": "new",
+   "title": "Microsoft Outlook for iOS and iPadOS: View meeting details with the new calendar lock screen widget",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-17",
+   "id": "MC1596388",
+   "type": "new",
+   "title": "Microsoft Outlook for mobile and Mac: Prepare for meetings with Copilot from invitations",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-17",
+   "id": "MC1596389",
+   "type": "new",
+   "title": "Microsoft 365 Copilot Workspaces: Skills and plugins",
    "fields": {}
   }
  ]
