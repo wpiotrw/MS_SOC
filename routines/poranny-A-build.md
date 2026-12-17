@@ -157,6 +157,20 @@ this brief"`, against `microsoft`'s `"Microsoft published"`); **counts never mix
 changed at Microsoft" counts `origin:"microsoft"` only and the rest is counted under its own heading;
 and **the default list is Microsoft changes only**, with catalog notes behind their own mode.
 
+### Our tenant saw it become grantable → it is NEW at Microsoft (`CLAUDE.md` §5ii, 17 Dec 2026)
+
+`site/data/graph-sp-history.json` (our tenant, read every 3 h) is Microsoft's own service principal. A permission with
+an event `change: "added"` (or `"type-added"`) on a day after the previous brief **became grantable at Microsoft on that
+day** — that is a Microsoft change, whatever else this catalog knew about the name. It gets `origin: "microsoft"`,
+`kind: "New permission"` when the permissions reference documents it, otherwise `"New in service, not yet documented"`,
+`serviceSeen` = the event's `seen`, the tenant day as its date (`dateLabel: "Became grantable in our tenant"`), the GUID
+from `site/data/graph-sp.json`, and a row in `changeSummary.graph.added`. **Never `Newly inventoried` and never
+`Deployed in the service, not in this tenant` for such a name** - a name sitting in Microsoft's deployment map since
+2025 is still new on the day it became grantable. On 16-17 Dec 2026 nine names (AppRegistration.Create,
+.EnableDisable.All, .DeleteRestore.All, ServicePrincipal.DeleteRestore.All and five DynamicPermission*) were filed that
+way or missed entirely, so no sentence and no e-mail named them. `python3 tools/tenant_new_check.py <artifact.html>`
+(STEP 4) lists every such name the state misses; fix and re-run until it prints `0 missing`.
+
 ### `changeSummary` — emit it every run
 
 The catalog carries a `changeSummary` object, rendered first in the Graph API and Roles tabs — "what
@@ -666,6 +680,7 @@ Write onto each role entry:
    - **every `tracked` entry has `origin` ∈ {microsoft, catalog, brief}; no catalog/brief entry has a non-null `published`/`changed`, nor a `kind` containing "new" except exactly `Newly inventoried`; each carries `originNote`, `dateLabel`, `catalogDate`**;
    - **every graph entry has `objectType` ∈ {Permission, Endpoint, Permission scope}; every `Endpoint` has `entity: null`**;
    - **`changeSummary.graph`/`.roles` each have `added`/`removed`/`modified`/`notMicrosoft`; every name in the first three is an `origin:"microsoft"` entry; every row carries `objectType`**;
+   - **`python3 tools/tenant_new_check.py <artifact.html>` prints `0 missing`** — every permission that became grantable in our tenant since the previous brief is an `origin:"microsoft"` New permission / New in service entry and is in `changeSummary.graph.added` (§5ii);
    - **every permission named in Microsoft's reference carries `ids`, `displayText`, `descriptionByType`, `adminConsent` from the parse; no GUID appears that is absent from the fetched reference**;
    - every catalog `kind` is a listed value — a coined phrase or dating remark fails the run; every permission entry carries `surface` and `entity`;
    - no catalog entry lost since yesterday and neither inventory shrank (id sets; a shrink is a bug unless explained in Section B);

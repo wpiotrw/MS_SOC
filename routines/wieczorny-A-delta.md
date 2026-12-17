@@ -56,6 +56,10 @@ Carry the shell forward untouched: the pinned `.cat-controls` strip holding sear
 the list, `.filterbanner[hidden]{display:none}`, and the clickable `.cc-row` rows in the what-changed
 table that open their entry. Do not un-stick, un-hide or un-link them.
 
+**A permission that became grantable in our tenant since the morning (`site/data/graph-sp-history.json`, change
+`added` / `type-added`) is a Microsoft change: `origin:"microsoft"`, `kind:"New permission"` or "New in service, not yet
+documented", into `changeSummary.graph.added`** — never "Newly inventoried" (`CLAUDE.md` §5ii); before publishing the
+delta run `python3 tools/tenant_new_check.py <artifact.html>` and fix until it prints `0 missing`.
 Recompute `changeSummary` after any addition. Its `added` / `removed` / `modified` arrays hold
 `origin: "microsoft"` entries only; anything else belongs in `notMicrosoft`. An afternoon that finds
 no Microsoft change writes three empty arrays and publishes nothing — that is the correct outcome.

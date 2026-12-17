@@ -26652,6 +26652,22 @@ popoludniowym?" Porownanie zakladek nawigacji z TABS w `changes_app.html`: brako
 `#indev`, `#kql`, `#portal`. Test 30 XI: 88 KQL, 15 Portal, 3 In development. Poza diff zostaja: Overview i Today (zbiorcze),
 Sources (stan linkow - szum), Products, About.
 
+**§5ii (17 XII 2026)** — UPRAWNIENIE, KTORE STALO SIE NADAWALNE W NASZEJ DZIERZAWIE, JEST "NOWE" W BRIEFIE. Piotr:
+"kiedy i czy wykrylismy nowe uprawnienia API" (ourcloudnetwork.com, 15 XII: AppRegistration.Create, .EnableDisable.All,
+.DeleteRestore.All). Wykryte: katalog Graph strony 16 XII 00:06 UTC (code refresh), dzierzawa deweloperska 05:56 UTC,
+nasza dzierzawa 17:09 UTC (graph-sp-history.json "added"); widoczne w Overview › Identity surface (Riskiest changes) i
+Graph API › Last 3 days ("Became grantable", "Seen in our tenant"). Ale briefy 16 i 17 XII zapisaly je jako
+"Newly inventoried" / "Deployed in the service, not in this tenant" (nazwy w mapie wdrozen Microsoftu od 2025-12-01),
+wiec changeSummary.graph.added ich nie mial - zadne zdanie ani e-mail; razem 9 nazw (takze ServicePrincipal
+.DeleteRestore.All i piec DynamicPermission*, te ostatnie bez wpisu w katalogu). Poprawka: (1) `tools/tenant_new_check.py
+<artifact.html | site/data/D.json> [graph-sp-history.json]` - kazde zdarzenie dzierzawy `added`/`type-added` (uprawnienie)
+od dnia poprzedniego briefu do dnia briefu musi byc wpisem `origin:"microsoft"` z kind "New permission" albo "New in
+service, not yet documented", a gdy dzien > dnia poprzedniego briefu - tez w changeSummary.graph.added; exit 1 wypisuje
+MISSING. Na briefach 16 i 17 XII: 9 MISSING (test). (2) `routines/poranny-A-build.md`: regula "Our tenant saw it become
+grantable → it is NEW at Microsoft" przed changeSummary + punkt w STEP 4 (musi dac `0 missing`). (3)
+`routines/wieczorny-A-delta.md`: ta sama regula przy przeliczaniu changeSummary. (4) `routines/poranny-B-publish.md`
+pkt 4b: sprawdzenie po lustrze, nie blokuje, linie MISSING w pierwszym akapicie odpowiedzi.
+
 **§5ih (1 XII 2026)** — INTEL EXCHANGE (detections.ai) PUBLICZNIE. Piotr: "detections ai ma tez strone intel-exchange ...
 logowanie nie jest potrzebne, tez mozemy wykorzystac". Sprawdzone 1 XII (curl, bez logowania): raport grupy Community =
 HTTP 200 (np. 01a1d161… Outlook CVE-2026-124194, 01a20f94… M365 session theft), raport grupy "Detections.ai Hunt Packages"
