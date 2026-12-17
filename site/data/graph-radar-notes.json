@@ -145,7 +145,7 @@
     "Inventory today: list apps with federated credentials and their issuers - the restriction will act on them"
    ],
    "basis": "name",
-   "checked": "2026-12-02",
+   "checked": "2026-12-17",
    "articles": [
     {
      "title": "terraform-provider-microsoft365 - scripts/powershell/applications/config/policy-comprehensive.json",
@@ -161,7 +161,8 @@
    "by": "morning routine",
    "searched": [
     "appManagementApplicationConfiguration federatedIdentityCredentials trustedSubjectNameAndIssuers app management policy (Microsoft Learn MCP search)",
-    "\"trustedSubjectNameAndIssuers\" OR \"federatedIdentityCredentials\" applicationRestrictions app management policy (WebSearch, 2 Dec 2026: only the 2023 trusted CA post, the federated credential considerations page and the tenantAppManagementPolicy reference)"
+    "\"trustedSubjectNameAndIssuers\" OR \"federatedIdentityCredentials\" applicationRestrictions app management policy (WebSearch, 2 Dec 2026: only the 2023 trusted CA post, the federated credential considerations page and the tenantAppManagementPolicy reference)",
+    "app management policy \"federatedIdentityCredentials\" restriction applicationRestrictions issuer (WebSearch, 17 Dec 2026: only the documented appManagementPolicy, tenantAppManagementPolicy and federated identity credential pages; none names this restriction)"
    ]
   },
   "appManagementApplicationConfiguration|trustedSubjectNameAndIssuers": {
@@ -172,7 +173,7 @@
     "Inventory today: which apps use certificates, from which issuers"
    ],
    "basis": "name",
-   "checked": "2026-12-02",
+   "checked": "2026-12-17",
    "articles": [
     {
      "title": "Introducing Trusted Certificate Authorities (public preview) in App management policy",
@@ -228,7 +229,8 @@
    "by": "morning routine",
    "searched": [
     "appManagementApplicationConfiguration federatedIdentityCredentials trustedSubjectNameAndIssuers app management policy (Microsoft Learn MCP search)",
-    "\"trustedSubjectNameAndIssuers\" OR \"federatedIdentityCredentials\" applicationRestrictions app management policy (WebSearch, 2 Dec 2026: only the 2023 trusted CA post, the federated credential considerations page and the tenantAppManagementPolicy reference)"
+    "\"trustedSubjectNameAndIssuers\" OR \"federatedIdentityCredentials\" applicationRestrictions app management policy (WebSearch, 2 Dec 2026: only the 2023 trusted CA post, the federated credential considerations page and the tenantAppManagementPolicy reference)",
+    "\"trustedSubjectNameAndIssuers\" app management policy (WebSearch, 17 Dec 2026: only the 2023 Trusted Certificate Authorities post; nothing names this property)"
    ]
   },
   "appManagementServicePrincipalConfiguration|credentials": {
@@ -403,11 +405,12 @@
     "Watch our policies: a non-null userFilter would mean someone set it through Graph before the portal shows it"
    ],
    "basis": "name",
-   "checked": "2026-12-02",
+   "checked": "2026-12-17",
    "by": "morning routine",
    "searched": [
     "Conditional Access \"userFilter\" conditions users Graph (WebSearch)",
-    "Conditional Access filter for users custom security attributes userFilter (Microsoft Learn MCP search)"
+    "Conditional Access filter for users custom security attributes userFilter (Microsoft Learn MCP search)",
+    "\"userFilter\" Conditional Access conditions users filter for users (WebSearch + Microsoft Learn MCP, 17 Dec 2026: the beta conditionalAccessUsers reference still lists eight properties and no userFilter; Learn documents filters only for devices, applications and agents)"
    ],
    "articles": [
     {
