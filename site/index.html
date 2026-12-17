@@ -4909,6 +4909,29 @@ a.jtile.s5ec-c-recent{border-color:var(--warn)!important}
   td.s5cu-srcc{white-space:normal!important;overflow-wrap:anywhere}
   td.s5cu-srcc .mcchip{display:inline-block;margin:2px 4px 2px 0}
 }
+/* §5ij: Graph permissions · last 7 days - the permission name leads, one coloured sentence, details small and grey */
+.s5ij-sw{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:2px 0 10px}
+.s5ij-swb{font:600 13px/1.4 var(--sans);padding:3px 12px;border:1px solid var(--border);border-radius:999px;background:transparent;color:var(--text);cursor:pointer}
+.s5ij-swb.on{background:var(--accent,#1d4ed8);border-color:var(--accent,#1d4ed8);color:#fff}
+.s5ij-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:18px 0 8px;font:700 16px/1.3 var(--sans);color:var(--text)}
+.s5ij-h span{font-weight:400;font-size:14px;color:var(--muted)}
+.s5ij-row{border:1px solid var(--border);border-left:4px solid #15803d;border-radius:0 8px 8px 0;padding:12px 16px;margin:0 0 10px}
+.s5ij-row.s5ij-chg{border-left-color:#b45309}.s5ij-row.s5ij-rem{border-left-color:#b91c1c}.s5ij-row.s5ij-ahead{border-left-color:#1d4ed8}
+.s5ij-top{display:flex;align-items:baseline;gap:12px}
+button.s5ij-name{all:unset;cursor:pointer;flex:1 1 auto;min-width:0;font:700 19px/1.3 var(--mono,ui-monospace,monospace);color:var(--text);overflow-wrap:anywhere}
+button.s5ij-name:hover,button.s5ij-name:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.s5ij-when{flex:0 0 auto;font:600 14px/1.4 var(--sans);color:var(--text);white-space:nowrap}
+.s5ij-what{margin:6px 0 0;font:600 15px/1.5 var(--sans);color:#15803d}
+.s5ij-chg .s5ij-what{color:#b45309}.s5ij-rem .s5ij-what{color:#b91c1c}.s5ij-ahead .s5ij-what{color:#1d4ed8}
+html[data-theme="dark"] .s5ij-what{color:#4ade80}html[data-theme="dark"] .s5ij-chg .s5ij-what{color:#fbbf24}html[data-theme="dark"] .s5ij-rem .s5ij-what{color:#f87171}html[data-theme="dark"] .s5ij-ahead .s5ij-what{color:#93c5fd}
+.s5ij-allow{margin:4px 0 0;font:15px/1.55 var(--sans);color:var(--text)}
+.s5ij-fam{margin:6px 0 0;font:13px/1.7 var(--sans);color:var(--muted)}
+button.s5ij-also{all:unset;cursor:pointer;font:13px/1.5 var(--mono,ui-monospace,monospace);color:var(--accent,#1d4ed8);overflow-wrap:anywhere}
+.s5ij-meta{margin:8px 0 0;font:13px/1.5 var(--sans);color:var(--muted)}
+.s5ij-more{text-align:center;margin:14px 0 0}
+button.s5ij-moreb{all:unset;cursor:pointer;color:var(--accent,#1d4ed8);text-decoration:underline;text-underline-offset:3px}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .s5ij-what{color:#4ade80}html:not([data-theme="light"]) .s5ij-chg .s5ij-what{color:#fbbf24}html:not([data-theme="light"]) .s5ij-rem .s5ij-what{color:#f87171}html:not([data-theme="light"]) .s5ij-ahead .s5ij-what{color:#93c5fd}}
+@media (max-width:600px){.s5ij-top{flex-wrap:wrap}.s5ij-when{flex-basis:100%;font-size:13px}button.s5ij-name{font-size:17px}}
 /* §5ed: "Last 3 days" at the top of Graph API and Roles; a role ahead in another tenant is amber */
 details.s5ed-l3{margin:0 0 14px;border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;background:var(--surface)}
 details.s5ed-l3>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;padding:10px 14px}
@@ -28148,7 +28171,137 @@ IntuneAuditLogs
     });
     box.appendChild(ul);
   }
-  function last3All() { ["graph", "roles"].forEach(function (w) { try { last3(w); } catch (e) { if (window.console) console.error("[5ed last3 " + w + "]", e); } }); }
+  /* ---------- §5ij (17 XII 2026): "Graph permissions · last 7 days" at the top of Graph API ----------
+     Owner: "a section in the Graph API tab with permissions new / updated / removed in the last 7 days" ... after four
+     mock-ups: "the permission name - the most important information - is lost among the rest; everything blends".
+     So every row leads with the name (large, monospace, alone on its line) and the date, then ONE coloured sentence of
+     what happened, ONE sentence of what the permission allows (Microsoft's own consent text, never ours), the rest of
+     the same change, and the details in one small grey line. Three groups Added / Changed / Removed (Removed stays
+     visible when empty), a 3 / 7 / 14 days switch, counters that jump to their group. Sources: our tenant every 3 h
+     (graph-sp-history.json), our developer tenant, the briefs' catalog. Replaces "Last 3 days" in Graph API (Roles
+     keeps it). */
+  var P7 = { days: 7 };
+  var P7CAT = { grantable: "add", "new": "add", removed: "rem", consent: "chg", changed: "chg", text: "chg", elsewhere: "ahead" };
+  function dmy7(d) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ""); return m ? (+m[3]) + " " + MONS[+m[2] - 1] + " " + m[1] : (d || ""); }
+  function hm7(iso) { var m = /T(\d{2}:\d{2})/.exec(iso || ""); return m ? m[1] + " UTC" : ""; }
+  function p7what(cat, e, n) {
+    if (cat === "add") return "Added \u2014 " + (e.change === "new" ? (n > 1 ? "new permissions" : "a new permission") : "became grantable") + (e.undoc ? ", not yet documented" : "");
+    if (cat === "rem") return "Removed \u2014 no longer in the service";
+    if (cat === "ahead") return "Coming \u2014 grantable in our developer tenant, not yet in ours";
+    if (e.change === "text") return "Changed \u2014 Microsoft rewrote the consent text";
+    if (e.change === "consent") {
+      var fl = String(e.field || ""), ty = /DelegatedWork|Delegated/.test(fl) ? " for delegated use" : /Application/.test(fl) ? " for app-only use" : "";
+      if (/privilege level/.test(fl)) return "Changed \u2014 Microsoft " + (e.before && e.before !== "\u2014" ? "moved its privilege level" + ty + " from " + e.before + " to " + e.after : "rated its privilege level" + ty + " " + (e.after || "")) + " (1 = lowest, 4 = highest)";
+      return "Changed \u2014 admin consent" + ty + ": " + (e.before || "not stated") + " \u2192 " + (e.after || "not stated");
+    }
+    if (e.src === "tenant" && e.detail) return "Changed \u2014 " + e.detail;   /* what our tenant saw (a type added or removed) comes first */
+    if (e.ep && (e.ep[0] || e.ep[1])) return "Changed \u2014 " + (e.ep[0] ? "reaches " + e.ep[0] + " more endpoint" + (e.ep[0] === 1 ? "" : "s") : "") + (e.ep[0] && e.ep[1] ? ", " : "") + (e.ep[1] ? "lost " + e.ep[1] + " endpoint" + (e.ep[1] === 1 ? "" : "s") : "") + (e.ep[0] ? " \u2014 apps that already hold it get them without a new consent prompt" : "");
+    if (e.detail) return "Changed \u2014 " + e.detail;
+    return "Changed \u2014 " + (e.ckind ? e.ckind.toLowerCase() : "Microsoft changed its entry");
+  }
+  function p7desc(e) {   /* Microsoft's own words only: the tenant's consent text, then the catalog's - never a note of this portal */
+    var t = e.change === "text" ? (e.text || "") : (e.src === "tenant" && e.text ? e.text : e.desc || "");
+    return /^(Deployed somewhere|Microsoft publishes no description|Listed by )/i.test(t) ? "" : t;
+  }
+  function perm7() {
+    var p = document.getElementById("tab-graph"); if (!p) return;
+    var old = p.querySelector(":scope > details.s5ed-l3"); if (old) old.remove();
+    var d = data(), N = P7.days, from = plus(d.day, -N);
+    /* one entry per permission and group: the tenant's event wins over the brief's for the same name (it carries the hour) */
+    var by = {};
+    d.ev.forEach(function (e) {
+      if (e.surface !== "permission" || !e.day || e.day < from || e.day > plus(d.day, 1)) return;
+      var cat = P7CAT[e.change]; if (!cat) return;
+      if (cat === "chg" && e.change === "changed") {   /* how it changed: the endpoints it reaches (gdiff) and the catalog's own kind */
+        var gp = (d.GP[e.name] || {}).ev || [], ea = 0, er = 0;
+        gp.forEach(function (v) { if (v.date >= from && v.date <= d.day) { ea += (v.ea || []).length; er += (v.er || []).length; } });
+        e.ep = [ea, er];
+        (d.CAT.graph || []).forEach(function (gx) { if (gx && gx.name === e.name && /^chg-/.test(gx.id || "") && gx.kind) e.ckind = gx.kind; });
+      }
+      var k = cat + "|" + e.name, o = by[k];
+      if (!o || (e.tenant && !o.tenant) || (!!e.tenant === !!o.tenant && e.day < o.day)) by[k] = { e: e, cat: cat, src: o ? o.src.concat(e.src) : [e.src] };
+      else o.src.push(e.src);
+    });
+    /* the same change on several names of one family on one day is one row */
+    var rows = {}, order = [];
+    Object.keys(by).forEach(function (k) {
+      var x = by[k], e = x.e, gk = x.cat + "|" + family(e.name) + "|" + e.change + "|" + e.day;
+      if (!rows[gk]) { rows[gk] = { cat: x.cat, all: [] }; order.push(gk); }
+      rows[gk].all.push(x);
+    });
+    var R = order.map(function (k) { var r = rows[k]; r.all.sort(function (a, b) { return b.e.score - a.e.score; }); r.head = r.all[0]; return r; })
+      .sort(function (a, b) { return String(b.head.e.day).localeCompare(String(a.head.e.day)) || b.head.e.score - a.head.e.score; });
+    var cnt = { add: 0, chg: 0, rem: 0, ahead: 0 }; R.forEach(function (r) { cnt[r.cat] += r.all.length; });
+    var sec = p.querySelector(":scope > section.s5ij"), fresh = !sec;
+    if (fresh) { sec = el("section", "s5ci-card s5ci-c-acc s5ij"); sec.id = "s5ij-perm7"; }
+    sec.innerHTML = "";
+    var h = el("div", "s5ci-ch"); h.appendChild(el("h3", null, "Graph permissions \u00b7 last " + N + " days"));
+    var rd = TEN && TEN.lastRead ? "our tenant read " + dmy7(TEN.lastRead) + " " + hm7(TEN.lastRead) : "from the briefs";
+    h.appendChild(el("span", "s5cr-chk", dmy7(from).replace(/ \d{4}$/, "") + " \u2013 " + dmy7(d.day) + " \u00b7 " + rd)); sec.appendChild(h);
+    var sw = el("div", "s5ij-sw"); sw.appendChild(el("span", "s5cr-lab", "Show"));
+    [3, 7, 14].forEach(function (n) { var b = el("button", "s5ij-swb" + (n === N ? " on" : ""), n + " days"); b.type = "button"; b.setAttribute("aria-pressed", String(n === N));
+      b.addEventListener("click", function () { P7.days = n; perm7(); }); sw.appendChild(b); });
+    sec.appendChild(sw);
+    var st = el("div", "s5cr-stats s5ij-stats");
+    [["add", "added", "became grantable or new"], ["chg", "changed", "consent, reach or text"], ["rem", "removed", "no longer in the service"]].forEach(function (s) {
+      var b = el("button", "s5cr-st s5ij-st s5ij-" + s[0] + (cnt[s[0]] && s[0] !== "chg" ? " s5cr-warn" : "")); b.type = "button";
+      b.appendChild(el("b", null, String(cnt[s[0]]))); b.appendChild(el("span", null, s[1] + " \u00b7 " + s[2]));
+      b.addEventListener("click", function () { var g = sec.querySelector(".s5ij-g-" + s[0]); if (g) scrollTo(g); }); st.appendChild(b);
+    });
+    sec.appendChild(st);
+    var HEAD = { add: ["Added", "an app can now be granted these"], chg: ["Changed", "existing permissions that changed consent, reach or text"],
+      rem: ["Removed", "no longer in Microsoft's service"], ahead: ["Coming", "grantable in our developer tenant, not yet in ours"] };
+    ["add", "chg", "rem", "ahead"].forEach(function (cat) {
+      var L = R.filter(function (r) { return r.cat === cat; });
+      if (!L.length && cat === "ahead") return;
+      var gh = el("div", "s5ij-h s5ij-g-" + cat); gh.appendChild(document.createTextNode(HEAD[cat][0] + " \u00b7 " + cnt[cat]));
+      gh.appendChild(el("span", null, L.length ? HEAD[cat][1] : "nothing " + HEAD[cat][0].toLowerCase() + " in the last " + N + " days")); sec.appendChild(gh);
+      var MAX7 = 6, moreBox = null;
+      L.forEach(function (r, ri) {
+        var e = r.head.e, row = el("div", "s5ij-row s5ij-" + cat), top = el("div", "s5ij-top");
+        if (ri >= MAX7) row.hidden = true;
+        var nm = wbr(el("button", "s5ij-name"), e.name); nm.type = "button"; nm.title = "Open " + e.name;
+        nm.addEventListener("click", function () { openPerm(e.name); }); top.appendChild(nm);
+        top.appendChild(el("span", "s5ij-when", dmy7(e.day))); row.appendChild(top);
+        row.appendChild(el("p", "s5ij-what", p7what(cat, e, r.all.length)));
+        var al = el("p", "s5ij-allow"), desc = p7desc(e);
+        al.textContent = desc ? "Microsoft: \u201c" + firstSentence(desc, 240) + "\u201d" : "Microsoft has published no description of this permission yet.";
+        row.appendChild(al);
+        if (r.all.length > 1) {
+          var f = el("p", "s5ij-fam"); f.appendChild(document.createTextNode("Same change: "));
+          r.all.slice(1).forEach(function (y, i) { if (i) f.appendChild(document.createTextNode(", "));
+            var b2 = wbr(el("button", "s5ij-also"), y.e.name); b2.type = "button"; b2.title = "Open " + y.e.name;
+            b2.addEventListener("click", function () { openPerm(y.e.name); }); f.appendChild(b2); });
+          row.appendChild(f);
+        }
+        var g = d.G[e.name] || {}, meta = [];
+        if (e.types && e.types.length) meta.push(e.types.join(" + "));
+        if (g.consent && !/Not stated/i.test(g.consent)) meta.push(String(g.consent).toLowerCase().indexOf("admin") >= 0 ? "admin consent" : g.consent);
+        meta.push(e.write ? "read-write" : "read");
+        if (e.tenant) meta.push("seen in our tenant " + dmy7(e.tenant).replace(/ \d{4}$/, "") + " " + hm7(e.tenant));
+        else if (cat === "ahead") meta.push("in " + (e.where || "our developer tenant") + " since " + dmy7(e.noticed || e.day).replace(/ \d{4}$/, ""));
+        else meta.push("from the " + dmy7(e.day).replace(/ \d{4}$/, "") + " brief");
+        if (cat !== "rem" && g.docStatus) meta.push(g.docStatus === "documented" ? "documented on Learn" : "not on Learn yet");
+        row.appendChild(el("p", "s5ij-meta", meta.join(" \u00b7 ")));
+        sec.appendChild(row);
+      });
+      if (L.length > MAX7) {   /* the rest of a long group behind one button, so Removed stays in sight */
+        var hid = [].slice.call(sec.querySelectorAll(".s5ij-row.s5ij-" + cat)).filter(function (x) { return x.hidden; });
+        var mb7 = el("button", "s5ij-moreb s5ij-grpmore", "Show " + hid.length + " more " + HEAD[cat][0].toLowerCase()); mb7.type = "button";
+        mb7.addEventListener("click", function () { hid.forEach(function (x) { x.hidden = false; }); mb7.remove(); });
+        var w7 = el("p", "s5ij-more"); w7.appendChild(mb7); sec.appendChild(w7);
+      }
+    });
+    var mo = el("p", "s5ij-more"), mb = el("button", "s5ij-moreb", N < 14 ? "Show 14 days \u203a" : "What Microsoft changed in Graph API \u203a"); mb.type = "button";
+    mb.addEventListener("click", function () { if (N < 14) { P7.days = 14; perm7(); } else if (window.__socGoWin) window.__socGoWin("graph", "14"); });
+    mo.appendChild(mb); sec.appendChild(mo);
+    if (fresh) { var after = p.querySelector(":scope > .s5bn"); if (after && after.parentNode === p) p.insertBefore(sec, after.nextSibling); else p.insertBefore(sec, p.firstChild); }
+    p.setAttribute("data-s5ij", cnt.add + "/" + cnt.chg + "/" + cnt.rem);
+  }
+  function last3All() {   /* §5ij: Graph API has "Graph permissions · last 7 days" now; Roles keeps "Last 3 days" */
+    try { last3("roles"); } catch (e) { if (window.console) console.error("[5ed last3 roles]", e); }
+    try { perm7(); } catch (e) { if (window.console) console.error("[5ij perm7]", e); }
+  }
   setTimeout(last3All, 1500); setTimeout(last3All, 4000);
 
   /* ---------- P3: the Overview card ---------- */
