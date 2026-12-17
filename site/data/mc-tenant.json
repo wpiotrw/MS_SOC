@@ -1,7 +1,7 @@
 {
  "read": "2026-12-17",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 691,
+ "count": 689,
  "note": null,
  "messages": [
   {
@@ -11908,35 +11908,6 @@
    "rm": []
   },
   {
-   "id": "MC1515917",
-   "title": "Database Hub in Fabric: Default enablement and admin opt-out",
-   "services": [
-    "Power BI"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": false,
-   "actionBy": "2026-11-17",
-   "start": "2026-10-19",
-   "end": "2026-12-17",
-   "modified": "2026-10-19",
-   "tags": [
-    "Admin impact",
-    "Feature update"
-   ],
-   "summary": "[What and Why:] Microsoft Fabric is updating the Database Hub tenant setting so Database Hub is enabled by default on November 17, 2026. Database Hub is currently in preview and gives database teams a central place in Microsoft Fabric to discover supported databases across Azure, Fabric, on-premises, and supported multicloud environments. Database Hub helps teams review available performance, secu…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Microsoft Fabric is updating the Database Hub tenant setting so Database Hub is enabled by default on November 17, 2026.",
-    "General Availability (Worldwide): Database Hub tenant setting default enablement will begin on November 17, 2026 and is expected to complete on November 17, 2026.",
-    "What will happen: The Database Hub tenant setting will be enabled by default on November 17, 2026.",
-    "If your organization does not want Database Hub enabled, admins can go to the Fabric admin portal, open Tenant settings , search for Database Hub , and disable the setting after it is enabled on November 17, 2026."
-   ],
-   "bodyHash": "31b8e7e03575ea55",
-   "rm": []
-  },
-  {
    "id": "MC1515930",
    "title": "Cowork browser use setting renamed to Browser use in Microsoft Copilot",
    "services": [
@@ -16006,35 +15977,6 @@
    "rm": [
     "578871"
    ]
-  },
-  {
-   "id": "MC1558033",
-   "title": "Microsoft 365 Copilot: Copilot Managed Runtime expands app building at general availability",
-   "services": [
-    "Microsoft 365 suite"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-11-17",
-   "end": "2026-12-17",
-   "modified": "2026-11-17",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "User impact"
-   ],
-   "summary": "[What and why] Microsoft Copilot Managed Runtime is an IT-governed platform for running code within the Microsoft 365 tenant boundary. It supports app creation in Copilot Cowork, Copilot Studio, Copilot Code, and the Copilot Managed Runtime CLI. Apps can use organizational data through connectors permitted by your organization's policies, and admins can manage apps through the Microsoft 365 admin …",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Microsoft Copilot Managed Runtime, introduced in public preview in September 2026 ( MC1469329 ), will become generally available.",
-    "Public Preview: Rollout began in September 2026 and is expected to be complete by mid-November 2026 .",
-    "General Availability (Worldwide): Rollout will begin in mid-November 2026 and is expected to be complete by mid-December 2026 ."
-   ],
-   "bodyHash": "4442cf14bc953777",
-   "rm": []
   },
   {
    "id": "MC1558037",
@@ -24373,6 +24315,20 @@
    "id": "MC1596389",
    "type": "new",
    "title": "Microsoft 365 Copilot Workspaces: Skills and plugins",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-17",
+   "id": "MC1515917",
+   "type": "removed",
+   "title": "Database Hub in Fabric: Default enablement and admin opt-out",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-17",
+   "id": "MC1558033",
+   "type": "removed",
+   "title": "Microsoft 365 Copilot: Copilot Managed Runtime expands app building at general availability",
    "fields": {}
   }
  ]
