@@ -2073,6 +2073,74 @@
      "says": "Lists the read-only deviceEnrollmentType property and its values (userEnrollment, windowsAzureADJoin, windowsAutoEnrollment, windowsCoManagement and others)."
     }
    ]
+  },
+  {
+   "key": "outlook-ios-lock-screen-calendar-widget",
+   "ids": [
+    "MC1596385"
+   ],
+   "title": "Outlook for iOS and iPadOS lock screen calendar widget: check or turn off Outlook widgets with Intune app configuration",
+   "scriptable": true,
+   "checked": "2026-12-17",
+   "sdk": "Microsoft Graph PowerShell SDK (Microsoft.Graph.Authentication, Microsoft.Graph.Devices.CorporateManagement)",
+   "blocks": [
+    {
+     "t": "Find app configuration policies that already set the Outlook widget key",
+     "kind": "read",
+     "scopes": "DeviceManagementApps.Read.All",
+     "code": "# Read only. Lists managed-apps app configuration policies and the value they give com.microsoft.outlook.WidgetsAvailable.IntuneMAMOnly.\n# No policy with the key = widgets follow the app protection policy setting 'Sync policy managed app data with native apps or add-ins'.\nConnect-MgGraph -Scopes 'DeviceManagementApps.Read.All' -NoWelcome\n$key = 'com.microsoft.outlook.WidgetsAvailable.IntuneMAMOnly'\nGet-MgDeviceAppManagementTargetedManagedAppConfiguration -All |\n    ForEach-Object {\n        $hit = $_.CustomSettings | Where-Object { $_.Name -ceq $key }\n        if ($hit) { [pscustomobject]@{ Policy = $_.DisplayName; Id = $_.Id; Value = $hit.Value; Assigned = $_.IsAssigned } }\n    }",
+     "src": [
+      "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune#configuration-keys",
+      "https://learn.microsoft.com/powershell/module/microsoft.graph.devices.corporatemanagement/get-mgdeviceappmanagementtargetedmanagedappconfiguration?view=graph-powershell-1.0"
+     ]
+    },
+    {
+     "t": "Create a managed-apps app configuration policy that blocks Outlook widget data",
+     "kind": "write",
+     "scopes": "DeviceManagementApps.ReadWrite.All",
+     "warn": "Applies to ALL Outlook widgets, home screen included (MC1596385). The policy is created without apps or assignments: target Outlook for iOS and assign it to your users in the Intune admin center before mid-January 2027. Keys are case sensitive. Remove -WhatIf only after review.",
+     "code": "# Write. Creates an app configuration policy (Managed apps channel) with WidgetsAvailable.IntuneMAMOnly = false,\n# which blocks widget sync while the app protection policy allows sync with native apps (Learn).\nConnect-MgGraph -Scopes 'DeviceManagementApps.ReadWrite.All' -NoWelcome\n$params = @{\n    '@odata.type'  = '#microsoft.graph.targetedManagedAppConfiguration'\n    displayName    = 'Outlook iOS - block widgets (MC1596385)'\n    description    = 'Hides calendar data in Outlook widgets, including the lock screen widget'\n    customSettings = @(\n        @{ '@odata.type' = 'microsoft.graph.keyValuePair'; name = 'com.microsoft.outlook.WidgetsAvailable.IntuneMAMOnly'; value = 'false' }\n    )\n}\nNew-MgDeviceAppManagementTargetedManagedAppConfiguration -BodyParameter $params -WhatIf",
+     "src": [
+      "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune#configuration-keys",
+      "https://learn.microsoft.com/powershell/module/microsoft.graph.devices.corporatemanagement/new-mgdeviceappmanagementtargetedmanagedappconfiguration?view=graph-powershell-1.0"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "t": "Message Center MC1596385",
+     "u": "https://deltapulse.app/item/MC1596385",
+     "says": "A lock screen calendar widget arrives from mid-January 2027; it follows the existing Outlook widget controls, so organisations that do not allow meeting details on locked devices should disable widgets through app configuration (com.microsoft.outlook.WidgetsAvailable.IntuneMAMOnly) or app protection policies before rollout."
+    },
+    {
+     "t": "Deploying Outlook for iOS and Android app configuration settings (Microsoft Learn)",
+     "u": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune#configuration-keys",
+     "says": "Documents com.microsoft.outlook.WidgetsAvailable.IntuneMAMOnly (true/false, Managed apps channel): false blocks widget synchronisation while the app protection policy allows sync with native apps; blocking that sync setting blocks widgets, calendar sync and add-ins."
+    },
+    {
+     "t": "New-MgDeviceAppManagementTargetedManagedAppConfiguration (Microsoft Learn)",
+     "u": "https://learn.microsoft.com/powershell/module/microsoft.graph.devices.corporatemanagement/new-mgdeviceappmanagementtargetedmanagedappconfiguration?view=graph-powershell-1.0",
+     "says": "Creates a targetedManagedAppConfiguration with customSettings key/value pairs; least privileged permission DeviceManagementApps.ReadWrite.All."
+    }
+   ]
+  },
+  {
+   "key": "work-iq-mcp-memory-profile",
+   "ids": [
+    "MC1539004"
+   ],
+   "title": "Work IQ MCP memory profile path (/memory/me/coreMemories) for agents",
+   "scriptable": false,
+   "checked": "2026-12-17",
+   "why": "The post's only admin control is the Work IQ MCP memory read policy in the Microsoft 365 admin center (Agents > Tools > Registry > Work IQ MCP > Policies), enabled by default; this routine found no documented Graph, Exchange Online or Teams PowerShell surface for it, so no script is offered.",
+   "dates": "16/12/2026 update moved the dates: public preview mid- to late December 2026 (was early December), general availability early to late January 2027 (was early to late December 2026).",
+   "sources": [
+    {
+     "t": "Message Center MC1539004",
+     "u": "https://deltapulse.app/item/MC1539004",
+     "says": "Agents with Work IQ MCP access can read (fetch only) the signed-in user's memory profile - Custom Instructions, Saved Memories and chat-history memories; a default-enabled memory read policy in the Microsoft 365 admin center controls it, and user personalization settings are respected."
+    }
+   ]
   }
  ]
 }
