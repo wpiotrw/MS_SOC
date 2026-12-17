@@ -5297,6 +5297,251 @@
      "date": "2026-12-15"
     }
    ]
+  },
+  {
+   "id": "auto-agentic-offensive-framework-used-in-soft-2026-12-14",
+   "title": "DEUTZ SerDia updater hijacked: an agentic offensive framework pushed a credential stealer to 1,000+ devices",
+   "match": [
+    "SerDia",
+    "DEUTZ",
+    "Agentic offensive framework"
+   ],
+   "areas": [
+    "Vulnerabilities",
+    "Identity attacks"
+   ],
+   "status": "active",
+   "updated": "2026-12-17",
+   "by": "morning routine",
+   "summary": "Microsoft Threat Intelligence (14 Dec 2026) describes a software supply chain attack through SerDia, the engine-diagnostic software of DEUTZ AG. The attacker breached the hosting of the update channel (deutz-diagnose[.]de) and the official updater DeutzUpdateTool.exe installed credential-collecting scripts on more than 1,000 devices in hundreds of organisations. Microsoft links the operation to an agentic offensive framework, likely derived from ARTEX, but says this does not tie it to a specific group and AI involvement is not proven. The scripts persist in the all-users Startup folder and a Group Policy startup path, run hidden PowerShell at sign-in, and stage browser, Credential Manager, SSH, cloud, Git, vault, VPN and mail data in C:\\ProgramData\\zz9911probe before chunked uploads to the update server. Field Effect reported the same campaign first, on 4 Dec 2026.",
+   "timeline": [
+    {
+     "date": "2026-12-02",
+     "text": "19:00 UTC: the official updater DeutzUpdateTool.exe starts installing the first beacons.",
+     "src": "Microsoft Threat Intelligence (via SecurityAffairs)"
+    },
+    {
+     "date": "2026-12-03",
+     "text": "From 01:00 UTC wider distribution; seven numbered script versions (v8 to v14) arrive within 1 hour 43 minutes.",
+     "src": "Microsoft Threat Intelligence (via SecurityAffairs)"
+    },
+    {
+     "date": "2026-12-04",
+     "text": "Field Effect documents the credential-stealing VBS malware delivered through the DEUTZ updater.",
+     "src": "BleepingComputer"
+    },
+    {
+     "date": "2026-12-14",
+     "text": "Microsoft publishes its analysis, attributing the intrusion to an agentic offensive framework likely derived from ARTEX.",
+     "src": "Microsoft Security Blog"
+    },
+    {
+     "date": "2026-12-15",
+     "text": "BleepingComputer reports the attack; DEUTZ had not commented.",
+     "src": "BleepingComputer"
+    }
+   ],
+   "rootCause": "The update channel's hosting was compromised, so the vendor's own signed updater delivered attacker scripts to every installation that checked for updates; scripts staged in user-writable C:\\ProgramData and autorun locations ran at the next sign-in.",
+   "attacker": [
+    "Breached the hosting of the DEUTZ SerDia update channel and served malicious updates through the official updater DeutzUpdateTool.exe.",
+    "Persisted with scripts, a launcher, a shortcut and DLL helpers in the all-users Startup folder and a script in a Group Policy startup path; the launcher runs hidden PowerShell with ExecutionPolicy Bypass.",
+    "Collected browser logins, cookies and keys, Credential Manager and DPAPI files, SSH keys, AWS and Git credentials, vault tokens, Kubernetes, Docker and npm configuration, remote-access and VPN settings, and Thunderbird and Outlook data.",
+    "Staged the data in C:\\ProgramData\\zz9911probe and uploaded it in chunks to deutz-diagnose[.]de/zz9911b/c.php (Microsoft: configured, not confirmed).",
+    "Used an agentic offensive framework, likely an ARTEX derivative (Microsoft)."
+   ],
+   "iocs": [
+    "deutz-diagnose[.]de (compromised update host)",
+    "hxxps://deutz-diagnose[.]de/zz9911b/c.php (collector path)",
+    "C:\\ProgramData\\zz9911probe (staging folder)",
+    "DeutzUpdateTool.exe (legitimate updater that delivered the payloads)",
+    "done10.txt",
+    "Naming patterns zz##### and t=v10"
+   ],
+   "remediation": [
+    {
+     "text": "Isolate devices with confirmed execution and block or disable the DEUTZ updater until DEUTZ publishes a verified release and recovery guidance.",
+     "from": "source",
+     "src": "Microsoft Threat Intelligence",
+     "phase": "contain"
+    },
+    {
+     "text": "Check devices that received the payloads even if nothing ran yet, because the scripts start at a later sign-in.",
+     "from": "source",
+     "src": "Microsoft Threat Intelligence",
+     "phase": "investigate"
+    },
+    {
+     "text": "Sweep the all-users Startup folder, C:\\ProgramData\\zz9911probe and the Group Policy startup path; do not delete legitimate Startup content just because it shares a directory.",
+     "from": "source",
+     "src": "Microsoft Threat Intelligence",
+     "phase": "eradicate"
+    },
+    {
+     "text": "Identify exposed accounts and secrets and check proxy logs for POST requests to the collector path.",
+     "from": "source",
+     "src": "Microsoft Threat Intelligence",
+     "phase": "investigate"
+    },
+    {
+     "text": "From a clean admin device rotate exposed passwords, SSH keys, cloud credentials and remote-access secrets, and revoke sessions and refresh tokens.",
+     "from": "source",
+     "src": "Microsoft Threat Intelligence",
+     "phase": "contain"
+    },
+    {
+     "text": "Rebuild compromised endpoints or restore them from a verified clean source; reinstall the updater only from a validated release.",
+     "from": "source",
+     "src": "Microsoft Threat Intelligence",
+     "phase": "eradicate"
+    },
+    {
+     "text": "Restrict script execution from user-writable folders such as C:\\ProgramData with App Control for Business or AppLocker, monitor updater child processes and autorun locations, avoid browser-stored passwords on shared machines and use phishing-resistant MFA.",
+     "from": "source",
+     "src": "Microsoft Threat Intelligence",
+     "phase": "harden"
+    },
+    {
+     "text": "Add deutz-diagnose[.]de as a Defender for Endpoint URL/domain indicator (block) and run the three queries below over the window from 2 Dec 2026.",
+     "from": "ours",
+     "phase": "contain"
+    },
+    {
+     "text": "For every user who signed in on an affected device, run Revoke-MgUserSignInSession and review AADNonInteractiveUserSignInLogs for token use from new IP addresses after 2 Dec 2026.",
+     "from": "ours",
+     "phase": "investigate"
+    }
+   ],
+   "kql": [
+    {
+     "title": "Devices that contacted the compromised DEUTZ update host",
+     "query": "// DEUTZ SerDia supply chain attack (Microsoft Threat Intelligence, 14 Dec 2026) - contact with deutz-diagnose[.]de\n// Defender XDR advanced hunting, DeviceNetworkEvents (Microsoft Defender for Endpoint Plan 2)\nDeviceNetworkEvents\n| where Timestamp > datetime(2026-12-02)\n| where RemoteUrl has \"deutz-diagnose.de\"\n| summarize Connections = count(), FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Processes = make_set(InitiatingProcessFileName, 10), Paths = make_set(RemoteUrl, 10)\n    by DeviceName, DeviceId\n| order by FirstSeen asc"
+    },
+    {
+     "title": "Staging folder, Startup and Group Policy script writes after the updater ran",
+     "query": "// DEUTZ SerDia supply chain attack (Microsoft Threat Intelligence, 14 Dec 2026) - staging and persistence files\n// Defender XDR advanced hunting, DeviceFileEvents (Microsoft Defender for Endpoint Plan 2)\nDeviceFileEvents\n| where Timestamp > datetime(2026-12-02)\n| where FolderPath has @\"\\ProgramData\\zz9911probe\"\n    or (FolderPath has @\"\\Microsoft\\Windows\\Start Menu\\Programs\\StartUp\" and (FileName endswith \".vbs\" or FileName endswith \".ps1\" or FileName endswith \".lnk\" or FileName endswith \".dll\"))\n    or FolderPath has @\"\\GroupPolicy\\Machine\\Scripts\\Startup\"\n    or FileName =~ \"done10.txt\"\n| where FolderPath has @\"zz9911probe\" or InitiatingProcessFileName in~ (\"DeutzUpdateTool.exe\", \"wscript.exe\", \"cscript.exe\", \"powershell.exe\") or FileName =~ \"done10.txt\"\n| project Timestamp, DeviceName, ActionType, FolderPath, FileName, SHA256, InitiatingProcessFileName, InitiatingProcessCommandLine\n| order by Timestamp asc"
+    },
+    {
+     "title": "Processes started by the DEUTZ updater and hidden PowerShell with ExecutionPolicy Bypass",
+     "query": "// DEUTZ SerDia supply chain attack (Microsoft Threat Intelligence, 14 Dec 2026) - updater child processes and hidden PowerShell\n// Defender XDR advanced hunting, DeviceProcessEvents (Microsoft Defender for Endpoint Plan 2)\nDeviceProcessEvents\n| where Timestamp > datetime(2026-12-02)\n| where InitiatingProcessFileName =~ \"DeutzUpdateTool.exe\"\n    or (FileName in~ (\"powershell.exe\", \"pwsh.exe\") and ProcessCommandLine has_all (\"-ExecutionPolicy\", \"Bypass\") and ProcessCommandLine has_any (\"Hidden\", \"-w h\") and ProcessCommandLine has_any (\"zz9911\", \"ProgramData\", \"StartUp\"))\n| project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine\n| order by Timestamp asc"
+    }
+   ],
+   "microsoft": [
+    {
+     "what": "Microsoft Threat Intelligence analysis of the DEUTZ SerDia supply chain attack, with IOCs, Defender detections and hunting queries",
+     "title": "Agentic offensive framework used in software supply chain attack affecting hundreds",
+     "link": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+     "date": "2026-12-14"
+    }
+   ],
+   "links": [
+    {
+     "text": "Agentic offensive framework used in software supply chain attack affecting hundreds (Microsoft Security Blog; not fetched in this run, read through the reports below)",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+     "date": "2026-12-14"
+    },
+    {
+     "text": "AI-Assisted Supply Chain Attack Hits Hundreds of Organizations Through DEUTZ Software (SecurityAffairs)",
+     "url": "https://securityaffairs.com/205569/ai",
+     "date": "2026-12-15"
+    },
+    {
+     "text": "AI-powered attack hijacked DEUTZ SerDia updates to push infostealer (BleepingComputer)",
+     "url": "https://bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer",
+     "date": "2026-12-15"
+    },
+    {
+     "text": "Credential-stealing VBS malware via DEUTZ (Field Effect)",
+     "url": "https://fieldeffect.com/blog/credential-stealing-vbs-malware-deutz",
+     "date": "2026-12-04"
+    }
+   ],
+   "kqlSearched": "2026-12-17"
+  },
+  {
+   "id": "auto-countershift-01-defend-at-machine-speed-2026-12-15",
+   "title": "Countershift 01 'Defend at Machine Speed': slowing automated, AI-driven intrusions (FBI-led guidance)",
+   "match": [
+    "Countershift"
+   ],
+   "areas": [
+    "Identity attacks",
+    "Vulnerabilities"
+   ],
+   "status": "active",
+   "updated": "2026-12-17",
+   "by": "morning routine",
+   "summary": "The guide 'Countershift 01: Defend at Machine Speed - Slow an Automated Attack', published on the FBI IC3 advisories page on 15 Dec 2026, is part of the FBI's Countershift campaign against automated intrusions. It describes AI-driven intrusion tools that run reconnaissance, test stolen credentials and exploit weaknesses across many targets at once, naming the ARTEX autonomous penetration-testing framework and 'Super Intelligence (SI) agents', plus Medusa and Gunra ransomware entering through internet-facing devices. It lists no actors, IOCs or ATT&CK IDs. Its three controls: patch and de-expose internet-facing devices, rate-limit and validate access per account, token and session, and restrict connections and accounts to what each service needs.",
+   "timeline": [
+    {
+     "date": "2026-12-15",
+     "text": "Countershift 01 guide 'Defend at Machine Speed' appears on the IC3 cybersecurity advisories page, following 'Decide Before the Warning Arrives'.",
+     "src": "FBI IC3"
+    }
+   ],
+   "rootCause": "Automated tools make reconnaissance, credential testing and exploitation cheap enough to run against many organisations at once, so unpatched internet-facing devices, exposed admin pages and missing rate limits are found and used faster than people can respond.",
+   "attacker": [
+    "Uses automated or AI-driven tooling (the guide names ARTEX and 'Super Intelligence (SI) agents') for reconnaissance, stolen-credential testing and exploitation across many targets.",
+    "Enters through internet-facing devices (Medusa and Gunra ransomware are named)."
+   ],
+   "iocs": [],
+   "remediation": [
+    {
+     "text": "Patch internet-facing devices quickly, actively exploited flaws first; remove administration pages from the internet and require phishing-resistant MFA where they must stay reachable.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "harden"
+    },
+    {
+     "text": "Change default passwords, close unused ports and search public code for exposed secrets; save logs and configurations before patching, then check for new accounts.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "investigate"
+    },
+    {
+     "text": "Cap lookups, exports, sign-in attempts and password resets per account, token and session; turn on existing lockout and rate-limit settings (the guide names account lockout settings in Windows).",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "harden"
+    },
+    {
+     "text": "Allow only the connections each service needs, give its accounts only the access they need, block routes to backup administration and review outbound connections.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "harden"
+    },
+    {
+     "text": "In Entra ID, confirm Smart Lockout thresholds, block legacy authentication with Conditional Access and require phishing-resistant MFA for all admin roles.",
+     "from": "ours",
+     "phase": "harden"
+    },
+    {
+     "text": "Run the two queries below weekly: machine-speed password spraying across interactive and non-interactive sign-ins, and new accounts or role assignments created right after a burst of failures.",
+     "from": "ours",
+     "phase": "detect"
+    }
+   ],
+   "kql": [
+    {
+     "title": "Machine-speed credential testing: one IP failing against many accounts, interactive and non-interactive",
+     "query": "// Countershift 01 (FBI IC3, 15 Dec 2026) - automated credential testing against Entra ID\n// Microsoft Sentinel / Log Analytics: SigninLogs + AADNonInteractiveUserSignInLogs (Entra diagnostic categories SignInLogs and NonInteractiveUserSignInLogs; Entra ID P1 or P2)\nunion SigninLogs, AADNonInteractiveUserSignInLogs\n| where TimeGenerated > ago(7d)\n| where ResultType != \"0\"\n| summarize Failures = count(), Accounts = dcount(UserPrincipalName), Apps = dcount(AppDisplayName), First = min(TimeGenerated), Last = max(TimeGenerated)\n    by IPAddress, bin(TimeGenerated, 10m)\n| where Accounts >= 10\n| extend PerMinute = round(todouble(Failures) / max_of(datetime_diff('minute', Last, First), 1), 1)\n| order by Accounts desc"
+    },
+    {
+     "title": "New users, password resets or role assignments within an hour after a failure burst from the same IP",
+     "query": "// Countershift 01 (FBI IC3, 15 Dec 2026) - check for new accounts and access after automated attempts\n// Microsoft Sentinel / Log Analytics: SigninLogs + AuditLogs (Entra diagnostic categories SignInLogs and AuditLogs)\nlet bursts = SigninLogs\n    | where TimeGenerated > ago(7d) and ResultType != \"0\"\n    | summarize Accounts = dcount(UserPrincipalName), BurstEnd = max(TimeGenerated) by IPAddress\n    | where Accounts >= 10;\nAuditLogs\n| where TimeGenerated > ago(7d)\n| where OperationName in (\"Add user\", \"Add member to role\", \"Reset password (by admin)\", \"Update user\")\n| extend IPAddress = tostring(InitiatedBy.user.ipAddress), Actor = tostring(InitiatedBy.user.userPrincipalName)\n| join kind=inner bursts on IPAddress\n| where TimeGenerated between (BurstEnd .. BurstEnd + 1h)\n| project TimeGenerated, OperationName, Actor, IPAddress, Accounts, Target = tostring(TargetResources[0].displayName)"
+    }
+   ],
+   "links": [
+    {
+     "text": "Countershift 01: Defend at Machine Speed - Slow an Automated Attack (FBI IC3)",
+     "url": "https://www.ic3.gov/CSA/2026/261215.pdf",
+     "date": "2026-12-15"
+    },
+    {
+     "text": "FBI Countershift: AI cyber defense at machine speed (CyberScoop)",
+     "url": "https://cyberscoop.com/ai-cyber-defense-machine-speed-trust-fbi-countershift/"
+    }
+   ],
+   "kqlSearched": "2026-12-17"
   }
  ]
 }
