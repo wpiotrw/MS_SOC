@@ -224,6 +224,7 @@ https://learn.microsoft.com/en-us/intune/device-security/security-configurations
 https://learn.microsoft.com/en-us/intune/device-security/security-configurations/ios-ipados-supervised
 https://learn.microsoft.com/en-us/intune/device-updates/android/setup-samsung-knox
 https://learn.microsoft.com/en-us/intune/device-updates/maintenance-windows
+https://learn.microsoft.com/en-us/intune/device-updates/windows/configure-expedite-policy
 https://learn.microsoft.com/en-us/intune/device-updates/windows/ref-update-ring-settings
 https://learn.microsoft.com/en-us/intune/epm/create-elevation-rules
 https://learn.microsoft.com/en-us/intune/epm/deployment-planning

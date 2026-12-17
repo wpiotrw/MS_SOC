@@ -32,7 +32,9 @@ https://learn.microsoft.com/en-us/graph/api/remotetenant
 https://learn.microsoft.com/en-us/graph/api/res
 https://learn.microsoft.com/en-us/graph/api/resou
 https://learn.microsoft.com/en-us/graph/api/resources/accessdriftsummary
+https://learn.microsoft.com/en-us/graph/api/resources/accesspackage
 https://learn.microsoft.com/en-us/graph/api/resources/accesspackageassignmentrequest
+https://learn.microsoft.com/en-us/graph/api/resources/accesspackagecatalog
 https://learn.microsoft.com/en-us/graph/api/resources/accessreviewcatalogscope
 https://learn.microsoft.com/en-us/graph/api/resources/accessreviewinstancedecisionitem
 https://learn.microsoft.com/en-us/graph/api/resources/accessreviewinstancedecisionitemcustomdataprovidedresource
@@ -159,6 +161,7 @@ https://learn.microsoft.com/en-us/graph/api/resources/security-detectionaction
 https://learn.microsoft.com/en-us/graph/api/resources/security-detectionrule
 https://learn.microsoft.com/en-us/graph/api/resources/security-ediscoveryHoldPolicy
 https://learn.microsoft.com/en-us/graph/api/resources/security-ediscoveryaddtoreviewsetoperation
+https://learn.microsoft.com/en-us/graph/api/resources/security-entitymapping
 https://learn.microsoft.com/en-us/graph/api/resources/security-huntingqueryresults
 https://learn.microsoft.com/en-us/graph/api/resources/security-huntingrowresult
 https://learn.microsoft.com/en-us/graph/api/resources/security-huntingsavedfunction

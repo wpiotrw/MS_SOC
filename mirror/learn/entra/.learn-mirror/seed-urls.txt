@@ -267,11 +267,15 @@ https://learn.microsoft.com/en-us/entra/identity
 https://learn.microsoft.com/en-us/entra/identity-platform/concept-native-authentication
 https://learn.microsoft.com/en-us/entra/identity-platform/concept-native-authentication-cors
 https://learn.microsoft.com/en-us/entra/identity-platform/concept-native-authentication-flow
+https://learn.microsoft.com/en-us/entra/identity-platform/concept-native-authentication-javascript-sdk
 https://learn.microsoft.com/en-us/entra/identity-platform/configurable-token-lifetimes
 https://learn.microsoft.com/en-us/entra/identity-platform/consent-types-developer
 https://learn.microsoft.com/en-us/entra/identity-platform/content-security-policy
 https://learn.microsoft.com/en-us/entra/identity-platform/how-to-migrate-native-authentication-v1-v2
 https://learn.microsoft.com/en-us/entra/identity-platform/how-to-native-authentication-configure-app
+https://learn.microsoft.com/en-us/entra/identity-platform/how-to-native-authentication-cors-azure-functions
+https://learn.microsoft.com/en-us/entra/identity-platform/how-to-native-authentication-cors-front-door
+https://learn.microsoft.com/en-us/entra/identity-platform/how-to-native-authentication-cors-local
 https://learn.microsoft.com/en-us/entra/identity-platform/how-to-native-authentication-ios
 https://learn.microsoft.com/en-us/entra/identity-platform/howto-configure-app-instance-property-locks
 https://learn.microsoft.com/en-us/entra/identity-platform/identifier-uri-restrictions
@@ -286,6 +290,8 @@ https://learn.microsoft.com/en-us/entra/identity-platform/refresh-tokens
 https://learn.microsoft.com/en-us/entra/identity-platform/scopes-oidc
 https://learn.microsoft.com/en-us/entra/identity-platform/service-principal-credential-restrictions
 https://learn.microsoft.com/en-us/entra/identity-platform/single-sign-on-saml-protocol
+https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-native-authentication-angular
+https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-native-authentication-react
 https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-native-authentication-single-page-app-react-sdk-sign-in
 https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-client-creds-grant-flow
 https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-device-code
