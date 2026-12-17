@@ -141,6 +141,64 @@
   "repo": "SlimKQL Hunting Queries & Detection Rules (Steven Lim)"
  },
  {
+  "file": "articles/2026-12-17-detection-4-pyinstaller-self-extracting-executable-writing-t.kql",
+  "title": "Detection 4: PyInstaller Self-Extracting Executable Writing to Temp Directory and Spawning Child Process",
+  "date": "2026-12-17",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Thursday, December 17, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-17-detection-engineering-brief-thursday-december-17-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-17-detection-engineering-brief-thursday-december-17-2026/"
+ },
+ {
+  "file": "articles/2026-12-17-detection-3-python-pickle-deserialization-spawning-suspiciou.kql",
+  "title": "Detection 3: Python Pickle Deserialization Spawning Suspicious Child Processes",
+  "date": "2026-12-17",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Thursday, December 17, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-17-detection-engineering-brief-thursday-december-17-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-17-detection-engineering-brief-thursday-december-17-2026/"
+ },
+ {
+  "file": "articles/2026-12-17-detection-2-cve-2026-131524-cisco-asa-ftd.kql",
+  "title": "Detection 2: CVE-2026-131524 - Cisco ASA/FTD VPN HTTP Anomaly Correlated with Threat Intelligence",
+  "date": "2026-12-17",
+  "product": "Sentinel",
+  "tables": [
+   "CommonSecurityLog",
+   "ThreatIntelligenceIndicator"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Thursday, December 17, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-17-detection-engineering-brief-thursday-december-17-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-17-detection-engineering-brief-thursday-december-17-2026/"
+ },
+ {
+  "file": "articles/2026-12-17-detection-1-cve-2026-131524-anomalous-http-requests.kql",
+  "title": "Detection 1: CVE-2026-131524 - Anomalous HTTP Requests to Cisco ASA/FTD VPN Web Service",
+  "date": "2026-12-17",
+  "product": "Sentinel",
+  "tables": [
+   "CommonSecurityLog"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Thursday, December 17, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-17-detection-engineering-brief-thursday-december-17-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-17-detection-engineering-brief-thursday-december-17-2026/"
+ },
+ {
   "file": "community/2026-12-16-netapi-compromised-domains-and-attacker-ips-devicenetworkeve.kql",
   "title": "NetAPI Compromised Domains and Attacker IPs DeviceNetworkEvents",
   "date": "2026-12-16",

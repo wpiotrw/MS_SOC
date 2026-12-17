@@ -1,0 +1,62 @@
+// title: Detection 4: PyInstaller Self-Extracting Executable Writing to Temp Directory and Spawning Child Process
+// date: 2026-12-17
+// product: Defender for Endpoint
+// tables: DeviceFileEvents, DeviceProcessEvents
+// purpose: From the article: Detection Engineering Brief - Thursday, December 17, 2026
+// source: https://devsecopsdadattack.com/2026-12-17-detection-engineering-brief-thursday-december-17-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let file_extensions = dynamic([".exe", ".dll", ".pyd", ".pkl", ".pyc"]);
+let excluded_installers = dynamic(["msiexec.exe", "setup.exe", "installer.exe", "update.exe", "uninstall.exe"]);
+let temp_paths = dynamic(["\\Temp\\", "\\AppData\\Local\\Temp\\", "/tmp/", "\\Windows\\Temp\\", "_MEI"]);
+let suspicious_children = dynamic(["python.exe", "python3.exe", "cmd.exe", "powershell.exe", "pwsh.exe"]);
+let temp_writes = DeviceFileEvents
+    | where Timestamp >= ago(7d)
+    | where FolderPath has_any (temp_paths)
+    | where FileName has_any (file_extensions)
+    | where InitiatingProcessFileName !in~ (excluded_installers)
+    | where isnotempty(InitiatingProcessFileName)
+    | project
+        TempWriteTime = Timestamp,
+        DeviceName,
+        InitiatingProcessFileName,
+        InitiatingProcessId,
+        InitiatingProcessSHA256,
+        WrittenFile = FileName,
+        WrittenPath = FolderPath,
+        WrittenFileSHA256 = SHA256;
+let child_spawns = DeviceProcessEvents
+    | where Timestamp >= ago(7d)
+    | where FileName in~ (suspicious_children)
+    | project
+        SpawnTime = Timestamp,
+        DeviceName,
+        ParentProcessFileName = InitiatingProcessFileName,
+        ParentProcessId = InitiatingProcessId,
+        ChildProcess = FileName,
+        ChildProcessId = ProcessId,
+        ChildCommandLine = ProcessCommandLine,
+        AccountName,
+        AccountUpn;
+temp_writes
+| join kind=inner child_spawns
+    on DeviceName,
+       $left.InitiatingProcessId == $right.ParentProcessId
+| where SpawnTime between (TempWriteTime .. TempWriteTime + 2m)
+| project
+    TempWriteTime,
+    SpawnTime,
+    DeviceName,
+    AccountName,
+    AccountUpn,
+    InitiatingProcessFileName,
+    InitiatingProcessId,
+    InitiatingProcessSHA256,
+    WrittenFile,
+    WrittenPath,
+    WrittenFileSHA256,
+    ChildProcess,
+    ChildProcessId,
+    ChildCommandLine
+| sort by TempWriteTime desc
