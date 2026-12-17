@@ -768,6 +768,7 @@ https://learn.microsoft.com/en-us/azure/virtual-machines/linux/disk-encryption-p
 https://learn.microsoft.com/en-us/azure/virtual-machines/linux/disk-encryption-powershell-quickstart
 https://learn.microsoft.com/en-us/azure/virtual-machines/linux/disk-encryption-sample-scripts
 https://learn.microsoft.com/en-us/azure/virtual-machines/linux/disk-encryption-troubleshooting
+https://learn.microsoft.com/en-us/azure/virtual-machines/linux/disk-encryption-upgrade
 https://learn.microsoft.com/en-us/azure/virtual-machines/linux/endorsed-distros
 https://learn.microsoft.com/en-us/azure/virtual-machines/linux/expand-disks
 https://learn.microsoft.com/en-us/azure/virtual-machines/linux/faq

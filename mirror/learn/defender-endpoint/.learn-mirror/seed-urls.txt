@@ -67,6 +67,9 @@ https://learn.microsoft.com/en-us/defender-endpoint/mde-p1-setup-configuration
 https://learn.microsoft.com/en-us/defender-endpoint/mde-plugin-wsl
 https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-windows
 https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint-linux
+https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode
+https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode-android
+https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint-mobile-shared-device-mode-ios
 https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint-releases
 https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint-windows
 https://learn.microsoft.com/en-us/defender-endpoint/mobile-resources-defender-endpoint

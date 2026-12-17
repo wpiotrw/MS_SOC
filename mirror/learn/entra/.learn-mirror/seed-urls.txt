@@ -272,6 +272,7 @@ https://learn.microsoft.com/en-us/entra/identity-platform/configurable-token-lif
 https://learn.microsoft.com/en-us/entra/identity-platform/consent-types-developer
 https://learn.microsoft.com/en-us/entra/identity-platform/content-security-policy
 https://learn.microsoft.com/en-us/entra/identity-platform/how-to-migrate-native-authentication-v1-v2
+https://learn.microsoft.com/en-us/entra/identity-platform/how-to-native-authentication-android
 https://learn.microsoft.com/en-us/entra/identity-platform/how-to-native-authentication-configure-app
 https://learn.microsoft.com/en-us/entra/identity-platform/how-to-native-authentication-cors-azure-functions
 https://learn.microsoft.com/en-us/entra/identity-platform/how-to-native-authentication-cors-front-door
@@ -491,6 +492,7 @@ https://learn.microsoft.com/en-us/entra/identity/saas-apps/slack-provisioning-tu
 https://learn.microsoft.com/en-us/entra/identity/saas-apps/snowflake-provisioning-tutorial
 https://learn.microsoft.com/en-us/entra/identity/saas-apps/snowflake-tutorial
 https://learn.microsoft.com/en-us/entra/identity/saas-apps/swit-provisioning-tutorial
+https://learn.microsoft.com/en-us/entra/identity/saas-apps/taskize-connect-provisioning-tutorial
 https://learn.microsoft.com/en-us/entra/identity/saas-apps/travelperk-provisioning-tutorial
 https://learn.microsoft.com/en-us/entra/identity/saas-apps/tutorial-list
 https://learn.microsoft.com/en-us/entra/identity/saas-apps/vonage-provisioning-tutorial
