@@ -1656,8 +1656,7 @@
 "name":"Client Broker retirement and optional removal",
 "status":"Active",
 "members":[
-"MC1577060",
-"item:MC1577060"
+"MC1577060"
 ],
 "log":[
 {
@@ -1723,8 +1722,7 @@
 "name":"Welcome email option will be removed from Copilot license assignment",
 "status":"Active",
 "members":[
-"MC1575964",
-"item:MC1575964"
+"MC1575964"
 ],
 "log":[
 {
@@ -2555,110 +2553,6 @@
 "MC1556088"
 ]
 },
-"c-mc1547994":{
-"firstSeen":"2026-11-11",
-"lastSeen":"2026-12-17",
-"name":"Update your iOS/iPadOS and macOS Company Portal minimum version to v5.2608.0",
-"status":"No date",
-"members":[
-"MC1547994"
-],
-"log":[
-{
-"date":"2026-11-16",
-"id":"MC1547994",
-"what":"Microsoft revised the post",
-"before":"2026-11-10",
-"after":"2026-11-16",
-"title":"Intune raises the minimum iOS/iPadOS and macOS Company Portal to v5.2608.0 from early February 2027; devices that block App Store installs need a pushed update",
-"link":"https://deltapulse.app/item/MC1547994"
-},
-{
-"date":"2026-11-11",
-"id":"MC1547994",
-"what":"Entered the brief (New)",
-"before":"",
-"after":"Intune raises the minimum iOS/iPadOS Company Portal to v5.2608.0 from early December; devices that block App Store installs need a pushed update",
-"title":"Intune raises the minimum iOS/iPadOS and macOS Company Portal to v5.2608.0 from early February 2027; devices that block App Store installs need a pushed update",
-"link":"https://deltapulse.app/item/MC1547994"
-}
-],
-"milestones":{
-"MC1547994|posted":{
-"date":"2026-11-10",
-"label":"10 Nov 2026",
-"text":"Posted: Update your iOS/iPadOS and macOS Company Portal minimum version to v5.2608.0"
-}
-},
-"moves":[],
-"materials":{
-"https://mc.merill.net/message/MC1547994":{
-"title":"Update your iOS/iPadOS Company Portal minimum version to v5.2608.0",
-"link":"https://mc.merill.net/message/MC1547994",
-"source":"Message Center",
-"id":"MC1547994",
-"date":"2026-11-10",
-"updated":"2026-11-10",
-"group":"microsoft",
-"found":"2026-11-11"
-},
-"https://deltapulse.app/item/MC1547994":{
-"title":"Update your iOS/iPadOS Company Portal minimum version to v5.2608.0",
-"link":"https://deltapulse.app/item/MC1547994",
-"source":"Main list source",
-"id":"MC1547994",
-"date":"2026-11-10",
-"group":"microsoft",
-"found":"2026-11-11"
-},
-"https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/whats-new":{
-"title":"Updated minimum supported version for iOS and iPadOS",
-"link":"https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/whats-new",
-"source":"Microsoft Learn · What's new · Microsoft Intune",
-"date":"2026-09-28",
-"group":"microsoft",
-"found":"2026-11-11"
-},
-"https://learn.microsoft.com/en-us/windows-365/whats-new":{
-"title":"iOS and iPadOS now support screen capture protection via Microsoft Intune Mobile Application Management (MAM)",
-"link":"https://learn.microsoft.com/en-us/windows-365/whats-new",
-"source":"Microsoft Learn · What's new · Windows 365",
-"date":"2026-02-02",
-"group":"microsoft",
-"found":"2026-11-14"
-},
-"https://mc.merill.net/message/MC1567253":{
-"title":"MC1567253: Microsoft Viva Engage: Minimum operating system requirements changing for iOS and iPadOS",
-"link":"https://mc.merill.net/message/MC1567253",
-"source":"MC - Merill",
-"date":"2026-11-24",
-"group":"community",
-"found":"2026-11-25"
-},
-"https://techcommunity.microsoft.com/t5/intune-customer-success/use-web-based-device-enrollment-for-byod-enrollment-on-ios/ba-p/4576027":{
-"title":"Use web-based device enrollment for BYOD enrollment on iOS/iPadOS",
-"link":"https://techcommunity.microsoft.com/t5/intune-customer-success/use-web-based-device-enrollment-for-byod-enrollment-on-ios/ba-p/4576027",
-"source":"Intune Customer Success Blog",
-"date":"2026-11-23",
-"group":"microsoft",
-"found":"2026-12-01"
-},
-"https://call4cloud.nl/company-portal-store-error-0x87d30017-and-rollback/":{
-"title":"Company Portal Store Error 0x87D30017 and Rollback",
-"link":"https://call4cloud.nl/company-portal-store-error-0x87d30017-and-rollback/",
-"source":"Call4Cloud - M365",
-"date":"2026-12-11",
-"group":"community",
-"found":"2026-12-12"
-}
-},
-"final":null,
-"type":"Support end",
-"tech":"Intune",
-"posts":[
-"MC1547994"
-]
-},
 "c-mc1552387":{
 "firstSeen":"2026-11-14",
 "lastSeen":"2026-12-17",
@@ -2780,6 +2674,119 @@
 "tech":"Defender",
 "posts":[
 "MC1552387"
+]
+},
+"c-mc1547994":{
+"firstSeen":"2026-11-11",
+"lastSeen":"2026-12-17",
+"name":"Update your iOS/iPadOS and macOS Company Portal minimum version to v5.2608.0",
+"status":"No date",
+"members":[
+"MC1547994"
+],
+"log":[
+{
+"date":"2026-12-17",
+"id":"MC1547994",
+"what":"Microsoft revised the post",
+"before":"2026-11-16",
+"after":"2026-11-10",
+"title":"Update your iOS/iPadOS and macOS Company Portal minimum version to v5.2608.0",
+"link":"https://mc.merill.net/message/MC1547994"
+},
+{
+"date":"2026-11-16",
+"id":"MC1547994",
+"what":"Microsoft revised the post",
+"before":"2026-11-10",
+"after":"2026-11-16",
+"title":"Intune raises the minimum iOS/iPadOS and macOS Company Portal to v5.2608.0 from early February 2027; devices that block App Store installs need a pushed update",
+"link":"https://deltapulse.app/item/MC1547994"
+},
+{
+"date":"2026-11-11",
+"id":"MC1547994",
+"what":"Entered the brief (New)",
+"before":"",
+"after":"Intune raises the minimum iOS/iPadOS Company Portal to v5.2608.0 from early December; devices that block App Store installs need a pushed update",
+"title":"Intune raises the minimum iOS/iPadOS and macOS Company Portal to v5.2608.0 from early February 2027; devices that block App Store installs need a pushed update",
+"link":"https://deltapulse.app/item/MC1547994"
+}
+],
+"milestones":{
+"MC1547994|posted":{
+"date":"2026-11-10",
+"label":"10 Nov 2026",
+"text":"Posted: Update your iOS/iPadOS and macOS Company Portal minimum version to v5.2608.0"
+}
+},
+"moves":[],
+"materials":{
+"https://mc.merill.net/message/MC1547994":{
+"title":"Update your iOS/iPadOS Company Portal minimum version to v5.2608.0",
+"link":"https://mc.merill.net/message/MC1547994",
+"source":"Message Center",
+"id":"MC1547994",
+"date":"2026-11-10",
+"updated":"2026-11-10",
+"group":"microsoft",
+"found":"2026-11-11"
+},
+"https://deltapulse.app/item/MC1547994":{
+"title":"Update your iOS/iPadOS Company Portal minimum version to v5.2608.0",
+"link":"https://deltapulse.app/item/MC1547994",
+"source":"Main list source",
+"id":"MC1547994",
+"date":"2026-11-10",
+"group":"microsoft",
+"found":"2026-11-11"
+},
+"https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/whats-new":{
+"title":"Updated minimum supported version for iOS and iPadOS",
+"link":"https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/whats-new",
+"source":"Microsoft Learn · What's new · Microsoft Intune",
+"date":"2026-09-28",
+"group":"microsoft",
+"found":"2026-11-11"
+},
+"https://learn.microsoft.com/en-us/windows-365/whats-new":{
+"title":"iOS and iPadOS now support screen capture protection via Microsoft Intune Mobile Application Management (MAM)",
+"link":"https://learn.microsoft.com/en-us/windows-365/whats-new",
+"source":"Microsoft Learn · What's new · Windows 365",
+"date":"2026-02-02",
+"group":"microsoft",
+"found":"2026-11-14"
+},
+"https://mc.merill.net/message/MC1567253":{
+"title":"MC1567253: Microsoft Viva Engage: Minimum operating system requirements changing for iOS and iPadOS",
+"link":"https://mc.merill.net/message/MC1567253",
+"source":"MC - Merill",
+"date":"2026-11-24",
+"group":"community",
+"found":"2026-11-25"
+},
+"https://techcommunity.microsoft.com/t5/intune-customer-success/use-web-based-device-enrollment-for-byod-enrollment-on-ios/ba-p/4576027":{
+"title":"Use web-based device enrollment for BYOD enrollment on iOS/iPadOS",
+"link":"https://techcommunity.microsoft.com/t5/intune-customer-success/use-web-based-device-enrollment-for-byod-enrollment-on-ios/ba-p/4576027",
+"source":"Intune Customer Success Blog",
+"date":"2026-11-23",
+"group":"microsoft",
+"found":"2026-12-01"
+},
+"https://call4cloud.nl/company-portal-store-error-0x87d30017-and-rollback/":{
+"title":"Company Portal Store Error 0x87D30017 and Rollback",
+"link":"https://call4cloud.nl/company-portal-store-error-0x87d30017-and-rollback/",
+"source":"Call4Cloud - M365",
+"date":"2026-12-11",
+"group":"community",
+"found":"2026-12-12"
+}
+},
+"final":null,
+"type":"Support end",
+"tech":"Intune",
+"posts":[
+"MC1547994"
 ]
 },
 "c-mc1540345":{
@@ -5131,14 +5138,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-13",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-14",
 "text":"August 1, 2026."
 },
@@ -5244,6 +5243,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-16",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-17",
 "text":"August 1, 2026."
 },
 {
@@ -5942,22 +5949,6 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-15",
-"text":"early February 2026."
-},
-{
-"src":"MC1182696",
-"key":"#0",
-"was":"Jul 2027",
-"now":"Feb 2027",
-"seen":"2026-12-15",
-"text":"February 2027."
-},
-{
-"src":"MC1182696",
-"key":"early#0",
-"was":"early Dec 2026",
-"now":"early Feb 2026",
 "seen":"2026-12-16",
 "text":"early February 2026."
 },
@@ -6047,6 +6038,22 @@
 "was":"Jul 2027",
 "now":"Feb 2027",
 "seen":"2026-12-16",
+"text":"February 2027."
+},
+{
+"src":"MC1182696",
+"key":"early#0",
+"was":"early Dec 2026",
+"now":"early Feb 2026",
+"seen":"2026-12-17",
+"text":"early February 2026."
+},
+{
+"src":"MC1182696",
+"key":"#0",
+"was":"Jul 2027",
+"now":"Feb 2027",
+"seen":"2026-12-17",
 "text":"February 2027."
 },
 {
@@ -6494,6 +6501,72 @@
 "tech":"Windows",
 "posts":[
 "MC1172447"
+]
+},
+"c-item-mc1596381":{
+"firstSeen":"2026-12-17",
+"lastSeen":"2026-12-17",
+"name":"Retirement of Highlights, Messages, and Files in profile cards",
+"status":"Active",
+"members":[
+"MC1596381",
+"item:MC1596381"
+],
+"log":[
+{
+"date":"2026-12-17",
+"id":"MC1596381",
+"what":"Entered the brief (New)",
+"before":"",
+"after":"Microsoft 365 profile cards lose the Highlights, Messages and Files sections in April 2027; no data or permissions change",
+"title":"Microsoft 365 profile cards lose the Highlights, Messages and Files sections in April 2027; no data or permissions change",
+"link":"https://deltapulse.app/item/MC1596381"
+}
+],
+"milestones":{
+"MC1596381|posted":{
+"date":"2026-12-16",
+"label":"16 Dec 2026",
+"text":"Posted: Microsoft 365: Retirement of Highlights, Messages, and Files in profile cards"
+},
+"MC1596381|general availability worldwide gcc gcc high dod retirement w#0":{
+"date":"2027-04-05",
+"label":"early Apr 2027",
+"text":"Retirement will begin in early April 2027 and is expected to complete by late April 2027."
+},
+"MC1596381|general availability worldwide gcc gcc high dod retirement w#1":{
+"date":"2027-04-25",
+"label":"late Apr 2027",
+"text":"Retirement will begin in early April 2027 and is expected to complete by late April 2027."
+}
+},
+"moves":[],
+"materials":{
+"https://mc.merill.net/message/MC1596381":{
+"title":"Microsoft 365: Retirement of Highlights, Messages, and Files in profile cards",
+"link":"https://mc.merill.net/message/MC1596381",
+"source":"Message Center",
+"id":"MC1596381",
+"date":"2026-12-16",
+"updated":"2026-12-16",
+"group":"microsoft",
+"found":"2026-12-17"
+},
+"https://deltapulse.app/item/MC1596381":{
+"title":"Microsoft 365: Retirement of Highlights, Messages, and Files in profile cards",
+"link":"https://deltapulse.app/item/MC1596381",
+"source":"Main list source",
+"id":"MC1596381",
+"date":"2026-12-16",
+"group":"microsoft",
+"found":"2026-12-17"
+}
+},
+"final":"2027-04-25",
+"type":"Retirement",
+"tech":"Microsoft 365",
+"posts":[
+"MC1596381"
 ]
 },
 "c-item-mc1588800":{
@@ -7239,171 +7312,6 @@
 "tech":"Exchange",
 "posts":[
 "MC1483974"
-]
-},
-"c-item-mc1546438":{
-"firstSeen":"2026-11-10",
-"lastSeen":"2026-12-17",
-"name":"Claude models in Copilot are coming into the EU Data Boundary and will be enabled by default",
-"status":"Active",
-"members":[
-"MC1546438",
-"item:MC1546438",
-"MC1595002",
-"item:MC1595002"
-],
-"log":[
-{
-"date":"2026-12-16",
-"id":"MC1595002",
-"what":"Entered the brief (Deadlines)",
-"before":"",
-"after":"Grok models in Copilot through SpaceXSI as a Microsoft subprocessor: new admin setting from 15 December, switched on for “All users” on 21 January 2027 unless configured; stays off by default for EU and EFTA tenants",
-"title":"Grok models in Copilot through SpaceXSI as a Microsoft subprocessor: new admin setting from 15 December, switched on for “All users” on 21 January 2027 unless configured; stays off by default for EU and EFTA tenants",
-"link":"https://deltapulse.app/item/MC1595002"
-},
-{
-"date":"2026-12-09",
-"id":"MC1546438",
-"what":"Microsoft edited the post text",
-"before":"",
-"after":"see the post",
-"title":"Claude models in Microsoft 365 Copilot are switched ON by default for EU and EFTA tenants on 9 December 2026, processed inside the EU Data Boundary - opt out before then",
-"link":"https://mc.merill.net/message/MC1546438"
-},
-{
-"date":"2026-12-09",
-"id":"MC1546438",
-"what":"Microsoft revised the post",
-"before":"2026-11-10",
-"after":"2026-12-09",
-"title":"Claude models in Microsoft 365 Copilot are switched ON by default for EU and EFTA tenants on 9 December 2026, processed inside the EU Data Boundary - opt out before then",
-"link":"https://mc.merill.net/message/MC1546438"
-},
-{
-"date":"2026-12-08",
-"id":"MC1546438",
-"what":"Microsoft's update note",
-"before":"",
-"after":"We've updated this post to reflect availability of supported Claude models hosted in the EU and to add a new choice for where Claude models are hosted.",
-"title":"Claude models in Microsoft 365 Copilot are switched ON by default for EU and EFTA tenants on 9 December 2026, processed inside the EU Data Boundary - opt out before then",
-"link":"https://mc.merill.net/message/MC1546438"
-},
-{
-"date":"2026-11-10",
-"id":"MC1546438",
-"what":"Entered the brief (Message Center)",
-"before":"",
-"after":"Action may be required: Claude models in Copilot are coming into the EU Data Boundary and will be enabled by default",
-"title":"Claude models in Microsoft 365 Copilot are switched ON by default for EU and EFTA tenants on 9 December 2026, processed inside the EU Data Boundary - opt out before then",
-"link":"https://mc.merill.net/message/MC1546438"
-}
-],
-"milestones":{
-"MC1546438|posted":{
-"date":"2026-11-10",
-"label":"10 Nov 2026",
-"text":"Posted: Action may be required: Claude models in Copilot are coming into the EU Data Boundary and will be enabled by default"
-},
-"MC1546438|beginning supported claude models in copilot are hosted in t#0":{
-"date":"2026-12-09",
-"label":"9 Dec 2026",
-"text":"Beginning December 9, 2026, supported Claude models in Copilot are hosted in the EU, with processing within the EU Data Boundary."
-},
-"MC1595002|microsoft is expanding grok model availability in copilot vi#0":{
-"date":"2026-12-15",
-"label":"15 Dec 2026",
-"text":"With a new admin setting rolling out December 15, 2026, enabled by default January 21, 2027."
-},
-"MC1595002|posted":{
-"date":"2026-12-16",
-"label":"16 Dec 2026",
-"text":"Posted: Microsoft Copilot: Expanded availability of Grok models through SpaceXSI as a Microsoft subprocessor"
-},
-"MC1595002|microsoft is expanding grok model availability in copilot vi#1":{
-"date":"2027-01-21",
-"label":"21 Jan 2027",
-"text":"With a new admin setting rolling out December 15, 2026, enabled by default January 21, 2027."
-}
-},
-"moves":[],
-"materials":{
-"https://mc.merill.net/message/MC1546438":{
-"title":"Action may be required: Claude models in Copilot are coming into the EU Data Boundary and will be enabled by default",
-"link":"https://mc.merill.net/message/MC1546438",
-"source":"Message Center",
-"id":"MC1546438",
-"date":"2026-11-10",
-"updated":"2026-11-10",
-"group":"microsoft",
-"found":"2026-11-10"
-},
-"https://ourcloudnetwork.com/microsoft-will-enable-claude-in-copilot-by-default-for-eu-tenants/?utm_source=rss&utm_medium=rss&utm_campaign=microsoft-will-enable-claude-in-copilot-by-default-for-eu-tenants":{
-"title":"Microsoft will enable Claude in Copilot by default for EU tenants",
-"link":"https://ourcloudnetwork.com/microsoft-will-enable-claude-in-copilot-by-default-for-eu-tenants/?utm_source=rss&utm_medium=rss&utm_campaign=microsoft-will-enable-claude-in-copilot-by-default-for-eu-tenants",
-"source":"Ourcloudnetwork",
-"date":"2026-11-10",
-"group":"community",
-"found":"2026-11-10"
-},
-"https://ourcloudnetwork.com/microsoft-will-enable-claude-in-copilot-by-default-for-eu-tenants/":{
-"title":"Microsoft will enable Claude in Copilot by default for EU tenants",
-"link":"https://ourcloudnetwork.com/microsoft-will-enable-claude-in-copilot-by-default-for-eu-tenants/",
-"source":"Ourcloudnetwork",
-"date":"2026-11-10",
-"group":"community",
-"found":"2026-11-18"
-},
-"https://www.microsoft.com/en-us/copilot/blog/2026/11/05/bringing-claude-models-in-microsoft-copilot-into-the-eu-data-boundary/":{
-"title":"Bringing Claude models in Microsoft Copilot into the EU Data Boundary",
-"link":"https://www.microsoft.com/en-us/copilot/blog/2026/11/05/bringing-claude-models-in-microsoft-copilot-into-the-eu-data-boundary/",
-"source":"Microsoft 365 Copilot Blog",
-"date":"2026-11-05",
-"group":"microsoft",
-"found":"2026-12-03"
-},
-"https://ourcloudnetwork.com/microsoft-updates-eu-rollout-rules-for-anthropics-claude-in-copilot/?utm_source=rss&utm_medium=rss&utm_campaign=microsoft-updates-eu-rollout-rules-for-anthropics-claude-in-copilot":{
-"title":"Microsoft Updates EU Rollout Rules for Anthropic’s Claude in Copilot",
-"link":"https://ourcloudnetwork.com/microsoft-updates-eu-rollout-rules-for-anthropics-claude-in-copilot/?utm_source=rss&utm_medium=rss&utm_campaign=microsoft-updates-eu-rollout-rules-for-anthropics-claude-in-copilot",
-"source":"Ourcloudnetwork",
-"date":"2026-12-09",
-"group":"community",
-"found":"2026-12-09"
-},
-"https://ourcloudnetwork.com/microsoft-updates-eu-rollout-rules-for-anthropics-claude-in-copilot/":{
-"title":"Microsoft Updates EU Rollout Rules for Anthropic’s Claude in Copilot",
-"link":"https://ourcloudnetwork.com/microsoft-updates-eu-rollout-rules-for-anthropics-claude-in-copilot/",
-"source":"Ourcloudnetwork",
-"date":"2026-12-09",
-"group":"community",
-"found":"2026-12-13"
-},
-"https://mc.merill.net/message/MC1595002":{
-"title":"Microsoft Copilot: Expanded availability of Grok models through SpaceXSI as a Microsoft subprocessor",
-"link":"https://mc.merill.net/message/MC1595002",
-"source":"Message Center",
-"id":"MC1595002",
-"date":"2026-12-16",
-"updated":"2026-12-16",
-"group":"microsoft",
-"found":"2026-12-16"
-},
-"https://deltapulse.app/item/MC1595002":{
-"title":"Microsoft Copilot: Expanded availability of Grok models through SpaceXSI as a Microsoft subprocessor",
-"link":"https://deltapulse.app/item/MC1595002",
-"source":"Main list source",
-"id":"MC1595002",
-"date":"2026-12-16",
-"group":"microsoft",
-"found":"2026-12-16"
-}
-},
-"final":"2027-01-21",
-"type":"Enforcement",
-"tech":"Copilot",
-"posts":[
-"MC1546438",
-"MC1595002"
 ]
 },
 "c-item-mc1558030":{
@@ -8162,6 +8070,158 @@
 "posts":[
 "MC1467356",
 "MC1585913"
+]
+},
+"c-item-mc1546438":{
+"firstSeen":"2026-11-10",
+"lastSeen":"2026-12-17",
+"name":"Expanded availability of Grok models through SpaceXSI as a Microsoft subprocessor",
+"status":"Active",
+"members":[
+"MC1595002",
+"item:MC1595002"
+],
+"log":[
+{
+"date":"2026-12-16",
+"id":"MC1595002",
+"what":"Entered the brief (Deadlines)",
+"before":"",
+"after":"Grok models in Copilot through SpaceXSI as a Microsoft subprocessor: new admin setting from 15 December, switched on for “All users” on 21 January 2027 unless configured; stays off by default for EU and EFTA tenants",
+"title":"Grok models in Copilot through SpaceXSI as a Microsoft subprocessor: new admin setting from 15 December, switched on for “All users” on 21 January 2027 unless configured; stays off by default for EU and EFTA tenants",
+"link":"https://deltapulse.app/item/MC1595002"
+},
+{
+"date":"2026-12-09",
+"id":"MC1546438",
+"what":"Microsoft edited the post text",
+"before":"",
+"after":"see the post",
+"title":"Claude models in Microsoft 365 Copilot are switched ON by default for EU and EFTA tenants on 9 December 2026, processed inside the EU Data Boundary - opt out before then",
+"link":"https://mc.merill.net/message/MC1546438"
+},
+{
+"date":"2026-12-09",
+"id":"MC1546438",
+"what":"Microsoft revised the post",
+"before":"2026-11-10",
+"after":"2026-12-09",
+"title":"Claude models in Microsoft 365 Copilot are switched ON by default for EU and EFTA tenants on 9 December 2026, processed inside the EU Data Boundary - opt out before then",
+"link":"https://mc.merill.net/message/MC1546438"
+},
+{
+"date":"2026-12-08",
+"id":"MC1546438",
+"what":"Microsoft's update note",
+"before":"",
+"after":"We've updated this post to reflect availability of supported Claude models hosted in the EU and to add a new choice for where Claude models are hosted.",
+"title":"Claude models in Microsoft 365 Copilot are switched ON by default for EU and EFTA tenants on 9 December 2026, processed inside the EU Data Boundary - opt out before then",
+"link":"https://mc.merill.net/message/MC1546438"
+},
+{
+"date":"2026-11-10",
+"id":"MC1546438",
+"what":"Entered the brief (Message Center)",
+"before":"",
+"after":"Action may be required: Claude models in Copilot are coming into the EU Data Boundary and will be enabled by default",
+"title":"Claude models in Microsoft 365 Copilot are switched ON by default for EU and EFTA tenants on 9 December 2026, processed inside the EU Data Boundary - opt out before then",
+"link":"https://mc.merill.net/message/MC1546438"
+}
+],
+"milestones":{
+"MC1595002|microsoft is expanding grok model availability in copilot vi#0":{
+"date":"2026-12-15",
+"label":"15 Dec 2026",
+"text":"With a new admin setting rolling out December 15, 2026, enabled by default January 21, 2027."
+},
+"MC1595002|posted":{
+"date":"2026-12-16",
+"label":"16 Dec 2026",
+"text":"Posted: Microsoft Copilot: Expanded availability of Grok models through SpaceXSI as a Microsoft subprocessor"
+},
+"MC1595002|microsoft is expanding grok model availability in copilot vi#1":{
+"date":"2027-01-21",
+"label":"21 Jan 2027",
+"text":"With a new admin setting rolling out December 15, 2026, enabled by default January 21, 2027."
+}
+},
+"moves":[],
+"materials":{
+"https://mc.merill.net/message/MC1546438":{
+"title":"Action may be required: Claude models in Copilot are coming into the EU Data Boundary and will be enabled by default",
+"link":"https://mc.merill.net/message/MC1546438",
+"source":"Message Center",
+"id":"MC1546438",
+"date":"2026-11-10",
+"updated":"2026-11-10",
+"group":"microsoft",
+"found":"2026-11-10"
+},
+"https://ourcloudnetwork.com/microsoft-will-enable-claude-in-copilot-by-default-for-eu-tenants/?utm_source=rss&utm_medium=rss&utm_campaign=microsoft-will-enable-claude-in-copilot-by-default-for-eu-tenants":{
+"title":"Microsoft will enable Claude in Copilot by default for EU tenants",
+"link":"https://ourcloudnetwork.com/microsoft-will-enable-claude-in-copilot-by-default-for-eu-tenants/?utm_source=rss&utm_medium=rss&utm_campaign=microsoft-will-enable-claude-in-copilot-by-default-for-eu-tenants",
+"source":"Ourcloudnetwork",
+"date":"2026-11-10",
+"group":"community",
+"found":"2026-11-10"
+},
+"https://ourcloudnetwork.com/microsoft-will-enable-claude-in-copilot-by-default-for-eu-tenants/":{
+"title":"Microsoft will enable Claude in Copilot by default for EU tenants",
+"link":"https://ourcloudnetwork.com/microsoft-will-enable-claude-in-copilot-by-default-for-eu-tenants/",
+"source":"Ourcloudnetwork",
+"date":"2026-11-10",
+"group":"community",
+"found":"2026-11-18"
+},
+"https://www.microsoft.com/en-us/copilot/blog/2026/11/05/bringing-claude-models-in-microsoft-copilot-into-the-eu-data-boundary/":{
+"title":"Bringing Claude models in Microsoft Copilot into the EU Data Boundary",
+"link":"https://www.microsoft.com/en-us/copilot/blog/2026/11/05/bringing-claude-models-in-microsoft-copilot-into-the-eu-data-boundary/",
+"source":"Microsoft 365 Copilot Blog",
+"date":"2026-11-05",
+"group":"microsoft",
+"found":"2026-12-03"
+},
+"https://ourcloudnetwork.com/microsoft-updates-eu-rollout-rules-for-anthropics-claude-in-copilot/?utm_source=rss&utm_medium=rss&utm_campaign=microsoft-updates-eu-rollout-rules-for-anthropics-claude-in-copilot":{
+"title":"Microsoft Updates EU Rollout Rules for Anthropic’s Claude in Copilot",
+"link":"https://ourcloudnetwork.com/microsoft-updates-eu-rollout-rules-for-anthropics-claude-in-copilot/?utm_source=rss&utm_medium=rss&utm_campaign=microsoft-updates-eu-rollout-rules-for-anthropics-claude-in-copilot",
+"source":"Ourcloudnetwork",
+"date":"2026-12-09",
+"group":"community",
+"found":"2026-12-09"
+},
+"https://ourcloudnetwork.com/microsoft-updates-eu-rollout-rules-for-anthropics-claude-in-copilot/":{
+"title":"Microsoft Updates EU Rollout Rules for Anthropic’s Claude in Copilot",
+"link":"https://ourcloudnetwork.com/microsoft-updates-eu-rollout-rules-for-anthropics-claude-in-copilot/",
+"source":"Ourcloudnetwork",
+"date":"2026-12-09",
+"group":"community",
+"found":"2026-12-13"
+},
+"https://mc.merill.net/message/MC1595002":{
+"title":"Microsoft Copilot: Expanded availability of Grok models through SpaceXSI as a Microsoft subprocessor",
+"link":"https://mc.merill.net/message/MC1595002",
+"source":"Message Center",
+"id":"MC1595002",
+"date":"2026-12-16",
+"updated":"2026-12-16",
+"group":"microsoft",
+"found":"2026-12-16"
+},
+"https://deltapulse.app/item/MC1595002":{
+"title":"Microsoft Copilot: Expanded availability of Grok models through SpaceXSI as a Microsoft subprocessor",
+"link":"https://deltapulse.app/item/MC1595002",
+"source":"Main list source",
+"id":"MC1595002",
+"date":"2026-12-16",
+"group":"microsoft",
+"found":"2026-12-16"
+}
+},
+"final":"2027-01-21",
+"type":"Rollout",
+"tech":"Copilot",
+"posts":[
+"MC1595002"
 ]
 },
 "c-sms-voice-retirement":{
@@ -10701,22 +10761,6 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-15",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#1",
-"was":"late Jun 2026",
-"now":"late Mar 2026",
-"seen":"2026-12-15",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#0",
-"was":"early May 2026",
-"now":"early Mar 2026",
 "seen":"2026-12-16",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
@@ -10806,6 +10850,22 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "seen":"2026-12-16",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#0",
+"was":"early May 2026",
+"now":"early Mar 2026",
+"seen":"2026-12-17",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#1",
+"was":"late Jun 2026",
+"now":"late Mar 2026",
+"seen":"2026-12-17",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -24047,6 +24107,46 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"day":"2026-12-17",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-134401: Improper input validation",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-134401"
+},
+{
+"day":"2026-12-17",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-126882: Information leak",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-126882"
+},
+{
+"day":"2026-12-17",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"community",
+"title":"CVE-2026-131524: Release-Train Migration Decisions for Complete Coverage",
+"source":"NeonTiger12",
+"link":"https://dev.to/onaeiuspkz/cve-2026-131524-release-train-migration-decisions-for-complete-coverage-2536"
+},
+{
+"day":"2026-12-17",
+"cid":"c-item-mc1596381",
+"type":"new",
+"name":"Retirement of Highlights, Messages, and Files in profile cards",
+"ctype":"Retirement",
+"tech":"Microsoft 365",
+"next":"early Apr 2027",
+"text":"We are retiring the Files, Messages, and Highlights sections from Microsoft 365 profile cards as part of our ongoing efforts to simplify the profile card experience."
 }
 ],
 "archive":{
@@ -32992,6 +33092,30 @@
 "date":"2026-12-16",
 "group":"community",
 "found":"2026-12-16"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-134401":{
+"title":"Chromium CVE-2026-134401: Improper input validation",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-134401",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-16",
+"group":"microsoft",
+"found":"2026-12-17"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-126882":{
+"title":"Chromium CVE-2026-126882: Information leak",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-126882",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-16",
+"group":"microsoft",
+"found":"2026-12-17"
+},
+"https://dev.to/onaeiuspkz/cve-2026-131524-release-train-migration-decisions-for-complete-coverage-2536":{
+"title":"CVE-2026-131524: Release-Train Migration Decisions for Complete Coverage",
+"link":"https://dev.to/onaeiuspkz/cve-2026-131524-release-train-migration-decisions-for-complete-coverage-2536",
+"source":"NeonTiger12",
+"date":"2026-12-17",
+"group":"community",
+"found":"2026-12-17"
 }
 },
 "final":"2026-10-13",

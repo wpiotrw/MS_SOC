@@ -1,5 +1,77 @@
 [
  {
+  "file": "incidents/2026-12-17-staging-folder-startup-and-group-policy-script-writes.kql",
+  "title": "Staging folder, Startup and Group Policy script writes after the updater ran",
+  "date": "2026-12-17",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents"
+  ],
+  "purpose": "Threat Research: DEUTZ SerDia updater hijacked: an agentic offensive framework pushed a credential stealer to 1,000+ devices",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-agentic-offensive-framework-used-in-soft-2026-12-14"
+ },
+ {
+  "file": "incidents/2026-12-17-processes-started-by-the-deutz-updater-and-hidden.kql",
+  "title": "Processes started by the DEUTZ updater and hidden PowerShell with ExecutionPolicy Bypass",
+  "date": "2026-12-17",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "Threat Research: DEUTZ SerDia updater hijacked: an agentic offensive framework pushed a credential stealer to 1,000+ devices",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-agentic-offensive-framework-used-in-soft-2026-12-14"
+ },
+ {
+  "file": "incidents/2026-12-17-new-users-password-resets-or-role-assignments-within.kql",
+  "title": "New users, password resets or role assignments within an hour after a failure burst from the same IP",
+  "date": "2026-12-17",
+  "product": "Entra",
+  "tables": [
+   "AuditLogs",
+   "SigninLogs"
+  ],
+  "purpose": "Threat Research: Countershift 01 'Defend at Machine Speed': slowing automated, AI-driven intrusions (FBI-led guidance)",
+  "source": "https://www.ic3.gov/CSA/2026/261215.pdf",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-countershift-01-defend-at-machine-speed-2026-12-15"
+ },
+ {
+  "file": "incidents/2026-12-17-machine-speed-credential-testing-one-ip-failing-against.kql",
+  "title": "Machine-speed credential testing: one IP failing against many accounts, interactive and non-interactive",
+  "date": "2026-12-17",
+  "product": "Entra",
+  "tables": [
+   "AADNonInteractiveUserSignInLogs",
+   "SigninLogs"
+  ],
+  "purpose": "Threat Research: Countershift 01 'Defend at Machine Speed': slowing automated, AI-driven intrusions (FBI-led guidance)",
+  "source": "https://www.ic3.gov/CSA/2026/261215.pdf",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-countershift-01-defend-at-machine-speed-2026-12-15"
+ },
+ {
+  "file": "incidents/2026-12-17-devices-that-contacted-the-compromised-deutz-update-host.kql",
+  "title": "Devices that contacted the compromised DEUTZ update host",
+  "date": "2026-12-17",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "Threat Research: DEUTZ SerDia updater hijacked: an agentic offensive framework pushed a credential stealer to 1,000+ devices",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-agentic-offensive-framework-used-in-soft-2026-12-14"
+ },
+ {
   "file": "community/2026-12-17-iis-aspnet-nemesiis-markers-and-machinekey-harvesting.kql",
   "title": "IIS ASPNET NemesIIS Markers And MachineKey Harvesting",
   "date": "2026-12-17",
@@ -168,7 +240,10 @@
   ],
   "purpose": "Devices that connected to an enterpriseenrollment.* name in the last 7 days: the enrollments that still rely on the CNAME and the record that can be removed once they stop. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicenetworkevents-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-17"
+  ]
  },
  {
   "file": "2026-12-16-classic-outlook-for-windows-starting-script-hosts-or.kql",
@@ -180,7 +255,10 @@
   ],
   "purpose": "Child processes of OUTLOOK.EXE that are script hosts or common living-off-the-land binaries over 7 days, a classic sign of a malicious attachment, macro or add-in. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-17"
+  ]
  },
  {
   "file": "2026-12-16-changes-to-the-ai-subprocessor-settings-spacexsi-grok.kql",
@@ -192,7 +270,10 @@
   ],
   "purpose": "Microsoft 365 audit records that mention the SpaceXSI or subprocessor setting, with who changed it and from where. Microsoft does not state the operation name; widen or narrow the text match once a real record is seen. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-17"
+  ]
  },
  {
   "file": "incidents/2026-12-15-safe-links-clicks-on-urls-with-punycode-or.kql",
@@ -409,7 +490,8 @@
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/ucclientupdatestatus",
   "kind": "brief",
   "reused": [
-   "2026-12-16"
+   "2026-12-16",
+   "2026-12-17"
   ]
  },
  {
@@ -424,7 +506,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwareinventory-table",
   "kind": "brief",
   "reused": [
-   "2026-12-16"
+   "2026-12-16",
+   "2026-12-17"
   ]
  },
  {
@@ -439,7 +522,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceinfo-table",
   "kind": "brief",
   "reused": [
-   "2026-12-16"
+   "2026-12-16",
+   "2026-12-17"
   ]
  },
  {
@@ -831,7 +915,8 @@
   "reused": [
    "2026-12-14",
    "2026-12-15",
-   "2026-12-16"
+   "2026-12-16",
+   "2026-12-17"
   ]
  },
  {
@@ -848,7 +933,8 @@
   "reused": [
    "2026-12-14",
    "2026-12-15",
-   "2026-12-16"
+   "2026-12-16",
+   "2026-12-17"
   ]
  },
  {
@@ -865,7 +951,8 @@
   "reused": [
    "2026-12-14",
    "2026-12-15",
-   "2026-12-16"
+   "2026-12-16",
+   "2026-12-17"
   ]
  },
  {
@@ -1001,7 +1088,8 @@
    "2026-12-13",
    "2026-12-14",
    "2026-12-15",
-   "2026-12-16"
+   "2026-12-16",
+   "2026-12-17"
   ]
  },
  {
@@ -1019,7 +1107,8 @@
    "2026-12-13",
    "2026-12-14",
    "2026-12-15",
-   "2026-12-16"
+   "2026-12-16",
+   "2026-12-17"
   ]
  },
  {
@@ -1037,7 +1126,8 @@
    "2026-12-13",
    "2026-12-14",
    "2026-12-15",
-   "2026-12-16"
+   "2026-12-16",
+   "2026-12-17"
   ]
  },
  {
@@ -1359,7 +1449,8 @@
    "2026-12-13",
    "2026-12-14",
    "2026-12-15",
-   "2026-12-16"
+   "2026-12-16",
+   "2026-12-17"
   ]
  },
  {
@@ -1378,7 +1469,8 @@
    "2026-12-13",
    "2026-12-14",
    "2026-12-15",
-   "2026-12-16"
+   "2026-12-16",
+   "2026-12-17"
   ]
  },
  {
@@ -1397,7 +1489,8 @@
    "2026-12-13",
    "2026-12-14",
    "2026-12-15",
-   "2026-12-16"
+   "2026-12-16",
+   "2026-12-17"
   ]
  },
  {
