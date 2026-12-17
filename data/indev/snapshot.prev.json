@@ -383,6 +383,18 @@
   "title": "Additional region options for business continuity and disaster recovery",
   "url": "https://learn.microsoft.com/en-us/windows-365/enterprise/in-development#additional-region-options-for-business-continuity-and-disaster-recovery"
  },
+ "w365-enterprise:assign-user-groups-to-cloud-apps": {
+  "ado": "64274834",
+  "area": "Device management",
+  "h": "3d7cc5146abf",
+  "id": "w365-enterprise:assign-user-groups-to-cloud-apps",
+  "notice": false,
+  "page": "w365-enterprise",
+  "product": "Windows 365",
+  "text": "An upcoming update to Windows 365 Flex in shared mode will let administrators publish Cloud Apps to selected user groups, instead of to every group assigned to the provisioning policy. Administrators will be able to choose one or more apps, select the groups, review the assignments, and publish or unpublish the apps together.",
+  "title": "Assign user groups to Cloud Apps",
+  "url": "https://learn.microsoft.com/en-us/windows-365/enterprise/in-development#assign-user-groups-to-cloud-apps"
+ },
  "w365-enterprise:available-ip-visibility-for-azure-network-connections": {
   "ado": "60927475",
   "area": "Monitor and troubleshoot",
@@ -406,6 +418,18 @@
   "text": "Organizations will be able to use their own Azure Key Vault to store the credentials used by Azure network connections, instead of Microsoft-managed storage. Administrators will be able to connect a customer-owned key vault through a managed identity with role-based access, and a new set of health checks will help validate key vault accessibility, giving organizations greater control over where domain-join credentials are stored.",
   "title": "Bring your own Azure Key Vault for Azure network connections",
   "url": "https://learn.microsoft.com/en-us/windows-365/enterprise/in-development#bring-your-own-azure-key-vault-for-azure-network-connections"
+ },
+ "w365-enterprise:business-continuity-and-disaster-recovery-for-windows-365-flex-in-shared-mode": {
+  "ado": "64877991",
+  "area": "Device security",
+  "h": "a7f5125fd021",
+  "id": "w365-enterprise:business-continuity-and-disaster-recovery-for-windows-365-flex-in-shared-mode",
+  "notice": false,
+  "page": "w365-enterprise",
+  "product": "Windows 365",
+  "text": "Windows 365 Flex in shared mode will support business continuity and disaster recovery (BCDR) to help organizations keep users working if a region becomes unavailable. Administrators will be able to configure a backup region in the provisioning policy, fail over to that region, and fail back to the primary region. While a failover is in effect, users will see a notification that they're connecting to a Cloud PC in the backup region.",
+  "title": "Business continuity and disaster recovery for Windows 365 Flex in shared mode",
+  "url": "https://learn.microsoft.com/en-us/windows-365/enterprise/in-development#business-continuity-and-disaster-recovery-for-windows-365-flex-in-shared-mode"
  },
  "w365-enterprise:connection-center-on-the-windows-365-boot-signin-screen": {
   "ado": "61408593",
@@ -454,6 +478,18 @@
   "text": "End users will be able to manually run connectivity checks on their Cloud PCs from windows365.microsoft.com.",
   "title": "End user manual connectivity check",
   "url": "https://learn.microsoft.com/en-us/windows-365/enterprise/in-development#end-user-manual-connectivity-check"
+ },
+ "w365-enterprise:extend-windows-365-reserve-access-with-additional-licenses": {
+  "ado": "64896068",
+  "area": "Device management",
+  "h": "1dc3290ef187",
+  "id": "w365-enterprise:extend-windows-365-reserve-access-with-additional-licenses",
+  "notice": false,
+  "page": "w365-enterprise",
+  "product": "Windows 365",
+  "text": "Windows 365 Reserve will let administrators give users more time on their Cloud PCs by adding up to two more Reserve licenses per user. Each license adds 10 days of access, up to 30 days per user within the annual subscription term. This helps keep users working when recovering or replacing a device takes longer than the standard access period.",
+  "title": "Extend Windows 365 Reserve access with additional licenses",
+  "url": "https://learn.microsoft.com/en-us/windows-365/enterprise/in-development#extend-windows-365-reserve-access-with-additional-licenses"
  },
  "w365-enterprise:improved-auto-reconnect-for-cloud-pcs": {
   "ado": null,

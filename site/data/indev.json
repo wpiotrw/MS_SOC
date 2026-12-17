@@ -2,15 +2,24 @@
  "baseline": "2026-11-29",
  "counts": {
   "byPage": {
-   "intune": 28,
+   "intune": 27,
    "w365-agents": 1,
    "w365-business": 1,
    "w365-enterprise": 23
   },
-  "items": 53,
+  "items": 52,
   "notices": 14
  },
  "events": [
+  {
+   "area": "Device configuration",
+   "day": "2026-12-17",
+   "id": "intune:view-esim-profiles-and-deployment-status-for-windows-devices-",
+   "kind": "removed",
+   "page": "intune",
+   "product": "Intune",
+   "title": "View eSIM profiles and deployment status for Windows devices"
+  },
   {
    "area": "Device management",
    "day": "2026-12-16",
@@ -67,6 +76,21 @@
   }
  ],
  "gone": [
+  {
+   "ado": "36122302",
+   "area": "Device configuration",
+   "day": "2026-12-17",
+   "first": "2026-11-29",
+   "h": "f6b8692620fe",
+   "id": "intune:view-esim-profiles-and-deployment-status-for-windows-devices-",
+   "kind": "removed",
+   "notice": false,
+   "page": "intune",
+   "product": "Intune",
+   "text": "Microsoft Intune will add Windows eSIM profile information and deployment status to the Properties Catalog. This visibility will make it easier to identify devices that require follow-up and validate profile deployment across your managed Windows estate.\nApplies to:\n- Windows",
+   "title": "View eSIM profiles and deployment status for Windows devices",
+   "url": "https://learn.microsoft.com/en-us/intune/whats-new/in-development#view-esim-profiles-and-deployment-status-for-windows-devices-"
+  },
   {
    "ado": "63123262",
    "area": "Device management",
@@ -137,18 +161,6 @@
    "text": "Microsoft Intune will add support for the KEYENCE OEMConfig app (com.keyence.autoid.oemconfigs) for Android Enterprise devices. You'll be able to use the app with Intune's OEMConfig workflow to configure the device settings that KEYENCE exposes through its app schema.\nThe app will be included in Intune's supported OEMConfig apps list. This addition will extend OEM-specific configuration support for organizations that use compatible KEYENCE devices. The settings available to configure will depend on the schema provided by KEYENCE, rather than a new set of Intune-defined settings.\nApplies to:\n- Android Enterprise",
    "title": "Support for the KEYENCE OEMConfig app on Android Enterprise",
    "url": "https://learn.microsoft.com/en-us/intune/whats-new/in-development#support-for-the-keyence-oemconfig-app-on-android-enterprise-"
-  },
-  {
-   "ado": "36122302",
-   "area": "Device configuration",
-   "first": "2026-11-29",
-   "id": "intune:view-esim-profiles-and-deployment-status-for-windows-devices-",
-   "notice": false,
-   "page": "intune",
-   "product": "Intune",
-   "text": "Microsoft Intune will add Windows eSIM profile information and deployment status to the Properties Catalog. This visibility will make it easier to identify devices that require follow-up and validate profile deployment across your managed Windows estate.\nApplies to:\n- Windows",
-   "title": "View eSIM profiles and deployment status for Windows devices",
-   "url": "https://learn.microsoft.com/en-us/intune/whats-new/in-development#view-esim-profiles-and-deployment-status-for-windows-devices-"
   },
   {
    "ado": "39425741",
@@ -765,13 +777,13 @@
  ],
  "pages": [
   {
-   "items": 28,
+   "items": 27,
    "key": "intune",
-   "msDate": "2026-11-30",
+   "msDate": "2026-12-16",
    "name": "Intune - in development",
    "product": "Intune",
    "state": "ok",
-   "updated": "2026-12-01",
+   "updated": "2026-12-16",
    "url": "https://learn.microsoft.com/en-us/intune/whats-new/in-development",
    "whatsnew": "https://learn.microsoft.com/en-us/intune/whats-new/"
   },
@@ -809,5 +821,5 @@
    "whatsnew": "https://learn.microsoft.com/en-us/windows-365/agents/whats-new"
   }
  ],
- "read": "2026-12-16T22:45Z"
+ "read": "2026-12-17T10:29Z"
 }
