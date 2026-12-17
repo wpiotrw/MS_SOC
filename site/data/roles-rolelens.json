@@ -1,19 +1,48 @@
 {
- "read": "2026-12-09T20:50Z",
+ "read": "2026-12-17T19:47Z",
  "source": "Entra-Rolelens (another tenant, daily)",
  "sourceLabel": "Entra-Rolelens (another tenant, daily)",
  "sourceNote": "public repository: Entra-Rolelens (another tenant, daily)",
  "thereRead": null,
- "ourRead": "2026-12-09T20:49Z",
+ "ourRead": "2026-12-17T19:46Z",
  "keepDays": 90,
  "counts": {
   "rolesThere": 150,
-  "rolesDiffering": 0,
-  "thereOnly": 0,
+  "rolesDiffering": 1,
+  "thereOnly": 3,
   "oursOnly": 0
  },
- "roles": {},
- "events": [],
+ "roles": {
+  "Cloud Device Administrator": {
+   "templateId": "7698a772-787b-4ac8-901f-60d6b08affd2",
+   "there": [
+    "microsoft.directory/devices/extensionAttributeSet1/update",
+    "microsoft.directory/devices/extensionAttributeSet2/update",
+    "microsoft.directory/devices/extensionAttributeSet3/update"
+   ],
+   "ours": [],
+   "firstNoticed": {
+    "microsoft.directory/devices/extensionAttributeSet1/update": "2026-12-17",
+    "microsoft.directory/devices/extensionAttributeSet2/update": "2026-12-17",
+    "microsoft.directory/devices/extensionAttributeSet3/update": "2026-12-17"
+   },
+   "thereVersion": null,
+   "thereSince": null
+  }
+ },
+ "events": [
+  {
+   "day": "2026-12-17",
+   "name": "Cloud Device Administrator",
+   "change": "there-only",
+   "actions": [
+    "microsoft.directory/devices/extensionAttributeSet1/update",
+    "microsoft.directory/devices/extensionAttributeSet2/update",
+    "microsoft.directory/devices/extensionAttributeSet3/update"
+   ],
+   "thereSince": null
+  }
+ ],
  "permsThereOnly": [],
  "permsFirst": {},
  "actionsThereOnly": [],

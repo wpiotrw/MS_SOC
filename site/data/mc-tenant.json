@@ -1295,22 +1295,23 @@
    "actionBy": null,
    "start": "2026-02-06",
    "end": "2027-03-01",
-   "modified": "2026-10-29",
+   "modified": "2026-12-17",
    "tags": [
     "Admin impact",
     "Updated message"
    ],
-   "summary": "Updated October 28, 2026: We have updated the timeline. Thank you for your patience. [Introduction] As part of our ongoing mission to deliver a modern, secure, and scalable one-stop management portal for admins, we are transitioning Teams Android device management from the Teams admin center (TAC) to the Teams Rooms Pro Management portal (PMP) . This move consolidates management of all Teams devic…",
-   "when": "General Availability (Worldwide): Effective July 2, 2026, the rollout is 100% complete across all regions in the Public cloud. General Availability (GCC): We expect to start the rollout by Nov 2026 and complete by late-Nov 2026 (previously late-Oct). General Availability (GCC High and DoD): Effective October 8, 2026, the rollout is 100% complete across GCCH and DoD clouds. Device management deprecation in TAC: The deprecation of Teams device mana…",
+   "summary": "Updated December 17, 2026: We have updated the timeline. Thank you for your patience. [Introduction] As part of our ongoing mission to deliver a modern, secure, and scalable one-stop management portal for admins, we are transitioning Teams Android device management from the Teams admin center (TAC) to the Teams Rooms Pro Management portal (PMP) . This move consolidates management of all Teams devi…",
+   "when": "General Availability (Worldwide): Effective July 2, 2026, the rollout is 100% complete across all regions in the Public cloud. General Availability (GCC): We expect to start the rollout by Nov 2026 and complete by late-Nov 2026 (previously late-Oct). General Availability (GCC High and DoD): Effective October 8, 2026, the rollout is 100% complete across GCCH and DoD clouds. Device management deprecation in the Teams admin center (TAC): Device mana…",
    "prepare": "Monitor the below article for any feature specific updates and timelines. This article also provides migration guidance and pre-requisites for successful transition to PMP. Transitioning Teams Android Device Management from Teams Admin Center to the Teams Rooms Pro Management Portal - Microsoft Teams | Microsoft Learn.",
    "dates": [
-    "Updated October 28, 2026: We have updated the timeline.",
+    "Updated December 17, 2026: We have updated the timeline.",
     "General Availability (Worldwide): Effective July 2, 2026, the rollout is 100% complete across all regions in the Public cloud.",
     "General Availability (GCC High and DoD): Effective October 8, 2026, the rollout is 100% complete across GCCH and DoD clouds.",
-    "Device management deprecation in TAC: The deprecation of Teams device management capabilities in TAC will begin in November 2026 and will roll out in phases based on device type and feature readiness.",
+    "GCC: Complete for all device types except Teams phones, which will complete as early as January 2027.",
+    "GCC High and DoD: Will complete for all device types as early as January 2027.",
     "By January 2027 , overlapping TAC capabilities (updates, settings, restart, sign-in/out, log collection, provisioning) will be deprecated in TAC."
    ],
-   "bodyHash": "c23ab4ba20300c64",
+   "bodyHash": "9b8d63c8ff1b3b0b",
    "rm": [
     "555235"
    ]
@@ -8031,6 +8032,34 @@
     "What will happen: You can download and deploy the September 2026 Scan Cab via the usual processes."
    ],
    "bodyHash": "4a5f9c16f263be45",
+   "rm": []
+  },
+  {
+   "id": "MC1469551",
+   "title": "(Updated) Teams admin center device state rules and health alerts retire; use Teams Rooms Pro Management portal",
+   "services": [
+    "Microsoft Teams"
+   ],
+   "category": "planForChange",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-09-09",
+   "end": "2027-03-01",
+   "modified": "2026-12-17",
+   "tags": [
+    "Admin impact",
+    "New feature",
+    "Updated message"
+   ],
+   "summary": "Updated December 17, 2026: We have updated the timeline. Thank you for your patience. [What and why:] As part of the ongoing transition of Teams device management from the Microsoft Teams admin center (TAC) to the Teams Rooms Pro Management portal (PMP), we are retiring device health monitoring capabilities in TAC — specifically the Device state rule (Teams admin center > Notifications & alerts > …",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "Updated December 17, 2026: We have updated the timeline.",
+    "Worldwide and GCC: The device state rule in the Teams admin center (TAC) is getting deprecated for certain customers and will be completely deprecated for all as early as January 2027."
+   ],
+   "bodyHash": "20c83ad57251a45f",
    "rm": []
   },
   {
@@ -15702,56 +15731,6 @@
    "rm": []
   },
   {
-   "id": "MC1557570",
-   "title": "Dynamics 365 Contact Center - Set wait times as short as 5 seconds in Orchestration playbooks",
-   "services": [
-    "Dynamics 365 Apps"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-11-17",
-   "end": "2026-12-17",
-   "modified": "2026-11-17",
-   "tags": [
-    "Feature update"
-   ],
-   "summary": "We are increasing the maximum frequency of orchestration playbook re-evaluations by reducing the wait time from 30 seconds down to 5 seconds in Dynamics 365 Contact Center. This change reached general availability today, November 17, 2026. How does this affect me? With this shorter interval, you get finer control over priority escalation and Bullseye pool expansion. As a result, conversations reac…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "This change reached general availability today, November 17, 2026."
-   ],
-   "bodyHash": "86aa9b4799be0a19",
-   "rm": []
-  },
-  {
-   "id": "MC1557671",
-   "title": "Dynamics 365 Apps - Upgrade in-queue overflow to Conversation orchestration",
-   "services": [
-    "Dynamics 365 Apps"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-11-17",
-   "end": "2026-12-17",
-   "modified": "2026-11-17",
-   "tags": [
-    "New feature"
-   ],
-   "summary": "We are announcing the ability to upgrade in-queue overflow to Conversation orchestration in Dynamics 365 Apps. This feature reached general availability on November 13, 2026. How does this affect me? This feature enables you to upgrade your existing in-queue overflow settings to a Conversation orchestration (CO) playbook, for one queue or many at once. Key functionality of this feature includes: I…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "This feature reached general availability on November 13, 2026."
-   ],
-   "bodyHash": "65faf47a0313f926",
-   "rm": []
-  },
-  {
    "id": "MC1557760",
    "title": "(Updated) Microsoft Teams: Registration capacity for town halls and webinars increases to 20,000",
    "services": [
@@ -17890,7 +17869,7 @@
   },
   {
    "id": "MC1583201",
-   "title": "Microsoft Teams: Mixed multi-tenant organization (MTO) group chats will support messaging on desktop and the web",
+   "title": "(Update)Microsoft Teams: Mixed multi-tenant organization (MTO) group chats will support messaging on desktop and the web",
    "services": [
     "Microsoft Teams"
    ],
@@ -17899,21 +17878,23 @@
    "major": true,
    "actionBy": null,
    "start": "2026-12-07",
-   "end": "2027-03-05",
-   "modified": "2026-12-07",
+   "end": "2027-03-29",
+   "modified": "2026-12-17",
    "tags": [
     "Feature update",
+    "Updated message",
     "User impact"
    ],
-   "summary": "[What and why] We are updating the Microsoft Teams group chat experience for users in multi-tenant organizations (MTOs) to provide a more consistent experience across Teams clients. Currently, some group chats containing a mix of MTO and non-MTO users are blocked in Teams on desktop and the web, while those conversations can continue on mobile. With this change, users will be able to continue thes…",
+   "summary": "Updated December 17, 2026: We have updated the timeline. Thank you for your patience. [What and why] We are updating the Microsoft Teams group chat experience for users in multi-tenant organizations (MTOs) to provide a more consistent experience across Teams clients. Currently, some group chats containing a mix of MTO and non-MTO users are blocked in Teams on desktop and the web, while those conve…",
    "when": null,
    "prepare": null,
    "dates": [
+    "Updated December 17, 2026: We have updated the timeline.",
     "Public Preview: Rollout began in early December 2026 and is expected to complete by mid-December 2026.",
     "General Availability (Worldwide): Rollout will begin in early January 2027 and is expected to complete by mid-January 2027.",
-    "Currently, rollout is tentatively planned to begin in February 2027."
+    "General Availability (GCC High, DoD): Rollout is expected to begin in mid-February 2027 and complete by end of February 2027."
    ],
-   "bodyHash": "1d7bec798b1137ec",
+   "bodyHash": "3b427aa0bcccd832",
    "rm": []
   },
   {
@@ -19314,6 +19295,35 @@
     "General Availability (Worldwide): We will be rolling out in mid-January 2027."
    ],
    "bodyHash": "4a5c5c44106a99f0",
+   "rm": []
+  },
+  {
+   "id": "MC1597155",
+   "title": "Retiring the LinkedIn sections from the Microsoft 365 profile card",
+   "services": [
+    "Exchange Online",
+    "Microsoft 365 apps",
+    "Microsoft OneDrive",
+    "Microsoft Teams",
+    "Microsoft Viva",
+    "SharePoint Online"
+   ],
+   "category": "planForChange",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-17",
+   "end": "2027-01-17",
+   "modified": "2026-12-17",
+   "tags": [
+    "Admin impact",
+    "Retirement"
+   ],
+   "summary": "Summary: We have retired a component of the Microsoft 365 profile card, due to an issue identified within an underlying service. This change means the LinkedIn sections of the profile card will no longer be shown. Other profile card functionality will remain available. When this will happen ? The deprecation of the feature will be completed on Thursday , December 1 7, 2026 . How this will affect y…",
+   "when": "? . The deprecation of the feature will be completed on Thursday , December 1 7, 2026 .",
+   "prepare": null,
+   "dates": [],
+   "bodyHash": "57ef8f5f7c299aa3",
    "rm": []
   },
   {
@@ -24329,6 +24339,77 @@
    "id": "MC1558033",
    "type": "removed",
    "title": "Microsoft 365 Copilot: Copilot Managed Runtime expands app building at general availability",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-17",
+   "id": "MC1227622",
+   "type": "changed",
+   "title": "(Updated) Transitioning Teams Android Device Management from Teams admin Center to the Teams Rooms Pro Management portal",
+   "fields": {
+    "bodyHash": [
+     "c23ab4ba20300c64",
+     "9b8d63c8ff1b3b0b"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "id": "MC1469551",
+   "type": "new",
+   "title": "(Updated) Teams admin center device state rules and health alerts retire; use Teams Rooms Pro Management portal",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-17",
+   "id": "MC1583201",
+   "type": "changed",
+   "title": "(Update)Microsoft Teams: Mixed multi-tenant organization (MTO) group chats will support messaging on desktop and the web",
+   "fields": {
+    "title": [
+     "Microsoft Teams: Mixed multi-tenant organization (MTO) group chats will support messaging on desktop and the web",
+     "(Update)Microsoft Teams: Mixed multi-tenant organization (MTO) group chats will support messaging on desktop and the web"
+    ],
+    "end": [
+     "2027-03-05",
+     "2027-03-29"
+    ],
+    "tags": [
+     [
+      "Feature update",
+      "User impact"
+     ],
+     [
+      "Feature update",
+      "Updated message",
+      "User impact"
+     ]
+    ],
+    "bodyHash": [
+     "1d7bec798b1137ec",
+     "3b427aa0bcccd832"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "id": "MC1597155",
+   "type": "new",
+   "title": "Retiring the LinkedIn sections from the Microsoft 365 profile card",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-17",
+   "id": "MC1557570",
+   "type": "removed",
+   "title": "Dynamics 365 Contact Center - Set wait times as short as 5 seconds in Orchestration playbooks",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-17",
+   "id": "MC1557671",
+   "type": "removed",
+   "title": "Dynamics 365 Apps - Upgrade in-queue overflow to Conversation orchestration",
    "fields": {}
   }
  ]
