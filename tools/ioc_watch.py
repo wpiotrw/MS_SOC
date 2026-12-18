@@ -44,6 +44,14 @@ RECHECK_DAYS = 3
 CT_DAYS, CT_PER_WORD = 30, 40
 KEEP_DAYS, HIST_DAYS = 120, 120
 SECOND_LEVEL = {"co", "com", "org", "net", "gov", "ac", "edu", "or", "ne", "go"}
+# guard (18 XII 2026, 5ik): the workflow kills this script at 2100 s (timeout ... || true) and then nothing is written -
+# 17 XII 22:18 and 18 XII 13:03 both ran exactly 35 min and committed "No change.", ioc-watch.json stuck at 5 XII.
+# Every network phase stops when its share of BUDGET is spent, so the file is always written before the kill.
+BUDGET = int(os.environ.get("IOC_BUDGET", "1680"))
+T_START = time.monotonic()
+def spent(share=1.0):
+    """True when the run used `share` of BUDGET (seconds since the script started)."""
+    return time.monotonic() - T_START >= BUDGET * share
 BENIGN = re.compile(r"(?i)(^|\.)(microsoft|microsoftonline|office|office365|windows|azure|live|outlook|sharepoint|"
                     r"github|google|apple|amazonaws|cloudflare|virustotal|abuse\.ch|crt\.sh)\.(com|net|org|sh|ch)$")
 
@@ -379,6 +387,8 @@ def ms_reputation(order, due, stamp):
         return {"state": "failed", "note": "sign-in: %s" % str(e)[:120]}
     r = {"state": "ok", "checked": 0, "note": ""}
     for x in order:
+        if spent(0.95):
+            r["note"] += "time budget reached; "; break
         if r["checked"] >= MS_MAX or not due(x, "ms", RECHECK_DAYS):
             continue
         st, b = http("https://graph.microsoft.com/v1.0/security/threatIntelligence/hosts/" + urllib.parse.quote(refang(x["v"])) + "/reputation",
@@ -520,6 +530,8 @@ def main():
     r = {"state": "ok", "queries": 0, "candidates": 0, "note": ""}
     ctvol = {}
     for w, sids in sorted(words.items()):
+        if spent(0.30):           # crt.sh can hang 2 x 120 s per word - leave the time to the reputation checks
+            r["state"], r["note"] = "partial", r["note"] + "time budget reached after %d words; " % r["queries"]; break
         for attempt in (1, 2):    # crt.sh answers 502 under load; one retry
             # identity= matches the word inside a name (q= matches whole tokens only: %copilot% found 0, identity= 862)
             st, body = http("https://crt.sh/?identity=%25" + urllib.parse.quote(w) + "%25&output=json&exclude=expired", timeout=120)
@@ -568,6 +580,8 @@ def main():
         for w, sids in sorted(words.items()):       # every watched word (5fe: was the first 10 alphabetically)
             if w.startswith("story:"):
                 continue
+            if spent(0.40):
+                r["note"] += "time budget reached; "; break
             st, body = http("https://threatfox-api.abuse.ch/api/v1/", "POST", {"Auth-Key": keys["ab"], "Content-Type": "application/json"},
                             json.dumps({"query": "taginfo", "tag": w, "limit": 50}).encode())
             r["tags"] += 1
@@ -615,7 +629,7 @@ def main():
     pv_used = 0
     if keys["vt"]:
         for x in sorted(I.values(), key=lambda x: (x.get("pivoted") or "", x["key"])):
-            if pv_used >= VT_PIVOT:
+            if pv_used >= VT_PIVOT or spent(0.45):
                 break
             if x["type"] != "ip" or not ({"analysis", "article"} & set(x["origins"])) or x.get("verdict", (old.get(x["key"]) or {}).get("verdict")) != "malicious":
                 continue
@@ -644,6 +658,8 @@ def main():
         for x in order:
             if r["checked"] >= VT_MAX:
                 break
+            if spent(0.75):
+                r["state"], r["note"] = "partial", r["note"] + "time budget reached; "; break
             if not due(x, "vt", RECHECK_DAYS):
                 continue
             v = refang(x["v"])
@@ -678,6 +694,8 @@ def main():
     r = {"state": "ok", "checked": 0, "note": "with key" if keys["gn"] else "without key (10 a day)"}
     lim = GN_MAX if keys["gn"] else 3
     for x in order:
+        if spent(0.80):
+            break
         if x["type"] != "ip" or r["checked"] >= lim or not due(x, "gn", GN_DAYS):
             continue
         st, body = http("https://api.greynoise.io/v3/community/" + refang(x["v"]), headers={"key": keys["gn"]} if keys["gn"] else {})
@@ -702,7 +720,7 @@ def main():
         ru = {"state": "ok", "checked": 0, "listed": 0, "note": ""}
         rt = {"state": "ok", "checked": 0, "listed": 0, "note": ""}
         for x in order:
-            if ru["checked"] >= AB_MAX:
+            if ru["checked"] >= AB_MAX or spent(0.88):
                 break
             v = refang(x["v"])
             if due(x, "uh", RECHECK_DAYS):
