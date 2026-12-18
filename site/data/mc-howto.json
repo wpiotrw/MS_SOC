@@ -2141,6 +2141,45 @@
      "says": "Agents with Work IQ MCP access can read (fetch only) the signed-in user's memory profile - Custom Instructions, Saved Memories and chat-history memories; a default-enabled memory read policy in the Microsoft 365 admin center controls it, and user personalization settings are respected."
     }
    ]
+  },
+  {
+   "key": "profile-card-linkedin-sections-retired",
+   "ids": [
+    "MC1597155"
+   ],
+   "title": "LinkedIn sections retired from the Microsoft 365 profile card on 17 December 2026",
+   "scriptable": false,
+   "checked": "2026-12-18",
+   "why": "Microsoft removed the LinkedIn sections and tab from the profile card in Outlook, Teams and other Microsoft 365 apps because of an issue in an underlying service; the post asks for no admin action and names no admin setting, Graph property or PowerShell cmdlet, so no script is offered.",
+   "sources": [
+    {
+     "t": "Message Center MC1597155",
+     "u": "https://mc.merill.net/message/MC1597155",
+     "says": "The LinkedIn sections of the profile card are no longer shown, for a user's own card and for colleagues' cards, from 17 December 2026; other profile card functions stay, and users can still open LinkedIn.com directly."
+    }
+   ]
+  },
+  {
+   "key": "teams-admin-center-device-state-rules-retire",
+   "ids": [
+    "MC1469551"
+   ],
+   "title": "Teams admin center Device state rule and device health alerts retire; health monitoring moves to the Teams Rooms Pro Management portal",
+   "scriptable": false,
+   "checked": "2026-12-18",
+   "why": "The Device state rule is configured only in the Teams admin center (Notifications & alerts > Rules) and its replacement is set up in the Teams Rooms Pro Management portal; the post and its transition article name no Teams PowerShell cmdlet or Graph API for either, so no script is offered - record the rule's devices and webhook targets by hand before it stops.",
+   "sources": [
+    {
+     "t": "Message Center MC1469551",
+     "u": "https://mc.merill.net/message/MC1469551",
+     "says": "The Device state rule stops being evaluated, alerts stop reaching the MonitoringAlerts channel and rule webhooks stop receiving payloads; rules and alert history are not migrated, so admins should record monitored devices and webhook integrations and set up alerts in the Pro Management portal."
+    },
+    {
+     "t": "Message Center MC1469551 (tenant copy, updated 17 December 2026)",
+     "u": "https://deltapulse.app/item/MC1469551",
+     "says": "The 17 December 2026 update changes the timeline: the device state rule is deprecated for certain customers now and for all customers as early as January 2027."
+    }
+   ]
   }
  ]
 }
