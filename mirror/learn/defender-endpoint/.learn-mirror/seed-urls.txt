@@ -78,6 +78,7 @@ https://learn.microsoft.com/en-us/defender-endpoint/mtd
 https://learn.microsoft.com/en-us/defender-endpoint/network-isolation-exclusions
 https://learn.microsoft.com/en-us/defender-endpoint/network-protection-linux
 https://learn.microsoft.com/en-us/defender-endpoint/offboard-machines
+https://learn.microsoft.com/en-us/defender-endpoint/onboard-client
 https://learn.microsoft.com/en-us/defender-endpoint/onboard-downlevel
 https://learn.microsoft.com/en-us/defender-endpoint/onboard-server
 https://learn.microsoft.com/en-us/defender-endpoint/onboard-windows-multi-session-device

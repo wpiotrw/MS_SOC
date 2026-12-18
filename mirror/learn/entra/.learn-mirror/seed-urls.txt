@@ -13,6 +13,8 @@ https://learn.microsoft.com/en-us/entra/agent-id/secure-mcp-server-with-entra-id
 https://learn.microsoft.com/en-us/entra/agent-id/understand-agent-sso-provisioning-authorization
 https://learn.microsoft.com/en-us/entra/agent-id/what-is-microsoft-entra-agent-id
 https://learn.microsoft.com/en-us/entra/agent-id/whats-new-agent-id
+https://learn.microsoft.com/en-us/entra/architecture/backup-authentication-system
+https://learn.microsoft.com/en-us/entra/architecture/backup-authentication-system-apps
 https://learn.microsoft.com/en-us/entra/architecture/governance-deployment-employee-access
 https://learn.microsoft.com/en-us/entra/architecture/governance-deployment-intro
 https://learn.microsoft.com/en-us/entra/architecture/governance-deployment-privileged-identities
@@ -264,6 +266,7 @@ https://learn.microsoft.com/en-us/entra/id-protection/concept-risky-agents
 https://learn.microsoft.com/en-us/entra/id-protection/howto-export-risk-data
 https://learn.microsoft.com/en-us/entra/id-protection/howto-identity-protection-configure-risk-policies
 https://learn.microsoft.com/en-us/entra/identity
+https://learn.microsoft.com/en-us/entra/identity-platform/access-tokens
 https://learn.microsoft.com/en-us/entra/identity-platform/concept-native-authentication
 https://learn.microsoft.com/en-us/entra/identity-platform/concept-native-authentication-cors
 https://learn.microsoft.com/en-us/entra/identity-platform/concept-native-authentication-flow

@@ -623,6 +623,7 @@ https://learn.microsoft.com/en-us/azure/sentinel/normalization-about-parsers
 https://learn.microsoft.com/en-us/azure/sentinel/normalization-about-schemas
 https://learn.microsoft.com/en-us/azure/sentinel/normalization-about-workspace-parsers
 https://learn.microsoft.com/en-us/azure/sentinel/normalization-create-parsers-ai-agent
+https://learn.microsoft.com/en-us/azure/sentinel/normalization-manage-ingest-time-parsers
 https://learn.microsoft.com/en-us/azure/sentinel/normalization-manage-parsers
 https://learn.microsoft.com/en-us/azure/sentinel/normalization-parsers-list
 https://learn.microsoft.com/en-us/azure/sentinel/normalization-schema-email
