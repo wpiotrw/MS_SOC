@@ -1,5 +1,22 @@
 [
  {
+  "file": "community/2026-12-18-operation-php-radar.kql",
+  "title": "Operation PHP Radar",
+  "date": "2026-12-18",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceInfo",
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "Operation PHP Radar",
+  "source": "https://github.com/SlimKQL/Hunting-Queries-Detection-Rules/blob/06a68fe6a154140fcfd276993b5b593ca6c9dcb5/Detections.AI/Operation%20PHP%20Radar.kql",
+  "kind": "repo",
+  "author": "Steven Lim",
+  "link": "https://github.com/SlimKQL/Hunting-Queries-Detection-Rules/blob/06a68fe6a154140fcfd276993b5b593ca6c9dcb5/Detections.AI/Operation%20PHP%20Radar.kql",
+  "license": "BSD-3-Clause",
+  "repo": "SlimKQL Hunting Queries & Detection Rules (Steven Lim)"
+ },
+ {
   "file": "incidents/2026-12-17-staging-folder-startup-and-group-policy-script-writes.kql",
   "title": "Staging folder, Startup and Group Policy script writes after the updater ran",
   "date": "2026-12-17",
