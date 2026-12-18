@@ -346,7 +346,10 @@
   ],
   "purpose": "Edge version per OS platform with device counts, newest first: the spread a Smart relaunch policy should shrink and an Extended Stable rollout will widen on macOS. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwareinventory-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-18"
+  ]
  },
  {
   "file": "2026-12-17-intune-audit-events-that-change-outlook-app-configuration.kql",
@@ -358,7 +361,10 @@
   ],
   "purpose": "Changes to managed-app configuration and protection policies in the last 30 days, with who made them: confirms the widget block was set and catches anyone removing it. Operation names inferred; not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/intuneauditlogs",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-18"
+  ]
  },
  {
   "file": "2026-12-17-applications-that-started-or-read-defender-automation-playbo.kql",
@@ -370,7 +376,10 @@
   ],
   "purpose": "Every Graph call to a playbook executions path in the last 14 days, by application and caller: who can now run playbooks through Graph. Requires Graph activity logs sent to Log Analytics. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-18"
+  ]
  },
  {
   "file": "community/2026-12-16-netapi-compromised-domains-and-attacker-ips-devicenetworkeve.kql",
