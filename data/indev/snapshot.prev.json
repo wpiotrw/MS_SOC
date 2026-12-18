@@ -311,18 +311,6 @@
   "title": "Updated minimum supported version for macOS",
   "url": "https://learn.microsoft.com/en-us/intune/whats-new/in-development#updated-minimum-supported-version-for-macos"
  },
- "intune:view-esim-profiles-and-deployment-status-for-windows-devices-": {
-  "ado": "36122302",
-  "area": "Device configuration",
-  "h": "f6b8692620fe",
-  "id": "intune:view-esim-profiles-and-deployment-status-for-windows-devices-",
-  "notice": false,
-  "page": "intune",
-  "product": "Intune",
-  "text": "Microsoft Intune will add Windows eSIM profile information and deployment status to the Properties Catalog. This visibility will make it easier to identify devices that require follow-up and validate profile deployment across your managed Windows estate.\nApplies to:\n- Windows",
-  "title": "View eSIM profiles and deployment status for Windows devices",
-  "url": "https://learn.microsoft.com/en-us/intune/whats-new/in-development#view-esim-profiles-and-deployment-status-for-windows-devices-"
- },
  "intune:warning-notifications-for-ios-apps-running-unsupported-sdk-versions": {
   "ado": null,
   "area": "Notices",
