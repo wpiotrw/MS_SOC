@@ -1,57 +1,6 @@
 {
 "updated":"2026-12-18",
 "campaigns":{
-"c-mc1597155":{
-"firstSeen":"2026-12-17",
-"lastSeen":"2026-12-18",
-"name":"Retiring the LinkedIn sections from the Microsoft 365 profile card",
-"status":"Recently closed",
-"members":[
-"MC1597155",
-"item:MC1597155"
-],
-"log":[],
-"milestones":{
-"MC1597155|posted":{
-"date":"2026-12-17",
-"label":"17 Dec 2026",
-"text":"Posted: Retiring the LinkedIn sections from the Microsoft 365 profile card"
-},
-"MC1597155|no act by date stated by microsoft the retirement completed #0":{
-"date":"2026-12-17",
-"label":"17 Dec 2026",
-"text":"no act-by date stated by Microsoft; the retirement completed on 17 December 2026"
-}
-},
-"moves":[],
-"materials":{
-"https://mc.merill.net/message/MC1597155":{
-"title":"Retiring the LinkedIn sections from the Microsoft 365 profile card",
-"link":"https://mc.merill.net/message/MC1597155",
-"source":"Message Center",
-"id":"MC1597155",
-"date":"2026-12-17",
-"updated":"2026-12-17",
-"group":"microsoft",
-"found":"2026-12-17"
-},
-"https://deltapulse.app/item/MC1597155":{
-"title":"Retiring the LinkedIn sections from the Microsoft 365 profile card",
-"link":"https://deltapulse.app/item/MC1597155",
-"source":"Main list source",
-"id":"MC1597155",
-"date":"2026-12-17",
-"group":"microsoft",
-"found":"2026-12-17"
-}
-},
-"final":"2026-12-17",
-"type":"Retirement",
-"tech":"Exchange",
-"posts":[
-"MC1597155"
-]
-},
 "c-mc1448373":{
 "firstSeen":"2026-10-09",
 "lastSeen":"2026-12-18",
@@ -59,9 +8,28 @@
 "status":"No date",
 "members":[
 "MC1448373",
+"item:MC1448373",
 "MC1469551"
 ],
 "log":[
+{
+"date":"2026-12-17",
+"id":"MC1469551",
+"what":"Microsoft revised the post",
+"before":"2026-09-09",
+"after":"2026-12-17",
+"title":"Teams admin center device state rules and health alerts retire; use Teams Rooms Pro Management portal",
+"link":"https://mc.merill.net/message/MC1469551"
+},
+{
+"date":"2026-12-17",
+"id":"MC1448373",
+"what":"Microsoft revised the post",
+"before":"2026-11-19",
+"after":"2026-12-17",
+"title":"Teams device management leaves the Teams admin center: complete for every device type in Worldwide, GCC and GCC High/DoD follow as early as January 2027",
+"link":"https://deltapulse.app/item/MC1448373"
+},
 {
 "date":"2026-11-19",
 "id":"MC1448373",
@@ -5109,14 +5077,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-14",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-15",
 "text":"August 1, 2026."
 },
@@ -5238,6 +5198,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-17",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-18",
 "text":"August 1, 2026."
 },
 {
@@ -5936,22 +5904,6 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-16",
-"text":"early February 2026."
-},
-{
-"src":"MC1182696",
-"key":"#0",
-"was":"Jul 2027",
-"now":"Feb 2027",
-"seen":"2026-12-16",
-"text":"February 2027."
-},
-{
-"src":"MC1182696",
-"key":"early#0",
-"was":"early Dec 2026",
-"now":"early Feb 2026",
 "seen":"2026-12-17",
 "text":"early February 2026."
 },
@@ -6057,6 +6009,22 @@
 "was":"Jul 2027",
 "now":"Feb 2027",
 "seen":"2026-12-17",
+"text":"February 2027."
+},
+{
+"src":"MC1182696",
+"key":"early#0",
+"was":"early Dec 2026",
+"now":"early Feb 2026",
+"seen":"2026-12-18",
+"text":"early February 2026."
+},
+{
+"src":"MC1182696",
+"key":"#0",
+"was":"Jul 2027",
+"now":"Feb 2027",
+"seen":"2026-12-18",
 "text":"February 2027."
 },
 {
@@ -6908,39 +6876,6 @@
 "final":"2027-03-31",
 "type":"Retirement",
 "tech":"Defender",
-"posts":[]
-},
-"c-item-azure-linux-osguard-aks-retirement":{
-"firstSeen":"2026-10-09",
-"lastSeen":"2026-12-18",
-"name":"Azure Linux with OS Guard support in AKS ends",
-"status":"Recently closed",
-"members":[
-"item:azure-linux-osguard-aks-retirement"
-],
-"log":[],
-"milestones":{
-"azure-linux-osguard-aks-retirement|deadline":{
-"date":"2026-12-10",
-"label":"10 Dec 2026",
-"text":"Azure Linux with OS Guard support in AKS ends"
-}
-},
-"moves":[],
-"materials":{
-"https://azure.microsoft.com/updates?id=571257":{
-"title":"Retirement: Azure Linux with OS Guard in Azure Kubernetes Service",
-"link":"https://azure.microsoft.com/updates?id=571257",
-"source":"Main list source",
-"id":"azure-linux-osguard-aks-retirement",
-"date":"2026-09-11",
-"group":"microsoft",
-"found":"2026-10-09"
-}
-},
-"final":"2026-12-10",
-"type":"Retirement",
-"tech":"Azure",
 "posts":[]
 },
 "c-item-mc1474111":{
@@ -8211,6 +8146,69 @@
 "MC1595002"
 ]
 },
+"c-mc1597155":{
+"firstSeen":"2026-12-17",
+"lastSeen":"2026-12-18",
+"name":"Microsoft 365 profile cards lose their LinkedIn sections, including the LinkedIn tab, with effect from 17…",
+"status":"Recently closed",
+"members":[
+"item:MC1597155"
+],
+"log":[
+{
+"date":"2026-12-17",
+"id":"MC1597155",
+"what":"Entered the brief (New)",
+"before":"",
+"after":"Microsoft 365 profile cards lose their LinkedIn sections, including the LinkedIn tab, with effect from 17 December 2026",
+"title":"Microsoft 365 profile cards lose their LinkedIn sections, including the LinkedIn tab, with effect from 17 December 2026",
+"link":"https://deltapulse.app/item/MC1597155"
+}
+],
+"milestones":{
+"MC1597155|no act by date stated by microsoft the retirement completed #0":{
+"date":"2026-12-17",
+"label":"17 Dec 2026",
+"text":"no act-by date stated by Microsoft; the retirement completed on 17 December 2026"
+}
+},
+"moves":[],
+"materials":{
+"https://mc.merill.net/message/MC1597155":{
+"title":"Retiring the LinkedIn sections from the Microsoft 365 profile card",
+"link":"https://mc.merill.net/message/MC1597155",
+"source":"Message Center",
+"id":"MC1597155",
+"date":"2026-12-17",
+"updated":"2026-12-17",
+"group":"microsoft",
+"found":"2026-12-17"
+},
+"https://deltapulse.app/item/MC1597155":{
+"title":"Retiring the LinkedIn sections from the Microsoft 365 profile card",
+"link":"https://deltapulse.app/item/MC1597155",
+"source":"Main list source",
+"id":"MC1597155",
+"date":"2026-12-17",
+"group":"microsoft",
+"found":"2026-12-17"
+},
+"https://mc.merill.net/message/MC1596381":{
+"title":"MC1596381: Microsoft 365: Retirement of Highlights, Messages, and Files in profile cards",
+"link":"https://mc.merill.net/message/MC1596381",
+"source":"MC - Merill",
+"date":"2026-12-16",
+"group":"community",
+"found":"2026-12-18"
+}
+},
+"final":"2026-12-17",
+"type":"Retirement",
+"tech":"Microsoft 365",
+"posts":[
+"MC1597155"
+]
+},
 "c-sms-voice-retirement":{
 "firstSeen":"2026-10-09",
 "lastSeen":"2026-12-18",
@@ -8240,18 +8238,18 @@
 {
 "date":"2026-12-11",
 "id":"MC1465763",
-"what":"Microsoft revised the post",
-"before":"2026-09-01",
-"after":"2026-12-11",
+"what":"Microsoft moved the date",
+"before":"end of Nov 2026",
+"after":"end of Dec 2026",
 "title":"Entra keeps switching off SMS first-factor sign-in in tenants that do not use it, now until the end of December 2026 (was end of November)",
 "link":"https://mc.merill.net/message/MC1465763"
 },
 {
 "date":"2026-12-11",
 "id":"MC1465763",
-"what":"Microsoft moved the date",
-"before":"end of Nov 2026",
-"after":"end of Dec 2026",
+"what":"Microsoft revised the post",
+"before":"2026-09-01",
+"after":"2026-12-11",
 "title":"Entra keeps switching off SMS first-factor sign-in in tenants that do not use it, now until the end of December 2026 (was end of November)",
 "link":"https://mc.merill.net/message/MC1465763"
 },
@@ -9909,6 +9907,22 @@
 "date":"2026-12-15",
 "group":"microsoft",
 "found":"2026-12-16"
+},
+"https://techcommunity.microsoft.com/t5/windows-it-pro-blog/get-ready-for-per-app-camera-microphone-and-location-controls/ba-p/4583436":{
+"title":"Get ready for per-app camera, microphone, and location controls",
+"link":"https://techcommunity.microsoft.com/t5/windows-it-pro-blog/get-ready-for-per-app-camera-microphone-and-location-controls/ba-p/4583436",
+"source":"Windows IT Pro Blog",
+"date":"2026-12-18",
+"group":"microsoft",
+"found":"2026-12-18"
+},
+"https://dev.to/raghdaosama/a-lost-phone-is-an-account-problem-before-it-is-a-phone-problem-1nc9":{
+"title":"A Lost Phone Is an Account Problem Before It Is a Phone Problem",
+"link":"https://dev.to/raghdaosama/a-lost-phone-is-an-account-problem-before-it-is-a-phone-problem-1nc9",
+"source":"NeonTiger12",
+"date":"2026-12-18",
+"group":"community",
+"found":"2026-12-18"
 }
 },
 "final":"2027-07-01",
@@ -10764,22 +10778,6 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-16",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#1",
-"was":"late Jun 2026",
-"now":"late Mar 2026",
-"seen":"2026-12-16",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#0",
-"was":"early May 2026",
-"now":"early Mar 2026",
 "seen":"2026-12-17",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
@@ -10885,6 +10883,22 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "seen":"2026-12-17",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#0",
+"was":"early May 2026",
+"now":"early Mar 2026",
+"seen":"2026-12-18",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#1",
+"was":"late Jun 2026",
+"now":"late Mar 2026",
+"seen":"2026-12-18",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -24171,6 +24185,46 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"day":"2026-12-18",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-122186 Microsoft Dataverse Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122186"
+},
+{
+"day":"2026-12-18",
+"cid":"c-mc1597155",
+"type":"material",
+"name":"Microsoft 365 profile cards lose their LinkedIn sections, including the LinkedIn tab, with effect from 17…",
+"group":"community",
+"title":"MC1596381: Microsoft 365: Retirement of Highlights, Messages, and Files in profile cards",
+"source":"MC - Merill",
+"link":"https://mc.merill.net/message/MC1596381"
+},
+{
+"day":"2026-12-18",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"microsoft",
+"title":"Get ready for per-app camera, microphone, and location controls",
+"source":"Windows IT Pro Blog",
+"link":"https://techcommunity.microsoft.com/t5/windows-it-pro-blog/get-ready-for-per-app-camera-microphone-and-location-controls/ba-p/4583436"
+},
+{
+"day":"2026-12-18",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"A Lost Phone Is an Account Problem Before It Is a Phone Problem",
+"source":"NeonTiger12",
+"link":"https://dev.to/raghdaosama/a-lost-phone-is-an-account-problem-before-it-is-a-phone-problem-1nc9"
 }
 ],
 "archive":{
@@ -33156,6 +33210,22 @@
 "date":"2026-12-17",
 "group":"community",
 "found":"2026-12-17"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122186":{
+"title":"CVE-2026-122186 Microsoft Dataverse Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122186",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-17",
+"group":"microsoft",
+"found":"2026-12-18"
+},
+"https://learn.microsoft.com/en-us/azure/azure-arc/servers/agent-release-notes":{
+"title":"Updated bundled PowerShell from version 7.4.20 (.NET 8) to 7.6.9 (.NET 10). Addressed CVE-2026-111497 and CVE-2026-114148.",
+"link":"https://learn.microsoft.com/en-us/azure/azure-arc/servers/agent-release-notes",
+"source":"Microsoft Learn · What's new · Azure Arc",
+"date":"2026-11-01",
+"group":"microsoft",
+"found":"2026-12-18"
 }
 },
 "final":"2026-10-13",
@@ -33380,6 +33450,39 @@
 "MC1474124"
 ],
 "archivedOn":"2026-12-18"
+},
+"c-item-azure-linux-osguard-aks-retirement":{
+"firstSeen":"2026-10-09",
+"lastSeen":"2026-12-18",
+"name":"Azure Linux with OS Guard support in AKS ends",
+"status":"Archive",
+"members":[
+"item:azure-linux-osguard-aks-retirement"
+],
+"log":[],
+"milestones":{
+"azure-linux-osguard-aks-retirement|deadline":{
+"date":"2026-12-10",
+"label":"10 Dec 2026",
+"text":"Azure Linux with OS Guard support in AKS ends"
+}
+},
+"moves":[],
+"materials":{
+"https://azure.microsoft.com/updates?id=571257":{
+"title":"Retirement: Azure Linux with OS Guard in Azure Kubernetes Service",
+"link":"https://azure.microsoft.com/updates?id=571257",
+"source":"Main list source",
+"id":"azure-linux-osguard-aks-retirement",
+"date":"2026-09-11",
+"group":"microsoft",
+"found":"2026-10-09"
+}
+},
+"final":"2026-12-10",
+"type":"Retirement",
+"tech":"Azure",
+"posts":[]
 }
 }
 }

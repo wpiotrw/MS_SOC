@@ -1,0 +1,17 @@
+// title: Telegram Bot API and object-store egress from unexpected processes (Defender XDR)
+// date: 2026-12-18
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents
+// purpose: Threat Research: NCSC, FBI and AIVD: Iranian state actors spy on dissidents and journalists with CHOSEN BRICK, a Telegram-controlled Windows implant
+// source: https://www.ic3.gov/CSA/2026/260915-2.pdf
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// NCSC/FBI/AIVD 15 Sep 2026 - CHOSEN BRICK C2 over the Telegram Bot API, exfiltration to Vultr Objects / Storj
+// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (DeviceNetworkEvents)
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where RemoteUrl has_any ("api.telegram.org", "vultrobjects.com", "storjshare.io", "iproyal.com", "lightningproxies.net")
+| where InitiatingProcessFileName !in~ ("telegram.exe", "msedge.exe", "chrome.exe", "firefox.exe")
+| summarize Connections = count(), Urls = make_set(RemoteUrl, 10), First = min(Timestamp), Last = max(Timestamp) by DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath
+| order by Connections desc

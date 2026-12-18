@@ -1,0 +1,16 @@
+// title: Intune audit events that change Outlook app configuration or app protection policies before the lock screen calendar widget arrives
+// date: 2026-12-17
+// product: Intune
+// tables: IntuneAuditLogs
+// purpose: Changes to managed-app configuration and protection policies in the last 30 days, with who made them: confirms the widget block was set and catches anyone removing it. Operation names inferred; not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/intuneauditlogs
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 17 Dec 2026 - Outlook app configuration / app protection policy changes (MC1596385)
+// Table and columns: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/intuneauditlogs
+// Operation names matched loosely (inferred). Not run against a tenant in this pass.
+IntuneAuditLogs
+| where TimeGenerated > ago(30d)
+| where OperationName has_any ("ManagedAppPolicy", "ManagedAppConfiguration", "TargetedManagedAppConfiguration", "AppProtection")
+| extend Props = parse_json(Properties)
+| project TimeGenerated, OperationName, ResultType, Identity, Target = tostring(Props.TargetDisplayNames), Props
+| order by TimeGenerated desc

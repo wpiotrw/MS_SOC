@@ -1,0 +1,16 @@
+// title: Sign-ins from QTFY infrastructure (Microsoft Sentinel, interactive and non-interactive)
+// date: 2026-12-18
+// product: Entra
+// tables: AADNonInteractiveUserSignInLogs, SigninLogs
+// purpose: Threat Research: FBI, NSA and CNMF: China-linked QTFY (QTCYBER) exploits edge devices and old Exchange ProxyLogon through a distributed scan and IoT proxy network
+// source: https://www.ic3.gov/CSA/2026/260826.pdf
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// FBI/NSA/CNMF JCSA-20260826-01 QTFY - Entra sign-ins from the advisory's IP addresses
+// Microsoft Sentinel; Entra diagnostic settings categories SignInLogs and NonInteractiveUserSignInLogs
+let QtfyIps = dynamic(["<IP from the advisory tables>", "<IP>"]);
+union SigninLogs, AADNonInteractiveUserSignInLogs
+| where TimeGenerated > ago(90d)
+| where IPAddress in (QtfyIps)
+| project TimeGenerated, Type, UserPrincipalName, AppDisplayName, IPAddress, ResultType, ResultDescription, UserAgent

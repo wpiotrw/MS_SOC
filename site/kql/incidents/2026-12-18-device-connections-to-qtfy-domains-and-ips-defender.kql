@@ -1,0 +1,17 @@
+// title: Device connections to QTFY domains and IPs (Defender XDR)
+// date: 2026-12-18
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents
+// purpose: Threat Research: FBI, NSA and CNMF: China-linked QTFY (QTCYBER) exploits edge devices and old Exchange ProxyLogon through a distributed scan and IoT proxy network
+// source: https://www.ic3.gov/CSA/2026/260826.pdf
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// FBI/NSA/CNMF JCSA-20260826-01 QTFY - network contact with QScan / QTRouter / QTBotnet infrastructure
+// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (DeviceNetworkEvents)
+let QtfyDomains = dynamic(["qtproxy.xyz", "<domain from the advisory tables>"]);
+let QtfyIps = dynamic(["<IP from the advisory tables>"]);
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where RemoteUrl has_any (QtfyDomains) or RemoteIP in (QtfyIps)
+| project Timestamp, DeviceName, RemoteIP, RemoteUrl, RemotePort, InitiatingProcessFileName, InitiatingProcessCommandLine

@@ -1,5 +1,90 @@
 [
  {
+  "file": "incidents/2026-12-18-telegram-bot-api-and-object-store-egress-from.kql",
+  "title": "Telegram Bot API and object-store egress from unexpected processes (Defender XDR)",
+  "date": "2026-12-18",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "Threat Research: NCSC, FBI and AIVD: Iranian state actors spy on dissidents and journalists with CHOSEN BRICK, a Telegram-controlled Windows implant",
+  "source": "https://www.ic3.gov/CSA/2026/260915-2.pdf",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-iranian-cyber-targeting-of-dissidents-ac-2026-09-15"
+ },
+ {
+  "file": "incidents/2026-12-18-sign-ins-from-qtfy-infrastructure-microsoft-sentinel-interac.kql",
+  "title": "Sign-ins from QTFY infrastructure (Microsoft Sentinel, interactive and non-interactive)",
+  "date": "2026-12-18",
+  "product": "Entra",
+  "tables": [
+   "AADNonInteractiveUserSignInLogs",
+   "SigninLogs"
+  ],
+  "purpose": "Threat Research: FBI, NSA and CNMF: China-linked QTFY (QTCYBER) exploits edge devices and old Exchange ProxyLogon through a distributed scan and IoT proxy network",
+  "source": "https://www.ic3.gov/CSA/2026/260826.pdf",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-china-linked-hacking-group-qtfy-targets-2026-08-26"
+ },
+ {
+  "file": "incidents/2026-12-18-exchange-or-iis-worker-spawning-shells-web-shell.kql",
+  "title": "Exchange or IIS worker spawning shells - web shell activity after ProxyLogon-class exploitation (Defender XDR)",
+  "date": "2026-12-18",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "Threat Research: FBI, NSA and CNMF: China-linked QTFY (QTCYBER) exploits edge devices and old Exchange ProxyLogon through a distributed scan and IoT proxy network",
+  "source": "https://www.ic3.gov/CSA/2026/260826.pdf",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-china-linked-hacking-group-qtfy-targets-2026-08-26"
+ },
+ {
+  "file": "incidents/2026-12-18-device-connections-to-qtfy-domains-and-ips-defender.kql",
+  "title": "Device connections to QTFY domains and IPs (Defender XDR)",
+  "date": "2026-12-18",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "Threat Research: FBI, NSA and CNMF: China-linked QTFY (QTCYBER) exploits edge devices and old Exchange ProxyLogon through a distributed scan and IoT proxy network",
+  "source": "https://www.ic3.gov/CSA/2026/260826.pdf",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-china-linked-hacking-group-qtfy-targets-2026-08-26"
+ },
+ {
+  "file": "incidents/2026-12-18-defender-exclusions-added-by-a-non-admin-tool.kql",
+  "title": "Defender exclusions added by a non-admin tool (Defender XDR)",
+  "date": "2026-12-18",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceRegistryEvents"
+  ],
+  "purpose": "Threat Research: NCSC, FBI and AIVD: Iranian state actors spy on dissidents and journalists with CHOSEN BRICK, a Telegram-controlled Windows implant",
+  "source": "https://www.ic3.gov/CSA/2026/260915-2.pdf",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-iranian-cyber-targeting-of-dissidents-ac-2026-09-15"
+ },
+ {
+  "file": "incidents/2026-12-18-chosen-brick-run-key-persistence-and-drop-folders.kql",
+  "title": "CHOSEN BRICK Run-key persistence and drop folders (Defender XDR)",
+  "date": "2026-12-18",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceRegistryEvents"
+  ],
+  "purpose": "Threat Research: NCSC, FBI and AIVD: Iranian state actors spy on dissidents and journalists with CHOSEN BRICK, a Telegram-controlled Windows implant",
+  "source": "https://www.ic3.gov/CSA/2026/260915-2.pdf",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-iranian-cyber-targeting-of-dissidents-ac-2026-09-15"
+ },
+ {
   "file": "community/2026-12-18-operation-php-radar.kql",
   "title": "Operation PHP Radar",
   "date": "2026-12-18",
@@ -15,6 +100,42 @@
   "link": "https://github.com/SlimKQL/Hunting-Queries-Detection-Rules/blob/06a68fe6a154140fcfd276993b5b593ca6c9dcb5/Detections.AI/Operation%20PHP%20Radar.kql",
   "license": "BSD-3-Clause",
   "repo": "SlimKQL Hunting Queries & Detection Rules (Steven Lim)"
+ },
+ {
+  "file": "2026-12-18-mail-that-claimed-one-of-our-own-domains.kql",
+  "title": "Mail that claimed one of our own domains in the From address but failed DMARC, in the 30 days before Microsoft fixed Exchange Online spoofing CVE-2026-139928",
+  "date": "2026-12-18",
+  "product": "Defender for Office 365",
+  "tables": [
+   "EmailEvents"
+  ],
+  "purpose": "Inbound mail between 18 November and 17 December 2026 whose From domain is one of ours while DMARC did not pass, with what was done to it. Replace the domain list. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-emailevents-table",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-18-directory-role-assignments-consent-grants-and-app-credential.kql",
+  "title": "Directory role assignments, consent grants and app credential changes in the 30 days before Microsoft fixed Entra ID elevation of privilege CVE-2026-109489",
+  "date": "2026-12-18",
+  "product": "Entra",
+  "tables": [
+   "AuditLogs"
+  ],
+  "purpose": "Every role assignment, consent grant and app credential change from 18 November to 17 December 2026, grouped by initiator, so an unexplained privileged change before the fix stands out. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-18-applications-that-read-cloud-pc-discovered-apps-or.kql",
+  "title": "Applications that read Cloud PC discovered apps or Windows 365 Flex service plans through Microsoft Graph, which CloudPC.Read.All and CloudPC.ReadWrite.All now ",
+  "date": "2026-12-18",
+  "product": "Entra",
+  "tables": [
+   "MicrosoftGraphActivityLogs"
+  ],
+  "purpose": "Every Graph call to the Cloud PC discovered-apps function or the Flex service plans in the last 14 days, by application and caller. Requires Graph activity logs sent to Log Analytics. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs",
+  "kind": "brief"
  },
  {
   "file": "incidents/2026-12-17-staging-folder-startup-and-group-policy-script-writes.kql",
@@ -216,6 +337,42 @@
   "link": "https://devsecopsdadattack.com/2026-12-17-detection-engineering-brief-thursday-december-17-2026/"
  },
  {
+  "file": "2026-12-17-microsoft-edge-versions-across-managed-devices-to-see.kql",
+  "title": "Microsoft Edge versions across managed devices, to see how many still run an older build before Smart relaunch and Extended Stable on macOS arrive",
+  "date": "2026-12-17",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceTvmSoftwareInventory"
+  ],
+  "purpose": "Edge version per OS platform with device counts, newest first: the spread a Smart relaunch policy should shrink and an Extended Stable rollout will widen on macOS. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwareinventory-table",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-17-intune-audit-events-that-change-outlook-app-configuration.kql",
+  "title": "Intune audit events that change Outlook app configuration or app protection policies before the lock screen calendar widget arrives",
+  "date": "2026-12-17",
+  "product": "Intune",
+  "tables": [
+   "IntuneAuditLogs"
+  ],
+  "purpose": "Changes to managed-app configuration and protection policies in the last 30 days, with who made them: confirms the widget block was set and catches anyone removing it. Operation names inferred; not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/intuneauditlogs",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-17-applications-that-started-or-read-defender-automation-playbo.kql",
+  "title": "Applications that started or read Defender automation playbook executions through Microsoft Graph, which AutomationPlaybooks.ReadWrite.All now reaches",
+  "date": "2026-12-17",
+  "product": "Entra",
+  "tables": [
+   "MicrosoftGraphActivityLogs"
+  ],
+  "purpose": "Every Graph call to a playbook executions path in the last 14 days, by application and caller: who can now run playbooks through Graph. Requires Graph activity logs sent to Log Analytics. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs",
+  "kind": "brief"
+ },
+ {
   "file": "community/2026-12-16-netapi-compromised-domains-and-attacker-ips-devicenetworkeve.kql",
   "title": "NetAPI Compromised Domains and Attacker IPs DeviceNetworkEvents",
   "date": "2026-12-16",
@@ -317,7 +474,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicenetworkevents-table",
   "kind": "brief",
   "reused": [
-   "2026-12-17"
+   "2026-12-17",
+   "2026-12-18"
   ]
  },
  {
@@ -332,7 +490,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table",
   "kind": "brief",
   "reused": [
-   "2026-12-17"
+   "2026-12-17",
+   "2026-12-18"
   ]
  },
  {
@@ -347,7 +506,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table",
   "kind": "brief",
   "reused": [
-   "2026-12-17"
+   "2026-12-17",
+   "2026-12-18"
   ]
  },
  {
@@ -566,7 +726,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-16",
-   "2026-12-17"
+   "2026-12-17",
+   "2026-12-18"
   ]
  },
  {
@@ -582,7 +743,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-16",
-   "2026-12-17"
+   "2026-12-17",
+   "2026-12-18"
   ]
  },
  {
@@ -598,7 +760,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-16",
-   "2026-12-17"
+   "2026-12-17",
+   "2026-12-18"
   ]
  },
  {
@@ -991,7 +1154,8 @@
    "2026-12-14",
    "2026-12-15",
    "2026-12-16",
-   "2026-12-17"
+   "2026-12-17",
+   "2026-12-18"
   ]
  },
  {
@@ -1009,7 +1173,8 @@
    "2026-12-14",
    "2026-12-15",
    "2026-12-16",
-   "2026-12-17"
+   "2026-12-17",
+   "2026-12-18"
   ]
  },
  {
@@ -1027,7 +1192,8 @@
    "2026-12-14",
    "2026-12-15",
    "2026-12-16",
-   "2026-12-17"
+   "2026-12-17",
+   "2026-12-18"
   ]
  },
  {

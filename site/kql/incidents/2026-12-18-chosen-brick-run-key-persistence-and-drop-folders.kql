@@ -1,0 +1,18 @@
+// title: CHOSEN BRICK Run-key persistence and drop folders (Defender XDR)
+// date: 2026-12-18
+// product: Defender for Endpoint
+// tables: DeviceRegistryEvents
+// purpose: Threat Research: NCSC, FBI and AIVD: Iranian state actors spy on dissidents and journalists with CHOSEN BRICK, a Telegram-controlled Windows implant
+// source: https://www.ic3.gov/CSA/2026/260915-2.pdf
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// NCSC/FBI/AIVD 15 Sep 2026 - CHOSEN BRICK persistence: HKCU Run values and drop paths named in the advisory
+// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (DeviceRegistryEvents)
+DeviceRegistryEvents
+| where Timestamp > ago(30d)
+| where ActionType == "RegistryValueSet"
+| where RegistryKey has @"\Software\Microsoft\Windows\CurrentVersion\Run"
+| where RegistryValueName in~ ("SMQDService", "winappx")
+    or RegistryValueData has_any ("SMQDServicePackages", "smdqservice.exe", "MicrosoftDistribution\\sysmain", "winappx.exe", @"C:\Windows \SysWOW64")
+| project Timestamp, DeviceName, InitiatingProcessAccountUpn, RegistryKey, RegistryValueName, RegistryValueData, InitiatingProcessFileName, InitiatingProcessFolderPath

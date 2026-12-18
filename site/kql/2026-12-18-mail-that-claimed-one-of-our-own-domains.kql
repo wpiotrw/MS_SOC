@@ -1,0 +1,18 @@
+// title: Mail that claimed one of our own domains in the From address but failed DMARC, in the 30 days before Microsoft fixed Exchange Online spoofing CVE-2026-139928
+// date: 2026-12-18
+// product: Defender for Office 365
+// tables: EmailEvents
+// purpose: Inbound mail between 18 November and 17 December 2026 whose From domain is one of ours while DMARC did not pass, with what was done to it. Replace the domain list. Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-emailevents-table
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 18 Dec 2026 - Inbound mail spoofing our domains before CVE-2026-139928 was fixed
+// Table and columns: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-emailevents-table
+// Not run against a tenant in this pass.
+let OurDomains = dynamic(["contoso.com"]); // replace with the tenant's accepted domains
+EmailEvents
+| where Timestamp between (datetime(2026-11-18) .. datetime(2026-12-17T16:00:00Z))
+| where EmailDirection == "Inbound" and SenderFromDomain in~ (OurDomains)
+| extend Auth = parse_json(AuthenticationDetails)
+| where tostring(Auth.DMARC) !~ "pass"
+| summarize Messages = count(), Recipients = dcount(RecipientEmailAddress), Actions = make_set(DeliveryAction, 5), Threats = make_set(ThreatTypes, 5), FirstSeen = min(Timestamp), LastSeen = max(Timestamp) by SenderFromAddress, SenderMailFromDomain, SenderIPv4
+| order by Messages desc
