@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-18T00:34Z",
+ "updated": "2026-12-18T17:44Z",
  "baseline": "2026-10-10T08:35Z",
- "lastRead": "2026-12-18T00:34Z",
+ "lastRead": "2026-12-18T17:44Z",
  "rolesNote": null,
  "keepDays": 90,
  "counts": {
@@ -12,6 +12,50 @@
   "roles": 150
  },
  "events": [
+  {
+   "seen": "2026-12-18T17:44Z",
+   "day": "2026-12-18",
+   "surface": "role",
+   "name": "Cloud Device Administrator",
+   "change": "actions-added",
+   "type": "",
+   "before": null,
+   "after": "microsoft.directory/devices/extensionAttributeSet1/update, microsoft.directory/devices/extensionAttributeSet2/update, microsoft.directory/devices/extensionAttributeSet3/update",
+   "text": ""
+  },
+  {
+   "seen": "2026-12-18T17:44Z",
+   "day": "2026-12-18",
+   "surface": "role",
+   "name": "Resource Policy Administrator",
+   "change": "privileged",
+   "type": "",
+   "before": false,
+   "after": true,
+   "text": ""
+  },
+  {
+   "seen": "2026-12-18T17:44Z",
+   "day": "2026-12-18",
+   "surface": "role",
+   "name": "Resource Policy Evaluator",
+   "change": "privileged",
+   "type": "",
+   "before": false,
+   "after": true,
+   "text": ""
+  },
+  {
+   "seen": "2026-12-18T17:44Z",
+   "day": "2026-12-18",
+   "surface": "role",
+   "name": "Resource Policy Reader",
+   "change": "privileged",
+   "type": "",
+   "before": false,
+   "after": true,
+   "text": ""
+  },
   {
    "seen": "2026-12-16T17:09Z",
    "day": "2026-12-16",

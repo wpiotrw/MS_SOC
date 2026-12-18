@@ -12153,20 +12153,20 @@
    "actionBy": null,
    "start": "2026-10-20",
    "end": "2027-02-08",
-   "modified": "2026-11-20",
+   "modified": "2026-12-18",
    "tags": [
     "Admin impact",
     "New feature",
     "Updated message"
    ],
-   "summary": "Updated November 19, 2026: We have updated the content. Thank you for your patience. [What and Why:] Microsoft Clipchamp is introducing an admin policy control for the Clipchamp AI video creation experience, also known as Clipchamp 'Generate a video' or 'Create a video' in Copilot Create. This control helps organizations manage which users can access the AI-powered video creation capability. This …",
+   "summary": "Updated December 18, 2026: We have updated the content. Thank you for your patience. [What and Why:] Microsoft Clipchamp is introducing an admin policy control for the Clipchamp AI video creation experience, also known as Clipchamp 'Generate a video' or 'Create a video' in Copilot Create. This control helps organizations manage which users can access the AI-powered video creation capability. This …",
    "when": null,
    "prepare": null,
    "dates": [
-    "Updated November 19, 2026: We have updated the content.",
+    "Updated December 18, 2026: We have updated the content.",
     "General Availability (Worldwide): We will begin rolling out in late November 2026 and expect to complete by early December 2026."
    ],
-   "bodyHash": "0a455aa22bc7f2a0",
+   "bodyHash": "82ebc6372a70be15",
    "rm": []
   },
   {
@@ -24084,6 +24084,18 @@
    "type": "removed",
    "title": "Dynamics 365 Apps - Upgrade in-queue overflow to Conversation orchestration",
    "fields": {}
+  },
+  {
+   "date": "2026-12-18",
+   "id": "MC1518034",
+   "type": "changed",
+   "title": "(Updated) Clipchamp/ Copilot 'Create a video' experience is going to have an admin control available",
+   "fields": {
+    "bodyHash": [
+     "0a455aa22bc7f2a0",
+     "82ebc6372a70be15"
+    ]
+   }
   }
  ]
 }

@@ -1,36 +1,29 @@
 {
- "read": "2026-12-18T09:34Z",
+ "read": "2026-12-18T17:45Z",
  "source": "our second tenant (tools/graph_sp.py)",
  "sourceLabel": "our developer tenant",
  "sourceNote": "built-in role definitions of our second (developer) tenant, read every 3 hours with the same app permissions",
  "thereRead": "2026-12-18T09:33Z",
- "ourRead": "2026-12-18T00:34Z",
+ "ourRead": "2026-12-18T17:44Z",
  "keepDays": 90,
  "counts": {
   "rolesThere": 150,
-  "rolesDiffering": 1,
-  "thereOnly": 3,
+  "rolesDiffering": 0,
+  "thereOnly": 0,
   "oursOnly": 0
  },
- "roles": {
-  "Cloud Device Administrator": {
-   "templateId": "7698a772-787b-4ac8-901f-60d6b08affd2",
-   "there": [
+ "roles": {},
+ "events": [
+  {
+   "day": "2026-12-18",
+   "name": "Cloud Device Administrator",
+   "change": "caught-up",
+   "actions": [
     "microsoft.directory/devices/extensionAttributeSet1/update",
     "microsoft.directory/devices/extensionAttributeSet2/update",
     "microsoft.directory/devices/extensionAttributeSet3/update"
-   ],
-   "ours": [],
-   "firstNoticed": {
-    "microsoft.directory/devices/extensionAttributeSet1/update": "2026-12-18",
-    "microsoft.directory/devices/extensionAttributeSet2/update": "2026-12-18",
-    "microsoft.directory/devices/extensionAttributeSet3/update": "2026-12-18"
-   },
-   "thereVersion": null,
-   "thereSince": null
-  }
- },
- "events": [
+   ]
+  },
   {
    "day": "2026-12-18",
    "name": "Cloud Device Administrator",

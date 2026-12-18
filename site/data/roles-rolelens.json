@@ -1,18 +1,31 @@
 {
- "read": "2026-12-18T09:34Z",
+ "read": "2026-12-18T17:45Z",
  "source": "Entra-Rolelens (another tenant, daily)",
  "sourceLabel": "Entra-Rolelens (another tenant, daily)",
  "sourceNote": "public repository: Entra-Rolelens (another tenant, daily)",
  "thereRead": null,
- "ourRead": "2026-12-18T00:34Z",
+ "ourRead": "2026-12-18T17:44Z",
  "keepDays": 90,
  "counts": {
   "rolesThere": 150,
-  "rolesDiffering": 0,
+  "rolesDiffering": 1,
   "thereOnly": 0,
-  "oursOnly": 0
+  "oursOnly": 3
  },
- "roles": {},
+ "roles": {
+  "Cloud Device Administrator": {
+   "templateId": "7698a772-787b-4ac8-901f-60d6b08affd2",
+   "there": [],
+   "ours": [
+    "microsoft.directory/devices/extensionAttributeSet1/update",
+    "microsoft.directory/devices/extensionAttributeSet2/update",
+    "microsoft.directory/devices/extensionAttributeSet3/update"
+   ],
+   "firstNoticed": {},
+   "thereVersion": null,
+   "thereSince": null
+  }
+ },
  "events": [
   {
    "day": "2026-12-17",
