@@ -1,6 +1,85 @@
 {
 "updated":"2026-12-18",
 "campaigns":{
+"c-mc1584662":{
+"firstSeen":"2026-12-09",
+"lastSeen":"2026-12-18",
+"name":"Updates to reading and exporting Researcher reports",
+"status":"Recently closed",
+"members":[
+"MC1584662",
+"item:MC1584662"
+],
+"log":[
+{
+"date":"2026-12-18",
+"id":"MC1584662",
+"what":"Status",
+"before":"Plan for change",
+"after":"Revised at source",
+"title":"Copilot Researcher retires its separate report viewer and the Convert to options; reports are read in the conversation and exported through More options, rollout moved to January 2027",
+"link":"https://deltapulse.app/item/MC1584662"
+},
+{
+"date":"2026-12-18",
+"id":"MC1584662",
+"what":"Microsoft revised the post",
+"before":"2026-12-08",
+"after":"2026-12-18",
+"title":"Copilot Researcher retires its separate report viewer and the Convert to options; reports are read in the conversation and exported through More options, rollout moved to January 2027",
+"link":"https://deltapulse.app/item/MC1584662"
+},
+{
+"date":"2026-12-09",
+"id":"MC1584662",
+"what":"Entered the brief (New)",
+"before":"",
+"after":"Copilot Researcher retires its separate report viewer and the Convert to options; reports are read in the conversation and exported through More options, from mid-December",
+"title":"Copilot Researcher retires its separate report viewer and the Convert to options; reports are read in the conversation and exported through More options, from mid-December",
+"link":"https://deltapulse.app/item/MC1584662"
+}
+],
+"milestones":{
+"MC1584662|posted":{
+"date":"2026-12-08",
+"label":"8 Dec 2026",
+"text":"Posted: Microsoft 365 Copilot: Updates to reading and exporting Researcher reports"
+},
+"MC1584662|rollout begins mid with no admin action required#0":{
+"date":"2026-12-15",
+"label":"mid Dec 2026",
+"text":"Rollout begins mid-December 2026, with no admin action required."
+}
+},
+"moves":[],
+"materials":{
+"https://mc.merill.net/message/MC1584662":{
+"title":"Microsoft 365 Copilot: Updates to reading and exporting Researcher reports",
+"link":"https://mc.merill.net/message/MC1584662",
+"source":"Message Center",
+"id":"MC1584662",
+"date":"2026-12-08",
+"updated":"2026-12-08",
+"group":"microsoft",
+"found":"2026-12-09"
+},
+"https://deltapulse.app/item/MC1584662":{
+"title":"Microsoft 365 Copilot: Updates to reading and exporting Researcher reports",
+"link":"https://deltapulse.app/item/MC1584662",
+"source":"Main list source",
+"id":"MC1584662",
+"date":"2026-12-08",
+"group":"microsoft",
+"found":"2026-12-09"
+}
+},
+"final":"2026-12-15",
+"type":"Retirement",
+"tech":"Copilot",
+"posts":[
+"MC1584662"
+]
+},
 "c-mc1448373":{
 "firstSeen":"2026-10-09",
 "lastSeen":"2026-12-18",
@@ -1635,67 +1714,6 @@
 "MC1506290",
 "MC1550797",
 "MC1588459"
-]
-},
-"c-mc1584662":{
-"firstSeen":"2026-12-09",
-"lastSeen":"2026-12-18",
-"name":"Updates to reading and exporting Researcher reports",
-"status":"Recently closed",
-"members":[
-"MC1584662",
-"item:MC1584662"
-],
-"log":[
-{
-"date":"2026-12-09",
-"id":"MC1584662",
-"what":"Entered the brief (New)",
-"before":"",
-"after":"Copilot Researcher retires its separate report viewer and the Convert to options; reports are read in the conversation and exported through More options, from mid-December",
-"title":"Copilot Researcher retires its separate report viewer and the Convert to options; reports are read in the conversation and exported through More options, from mid-December",
-"link":"https://deltapulse.app/item/MC1584662"
-}
-],
-"milestones":{
-"MC1584662|posted":{
-"date":"2026-12-08",
-"label":"8 Dec 2026",
-"text":"Posted: Microsoft 365 Copilot: Updates to reading and exporting Researcher reports"
-},
-"MC1584662|rollout begins mid with no admin action required#0":{
-"date":"2026-12-15",
-"label":"mid Dec 2026",
-"text":"Rollout begins mid-December 2026, with no admin action required."
-}
-},
-"moves":[],
-"materials":{
-"https://mc.merill.net/message/MC1584662":{
-"title":"Microsoft 365 Copilot: Updates to reading and exporting Researcher reports",
-"link":"https://mc.merill.net/message/MC1584662",
-"source":"Message Center",
-"id":"MC1584662",
-"date":"2026-12-08",
-"updated":"2026-12-08",
-"group":"microsoft",
-"found":"2026-12-09"
-},
-"https://deltapulse.app/item/MC1584662":{
-"title":"Microsoft 365 Copilot: Updates to reading and exporting Researcher reports",
-"link":"https://deltapulse.app/item/MC1584662",
-"source":"Main list source",
-"id":"MC1584662",
-"date":"2026-12-08",
-"group":"microsoft",
-"found":"2026-12-09"
-}
-},
-"final":"2026-12-15",
-"type":"Retirement",
-"tech":"Copilot",
-"posts":[
-"MC1584662"
 ]
 },
 "c-mc1584388":{
@@ -5077,14 +5095,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-15",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-16",
 "text":"August 1, 2026."
 },
@@ -5182,6 +5192,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-17",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-18",
 "text":"August 1, 2026."
 },
 {
@@ -5968,7 +5986,7 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-17",
+"seen":"2026-12-18",
 "text":"early February 2026."
 },
 {
@@ -5976,7 +5994,7 @@
 "key":"#0",
 "was":"Jul 2027",
 "now":"Feb 2027",
-"seen":"2026-12-17",
+"seen":"2026-12-18",
 "text":"February 2027."
 },
 {
@@ -6507,6 +6525,14 @@
 "date":"2026-12-17",
 "group":"community",
 "found":"2026-12-17"
+},
+"https://office365itpros.com/2026/12/18/linkedin-info-user-profile/?utm_source=rss&utm_medium=rss&utm_campaign=linkedin-info-user-profile":{
+"title":"LinkedIn Content Removed from Microsoft 365 User Profile Card",
+"link":"https://office365itpros.com/2026/12/18/linkedin-info-user-profile/?utm_source=rss&utm_medium=rss&utm_campaign=linkedin-info-user-profile",
+"source":"Office 365 IT Pros",
+"date":"2026-12-18",
+"group":"community",
+"found":"2026-12-18"
 }
 },
 "final":"2027-04-25",
@@ -6794,6 +6820,14 @@
 "date":"2026-11-24",
 "group":"community",
 "found":"2026-11-24"
+},
+"https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html":{
+"title":"Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft",
+"link":"https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html",
+"source":"Hacker News",
+"date":"2026-12-18",
+"group":"community",
+"found":"2026-12-18"
 }
 },
 "final":"2027-10-09",
@@ -8198,6 +8232,14 @@
 "link":"https://mc.merill.net/message/MC1596381",
 "source":"MC - Merill",
 "date":"2026-12-16",
+"group":"community",
+"found":"2026-12-18"
+},
+"https://office365itpros.com/2026/12/18/linkedin-info-user-profile/?utm_source=rss&utm_medium=rss&utm_campaign=linkedin-info-user-profile":{
+"title":"LinkedIn Content Removed from Microsoft 365 User Profile Card",
+"link":"https://office365itpros.com/2026/12/18/linkedin-info-user-profile/?utm_source=rss&utm_medium=rss&utm_campaign=linkedin-info-user-profile",
+"source":"Office 365 IT Pros",
+"date":"2026-12-18",
 "group":"community",
 "found":"2026-12-18"
 }
@@ -9923,6 +9965,22 @@
 "date":"2026-12-18",
 "group":"community",
 "found":"2026-12-18"
+},
+"https://techcommunity.microsoft.com/t5/microsoft-data-migration-blog/upgrade-to-azure-sql-hyperscale-from-ssms-assess-size-and/ba-p/4583689":{
+"title":"Upgrade to Azure SQL Hyperscale from SSMS: Assess, Size, and Migrate",
+"link":"https://techcommunity.microsoft.com/t5/microsoft-data-migration-blog/upgrade-to-azure-sql-hyperscale-from-ssms-assess-size-and/ba-p/4583689",
+"source":"Microsoft Data Migration Blog",
+"date":"2026-12-18",
+"group":"microsoft",
+"found":"2026-12-18"
+},
+"https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html":{
+"title":"Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
+"link":"https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
+"source":"Hacker News",
+"date":"2026-12-18",
+"group":"community",
+"found":"2026-12-18"
 }
 },
 "final":"2027-07-01",
@@ -10842,7 +10900,7 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-17",
+"seen":"2026-12-18",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -10850,7 +10908,7 @@
 "key":"rollout begins in early and is expected to complete by late#1",
 "was":"late Jun 2026",
 "now":"late Mar 2026",
-"seen":"2026-12-17",
+"seen":"2026-12-18",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -24225,6 +24283,66 @@
 "title":"A Lost Phone Is an Account Problem Before It Is a Phone Problem",
 "source":"NeonTiger12",
 "link":"https://dev.to/raghdaosama/a-lost-phone-is-an-account-problem-before-it-is-a-phone-problem-1nc9"
+},
+{
+"day":"2026-12-18",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"community",
+"title":"Detection Engineering Questions for CVE-2026-147761",
+"source":"NeonTiger12",
+"link":"https://dev.to/nathanieldunderwood/detection-engineering-questions-for-cve-2026-147761-26di"
+},
+{
+"day":"2026-12-18",
+"cid":"c-item-mc1596381",
+"type":"material",
+"name":"Retirement of Highlights, Messages, and Files in profile cards",
+"group":"community",
+"title":"LinkedIn Content Removed from Microsoft 365 User Profile Card",
+"source":"Office 365 IT Pros",
+"link":"https://office365itpros.com/2026/12/18/linkedin-info-user-profile/?utm_source=rss&utm_medium=rss&utm_campaign=linkedin-info-user-profile"
+},
+{
+"day":"2026-12-18",
+"cid":"c-item-azure-arc-akv-secrets-provider-extension-retirement-202",
+"type":"material",
+"name":"Azure Key Vault Secrets Provider extension for Arc-enabled Kubernetes retires on 9 October 2027; the Secret…",
+"group":"community",
+"title":"Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft",
+"source":"Hacker News",
+"link":"https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html"
+},
+{
+"day":"2026-12-18",
+"cid":"c-mc1597155",
+"type":"material",
+"name":"Microsoft 365 profile cards lose their LinkedIn sections, including the LinkedIn tab, with effect from 17…",
+"group":"community",
+"title":"LinkedIn Content Removed from Microsoft 365 User Profile Card",
+"source":"Office 365 IT Pros",
+"link":"https://office365itpros.com/2026/12/18/linkedin-info-user-profile/?utm_source=rss&utm_medium=rss&utm_campaign=linkedin-info-user-profile"
+},
+{
+"day":"2026-12-18",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"microsoft",
+"title":"Upgrade to Azure SQL Hyperscale from SSMS: Assess, Size, and Migrate",
+"source":"Microsoft Data Migration Blog",
+"link":"https://techcommunity.microsoft.com/t5/microsoft-data-migration-blog/upgrade-to-azure-sql-hyperscale-from-ssms-assess-size-and/ba-p/4583689"
+},
+{
+"day":"2026-12-18",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
+"source":"Hacker News",
+"link":"https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html"
 }
 ],
 "archive":{
@@ -33225,6 +33343,14 @@
 "source":"Microsoft Learn · What's new · Azure Arc",
 "date":"2026-11-01",
 "group":"microsoft",
+"found":"2026-12-18"
+},
+"https://dev.to/nathanieldunderwood/detection-engineering-questions-for-cve-2026-147761-26di":{
+"title":"Detection Engineering Questions for CVE-2026-147761",
+"link":"https://dev.to/nathanieldunderwood/detection-engineering-questions-for-cve-2026-147761-26di",
+"source":"NeonTiger12",
+"date":"2026-12-18",
+"group":"community",
 "found":"2026-12-18"
 }
 },
