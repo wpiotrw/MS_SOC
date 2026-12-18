@@ -1,0 +1,19 @@
+// title: Detection 4: Root Shell Spawned from Postfix or Zimbra Service Process
+// date: 2026-12-18
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: From the article: Detection Engineering Brief - Friday, December 18, 2026
+// source: https://devsecopsdadattack.com/2026-12-18-detection-engineering-brief-friday-december-18-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let ZimbraPostfixParents = dynamic(["master", "pickup", "smtp", "smtpd", "qmgr", "zmstat-proc", "zmconfigd", "zmmailboxd", "postfix"]);
+let ShellBinaries = dynamic(["bash", "sh", "dash", "zsh", "ksh"]);
+DeviceProcessEvents
+| where InitiatingProcessFileName in~ (ZimbraPostfixParents)
+| where FileName in~ (ShellBinaries)
+| where AccountName =~ "root" or ProcessCommandLine has "uid=0"
+| project Timestamp, DeviceName, DeviceId, AccountName, InitiatingProcessAccountName,
+    InitiatingProcessFileName, InitiatingProcessCommandLine,
+    FileName, ProcessCommandLine, ReportId
+| order by Timestamp desc

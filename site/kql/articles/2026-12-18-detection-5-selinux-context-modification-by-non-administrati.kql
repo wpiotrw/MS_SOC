@@ -1,0 +1,17 @@
+// title: Detection 5: SELinux Context Modification by Non-Administrative Process (Rekoobe Evasion)
+// date: 2026-12-18
+// product: Sentinel
+// tables: Syslog
+// purpose: From the article: Detection Engineering Brief - Friday, December 18, 2026
+// source: https://devsecopsdadattack.com/2026-12-18-detection-engineering-brief-friday-december-18-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+Syslog
+| where SyslogMessage has_any ("chcon", "setfilecon")
+| where ProcessName !in ("restorecon", "semanage", "ansible", "puppet", "chef-client", "rpm", "yum", "dnf", "apt")
+| where ProcessName == "audit"
+    or SyslogMessage has "type=EXECVE"
+    or SyslogMessage has "type=SYSCALL"
+| project TimeGenerated, Computer, HostName, ProcessName, SyslogMessage
+| order by TimeGenerated desc

@@ -102,6 +102,81 @@
   "repo": "SlimKQL Hunting Queries & Detection Rules (Steven Lim)"
  },
  {
+  "file": "articles/2026-12-18-detection-5-selinux-context-modification-by-non-administrati.kql",
+  "title": "Detection 5: SELinux Context Modification by Non-Administrative Process (Rekoobe Evasion)",
+  "date": "2026-12-18",
+  "product": "Sentinel",
+  "tables": [
+   "Syslog"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Friday, December 18, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-18-detection-engineering-brief-friday-december-18-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-18-detection-engineering-brief-friday-december-18-2026/"
+ },
+ {
+  "file": "articles/2026-12-18-detection-4-root-shell-spawned-from-postfix-or.kql",
+  "title": "Detection 4: Root Shell Spawned from Postfix or Zimbra Service Process",
+  "date": "2026-12-18",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Friday, December 18, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-18-detection-engineering-brief-friday-december-18-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-18-detection-engineering-brief-friday-december-18-2026/",
+  "incident": "zimbra-snmp-cve-2026-73570-2026-09"
+ },
+ {
+  "file": "articles/2026-12-18-detection-3-zimbra-service-account-privilege-escalation-to.kql",
+  "title": "Detection 3: Zimbra Service Account Privilege Escalation to Root via Sudo or Su",
+  "date": "2026-12-18",
+  "product": "Sentinel",
+  "tables": [
+   "Syslog"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Friday, December 18, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-18-detection-engineering-brief-friday-december-18-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-18-detection-engineering-brief-friday-december-18-2026/",
+  "incident": "zimbra-snmp-cve-2026-73570-2026-09"
+ },
+ {
+  "file": "articles/2026-12-18-detection-2-iis-post-exploitation-shell-execution-via.kql",
+  "title": "Detection 2: IIS Post-Exploitation Shell Execution via W3WP (NemesIIS T1059)",
+  "date": "2026-12-18",
+  "product": "Sentinel",
+  "tables": [
+   "SecurityEvent"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Friday, December 18, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-18-detection-engineering-brief-friday-december-18-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-18-detection-engineering-brief-friday-december-18-2026/",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-18-detection-1-iis-worker-process-spawning-suspicious-child.kql",
+  "title": "Detection 1: IIS Worker Process Spawning Suspicious Child Process (NemesIIS RCE)",
+  "date": "2026-12-18",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Friday, December 18, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-18-detection-engineering-brief-friday-december-18-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-18-detection-engineering-brief-friday-december-18-2026/",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
   "file": "2026-12-18-mail-that-claimed-one-of-our-own-domains.kql",
   "title": "Mail that claimed one of our own domains in the From address but failed DMARC, in the 30 days before Microsoft fixed Exchange Online spoofing CVE-2026-139928",
   "date": "2026-12-18",
