@@ -1,6 +1,6 @@
 {
  "about": "Detections (KQL) found on detections.ai for the portal: titles, authors, short descriptions and links only - the query text stays on detections.ai (its licence is not known). Written by the scheduled task \"MS SOC BRIEF - analizy po porannym\" (routines/po-porannym.md, 5ig) through the Detections_AI MCP server (routines/detectionsai.md). CLAUDE.md 5ic, 5id: also cves (KQL by CVE id), iocs (how many of an incident's indicators other intel names - report titles only, intel pages need sign-in), leads (reports about Microsoft not yet in Threat Research), popular (most copied).",
- "read": "2026-12-17T08:45Z",
+ "read": "2026-12-18T08:43Z",
  "by": "morning routine",
  "source": "https://detections.ai",
  "stories": {
@@ -1188,6 +1188,19 @@
     ],
     "desc": "Detects the presence of known file hashes associated with the ClickFix/OpenCode threat campaign dropped or modified on endpoints.",
     "url": "https://detections.ai/detections/6875c81d-ee76-51c2-8c69-38d0b16a6468"
+   },
+   {
+    "id": "68d1b149-b765-5bd0-808d-1d44ec7e6e74",
+    "title": "PDFViewerMaintenance Scheduled Task Persistence",
+    "author": "detections.ai",
+    "ws": "Hunt Packages",
+    "created": "2026-12-08",
+    "copies": 0,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Detects the creation or execution associated with the PDFViewerMaintenance scheduled task, linked to the ClickFix / OpenCode campaign.",
+    "url": "https://detections.ai/detections/68d1b149-b765-5bd0-808d-1d44ec7e6e74"
    }
   ],
   "auto-gootloader-malware-using-seo-poisoning-a-2026-11-16": [
@@ -1498,6 +1511,73 @@
     "desc": "Detects emails whose sender address contains Cyrillic characters that look like Latin ones (homoglyphs) and whose subject carries phishing keywords.",
     "url": "https://detections.ai/detections/019f1a5b-b5a6-702a-999d-5ebea1dc5ea6"
    }
+  ],
+  "auto-agentic-offensive-framework-used-in-soft-2026-12-14": [
+   {
+    "id": "ec8866bb-61bd-5a2e-bf59-e9c3a79b4e5e",
+    "title": "DEUTZ SerDia Stealer Activity Detection",
+    "author": "detections.ai",
+    "ws": "Hunt Packages",
+    "created": "2026-12-16",
+    "copies": 0,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Detects process execution patterns and indicators associated with the DEUTZ SerDia zz9911 info stealer, including specific command line parameters, DLL loads...",
+    "url": "https://detections.ai/detections/ec8866bb-61bd-5a2e-bf59-e9c3a79b4e5e"
+   },
+   {
+    "id": "49ae0d37-ef79-5b79-b5c7-50177009a635",
+    "title": "DEUTZ SerDia Supply Chain Attack IOC Sweep",
+    "author": "detections.ai",
+    "ws": "Hunt Packages",
+    "created": "2026-12-16",
+    "copies": 0,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Detects known indicators of compromise (IOCs) associated with the DEUTZ SerDia supply-chain attack (ZZStealer / zz9911), including specific file hashes, mali...",
+    "url": "https://detections.ai/detections/49ae0d37-ef79-5b79-b5c7-50177009a635"
+   },
+   {
+    "id": "313f4841-b57e-5fd4-9260-c6547cc6a430",
+    "title": "DEUTZ SerDia Supply-Chain Attack Process Activity",
+    "author": "detections.ai",
+    "ws": "Hunt Packages",
+    "created": "2026-12-16",
+    "copies": 0,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Detects process execution activity associated with the DEUTZ SerDia supply-chain attack (ZZStealer / zz9911), including suspicious child processes spawned by...",
+    "url": "https://detections.ai/detections/313f4841-b57e-5fd4-9260-c6547cc6a430"
+   },
+   {
+    "id": "4106cfc6-dea7-527d-b745-8235cdef7f8e",
+    "title": "DEUTZ SerDia Supply-Chain Campaign Artifacts Sweep",
+    "author": "detections.ai",
+    "ws": "Hunt Packages",
+    "created": "2026-12-15",
+    "copies": 0,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Detects process execution events containing indicators of compromise related to the DEUTZ SerDia supply-chain attack (zz9911 campaign artifacts).",
+    "url": "https://detections.ai/detections/4106cfc6-dea7-527d-b745-8235cdef7f8e"
+   },
+   {
+    "id": "78ce5d9c-c592-5dbb-9b81-00d2baa9b126",
+    "title": "DEUTZ SerDia Supply-Chain Attack IOC Sweep",
+    "author": "detections.ai",
+    "ws": "Hunt Packages",
+    "created": "2026-12-15",
+    "copies": 0,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "Detects the presence of known SHA256 hashes of dropped scripts, DLLs, and binaries associated with the DEUTZ SerDia supply-chain attack using DeviceFileEvents.",
+    "url": "https://detections.ai/detections/78ce5d9c-c592-5dbb-9b81-00d2baa9b126"
+   }
   ]
  },
  "daily": [
@@ -1511,7 +1591,7 @@
    "platforms": [
     "azure"
    ],
-   "desc": "Detects automated password spraying activity where failed sign-in attempts from a single source IP occur at a fixed one-second rhythm over a sustained...",
+   "desc": "Detects automated password spraying activity where failed sign-in attempts from a single source IP occur at a fixed one-second rhythm over a sustained period...",
    "url": "https://detections.ai/detections/0c59dee6-ee21-5a9a-9701-1e0cbcdeac9f"
   },
   {
@@ -1525,7 +1605,7 @@
     "aws",
     "azure"
    ],
-   "desc": "Detects bursts of AWS EC2 DryRun capability checks by one principal and rapid test blob write-and-delete cycles in Azure Storage.",
+   "desc": "Detects potential cloud reconnaissance and probing activities, specifically identifying bursts of AWS EC2 DryRun capability checks by a single principal and...",
    "url": "https://detections.ai/detections/7bd878a4-97c1-51b3-84e5-24a184dad30d"
   },
   {
@@ -1553,7 +1633,7 @@
     "office_365",
     "saas_application"
    ],
-   "desc": "Detects interactive and non-interactive Entra ID sign-in activity originating from known Hostile Harbor IOC IP addresses and CIDR ranges.",
+   "desc": "Detects interactive and non-interactive Entra ID (Azure AD) sign-in activity originating from known Hostile Harbor indicator of compromise (IOC) IP addresses...",
    "url": "https://detections.ai/detections/df83f281-a0b3-58c4-9d02-cf3fcc0f2ae5"
   },
   {
@@ -1567,7 +1647,7 @@
     "office_365",
     "azure"
    ],
-   "desc": "Detects anomalous inbound email headers in EmailEvents: mismatched connecting IP addresses, unexpected originator organizations or anti-spam report indicators.",
+   "desc": "Detects anomalous email headers in inbound emails using EmailEvents, specifically looking for mismatched connecting IP addresses, unexpected originator organ...",
    "url": "https://detections.ai/detections/2005bccf-0768-532c-814c-9b5532d5c356"
   },
   {
@@ -1580,7 +1660,7 @@
    "platforms": [
     "azure"
    ],
-   "desc": "Builds a chronological timeline of Entra ID sign-in failures, MFA prompts, device compliance issues and risk events for one user.",
+   "desc": "This rule queries Microsoft Entra ID (Azure AD) sign-in logs over a specified lookback period for a given user principal name, filtering for specific error c...",
    "url": "https://detections.ai/detections/01a27aa5-5386-7274-80cc-c5d58c8db788"
   },
   {
@@ -1623,7 +1703,7 @@
    "platforms": [
     "azure"
    ],
-   "desc": "Detects failed authentication attempts or VPN logins followed by a successful login from a known Aurora-associated IP address within a 30-day window.",
+   "desc": "Detects failed authentication attempts or VPN logins followed by a successful login from a known Aurora-associated IP address (144.172.86.184) within a 30-da...",
    "url": "https://detections.ai/detections/72c6c5a4-663c-5a6f-b5af-53c1d822368f"
   },
   {
@@ -1651,7 +1731,7 @@
     "azure",
     "office_365"
    ],
-   "desc": "Detects successful Entra ID sign-ins using the OAuth device code flow, highlighting logins from known suspicious or attacker IP addresses.",
+   "desc": "Detects successful Microsoft Entra ID (Azure AD) user sign-ins using the OAuth device code flow, specifically highlighting logins originating from known susp...",
    "url": "https://detections.ai/detections/62e02b43-41ae-56cf-bf72-dd91b15c1000"
   },
   {
@@ -1785,8 +1865,8 @@
   }
  ],
  "counts": {
-  "stories": 32,
-  "storyDetections": 108,
+  "stories": 33,
+  "storyDetections": 114,
   "daily": 20,
   "cves": 6,
   "iocStories": 18,
@@ -1795,6 +1875,21 @@
   "intel": 51
  },
  "popular": [
+  {
+   "id": "01a255ce-e5c0-73e4-afd2-570869859947",
+   "title": "ARTEX / Super Intelligence campaign infrastructure IP sweep (102 IPs)",
+   "author": "Arnold Chan",
+   "ws": "Community",
+   "created": "2026-12-08",
+   "copies": 54,
+   "platforms": [
+    "windows",
+    "azure",
+    "network_generic"
+   ],
+   "desc": "Detects network connections, sign-ins, and activity associated with known ARTEX / Super Intelligence automated attack infrastructure IP addresses",
+   "url": "https://detections.ai/detections/01a255ce-e5c0-73e4-afd2-570869859947"
+  },
   {
    "id": "01a240cb-5dfe-772d-93e3-6ad70e4bb866",
    "title": "ARTEX stolen-secret abuse: SP multi-sign-in and critical resource token hunt",
@@ -1805,23 +1900,8 @@
    "platforms": [
     "azure"
    ],
-   "desc": "Detects one IP address signing into multiple Entra ID service principals, or a service principal requesting multiple critical resources in a short time.",
+   "desc": "Detects anomalous sign-in and resource access activities by Entra ID service principals (SPNs), such as a single IP address signing into multiple service pri...",
    "url": "https://detections.ai/detections/01a240cb-5dfe-772d-93e3-6ad70e4bb866"
-  },
-  {
-   "id": "01a255ce-e5c0-73e4-afd2-570869859947",
-   "title": "ARTEX / Super Intelligence campaign infrastructure IP sweep (102 IPs)",
-   "author": "Arnold Chan",
-   "ws": "Community",
-   "created": "2026-12-08",
-   "copies": 50,
-   "platforms": [
-    "windows",
-    "azure",
-    "network_generic"
-   ],
-   "desc": "Detects network connections, sign-ins, and activity associated with known ARTEX / Super Intelligence automated attack infrastructure IP addresses.",
-   "url": "https://detections.ai/detections/01a255ce-e5c0-73e4-afd2-570869859947"
   },
   {
    "id": "01a25edd-8374-72ed-bc0f-50d2d666a820",
@@ -1837,45 +1917,43 @@
    "url": "https://detections.ai/detections/01a25edd-8374-72ed-bc0f-50d2d666a820"
   },
   {
-   "id": "01a23c4f-dc8a-7016-b1bd-e0308a59b456",
-   "title": "Device code phishing: Auth Broker AADSTS50199 then scripted non-interactive token",
-   "author": "detections.ai",
+   "id": "01a2427b-49b0-7109-b240-342ed4ff3c15",
+   "title": "Entra Device Registrations With a Known Rogue Campaign Name or Build",
+   "author": "Göksel Atakan",
    "ws": "Community",
-   "created": "2026-12-03",
-   "copies": 20,
-   "platforms": [
-    "azure",
-    "office_365"
-   ],
-   "desc": "Detects a Microsoft Authentication Broker sign-in with AADSTS50199 quickly followed by a scripted non-interactive sign-in from a different IP and country.",
-   "url": "https://detections.ai/detections/01a23c4f-dc8a-7016-b1bd-e0308a59b456"
-  },
-  {
-   "id": "01a23c50-13a5-72f5-a362-0f68d7c87d0a",
-   "title": "Rogue Entra ID device registration with MH-hex name and ROADtools build",
-   "author": "detections.ai",
-   "ws": "Community",
-   "created": "2026-12-03",
-   "copies": 20,
-   "platforms": [
-    "azure",
-    "office_365"
-   ],
-   "desc": "Detects Entra ID device registrations whose name matches the ROADtools default pattern and that carry the default ROADtools Windows build or Dsreg user agent.",
-   "url": "https://detections.ai/detections/01a23c50-13a5-72f5-a362-0f68d7c87d0a"
-  },
-  {
-   "id": "01a23c50-4f76-7169-936f-81020e992464",
-   "title": "Entra ID rogue device registrations with ROADtools-style names (MH-, DESKTOP-)",
-   "author": "detections.ai",
-   "ws": "Community",
-   "created": "2026-12-03",
+   "created": "2026-12-04",
    "copies": 19,
    "platforms": [
     "azure"
    ],
-   "desc": "Detects suspicious device registrations in Entra ID AuditLogs where devices follow ROADtools or GraphSpy naming conventions.",
-   "url": "https://detections.ai/detections/01a23c50-4f76-7169-936f-81020e992464"
+   "desc": "What it finds (replace the second sentence): The MH- name pattern is the naming used in the campaign Huntress reported (blog post of 3 Dec 2026, device code...",
+   "url": "https://detections.ai/detections/01a2427b-49b0-7109-b240-342ed4ff3c15"
+  },
+  {
+   "id": "01a25a61-af0d-7138-bfaa-f37d19faae0a",
+   "title": "Entra ID – Possible MFA Fatigue or Bypass Followed by Successful Sign-In",
+   "author": "detections.ai",
+   "ws": "Community",
+   "created": "2026-12-09",
+   "copies": 13,
+   "platforms": [
+    "azure"
+   ],
+   "desc": "Detects potential MFA fatigue and bypass attempts in Entra ID sign-in events by identifying repeated multi-factor authentication rejections or challenges fol...",
+   "url": "https://detections.ai/detections/01a25a61-af0d-7138-bfaa-f37d19faae0a"
+  },
+  {
+   "id": "01a25ef6-12df-7567-b1f5-d5d1750440c8",
+   "title": "Azure WAF custom rule CVE2026142748 hits (NemesIIS ASP.NET exploitation attempt)",
+   "author": "MIS",
+   "ws": "Community",
+   "created": "2026-12-10",
+   "copies": 9,
+   "platforms": [
+    "azure"
+   ],
+   "desc": "Detects Azure Web Application Firewall (WAF) hits matching custom rule CVE2026142748, targeting the NemesIIS vulnerability (CVE-2026-142748) across Azure Fro...",
+   "url": "https://detections.ai/detections/01a25ef6-12df-7567-b1f5-d5d1750440c8"
   }
  ],
  "cves": {
@@ -2448,10 +2526,10 @@
   }
  ],
  "coverage": {
-  "stories": 27,
-  "withQueries": 25,
-  "cves": 95,
-  "cvesWithQueries": 6
+  "stories": 29,
+  "withQueries": 26,
+  "cves": 149,
+  "cvesWithQueries": 5
  },
  "intel": {
   "storm-0940-artex-connectwise-2026-10": [
