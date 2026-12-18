@@ -133,7 +133,8 @@ def main(a):
         p = os.path.join(root, "site", "diff", "full.html")
         try:
             t = open(p, encoding="utf-8").read()
-            site("evening /diff page dated today", day in t, "site/diff/full.html")
+            prev = (waw - dt.timedelta(days=1)).strftime("%Y-%m-%d") if waw.hour == 0 else day  # after midnight the evening diff still carries yesterday's date
+            site("evening /diff page dated today", day in t or prev in t, "site/diff/full.html")
         except Exception as ex:
             site("evening /diff page dated today", False, str(ex)[:120])
     # --- data freshness: a workflow that "succeeds" but writes nothing (e.g. `timeout ... || true`) shows up here ---
