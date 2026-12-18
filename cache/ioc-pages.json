@@ -155,11 +155,11 @@
 "In the text: As of October 19, Huntress has identified nearly 1,000 Entra tenants with sign-in activity from the IP address associated with the unauthorized activity ( 144.172.64[.]128 ), with "
 ]
 ],
-"read": "2026-12-05"
+"read": "2026-12-18"
 },
 "https://specterops.io/blog/2026/11/06/app-registrations-vs-service-principals/": {
 "iocs": [],
-"read": "2026-12-05"
+"read": "2026-12-18"
 },
 "https://thehackernews.com/2026/10/attackers-use-microsoft-teams-it.html": {
 "iocs": [
@@ -194,7 +194,7 @@
 "In the text: These domains masquerade as IT infrastructure, opting for a help desk- or support-themed word as the tenant name to increase their credibility -  helpdeskteam365.onmicrosoft[.]com "
 ]
 ],
-"read": "2026-11-27"
+"read": "2026-12-18"
 },
 "https://thehackernews.com/2026/10/connectwise-suspends-cloud-backup-after.html": {
 "iocs": [
@@ -214,7 +214,7 @@
 "In the text: None of these replace reviewing credentials, but they make a planted secret harder to use or easier to spot.\" Update ConnectWise has shared two new IP addresses linked to the activ"
 ]
 ],
-"read": "2026-12-05"
+"read": "2026-12-18"
 },
 "https://thehackernews.com/2026/10/hackers-use-compromised-connectwise.html": {
 "iocs": [
@@ -224,7 +224,7 @@
 "In the text: The incident impacts every organization that has the app installed, and the credential works against every tenant the app is consented in. \"The app's credential is in hostile hands"
 ]
 ],
-"read": "2026-12-05"
+"read": "2026-12-18"
 },
 "https://thehackernews.com/2026/10/microsoft-365-token-replay-attacks.html": {
 "iocs": [
@@ -283,7 +283,7 @@
 "In the text: Based on reports from Microsoft, Huntress, and administrators, the malicious activity started at least on October 15 from a single IP address: 144.172.64[.]128 ."
 ]
 ],
-"read": "2026-12-05"
+"read": "2026-12-18"
 },
 "https://www.bleepingcomputer.com/news/security/inside-modern-phishing-kits-built-to-steal-microsoft-365-sessions/": {
 "iocs": [],
@@ -319,11 +319,11 @@
 "In the text: Finally, when the backend reports success, the page closes the Microsoft popup, showing the victim a &quot;Verification complete&quot; note and redirecting the top window to hxxps["
 ]
 ],
-"read": "2026-12-05"
+"read": "2026-12-18"
 },
 "https://www.huntress.com/blog/huntress-response-for-microsoft-defender-incidents-across-endpoints-and-microsoft-365": {
 "iocs": [],
-"read": "2026-12-05"
+"read": "2026-12-18"
 },
 "https://www.huntress.com/blog/inside-knight-office-m365-aitm-attack": {
 "iocs": [
@@ -567,7 +567,7 @@
 "IOC table: Broad failed login spray, ongoing, many organizations"
 ]
 ],
-"read": "2026-12-05"
+"read": "2026-12-18"
 },
 "https://www.ic3.gov/CSA/2026/260723.pdf": {
 "iocs": [],
@@ -2014,11 +2014,11 @@
 },
 "https://www.ic3.gov/CSA/2026/261113.pdf": {
 "iocs": [],
-"read": "2026-12-05"
+"read": "2026-12-18"
 },
 "https://www.ic3.gov/CSA/2026/261116.pdf": {
 "iocs": [],
-"read": "2026-12-05"
+"read": "2026-12-18"
 },
 "https://www.ic3.gov/CSA/2026/261215.pdf": {
 "iocs": [],
@@ -2971,11 +2971,11 @@
 "IOC table: C2 dead-drop URL"
 ]
 ],
-"read": "2026-11-25"
+"read": "2026-12-18"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/10/30/help-desk-impersonation-ad-cs-abuse-investigating-esc1-esc8-intrusion-paths/": {
 "iocs": [],
-"read": "2026-11-25"
+"read": "2026-12-18"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/10/30/inside-malicious-claude-code-branded-cursor-extension-persistent-ssh-backdoor/": {
 "iocs": [
@@ -2985,7 +2985,7 @@
 "IOC table: Reconnaissance endpoint; correlate with the configured address"
 ]
 ],
-"read": "2026-11-25"
+"read": "2026-12-18"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/11/03/fake-download-campaign-uses-trojanized-installers-deliver-monetization-payloads/": {
 "iocs": [
@@ -3015,7 +3015,7 @@
 "IOC table: Offer-execution callback infrastructure."
 ]
 ],
-"read": "2026-11-27"
+"read": "2026-12-18"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/11/05/email-threat-landscape-q3-2026-trends-and-insights/": {
 "iocs": [
@@ -3035,7 +3035,7 @@
 "IOC table: Email address \u00b7 Sender address used for both observed lure variations \u00b7 2026-09-21 \u00b7 2026-09-21"
 ]
 ],
-"read": "2026-11-24"
+"read": "2026-12-18"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/": {
 "iocs": [
@@ -3060,7 +3060,7 @@
 "In the text: The sign-ins primarily came from two IP addresses: 199.19.77[.]84 and 199.19.77[.]18."
 ]
 ],
-"read": "2026-11-24"
+"read": "2026-12-18"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/": {
 "iocs": [
@@ -3125,7 +3125,7 @@
 "IOC table: Download source associated with the x86-64 file below"
 ]
 ],
-"read": "2026-11-28"
+"read": "2026-12-18"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/11/13/sckit-abuses-screenconnect-deploy-remote-access-target-technician-sessions/": {
 "iocs": [
@@ -3165,7 +3165,7 @@
 "IOC table: Address associated with the unauthorized panel"
 ]
 ],
-"read": "2026-11-29"
+"read": "2026-12-18"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/11/16/high-volume-phishing-campaign-uses-microsoft-365-outage-lures-target-multiple-industry-sectors-2/": {
 "iocs": [
@@ -3250,7 +3250,7 @@
 "IOC table: 162[.]120[.]17[.]69:8080 \u00b7 IP and port"
 ]
 ],
-"read": "2026-12-05"
+"read": "2026-12-18"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/": {
 "iocs": [],
