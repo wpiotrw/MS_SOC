@@ -26652,6 +26652,21 @@ popoludniowym?" Porownanie zakladek nawigacji z TABS w `changes_app.html`: brako
 `#indev`, `#kql`, `#portal`. Test 30 XI: 88 KQL, 15 Portal, 3 In development. Poza diff zostaja: Overview i Today (zbiorcze),
 Sources (stan linkow - szum), Products, About.
 
+**§5ik (18 XII 2026)** — STRAZNIK GUARDZILLA (routine w chmurze co godzine). Piotr, po mailach "Run failed: M365
+Roadmap" i "Code refresh" (bb1e142, 20:00 UTC - `actions/checkout`: "Could not connect to server", "bad pack header";
+po ponowieniu oba OK): "zrob routine, jak dla azure pulse, ktora bedzie straznikiem takich bledow i innych dot.
+guardzilla, z mozliwoscia wychwycenia i autonaprawy przez ciebie jako agenta ... nie tylko github, ale anomalie na
+stronie". (1) `tools/guard_runs.py [--hours 3] [--json] [--no-browser]` - tylko czyta: nieudane przebiegi z oknem, bez
+pozniejszego sukcesu tego samego workflow, sklasyfikowane z logu (transient = siec/GitHub/SWA "Upload Timed Out" ->
+rerun do 3. proby; gate = BRAK bramki; code = Traceback/SyntaxError/...; unknown); strona: odpowiada, nie starsza niz
+ostatni udany deploy, dzisiejszy brief na main i na stronie, Chrome bez bledow JS (CSP osobno jako INFO), nic nie
+wisi na "Loading", brak przewijania w bok, 18 plikow danych swiezych (limity 8 h - 45 dni), site/ < 95 % limitu SWA,
+detections.ai < 36 h, wieczorny /diff. (2) `routines/straznik.md` - tabela "znalezisko -> dzialanie" (rerun, poprawka
+w tools/routines/workflows z testem i dowodem, raport dla kodu strony i decyzji wlasciciela), lista "nigdy", odpowiedz
+OK / REPAIRED / ATTENTION. (3) Routine "MS SOC - straznik GuardZilla" (create_trigger, co godzine :47, chmura). Pierwsze
+znaleziska 18 XII: ioc-watch.json z 5 XII (ioc-watch.yml "success", ale `timeout 2100 python3 tools/ioc_watch.py || true`
+zabija skrypt bez zapisu - "No change."), 2 obrazy SharePoint blokowane przez CSP (INFO), site/ 240,7 MB = 92 % limitu.
+
 **§5ij (17 XII 2026)** — "GRAPH PERMISSIONS · LAST 7 DAYS" NA GORZE ZAKLADKI GRAPH API. Piotr: "sekcja z uprawnieniami
 nowymi / zaktualizowanymi / usunietymi z ostatnich 7 dni"; po czterech makietach: "duze zielone napisy psuja widok",
 "ma byc jasne co zmieniono, dodano, usunieto, jakie daje mozliwosci, z datami", "nazwa uprawnienia - najwazniejsza
