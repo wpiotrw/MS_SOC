@@ -447,13 +447,13 @@
   },
   "conditionalAccessSessionControls|humanApproval": {
    "title": "Conditional Access session control: human approval",
-   "what": "A new session control. The name says a person would have to approve before the session (most likely an agent's) continues. Nothing published yet. Rechecked on 3 December 2026: Microsoft Learn's Conditional Access session and grant pages and the agent policy guides still describe no human-approval session control; the only approval flows on Learn are in agent products (Security Copilot agentic sessions, Agent Framework tool approval), not in Conditional Access.",
+   "what": "A new session control. The name says a person would have to approve before the session (most likely an agent's) continues. Nothing published yet. Rechecked on 3 December 2026: Microsoft Learn's Conditional Access session and grant pages and the agent policy guides still describe no human-approval session control; the only approval flows on Learn are in agent products (Security Copilot agentic sessions, Agent Framework tool approval), not in Conditional Access. Rechecked on 18 December 2026: the beta reference of conditionalAccessSessionControls still lists eight properties without humanApproval, and a web search for the exact name returns only general Conditional Access session pages.",
    "uses": [
     "When documented: keep a human in the loop for what AI agents do with your data",
     "Decide now who would approve - a role, a group or the agent's sponsor"
    ],
    "basis": "name",
-   "checked": "2026-12-03",
+   "checked": "2026-12-18",
    "articles": [
     {
      "title": "Conditional Access for agents",
@@ -488,20 +488,21 @@
    ],
    "by": "morning routine",
    "searched": [
+    "\"humanApproval\" conditional access session control",
     "\"humanApproval\" conditional access session control (WebSearch)",
-    "conditional access session control human approval agent (Microsoft Learn MCP search)",
-    "Conditional Access session control require human approval agents preview (Microsoft Learn MCP search)"
+    "Conditional Access session control require human approval agents preview (Microsoft Learn MCP search)",
+    "conditional access session control human approval agent (Microsoft Learn MCP search)"
    ]
   },
   "conditionalAccessConditionSet|purviewDataLossPreventionRules": {
    "title": "Conditional Access condition: Purview DLP rules",
-   "what": "A new condition linking Conditional Access with Microsoft Purview data loss prevention rules. Microsoft's roadmap item RM571397 describes Purview inline DLP for Entra-managed apps in Edge for Business that integrates with a Conditional Access grant control; this property is not named there. Rechecked on 3 December 2026: a search for the exact property name returns only the general Purview DLP policy reference, which does not name it.",
+   "what": "A new condition linking Conditional Access with Microsoft Purview data loss prevention rules. Microsoft's roadmap item RM571397 describes Purview inline DLP for Entra-managed apps in Edge for Business that integrates with a Conditional Access grant control; this property is not named there. Rechecked on 3 December 2026: a search for the exact property name returns only the general Purview DLP policy reference, which does not name it. Rechecked on 18 December 2026: a web search for the exact property name still returns only the Purview DLP policy reference, which does not name it.",
    "uses": [
     "When documented: apply a policy when a DLP rule matches, not only by user, app or device",
     "Talk to the Purview team now - the condition needs DLP rules to exist"
    ],
    "basis": "name",
-   "checked": "2026-12-03",
+   "checked": "2026-12-18",
    "articles": [
     {
      "title": "RM571397 - Purview DLP: upgraded inline protection for Entra-managed apps in Edge for Business",
@@ -525,6 +526,7 @@
    ],
    "by": "morning routine",
    "searched": [
+    "\"purviewDataLossPreventionRules\" conditional access",
     "\"purviewDataLossPreventionRules\" conditional access (WebSearch)"
    ]
   },
