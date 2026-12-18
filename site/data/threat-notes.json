@@ -5542,6 +5542,231 @@
     }
    ],
    "kqlSearched": "2026-12-17"
+  },
+  {
+   "id": "auto-iranian-cyber-targeting-of-dissidents-ac-2026-09-15",
+   "title": "NCSC, FBI and AIVD: Iranian state actors spy on dissidents and journalists with CHOSEN BRICK, a Telegram-controlled Windows implant",
+   "match": [
+    "CHOSEN BRICK"
+   ],
+   "areas": [
+    "Identity attacks"
+   ],
+   "status": "active",
+   "updated": "2026-12-18",
+   "by": "morning routine",
+   "summary": "A joint advisory of the UK NCSC, the FBI and the Dutch AIVD (15 Sep 2026) describes Iranian state cyber actors targeting dissidents, activists and journalists in the UK, US and Netherlands since at least 2025 with a Windows implant tracked as CHOSEN BRICK. Victims are approached over WhatsApp and Telegram by someone posing as a contact or as platform support and are sent lure files disguised as apps such as Pictory, RunwayML, Norton Antivirus, Telegram, Adobe Flash Player or KeePass, or as MRI scan results. Contact often starts on a work device and moves to personal devices when delivery fails. The implant persists through the HKCU Run key, adds Microsoft Defender exclusions, is controlled through a per-victim Telegram bot and steals screenshots, microphone audio, browser-held Telegram and WhatsApp data and email content, and can wipe the system. The advisory names no Microsoft 365 or Entra technique; the tenant-side exposure is the corporate Windows device and the mail the implant reads.",
+   "timeline": [
+    {
+     "date": "2026-09-15",
+     "text": "NCSC, FBI and AIVD publish the joint advisory on Iranian targeting of dissidents, activists and journalists with CHOSEN BRICK.",
+     "src": "FBI IC3"
+    }
+   ],
+   "rootCause": "A targeted person trusts a message on WhatsApp or Telegram from someone posing as a known contact or as support and runs a Windows file disguised as a familiar application or a medical scan; the implant then runs with the user's rights.",
+   "attacker": [
+    "Social engineering over WhatsApp and Telegram, posing as a known contact or as platform technical support.",
+    "Lure files disguised as Pictory, RunwayML, Norton Antivirus, Telegram, Adobe Flash Player, KeePass or MRI scan results; work devices first, personal devices next.",
+    "Persistence in the HKCU Run key (values SMQDService and winappx) and Microsoft Defender exclusions.",
+    "Command and control through a Telegram bot with a unique bot per victim; exfiltration through the bot and cloud object stores (Vultr Objects, Storj), sometimes through HTTPS/SOCKS5 proxy services.",
+    "Collects process and system information, screenshots, microphone audio, Telegram and WhatsApp data from browsers and email content; can download more malware, delete files and wipe the system."
+   ],
+   "iocs": [
+    "api[.]telegram[.]org (C2 channel - legitimate service)",
+    "vultrobjects[.]com (exfiltration - legitimate service)",
+    "storjshare[.]io (exfiltration - legitimate service)",
+    "backblazeb2[.]com (legitimate service named in the advisory)",
+    "iproyal[.]com (proxy service)",
+    "lightningproxies[.]net (proxy service)",
+    "Mutex ytyjyujyu",
+    "Mutex noi672pp434awkc12f",
+    "Drop folder C:\\Windows \\SysWOW64 (space after Windows)",
+    "Run value SMQDService -> C:\\ProgramData\\SMQDServicePackages\\...\\smdqservice.exe",
+    "Run value winappx -> C:\\Users\\All Users\\MicrosoftDistribution\\sysmain\\winappx.exe"
+   ],
+   "remediation": [
+    {
+     "text": "Search the HKCU Run key on corporate devices (and, with the user, personal devices) for the SMQDService and winappx values and for other unknown entries.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "investigate"
+    },
+    {
+     "text": "Search network and endpoint logs for the domains and mutexes listed in the advisory.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "investigate"
+    },
+    {
+     "text": "Enforce phishing-resistant MFA, application allowlisting and managed device controls; scan email.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "harden"
+    },
+    {
+     "text": "Deploy endpoint and network monitoring; keep antivirus enabled and current and do not let users bypass SmartScreen warnings.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "detect"
+    },
+    {
+     "text": "Isolate a device with a hit in Defender for Endpoint, then revoke the user's sessions in Entra ID (Revoke sessions) and reset the password from a clean device, because the implant reads email content on the device.",
+     "from": "ours",
+     "phase": "contain"
+    },
+    {
+     "text": "Turn on Defender tamper protection and Intune policy that blocks local Defender exclusions, so a user-level process cannot add exclusions.",
+     "from": "ours",
+     "phase": "harden"
+    },
+    {
+     "text": "For staff at risk (journalists, activists), use Intune app protection and Conditional Access requiring compliant devices for Microsoft 365, so that a compromised personal device cannot reach company mail.",
+     "from": "ours",
+     "phase": "harden"
+    }
+   ],
+   "kql": [
+    {
+     "title": "CHOSEN BRICK Run-key persistence and drop folders (Defender XDR)",
+     "query": "// NCSC/FBI/AIVD 15 Sep 2026 - CHOSEN BRICK persistence: HKCU Run values and drop paths named in the advisory\n// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (DeviceRegistryEvents)\nDeviceRegistryEvents\n| where Timestamp > ago(30d)\n| where ActionType == \"RegistryValueSet\"\n| where RegistryKey has @\"\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\"\n| where RegistryValueName in~ (\"SMQDService\", \"winappx\")\n    or RegistryValueData has_any (\"SMQDServicePackages\", \"smdqservice.exe\", \"MicrosoftDistribution\\\\sysmain\", \"winappx.exe\", @\"C:\\Windows \\SysWOW64\")\n| project Timestamp, DeviceName, InitiatingProcessAccountUpn, RegistryKey, RegistryValueName, RegistryValueData, InitiatingProcessFileName, InitiatingProcessFolderPath"
+    },
+    {
+     "title": "Defender exclusions added by a non-admin tool (Defender XDR)",
+     "query": "// NCSC/FBI/AIVD 15 Sep 2026 - CHOSEN BRICK adds Microsoft Defender exclusions\n// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (DeviceRegistryEvents)\nDeviceRegistryEvents\n| where Timestamp > ago(30d)\n| where ActionType == \"RegistryValueSet\"\n| where RegistryKey has @\"\\Microsoft\\Windows Defender\\Exclusions\"\n| where InitiatingProcessFileName !in~ (\"MsMpEng.exe\", \"MpCmdRun.exe\", \"<your management agent>.exe\")\n| project Timestamp, DeviceName, InitiatingProcessAccountUpn, RegistryKey, RegistryValueName, InitiatingProcessFileName, InitiatingProcessFolderPath, InitiatingProcessCommandLine"
+    },
+    {
+     "title": "Telegram Bot API and object-store egress from unexpected processes (Defender XDR)",
+     "query": "// NCSC/FBI/AIVD 15 Sep 2026 - CHOSEN BRICK C2 over the Telegram Bot API, exfiltration to Vultr Objects / Storj\n// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (DeviceNetworkEvents)\nDeviceNetworkEvents\n| where Timestamp > ago(30d)\n| where RemoteUrl has_any (\"api.telegram.org\", \"vultrobjects.com\", \"storjshare.io\", \"iproyal.com\", \"lightningproxies.net\")\n| where InitiatingProcessFileName !in~ (\"telegram.exe\", \"msedge.exe\", \"chrome.exe\", \"firefox.exe\")\n| summarize Connections = count(), Urls = make_set(RemoteUrl, 10), First = min(Timestamp), Last = max(Timestamp) by DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath\n| order by Connections desc"
+    }
+   ],
+   "kqlSearched": "2026-12-18",
+   "links": [
+    {
+     "text": "NCSC, FBI and AIVD: Iranian Cyber Targeting of Dissidents, Activists and Journalists (PDF)",
+     "url": "https://www.ic3.gov/CSA/2026/260915-2.pdf",
+     "date": "2026-09-15"
+    },
+    {
+     "text": "NCSC news: Iranian cyber targeting of dissidents, activists and journalists",
+     "url": "https://www.ncsc.gov.uk/news/iranian-cyber-targeting-of-dissidents-activists-and-journalists",
+     "date": "2026-09-15"
+    }
+   ]
+  },
+  {
+   "id": "auto-china-linked-hacking-group-qtfy-targets-2026-08-26",
+   "title": "FBI, NSA and CNMF: China-linked QTFY (QTCYBER) exploits edge devices and old Exchange ProxyLogon through a distributed scan and IoT proxy network",
+   "match": [
+    "QTFY",
+    "QTCYBER",
+    "JCSA-20260826-01"
+   ],
+   "areas": [
+    "Vulnerabilities"
+   ],
+   "status": "active",
+   "updated": "2026-12-18",
+   "by": "morning routine",
+   "summary": "Joint advisory JCSA-20260826-01 of the FBI, NSA and Cyber National Mission Force (26 Aug 2026, updated 2 Sep 2026) attributes the group QTFY (also QT, QTCYBER) to Nanjing Xinjiuwei Network Technology Co. (XJW), an enabling company for PRC-linked cyber operations. QTFY targets the defense industrial base, telecommunications, government, higher education, energy and water by exploiting zero-day and N-day vulnerabilities in internet-facing systems. Its tools include QScan, a distributed scanning and exploitation platform run on leased servers mostly outside China, QTRouter, an obfuscation network that routes access through compromised IoT devices near the target, proxy management systems and QTBotnet. The only Microsoft product named is Exchange Server through ProxyLogon (CVE-2021-26855, March 2021); persistence uses RATs, web shells and harvested credentials. The advisory lists IP addresses, domains and 43 file hashes and advises vetting IPs before blocking, since some are historical.",
+   "timeline": [
+    {
+     "date": "2026-08-26",
+     "text": "FBI, NSA and CNMF publish joint advisory JCSA-20260826-01 on QTFY.",
+     "src": "FBI IC3"
+    },
+    {
+     "date": "2026-09-02",
+     "text": "The advisory is updated.",
+     "src": "FBI IC3"
+    }
+   ],
+   "rootCause": "Internet-facing appliances and servers left unpatched for known vulnerabilities (VPNs, gateways, CMS, Exchange) give QTFY's mass scanning platform an entry point; access then hides behind compromised IoT devices close to the victim.",
+   "attacker": [
+    "Mass scanning and exploitation with QScan, a distributed task-server and worker-node platform.",
+    "Exploits zero-day and N-day vulnerabilities, including Pulse Secure CVE-2019-11510, Citrix CVE-2019-19781, Exchange ProxyLogon CVE-2021-26855, F5 BIG-IP CVE-2020-5902, Log4Shell CVE-2021-44228, Confluence CVE-2023-22515, Check Point CVE-2024-24919, Ivanti CSA CVE-2024-8190/8963/9380, CrushFTP CVE-2025-31161 and BeyondTrust CVE-2026-1731.",
+    "Routes operations through QTRouter nodes on compromised IoT devices so traffic blends with legitimate users.",
+    "Persists with remote access trojans, web shells and legitimate credentials harvested from compromised systems.",
+    "Controls QTBotnet through a main controller and secondary control servers."
+   ],
+   "iocs": [
+    "qtproxy[.]xyz (QTRouter administration)",
+    "The advisory's Tables 1-8 and IOC CSV files list the IP addresses, domains and 43 file hashes - vet IPs before blocking, some are historical"
+   ],
+   "remediation": [
+    {
+     "text": "Apply the latest software and firmware updates, enable automatic updates and replace end-of-support devices.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "harden"
+    },
+    {
+     "text": "Keep web servers and plugins current and monitor for web shells.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "detect"
+    },
+    {
+     "text": "Audit web applications for published secrets and limit what they expose to crawlers and scanners.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "harden"
+    },
+    {
+     "text": "Isolate critical systems from edge devices with zero trust segmentation.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "harden"
+    },
+    {
+     "text": "Hunt for the listed IOCs in network logs and monitoring tools, vetting IPs before blocking.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "investigate"
+    },
+    {
+     "text": "Isolate compromised hosts, hunt for the intrusion and report to the FBI; use CISA's Eviction Strategies Tool.",
+     "from": "source",
+     "src": "FBI IC3",
+     "phase": "eradicate"
+    },
+    {
+     "text": "Confirm in Defender Vulnerability Management that no on-premises Exchange server still lacks the March 2021 ProxyLogon fixes, and that Exchange servers run a supported cumulative update.",
+     "from": "ours",
+     "phase": "investigate"
+    },
+    {
+     "text": "Load the advisory's IP and domain CSVs as a Sentinel watchlist or Defender indicators (alert, not block, for the historical IPs) and review hits against Entra sign-ins of administrator accounts.",
+     "from": "ours",
+     "phase": "detect"
+    }
+   ],
+   "kql": [
+    {
+     "title": "Exchange or IIS worker spawning shells - web shell activity after ProxyLogon-class exploitation (Defender XDR)",
+     "query": "// FBI/NSA/CNMF JCSA-20260826-01 QTFY - web shells on Exchange (ProxyLogon CVE-2021-26855) and other IIS servers\n// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (DeviceProcessEvents)\nDeviceProcessEvents\n| where Timestamp > ago(30d)\n| where InitiatingProcessFileName =~ \"w3wp.exe\"\n| where FileName in~ (\"cmd.exe\", \"powershell.exe\", \"pwsh.exe\", \"certutil.exe\", \"whoami.exe\", \"net.exe\", \"nltest.exe\", \"rundll32.exe\")\n| project Timestamp, DeviceName, InitiatingProcessCommandLine, FileName, ProcessCommandLine, AccountName"
+    },
+    {
+     "title": "Sign-ins from QTFY infrastructure (Microsoft Sentinel, interactive and non-interactive)",
+     "query": "// FBI/NSA/CNMF JCSA-20260826-01 QTFY - Entra sign-ins from the advisory's IP addresses\n// Microsoft Sentinel; Entra diagnostic settings categories SignInLogs and NonInteractiveUserSignInLogs\nlet QtfyIps = dynamic([\"<IP from the advisory tables>\", \"<IP>\"]);\nunion SigninLogs, AADNonInteractiveUserSignInLogs\n| where TimeGenerated > ago(90d)\n| where IPAddress in (QtfyIps)\n| project TimeGenerated, Type, UserPrincipalName, AppDisplayName, IPAddress, ResultType, ResultDescription, UserAgent"
+    },
+    {
+     "title": "Device connections to QTFY domains and IPs (Defender XDR)",
+     "query": "// FBI/NSA/CNMF JCSA-20260826-01 QTFY - network contact with QScan / QTRouter / QTBotnet infrastructure\n// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (DeviceNetworkEvents)\nlet QtfyDomains = dynamic([\"qtproxy.xyz\", \"<domain from the advisory tables>\"]);\nlet QtfyIps = dynamic([\"<IP from the advisory tables>\"]);\nDeviceNetworkEvents\n| where Timestamp > ago(30d)\n| where RemoteUrl has_any (QtfyDomains) or RemoteIP in (QtfyIps)\n| project Timestamp, DeviceName, RemoteIP, RemoteUrl, RemotePort, InitiatingProcessFileName, InitiatingProcessCommandLine"
+    }
+   ],
+   "kqlSearched": "2026-12-18",
+   "links": [
+    {
+     "text": "FBI, NSA and CNMF JCSA-20260826-01: China-Linked Hacking Group QTFY Targets Military and Critical Infrastructure with Malicious Distributed Systems (PDF)",
+     "url": "https://www.ic3.gov/CSA/2026/260826.pdf",
+     "date": "2026-08-26"
+    },
+    {
+     "text": "NSA copy of the advisory (PDF)",
+     "url": "https://media.defense.gov/2026/Aug/26/2003986916/-1/-1/0/JCSA_CHINA_QTFY_MALICIOUS_SYSTEMS.PDF",
+     "date": "2026-08-26"
+    }
+   ]
   }
  ]
 }
