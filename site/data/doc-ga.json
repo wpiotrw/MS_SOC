@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T00:04:18Z",
+ "generated": "2026-12-18T00:38:18Z",
  "source": "tools/doc_ga.py (CLAUDE.md 5eo)",
  "sources": [
   {
@@ -13,12 +13,26 @@
    "name": "Microsoft Entra documentation",
    "url": "https://github.com/MicrosoftDocs/entra-docs",
    "state": "ok",
-   "commits": 101,
+   "commits": 104,
    "events": 11,
-   "since": "2026-10-18"
+   "since": "2026-10-19"
   }
  ],
  "events": [
+  {
+   "url": "https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/how-to-preserve-group-organizational-unit-entra-to-active-directory",
+   "title": "Preserve a group's organizational unit",
+   "before": "Preserve a group's organizational unit (Preview)",
+   "date": "2026-12-17",
+   "how": [
+    "repo"
+   ],
+   "repo": "Microsoft Entra documentation",
+   "commit": "https://github.com/MicrosoftDocs/entra-docs/commit/2980023067fdce96609416514a46f4f3a00d75ca",
+   "commitMsg": "Move Cloud Sync password writeback matrix into shared include (#15304)",
+   "evidence": "Microsoft's commit of 2026-12-17 removed the preview label from the page title",
+   "announced": false
+  },
   {
    "url": "https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-sap-ac-integration",
    "title": "Microsoft Entra SAP Access Control integration",
