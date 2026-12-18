@@ -1,6 +1,6 @@
 # Strażnik GuardZilla — catch and repair (CLAUDE.md §5ik)
 
-Run by the scheduled routine "MS SOC - strażnik GuardZilla" every hour at :47 (cloud, the owner's computer may be off).
+Run by the scheduled routine "MS SOC - strażnik GuardZilla" every hour at :47 (cloud, the owner's computer may be off; model Sonnet since 18 XII 2026).
 Owner, 18 XII 2026: "a routine like the one for azure pulse, a guard of such errors and others about guardzilla, that
 lets you as an agent catch and auto-repair them … not only GitHub but anomalies and problems on the guardzilla page".
 
@@ -29,6 +29,13 @@ python3 tools/guard_runs.py --hours 3            # add --json for the excerpts
 | `SITE live page as new as the last deploy` | The deploy did not land: rerun the newest `Code refresh` once. |
 | `SITE site/ under 95 %` | Report: retention (`tools/retention.py`) is the owner's decision. |
 | `INFO …` | Never acted on; listed once a day (first run after 08:00 Warsaw) in the reply. |
+
+**Caution rule (owner, 18 XII 2026 - the routine runs on Sonnet):** you change code yourself ONLY when both hold:
+(a) the log names the cause unambiguously (a traceback line in our file, a missing key, a time limit hit, a typo in a
+workflow), and (b) the fix is in ONE file and under about 30 changed lines. Everything else - the cause is a guess,
+several files, a rewrite, logic you would have to infer, or a second fix attempt after the first one failed - is
+`ATTENTION`: write the diagnosis (what failed, where, your best hypothesis and the evidence) and leave the code alone;
+the owner fixes it in a normal session. Reruns, deploy reruns and workflow dispatches stay automatic.
 
 **Never:** force-push, delete branches or workflows, edit secrets or `CNAME`, change `CLAUDE.md`, rerun the same run twice
 in one hour, touch more than 3 files in one fix, or "fix" by disabling a check, a gate item or a schedule. If a fix needs

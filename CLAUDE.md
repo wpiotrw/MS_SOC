@@ -26665,7 +26665,10 @@ detections.ai < 36 h, wieczorny /diff. (2) `routines/straznik.md` - tabela "znal
 w tools/routines/workflows z testem i dowodem, raport dla kodu strony i decyzji wlasciciela), lista "nigdy", odpowiedz
 OK / REPAIRED / ATTENTION. (3) Routine "MS SOC - straznik GuardZilla" (create_trigger, co godzine :47, chmura). Pierwsze
 znaleziska 18 XII: ioc-watch.json z 5 XII (ioc-watch.yml "success", ale `timeout 2100 python3 tools/ioc_watch.py || true`
-zabija skrypt bez zapisu - "No change."), 2 obrazy SharePoint blokowane przez CSP (INFO), site/ 240,7 MB = 92 % limitu.
+zabija skrypt bez zapisu - "No change."), 2 obrazy SharePoint blokowane przez CSP (INFO), site/ 240,7 MB = 92 % limitu. Pierwszy
+przebieg 21:50 sam poprawil ioc_watch (0496b65) i uruchomil workflow. 22:13 Piotr przelaczyl routine na Sonnet -
+`straznik.md` dostal "Caution rule": sam zmienia kod tylko przy jednoznacznej przyczynie w logu i poprawce w JEDNYM
+pliku (~30 linii); reszta = ATTENTION z diagnoza, bez zmian w kodzie.
 
 **§5ij (17 XII 2026)** — "GRAPH PERMISSIONS · LAST 7 DAYS" NA GORZE ZAKLADKI GRAPH API. Piotr: "sekcja z uprawnieniami
 nowymi / zaktualizowanymi / usunietymi z ostatnich 7 dni"; po czterech makietach: "duze zielone napisy psuja widok",
