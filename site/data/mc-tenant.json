@@ -1,7 +1,7 @@
 {
  "read": "2026-12-19",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 690,
+ "count": 692,
  "note": null,
  "messages": [
   {
@@ -19357,6 +19357,52 @@
    "rm": []
   },
   {
+   "id": "MC1599020",
+   "title": "Updates available for Microsoft 365 Apps for Current Channel",
+   "services": [
+    "Microsoft 365 apps"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-19",
+   "end": "2027-01-02",
+   "modified": "2026-12-19",
+   "tags": [
+    "Feature update"
+   ],
+   "summary": "We've released updates to the following update channel for Microsoft 365 Apps: Current Channel [When this will happen:] We'll be gradually rolling out this update of Microsoft 365 Apps to users on that update channel starting December 18th, 2026 (PST). [How this will affect your organization:] If your Microsoft 365 Apps clients are configured to automatically update from the Office Content Deliver…",
+   "when": "We'll be gradually rolling out this update of Microsoft 365 Apps to users on that update channel starting December 18th, 2026 (PST).",
+   "prepare": "To get more details about this update view the following release notes: Current Channel.",
+   "dates": [],
+   "bodyHash": "59f3ae2973e3d23e",
+   "rm": []
+  },
+  {
+   "id": "MC1599021",
+   "title": "Updates available for Microsoft 365 Apps for Monthly Enterprise Channel",
+   "services": [
+    "Microsoft 365 apps"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-19",
+   "end": "2027-01-02",
+   "modified": "2026-12-19",
+   "tags": [
+    "Feature update"
+   ],
+   "summary": "We've released updates to the following update channel for Microsoft 365 Apps: Monthly Enterprise Channel [When this will happen:] We'll be gradually rolling out this update of Microsoft 365 Apps to users on that update channel starting December 18th, 2026 (PST). [How this will affect your organization:] If your Microsoft 365 Apps clients are configured to automatically update from the Office Cont…",
+   "when": "We'll be gradually rolling out this update of Microsoft 365 Apps to users on that update channel starting December 18th, 2026 (PST).",
+   "prepare": "To get more details about this update view the following release notes: Monthly Enterprise Channel.",
+   "dates": [],
+   "bodyHash": "a35340502a5e67e4",
+   "rm": []
+  },
+  {
    "id": "MC676299",
    "title": "(Updated) Retirement of Exchange Web Services in Exchange Online",
    "services": [
@@ -24053,6 +24099,20 @@
    "id": "MC1199746",
    "type": "removed",
    "title": "Take Action: Out-of-band update to address MSMQ service issues leading to queue operations and resource-related errors",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-19",
+   "id": "MC1599020",
+   "type": "new",
+   "title": "Updates available for Microsoft 365 Apps for Current Channel",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-19",
+   "id": "MC1599021",
+   "type": "new",
+   "title": "Updates available for Microsoft 365 Apps for Monthly Enterprise Channel",
    "fields": {}
   }
  ]
