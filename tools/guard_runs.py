@@ -138,7 +138,7 @@ def main(a):
         except Exception as ex:
             site("evening /diff page dated today", False, str(ex)[:120])
     # --- data freshness: a workflow that "succeeds" but writes nothing (e.g. `timeout ... || true`) shows up here ---
-    FRESH = [("graph-sp.json", "read", 8), ("graph-sp-history.json", "lastRead", 8), ("graph-sp-dev.json", "read", 30),
+    FRESH = [("fresh/tenant.json", "at", 8), ("graph-sp-dev.json", "read", 30),
              ("roadmap.json", "read", 14), ("indev.json", "read", 14), ("msrc.json", "read", 14), ("msrc-cves.json", "generated", 30),
              ("threats.json", "generated", 30), ("kql-found.json", "generated", 30), ("campaigns.json", "generated", 30),
              ("baselines.json", "generated", 30), ("graph-radar.json", "generated", 30), ("changes-7d.json", "generated", 30),
