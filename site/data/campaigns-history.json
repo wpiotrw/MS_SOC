@@ -5152,14 +5152,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-17",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-18",
 "text":"August 1, 2026."
 },
@@ -5209,6 +5201,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-18",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-19",
 "text":"August 1, 2026."
 },
 {
@@ -5955,7 +5955,7 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-18",
+"seen":"2026-12-19",
 "text":"early February 2026."
 },
 {
@@ -5963,7 +5963,7 @@
 "key":"#0",
 "was":"Jul 2027",
 "now":"Feb 2027",
-"seen":"2026-12-18",
+"seen":"2026-12-19",
 "text":"February 2027."
 },
 {
@@ -8299,6 +8299,41 @@
 "posts":[
 "MC1597155"
 ]
+},
+"c-item-entra-gsa-cloud-firewall-clients-ga-2026-12-18":{
+"firstSeen":"2026-12-19",
+"lastSeen":"2026-12-19",
+"name":"Global Secure Access cloud firewall is generally available for Windows, iOS and Android clients (macOS still…",
+"status":"No date",
+"members":[
+"item:entra-gsa-cloud-firewall-clients-ga-2026-12-18"
+],
+"log":[],
+"milestones":{},
+"moves":[],
+"materials":{
+"https://learn.microsoft.com/en-us/entra/global-secure-access/reference-microsoft-defender-cloud-apps-coexistence":{
+"title":"Cloud Firewall: GA for Windows and mobile clients; macOS remains in preview (#15356)",
+"link":"https://learn.microsoft.com/en-us/entra/global-secure-access/reference-microsoft-defender-cloud-apps-coexistence",
+"source":"Main list source",
+"id":"entra-gsa-cloud-firewall-clients-ga-2026-12-18",
+"date":"2026-12-18",
+"group":"microsoft",
+"found":"2026-12-19"
+},
+"https://learn.microsoft.com/en-us/entra/fundamentals/whats-new":{
+"title":"Public Preview - Cloud firewall for the Global Secure Access client",
+"link":"https://learn.microsoft.com/en-us/entra/fundamentals/whats-new",
+"source":"Microsoft Learn · What's new · Entra",
+"date":"2026-12-02",
+"group":"microsoft",
+"found":"2026-12-19"
+}
+},
+"final":null,
+"type":"Rollout",
+"tech":"Entra",
+"posts":[]
 },
 "c-sms-voice-retirement":{
 "firstSeen":"2026-10-09",
@@ -10885,7 +10920,7 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-18",
+"seen":"2026-12-19",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -10893,7 +10928,7 @@
 "key":"rollout begins in early and is expected to complete by late#1",
 "was":"late Jun 2026",
 "now":"late Mar 2026",
-"seen":"2026-12-18",
+"seen":"2026-12-19",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -24588,6 +24623,26 @@
 "title":"I Built a Solana Narrative Tracker From My Phone — Here's What the Data Taught Me",
 "source":"NeonTiger12",
 "link":"https://dev.to/hamaddin1/i-built-a-solana-narrative-tracker-from-my-phone-heres-what-the-data-taught-me-3fdg"
+},
+{
+"day":"2026-12-19",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"community",
+"title":"Emergency Maintenance Plan for CVE-2026-146859",
+"source":"NeonTiger12",
+"link":"https://dev.to/katherinewestbrook/emergency-maintenance-plan-for-cve-2026-146859-3480"
+},
+{
+"day":"2026-12-19",
+"cid":"c-item-entra-gsa-cloud-firewall-clients-ga-2026-12-18",
+"type":"new",
+"name":"Global Secure Access cloud firewall is generally available for Windows, iOS and Android clients (macOS still…",
+"ctype":"Rollout",
+"tech":"Entra",
+"next":null,
+"text":"Global Secure Access cloud firewall is generally available for Windows, iOS and Android clients (macOS still preview); Custom Acquire now brings UDP and QUIC into Internet Access"
 }
 ],
 "archive":{
@@ -33700,6 +33755,14 @@
 "source":"MSRC Security Update Guide",
 "date":"2026-12-18",
 "group":"microsoft",
+"found":"2026-12-19"
+},
+"https://dev.to/katherinewestbrook/emergency-maintenance-plan-for-cve-2026-146859-3480":{
+"title":"Emergency Maintenance Plan for CVE-2026-146859",
+"link":"https://dev.to/katherinewestbrook/emergency-maintenance-plan-for-cve-2026-146859-3480",
+"source":"NeonTiger12",
+"date":"2026-12-19",
+"group":"community",
 "found":"2026-12-19"
 }
 },
