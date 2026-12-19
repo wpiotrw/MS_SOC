@@ -1,0 +1,41 @@
+// title: Detection 4: Cloud Lateral Movement Following Identity Compromise - Privileged Resource Access After Risky Sign-In
+// date: 2026-12-19
+// product: Entra
+// tables: AzureActivity, SigninLogs
+// purpose: From the article: Detection Engineering Brief - Saturday, December 19, 2026
+// source: https://devsecopsdadattack.com/2026-12-19-detection-engineering-brief-saturday-december-19-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let RiskySignIns = SigninLogs
+| where TimeGenerated >= ago(1d)
+| where RiskLevelDuringSignIn in ("medium", "high")
+| project
+    SignInTime = TimeGenerated,
+    UserPrincipalName = tolower(UserPrincipalName),
+    IPAddress,
+    RiskLevelDuringSignIn;
+let RoleChanges = AzureActivity
+| where TimeGenerated >= ago(1d)
+| where OperationName has_any ("roleAssignments/write", "roleAssignments/delete", "roleDefinitions/write")
+| where ActivityStatus == "Succeeded"
+| project
+    ActionTime = TimeGenerated,
+    Caller = tolower(Caller),
+    OperationName,
+    ResourceGroup,
+    ResourceId,
+    CallerIpAddress;
+RiskySignIns
+| join kind=inner RoleChanges on $left.UserPrincipalName == $right.Caller
+| where ActionTime between (SignInTime .. (SignInTime + 1h))
+| project
+    SignInTime,
+    ActionTime,
+    UserPrincipalName,
+    IPAddress,
+    RiskLevelDuringSignIn,
+    OperationName,
+    ResourceGroup,
+    ResourceId,
+    CallerIpAddress

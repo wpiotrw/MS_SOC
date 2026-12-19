@@ -1,5 +1,80 @@
 [
  {
+  "file": "articles/2026-12-19-detection-5-suspicious-linux-process-with-outbound-network.kql",
+  "title": "Detection 5: Suspicious Linux Process with Outbound Network Connection - Rekoobe Tiny SHell Backdoor Pattern",
+  "date": "2026-12-19",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Saturday, December 19, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-19-detection-engineering-brief-saturday-december-19-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-19-detection-engineering-brief-saturday-december-19-2026/"
+ },
+ {
+  "file": "articles/2026-12-19-detection-4-cloud-lateral-movement-following-identity-compro.kql",
+  "title": "Detection 4: Cloud Lateral Movement Following Identity Compromise - Privileged Resource Access After Risky Sign-In",
+  "date": "2026-12-19",
+  "product": "Entra",
+  "tables": [
+   "AzureActivity",
+   "SigninLogs"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Saturday, December 19, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-19-detection-engineering-brief-saturday-december-19-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-19-detection-engineering-brief-saturday-december-19-2026/"
+ },
+ {
+  "file": "articles/2026-12-19-detection-3-selinux-context-modification-by-non-administrati.kql",
+  "title": "Detection 3: SELinux Context Modification by Non-Administrative Process - Rekoobe Evasion Pattern",
+  "date": "2026-12-19",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents",
+   "Syslog"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Saturday, December 19, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-19-detection-engineering-brief-saturday-december-19-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-19-detection-engineering-brief-saturday-december-19-2026/"
+ },
+ {
+  "file": "articles/2026-12-19-detection-2-web-shell-drop-by-php-or.kql",
+  "title": "Detection 2: Web Shell Drop by PHP or IIS Worker Process - PHP2Shell Pattern",
+  "date": "2026-12-19",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Saturday, December 19, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-19-detection-engineering-brief-saturday-december-19-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-19-detection-engineering-brief-saturday-december-19-2026/",
+  "incident": "php2shell-php-rce-2026-10"
+ },
+ {
+  "file": "articles/2026-12-19-detection-1-iis-worker-process-spawning-shell-nemesiis.kql",
+  "title": "Detection 1: IIS Worker Process Spawning Shell - NemesIIS RCE Pattern",
+  "date": "2026-12-19",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Saturday, December 19, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-19-detection-engineering-brief-saturday-december-19-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-19-detection-engineering-brief-saturday-december-19-2026/",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
   "file": "articles/2026-12-19-6-the-archive-that-was-built-and-then.kql",
   "title": "6. The archive that was built and then sent",
   "date": "2026-12-19",

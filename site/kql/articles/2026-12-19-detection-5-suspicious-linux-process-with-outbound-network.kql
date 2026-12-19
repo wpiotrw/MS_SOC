@@ -1,0 +1,53 @@
+// title: Detection 5: Suspicious Linux Process with Outbound Network Connection - Rekoobe Tiny SHell Backdoor Pattern
+// date: 2026-12-19
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents, DeviceProcessEvents
+// purpose: From the article: Detection Engineering Brief - Saturday, December 19, 2026
+// source: https://devsecopsdadattack.com/2026-12-19-detection-engineering-brief-saturday-december-19-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let SuspiciousProcs = DeviceProcessEvents
+| where Timestamp >= ago(7d)
+| where OSPlatform == "Linux"
+| where InitiatingProcessFileName in~ ("cron", "crond", "init", "systemd", "sshd", "bash", "sh")
+| where FileName !in~ ("bash", "sh", "python3", "python", "perl", "grep", "awk", "sed", "ls", "cat", "ps", "top", "systemctl", "journalctl", "logger")
+| project
+    ProcTime = Timestamp,
+    DeviceName,
+    DeviceId,
+    AccountName,
+    FileName,
+    ProcessCommandLine,
+    InitiatingProcessFileName,
+    ProcessId;
+let OutboundConns = DeviceNetworkEvents
+| where Timestamp >= ago(7d)
+| where RemotePort !in (80, 443, 22, 53)
+| where ActionType == "ConnectionSuccess"
+| project
+    NetTime = Timestamp,
+    DeviceName,
+    DeviceId,
+    InitiatingProcessId,
+    InitiatingProcessFileName,
+    RemoteIP,
+    RemotePort,
+    RemoteIPType;
+SuspiciousProcs
+| join kind=inner OutboundConns
+    on $left.DeviceId == $right.DeviceId,
+       $left.ProcessId == $right.InitiatingProcessId
+| where NetTime between (ProcTime .. (ProcTime + 5m))
+| project
+    ProcTime,
+    NetTime,
+    DeviceName,
+    DeviceId,
+    AccountName,
+    FileName,
+    ProcessCommandLine,
+    InitiatingProcessFileName,
+    RemoteIP,
+    RemotePort,
+    RemoteIPType
