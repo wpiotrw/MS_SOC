@@ -1,7 +1,7 @@
 {
  "read": "2026-12-19",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 693,
+ "count": 694,
  "note": null,
  "messages": [
   {
@@ -19426,6 +19426,27 @@
    "rm": []
   },
   {
+   "id": "MC1599509",
+   "title": "Dynamics 365: Critical security updates and service disruption",
+   "services": [
+    "Dynamics 365 Apps"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-19",
+   "end": "2027-01-19",
+   "modified": "2026-12-19",
+   "tags": [],
+   "summary": "We recently rolled out critical security updates across Dynamics 365 to help protect the service and customer environments. We apologize for the disruption these updates caused and recognize the impact that updates without advance notice can have on business operations. What happened? We applied critical security fixes to the Dynamics 365 platform. The updates were fully managed on our side, and n…",
+   "when": null,
+   "prepare": null,
+   "dates": [],
+   "bodyHash": "eb8d817e20d4ca9b",
+   "rm": []
+  },
+  {
    "id": "MC676299",
    "title": "(Updated) Retirement of Exchange Web Services in Exchange Online",
    "services": [
@@ -24143,6 +24164,13 @@
    "id": "MC1599358",
    "type": "new",
    "title": "Updates available for Microsoft 365 Apps for Semi-Annual Enterprise Channel",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-19",
+   "id": "MC1599509",
+   "type": "new",
+   "title": "Dynamics 365: Critical security updates and service disruption",
    "fields": {}
   }
  ]
