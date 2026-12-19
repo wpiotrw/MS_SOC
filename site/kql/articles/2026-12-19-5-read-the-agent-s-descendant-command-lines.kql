@@ -1,0 +1,85 @@
+// title: 5. Read the agent’s descendant command lines
+// date: 2026-12-19
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: From the article: When the Payload Is a Prompt Whose Orders Is Your AI Agent Following?
+// source: https://detect.fyi/when-the-payload-is-a-prompt-whose-orders-is-your-ai-agent-following-53b3040fe7ca?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: Rohitashokgowd · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let AgentExecutables = dynamic(["opencode.exe", "claude.exe", "codex.exe", "copilot.exe","gemini.exe", "qwen.exe", "aider.exe", "goose.exe"]);
+let Runtimes = dynamic(["node.exe", "bun.exe", "deno.exe", "python.exe", "pythonw.exe"]);
+let AgentPackage = @"(?i)(?:node_modules[\\/]+|\s-m\s+)(opencode-ai|aider|@anthropic-ai[\\/]+claude-code|@openai[\\/]+codex|@google[\\/]+gemini-cli|@qwen-code[\\/]+qwen-code|@github[\\/]+copilot)(?:[\\/\s\x22\x27]|$)";
+let AgentSearch = @"(?i)^\s*\x22?(?:[^\s\x22]*[\\/])?(?:rg|ugrep)(?:\.exe)?\x22?\s";
+let Browsers = dynamic(["chrome.exe", "msedge.exe", "brave.exe", "vivaldi.exe", "opera.exe", "firefox.exe"]);
+let BrowserTerms = @"(?i)(Login Data|Local State|[\\/]Network[\\/]Cookies|logins\.json|key4\.db|cookies\.sqlite|[\\/]User Data[\\/]|[\\/]Firefox[\\/]Profiles[\\/])";
+let WalletTerms = @"(?i)(wallet\.dat|[\\/]Exodus[\\/]|[\\/]Electrum[\\/]|[\\/]Ethereum[\\/]keystore)";
+let CredentialTerms = @"(?i)([\\/~]\.ssh[\\/]|\.ssh\b|id_rsa|id_ed25519|[\\/]\.aws[\\/]credentials|[\\/]\.kube[\\/]config|\.git-credentials|\.kdbx|\bcmdkey\b|\bvaultcmd\b)";
+let ArchiveTerms = @"(?i)(Compress-Archive|ZipFile\]::CreateFromDirectory|\b7za?(\.exe)?\x22?\s+a\s|\brar(\.exe)?\x22?\s+a\s|\btar(\.exe)?\x22?\s+-?[a-z]*c[a-z]*f|\bmakecab\b)";
+let TransferTerms = @"(?i)(--upload-file|(^|[\s\x22\\/])curl(\.exe)?\x22?\s.*\s-T\s|(--data-binary|--data|-d|-F|--form)\s+[\x22\x27]?[a-z0-9_-]*=?@|-InFile\b|\.Upload(File|Data|String)(Async)?\(|Start-BitsTransfer.*-Upload|\b(scp|pscp|rclone)(\.exe)?\x22?\s)";
+let KnownDestinations = dynamic(["localhost", "127.0.0.1", "api.anthropic.com", "api.openai.com", "api.githubcopilot.com"]);
+let Lookback = ago(1d);
+let AgentLookback = ago(30d);
+let Procs =
+    DeviceProcessEvents
+    | where Timestamp >= AgentLookback
+    | where ActionType == "ProcessCreated"
+    | where ProcessUniqueId !in ("", "0") and InitiatingProcessUniqueId !in ("", "0")
+    | project Timestamp, DeviceId, DeviceName, AccountName, FileName, ProcessCommandLine,
+              ProcessUniqueId, ParentId = InitiatingProcessUniqueId;
+let Agents = materialize(
+    Procs
+    | where FileName in~ (AgentExecutables)
+        or (FileName in~ (Runtimes) and ProcessCommandLine matches regex AgentPackage)
+    | where not(ProcessCommandLine matches regex AgentSearch)
+    | summarize arg_min(Timestamp, FileName, ProcessCommandLine) by DeviceId, AgentId = ProcessUniqueId
+);
+let Recent = Procs | where Timestamp >= Lookback;
+let AgentIds = Agents | distinct AgentId;
+let G1 = materialize(Recent | where ParentId in (AgentIds)
+    | join kind=inner (Agents | project DeviceId, ParentId = AgentId, AgentId) on DeviceId, ParentId
+    | summarize arg_min(Timestamp, *) by DeviceId, ProcessUniqueId | extend Depth = 1);
+let G1Ids = G1 | distinct ProcessUniqueId;
+let G2 = materialize(Recent | where ParentId in (G1Ids)
+    | join kind=inner (G1 | project DeviceId, ParentId = ProcessUniqueId, AgentId) on DeviceId, ParentId
+    | summarize arg_min(Timestamp, *) by DeviceId, ProcessUniqueId | extend Depth = 2);
+let G2Ids = G2 | distinct ProcessUniqueId;
+let G3 = materialize(Recent | where ParentId in (G2Ids)
+    | join kind=inner (G2 | project DeviceId, ParentId = ProcessUniqueId, AgentId) on DeviceId, ParentId
+    | summarize arg_min(Timestamp, *) by DeviceId, ProcessUniqueId | extend Depth = 3);
+let G3Ids = G3 | distinct ProcessUniqueId;
+let G4 = materialize(Recent | where ParentId in (G3Ids)
+    | join kind=inner (G3 | project DeviceId, ParentId = ProcessUniqueId, AgentId) on DeviceId, ParentId
+    | summarize arg_min(Timestamp, *) by DeviceId, ProcessUniqueId | extend Depth = 4);
+let G4Ids = G4 | distinct ProcessUniqueId;
+let G5 = Recent | where ParentId in (G4Ids)
+    | join kind=inner (G4 | project DeviceId, ParentId = ProcessUniqueId, AgentId) on DeviceId, ParentId
+    | summarize arg_min(Timestamp, *) by DeviceId, ProcessUniqueId | extend Depth = 5;
+union G1, G2, G3, G4, G5
+| where not(ProcessCommandLine matches regex AgentSearch)
+| where not(ProcessCommandLine has "--type=")   // chromium helper processes
+| where not(FileName in~ (Browsers)) or (ProcessCommandLine has "--remote-debugging-port" and ProcessCommandLine matches regex @"(?i)[\\/]User Data\b")
+| where not(ProcessCommandLine has "ssh-keygen" and ProcessCommandLine has_all ("-Y", "sign"))   // git commit signing
+| extend Found = set_difference(pack_array(
+        iff(ProcessCommandLine matches regex BrowserTerms or FileName in~ (Browsers), "Browser data", ""),
+        iff(ProcessCommandLine matches regex WalletTerms, "Crypto wallet", ""),
+        iff(ProcessCommandLine matches regex CredentialTerms, "Credentials", ""),
+        iff(ProcessCommandLine matches regex ArchiveTerms, "Archive created", ""),
+        iff(ProcessCommandLine matches regex TransferTerms
+            and not(ProcessCommandLine has_any (KnownDestinations)), "File sent", "")),
+    dynamic([""]))
+| where array_length(Found) > 0
+| summarize arg_min(Depth, *) by DeviceId, ProcessUniqueId
+| extend Evidence = strcat(tolower(FileName), ": ", coalesce(
+        extract(CredentialTerms, 1, ProcessCommandLine), extract(BrowserTerms, 1, ProcessCommandLine),
+        extract(WalletTerms, 1, ProcessCommandLine), extract(ArchiveTerms, 1, ProcessCommandLine),
+        extract(TransferTerms, 1, ProcessCommandLine), "--remote-debugging-port"))
+| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp),
+            Found = make_set(Found), Evidence = make_set(Evidence, 10),
+            Processes = dcount(ProcessUniqueId), MaxDepth = max(Depth),
+            Commands = make_set(substring(ProcessCommandLine, 0, 400), 5),
+            DeviceName = take_any(DeviceName), AccountName = take_any(AccountName)
+    by DeviceId, AgentId
+| extend CollectAndSend = array_length(set_intersect(Found, dynamic(["Credentials", "Browser data", "Crypto wallet"]))) > 0 and array_length(set_intersect(Found, dynamic(["Archive created", "File sent"]))) > 0
+| join kind=inner Agents on DeviceId, AgentId
+| project FirstSeen, LastSeen, DeviceName, AccountName, Agent = FileName, CollectAndSend,Found, Evidence, Processes, MaxDepth, Commands, AgentStarted = Timestamp, AgentCommandLine = ProcessCommandLine, DeviceId, AgentId

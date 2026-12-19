@@ -1,0 +1,62 @@
+// title: 1. The agent that showed up and went straight to work
+// date: 2026-12-19
+// product: Defender for Endpoint
+// tables: AgentActivity, DeviceFileEvents, DeviceInfo, DeviceProcessEvents
+// purpose: From the article: When the Payload Is a Prompt Whose Orders Is Your AI Agent Following?
+// source: https://detect.fyi/when-the-payload-is-a-prompt-whose-orders-is-your-ai-agent-following-53b3040fe7ca?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: Rohitashokgowd · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let AgentExecutables = dynamic(["opencode.exe", "claude.exe", "codex.exe", "copilot.exe", "gemini.exe", "qwen.exe", "aider.exe", "goose.exe","cline.exe", "droid.exe", "kimi.exe", "kimi-cli.exe", "auggie.exe"]);
+let AgentRuntimes = dynamic(["node.exe", "bun.exe", "deno.exe", "python.exe", "pythonw.exe"]);
+let AgentPackagePattern = @"(?i)(?:node_modules[\\/]+|\s-m\s+)(opencode-ai|aider(?:\.main)?|@anthropic-ai[\\/]+claude-code|@openai[\\/]+codex|@google[\\/]+gemini-cli|@qwen-code[\\/]+qwen-code|@github[\\/]+copilot|cline|@cline[\\/]+cli|@augmentcode[\\/]+auggie|kimi_cli)(?:[\\/\s\x22\x27]|$)";
+let AutomationFlagPattern = @"(?:^|[\s\x22\x27])(--auto|--yolo|--dangerously-skip-permissions|--allow-all-tools)(?:[\s\x22\x27=]|$)";
+let BaselineStart = ago(30d);
+let ReviewStart = ago(1d);
+let RapidWindow = 30m;
+let MinimumBaselineDays = 7;
+let AgentActivity = materialize(
+    DeviceProcessEvents
+    | where Timestamp >= BaselineStart
+    | where ActionType == "ProcessCreated"
+    | where FileName in~ (AgentExecutables) or (FileName in~ (AgentRuntimes) and ProcessCommandLine matches regex AgentPackagePattern)
+    | project Timestamp, ReportId, DeviceId, DeviceName, FileName, FolderPath, SHA1,AgentVersionMetadata = ProcessVersionInfoProductVersion,ProcessCommandLine, ProcessUniqueId, AccountName, InitiatingProcessFileName, InitiatingProcessCommandLine
+);
+let FirstAgentOnDevice =
+    AgentActivity
+    | summarize FirstAgentObserved = min(Timestamp) by DeviceId
+    | where FirstAgentObserved >= ReviewStart;
+let NewAgentRuns = materialize(
+    AgentActivity
+    | where Timestamp >= ReviewStart
+    | where FileName in~ (AgentExecutables)
+    | where isnotempty(SHA1) and isnotempty(FolderPath)
+    | extend ModeFlagToken = extract(AutomationFlagPattern, 1, ProcessCommandLine),BinarySHA1 = tolower(SHA1)
+    | where isnotempty(ModeFlagToken)
+    | join kind=inner FirstAgentOnDevice on DeviceId
+    | where Timestamp <= FirstAgentObserved + RapidWindow
+);
+let CandidateDevices = NewAgentRuns | project DeviceId;
+let DeviceHistory =
+    DeviceInfo
+    | where Timestamp >= BaselineStart and Timestamp < ReviewStart
+    | where DeviceId in (CandidateDevices)
+    | summarize BaselineDays = make_set(startofday(Timestamp), 31) by DeviceId
+    | project DeviceId, ObservedBaselineDays = array_length(BaselineDays);
+let AgentFileWrites =
+    DeviceFileEvents
+    | where Timestamp >= ReviewStart - RapidWindow
+    | where DeviceId in (CandidateDevices)
+    | where ActionType in ("FileCreated", "FileRenamed")
+    | where FileName in~ (AgentExecutables)
+    | where isnotempty(SHA1) and isnotempty(FolderPath)
+    | project DeviceId, BinarySHA1 = tolower(SHA1), WriteTimestamp = Timestamp, WriteReportId = ReportId, WrittenFileName = FileName, WrittenPath = FolderPath, FileOriginUrl, Writer = InitiatingProcessFileName, WriterCommandLine = InitiatingProcessCommandLine, WriterProcessUniqueId = InitiatingProcessUniqueId;
+NewAgentRuns
+| join kind=inner DeviceHistory on DeviceId
+| where ObservedBaselineDays >= MinimumBaselineDays
+| join kind=inner AgentFileWrites on DeviceId, BinarySHA1
+| where Timestamp >= WriteTimestamp and Timestamp <= WriteTimestamp + RapidWindow
+| where FileName =~ WrittenFileName
+| where tolower(FolderPath) == tolower(WrittenPath)
+| extend SecondsFromWrite = datetime_diff("second", Timestamp, WriteTimestamp)
+| project Timestamp, ReportId, DeviceId, DeviceName, FileName, FolderPath, SHA1, AgentVersionMetadata, AccountName, ProcessUniqueId, ProcessCommandLine, ModeFlagToken, FirstAgentObserved, ObservedBaselineDays, WriteTimestamp, WriteReportId, WrittenPath, SecondsFromWrite,FileOriginUrl, Writer, WriterCommandLine, WriterProcessUniqueId,InitiatingProcessFileName, InitiatingProcessCommandLine

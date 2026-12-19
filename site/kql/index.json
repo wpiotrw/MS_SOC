@@ -1,5 +1,101 @@
 [
  {
+  "file": "articles/2026-12-19-6-the-archive-that-was-built-and-then.kql",
+  "title": "6. The archive that was built and then sent",
+  "date": "2026-12-19",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents",
+   "DeviceNetworkEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: When the Payload Is a Prompt Whose Orders Is Your AI Agent Following?",
+  "source": "https://detect.fyi/when-the-payload-is-a-prompt-whose-orders-is-your-ai-agent-following-53b3040fe7ca?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Rohitashokgowd · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/when-the-payload-is-a-prompt-whose-orders-is-your-ai-agent-following-53b3040fe7ca?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-when-the-payload-is-a-prompt-whose-order-2026-12-19"
+ },
+ {
+  "file": "articles/2026-12-19-5-read-the-agent-s-descendant-command-lines.kql",
+  "title": "5. Read the agent’s descendant command lines",
+  "date": "2026-12-19",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: When the Payload Is a Prompt Whose Orders Is Your AI Agent Following?",
+  "source": "https://detect.fyi/when-the-payload-is-a-prompt-whose-orders-is-your-ai-agent-following-53b3040fe7ca?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Rohitashokgowd · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/when-the-payload-is-a-prompt-whose-orders-is-your-ai-agent-following-53b3040fe7ca?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-when-the-payload-is-a-prompt-whose-order-2026-12-19"
+ },
+ {
+  "file": "articles/2026-12-19-4-the-same-agent-binary-runs-from-different.kql",
+  "title": "4. The same agent binary runs from different places",
+  "date": "2026-12-19",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: When the Payload Is a Prompt Whose Orders Is Your AI Agent Following?",
+  "source": "https://detect.fyi/when-the-payload-is-a-prompt-whose-orders-is-your-ai-agent-following-53b3040fe7ca?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Rohitashokgowd · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/when-the-payload-is-a-prompt-whose-orders-is-your-ai-agent-following-53b3040fe7ca?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-when-the-payload-is-a-prompt-whose-order-2026-12-19"
+ },
+ {
+  "file": "articles/2026-12-19-3-the-downloaded-file-that-became-the-agent.kql",
+  "title": "3. The downloaded file that became the agent’s task",
+  "date": "2026-12-19",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: When the Payload Is a Prompt Whose Orders Is Your AI Agent Following?",
+  "source": "https://detect.fyi/when-the-payload-is-a-prompt-whose-orders-is-your-ai-agent-following-53b3040fe7ca?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Rohitashokgowd · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/when-the-payload-is-a-prompt-whose-orders-is-your-ai-agent-following-53b3040fe7ca?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-when-the-payload-is-a-prompt-whose-order-2026-12-19"
+ },
+ {
+  "file": "articles/2026-12-19-2-an-existing-agent-gets-a-different-launcher.kql",
+  "title": "2. An existing agent gets a different launcher or mode",
+  "date": "2026-12-19",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: When the Payload Is a Prompt Whose Orders Is Your AI Agent Following?",
+  "source": "https://detect.fyi/when-the-payload-is-a-prompt-whose-orders-is-your-ai-agent-following-53b3040fe7ca?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Rohitashokgowd · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/when-the-payload-is-a-prompt-whose-orders-is-your-ai-agent-following-53b3040fe7ca?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-when-the-payload-is-a-prompt-whose-order-2026-12-19"
+ },
+ {
+  "file": "articles/2026-12-19-1-the-agent-that-showed-up-and-went.kql",
+  "title": "1. The agent that showed up and went straight to work",
+  "date": "2026-12-19",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "AgentActivity",
+   "DeviceFileEvents",
+   "DeviceInfo",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: When the Payload Is a Prompt Whose Orders Is Your AI Agent Following?",
+  "source": "https://detect.fyi/when-the-payload-is-a-prompt-whose-orders-is-your-ai-agent-following-53b3040fe7ca?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "Rohitashokgowd · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/when-the-payload-is-a-prompt-whose-orders-is-your-ai-agent-following-53b3040fe7ca?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-when-the-payload-is-a-prompt-whose-order-2026-12-19"
+ },
+ {
   "file": "2026-12-19-who-used-copilot-in-teams-group-chats-or.kql",
   "title": "Who used Copilot in Teams group chats or Channel agent in the last 30 days, before both previews are switched off on 4 January 2027",
   "date": "2026-12-19",

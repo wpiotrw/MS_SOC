@@ -1,0 +1,44 @@
+// title: 2. An existing agent gets a different launcher or mode
+// date: 2026-12-19
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: From the article: When the Payload Is a Prompt Whose Orders Is Your AI Agent Following?
+// source: https://detect.fyi/when-the-payload-is-a-prompt-whose-orders-is-your-ai-agent-following-53b3040fe7ca?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: Rohitashokgowd · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let AgentExecutables = dynamic(["opencode.exe", "claude.exe", "codex.exe", "copilot.exe","gemini.exe", "qwen.exe", "aider.exe", "goose.exe", "cline.exe", "droid.exe", "kimi.exe", "kimi-cli.exe", "auggie.exe"]);
+let AgentRuntimes = dynamic(["node.exe", "bun.exe", "deno.exe", "python.exe", "pythonw.exe"]);
+let AgentPackageKeywords = dynamic(["opencode-ai", "aider", "claude-code", "codex", "gemini-cli", "qwen-code", "copilot", "cline", "auggie", "kimi"]);
+let AgentPackagePattern = @"(?i)(?:node_modules[\\/]+|\s-m\s+)(opencode-ai|aider(?:\.main)?|@anthropic-ai[\\/]+claude-code|@openai[\\/]+codex|@google[\\/]+gemini-cli|@qwen-code[\\/]+qwen-code|@github[\\/]+copilot|cline|@cline[\\/]+cli|@augmentcode[\\/]+auggie|kimi_cli)(?:[\\/\s\x22\x27]|$)";
+let AutomationFlagPattern = @"(?:^|[\s\x22\x27])(--auto|--yolo|--dangerously-skip-permissions|--allow-all-tools)(?:[\s\x22\x27=]|$)";
+let ScriptLaunchers = dynamic(["powershell.exe", "pwsh.exe", "cmd.exe", "wscript.exe", "cscript.exe", "mshta.exe"]);
+let BaselineStart = ago(30d);
+let ReviewStart = ago(1d);
+let AgentLaunches = materialize(
+    DeviceProcessEvents
+    | where Timestamp >= BaselineStart
+    | where ActionType == "ProcessCreated"
+    | where FileName in~ (AgentExecutables)
+        or (FileName in~ (AgentRuntimes)
+            and ProcessCommandLine has_any (AgentPackageKeywords)
+            and ProcessCommandLine matches regex AgentPackagePattern)
+    | where isnotempty(FolderPath)
+    | extend Agent = iff(FileName in~ (AgentExecutables), tolower(FileName), replace_regex(tolower(extract(AgentPackagePattern, 1, ProcessCommandLine)), @"[\\/]+", "/")),
+             // Same install location across auto-updatesignore version numbers and build-hash folders.
+             InstallLocation = replace_regex(replace_regex(tolower(FolderPath), @"\d+(?:\.\d+)+", "<ver>"),  @"([\\/])[0-9a-f]{12,}([\\/])", @"\1<id>\2"),
+             Launcher = tolower(InitiatingProcessFileName),
+             AutomationFlag = extract(AutomationFlagPattern, 1, ProcessCommandLine)
+    | project Timestamp, ReportId, DeviceId, DeviceName, AccountName, Agent, InstallLocation, FileName, FolderPath, ProcessUniqueId, ProcessCommandLine, AutomationFlag, Launcher, InitiatingProcessUniqueId, InitiatingProcessCommandLine
+);
+let UsualBehavior =
+    AgentLaunches
+    | where Timestamp < ReviewStart
+    | summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp),UsualLaunchers = make_set(Launcher),UsualFlags = make_set(AutomationFlag) by DeviceId, Agent, InstallLocation;
+AgentLaunches
+| where Timestamp >= ReviewStart
+| join kind=inner UsualBehavior on DeviceId, Agent, InstallLocation
+| extend NewScriptLauncher = Launcher in (ScriptLaunchers) and not(set_has_element(UsualLaunchers, Launcher)), NewAutomationFlag = isnotempty(AutomationFlag) and not(set_has_element(UsualFlags, AutomationFlag))
+| where NewScriptLauncher or NewAutomationFlag
+| extend WhyFlagged = case( NewScriptLauncher and NewAutomationFlag, "New script launcher + new automation flag", NewScriptLauncher, "New script launcher", "New automation flag")
+| project Timestamp, ReportId, DeviceId, DeviceName, AccountName, WhyFlagged,Agent, FileName, FolderPath, ProcessUniqueId, ProcessCommandLine, AutomationFlag, Launcher, InitiatingProcessUniqueId, InitiatingProcessCommandLine, UsualLaunchers, UsualFlags, FirstSeen, LastSeen

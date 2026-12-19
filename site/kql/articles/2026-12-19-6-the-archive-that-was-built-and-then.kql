@@ -1,0 +1,77 @@
+// title: 6. The archive that was built and then sent
+// date: 2026-12-19
+// product: Defender for Endpoint
+// tables: DeviceFileEvents, DeviceNetworkEvents, DeviceProcessEvents
+// purpose: From the article: When the Payload Is a Prompt Whose Orders Is Your AI Agent Following?
+// source: https://detect.fyi/when-the-payload-is-a-prompt-whose-orders-is-your-ai-agent-following-53b3040fe7ca?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: Rohitashokgowd · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let AgentExecutables = dynamic(["opencode.exe", "claude.exe", "codex.exe", "copilot.exe", "gemini.exe", "qwen.exe", "aider.exe", "goose.exe"]);
+let AgentRuntimes = dynamic(["node.exe", "bun.exe", "deno.exe", "python.exe", "pythonw.exe"]);
+let AgentPackage = @"(?i)(?:node_modules[\\/]+|\s-m\s+)(opencode-ai|aider|@anthropic-ai[\\/]+claude-code|@openai[\\/]+codex|@google[\\/]+gemini-cli|@qwen-code[\\/]+qwen-code|@github[\\/]+copilot)(?:[\\/\s\x22\x27]|$)";
+let ArchiveExtensions = dynamic(["zip", "7z", "rar", "tar", "tgz", "gz", "cab"]);
+let DownloadTools = dynamic(["curl.exe", "wget.exe", "certutil.exe", "bitsadmin.exe"]);
+let AgentVendorApis = dynamic(["api.anthropic.com", "api.openai.com", "api.githubcopilot.com"]);
+let ActivityStart = ago(1d);
+let AgentStartLookback = ago(30d);
+let SendWindow = 10m;
+let ArchivesWritten = materialize(
+    DeviceFileEvents
+    | where Timestamp >= ActivityStart
+    | where ActionType in ("FileCreated", "FileRenamed")
+    | where FileName matches regex @"(?i)\.(zip|7z|rar|tar|tgz|gz|cab)$"
+    | where InitiatingProcessFileName !in~ (DownloadTools) and isempty(FileOriginUrl)
+    | where InitiatingProcessUniqueId !in ("", "0")
+    | project DeviceId, ArchiveTime = Timestamp, ArchiveName = FileName, ArchivePath = FolderPath,ArchiveSize = FileSize, ArchiveSHA1 = SHA1, WriterId = InitiatingProcessUniqueId, Writer = InitiatingProcessFileName, WriterCommandLine = InitiatingProcessCommandLine
+);
+let ArchiveDevices = ArchivesWritten | distinct DeviceId;
+let ArchiveSends = materialize(
+    DeviceNetworkEvents
+    | where Timestamp >= ActivityStart
+    | where ActionType == "ConnectionSuccess"
+    | where DeviceId in (ArchiveDevices)
+    | where InitiatingProcessCommandLine has_any (ArchiveExtensions)
+    | where not(RemoteUrl has_any (AgentVendorApis))
+    | project DeviceId, ConnectionTime = Timestamp, SenderId = InitiatingProcessUniqueId,
+              Sender = InitiatingProcessFileName, SenderCommandLine = InitiatingProcessCommandLine,
+              Destination = iff(isempty(RemoteUrl), RemoteIP, RemoteUrl), RemotePort
+    | join kind=inner ArchivesWritten on DeviceId
+    | where ConnectionTime >= ArchiveTime and ConnectionTime <= ArchiveTime + SendWindow
+    | where SenderCommandLine has ArchiveName
+);
+let SendDevices = ArchiveSends | distinct DeviceId;
+let DeviceProcesses = materialize(
+    DeviceProcessEvents
+    | where Timestamp >= AgentStartLookback
+    | where DeviceId in (SendDevices)
+    | where ActionType == "ProcessCreated"
+    | where ProcessUniqueId !in ("", "0")
+    | summarize arg_min(Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessUniqueId)
+        by DeviceId, ProcessUniqueId
+);
+let ParentOf = DeviceProcesses | project DeviceId, ProcessUniqueId, ParentId = InitiatingProcessUniqueId;
+let AgentProcesses =
+    DeviceProcesses
+    | where FileName in~ (AgentExecutables)
+        or (FileName in~ (AgentRuntimes) and ProcessCommandLine matches regex AgentPackage)
+    | project DeviceId, AgentId = ProcessUniqueId, AgentStarted = Timestamp, DeviceName, AccountName,
+              Agent = FileName, AgentCommandLine = ProcessCommandLine;
+let ClosestAgent =
+    union (ArchiveSends | project DeviceId, ProcessId = WriterId),
+          (ArchiveSends | project DeviceId, ProcessId = SenderId)
+    | distinct DeviceId, ProcessId
+    | lookup (ParentOf | project DeviceId, ProcessId = ProcessUniqueId, Parent1 = ParentId) on DeviceId, ProcessId
+    | lookup (ParentOf | project DeviceId, Parent1 = ProcessUniqueId, Parent2 = ParentId) on DeviceId, Parent1
+    | lookup (ParentOf | project DeviceId, Parent2 = ProcessUniqueId, Parent3 = ParentId) on DeviceId, Parent2
+    | lookup (ParentOf | project DeviceId, Parent3 = ProcessUniqueId, Parent4 = ParentId) on DeviceId, Parent3
+    | lookup (ParentOf | project DeviceId, Parent4 = ProcessUniqueId, Parent5 = ParentId) on DeviceId, Parent4
+    | mv-expand with_itemindex = Depth AgentId = pack_array(ProcessId, Parent1, Parent2, Parent3, Parent4, Parent5) to typeof(string)
+    | join kind=inner AgentProcesses on DeviceId, AgentId
+    | summarize arg_min(Depth, AgentId) by DeviceId, ProcessId;
+ArchiveSends
+| join kind=inner (ClosestAgent | project DeviceId, WriterId = ProcessId, AgentId, WriterDepth = Depth) on DeviceId, WriterId
+| join kind=inner (ClosestAgent | project DeviceId, SenderId = ProcessId, AgentId, SenderDepth = Depth) on DeviceId, SenderId, AgentId
+| summarize FirstConnection = min(ConnectionTime), Connections = count(),Destinations = make_set(strcat(Destination, ":", RemotePort), 10) by DeviceId, AgentId, ArchiveTime, ArchiveName, ArchivePath, ArchiveSize, ArchiveSHA1, Writer, WriterDepth, WriterId, WriterCommandLine, Sender, SenderDepth, SenderId, SenderCommandLine
+| join kind=inner AgentProcesses on DeviceId, AgentId
+| project ArchiveTime, FirstConnection, DeviceName, AccountName, Agent, ArchiveName, ArchivePath, ArchiveSize, Destinations, Connections, Writer, WriterDepth, Sender, SenderDepth, SenderCommandLine, WriterCommandLine, ArchiveSHA1, AgentStarted, AgentCommandLine, DeviceId, AgentId, WriterId, SenderId

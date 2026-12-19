@@ -1,0 +1,51 @@
+// title: 4. The same agent binary runs from different places
+// date: 2026-12-19
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: From the article: When the Payload Is a Prompt Whose Orders Is Your AI Agent Following?
+// source: https://detect.fyi/when-the-payload-is-a-prompt-whose-orders-is-your-ai-agent-following-53b3040fe7ca?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: Rohitashokgowd · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let AgentExecutables = dynamic(["opencode.exe", "claude.exe", "codex.exe", "copilot.exe","gemini.exe", "qwen.exe", "aider.exe", "goose.exe","cline.exe", "droid.exe", "kimi.exe", "kimi-cli.exe", "auggie.exe"]);
+let LookbackStart = ago(7d);
+let FleetBaselineStart = ago(30d);
+let RareLocationLimit = 3;
+let ExpectedLocationPairs = dynamic([ @"c:\program files\windowsapps\claude_<ver>_x64__pzs8sxrjxfjjc\app\claude.exe | c:\users\<user>\appdata\local\anthropicclaude\app-<ver>\claude.exe"]);
+// Same place for another user, after an update, or in another npx cache folder ignore user folder, version numbers and hash folders.
+let LocationOf = (Path:string) {
+    replace_regex(replace_regex(replace_regex(tolower(Path),
+        @"^([a-z]:\\users\\|/users/|/home/)[^\\/]+", @"\1<user>"),
+        @"\d+(?:\.\d+)+", "<ver>"),
+        @"([\\/])[0-9a-f]{12,}([\\/])", @"\1<id>\2")
+};
+let AgentRuns = materialize(
+    DeviceProcessEvents
+    | where Timestamp >= FleetBaselineStart
+    | where ActionType == "ProcessCreated"
+    | where FileName in~ (AgentExecutables)
+    | where isnotempty(SHA1) and isnotempty(FolderPath)
+    | project Timestamp, ReportId, DeviceId, DeviceName, AccountName, Agent = tolower(FileName), FolderPath, BinarySHA1 = tolower(SHA1),Location = LocationOf(FolderPath), ProcessUniqueId, ProcessCommandLine,InitiatingProcessFileName
+);
+let FleetLocations =
+    AgentRuns
+    | summarize DevicesUsingLocation = dcount(DeviceId) by Agent, Location;
+let RecentRuns = AgentRuns | where Timestamp >= LookbackStart;
+let SameBinaryManyPlaces =
+    RecentRuns
+    | summarize LocationsForBinary = make_set(Location, 16) by DeviceId, BinarySHA1
+    | where array_length(LocationsForBinary) > 1
+    | where not(strcat_array(array_sort_asc(LocationsForBinary), " | ") in (ExpectedLocationPairs));
+let RareCopies =
+    RecentRuns
+    | join kind=inner SameBinaryManyPlaces on DeviceId, BinarySHA1
+    | distinct DeviceId, BinarySHA1, Agent, Location
+    | join kind=inner FleetLocations on Agent, Location
+    | summarize RarestLocationDevices = min(DevicesUsingLocation) by DeviceId, BinarySHA1
+    | where RarestLocationDevices <= RareLocationLimit;
+RecentRuns
+| join kind=inner SameBinaryManyPlaces on DeviceId, BinarySHA1
+| join kind=inner RareCopies on DeviceId, BinarySHA1
+| summarize arg_min(Timestamp, ReportId, ProcessUniqueId, ProcessCommandLine),LastSeen = max(Timestamp), Runs = count(),RecordedPaths = make_set(FolderPath, 5), Accounts = make_set(AccountName, 5), Launchers = make_set(tolower(InitiatingProcessFileName), 5) by DeviceId, DeviceName, Agent, BinarySHA1, Location, tostring(LocationsForBinary)
+| join kind=inner FleetLocations on Agent, Location
+| project FirstSeen = Timestamp, LastSeen, ReportId, DeviceId, DeviceName, Agent, SHA1 = BinarySHA1, Location, DevicesUsingLocation, LocationsForBinary, RecordedPaths, Runs, Accounts, Launchers, FirstProcessUniqueId = ProcessUniqueId, FirstCommandLine = ProcessCommandLine

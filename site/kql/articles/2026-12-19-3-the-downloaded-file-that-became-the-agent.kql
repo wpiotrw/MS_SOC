@@ -1,0 +1,49 @@
+// title: 3. The downloaded file that became the agent’s task
+// date: 2026-12-19
+// product: Defender for Endpoint
+// tables: DeviceFileEvents, DeviceProcessEvents
+// purpose: From the article: When the Payload Is a Prompt Whose Orders Is Your AI Agent Following?
+// source: https://detect.fyi/when-the-payload-is-a-prompt-whose-orders-is-your-ai-agent-following-53b3040fe7ca?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: Rohitashokgowd · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let AgentExecutables = dynamic(["opencode.exe", "claude.exe", "codex.exe", "copilot.exe","gemini.exe", "qwen.exe", "aider.exe", "goose.exe"]);
+let DownloadTools = dynamic(["curl.exe", "wget.exe", "bitsadmin.exe", "certutil.exe", "powershell.exe", "pwsh.exe"]);
+let AutoLoadedInstructionFiles = dynamic(["claude.md", "claude.local.md", "agents.md", "gemini.md","qwen.md", "copilot-instructions.md", ".cursorrules"]);
+let InstructionLike = @"(?i)\.(txt|md|markdown|json|ya?ml|prompt)$"; //Add .exe if you want to monitor execution files downloaded
+let AutoModeWords = dynamic(["-p", "--print", "exec", "--yolo", "--dangerously-skip-permissions","--allow-all-tools", "--auto", "--full-auto"]);
+// Claude Code re-runs claude.exe as its file search ("rg ..."): not a real agent start.
+let BuiltInSearch = @"(?i)^\s*\x22?(?:[^\s\x22]*[\\/])?(?:rg|ugrep)(?:\.exe)?\x22?\s";
+let LookBack = ago(30d);
+let FetchWindow = 30m;
+let DownloadedFiles = materialize(
+    DeviceFileEvents
+    | where Timestamp >= LookBack - FetchWindow
+    | where ActionType in ("FileCreated", "FileModified", "FileRenamed")
+    | where FileName matches regex InstructionLike
+    | where isnotempty(FileOriginUrl) or (InitiatingProcessFileName in~ (DownloadTools) and InitiatingProcessCommandLine has "://")
+    | where not(InitiatingProcessFileName in~ (AgentExecutables))
+    | project DeviceId, DownloadTime = Timestamp,DownloadedFile = tolower(FileName), DownloadedPath = FolderPath, FileSHA1 = SHA1, DownloadedFrom = coalesce(FileOriginUrl, extract(@"(?i)((?:https?|ftp)://[^\s\x22\x27]+)", 1, InitiatingProcessCommandLine)), Downloader = InitiatingProcessFileName, DownloaderCommandLine = InitiatingProcessCommandLine, DownloadAccount = tolower(InitiatingProcessAccountName)
+);
+let AgentStarts =
+    DeviceProcessEvents
+    | where Timestamp >= LookBack
+    | where ActionType == "ProcessCreated"
+    | where FileName in~ (AgentExecutables)
+    | where not(ProcessCommandLine matches regex BuiltInSearch)
+    | where not(ProcessCommandLine has_any ("--version", "--help"))
+    // Skip agents started by agents, including shells the agent itself opened.
+    | where not(InitiatingProcessFileName in~ (AgentExecutables))
+    | where not(InitiatingProcessParentFileName in~ (AgentExecutables))
+    | where not(InitiatingProcessCommandLine has "shell-snapshots")
+    | extend AgentPosition = indexof(tolower(InitiatingProcessCommandLine), replace_string(tolower(FileName), ".exe", ""))
+    // Every word the agent was given: its arguments plus anything after it in the launcher ("< task.md").
+    | extend AgentWords = array_concat(extract_all(@"([^\s\x22\x27\\/=@<>()`]+)", tolower(ProcessCommandLine)), extract_all(@"([^\s\x22\x27\\/=@<>()`]+)", tolower(iff(AgentPosition > 0, substring(InitiatingProcessCommandLine, AgentPosition), ""))))
+    | project DeviceId, DeviceName, AgentTime = Timestamp, ReportId, AccountName, Agent = FileName, AgentCommandLine = ProcessCommandLine, AutoMode = ProcessCommandLine has_any (AutoModeWords), Launcher = InitiatingProcessFileName, LauncherCommandLine = InitiatingProcessCommandLine, AgentWords;
+DownloadedFiles
+| join kind=inner AgentStarts on DeviceId
+| where AgentTime >= DownloadTime and AgentTime <= DownloadTime + FetchWindow
+| extend HowLinked = case(set_has_element(AgentWords, DownloadedFile), "Agent was given the downloaded file by name", DownloadedFile in (AutoLoadedInstructionFiles) and tolower(AccountName) == DownloadAccount, "Downloaded file is an instruction file the agent loads on start", "")
+| where isnotempty(HowLinked)
+| summarize arg_max(DownloadTime, DownloadedPath, DownloadedFrom, Downloader, DownloaderCommandLine, FileSHA1) by AgentTime, ReportId, DeviceId, DeviceName, AccountName, Agent, AutoMode, AgentCommandLine, Launcher, LauncherCommandLine, DownloadedFile, HowLinked
+| project AgentStarted = AgentTime, DeviceName, AccountName, Agent, AutoMode, HowLinked, DownloadedFile = DownloadedPath, DownloadedFrom, Downloader, MinutesDownloadToAgent = round(datetime_diff("second", AgentTime, DownloadTime) / 60.0, 1), AgentCommandLine, Launcher, LauncherCommandLine, DownloaderCommandLine,FileSHA1, DeviceId, ReportId
