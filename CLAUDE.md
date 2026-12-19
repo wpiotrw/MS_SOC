@@ -26669,6 +26669,12 @@ zabija skrypt bez zapisu - "No change."), 2 obrazy SharePoint blokowane przez CS
 przebieg 21:50 sam poprawil ioc_watch (0496b65) i uruchomil workflow. 22:13 Piotr przelaczyl routine na Sonnet -
 `straznik.md` dostal "Caution rule": sam zmienia kod tylko przy jednoznacznej przyczynie w logu i poprawce w JEDNYM
 pliku (~30 linii); reszta = ATTENTION z diagnoza, bez zmian w kodzie.
+19 XII 2026: graph-sp.json jest zapisywany tylko przy zmianie, wiec straznik (~02:47) zglaszal go jako stary i zostawil
+decyzje Piotrowi; przebieg 03:53 sam przestawil kontrole na fresh/tenant.json (efa406c). Luka: krok graph_sp ma
+continue-on-error, a stempel tenant powstaje i przy jego awarii. Poprawka: fpa-tenant.yml po udanym odczycie robi
+`stamp.py graphsp` (site/data/fresh/graphsp.json, strona go nie czyta - KEYS bez zmian), guard_runs.py sprawdza oba
+stemple (limit 8 h). Wniosek dla routine: decyzja projektowa zgloszona jako ATTENTION nie jest zmieniana przez
+kolejny przebieg (straznik.md, "Decyzje Piotra").
 
 **§5ij (17 XII 2026)** — "GRAPH PERMISSIONS · LAST 7 DAYS" NA GORZE ZAKLADKI GRAPH API. Piotr: "sekcja z uprawnieniami
 nowymi / zaktualizowanymi / usunietymi z ostatnich 7 dni"; po czterech makietach: "duze zielone napisy psuja widok",

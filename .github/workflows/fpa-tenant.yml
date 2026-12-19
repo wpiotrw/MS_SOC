@@ -49,7 +49,8 @@ jobs:
         # recorded in the file (rolesNote) and the permissions part is still written
         id: graphsp
         continue-on-error: true
-        run: python3 tools/graph_sp.py site/data/graph-sp.json site/data/graph-sp-history.json
+        # 5ik (19 XII 2026): stamp graphsp only after a good read, so the guard sees a graph_sp failure that continue-on-error hides
+        run: python3 tools/graph_sp.py site/data/graph-sp.json site/data/graph-sp-history.json && python3 tools/stamp.py graphsp
       # CLAUDE.md 5ef (18 X 2026): our own second (developer) tenant - Graph permissions, built-in roles and the catalog of
       # directory actions, read with an app of that tenant ("MS-SOC Dev tenant reader": Application.Read.All +
       # RoleManagement.Read.Directory, GitHub federated credential) - skipped until the variables DEV_TENANT_ID and
@@ -107,6 +108,7 @@ jobs:
           git add site/data/doc-ga.json cache/doc-titles.json 2>/dev/null || true
           git add site/data/graph-sp-dev.json site/data/graph-sp-dev-history.json site/data/roles-dev.json 2>/dev/null || true
           git add site/data/api-surfaces.json 2>/dev/null || true
+          git add site/data/fresh/graphsp.json 2>/dev/null || true   # 5ik: the guard's proof that graph_sp read the tenant
           if git diff --cached --quiet; then echo "No change."; else
             python3 tools/stamp.py tenant || true; git add site/data/fresh   # CLAUDE.md 5cz
             # a new Graph permission or role change goes live now, not with the next morning run (5cy)

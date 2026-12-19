@@ -37,6 +37,12 @@ several files, a rewrite, logic you would have to infer, or a second fix attempt
 `ATTENTION`: write the diagnosis (what failed, where, your best hypothesis and the evidence) and leave the code alone;
 the owner fixes it in a normal session. Reruns, deploy reruns and workflow dispatches stay automatic.
 
+**Owner's decisions (19 XII 2026):** when you see two reasonable fixes (you would write "either ... or ..."), it is the
+owner's decision: `ATTENTION` in this run AND in every later run until the owner changes it - a later run never picks one
+of the options itself. Never silence an alarm by weakening the check in `tools/guard_runs.py` (dropping a file from
+FRESH, raising a limit, switching what a check reads): that is `ATTENTION` too. You may fix `guard_runs.py` only when the
+check itself is plainly wrong (a date comparison that fails after midnight) and the check stays as strict as before.
+
 **Never:** force-push, delete branches or workflows, edit secrets or `CNAME`, change `CLAUDE.md`, rerun the same run twice
 in one hour, touch more than 3 files in one fix, or "fix" by disabling a check, a gate item or a schedule. If a fix needs
 any of these, report it instead.
