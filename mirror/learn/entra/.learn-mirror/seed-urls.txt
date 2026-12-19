@@ -155,6 +155,7 @@ https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-network-cont
 https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-transport-layer-security-settings-managed-certificate
 https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-use-gsatracert
 https://learn.microsoft.com/en-us/entra/global-secure-access/reference-current-known-limitations
+https://learn.microsoft.com/en-us/entra/global-secure-access/reference-microsoft-defender-cloud-apps-coexistence
 https://learn.microsoft.com/en-us/entra/global-secure-access/reference-private-access-sensor-release-history
 https://learn.microsoft.com/en-us/entra/global-secure-access/reference-version-history
 https://learn.microsoft.com/en-us/entra/global-secure-access/reference-windows-client-release-history

@@ -75,7 +75,9 @@ https://learn.microsoft.com/en-us/intune/configmgr/hotfix/2603/38982839
 https://learn.microsoft.com/en-us/intune/configmgr/hotfix/2603/39169655
 https://learn.microsoft.com/en-us/intune/configmgr/hotfix/2603/39398030
 https://learn.microsoft.com/en-us/intune/configmgr/hotfix/2603/40345593
+https://learn.microsoft.com/en-us/intune/configmgr/hotfix/2603/40430090
 https://learn.microsoft.com/en-us/intune/configmgr/hotfix/2609/2377842
+https://learn.microsoft.com/en-us/intune/configmgr/hotfix/2609/39838027
 https://learn.microsoft.com/en-us/intune/configmgr/mdm/deploy-use/create-pfx-certificate-profiles
 https://learn.microsoft.com/en-us/intune/configmgr/mdm/get-started/set-up-certificates-on-premises-mdm
 https://learn.microsoft.com/en-us/intune/configmgr/mdt
