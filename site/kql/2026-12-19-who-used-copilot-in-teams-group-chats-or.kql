@@ -1,0 +1,16 @@
+// title: Who used Copilot in Teams group chats or Channel agent in the last 30 days, before both previews are switched off on 4 January 2027
+// date: 2026-12-19
+// product: Defender for Cloud Apps
+// tables: CloudAppEvents
+// purpose: Copilot interaction events from the Teams workload over 30 days, grouped by account, so the teams whose automations stop on 4 January can be told first. Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 19 Dec 2026 - Copilot in Teams group chats and Channel agent use before MC1598937 switches them off
+// Table and columns: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table
+// Not run against a tenant in this pass.
+CloudAppEvents
+| where Timestamp > ago(30d)
+| where ActionType == "CopilotInteraction"
+| where tostring(RawEventData) has_any ("Teams", "Channel")
+| summarize Interactions = count(), FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Apps = make_set(Application, 5) by AccountObjectId, AccountDisplayName
+| order by Interactions desc

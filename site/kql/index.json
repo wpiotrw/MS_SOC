@@ -1,5 +1,41 @@
 [
  {
+  "file": "2026-12-19-who-used-copilot-in-teams-group-chats-or.kql",
+  "title": "Who used Copilot in Teams group chats or Channel agent in the last 30 days, before both previews are switched off on 4 January 2027",
+  "date": "2026-12-19",
+  "product": "Defender for Cloud Apps",
+  "tables": [
+   "CloudAppEvents"
+  ],
+  "purpose": "Copilot interaction events from the Teams workload over 30 days, grouped by account, so the teams whose automations stop on 4 January can be told first. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-19-certificates-on-managed-devices-with-rsa-keys-under.kql",
+  "title": "Certificates on managed devices with RSA keys under 2048 bits or SHA-1 signatures, as the first cryptographic inventory for a post-quantum plan",
+  "date": "2026-12-19",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceTvmCertificateInfo"
+  ],
+  "purpose": "Device certificates whose key is under 2048 bits or whose signature uses SHA-1 or MD5, counted per algorithm and key size with sample devices. Runs in Defender XDR advanced hunting (the table is not ingested into Sentinel). Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmcertificateinfo-table",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-19-branding-and-sign-in-page-customization-changes-in.kql",
+  "title": "Branding and sign-in page customization changes in Entra and External ID tenants over 30 days, now that hosted sign-in pages accept custom HTML and JavaScript",
+  "date": "2026-12-19",
+  "product": "Entra",
+  "tables": [
+   "AuditLogs"
+  ],
+  "purpose": "Every audit event whose operation names branding, with initiator and result, over 30 days. The filter matches on the word branding rather than one exact operation name. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
+  "kind": "brief"
+ },
+ {
   "file": "incidents/2026-12-18-telegram-bot-api-and-object-store-egress-from.kql",
   "title": "Telegram Bot API and object-store egress from unexpected processes (Defender XDR)",
   "date": "2026-12-18",
@@ -186,7 +222,10 @@
   ],
   "purpose": "Inbound mail between 18 November and 17 December 2026 whose From domain is one of ours while DMARC did not pass, with what was done to it. Replace the domain list. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-emailevents-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-19"
+  ]
  },
  {
   "file": "2026-12-18-directory-role-assignments-consent-grants-and-app-credential.kql",
@@ -198,7 +237,10 @@
   ],
   "purpose": "Every role assignment, consent grant and app credential change from 18 November to 17 December 2026, grouped by initiator, so an unexplained privileged change before the fix stands out. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-19"
+  ]
  },
  {
   "file": "2026-12-18-applications-that-read-cloud-pc-discovered-apps-or.kql",
@@ -210,7 +252,10 @@
   ],
   "purpose": "Every Graph call to the Cloud PC discovered-apps function or the Flex service plans in the last 14 days, by application and caller. Requires Graph activity logs sent to Log Analytics. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-19"
+  ]
  },
  {
   "file": "incidents/2026-12-17-staging-folder-startup-and-group-policy-script-writes.kql",
@@ -423,7 +468,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwareinventory-table",
   "kind": "brief",
   "reused": [
-   "2026-12-18"
+   "2026-12-18",
+   "2026-12-19"
   ]
  },
  {
@@ -438,7 +484,8 @@
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/intuneauditlogs",
   "kind": "brief",
   "reused": [
-   "2026-12-18"
+   "2026-12-18",
+   "2026-12-19"
   ]
  },
  {
@@ -453,7 +500,8 @@
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs",
   "kind": "brief",
   "reused": [
-   "2026-12-18"
+   "2026-12-18",
+   "2026-12-19"
   ]
  },
  {
@@ -559,7 +607,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-17",
-   "2026-12-18"
+   "2026-12-18",
+   "2026-12-19"
   ]
  },
  {
@@ -575,7 +624,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-17",
-   "2026-12-18"
+   "2026-12-18",
+   "2026-12-19"
   ]
  },
  {
@@ -591,7 +641,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-17",
-   "2026-12-18"
+   "2026-12-18",
+   "2026-12-19"
   ]
  },
  {
@@ -811,7 +862,8 @@
   "reused": [
    "2026-12-16",
    "2026-12-17",
-   "2026-12-18"
+   "2026-12-18",
+   "2026-12-19"
   ]
  },
  {
@@ -828,7 +880,8 @@
   "reused": [
    "2026-12-16",
    "2026-12-17",
-   "2026-12-18"
+   "2026-12-18",
+   "2026-12-19"
   ]
  },
  {
@@ -845,7 +898,8 @@
   "reused": [
    "2026-12-16",
    "2026-12-17",
-   "2026-12-18"
+   "2026-12-18",
+   "2026-12-19"
   ]
  },
  {

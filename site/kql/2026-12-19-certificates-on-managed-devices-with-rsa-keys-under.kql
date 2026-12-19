@@ -1,0 +1,15 @@
+// title: Certificates on managed devices with RSA keys under 2048 bits or SHA-1 signatures, as the first cryptographic inventory for a post-quantum plan
+// date: 2026-12-19
+// product: Defender for Endpoint
+// tables: DeviceTvmCertificateInfo
+// purpose: Device certificates whose key is under 2048 bits or whose signature uses SHA-1 or MD5, counted per algorithm and key size with sample devices. Runs in Defender XDR advanced hunting (the table is not ingested into Sentinel). Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmcertificateinfo-table
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 19 Dec 2026 - weak certificate cryptography on managed devices
+// Table and columns: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmcertificateinfo-table
+// Defender XDR advanced hunting only; not ingested into Microsoft Sentinel. Not run against a tenant in this pass.
+DeviceTvmCertificateInfo
+| extend Bits = toint(KeySize)
+| where (isnotnull(Bits) and Bits < 2048) or SignatureAlgorithm has_any ("sha1", "md5")
+| summarize Devices = dcount(DeviceId), Certificates = dcount(Thumbprint), SampleDevices = make_set(DeviceId, 5), SampleIssuers = make_set(tostring(IssuedBy), 5) by SignatureAlgorithm, KeySize, SubjectType
+| order by Devices desc

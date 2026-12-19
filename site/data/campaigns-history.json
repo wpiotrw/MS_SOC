@@ -2497,6 +2497,15 @@
 ],
 "log":[
 {
+"date":"2026-12-19",
+"id":"MC1556088",
+"what":"Microsoft revised the post",
+"before":"2026-11-18",
+"after":"2026-11-16",
+"title":"New Teams releases need iOS or iPadOS 18 from mid-December; devices left on 17 keep an unsupported Teams",
+"link":"https://deltapulse.app/item/MC1556088"
+},
+{
 "date":"2026-11-18",
 "id":"MC1556088",
 "what":"Microsoft revised the post",
@@ -2704,6 +2713,46 @@
 "date":"2026-12-12",
 "group":"microsoft",
 "found":"2026-12-13"
+},
+"https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html":{
+"title":"Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
+"link":"https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
+"source":"Hacker News",
+"date":"2026-12-18",
+"group":"community",
+"found":"2026-12-19"
+},
+"https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html":{
+"title":"Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts",
+"link":"https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html",
+"source":"Hacker News",
+"date":"2026-12-18",
+"group":"community",
+"found":"2026-12-19"
+},
+"https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html":{
+"title":"Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution",
+"link":"https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html",
+"source":"Hacker News",
+"date":"2026-12-18",
+"group":"community",
+"found":"2026-12-19"
+},
+"https://thehackernews.com/2026/12/candiru-linked-wechat-exploit-enabled.html":{
+"title":"Candiru-Linked WeChat Exploit Enabled Zero-Click Code Execution on Android via Friend Requests",
+"link":"https://thehackernews.com/2026/12/candiru-linked-wechat-exploit-enabled.html",
+"source":"Hacker News",
+"date":"2026-12-17",
+"group":"community",
+"found":"2026-12-19"
+},
+"https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html":{
+"title":"GitLab Patches Critical ExifTool Flaw That Could Enable Code Execution via Crafted Images",
+"link":"https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html",
+"source":"Hacker News",
+"date":"2026-12-16",
+"group":"community",
+"found":"2026-12-19"
 }
 },
 "final":"2026-11-30",
@@ -5103,14 +5152,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-16",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-17",
 "text":"August 1, 2026."
 },
@@ -5216,6 +5257,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-18",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-19",
 "text":"August 1, 2026."
 },
 {
@@ -5906,22 +5955,6 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-17",
-"text":"early February 2026."
-},
-{
-"src":"MC1182696",
-"key":"#0",
-"was":"Jul 2027",
-"now":"Feb 2027",
-"seen":"2026-12-17",
-"text":"February 2027."
-},
-{
-"src":"MC1182696",
-"key":"early#0",
-"was":"early Dec 2026",
-"now":"early Feb 2026",
 "seen":"2026-12-18",
 "text":"early February 2026."
 },
@@ -6027,6 +6060,22 @@
 "was":"Jul 2027",
 "now":"Feb 2027",
 "seen":"2026-12-18",
+"text":"February 2027."
+},
+{
+"src":"MC1182696",
+"key":"early#0",
+"was":"early Dec 2026",
+"now":"early Feb 2026",
+"seen":"2026-12-19",
+"text":"early February 2026."
+},
+{
+"src":"MC1182696",
+"key":"#0",
+"was":"Jul 2027",
+"now":"Feb 2027",
+"seen":"2026-12-19",
 "text":"February 2027."
 },
 {
@@ -9981,6 +10030,22 @@
 "date":"2026-12-18",
 "group":"community",
 "found":"2026-12-18"
+},
+"https://techcommunity.microsoft.com/t5/microsoft-foundry-blog/gpt-live-1-2-in-microsoft-foundry-smarter-more-steerable-real/ba-p/4583700":{
+"title":"GPT-Live-1.2 in Microsoft Foundry: Smarter, More Steerable Real-Time Voice",
+"link":"https://techcommunity.microsoft.com/t5/microsoft-foundry-blog/gpt-live-1-2-in-microsoft-foundry-smarter-more-steerable-real/ba-p/4583700",
+"source":"Azure AI Foundry Blog",
+"date":"2026-12-18",
+"group":"microsoft",
+"found":"2026-12-19"
+},
+"https://dev.to/hamaddin1/i-built-a-solana-narrative-tracker-from-my-phone-heres-what-the-data-taught-me-3fdg":{
+"title":"I Built a Solana Narrative Tracker From My Phone — Here's What the Data Taught Me",
+"link":"https://dev.to/hamaddin1/i-built-a-solana-narrative-tracker-from-my-phone-heres-what-the-data-taught-me-3fdg",
+"source":"NeonTiger12",
+"date":"2026-12-19",
+"group":"community",
+"found":"2026-12-19"
 }
 },
 "final":"2027-07-01",
@@ -10820,22 +10885,6 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-17",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#1",
-"was":"late Jun 2026",
-"now":"late Mar 2026",
-"seen":"2026-12-17",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#0",
-"was":"early May 2026",
-"now":"early Mar 2026",
 "seen":"2026-12-18",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
@@ -10941,6 +10990,22 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "seen":"2026-12-18",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#0",
+"was":"early May 2026",
+"now":"early Mar 2026",
+"seen":"2026-12-19",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#1",
+"was":"late Jun 2026",
+"now":"late Mar 2026",
+"seen":"2026-12-19",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -24323,6 +24388,206 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"day":"2026-12-19",
+"cid":"c-mc1552387",
+"type":"material",
+"name":"Microsoft Defender for Identity classic alerts (Remote code execution attempt and pass-the-hash)",
+"group":"community",
+"title":"Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
+"source":"Hacker News",
+"link":"https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html"
+},
+{
+"day":"2026-12-19",
+"cid":"c-mc1552387",
+"type":"material",
+"name":"Microsoft Defender for Identity classic alerts (Remote code execution attempt and pass-the-hash)",
+"group":"community",
+"title":"Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts",
+"source":"Hacker News",
+"link":"https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html"
+},
+{
+"day":"2026-12-19",
+"cid":"c-mc1552387",
+"type":"material",
+"name":"Microsoft Defender for Identity classic alerts (Remote code execution attempt and pass-the-hash)",
+"group":"community",
+"title":"Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution",
+"source":"Hacker News",
+"link":"https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html"
+},
+{
+"day":"2026-12-19",
+"cid":"c-mc1552387",
+"type":"material",
+"name":"Microsoft Defender for Identity classic alerts (Remote code execution attempt and pass-the-hash)",
+"group":"community",
+"title":"Candiru-Linked WeChat Exploit Enabled Zero-Click Code Execution on Android via Friend Requests",
+"source":"Hacker News",
+"link":"https://thehackernews.com/2026/12/candiru-linked-wechat-exploit-enabled.html"
+},
+{
+"day":"2026-12-19",
+"cid":"c-mc1552387",
+"type":"material",
+"name":"Microsoft Defender for Identity classic alerts (Remote code execution attempt and pass-the-hash)",
+"group":"community",
+"title":"GitLab Patches Critical ExifTool Flaw That Could Enable Code Execution via Crafted Images",
+"source":"Hacker News",
+"link":"https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html"
+},
+{
+"day":"2026-12-19",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-153200: Use after free in Ruby in Google Chrome",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153200"
+},
+{
+"day":"2026-12-19",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-153201: Incorrect authorization in Core in Google Chrome",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153201"
+},
+{
+"day":"2026-12-19",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-153202: Use after free in DOM in Google Chrome",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153202"
+},
+{
+"day":"2026-12-19",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-153096: Type confusion in V8 in Google Chrome",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153096"
+},
+{
+"day":"2026-12-19",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-153097: Use after free in UI in Google Chrome",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153097"
+},
+{
+"day":"2026-12-19",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-153203: Use after free in Loader in Google Chrome",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153203"
+},
+{
+"day":"2026-12-19",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-153204: Use after free in Geometry in Google Chrome",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153204"
+},
+{
+"day":"2026-12-19",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-153205: Incorrect authorization in Workers in Google Chrome",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153205"
+},
+{
+"day":"2026-12-19",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-153206: Incorrect authorization in FileSystem in Google Chrome",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153206"
+},
+{
+"day":"2026-12-19",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-153208: Use after free in Fullscreen in Google Chrome",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153208"
+},
+{
+"day":"2026-12-19",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-153209: Missing authorization in MediaCapture in Google Chrome",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153209"
+},
+{
+"day":"2026-12-19",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-153210: Incorrect authorization in Canvas in Google Chrome",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153210"
+},
+{
+"day":"2026-12-19",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-153211: Use after free in ViewTransitions in Google Chrome",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153211"
+},
+{
+"day":"2026-12-19",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"microsoft",
+"title":"GPT-Live-1.2 in Microsoft Foundry: Smarter, More Steerable Real-Time Voice",
+"source":"Azure AI Foundry Blog",
+"link":"https://techcommunity.microsoft.com/t5/microsoft-foundry-blog/gpt-live-1-2-in-microsoft-foundry-smarter-more-steerable-real/ba-p/4583700"
+},
+{
+"day":"2026-12-19",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"I Built a Solana Narrative Tracker From My Phone — Here's What the Data Taught Me",
+"source":"NeonTiger12",
+"link":"https://dev.to/hamaddin1/i-built-a-solana-narrative-tracker-from-my-phone-heres-what-the-data-taught-me-3fdg"
 }
 ],
 "archive":{
@@ -33332,6 +33597,110 @@
 "date":"2026-12-18",
 "group":"community",
 "found":"2026-12-18"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153200":{
+"title":"Chromium CVE-2026-153200: Use after free in Ruby in Google Chrome",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153200",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-18",
+"group":"microsoft",
+"found":"2026-12-19"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153201":{
+"title":"Chromium CVE-2026-153201: Incorrect authorization in Core in Google Chrome",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153201",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-18",
+"group":"microsoft",
+"found":"2026-12-19"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153202":{
+"title":"Chromium CVE-2026-153202: Use after free in DOM in Google Chrome",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153202",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-18",
+"group":"microsoft",
+"found":"2026-12-19"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153096":{
+"title":"Chromium CVE-2026-153096: Type confusion in V8 in Google Chrome",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153096",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-18",
+"group":"microsoft",
+"found":"2026-12-19"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153097":{
+"title":"Chromium CVE-2026-153097: Use after free in UI in Google Chrome",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153097",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-18",
+"group":"microsoft",
+"found":"2026-12-19"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153203":{
+"title":"Chromium CVE-2026-153203: Use after free in Loader in Google Chrome",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153203",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-18",
+"group":"microsoft",
+"found":"2026-12-19"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153204":{
+"title":"Chromium CVE-2026-153204: Use after free in Geometry in Google Chrome",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153204",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-18",
+"group":"microsoft",
+"found":"2026-12-19"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153205":{
+"title":"Chromium CVE-2026-153205: Incorrect authorization in Workers in Google Chrome",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153205",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-18",
+"group":"microsoft",
+"found":"2026-12-19"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153206":{
+"title":"Chromium CVE-2026-153206: Incorrect authorization in FileSystem in Google Chrome",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153206",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-18",
+"group":"microsoft",
+"found":"2026-12-19"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153208":{
+"title":"Chromium CVE-2026-153208: Use after free in Fullscreen in Google Chrome",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153208",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-18",
+"group":"microsoft",
+"found":"2026-12-19"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153209":{
+"title":"Chromium CVE-2026-153209: Missing authorization in MediaCapture in Google Chrome",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153209",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-18",
+"group":"microsoft",
+"found":"2026-12-19"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153210":{
+"title":"Chromium CVE-2026-153210: Incorrect authorization in Canvas in Google Chrome",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153210",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-18",
+"group":"microsoft",
+"found":"2026-12-19"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153211":{
+"title":"Chromium CVE-2026-153211: Use after free in ViewTransitions in Google Chrome",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153211",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-18",
+"group":"microsoft",
+"found":"2026-12-19"
 }
 },
 "final":"2026-10-13",
