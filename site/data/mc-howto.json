@@ -2180,6 +2180,58 @@
      "says": "The 17 December 2026 update changes the timeline: the device state rule is deprecated for certain customers now and for all customers as early as January 2027."
     }
    ]
+  },
+  {
+   "key": "teams-copilot-group-chats-channel-agent-preview-end",
+   "ids": [
+    "MC1598937"
+   ],
+   "title": "Copilot in Teams group chats (Teams Mode) and Channel agent previews end on 4 January 2027",
+   "scriptable": false,
+   "checked": "2026-12-19",
+   "why": "The post ends two previews with no admin action required; Learn manages Channel Agent only in the Teams admin center (Manage apps / Built-in Teams agents, Agent settings) and documents no Graph, Exchange Online or Teams PowerShell call that lists the channels where a Channel Agent runs, so no script is offered.",
+   "sources": [
+    {
+     "t": "Message Center MC1598937",
+     "u": "https://deltapulse.app/item/MC1598937",
+     "says": "Both previews are turned off from 4 January 2027; Channel agents stop answering and stop running status reports and routines, while chat history and Loop files stay under existing Purview policies."
+    },
+    {
+     "t": "Set up a Channel Agent for Microsoft Teams",
+     "u": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
+     "says": "Channel Agent is allowed or blocked and auto-creation is toggled in the Teams admin center; status reports are .loop files in the channel's SharePoint folder."
+    },
+    {
+     "t": "Overview of agent and app management and governance in Teams admin center",
+     "u": "https://learn.microsoft.com/microsoftteams/manage-apps",
+     "says": "Built-in Teams agents such as Channel Agent are managed on the Built-in Teams agents page with Edit availability."
+    }
+   ]
+  },
+  {
+   "key": "dataverse-only-tenant-storage-validation",
+   "ids": [
+    "MC1483524",
+    "MC1483500",
+    "MC1483519",
+    "MC1483529"
+   ],
+   "title": "Dynamics 365 and Power Platform: storage validation for Dataverse-only tenants",
+   "scriptable": false,
+   "checked": "2026-12-19",
+   "why": "Dataverse storage capacity is a Power Platform licensing and capacity matter handled in the Power Platform admin center; it has no Microsoft Graph, Exchange Online or Teams PowerShell surface, so no script is offered.",
+   "sources": [
+    {
+     "t": "Message Center MC1483524",
+     "u": "https://deltapulse.app/item/MC1483524",
+     "says": "Updated 16 December 2026: information about storage validation for Dataverse-only tenants (plan for change, admin impact)."
+    },
+    {
+     "t": "Message Center MC1483500",
+     "u": "https://deltapulse.app/item/MC1483500",
+     "says": "A second post on the same storage validation change, updated 16 December 2026, tagged for January 2027."
+    }
+   ]
   }
  ]
 }
