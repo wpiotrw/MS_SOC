@@ -1,7 +1,7 @@
 {
- "read": "2026-12-18",
+ "read": "2026-12-19",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 689,
+ "count": 690,
  "note": null,
  "messages": [
   {
@@ -204,20 +204,21 @@
    "major": false,
    "actionBy": null,
    "start": "2025-09-18",
-   "end": "2027-02-01",
-   "modified": "2026-10-15",
+   "end": "2027-05-03",
+   "modified": "2026-12-18",
    "tags": [
     "Admin impact",
     "New feature",
     "Updated message"
    ],
-   "summary": "Updated October 15, 2026: We have refreshed the public preview details, knowledge-source configuration, and analytics information. The general availability date will be announced in a future update. We apologize for any inconvenience. [Introduction] Agent in Viva Engage communities are now available in Public Preview. Community admins can add agents to communities to help draft answers to question…",
-   "when": "Community Agent remains available in public preview. The general availability date will be announced in a future update. At general availability, a new network-wide Community Agent setting will replace the public preview toggle. We’ll provide at least 30 days’ notice and make the new setting available at the start of that notice period, so admins can set their network’s preference before general availability. Before general availability, review t…",
+   "summary": "Updated December 18, 2026: We have updated the timeline. Thank you for your patience. [Introduction] Agent in Viva Engage communities are now available in Public Preview. Community admins can add agents to communities to help draft answers to questions without best or verified answers based on community content and add context to posts by answering follow up questions using the community's convers…",
+   "when": "General Availability (Worldwide): We expect to begin rolling out in March 2027 and complete by end of March 2027. At general availability, a new network-wide Community Agent setting will replace the public preview toggle. We’ll provide at least 30 days’ notice and make the new setting available at the start of that notice period, so admins can set their network’s preference before general availability. Before general availability, review the new …",
    "prepare": "If participating in preview: Opt your network into the preview via the Engage admin center. Communicate this change to helpdesk staff. Update internal documentation that references Viva Engage Community Agent behavior or setup. No action is required at GA; the feature will be on by default .",
    "dates": [
-    "Updated October 15, 2026: We have refreshed the public preview details, knowledge-source configuration, and analytics information."
+    "Updated December 18, 2026: We have updated the timeline.",
+    "General Availability (Worldwide): We expect to begin rolling out in March 2027 and complete by end of March 2027."
    ],
-   "bodyHash": "b7cf64bbbbf2e3a0",
+   "bodyHash": "6706fb30f659744d",
    "rm": []
   },
   {
@@ -613,32 +614,6 @@
    "rm": [
     "529851"
    ]
-  },
-  {
-   "id": "MC1199746",
-   "title": "Take Action: Out-of-band update to address MSMQ service issues leading to queue operations and resource-related errors",
-   "services": [
-    "Windows"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": true,
-   "actionBy": null,
-   "start": "2025-12-18",
-   "end": "2026-12-18",
-   "modified": "2025-12-18",
-   "tags": [
-    "Admin impact"
-   ],
-   "summary": "Microsoft has identified an issue affecting Message Queuing (MSMQ) functionality in some enterprise environments after installing the December 2025 Windows security update (released December 9, 2025). Individuals using Windows Home or Pro editions on personal devices are very unlikely to experience this issue, as it primarily affects enterprise or managed IT environments. To address this issue, an…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Microsoft has identified an issue affecting Message Queuing (MSMQ) functionality in some enterprise environments after installing the December 2025 Windows security update (released December 9, 2025).",
-    "To address this issue, an out-of-band (OOB) update has been released, today, December 18, 2025, on the Microsoft Update Catalog ."
-   ],
-   "bodyHash": "476504d4a812c12b",
-   "rm": []
   },
   {
    "id": "MC1214913",
@@ -15032,7 +15007,7 @@
    "actionBy": null,
    "start": "2026-11-12",
    "end": "2027-03-02",
-   "modified": "2026-11-24",
+   "modified": "2026-12-18",
    "tags": [
     "Admin impact",
     "Feature update",
@@ -15045,9 +15020,7 @@
     "Frontier preview: Rollout is planned to begin in December 2026 ."
    ],
    "bodyHash": "2365b9cd4e8cddd5",
-   "rm": [
-    "516041"
-   ]
+   "rm": []
   },
   {
    "id": "MC1550542",
@@ -16383,7 +16356,7 @@
   },
   {
    "id": "MC1562269",
-   "title": "Sync between Copilot desktop app and Microsoft Edge",
+   "title": "(Updated) Sync between Copilot desktop app and Microsoft Edge",
    "services": [
     "Microsoft 365 Copilot Chat"
    ],
@@ -16392,20 +16365,22 @@
    "major": false,
    "actionBy": null,
    "start": "2026-11-20",
-   "end": "2027-02-17",
-   "modified": "2026-11-20",
+   "end": "2027-03-29",
+   "modified": "2026-12-18",
    "tags": [
     "Admin impact",
     "New feature",
+    "Updated message",
     "User impact"
    ],
-   "summary": "[What and Why:] This release adds optional browser data sync between the Copilot desktop app (Windows and Mac) and Microsoft Edge. After opt-in, selected data (passwords, personal info, settings, and browsing history) stays synced across both apps for the signed-in account; payment info is not synced. [Rollout Schedule:] General Availability (Worldwide): We will begin rolling out in mid-December 2…",
+   "summary": "Updated December 18, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] This release adds optional browser data sync between the Copilot desktop app (Windows and Mac) and Microsoft Edge. After opt-in, selected data (passwords, personal info, settings, and browsing history) stays synced across both apps for the signed-in account; payment info is not synced. [Rollout Sc…",
    "when": null,
    "prepare": null,
    "dates": [
-    "General Availability (Worldwide): We will begin rolling out in mid-December 2026 and expect to complete by end of December 2026."
+    "Updated December 18, 2026: We have updated the timeline.",
+    "General Availability (Worldwide): We will begin rolling out in mid-January 2027 (previously mid-December 2026) and expect to complete by end of February 2027 (previously end of December 2026)."
    ],
-   "bodyHash": "b44cf91b30bed58e",
+   "bodyHash": "c03676db269199b4",
    "rm": []
   },
   {
@@ -19327,6 +19302,61 @@
    "rm": []
   },
   {
+   "id": "MC1598968",
+   "title": "Microsoft Office 2016: Retirement of Insert Online Video in Word and PowerPoint",
+   "services": [
+    "Microsoft 365 apps"
+   ],
+   "category": "planForChange",
+   "severity": "normal",
+   "major": true,
+   "actionBy": "2026-12-21",
+   "start": "2026-12-19",
+   "end": "2027-01-22",
+   "modified": "2026-12-19",
+   "tags": [
+    "Retirement",
+    "User impact"
+   ],
+   "summary": "[What and why] We are retiring the legacy Insert Online Video service in Microsoft Word 2016 and PowerPoint 2016 beginning December 18, 2026 . Office 2016 reached end of support on October 14, 2025. [Rollout schedule] Worldwide: Retirement will begin in mid-December 2026 and is expected to complete by late December 2026. [Impact on your organization] Who is affected Microsoft Word 2016 and PowerPo…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "We are retiring the legacy Insert Online Video service in Microsoft Word 2016 and PowerPoint 2016 beginning December 18, 2026 .",
+    "Office 2016 reached end of support on October 14, 2025.",
+    "Worldwide: Retirement will begin in mid-December 2026 and is expected to complete by late December 2026.",
+    "Beginning December 18, 2026 , users will no longer be able to search for YouTube videos or insert online videos using embed codes through the legacy Insert Online Video dialog."
+   ],
+   "bodyHash": "cf3d10e6b7cea07a",
+   "rm": []
+  },
+  {
+   "id": "MC1598970",
+   "title": "Microsoft Viva Glint: Select a score directly in the Executive Summary report",
+   "services": [
+    "Microsoft Viva"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-19",
+   "end": "2027-03-05",
+   "modified": "2026-12-19",
+   "tags": [
+    "Feature update",
+    "User impact"
+   ],
+   "summary": "[What and why] We are updating the Viva Glint Executive Summary report to make it easier for managers to explore survey results. Managers will be able to select a score directly in the Executive Summary report to view its details, consistent with the existing Team Summary report experience. This change makes score details easier to discover while preserving the existing workflow for viewing a repo…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "General Availability (Worldwide, GCC): Rollout will begin in mid-January 2027 and is expected to complete late January 2027."
+   ],
+   "bodyHash": "09b763bc1f38c4b0",
+   "rm": []
+  },
+  {
    "id": "MC676299",
    "title": "(Updated) Retirement of Exchange Web Services in Exchange Online",
    "services": [
@@ -19607,148 +19637,6 @@
   }
  ],
  "changes": [
-  {
-   "date": "2026-11-18",
-   "id": "MC1392563",
-   "type": "new",
-   "title": "(Updated) OneDrive transitions to the cloud.microsoft domain",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-18",
-   "id": "MC1483844",
-   "type": "changed",
-   "title": "(Updated) Microsoft Copilot: GPT 6.1 Sol and Claude Sonnet 5.5 beginning to roll out today",
-   "fields": {
-    "bodyHash": [
-     "c983619376c5a539",
-     "b620972b05d8e216"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-18",
-   "id": "MC1557973",
-   "type": "new",
-   "title": "New and upcoming Windows security and management capabilities",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-18",
-   "id": "MC1558023",
-   "type": "new",
-   "title": "Microsoft Copilot in PowerPoint for Windows, Mac, and the web: Introducing new sales-focused skills",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-18",
-   "id": "MC1558024",
-   "type": "new",
-   "title": "Microsoft 365 admin center: New multi-tenant management experiences",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-18",
-   "id": "MC1558030",
-   "type": "new",
-   "title": "Microsoft OneDrive for Windows and Mac: node_modules folders will be excluded from sync by default",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-18",
-   "id": "MC1558032",
-   "type": "new",
-   "title": "Microsoft Teams: Intelligent call recap for call queues in the Queues app on mobile",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-18",
-   "id": "MC1558033",
-   "type": "new",
-   "title": "Microsoft 365 Copilot: Copilot Managed Runtime expands app building at general availability",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-18",
-   "id": "MC1558037",
-   "type": "new",
-   "title": "Microsoft Purview | Data Loss Prevention: Protection for local AI agent interactions",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-18",
-   "id": "MC1558038",
-   "type": "new",
-   "title": "Microsoft Purview | Data Loss Prevention: Network data security integration with Azure Firewall",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-18",
-   "id": "MC1558041",
-   "type": "new",
-   "title": "Microsoft OneDrive for iPad: Presentation mode for PDFs",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-18",
-   "id": "MC1558114",
-   "type": "new",
-   "title": "Microsoft Defender for Cloud Apps: Unified RBAC support for App Governance to manage NHIs",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-18",
-   "id": "MC1558155",
-   "type": "new",
-   "title": "Updates available for Microsoft 365 Apps for Current Channel",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-18",
-   "id": "MC1449180",
-   "type": "changed",
-   "title": "(Updated) Microsoft Purview: Data Loss Prevention and auto-labeling support for non-Microsoft applications",
-   "fields": {
-    "end": [
-     "2027-02-01",
-     "2027-05-03"
-    ],
-    "bodyHash": [
-     "21160dbab18496f1",
-     "eefcba11cc046cfb"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-18",
-   "id": "MC1528011",
-   "type": "changed",
-   "title": "(Updated) Microsoft Teams: External presenter support for event group chat",
-   "fields": {
-    "end": [
-     "2027-02-15",
-     "2027-05-31"
-    ],
-    "bodyHash": [
-     "3ca9f4c1f1d8d8cc",
-     "84cd7d93b67356ee"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-18",
-   "id": "MC1185931",
-   "type": "removed",
-   "title": "Secure Boot playbook for certificates expiring in 2026",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-18",
-   "id": "MC1538752",
-   "type": "removed",
-   "title": "Updates available for Microsoft 365 Apps for Current Channel",
-   "fields": {}
-  },
   {
    "date": "2026-11-19",
    "id": "MC1387526",
@@ -24096,6 +23984,76 @@
      "82ebc6372a70be15"
     ]
    }
+  },
+  {
+   "date": "2026-12-19",
+   "id": "MC1155311",
+   "type": "changed",
+   "title": "(Updated) Viva Engage: Agents in Viva Engage communities Public Preview",
+   "fields": {
+    "end": [
+     "2027-02-01",
+     "2027-05-03"
+    ],
+    "bodyHash": [
+     "b7cf64bbbbf2e3a0",
+     "6706fb30f659744d"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "id": "MC1562269",
+   "type": "changed",
+   "title": "(Updated) Sync between Copilot desktop app and Microsoft Edge",
+   "fields": {
+    "title": [
+     "Sync between Copilot desktop app and Microsoft Edge",
+     "(Updated) Sync between Copilot desktop app and Microsoft Edge"
+    ],
+    "end": [
+     "2027-02-17",
+     "2027-03-29"
+    ],
+    "tags": [
+     [
+      "Admin impact",
+      "New feature",
+      "User impact"
+     ],
+     [
+      "Admin impact",
+      "New feature",
+      "Updated message",
+      "User impact"
+     ]
+    ],
+    "bodyHash": [
+     "b44cf91b30bed58e",
+     "c03676db269199b4"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "id": "MC1598968",
+   "type": "new",
+   "title": "Microsoft Office 2016: Retirement of Insert Online Video in Word and PowerPoint",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-19",
+   "id": "MC1598970",
+   "type": "new",
+   "title": "Microsoft Viva Glint: Select a score directly in the Executive Summary report",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-19",
+   "id": "MC1199746",
+   "type": "removed",
+   "title": "Take Action: Out-of-band update to address MSMQ service issues leading to queue operations and resource-related errors",
+   "fields": {}
   }
  ]
 }
