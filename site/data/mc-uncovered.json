@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T05:09:18Z",
+ "generated": "2026-12-19T06:42:21Z",
  "day": "2026-12-19",
  "spec": "5gi",
  "window": {
@@ -12,12 +12,31 @@
    "2026-12-15",
    "2026-12-16",
    "2026-12-17",
-   "2026-12-18"
+   "2026-12-18",
+   "2026-12-19"
   ]
  },
- "mustCover": 7,
+ "mustCover": 9,
  "uncovered": [],
- "skipped": [],
+ "skipped": [
+  {
+   "id": "MC1598968",
+   "title": "Microsoft Office 2016: Retirement of Insert Online Video in Word and PowerPoint",
+   "why": [
+    "major",
+    "act by 2026-12-21",
+    "retirement"
+   ],
+   "action": "2026-12-21",
+   "tech": [
+    "Microsoft 365 apps"
+   ],
+   "first": "2026-12-19",
+   "summary": "",
+   "link": "https://mc.merill.net/message/MC1598968",
+   "skip": "Retires the Insert Online Video dialog in Word 2016 and PowerPoint 2016 only (Office 2016 out of support since 14 October 2025); Microsoft 365 Apps are not affected and nothing changes for identity, detection or data access."
+  }
+ ],
  "viaCampaign": [],
  "rule": "new in the window and major, or with an act-by date, or a retirement, or a plan for change with Admin impact"
 }

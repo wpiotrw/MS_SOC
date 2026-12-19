@@ -6,6 +6,11 @@
    "id": "MC1575863",
    "why": "Power Apps canvas-app UI control (modern table) retires on 1 June 2027; a maker migration with no identity, data-access or detection impact for this SOC.",
    "day": "2026-12-02"
+  },
+  {
+   "id": "MC1598968",
+   "why": "Retires the Insert Online Video dialog in Word 2016 and PowerPoint 2016 only (Office 2016 out of support since 14 October 2025); Microsoft 365 Apps are not affected and nothing changes for identity, detection or data access.",
+   "day": "2026-12-19"
   }
  ]
 }
