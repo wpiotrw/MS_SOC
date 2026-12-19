@@ -1,5 +1,6 @@
 https://learn.microsoft.com/en-us/entra
 https://learn.microsoft.com/en-us/entra/agent-id
+https://learn.microsoft.com/en-us/entra/agent-id/agent-owners-sponsors-managers
 https://learn.microsoft.com/en-us/entra/agent-id/client-id-metadata-documents
 https://learn.microsoft.com/en-us/entra/agent-id/configure-client-id-metadata-document
 https://learn.microsoft.com/en-us/entra/agent-id/create-blueprint
@@ -18,6 +19,7 @@ https://learn.microsoft.com/en-us/entra/architecture/backup-authentication-syste
 https://learn.microsoft.com/en-us/entra/architecture/governance-deployment-employee-access
 https://learn.microsoft.com/en-us/entra/architecture/governance-deployment-intro
 https://learn.microsoft.com/en-us/entra/architecture/governance-deployment-privileged-identities
+https://learn.microsoft.com/en-us/entra/architecture/recoverability-tenant
 https://learn.microsoft.com/en-us/entra/backup
 https://learn.microsoft.com/en-us/entra/backup/backup-difference-report-recovery-model
 https://learn.microsoft.com/en-us/entra/backup/backup-recovery-plans
@@ -34,6 +36,7 @@ https://learn.microsoft.com/en-us/entra/concept-passkey-browser-authentication-f
 https://learn.microsoft.com/en-us/entra/external-id/cross-tenant-access-overview
 https://learn.microsoft.com/en-us/entra/external-id/cross-tenant-access-settings-b2b-direct-connect
 https://learn.microsoft.com/en-us/entra/external-id/customers/ai-agent-toolkit-overview
+https://learn.microsoft.com/en-us/entra/external-id/customers/concept-authentication-methods-customers
 https://learn.microsoft.com/en-us/entra/external-id/customers/concept-bring-your-own-ux
 https://learn.microsoft.com/en-us/entra/external-id/customers/concept-choose-authentication-approach
 https://learn.microsoft.com/en-us/entra/external-id/customers/concept-custom-extensions
@@ -120,6 +123,7 @@ https://learn.microsoft.com/en-us/entra/fundamentals/identity/role-based-access-
 https://learn.microsoft.com/en-us/entra/fundamentals/security-copilot/conditional-access-agent-optimization-passkeys
 https://learn.microsoft.com/en-us/entra/fundamentals/security-copilot/conditional-access-agent-optimization-phased-rollout
 https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults
+https://learn.microsoft.com/en-us/entra/fundamentals/users-default-permissions
 https://learn.microsoft.com/en-us/entra/fundamentals/users-reset-password-azure-portal
 https://learn.microsoft.com/en-us/entra/fundamentals/whatis
 https://learn.microsoft.com/en-us/entra/fundamentals/whats-new
@@ -266,6 +270,7 @@ https://learn.microsoft.com/en-us/entra/id-protection/concept-risky-agents
 https://learn.microsoft.com/en-us/entra/id-protection/howto-export-risk-data
 https://learn.microsoft.com/en-us/entra/id-protection/howto-identity-protection-configure-risk-policies
 https://learn.microsoft.com/en-us/entra/identity
+https://learn.microsoft.com/en-us/entra/identity-platform/access-token-claims-reference
 https://learn.microsoft.com/en-us/entra/identity-platform/access-tokens
 https://learn.microsoft.com/en-us/entra/identity-platform/concept-native-authentication
 https://learn.microsoft.com/en-us/entra/identity-platform/concept-native-authentication-cors

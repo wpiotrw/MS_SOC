@@ -24,6 +24,7 @@ https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicenetworkeve
 https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table
 https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmbrowserextensions-table
 https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmbrowserextensionskb-table
+https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmcertificateinfo-table
 https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwareinventory-table
 https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwarevulnerabilities-table
 https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-disruptionandresponsee

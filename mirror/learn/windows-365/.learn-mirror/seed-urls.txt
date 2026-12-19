@@ -34,6 +34,7 @@ https://learn.microsoft.com/en-us/windows-365/enterprise/move-cloud-pc
 https://learn.microsoft.com/en-us/windows-365/enterprise/provide-cloud-pc-external-identities
 https://learn.microsoft.com/en-us/windows-365/enterprise/purview-customer-key
 https://learn.microsoft.com/en-us/windows-365/enterprise/rdp-multipath
+https://learn.microsoft.com/en-us/windows-365/enterprise/redirections.md
 https://learn.microsoft.com/en-us/windows-365/enterprise/remote-connection-experience
 https://learn.microsoft.com/en-us/windows-365/enterprise/requirements
 https://learn.microsoft.com/en-us/windows-365/enterprise/resize-cloud-pc-bulk

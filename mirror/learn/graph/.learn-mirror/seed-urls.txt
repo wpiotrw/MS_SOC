@@ -147,6 +147,7 @@ https://learn.microsoft.com/en-us/graph/api/resources/security-alerttemplate
 https://learn.microsoft.com/en-us/graph/api/resources/security-auditdata-derived-types
 https://learn.microsoft.com/en-us/graph/api/resources/security-auditlogquery
 https://learn.microsoft.com/en-us/graph/api/resources/security-auditlogrecordtype
+https://learn.microsoft.com/en-us/graph/api/resources/security-automation-rules-overview
 https://learn.microsoft.com/en-us/graph/api/resources/security-casemanagement-case
 https://learn.microsoft.com/en-us/graph/api/resources/security-casemanagement-caseslapolicyentry
 https://learn.microsoft.com/en-us/graph/api/resources/security-casemanagement-comment
@@ -193,6 +194,7 @@ https://learn.microsoft.com/en-us/graph/api/res…
 https://learn.microsoft.com/en-us/graph/api/re…
 https://learn.microsoft.com/en-us/graph/api/security-alert-createalert
 https://learn.microsoft.com/en-us/graph/api/security-alert-movealerts
+https://learn.microsoft.com/en-us/graph/api/security-automationroot-list-rules
 https://learn.microsoft.com/en-us/graph/api/security-casem
 https://learn.microsoft.com/en-us/graph/api/security-casemanagement-activity-update
 https://learn.microsoft.com/en-us/graph/api/security-casemanagement-attachment-download-content
@@ -236,6 +238,7 @@ https://learn.microsoft.com/en-us/graph/permissions-overview
 https://learn.microsoft.com/en-us/graph/permissions-reference
 https://learn.microsoft.com/en-us/graph/profilepriority-configure-profilepropertysetting
 https://learn.microsoft.com/en-us/graph/query-parameters
+https://learn.microsoft.com/en-us/graph/reportroot-concept-overview
 https://learn.microsoft.com/en-us/graph/sdks/create-client
 https://learn.microsoft.com/en-us/graph/security-concept-overview
 https://learn.microsoft.com/en-us/graph/social-intel-concept-overview
