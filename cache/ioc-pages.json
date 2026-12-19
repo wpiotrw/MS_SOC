@@ -477,7 +477,7 @@
 },
 "https://www.huntress.com/blog/stealing-oauth-tokens-through-microsofts-front-door": {
 "iocs": [],
-"read": "2026-11-27"
+"read": "2026-12-19"
 },
 "https://www.huntress.com/blog/token-replay-spray": {
 "iocs": [
@@ -542,7 +542,7 @@
 "In the text: Rather than guessing passwords, the attacker replayed sign-in tokens stolen from victims, and we&#x27;ve traced more than 200,000 failed login attempts from the campaign window bac"
 ]
 ],
-"read": "2026-11-24"
+"read": "2026-12-19"
 },
 "https://www.huntress.com/blog/vendor-credential-enables-unauthorized-access": {
 "iocs": [
@@ -587,15 +587,19 @@
 },
 "https://www.ic3.gov/CSA/2026/260915-2.pdf": {
 "iocs": [],
-"read": "2026-11-27"
+"read": "2026-12-19"
 },
 "https://www.ic3.gov/CSA/2026/260915.pdf": {
 "iocs": [],
-"read": "2026-11-27"
+"read": "2026-12-19"
+},
+"https://www.ic3.gov/CSA/2026/260918.pdf": {
+"iocs": [],
+"read": "2026-12-19"
 },
 "https://www.ic3.gov/CSA/2026/261006.pdf": {
 "iocs": [],
-"read": "2026-11-27"
+"read": "2026-12-19"
 },
 "https://www.ic3.gov/CSA/2026/261008.json": {
 "iocs": [
@@ -1855,11 +1859,11 @@
 },
 "https://www.ic3.gov/CSA/2026/261008.pdf": {
 "iocs": [],
-"read": "2026-11-25"
+"read": "2026-12-19"
 },
 "https://www.ic3.gov/CSA/2026/261020.pdf": {
 "iocs": [],
-"read": "2026-11-25"
+"read": "2026-12-19"
 },
 "https://www.ic3.gov/CSA/2026/261113.csv": {
 "iocs": [
@@ -2030,11 +2034,11 @@
 },
 "https://www.ic3.gov/PSA/2026/PSA261013": {
 "iocs": [],
-"read": "2026-11-25"
+"read": "2026-12-19"
 },
 "https://www.ic3.gov/PSA/2026/PSA261023": {
 "iocs": [],
-"read": "2026-11-25"
+"read": "2026-12-19"
 },
 "https://www.ic3.gov/PSA/2026/PSA261205": {
 "iocs": [
@@ -2629,7 +2633,7 @@
 "IOC table: Setup and verification"
 ]
 ],
-"read": "2026-11-27"
+"read": "2026-12-19"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/09/22/unmasking-eviltokens-getting-to-the-root-of-device-code-phishing/": {
 "iocs": [],
@@ -2637,7 +2641,7 @@
 },
 "https://www.microsoft.com/en-us/security/blog/2026/09/24/beyond-ransomware-tracking-storm-2570-consistent-tradecraft-across-deployments/": {
 "iocs": [],
-"read": "2026-11-27"
+"read": "2026-12-19"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/09/25/storm-3168-agentic-driven-cloud-attacks-using-compromised-service-principals/": {
 "iocs": [
@@ -2657,7 +2661,7 @@
 "IOC table: App Service probing"
 ]
 ],
-"read": "2026-11-27"
+"read": "2026-12-19"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/09/28/needymantis-unpacking-a-post-compromise-malware-family-used-in-targeted-operations/": {
 "iocs": [
@@ -2667,11 +2671,11 @@
 "IOC table: Host name \u00b7 C2 host name"
 ]
 ],
-"read": "2026-11-27"
+"read": "2026-12-19"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/09/29/beyond-source-code-a-path-to-the-keys-to-the-kingdom/": {
 "iocs": [],
-"read": "2026-11-27"
+"read": "2026-12-19"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/09/29/phishing-abuses-rmm-tools-persistent-access/": {
 "iocs": [
@@ -2711,7 +2715,7 @@
 "IOC table: Domains contacted by ScreenConnect clients in observed malicious sessions."
 ]
 ],
-"read": "2026-11-27"
+"read": "2026-12-19"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/09/29/star-blizzard-refines-phishing-and-malware-delivery-with-the-redflick-technique/": {
 "iocs": [
@@ -2831,7 +2835,7 @@
 "In the text: Star Blizzard also continues using email from free providers such as Proton @proton[.]me , particularly in Evilginx spear-phishing operations observed throughout 2026."
 ]
 ],
-"read": "2026-11-27"
+"read": "2026-12-19"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/09/30/unauthenticated-command-injection-on-internet-facing-mail-servers-tracking-cve-2026-73570/": {
 "iocs": [
@@ -2911,7 +2915,7 @@
 "In the text: The actor then downloaded AzCopy from hxxps://aka[.]ms/downloadazcopy-v10-linux and invoked it with an operator-supplied Azure Blob SAS URL targeting wsweb03[.]blob[.]core[.]window"
 ]
 ],
-"read": "2026-11-27"
+"read": "2026-12-19"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/10/14/the-hidden-network-inside-the-phishing-infrastructure-ecosystem-powering-global-cybercrime/": {
 "iocs": [
@@ -2921,7 +2925,7 @@
 "In the text: In one case, the actor created an environment, likely using AI, named \u201cJewish Choice\u201d under the guise of a nonprofit organization and associated it with jewishchoice[.]org , a doma"
 ]
 ],
-"read": "2026-11-25"
+"read": "2026-12-19"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/": {
 "iocs": [
