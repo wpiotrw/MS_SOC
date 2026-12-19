@@ -1,7 +1,7 @@
 {
  "read": "2026-12-19",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 692,
+ "count": 693,
  "note": null,
  "messages": [
   {
@@ -19403,6 +19403,29 @@
    "rm": []
   },
   {
+   "id": "MC1599358",
+   "title": "Updates available for Microsoft 365 Apps for Semi-Annual Enterprise Channel",
+   "services": [
+    "Microsoft 365 apps"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-19",
+   "end": "2027-01-02",
+   "modified": "2026-12-19",
+   "tags": [
+    "Feature update"
+   ],
+   "summary": "We've released updates to the following update channel for Microsoft 365 Apps: Semi-Annual Enterprise Channel [When this will happen:] We'll be gradually rolling out this update of Microsoft 365 Apps to users on that update channel starting December 19th, 2026 (PST). [How this will affect your organization:] If your Microsoft 365 Apps clients are configured to automatically update from the Office …",
+   "when": "We'll be gradually rolling out this update of Microsoft 365 Apps to users on that update channel starting December 19th, 2026 (PST).",
+   "prepare": "To get more details about this update view the following release notes: Semi-Annual Enterprise Channel.",
+   "dates": [],
+   "bodyHash": "12f8a47a0f8f824e",
+   "rm": []
+  },
+  {
    "id": "MC676299",
    "title": "(Updated) Retirement of Exchange Web Services in Exchange Online",
    "services": [
@@ -24113,6 +24136,13 @@
    "id": "MC1599021",
    "type": "new",
    "title": "Updates available for Microsoft 365 Apps for Monthly Enterprise Channel",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-19",
+   "id": "MC1599358",
+   "type": "new",
+   "title": "Updates available for Microsoft 365 Apps for Semi-Annual Enterprise Channel",
    "fields": {}
   }
  ]
