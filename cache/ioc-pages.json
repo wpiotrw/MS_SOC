@@ -145,7 +145,7 @@
 },
 "https://pushsecurity.com/blog/authorization-phishing": {
 "iocs": [],
-"read": "2026-11-27"
+"read": "2026-12-19"
 },
 "https://specterops.io/blog/2026/10/17/connectwise-skykick-breach-microsoft-365/": {
 "iocs": [
@@ -473,7 +473,7 @@
 "IOC table: Resource Development \u00b7 Stage Capabilities: Link Target ( T1608.005 )"
 ]
 ],
-"read": "2026-11-27"
+"read": "2026-12-19"
 },
 "https://www.huntress.com/blog/stealing-oauth-tokens-through-microsofts-front-door": {
 "iocs": [],
@@ -583,7 +583,7 @@
 },
 "https://www.ic3.gov/CSA/2026/260826.pdf": {
 "iocs": [],
-"read": "2026-11-27"
+"read": "2026-12-19"
 },
 "https://www.ic3.gov/CSA/2026/260915-2.pdf": {
 "iocs": [],
@@ -2030,7 +2030,7 @@
 },
 "https://www.ic3.gov/PSA/2026/PSA260901": {
 "iocs": [],
-"read": "2026-11-27"
+"read": "2026-12-19"
 },
 "https://www.ic3.gov/PSA/2026/PSA261013": {
 "iocs": [],
