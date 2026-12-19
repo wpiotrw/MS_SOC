@@ -61,7 +61,8 @@ jobs:
         env:
           AZURE_TENANT_ID: ${{ vars.DEV_TENANT_ID }}
           AZURE_CLIENT_ID: ${{ vars.DEV_CLIENT_ID }}
-        run: timeout 600 python3 tools/graph_sp.py site/data/graph-sp-dev.json site/data/graph-sp-dev-history.json
+        # 5ik (19 XII 2026, #2): graph-sp-dev.json is written only on change; stamp after every good read for the guard
+        run: timeout 600 python3 tools/graph_sp.py site/data/graph-sp-dev.json site/data/graph-sp-dev-history.json && python3 tools/stamp.py graphsp-dev
       - name: What the developer tenant has and ours not yet (CLAUDE.md 5ef)
         if: ${{ vars.DEV_TENANT_ID != '' && vars.DEV_CLIENT_ID != '' }}
         run: |
@@ -109,6 +110,7 @@ jobs:
           git add site/data/graph-sp-dev.json site/data/graph-sp-dev-history.json site/data/roles-dev.json 2>/dev/null || true
           git add site/data/api-surfaces.json 2>/dev/null || true
           git add site/data/fresh/graphsp.json 2>/dev/null || true   # 5ik: the guard's proof that graph_sp read the tenant
+          git add site/data/fresh/graphsp-dev.json 2>/dev/null || true   # 5ik #2: the same proof for the developer tenant
           if git diff --cached --quiet; then echo "No change."; else
             python3 tools/stamp.py tenant || true; git add site/data/fresh   # CLAUDE.md 5cz
             # a new Graph permission or role change goes live now, not with the next morning run (5cy)

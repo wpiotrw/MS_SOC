@@ -26683,6 +26683,9 @@ przegląd otwartych zgłoszeń) wg `routines/naprawiacz.md`. Naprawiacz sam wybi
 może zmieniać kod strony w CLAUDE.md z bramką, zamyka issue po dowodzie. Piotra pyta tylko o: sekrety i uprawnienia,
 koszty i limit SWA, usuwanie danych/historii, treść strony poza naprawą błędu, trzy nieudane przebiegi (etykieta
 `zgoda-piotra`, pierwsza linia ZGODA POTRZEBNA). Issues są publiczne: bez surowych logów i identyfikatorów.
+19 XII 2026, #2 - naprawiacz: graph-sp-dev.json ("read" stal 30 h) zapisywany tylko przy zmianie, wiec falszywy alarm;
+stempel `stamp.py graphsp-dev` po udanym odczycie dzierzawy deweloperskiej (fpa-tenant.yml), guard_runs.py czyta
+fresh/graphsp-dev.json "at" (8 h) zamiast graph-sp-dev.json "read" (30 h) - surowiej, awaria odczytu nadal widoczna.
 
 **§5ij (17 XII 2026)** — "GRAPH PERMISSIONS · LAST 7 DAYS" NA GORZE ZAKLADKI GRAPH API. Piotr: "sekcja z uprawnieniami
 nowymi / zaktualizowanymi / usunietymi z ostatnich 7 dni"; po czterech makietach: "duze zielone napisy psuja widok",
