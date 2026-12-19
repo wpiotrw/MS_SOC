@@ -26674,7 +26674,15 @@ decyzje Piotrowi; przebieg 03:53 sam przestawil kontrole na fresh/tenant.json (e
 continue-on-error, a stempel tenant powstaje i przy jego awarii. Poprawka: fpa-tenant.yml po udanym odczycie robi
 `stamp.py graphsp` (site/data/fresh/graphsp.json, strona go nie czyta - KEYS bez zmian), guard_runs.py sprawdza oba
 stemple (limit 8 h). Wniosek dla routine: decyzja projektowa zgloszona jako ATTENTION nie jest zmieniana przez
-kolejny przebieg (straznik.md, "Decyzje Piotra").
+kolejny przebieg.
+19 XII 2026, 08:49 - Piotr: "strażnik miał tobie zgłaszać problemy i miałeś reagować sam … teraz ja muszę pilnować
+strażnika? … miało być automatycznie, chyba że naprawdę potrzebna jest moja zgoda". Zmiana: strażnik (Sonnet) nie pyta
+Piotra - czego sam bezpiecznie nie naprawi, zakłada issue z etykietą `straznik` i uruchamia (fire_trigger) routine
+"MS SOC - naprawiacz GuardZilla" (trig_01VWoqJRwSjAvRo1NbXhJciT, Opus, auto, push; poza tym codziennie 13:23 Warszawa
+przegląd otwartych zgłoszeń) wg `routines/naprawiacz.md`. Naprawiacz sam wybiera wariant poprawki (opisuje w issue),
+może zmieniać kod strony w CLAUDE.md z bramką, zamyka issue po dowodzie. Piotra pyta tylko o: sekrety i uprawnienia,
+koszty i limit SWA, usuwanie danych/historii, treść strony poza naprawą błędu, trzy nieudane przebiegi (etykieta
+`zgoda-piotra`, pierwsza linia ZGODA POTRZEBNA). Issues są publiczne: bez surowych logów i identyfikatorów.
 
 **§5ij (17 XII 2026)** — "GRAPH PERMISSIONS · LAST 7 DAYS" NA GORZE ZAKLADKI GRAPH API. Piotr: "sekcja z uprawnieniami
 nowymi / zaktualizowanymi / usunietymi z ostatnich 7 dni"; po czterech makietach: "duze zielone napisy psuja widok",
