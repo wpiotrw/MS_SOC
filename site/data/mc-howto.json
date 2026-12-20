@@ -2232,6 +2232,81 @@
      "says": "A second post on the same storage validation change, updated 16 December 2026, tagged for January 2027."
     }
    ]
+  },
+  {
+   "key": "copilot-credits-frontier-agents-spending-policy",
+   "ids": [
+    "MC1584660"
+   ],
+   "title": "Sales Development Agent and Service Agent billed in Copilot Credits: check which spending policies exist and what they cover",
+   "scriptable": true,
+   "checked": "2026-12-20",
+   "sdk": "Microsoft Graph PowerShell SDK (Microsoft.Graph.Authentication: Invoke-MgGraphRequest against the beta Cost Management API)",
+   "blocks": [
+    {
+     "t": "List the Copilot Credits spending policies",
+     "kind": "read",
+     "scopes": "CopilotCostManagement-Policy.Read.All",
+     "code": "# Read only. Lists the Copilot Credits spending policies of the tenant (Microsoft 365 Copilot Cost Management API, beta).\n# No policy at all = the Sales Development and Service agents lose their 60-day grace after 7 December 2026 (MC1584660).\nConnect-MgGraph -Scopes 'CopilotCostManagement-Policy.Read.All' -NoWelcome\n$uri = 'https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies'\n$policies = @()\nwhile ($uri) {\n    $page = Invoke-MgGraphRequest -Method GET -Uri $uri -OutputType PSObject\n    $policies += $page.value\n    $uri = $page.'@odata.nextLink'\n}\n$policies | ForEach-Object { [pscustomobject]@{ Id = $_.id; Type = $_.'@odata.type'; Policy = ($_ | ConvertTo-Json -Depth 4 -Compress) } }",
+     "src": [
+      "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview"
+     ]
+    },
+    {
+     "t": "List the agents and services one spending policy covers",
+     "kind": "read",
+     "scopes": "CopilotCostManagement-Policy.Read.All",
+     "code": "# Read only. For one spending policy, lists the agents and services it covers (serviceSettings), to see whether\n# the Sales Development agent is included. Replace <policy-id> with an Id from the previous block.\nConnect-MgGraph -Scopes 'CopilotCostManagement-Policy.Read.All' -NoWelcome\n$policyId = '<policy-id>'\n$uri = \"https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/$policyId/serviceSettings\"\n$page = Invoke-MgGraphRequest -Method GET -Uri $uri -OutputType PSObject\n$page.value | ForEach-Object { $_ | ConvertTo-Json -Depth 4 -Compress }",
+     "src": [
+      "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview",
+      "https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/spend-policy"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "t": "Message Center MC1584660",
+     "u": "https://deltapulse.app/item/MC1584660",
+     "says": "From 7 December 2026 the Sales Development and Service agents consume Copilot Credits and are governed through Agent 365; after 60 days an active Copilot Credits spending policy is required."
+    },
+    {
+     "t": "Microsoft 365 Copilot Cost Management API overview (beta)",
+     "u": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview",
+     "says": "Spending policies are managed through Microsoft Graph under /copilot/costManagement (beta); CopilotCostManagement-Policy.Read.All reads policies and service settings, and the permission may not yet appear in the Entra permission picker."
+    },
+    {
+     "t": "Configure spending policies for the Sales Development agent (preview)",
+     "u": "https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/spend-policy",
+     "says": "Each agent manager needs coverage by a spending policy that includes the Sales Development agent in its selected agents and services; when credits run out, new campaigns and outreach are blocked."
+    }
+   ]
+  },
+  {
+   "key": "copilot-pages-notebooks-onedrive",
+   "ids": [
+    "MC1449182"
+   ],
+   "title": "Copilot Pages and Notebooks created in OneDrive for Business",
+   "scriptable": false,
+   "checked": "2026-12-20",
+   "why": "Creation is controlled by the Cloud Policy setting 'Create and view Copilot Pages and Copilot Notebooks' and new pages follow existing OneDrive governance; the older SharePoint Embedded container is managed with SharePoint Online PowerShell, not Graph, Exchange Online or Teams PowerShell, so no script is offered here.",
+   "sources": [
+    {
+     "t": "Message Center MC1449182",
+     "u": "https://deltapulse.app/item/MC1449182",
+     "says": "From mid-October 2026 new Copilot Pages and Notebooks are stored in OneDrive for Business, so OneDrive governance, retention and lifecycle apply; existing content is unchanged."
+    },
+    {
+     "t": "Admin policies for Copilot Pages and Copilot Notebooks",
+     "u": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+     "says": "Creation of Copilot Pages and Notebooks is controlled through the Cloud Policy setting 'Create and view Copilot Pages and Copilot Notebooks', enabled by default."
+    },
+    {
+     "t": "Overview of Copilot Pages and Copilot Notebooks storage",
+     "u": "https://learn.microsoft.com/microsoft-365/loop/cpcn-storage",
+     "says": "New pages and notebooks count against the user's OneDrive quota and follow the OneDrive deletion lifecycle; items created before November 2025 stay in a user-owned SharePoint Embedded container named Loop."
+    }
+   ]
   }
  ]
 }
