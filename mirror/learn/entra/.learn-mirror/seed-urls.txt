@@ -132,6 +132,7 @@ https://learn.microsoft.com/en-us/entra/global-secure-access/concept-ai-agent-di
 https://learn.microsoft.com/en-us/entra/global-secure-access/concept-bring-your-own-device
 https://learn.microsoft.com/en-us/entra/global-secure-access/concept-connector-groups
 https://learn.microsoft.com/en-us/entra/global-secure-access/concept-connectors
+https://learn.microsoft.com/en-us/entra/global-secure-access/concept-mcp-server-discovery
 https://learn.microsoft.com/en-us/entra/global-secure-access/concept-private-access-sign-in-every-time
 https://learn.microsoft.com/en-us/entra/global-secure-access/concept-resilient-access
 https://learn.microsoft.com/en-us/entra/global-secure-access/concept-secure-enterprise-browser
