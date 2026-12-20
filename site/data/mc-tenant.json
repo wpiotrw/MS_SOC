@@ -1,7 +1,7 @@
 {
  "read": "2026-12-20",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 694,
+ "count": 691,
  "note": null,
  "messages": [
   {
@@ -5517,38 +5517,6 @@
    "rm": []
   },
   {
-   "id": "MC1435782",
-   "title": "Microsoft Entra ID: Retirement of custom CSS positioning properties in custom branding",
-   "services": [
-    "Microsoft Entra"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": true,
-   "actionBy": null,
-   "start": "2026-07-21",
-   "end": "2026-12-20",
-   "modified": "2026-07-31",
-   "tags": [
-    "Admin impact",
-    "Retirement",
-    "User impact"
-   ],
-   "summary": "[What and Why] To align with Microsoft's Secure Future Initiative (SFI) and its focus on identity security and phishing resistance, Microsoft is enhancing Microsoft Entra custom branding to support more secure, reliable, and consistent sign in experiences. Beginning in October 2026 , Microsoft Entra ID will retire support for custom CSS positioning properties used in custom branding. Full retireme…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Beginning in October 2026 , Microsoft Entra ID will retire support for custom CSS positioning properties used in custom branding.",
-    "General Availability (Worldwide and GCC): Beginning in October 2026 and expected to complete by late November 2026.",
-    "Organizations that do not use custom CSS positioning properties as of July 21, 2026, are not affected and will not be able to use these properties going forward.",
-    "Existing tenants that currently use custom CSS positioning properties can continue using them until October 2026.",
-    "Beginning on October 26, 2026, the affected positioning properties will no longer be honored and will stop functioning.",
-    "New Microsoft Entra ID tenants created after January 5, 2026, do not have custom CSS available for company branding."
-   ],
-   "bodyHash": "d9cd4a14440154e7",
-   "rm": []
-  },
-  {
    "id": "MC1437457",
    "title": "UPDATED: Azure outage affecting Windows Updates and related services",
    "services": [
@@ -6762,38 +6730,6 @@
    "prepare": null,
    "dates": [],
    "bodyHash": "26888b5ee4cf1342",
-   "rm": []
-  },
-  {
-   "id": "MC1458474",
-   "title": "Microsoft Entra ID: Retirement of custom CSS layout and positioning properties in company branding",
-   "services": [
-    "Microsoft Entra"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": true,
-   "actionBy": "2026-10-26",
-   "start": "2026-08-21",
-   "end": "2026-12-20",
-   "modified": "2026-08-21",
-   "tags": [
-    "Admin impact",
-    "Retirement",
-    "User impact"
-   ],
-   "summary": "[What and why] Action required only for organizations that use custom CSS layout and positioning properties. Organizations that were not using Custom CSS as of July 21, 2026, are not affected and cannot begin using it going forward. Microsoft Entra External ID tenants are not affected by this change. You're receiving this notification because you're associated with one or more Azure subscriptions …",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Organizations that were not using Custom CSS as of July 21, 2026, are not affected and cannot begin using it going forward.",
-    "To support Microsoft's Secure Future Initiative (SFI) and strengthen protection against phishing attacks, Microsoft Entra ID will retire support for custom CSS layout and positioning properties used in company branding beginning late October 2026.",
-    "These properties will be retired by late October 2026 and may require you to take action if they are used in your configuration.",
-    "July 21, 2026: Organizations that are not already using these custom CSS properties can no longer begin using them in Microsoft Entra ID custom branding configurations.",
-    "Late October 2026: Microsoft Entra ID will retire custom CSS layout and positioning properties globally.",
-    "Beginning July 21, 2026, Microsoft Entra ID will no longer allow new use of custom CSS in custom branding configurations."
-   ],
-   "bodyHash": "57580090f285cbe8",
    "rm": []
   },
   {
@@ -14039,32 +13975,6 @@
    "rm": [
     "573450"
    ]
-  },
-  {
-   "id": "MC1536057",
-   "title": "Increasing user exception limit to 10,000 for Standard-Deferred release preferences",
-   "services": [
-    "Microsoft 365 suite"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-11-03",
-   "end": "2026-12-20",
-   "modified": "2026-11-03",
-   "tags": [
-    "Admin impact",
-    "Feature update"
-   ],
-   "summary": "[What and Why:] We heard your feedback that the 100-user exception limit was too small to support meaningful pilot and validation audiences, particularly in larger organizations. We previously introduced Microsoft Entra ID group support to simplify audience management. We are now increasing the exception limit from 100 to 10,000 users per tenant, giving administrators more flexibility to manage re…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "General Availability (Worldwide): We will begin rolling out in late October 2026 and expect to complete by mid-November 2026."
-   ],
-   "bodyHash": "22f286b0be0ddc41",
-   "rm": []
   },
   {
    "id": "MC1536058",
@@ -23988,6 +23898,27 @@
    "id": "MC1599509",
    "type": "new",
    "title": "Dynamics 365: Critical security updates and service disruption",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-20",
+   "id": "MC1435782",
+   "type": "removed",
+   "title": "Microsoft Entra ID: Retirement of custom CSS positioning properties in custom branding",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-20",
+   "id": "MC1458474",
+   "type": "removed",
+   "title": "Microsoft Entra ID: Retirement of custom CSS layout and positioning properties in company branding",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-20",
+   "id": "MC1536057",
+   "type": "removed",
+   "title": "Increasing user exception limit to 10,000 for Standard-Deferred release preferences",
    "fields": {}
   }
  ]
