@@ -1,6 +1,6 @@
 {
  "about": "Detections (KQL) found on detections.ai for the portal: titles, authors, short descriptions and links only - the query text stays on detections.ai (its licence is not known). Written by the scheduled task \"MS SOC BRIEF - analizy po porannym\" (routines/po-porannym.md, 5ig) through the Detections_AI MCP server (routines/detectionsai.md). CLAUDE.md 5ic, 5id: also cves (KQL by CVE id), iocs (how many of an incident's indicators other intel names - report titles only, intel pages need sign-in), leads (reports about Microsoft not yet in Threat Research), popular (most copied).",
- "read": "2026-12-19T08:44Z",
+ "read": "2026-12-20T08:45Z",
  "by": "morning routine",
  "source": "https://detections.ai",
  "stories": {
@@ -496,62 +496,32 @@
   ],
   "storm-0940-artex-connectwise-2026-10": [
    {
-    "id": "01a23497-935b-7711-91fb-66207cfc56e8",
-    "title": "Storm-0940 web runtime deleting files it recently created (tuned)",
-    "author": "detections.ai",
+    "id": "01a1e4c9-4b5b-7408-a74c-203bac999545",
+    "title": "ARTEX Agent Artifacts on Endpoints",
+    "author": "AwaisM",
     "ws": "Community",
-    "created": "2026-12-02",
-    "copies": 2,
+    "created": "2026-11-16",
+    "copies": 361,
     "platforms": [
-     "linux",
      "windows"
     ],
-    "desc": "Detects scenarios where a web runtime or associated process creates files in upload directories and subsequently deletes them within a short window, often...",
-    "url": "https://detections.ai/detections/01a23497-935b-7711-91fb-66207cfc56e8"
+    "desc": "Hunts naming artifacts reported in ARTEX-driven intrusions, such as artex-probe files and injected accounts.",
+    "url": "https://detections.ai/detections/01a1e4c9-4b5b-7408-a74c-203bac999545"
    },
    {
-    "id": "01a1d548-d998-7751-b43a-e7e47790007c",
-    "title": "Storm-0940 ARTEX password spray followed by OAuth app credential abuse",
-    "author": "detections.ai",
-    "ws": "Community",
-    "created": "2026-11-13",
-    "copies": 95,
+    "id": "01a255cf-072f-77fb-965b-ef1e25f95a30",
+    "title": "ARTEX / Super Intelligence campaign infrastructure IP sweep (102 IPs)",
+    "author": "Arnold Chan",
+    "ws": "Defender - KQL",
+    "created": "2026-12-08",
+    "copies": 3,
     "platforms": [
+     "windows",
      "azure",
-     "office_365",
-     "saas_application"
+     "network_generic"
     ],
-    "desc": "Detects a password spray attack pattern (characterized by multiple failed authentication attempts across numerous distinct accounts from a single source IP...",
-    "url": "https://detections.ai/detections/01a1d548-d998-7751-b43a-e7e47790007c"
-   },
-   {
-    "id": "01a1aae6-d9f9-7129-8fda-a4ff068e3bfc",
-    "title": "Storm-0940 Known IOC IP Sign-In and Microsoft Graph Activity",
-    "author": "Kaung Khant Ko",
-    "ws": "Community",
-    "created": "2026-11-05",
-    "copies": 22,
-    "platforms": [
-     "azure",
-     "office_365",
-     "saas_application"
-    ],
-    "desc": "Detects sign-in events and Microsoft Graph API activities originating from known Indicator of Compromise (IOC) IP addresses associated with Storm-0940...",
-    "url": "https://detections.ai/detections/01a1aae6-d9f9-7129-8fda-a4ff068e3bfc"
-   },
-   {
-    "id": "01a1aa77-a099-7327-adc4-1d84b2c8dba0",
-    "title": "Storm-0940 High-Volume Password Spray Against M365",
-    "author": "Kaung Khant Ko",
-    "ws": "Community",
-    "created": "2026-11-05",
-    "copies": 12,
-    "platforms": [
-     "office_365",
-     "azure"
-    ],
-    "desc": "This rule detects high-volume password spraying activity against Microsoft Entra ID (M365) sign-ins.",
-    "url": "https://detections.ai/detections/01a1aa77-a099-7327-adc4-1d84b2c8dba0"
+    "desc": "Detects network connections, sign-ins, and activity associated with known ARTEX / Super Intelligence automated attack infrastructure IP addresses.",
+    "url": "https://detections.ai/detections/01a255cf-072f-77fb-965b-ef1e25f95a30"
    }
   ],
   "storm-3168-agentic-azure-2026-09": [
@@ -1270,7 +1240,7 @@
     "platforms": [
      "windows"
     ],
-    "desc": "Detects potential SafePay ransomware activity by correlating mass file encryption (.safepay extension) with the creation of potential ransom notes and...",
+    "desc": "Detects potential SafePay ransomware activity by correlating mass file encryption (.safepay extension) with ransom notes and self-deletion.",
     "url": "https://detections.ai/detections/01a166ac-69e6-72bd-a930-48260a79ca6f"
    },
    {
@@ -1283,7 +1253,7 @@
     "platforms": [
      "windows"
     ],
-    "desc": "Detects attempts to disable or tamper with Windows Defender settings, services, or registry keys via command-line execution (such as reg.exe, PowerShell, or...",
+    "desc": "Detects attempts to disable or tamper with Windows Defender settings, services, or registry keys via command-line execution.",
     "url": "https://detections.ai/detections/01a166ab-5bbb-73fb-ae99-2d120095c847"
    },
    {
@@ -1296,7 +1266,7 @@
     "platforms": [
      "windows"
     ],
-    "desc": "Detects the correlation of two or more distinct discovery tools or artifacts (such as SharpShares, NetScan, NetExec, ShareFinder, and specific nltest.exe...",
+    "desc": "Detects two or more distinct discovery tools or artifacts executed on the same device within one hour.",
     "url": "https://detections.ai/detections/01a166ab-77e1-7318-88d9-c51e5e96523c"
    },
    {
@@ -1309,7 +1279,7 @@
     "platforms": [
      "windows"
     ],
-    "desc": "Detects attempts to inhibit system recovery by stopping the Volume Shadow Copy Service (VSS) using utilities like net, net1, or sc, or deleting shadow...",
+    "desc": "Detects attempts to inhibit system recovery by stopping the Volume Shadow Copy Service or deleting shadow copies.",
     "url": "https://detections.ai/detections/01a166ad-c9c8-74cd-bdf7-f90f0427a64e"
    }
   ],
@@ -1324,7 +1294,7 @@
     "platforms": [
      "network_generic"
     ],
-    "desc": "Threat hunting query designed to identify suspicious FortiGate SSL-VPN and administrative authentication activity that may indicate credential abuse...",
+    "desc": "Threat hunting query designed to identify suspicious FortiGate SSL-VPN and administrative authentication activity after the FortiBleed exposure.",
     "url": "https://detections.ai/detections/019edfca-6828-70f8-8fb9-ce47dc93b954"
    },
    {
@@ -1337,7 +1307,7 @@
     "platforms": [
      "windows"
     ],
-    "desc": "This rule detects network connections to known IP addresses associated with FortiBleed activity, categorizing them by their suspected role (e.g., C2,...",
+    "desc": "This rule detects network connections to known IP addresses associated with FortiBleed activity, categorizing them by their suspected role.",
     "url": "https://detections.ai/detections/019ef92a-1ea4-76b4-a607-c8d10aa5edcf"
    },
    {
@@ -1361,9 +1331,9 @@
     "author": "",
     "ws": "Community",
     "created": "2026-12-18",
-    "copies": 2,
+    "copies": 6,
     "platforms": [],
-    "desc": "An IIS web server looks up its hidden ASP.NET signing keys in system settings and then connects out or saves staged data, showing attackers are stealing...",
+    "desc": "An IIS web server looks up its hidden ASP.NET signing keys and then connects out or saves staged data, showing key theft for persistence.",
     "url": "https://detections.ai/detections/01a28a4b-05cd-7599-87bd-153f16f12536"
    },
    {
@@ -1378,7 +1348,7 @@
      "azure",
      "office_365"
     ],
-    "desc": "Performs a broad IOC sweep across Microsoft Defender XDR advanced hunting tables for the EtherSnake and NemesIIS campaigns, searching for specific file...",
+    "desc": "Performs a broad IOC sweep across Microsoft Defender XDR advanced hunting tables for the EtherSnake and NemesIIS campaigns.",
     "url": "https://detections.ai/detections/01a288ed-465f-737c-bc89-7b09e903dba3"
    },
    {
@@ -1387,11 +1357,11 @@
     "author": "detections.ai",
     "ws": "Community",
     "created": "2026-12-16",
-    "copies": 9,
+    "copies": 10,
     "platforms": [
      "windows"
     ],
-    "desc": "Detects XMRig cryptocurrency miner deployment on IIS hosts (NemesIIS) by identifying miner command-line arguments or outbound network connections to common...",
+    "desc": "Detects XMRig cryptocurrency miner deployment on IIS hosts after NemesIIS exploitation.",
     "url": "https://detections.ai/detections/01a27f13-82ae-75dd-a7bb-073e0dd53ade"
    },
    {
@@ -1404,7 +1374,7 @@
     "platforms": [
      "windows"
     ],
-    "desc": "Detects mass file creation or renaming activities using the .sorry extension by a single process, alongside the creation of the Weaxor-style 'RECOVERY...",
+    "desc": "Detects mass file creation or renaming with the .sorry extension by a single process together with a Weaxor-style ransom note.",
     "url": "https://detections.ai/detections/01a27f14-320d-73f7-afc0-5d234857f951"
    },
    {
@@ -1413,7 +1383,7 @@
     "author": "AwaisM",
     "ws": "Community",
     "created": "2026-12-10",
-    "copies": 238,
+    "copies": 241,
     "platforms": [
      "windows"
     ],
@@ -1432,7 +1402,7 @@
     "platforms": [
      "windows"
     ],
-    "desc": "Medusa Ransomware Script Execution",
+    "desc": "Medusa Ransomware Script Execution.",
     "url": "https://detections.ai/detections/019d643a-35bf-76c3-9172-b516f48cda69"
    },
    {
@@ -1445,7 +1415,7 @@
     "platforms": [
      "network_generic"
     ],
-    "desc": "This query detects network communication to known Command and Control (C2) IP addresses used by the Medusa ransomware group, often via malicious SimpleHelp...",
+    "desc": "This query detects network communication to known Command and Control (C2) IP addresses used by the Medusa ransomware group.",
     "url": "https://detections.ai/detections/019ef5f1-3eeb-77ad-8b25-fb8f644d2df2"
    }
   ],
@@ -1458,7 +1428,7 @@
     "created": "2025-09-26",
     "copies": 5,
     "platforms": [],
-    "desc": "KQL Query from file: Homoglyph Attack Indicators",
+    "desc": "Lists active high-confidence threat intelligence indicators tagged homoglyph.",
     "url": "https://detections.ai/detections/0199868f-a21e-76da-86af-1afcd603cda0"
    },
    {
@@ -1471,7 +1441,7 @@
     "platforms": [
      "office_365"
     ],
-    "desc": "Detects inbound emails where the sender domain or embedded URLs use Punycode (xn--) or homoglyph-based lookalikes of trusted brand domains (e.g., Microsoft,...",
+    "desc": "Detects inbound emails where the sender domain or embedded URLs use Punycode or homoglyph lookalikes of trusted brand domains.",
     "url": "https://detections.ai/detections/01a0d95d-4127-709e-8b27-09c834324ab9"
    },
    {
@@ -1484,7 +1454,7 @@
     "platforms": [
      "office_365"
     ],
-    "desc": "This rule detects potential phishing attempts where the sender's display name is formatted as an email address and the sender's domain uses a capital 'I'...",
+    "desc": "Detects phishing where the display name looks like an email address and the sender domain uses a homoglyph of a known provider.",
     "url": "https://detections.ai/detections/01a0e8e8-3cbb-71ec-8009-1dd6e3113840"
    },
    {
@@ -1497,7 +1467,7 @@
     "platforms": [
      "office_365"
     ],
-    "desc": "This rule detects potential phishing attempts by identifying emails where the sender's address contains international (Cyrillic) characters that look...",
+    "desc": "Detects emails whose sender address contains Cyrillic characters that look like Latin ones (homoglyphs) with phishing words in the subject.",
     "url": "https://detections.ai/detections/019f1a5b-b5a6-702a-999d-5ebea1dc5ea6"
    }
   ],
@@ -1512,7 +1482,7 @@
     "platforms": [
      "windows"
     ],
-    "desc": "Detects process execution patterns and indicators associated with the DEUTZ SerDia zz9911 info stealer, including specific command line parameters, DLL loads...",
+    "desc": "Detects process execution patterns and indicators associated with the DEUTZ SerDia zz9911 info stealer.",
     "url": "https://detections.ai/detections/ec8866bb-61bd-5a2e-bf59-e9c3a79b4e5e"
    },
    {
@@ -1525,7 +1495,7 @@
     "platforms": [
      "windows"
     ],
-    "desc": "Detects known indicators of compromise (IOCs) associated with the DEUTZ SerDia supply-chain attack (ZZStealer / zz9911), including specific file hashes, mali...",
+    "desc": "Detects known indicators of compromise associated with the DEUTZ SerDia supply-chain attack (ZZStealer / zz9911) in DeviceFileEvents.",
     "url": "https://detections.ai/detections/49ae0d37-ef79-5b79-b5c7-50177009a635"
    },
    {
@@ -1538,7 +1508,7 @@
     "platforms": [
      "windows"
     ],
-    "desc": "Detects process execution activity associated with the DEUTZ SerDia supply-chain attack (ZZStealer / zz9911), including suspicious child processes spawned by...",
+    "desc": "Detects process activity associated with the DEUTZ SerDia supply-chain attack, including suspicious child processes of DeutzUpdateTool.exe.",
     "url": "https://detections.ai/detections/313f4841-b57e-5fd4-9260-c6547cc6a430"
    },
    {
@@ -1551,7 +1521,7 @@
     "platforms": [
      "windows"
     ],
-    "desc": "Detects process execution events containing indicators of compromise related to the DEUTZ SerDia supply-chain attack (zz9911 campaign artifacts).",
+    "desc": "Detects process events containing zz9911 campaign artifacts of the DEUTZ SerDia supply-chain attack in command lines or file names.",
     "url": "https://detections.ai/detections/4106cfc6-dea7-527d-b745-8235cdef7f8e"
    },
    {
@@ -1564,7 +1534,7 @@
     "platforms": [
      "windows"
     ],
-    "desc": "Detects the presence of known SHA256 hashes of dropped scripts, DLLs, and binaries associated with the DEUTZ SerDia supply-chain attack using DeviceFileEvents.",
+    "desc": "Detects known SHA256 hashes of scripts, DLLs and binaries dropped in the DEUTZ SerDia supply-chain attack.",
     "url": "https://detections.ai/detections/78ce5d9c-c592-5dbb-9b81-00d2baa9b126"
    }
   ],
@@ -1579,7 +1549,7 @@
     "platforms": [
      "windows"
     ],
-    "desc": "This rule monitors for execution of files with specific SHA256 hashes known to be malicious, and network connections to a known malicious domain associated...",
+    "desc": "This rule monitors for execution of files with specific SHA256 hashes known to be malicious, and network connections to a known malicious domain.",
     "url": "https://detections.ai/detections/01a0d8ac-cce5-7718-980e-6256a8f43c40"
    },
    {
@@ -1592,7 +1562,7 @@
     "platforms": [
      "windows"
     ],
-    "desc": "Detects reconnaissance and situational-awareness collection commands (e.g., tasklist, systeminfo, wmic, powershell) executed by processes matching suspected...",
+    "desc": "Detects reconnaissance and situational-awareness collection commands executed by processes matching suspected CHOSEN BRICK persistence artifacts.",
     "url": "https://detections.ai/detections/01a0c824-1126-7063-9d15-21520784fb94"
    },
    {
@@ -1605,7 +1575,7 @@
     "platforms": [
      "windows"
     ],
-    "desc": "This rule detects modifications to Windows 'Run' registry keys, specifically monitoring for the creation or value setting of keys associated with known...",
+    "desc": "Detects creation of Windows Run registry keys named SMQDService or winappx, used for persistence.",
     "url": "https://detections.ai/detections/01a0c799-cfb6-74f9-b59e-ab5ab752e3bb"
    }
   ],
@@ -1620,12 +1590,27 @@
     "platforms": [
      "network_generic"
     ],
-    "desc": "Detects alerts that reference specific CVEs historically exploited by the threat group QTFY against internet-facing applications, including common...",
+    "desc": "Detects alerts that reference specific CVEs historically exploited by the threat group QTFY against internet-facing applications.",
     "url": "https://detections.ai/detections/01a0992e-599f-70c9-adad-a4c4da28f66a"
    }
   ]
  },
  "daily": [
+  {
+   "id": "c5dfa615-6707-5fba-9851-02dc9b008a40",
+   "title": "Attacker MFA Device Registration After Sign-In Failures",
+   "author": "detections.ai",
+   "ws": "Hunt Packages",
+   "created": "2026-12-20",
+   "copies": 0,
+   "platforms": [
+    "azure",
+    "office_365",
+    "saas_application"
+   ],
+   "desc": "Detects potential persistence establishment via multi-factor authentication (MFA) device registration shortly after suspicious sign-in failures (such as...",
+   "url": "https://detections.ai/detections/c5dfa615-6707-5fba-9851-02dc9b008a40"
+  },
   {
    "id": "0c133593-b8a4-5300-9dee-489718bde508",
    "title": "AWS IAM Role Trust Policy Modification with Wildcard Principal and Entra ID Federated Identity Credential Added",
@@ -1639,6 +1624,21 @@
    ],
    "desc": "This rule detects potentially suspicious cloud identity modifications.",
    "url": "https://detections.ai/detections/0c133593-b8a4-5300-9dee-489718bde508"
+  },
+  {
+   "id": "f49e6558-57f7-59d4-a54b-1e9d2be62a24",
+   "title": "IOC Sweep: Attacker IP Associated with CVE-2026-123903 vmdir Auth Bypass",
+   "author": "detections.ai",
+   "ws": "Hunt Packages",
+   "created": "2026-12-18",
+   "copies": 0,
+   "platforms": [
+    "azure",
+    "linux",
+    "windows"
+   ],
+   "desc": "Performs an IOC sweep hunt over recent logs (past 14 days) to identify network connections involving a specific attacker IP associated with CVE-2026-123903...",
+   "url": "https://detections.ai/detections/f49e6558-57f7-59d4-a54b-1e9d2be62a24"
   },
   {
    "id": "01a28ab9-b476-705a-8251-2424a2407d02",
@@ -1874,42 +1874,14 @@
    ],
    "desc": "Detects Microsoft Entra ID (SigninLogs) sign-in activity originating from known malicious IP addresses associated with a specific vishing and M365 extortion...",
    "url": "https://detections.ai/detections/f6638d86-a42f-5be7-9edf-b5412cac98f8"
-  },
-  {
-   "id": "62e02b43-41ae-56cf-bf72-dd91b15c1000",
-   "title": "Entra ID Successful OAuth Device Code Flow Sign-In from Suspect IP",
-   "author": "detections.ai",
-   "ws": "Hunt Packages",
-   "created": "2026-12-15",
-   "copies": 0,
-   "platforms": [
-    "azure",
-    "office_365"
-   ],
-   "desc": "Detects successful Microsoft Entra ID (Azure AD) user sign-ins using the OAuth device code flow, specifically highlighting logins originating from known susp...",
-   "url": "https://detections.ai/detections/62e02b43-41ae-56cf-bf72-dd91b15c1000"
-  },
-  {
-   "id": "0c278344-f098-5329-9b02-8b4245a1a4d4",
-   "title": "Sign-in Activity from Known Attacker IP",
-   "author": "detections.ai",
-   "ws": "Hunt Packages",
-   "created": "2026-12-15",
-   "copies": 0,
-   "platforms": [
-    "azure",
-    "office_365"
-   ],
-   "desc": "Detects interactive and non-interactive user sign-in attempts originating from a specific known malicious IP address within the last 30 days.",
-   "url": "https://detections.ai/detections/0c278344-f098-5329-9b02-8b4245a1a4d4"
   }
  ],
  "counts": {
   "stories": 35,
-  "storyDetections": 117,
+  "storyDetections": 115,
   "daily": 20,
   "cves": 6,
-  "iocStories": 18,
+  "iocStories": 23,
   "leads": 5,
   "popular": 6,
   "intel": 54
@@ -2492,9 +2464,62 @@
    "reports": [
     "ClickFix Campaign Exploits OpenCode AI for Data Theft"
    ]
+  },
+  "auto-china-linked-hacking-group-qtfy-targets-2026-08-26": {
+   "checked": 1,
+   "found": 1,
+   "reports": [
+    "China-Linked Group QTFY Targets Global Critical Infrastructure",
+    "China-Linked Hacking Group QTFY Targets Military and Critical Infrastructure with Malicious Distributed Systems"
+   ]
+  },
+  "auto-agentic-offensive-framework-used-in-soft-2026-12-14": {
+   "checked": 1,
+   "found": 1,
+   "reports": [
+    "Agentic ARTEX Framework Hijacks DEUTZ SerDia Update Channel",
+    "Hunting The zz9911 Stealer From DEUTZ's SerDia Updater",
+    "DEUTZ SerDia updater hijack spread a stealer to 1,000+ PCs, AI agent suspected"
+   ]
+  },
+  "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11": {
+   "checked": 4,
+   "found": 0,
+   "reports": []
+  },
+  "auto-stopransomware-safepay-ransomware-2026-10-20": {
+   "checked": 3,
+   "found": 3,
+   "reports": [
+    "SafePay Ransomware Operations and TTPs",
+    "#StopRansomware: SafePay Ransomware Advisory AA26-293A",
+    "#StopRansomware: SafePay Ransomware"
+   ]
+  },
+  "auto-fortibleed-operations-continue-targeting-2026-10-06": {
+   "checked": 4,
+   "found": 0,
+   "reports": []
   }
  },
  "leads": [
+  {
+   "title": "The Com: Identity-Centric Extortion and Cloud Lateral Movement",
+   "created": "2026-12-18",
+   "summary": "UNC6671 and other clusters of The Com use help desk vishing and AiTM phishing to take over identities, then move from Microsoft 365, Okta and Salesforce to bulk data theft and extortion.",
+   "keywords": [
+    "UNC6671",
+    "The Com",
+    "vishing"
+   ],
+   "source": "Google Threat Intelligence Group",
+   "related": "auto-passkey-themed-social-engineering-leads-2026-09-09",
+   "verdict": {
+    "on": "2026-12-20",
+    "kind": "noted",
+    "text": "Google Threat Intelligence Group: UNC6671 hijacks M365 identities through help desk vishing and new MFA enrollment, so watch MFA registrations and Graph bulk downloads."
+   }
+  },
   {
    "title": "SoftSeal Microsoft 365 Email Spoofing Flaw",
    "created": "2026-12-15",
@@ -2559,30 +2584,13 @@
     "kind": "noted",
     "text": "Microsoft Threat Intelligence (Jul 2026) and ThreatLocker describe ACR Stealer via ClickFix stealing M365 session tokens; GhostPipe itself has no public source yet."
    }
-  },
-  {
-   "title": "Drupal Webshell and M365 AitM Phishing Campaign",
-   "created": "2026-12-10",
-   "summary": "Stolen Drupal admin credentials were used to install a malicious module that hosted an AitM Microsoft 365 sign-in page and a Chisel tunnel on the victim server, aiming at token theft and BEC.",
-   "keywords": [
-    "Drupal",
-    "AitM",
-    "Chisel"
-   ],
-   "source": "Huntress",
-   "verdict": {
-    "on": "2026-12-11",
-    "kind": "noted",
-    "text": "Huntress: a Drupal webshell stood up a Microsoft 365 AitM phishing page on the victim site; session tokens stolen there bypass MFA, so token protection and sign-in risk policies matter."
-   },
-   "url": "https://detections.ai/intel-exchange/01a25efd-fc64-724e-878d-2a4b181a662b"
   }
  ],
  "coverage": {
   "stories": 30,
   "withQueries": 27,
   "cves": 150,
-  "cvesWithQueries": 6
+  "cvesWithQueries": 5
  },
  "intel": {
   "storm-0940-artex-connectwise-2026-10": [
