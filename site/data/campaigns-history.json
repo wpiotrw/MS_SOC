@@ -5240,14 +5240,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-18",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-19",
 "text":"August 1, 2026."
 },
@@ -5329,6 +5321,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-19",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-20",
 "text":"August 1, 2026."
 },
 {
@@ -6099,7 +6099,7 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-19",
+"seen":"2026-12-20",
 "text":"early February 2026."
 },
 {
@@ -6107,7 +6107,7 @@
 "key":"#0",
 "was":"Jul 2027",
 "now":"Feb 2027",
-"seen":"2026-12-19",
+"seen":"2026-12-20",
 "text":"February 2027."
 },
 {
@@ -11082,7 +11082,7 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-19",
+"seen":"2026-12-20",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -11090,7 +11090,7 @@
 "key":"rollout begins in early and is expected to complete by late#1",
 "was":"late Jun 2026",
 "now":"late Mar 2026",
-"seen":"2026-12-19",
+"seen":"2026-12-20",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -24558,6 +24558,16 @@
 "title":"Recurly Sees the Invoice Fail. It Cannot See Why the Subscriber Stayed Silent.",
 "source":"NeonTiger12",
 "link":"https://dev.to/swipeagain/recurly-sees-the-invoice-fail-it-cannot-see-why-the-subscriber-stayed-silent-51bi"
+},
+{
+"day":"2026-12-20",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"community",
+"title":"CVE-2026-153047 Pre-Patch Audit: OVN Ownership and Configuration Checks",
+"source":"NeonTiger12",
+"link":"https://dev.to/katherinewestbrook/cve-2026-153047-pre-patch-audit-ovn-ownership-and-configuration-checks-4hnn"
 }
 ],
 "archive":{
@@ -33566,6 +33576,14 @@
 "https://dev.to/facilishz/what-1280-starlette-body-matches-do-not-say-about-cve-2026-155940-3pdm":{
 "title":"What 1,280 Starlette Body Matches Do Not Say About CVE-2026-155940",
 "link":"https://dev.to/facilishz/what-1280-starlette-body-matches-do-not-say-about-cve-2026-155940-3pdm",
+"source":"NeonTiger12",
+"date":"2026-12-20",
+"group":"community",
+"found":"2026-12-20"
+},
+"https://dev.to/katherinewestbrook/cve-2026-153047-pre-patch-audit-ovn-ownership-and-configuration-checks-4hnn":{
+"title":"CVE-2026-153047 Pre-Patch Audit: OVN Ownership and Configuration Checks",
+"link":"https://dev.to/katherinewestbrook/cve-2026-153047-pre-patch-audit-ovn-ownership-and-configuration-checks-4hnn",
 "source":"NeonTiger12",
 "date":"2026-12-20",
 "group":"community",
