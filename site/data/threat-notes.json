@@ -5767,6 +5767,124 @@
      "date": "2026-08-26"
     }
    ]
+  },
+  {
+   "id": "auto-when-the-payload-is-a-prompt-whose-order-2026-12-19",
+   "title": "AI coding agents as the attacker's task runner: hunting launches, downloaded prompts and agent child processes (Detect FYI, after Microsoft's OpenCode ClickFix report)",
+   "match": [
+    "whose orders",
+    "payload is a prompt"
+   ],
+   "areas": [
+    "Identity attacks"
+   ],
+   "status": "active",
+   "updated": "2026-12-20",
+   "by": "morning routine",
+   "summary": "A Detect FYI detection-engineering post (19 Dec 2026) turns Microsoft's 8 Dec 2026 report on a ClickFix campaign against cryptocurrency users - in which an installer fetched the legitimate OpenCode coding agent, wrote prompt.md and a permissive configuration and had the agent copy Chrome and Edge cookie databases into a ZIP for upload - into general hunting guidance. Its point: the agent executable may be legitimate and unmodified; what matters is who supplied the launcher, configuration and task. An attacker can bring an agent (a new binary written and run within minutes with an automation flag) or reuse one already installed (a known agent with a new script-host parent or a new mode flag). The post publishes six Defender XDR hunts: new agent arrival, changed launcher or mode, a downloaded text file handed to the agent as its task, the same agent binary in rare locations, descendant command lines touching browser, wallet or credential stores, and an archive written and then named by a sending process. Every hunt is a hypothesis, not a verdict: developer installs, build systems and normal archives produce the same signals. The campaign itself, its IOCs and Microsoft's own hunting queries are in the ClickFix story of 8 Dec 2026.",
+   "timeline": [
+    {
+     "date": "2026-12-08",
+     "text": "Microsoft Threat Intelligence publishes the ClickFix campaign that uses the OpenCode coding agent with free-tier models to steal browser cookie databases.",
+     "src": "Microsoft Threat Intelligence"
+    },
+    {
+     "date": "2026-12-19",
+     "text": "Detect FYI publishes six KQL hunts for coding agents directed by an attacker, built on that campaign.",
+     "src": "Detect FYI"
+    }
+   ],
+   "rootCause": "Coding agents run with the user's rights and, in unattended or permission-bypass modes, execute whatever task file or prompt they are handed; endpoint controls see a legitimate signed tool, so the malicious part is the launcher, configuration and instructions, not the binary.",
+   "attacker": [
+    "Brings an agent: a script downloads or extracts a coding agent (OpenCode in Microsoft's case) and starts it within minutes with an automation flag.",
+    "Reuses an agent already installed on the device by starting it from a script host with a new mode flag.",
+    "Supplies the task as a downloaded prompt or configuration file (prompt.md and a permissive agent configuration in Microsoft's case), with a repository-hosted fallback.",
+    "Has the agent run system commands, copy Chrome and Edge cookie databases, archive the staged files and attempt an upload to the attacker's endpoint."
+   ],
+   "iocs": [
+    "No new indicators in the Detect FYI post; the campaign's domains, hashes, scheduled task and extension ID are in Microsoft's report (see the ClickFix story of 8 Dec 2026)."
+   ],
+   "remediation": [
+    {
+     "text": "Govern AI coding agents as execution software and review the agents Defender discovers on devices.",
+     "from": "source",
+     "src": "Microsoft Threat Intelligence",
+     "phase": "harden"
+    },
+    {
+     "text": "Restrict unapproved scripts and executables with App Control or AppLocker and enable PowerShell script-block logging.",
+     "from": "source",
+     "src": "Microsoft Threat Intelligence",
+     "phase": "harden"
+    },
+    {
+     "text": "For a suspicious agent run, keep the task file, configuration, launcher, the agent's session records and the original events; hash and record what you collect and never run recovered instructions.",
+     "from": "source",
+     "src": "Detect FYI",
+     "phase": "investigate"
+    },
+    {
+     "text": "Link hunt results by device, process instance and file identity, and confirm the agent's real permissions and settings before concluding; one process event matched by three hunts is one piece of evidence.",
+     "from": "source",
+     "src": "Detect FYI",
+     "phase": "investigate"
+    },
+    {
+     "text": "Treat a copied browser cookie database as session exposure: revoke the user's sessions in Entra ID (Revoke sessions) and review the user's non-interactive sign-ins for replay from new IPs.",
+     "from": "ours",
+     "phase": "contain"
+    },
+    {
+     "text": "Build an allow list of approved coding agents and their install folders per device group, and alert in Defender XDR on agent executables outside it or started by powershell.exe, cmd.exe, wscript.exe or mshta.exe with --auto, --yolo or --dangerously-skip-permissions.",
+     "from": "ours",
+     "phase": "detect"
+    },
+    {
+     "text": "Block agent executables on non-developer devices with App Control for Business and restrict developer-mode browser extensions through Intune browser policy.",
+     "from": "ours",
+     "phase": "harden"
+    }
+   ],
+   "kql": [
+    {
+     "title": "Coding agent started by a script host with an unattended or permission-bypass flag (Defender XDR)",
+     "query": "// Detect FYI 19 Dec 2026 \"When the payload is a prompt\" - coding agent started by a script host with an unattended / permission-bypass flag\n// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (DeviceProcessEvents)\nlet AgentExecutables = dynamic([\"opencode.exe\", \"claude.exe\", \"codex.exe\", \"copilot.exe\", \"gemini.exe\", \"qwen.exe\", \"aider.exe\", \"goose.exe\"]);\nlet ScriptHosts = dynamic([\"powershell.exe\", \"pwsh.exe\", \"cmd.exe\", \"wscript.exe\", \"cscript.exe\", \"mshta.exe\"]);\nlet AutoFlags = dynamic([\"--auto\", \"--yolo\", \"--dangerously-skip-permissions\", \"--allow-all-tools\", \"--full-auto\"]);\nDeviceProcessEvents\n| where Timestamp > ago(30d)\n| where ActionType == \"ProcessCreated\"\n| where FileName in~ (AgentExecutables)\n| where InitiatingProcessFileName in~ (ScriptHosts)\n| where ProcessCommandLine has_any (AutoFlags)\n| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Runs = count(), Folders = make_set(FolderPath, 5), Launchers = make_set(InitiatingProcessCommandLine, 5), Commands = make_set(ProcessCommandLine, 5) by DeviceName, AccountName, FileName\n| order by FirstSeen desc"
+    },
+    {
+     "title": "Downloaded prompt or instruction file followed by a coding agent start (Defender XDR)",
+     "query": "// Detect FYI 19 Dec 2026 \"When the payload is a prompt\" - downloaded instruction or prompt file followed by a coding agent start on the same device\n// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (DeviceFileEvents, DeviceProcessEvents)\nlet AgentExecutables = dynamic([\"opencode.exe\", \"claude.exe\", \"codex.exe\", \"copilot.exe\", \"gemini.exe\", \"qwen.exe\", \"aider.exe\", \"goose.exe\"]);\nlet Window = 30m;\nlet Downloads = DeviceFileEvents\n| where Timestamp > ago(30d)\n| where ActionType in (\"FileCreated\", \"FileModified\", \"FileRenamed\")\n| where FileName matches regex @\"(?i)\\.(md|txt|json|ya?ml|prompt)$\"\n| where isnotempty(FileOriginUrl) or (InitiatingProcessFileName in~ (\"curl.exe\", \"wget.exe\", \"certutil.exe\", \"bitsadmin.exe\", \"powershell.exe\", \"pwsh.exe\") and InitiatingProcessCommandLine has \"://\")\n| where not(InitiatingProcessFileName in~ (AgentExecutables))\n| project DeviceId, DownloadTime = Timestamp, TaskFile = FileName, TaskPath = FolderPath, FileOriginUrl, Downloader = InitiatingProcessFileName, DownloaderCommandLine = InitiatingProcessCommandLine;\nDeviceProcessEvents\n| where Timestamp > ago(30d)\n| where ActionType == \"ProcessCreated\"\n| where FileName in~ (AgentExecutables)\n| where not(InitiatingProcessFileName in~ (AgentExecutables))\n| project DeviceId, DeviceName, AccountName, AgentTime = Timestamp, Agent = FileName, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine\n| join kind=inner Downloads on DeviceId\n| where AgentTime between (DownloadTime .. DownloadTime + Window)\n| where ProcessCommandLine has TaskFile or InitiatingProcessCommandLine has TaskFile or TaskFile in~ (\"claude.md\", \"agents.md\", \"gemini.md\", \"qwen.md\", \"prompt.md\", \"opencode.json\")\n| project AgentTime, DownloadTime, DeviceName, AccountName, Agent, TaskFile, TaskPath, FileOriginUrl, Downloader, DownloaderCommandLine, ProcessCommandLine, InitiatingProcessCommandLine"
+    },
+    {
+     "title": "Agent children touching browser cookie or credential stores, archiving or sending files (Defender XDR)",
+     "query": "// Detect FYI 19 Dec 2026 \"When the payload is a prompt\" - processes under a coding agent that touch browser cookie or credential stores, build an archive or send a file\n// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (DeviceProcessEvents). Covers children and grandchildren only - the article follows five generations\nlet AgentExecutables = dynamic([\"opencode.exe\", \"claude.exe\", \"codex.exe\", \"copilot.exe\", \"gemini.exe\", \"qwen.exe\", \"aider.exe\", \"goose.exe\"]);\nlet Sensitive = @\"(?i)(Login Data|Local State|[\\\\/]Network[\\\\/]Cookies|cookies\\.sqlite|logins\\.json|key4\\.db|wallet\\.dat|[\\\\/]\\.ssh[\\\\/])\";\nlet Collect = @\"(?i)(Compress-Archive|ZipFile\\]::CreateFromDirectory|--upload-file|-InFile\\b|Start-BitsTransfer|\\bcurl(\\.exe)?\\s.*\\s-T\\s)\";\nDeviceProcessEvents\n| where Timestamp > ago(7d)\n| where ActionType == \"ProcessCreated\"\n| where InitiatingProcessFileName in~ (AgentExecutables) or InitiatingProcessParentFileName in~ (AgentExecutables)\n| extend TouchesSecrets = ProcessCommandLine matches regex Sensitive, CollectsOrSends = ProcessCommandLine matches regex Collect\n| where TouchesSecrets or CollectsOrSends\n| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Secrets = countif(TouchesSecrets), CollectSend = countif(CollectsOrSends), Commands = make_set(substring(ProcessCommandLine, 0, 300), 8) by DeviceName, AccountName, Agent = coalesce(iff(InitiatingProcessFileName in~ (AgentExecutables), InitiatingProcessFileName, \"\"), InitiatingProcessParentFileName)\n| extend CollectAndSend = Secrets > 0 and CollectSend > 0\n| order by CollectAndSend desc, FirstSeen desc"
+    }
+   ],
+   "kqlSearched": "2026-12-20",
+   "microsoft": [
+    {
+     "what": "Microsoft Threat Intelligence report on the campaign the post analyses, with IOCs, detections and five advanced hunting queries",
+     "title": "ClickFix campaign targets crypto users with AI coding agent",
+     "link": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+     "date": "2026-12-08"
+    }
+   ],
+   "links": [
+    {
+     "text": "When the Payload Is a Prompt: Whose Orders Is Your AI Agent Following? (Detect FYI)",
+     "url": "https://detect.fyi/when-the-payload-is-a-prompt-whose-orders-is-your-ai-agent-following-53b3040fe7ca",
+     "date": "2026-12-19"
+    },
+    {
+     "text": "ClickFix campaign targets crypto users with AI coding agent (Microsoft Security Blog)",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+     "date": "2026-12-08"
+    },
+    {
+     "text": "ClickFix attacks install OpenCode AI agent to steal victims' data (BleepingComputer)",
+     "url": "https://www.bleepingcomputer.com/news/security/clickfix-attacks-install-opencode-ai-agent-to-steal-victims-data/",
+     "date": "2026-12-09"
+    }
+   ]
   }
  ]
 }
