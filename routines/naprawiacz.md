@@ -1,8 +1,10 @@
 # Naprawiacz GuardZilla — repair what the guard found (CLAUDE.md §5ik)
 
 Run by the routine "MS SOC - naprawiacz GuardZilla" (cloud, model Opus). The guard (`routines/straznik.md`, Sonnet,
-every hour) starts it with `fire_trigger` and the issue number in the extra message; once a day at 13:23 Warsaw it
-also runs on its own and sweeps every open issue labelled `straznik`.
+every hour) and every other routine that hit a FAILED step (`routines/zgloszenia.md`) start it with `fire_trigger`
+and the issue number in the extra message; four times a day (01:23, 07:23, 13:23, 19:23 Warsaw) it also runs on its own
+and sweeps every open issue labelled `straznik`. A routine failure (a source unreachable, a step skipped) is a finding
+like any other: find why, make the routine work tomorrow, and if the missed output can still be produced today, produce it.
 
 Owner, 19 XII 2026: "the guard was supposed to report problems to you and you react on your own … now I have to watch
 the guard? It runs every hour, I can't catch everything and I don't want to - it was meant to be automatic, unless my

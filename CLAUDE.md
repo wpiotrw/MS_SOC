@@ -26683,6 +26683,10 @@ przegląd otwartych zgłoszeń) wg `routines/naprawiacz.md`. Naprawiacz sam wybi
 może zmieniać kod strony w CLAUDE.md z bramką, zamyka issue po dowodzie. Piotra pyta tylko o: sekrety i uprawnienia,
 koszty i limit SWA, usuwanie danych/historii, treść strony poza naprawą błędu, trzy nieudane przebiegi (etykieta
 `zgoda-piotra`, pierwsza linia ZGODA POTRZEBNA). Issues są publiczne: bez surowych logów i identyfikatorów.
+20 XII 2026 - Piotr: "chcę, żebyście sami ze sobą rozmawiali i przekazywali zadania, a mnie tylko informowali o
+błędach i wdrożonych poprawkach" (po FAILED Threat Research w analizach po porannym, którego strażnik nie widzi).
+`routines/zgloszenia.md`: każda routine (poranny A/B, wieczorny A/B, po porannym) przy kroku FAILED zakłada issue
+`straznik` i uruchamia naprawiacza; naprawiacz przegląda zgłoszenia 4 razy dziennie (01:23, 07:23, 13:23, 19:23).
 19 XII 2026, #2 - naprawiacz: graph-sp-dev.json ("read" stal 30 h) zapisywany tylko przy zmianie, wiec falszywy alarm;
 stempel `stamp.py graphsp-dev` po udanym odczycie dzierzawy deweloperskiej (fpa-tenant.yml), guard_runs.py czyta
 fresh/graphsp-dev.json "at" (8 h) zamiast graph-sp-dev.json "read" (30 h) - surowiej, awaria odczytu nadal widoczna.

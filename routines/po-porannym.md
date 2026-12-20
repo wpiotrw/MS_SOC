@@ -34,6 +34,9 @@ A step with nothing to do commits nothing and says so.
 
 ## Reply
 
+**Failures go to the fixer, not only to the owner:** for every step that ends `FAILED`, follow `routines/zgloszenia.md` (issue `straznik` + start the fixer) before you reply.
+
+
 Plain text, one block per step, first line of each block `OK`, `NOTHING TO DO` or `FAILED <reason>`:
 
 - `detections.ai:` the line from `routines/detectionsai.md` plus the `coverage:` line of `tools/detectionsai_check.py`;

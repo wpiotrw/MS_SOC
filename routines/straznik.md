@@ -49,7 +49,7 @@ site/ - hand it over:
 2. Start the fixer: `fire_trigger` with `trigger_id` `trig_01VWoqJRwSjAvRo1NbXhJciT` and `text` `Zgłoszenie #<n>: <one line>`.
    Do NOT start it again for the same issue when it was updated less than 3 hours ago (the fixer is working or
    waiting for its proving run), nor for an issue labelled `zgoda-piotra` (waiting for the owner).
-3. If `fire_trigger` is not available or fails, the issue alone is enough: the fixer sweeps open issues daily.
+3. If `fire_trigger` is not available or fails, the issue alone is enough: the fixer sweeps open issues four times a day.
 
 **Never:** force-push, delete branches or workflows, edit secrets or `CNAME`, change `CLAUDE.md`, rerun the same run twice
 in one hour, or "fix" by disabling a check, a gate item or a schedule.

@@ -521,3 +521,5 @@ table row plus one `relnew` block, 12,071 B; a release of 26 bullets renders 20 
 release`; a newly tracked component renders a `not tracked -> ...` row plus its current release; two
 identical states render zero blocks and the sentence `No tracked component moved.`. Zero console or page
 errors and no horizontal scrolling in light and dark at 1400 and 390 px.
+
+**Failures go to the fixer, not only to the owner:** for every step that ends `FAILED`, follow `routines/zgloszenia.md` (issue `straznik` + start the fixer) before you reply.

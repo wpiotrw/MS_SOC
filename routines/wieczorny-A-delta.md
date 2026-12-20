@@ -579,3 +579,5 @@ If nothing changed, say so and still give the brief's URL — it was republished
 re-check on it. Never pad, and never repeat the brief's contents in the reply; they are on the page.
 
 Accuracy rules: never invent an MC ID, roadmap ID, date, deadline, version number, permission string, role action or KQL table. If a detail is not published, write "not stated by Microsoft". Label anything inferred as "(inferred)".
+
+**Failures go to the fixer, not only to the owner:** for every step that ends `FAILED`, follow `routines/zgloszenia.md` (issue `straznik` + start the fixer) before you reply.
