@@ -1,0 +1,22 @@
+// title: Coding agent started by a script host with an unattended or permission-bypass flag (Defender XDR)
+// date: 2026-12-20
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: Threat Research: AI coding agents as the attacker's task runner: hunting launches, downloaded prompts and agent child processes (Detect FYI, after Microsoft's OpenCode ClickFix report)
+// source: https://detect.fyi/when-the-payload-is-a-prompt-whose-orders-is-your-ai-agent-following-53b3040fe7ca
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Detect FYI 19 Dec 2026 "When the payload is a prompt" - coding agent started by a script host with an unattended / permission-bypass flag
+// Defender XDR advanced hunting; Microsoft Defender for Endpoint P2 (DeviceProcessEvents)
+let AgentExecutables = dynamic(["opencode.exe", "claude.exe", "codex.exe", "copilot.exe", "gemini.exe", "qwen.exe", "aider.exe", "goose.exe"]);
+let ScriptHosts = dynamic(["powershell.exe", "pwsh.exe", "cmd.exe", "wscript.exe", "cscript.exe", "mshta.exe"]);
+let AutoFlags = dynamic(["--auto", "--yolo", "--dangerously-skip-permissions", "--allow-all-tools", "--full-auto"]);
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where ActionType == "ProcessCreated"
+| where FileName in~ (AgentExecutables)
+| where InitiatingProcessFileName in~ (ScriptHosts)
+| where ProcessCommandLine has_any (AutoFlags)
+| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Runs = count(), Folders = make_set(FolderPath, 5), Launchers = make_set(InitiatingProcessCommandLine, 5), Commands = make_set(ProcessCommandLine, 5) by DeviceName, AccountName, FileName
+| order by FirstSeen desc
