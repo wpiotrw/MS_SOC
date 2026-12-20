@@ -26686,6 +26686,9 @@ koszty i limit SWA, usuwanie danych/historii, treść strony poza naprawą błę
 19 XII 2026, #2 - naprawiacz: graph-sp-dev.json ("read" stal 30 h) zapisywany tylko przy zmianie, wiec falszywy alarm;
 stempel `stamp.py graphsp-dev` po udanym odczycie dzierzawy deweloperskiej (fpa-tenant.yml), guard_runs.py czyta
 fresh/graphsp-dev.json "at" (8 h) zamiast graph-sp-dev.json "read" (30 h) - surowiej, awaria odczytu nadal widoczna.
+20 XII 2026, #3 - naprawiacz: site/ 98 % limitu SWA rano, bo przebieg poranny zostawia trzy niespakowane stany data/
+(~13 MB) do nastepnego zrzutu dzierzawy; code-refresh.yml startuje teraz takze na push site/data/2*.json, wiec
+site_retention.py pakuje trzeci stan od razu (regula 3 §0h). Po spakowaniu 243,0 MB (92,7 %); wzrost ok. 0,7 MB/dobe.
 
 **§5ij (17 XII 2026)** — "GRAPH PERMISSIONS · LAST 7 DAYS" NA GORZE ZAKLADKI GRAPH API. Piotr: "sekcja z uprawnieniami
 nowymi / zaktualizowanymi / usunietymi z ostatnich 7 dni"; po czterech makietach: "duze zielone napisy psuja widok",

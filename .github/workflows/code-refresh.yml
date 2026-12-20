@@ -19,6 +19,9 @@ on:
       - '.github/workflows/code-refresh.yml'
       - 'api/**'
       - 'site/staticwebapp.config.json'
+      # §5ik #3 (20 XII 2026): a new morning state leaves THREE unpacked states (~13 MB) until the next
+      # snapshot; this push runs the retention at once, so only the two newest stay unpacked (§0h rule 3).
+      - 'site/data/2*.json'
   workflow_run:
     workflows: ["First-party apps tenant snapshot", "Campaign tracking", "Baselines tracking", "IOC watch", "Graph radar", "M365 endpoints", "M365 Roadmap"]
     types: [completed]
