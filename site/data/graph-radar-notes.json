@@ -699,7 +699,7 @@
     "Inventory today: which domains are still federated"
    ],
    "basis": "name",
-   "checked": "2026-12-05",
+   "checked": "2026-12-20",
    "articles": [
     {
      "title": "Export-ConditionalAccessReport-HTML.ps1 (field-label schema)",
@@ -715,7 +715,8 @@
    "by": "morning routine",
    "searched": [
     "\"federatedTokens\" conditional access (web)",
-    "Conditional Access federatedTokens condition conditionalAccessConditionSet (Microsoft Learn)"
+    "Conditional Access federatedTokens condition conditionalAccessConditionSet (Microsoft Learn)",
+    "\"federatedTokens\" conditional access (web, 2026-12-20)"
    ]
   },
   "crossTenantAccessPolicy|applyDefaultsToDomainBasedOrganizations": {
@@ -726,7 +727,7 @@
     "Watch for the documentation before relying on it in B2B designs"
    ],
    "basis": "name",
-   "checked": "2026-12-05",
+   "checked": "2026-12-20",
    "articles": [
     {
      "title": "Tenant Management Framework - Export-TmfCrossTenantAccessDefaultSetting.ps1 / Export-TmfCrossTenantAccessPartnerSetting.ps1",
@@ -753,7 +754,8 @@
    "by": "morning routine",
    "searched": [
     "\"applyDefaultsToDomainBasedOrganizations\" (web)",
-    "crossTenantAccessPolicy applyDefaultsToDomainBasedOrganizations (Microsoft Learn)"
+    "crossTenantAccessPolicy applyDefaultsToDomainBasedOrganizations (Microsoft Learn)",
+    "\"applyDefaultsToDomainBasedOrganizations\" (web, 2026-12-20)"
    ]
   },
   "crossTenantAccessPolicyConfigurationDefault|crossCloudMeetingConfiguration": {
@@ -764,7 +766,7 @@
     "Compare it with the Teams cross-cloud meeting settings described on Learn"
    ],
    "basis": "name",
-   "checked": "2026-12-05",
+   "checked": "2026-12-20",
    "articles": [
     {
      "title": "Meet with people in other Microsoft 365 cloud environments",
@@ -840,7 +842,9 @@
    "by": "morning routine",
    "searched": [
     "\"crossCloudMeetingConfiguration\" (web)",
-    "crossCloudMeetingConfiguration cross-tenant access default Graph (Microsoft Learn)"
+    "crossCloudMeetingConfiguration cross-tenant access default Graph (Microsoft Learn)",
+    "\"crossCloudMeetingConfiguration\" crossTenantAccessPolicy (web, 2026-12-20)",
+    "crossCloudMeetingConfiguration crossTenantAccessPolicyConfigurationDefault property (Microsoft Learn, 2026-12-20; beta resource page read: property not listed)"
    ]
   },
   "crossTenantAccessPolicyConfigurationDefault|protectedContentSharing": {
