@@ -106,6 +106,7 @@ jobs:
           git add site/data/roles-elsewhere.json 2>/dev/null || true
           git add site/data/roles-rolelens.json site/data/roles-merill.json 2>/dev/null || true
           git add site/data/threats.json site/data/kql-found.json 2>/dev/null || true
+          git add -A cache/articles 2>/dev/null || true   # 5ik #4: article texts for STEP -1b when the source refuses the routine
           git add site/data/doc-ga.json cache/doc-titles.json 2>/dev/null || true
           git add site/data/graph-sp-dev.json site/data/graph-sp-dev-history.json site/data/roles-dev.json 2>/dev/null || true
           git add site/data/api-surfaces.json 2>/dev/null || true

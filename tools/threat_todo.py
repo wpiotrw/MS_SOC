@@ -24,7 +24,7 @@ without `name`/`src` or with an appId that is not a lowercase GUID, a `kqlPublis
 (5ez), a `match` word so common that it would pull unrelated articles into the story,
 an id already used by a person's note. Warnings (exit 0) for a `match` that hits no article yet.
 """
-import datetime as dt, json, re, sys
+import datetime as dt, json, os, re, sys
 
 THREATS = "site/data/threats.json"
 OWNER = "threat_notes.json"
@@ -60,6 +60,16 @@ def load(p, default):
         return default
 
 
+def text_of(aid):
+    """5ik (20 XII 2026, #4): the article text tools/threats.py saved in the GitHub workflow - read it when the
+    article link cannot be opened from the routine (refused, 403, approval expired). Cite the link, not the file."""
+    p = "cache/articles/%s.txt" % aid
+    try:
+        return {"text": p, "textChars": os.path.getsize(p)} if aid and os.path.getsize(p) > 0 else {}
+    except OSError:
+        return {}
+
+
 def art_index(T):
     return {a["id"]: a for a in T.get("articles") or []}
 
@@ -83,8 +93,9 @@ def todo(days, maxn, backlog=30):
                "microsoft": (s.get("microsoft") or {}).get("status"),
                "microsoftItems": [{"title": m.get("title"), "link": m.get("link"), "date": m.get("date")}
                                   for m in (s.get("microsoft") or {}).get("items") or []],
-               "articles": [{"source": a.get("source"), "title": a.get("title"), "link": a.get("link"),
-                             "published": (a.get("published") or a.get("firstSeen") or "")[:10]} for a in arts]}
+               "articles": [dict({"source": a.get("source"), "title": a.get("title"), "link": a.get("link"),
+                                  "published": (a.get("published") or a.get("firstSeen") or "")[:10]},
+                                 **text_of(a.get("id"))) for a in arts]}
         if s.get("curated"):
             upd = ((s.get("notes") or {}).get("updated") or "")[:10]
             if last and upd and last > upd:

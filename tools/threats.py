@@ -331,6 +331,35 @@ def mc_titles():
         return []
 
 
+TEXT_DIR = os.environ.get("SOC_THREATS_TEXT_DIR", "cache/articles")
+TEXT_MAX = 60000
+
+
+def save_texts(texts, keep_ids, d=None):
+    """5ik (20 XII 2026, #4): cache/articles/<id>.txt - the article text as this workflow read it (GitHub runners reach
+    sources the cloud routine cannot). Written only on change; files of articles no longer in threats.json are removed."""
+    d = d or TEXT_DIR
+    os.makedirs(d, exist_ok=True)
+    wrote = 0
+    for k, t in texts.items():
+        if k not in keep_ids:
+            continue
+        f = os.path.join(d, k + ".txt")
+        t = t[:TEXT_MAX]
+        try:
+            if open(f, encoding="utf-8").read() == t:
+                continue
+        except OSError:
+            pass
+        open(f, "w", encoding="utf-8").write(t)
+        wrote += 1
+    gone = 0
+    for f in os.listdir(d):
+        if f.endswith(".txt") and f[:-4] not in keep_ids:
+            os.remove(os.path.join(d, f)); gone += 1
+    print("threats: article texts %s - %d written, %d removed, %d kept" % (d, wrote, gone, len(os.listdir(d))))
+
+
 def main(src_path="threat_sources.json", out_path="site/data/threats.json", notes_path="threat_notes.json"):
     now = now_utc()
     stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -358,6 +387,7 @@ def main(src_path="threat_sources.json", out_path="site/data/threats.json", note
     arts, msitems, kev, srep = [], [], [], []
     kq, budget, feed_links = [], [KQL_PAGES], set()
     app_budget, digest_seen, digest_budget = [APP_PAGES], [], [DIGEST_PAGES]
+    texts = {}   # 5ik (20 XII 2026, #4): article id -> plain text the feed (or the page read here) delivered
     dprev = {d["link"]: d for d in prev.get("digests") or []}
     for s in srcs:
         rep = {"name": s["Name"], "site": s.get("Site") or s["SourceURL"], "feed": s["SourceURL"], "tier": s.get("Tier", ""),
@@ -501,6 +531,13 @@ def main(src_path="threat_sources.json", out_path="site/data/threats.json", note
                 if s.get("Gov"):   # 5gz: which advisory, its number and its IOC files (tools/ioc_watch.py reads them)
                     arts[-1].update({"gov": i.get("gov") or "", "flash": i.get("flash") or "", "iocFiles": i.get("iocFiles") or [],
                                      "summary": i["summary"][:1500]})
+                # 5ik (20 XII 2026, #4): the cloud routines cannot always open the article (detect.fyi refused,
+                # WebFetch approval expired) - keep the text this workflow already holds for STEP -1b to read
+                txt = strip(i.get("html") or "")
+                if len(txt) < 1500 and page[0]:
+                    txt = strip(page[0])
+                if len(txt) > len(i["summary"] or ""):
+                    texts[arts[-1]["id"]] = txt
                 rep["kept"] += 1
         except Exception as e:
             rep["state"], rep["error"] = "failed", str(e)[:160]
@@ -840,6 +877,7 @@ def main(src_path="threat_sources.json", out_path="site/data/threats.json", note
             "started": prev.get("started") or "2026-10-19",
             # 5ez: digest posts read (they are not articles) - the page is read once
             "digests": digest_seen + [d for l_, d in dprev.items() if l_ not in {x["link"] for x in digest_seen}][:60]}
+    save_texts(texts, {a["id"] for a in arts})
     strip_t = lambda d: {k: v for k, v in d.items() if k != "generated"}
     if prev and strip_t(prev) == body:
         print("threats: no change (%d stories, %d articles)" % (len(stories), len(arts)))

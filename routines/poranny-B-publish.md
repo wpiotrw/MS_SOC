@@ -85,6 +85,10 @@ say so in the reply and stop the step; the page stays published.
    WebFetch (`learn.microsoft.com` through the Microsoft Learn MCP). **At most 4 fetches per story, plus up to 2
    searches and 2 fetches for published KQL (point 3b).** A refused or unreachable page is a degraded source: note it,
    continue with what you have, never retry in a loop. For `enrich`, re-read only what the `missing` fields need.
+   **An article with `text` (§5ik, 20 XII 2026, #4):** that file (`cache/articles/<id>.txt`) is the article's text as
+   the GitHub workflow read it from the feed. When the link is refused, unreachable or its approval expires (detect.fyi
+   on Medium refuses the cloud routine), read the file with Read instead - it is the source, not a degraded one; cite the
+   article link, never the file path. A story whose only source refuses you is written from that text, not skipped.
 3. Write the note into `site/data/threat-notes.json` (`stories[]`), the shape of `threat_notes.json` in the repository
    root — read that file's ConnectWise entry as the model — with these fields:
    `id` (lowercase slug naming the event, e.g. `eviltokens-device-code-2026-09`; for `update` keep the existing id),

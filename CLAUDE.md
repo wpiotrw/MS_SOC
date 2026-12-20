@@ -26693,6 +26693,11 @@ fresh/graphsp-dev.json "at" (8 h) zamiast graph-sp-dev.json "read" (30 h) - suro
 20 XII 2026, #3 - naprawiacz: site/ 98 % limitu SWA rano, bo przebieg poranny zostawia trzy niespakowane stany data/
 (~13 MB) do nastepnego zrzutu dzierzawy; code-refresh.yml startuje teraz takze na push site/data/2*.json, wiec
 site_retention.py pakuje trzeci stan od razu (regula 3 §0h). Po spakowaniu 243,0 MB (92,7 %); wzrost ok. 0,7 MB/dobe.
+20 XII 2026, #4 - naprawiacz: analizy po porannym - Threat Research FAILED, jedyne zrodlo historii (detect.fyi na Medium)
+odrzuca routine w chmurze (odmowa polaczenia, zgoda na WebFetch wygasla). Workflow GitHub (fpa-tenant.yml, threats.py) ma
+pelny tekst z kanalu RSS: threats.py zapisuje go do `cache/articles/<id>.txt` (tylko przy zmianie, max 60 000 znakow,
+pliki artykulow spoza threats.json usuwane; poza site/, nie trafia na strone), threat_todo.py todo dodaje `text` do
+artykulu, STEP -1b pkt 2: gdy link odmawia - czytaj plik, cytuj link.
 
 **§5ij (17 XII 2026)** — "GRAPH PERMISSIONS · LAST 7 DAYS" NA GORZE ZAKLADKI GRAPH API. Piotr: "sekcja z uprawnieniami
 nowymi / zaktualizowanymi / usunietymi z ostatnich 7 dni"; po czterech makietach: "duze zielone napisy psuja widok",
