@@ -26687,6 +26687,8 @@ koszty i limit SWA, usuwanie danych/historii, treść strony poza naprawą błę
 błędach i wdrożonych poprawkach" (po FAILED Threat Research w analizach po porannym, którego strażnik nie widzi).
 `routines/zgloszenia.md`: każda routine (poranny A/B, wieczorny A/B, po porannym) przy kroku FAILED zakłada issue
 `straznik` i uruchamia naprawiacza; naprawiacz przegląda zgłoszenia 4 razy dziennie (01:23, 07:23, 13:23, 19:23).
+Poranny i wieczorny nie mają łącznika Claude_Code_Remote (fire_trigger), więc ich zgłoszenia (0 komentarzy) przekazuje
+naprawiaczowi strażnik w najbliższym przebiegu godzinowym i komentuje "przekazane naprawiaczowi".
 19 XII 2026, #2 - naprawiacz: graph-sp-dev.json ("read" stal 30 h) zapisywany tylko przy zmianie, wiec falszywy alarm;
 stempel `stamp.py graphsp-dev` po udanym odczycie dzierzawy deweloperskiej (fpa-tenant.yml), guard_runs.py czyta
 fresh/graphsp-dev.json "at" (8 h) zamiast graph-sp-dev.json "read" (30 h) - surowiej, awaria odczytu nadal widoczna.

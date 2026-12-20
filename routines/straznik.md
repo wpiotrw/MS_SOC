@@ -15,7 +15,18 @@ cd /tmp/g && pip install -q --break-system-packages playwright >/dev/null 2>&1
 python3 tools/guard_runs.py --hours 3            # add --json for the excerpts
 ```
 
-`OK` → reply `OK <time> - nothing to do` and stop.
+Then, every run, also when the line above says OK - hand over issues that other routines opened (the morning and
+evening routines cannot start the fixer themselves, owner 20 XII 2026):
+
+```
+gh api "repos/wpiotrw/MS_SOC/issues?labels=straznik&state=open" -q '.[]|select(.comments==0)|select([.labels[].name]|index("zgoda-piotra")|not)|"\(.number) \(.created_at) \(.title)"'
+```
+
+Each issue listed (nobody has worked on it yet) and older than 5 minutes → `fire_trigger` `trig_01VWoqJRwSjAvRo1NbXhJciT`
+with `text` `Zgłoszenie #<n>: <title>`, then comment on it `przekazane naprawiaczowi <time>` (so the next run does not
+start it again). Put `PRZEKAZANO #n` in the reply.
+
+`OK` and nothing handed over → reply `OK <time> - nothing to do` and stop.
 
 ## 2. Act — in this order, each at most once per run
 

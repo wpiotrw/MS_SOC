@@ -17,7 +17,8 @@ a check that failed twice), and it is not already fixed in this run.
    with: which routine and step, date and time, what failed in your own words, what you tried, your hypothesis.
    The repository is public: no raw logs, tenant IDs, accounts or secrets.
 2. Start the fixer: `fire_trigger`, `trigger_id` `trig_01VWoqJRwSjAvRo1NbXhJciT`, `text` `Zgłoszenie #<n>: <one line>`.
-   If the tool is missing or fails, the issue is enough - the fixer sweeps open issues four times a day.
+   If the tool is missing or fails, the issue is enough: the hourly guard hands untouched issues to the fixer
+   (at most about an hour later), and the fixer also sweeps open issues four times a day.
 3. Add `zgłoszenie #<n> dla naprawiacza` to the line of that step in your reply.
 
 Do not open an issue for `NOTHING TO DO` or for a source that simply had nothing new.
