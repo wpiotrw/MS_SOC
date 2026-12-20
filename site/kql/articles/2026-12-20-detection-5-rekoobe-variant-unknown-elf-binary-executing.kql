@@ -1,0 +1,52 @@
+// title: Detection 5: Rekoobe Variant - Unknown ELF Binary Executing from Temp or Home Directory with Outbound Network Connection
+// date: 2026-12-20
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents, DeviceProcessEvents
+// purpose: From the article: Detection Engineering Brief - Sunday, December 20, 2026
+// source: https://devsecopsdadattack.com/2026-12-20-detection-engineering-brief-sunday-december-20-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let huntWindow = 7d;
+let c2Window = 2m;
+let suspicious_procs =
+    DeviceProcessEvents
+    | where Timestamp > ago(huntWindow)
+    | where FolderPath matches regex @"^(/tmp|/var/tmp|/home/[^/]+/[^/]*)$"
+    | where FileName !in~ (
+        "bash", "sh", "dash", "zsh", "fish",
+        "python", "python3", "perl", "ruby", "node",
+        "ssh", "scp", "rsync", "git", "curl", "wget",
+        "pip", "pip3", "npm", "yarn", "cargo", "go"
+      )
+    | project
+        DeviceName,
+        AccountName,
+        ProcName = FileName,
+        ProcPath = FolderPath,
+        CommandLine = ProcessCommandLine,
+        ProcessId,
+        SHA256 = InitiatingProcessSHA256,
+        ProcStart = Timestamp;
+suspicious_procs
+| join kind=inner (
+    DeviceNetworkEvents
+    | where Timestamp > ago(huntWindow)
+    | where ActionType in ("ConnectionSuccess", "ConnectionAttempt")
+    | where (RemoteIPType == "Public")
+        or (isempty(RemoteIPType) and not(ipv4_is_private(RemoteIP)))
+    | project
+        DeviceName,
+        NetInitProc = InitiatingProcessFileName,
+        NetTime = Timestamp,
+        RemoteIP,
+        RemotePort
+) on DeviceName, $left.ProcName == $right.NetInitProc
+| where NetTime between (ProcStart .. (ProcStart + c2Window))
+| summarize
+    OutboundConnections = count(),
+    RemoteIPs = make_set(RemoteIP),
+    RemotePorts = make_set(RemotePort),
+    FirstSeen = min(ProcStart)
+    by DeviceName, AccountName, ProcName, ProcPath, CommandLine, ProcessId, SHA256
+| extend ThreatContext = "Rekoobe variant - ELF from temp/home with C2 beacon"

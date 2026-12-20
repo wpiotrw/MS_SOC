@@ -1,0 +1,53 @@
+// title: Detection 1: Cloud Identity Hijack - New Location Sign-In Followed by Cross-Resource Access
+// date: 2026-12-20
+// product: Entra
+// tables: AuditLogs, SigninLogs
+// purpose: From the article: Detection Engineering Brief - Sunday, December 20, 2026
+// source: https://devsecopsdadattack.com/2026-12-20-detection-engineering-brief-sunday-december-20-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let lookback = 14d;
+let ruleWindow = 2h;
+let lateralWindow = 30m;
+let known_locations =
+    SigninLogs
+    | where TimeGenerated between (ago(lookback) .. ago(1h))
+    | where ResultType == 0
+    | where isnotempty(UserPrincipalName)
+    | summarize KnownLocations = make_set(tolower(Location)) by tolower(UserPrincipalName);
+let new_location_signins =
+    SigninLogs
+    | where TimeGenerated > ago(ruleWindow)
+    | where ResultType == 0
+    | where isnotempty(UserPrincipalName)
+    | extend UPN = tolower(UserPrincipalName)
+    | join kind=leftouter (
+        known_locations
+        | project UPN = tolower(UserPrincipalName), KnownLocations
+    ) on UPN
+    | where not(tolower(Location) in (KnownLocations))
+    | project UPN, SigninTime = TimeGenerated, IPAddress, Location;
+new_location_signins
+| join kind=inner (
+    AuditLogs
+    | where TimeGenerated > ago(ruleWindow)
+    | where Result == "success"
+    | extend AuditUPN = tolower(tostring(InitiatedBy.user.userPrincipalName))
+    | where isnotempty(AuditUPN)
+    | project AuditUPN, AuditTime = TimeGenerated, OperationName,
+              TargetResource = tostring(TargetResources[0].displayName)
+) on $left.UPN == $right.AuditUPN
+| where AuditTime between (SigninTime .. (SigninTime + lateralWindow))
+| summarize
+    ResourcesAccessed = dcount(TargetResource),
+    ResourceList = make_set(TargetResource),
+    Operations = make_set(OperationName),
+    SigninLocation = any(Location),
+    SigninIP = any(IPAddress)
+    by UPN, bin(SigninTime, 1m)
+| where ResourcesAccessed >= 3
+| extend
+    UserPrincipalName = UPN,
+    ThreatActor = "The Com"
+| project-reorder UserPrincipalName, SigninTime, SigninLocation, SigninIP, ResourcesAccessed, ResourceList, Operations, ThreatActor

@@ -43,6 +43,81 @@
   "incident": "auto-when-the-payload-is-a-prompt-whose-order-2026-12-19"
  },
  {
+  "file": "articles/2026-12-20-detection-5-rekoobe-variant-unknown-elf-binary-executing.kql",
+  "title": "Detection 5: Rekoobe Variant - Unknown ELF Binary Executing from Temp or Home Directory with Outbound Network Connection",
+  "date": "2026-12-20",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Sunday, December 20, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-20-detection-engineering-brief-sunday-december-20-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-20-detection-engineering-brief-sunday-december-20-2026/"
+ },
+ {
+  "file": "articles/2026-12-20-detection-4-rekoobe-variant-selinux-context-modification-by.kql",
+  "title": "Detection 4: Rekoobe Variant - SELinux Context Modification by Non-Administrative Process",
+  "date": "2026-12-20",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Sunday, December 20, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-20-detection-engineering-brief-sunday-december-20-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-20-detection-engineering-brief-sunday-december-20-2026/"
+ },
+ {
+  "file": "articles/2026-12-20-detection-3-nemesiis-anomalous-http-requests-to-iis.kql",
+  "title": "Detection 3: NemesIIS - Anomalous HTTP Requests to IIS Resulting in Server Errors or Process Spawn",
+  "date": "2026-12-20",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Sunday, December 20, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-20-detection-engineering-brief-sunday-december-20-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-20-detection-engineering-brief-sunday-december-20-2026/",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-20-detection-2-nemesiis-rce-unexpected-child-process-spawned.kql",
+  "title": "Detection 2: NemesIIS RCE - Unexpected Child Process Spawned by IIS Worker Process",
+  "date": "2026-12-20",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Sunday, December 20, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-20-detection-engineering-brief-sunday-december-20-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-20-detection-engineering-brief-sunday-december-20-2026/",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-20-detection-1-cloud-identity-hijack-new-location-sign.kql",
+  "title": "Detection 1: Cloud Identity Hijack - New Location Sign-In Followed by Cross-Resource Access",
+  "date": "2026-12-20",
+  "product": "Entra",
+  "tables": [
+   "AuditLogs",
+   "SigninLogs"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Sunday, December 20, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-20-detection-engineering-brief-sunday-december-20-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-20-detection-engineering-brief-sunday-december-20-2026/"
+ },
+ {
   "file": "2026-12-20-service-principals-identity-protection-holds-at-high-risk.kql",
   "title": "Service principals Identity Protection holds at high risk, with their sign-ins of the last 7 days, before the Microsoft-managed policy starts blocking their tok",
   "date": "2026-12-20",

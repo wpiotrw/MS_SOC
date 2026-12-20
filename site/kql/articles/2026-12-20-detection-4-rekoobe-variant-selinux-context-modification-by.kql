@@ -1,0 +1,34 @@
+// title: Detection 4: Rekoobe Variant - SELinux Context Modification by Non-Administrative Process
+// date: 2026-12-20
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: From the article: Detection Engineering Brief - Sunday, December 20, 2026
+// source: https://devsecopsdadattack.com/2026-12-20-detection-engineering-brief-sunday-december-20-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+DeviceProcessEvents
+| where Timestamp > ago(1d)
+| where (FileName in~ ("chcon", "semanage"))
+    or (ProcessCommandLine has_any ("chcon ", "semanage "))
+| extend IsRootAdmin = AccountName =~ "root"
+| extend SuspiciousParent = InitiatingProcessFileName in~ (
+    "python", "python3", "perl", "ruby", "php", "node",
+    "nginx", "apache2", "httpd", "w3wp"
+  )
+| extend ShellParent = InitiatingProcessFileName in~ ("bash", "sh", "dash", "zsh")
+| where SuspiciousParent
+    or (ShellParent and not(IsRootAdmin))
+    or (not(IsRootAdmin) and not(ShellParent) and not(SuspiciousParent))
+| project
+    Timestamp,
+    DeviceName,
+    AccountName,
+    IsRootAdmin,
+    ParentProcess = InitiatingProcessFileName,
+    ParentProcessId = InitiatingProcessId,
+    SELinuxTool = FileName,
+    ProcessId,
+    CommandLine = ProcessCommandLine,
+    BinaryPath = FolderPath,
+    ThreatContext = "Rekoobe variant SELinux evasion - Linux backdoor"
