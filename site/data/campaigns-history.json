@@ -4780,6 +4780,102 @@
 "MC1448328"
 ]
 },
+"c-mc1435782":{
+"firstSeen":"2026-10-09",
+"lastSeen":"2026-12-20",
+"name":"Custom CSS layout properties in company branding retiring",
+"status":"No date",
+"members":[
+"MC1458474",
+"MC1435782"
+],
+"log":[
+{
+"date":"2026-09-29",
+"id":"MC1458474",
+"what":"Act-by date",
+"before":"",
+"after":"2026-10-26",
+"title":"Custom CSS layout properties in company branding retiring",
+"link":"https://mc.merill.net/message/MC1458474"
+},
+{
+"date":"2026-09-28",
+"id":"MC1435782",
+"what":"Entered the brief (Message Center)",
+"before":"",
+"after":"Microsoft Entra ID: Retirement of custom CSS positioning properties in custom branding",
+"title":"Microsoft Entra ID: Retirement of custom CSS positioning properties in custom branding",
+"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1435782"
+}
+],
+"milestones":{
+"MC1458474|posted":{
+"date":"2026-08-21",
+"label":"21 Aug 2026",
+"text":"Posted: Custom CSS layout properties in company branding retiring"
+},
+"MC1435782|posted":{
+"date":"2026-09-29",
+"label":"29 Sep 2026",
+"text":"Posted: Microsoft Entra ID: Retirement of custom CSS positioning properties in custom branding"
+}
+},
+"moves":[],
+"materials":{
+"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1435782":{
+"title":"Microsoft Entra ID: Retirement of custom CSS positioning properties in custom branding",
+"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1435782",
+"source":"Message Center",
+"id":"MC1435782",
+"date":"2026-07-21",
+"updated":"2026-07-31",
+"group":"microsoft",
+"found":"2026-10-09"
+},
+"https://mc.merill.net/message/MC1458474":{
+"title":"Custom CSS layout properties in company branding retiring",
+"link":"https://mc.merill.net/message/MC1458474",
+"source":"Message Center",
+"id":"MC1458474",
+"date":"2026-08-21",
+"updated":"2026-08-21",
+"group":"microsoft",
+"found":"2026-10-09"
+},
+"https://dev.to/javart/a-free-landing-page-template-with-zero-dependencies-htmlcssjs-only-5cli":{
+"title":"A Free Landing Page Template With Zero Dependencies (HTML/CSS/JS Only)",
+"link":"https://dev.to/javart/a-free-landing-page-template-with-zero-dependencies-htmlcssjs-only-5cli",
+"source":"NeonTiger12",
+"date":"2026-10-30",
+"group":"community",
+"found":"2026-10-30"
+},
+"https://dev.to/sorin_stiuriuc/why-regex-tokenization-and-inherited-css-break-seo-and-accessibility-checkers-1ola":{
+"title":"Why Regex Tokenization and Inherited CSS Break SEO and Accessibility Checkers",
+"link":"https://dev.to/sorin_stiuriuc/why-regex-tokenization-and-inherited-css-break-seo-and-accessibility-checkers-1ola",
+"source":"NeonTiger12",
+"date":"2026-11-15",
+"group":"community",
+"found":"2026-11-15"
+},
+"https://dev.to/kushkrg/what-is-tailwind-css-explained-simply-for-beginners-bge":{
+"title":"What Is Tailwind CSS? Explained Simply for Beginners",
+"link":"https://dev.to/kushkrg/what-is-tailwind-css-explained-simply-for-beginners-bge",
+"source":"NeonTiger12",
+"date":"2026-11-28",
+"group":"community",
+"found":"2026-11-28"
+}
+},
+"final":null,
+"type":"Retirement",
+"tech":"Entra",
+"posts":[
+"MC1458474",
+"MC1435782"
+]
+},
 "c-mc1429010":{
 "firstSeen":"2026-10-09",
 "lastSeen":"2026-12-20",
@@ -5176,14 +5272,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-18",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-19",
 "text":"August 1, 2026."
 },
@@ -5265,6 +5353,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-19",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-20",
 "text":"August 1, 2026."
 },
 {
@@ -6067,7 +6163,7 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-19",
+"seen":"2026-12-20",
 "text":"early February 2026."
 },
 {
@@ -6075,7 +6171,7 @@
 "key":"#0",
 "was":"Jul 2027",
 "now":"Feb 2027",
-"seen":"2026-12-19",
+"seen":"2026-12-20",
 "text":"February 2027."
 },
 {
@@ -8308,7 +8404,17 @@
 "members":[
 "item:entra-gsa-cloud-firewall-clients-ga-2026-12-18"
 ],
-"log":[],
+"log":[
+{
+"date":"2026-12-19",
+"id":"entra-gsa-cloud-firewall-clients-ga-2026-12-18",
+"what":"Entered the brief (New)",
+"before":"",
+"after":"Global Secure Access cloud firewall is generally available for Windows, iOS and Android clients (macOS still preview); Custom Acquire now brings UDP and QUIC into Internet Access",
+"title":"Global Secure Access cloud firewall is generally available for Windows, iOS and Android clients (macOS still preview); Custom Acquire now brings UDP and QUIC into Internet Access",
+"link":"https://learn.microsoft.com/en-us/entra/global-secure-access/reference-microsoft-defender-cloud-apps-coexistence"
+}
+],
 "milestones":{},
 "moves":[],
 "materials":{
@@ -10081,6 +10187,14 @@
 "date":"2026-12-19",
 "group":"community",
 "found":"2026-12-19"
+},
+"https://dev.to/swipeagain/recurly-sees-the-invoice-fail-it-cannot-see-why-the-subscriber-stayed-silent-51bi":{
+"title":"Recurly Sees the Invoice Fail. It Cannot See Why the Subscriber Stayed Silent.",
+"link":"https://dev.to/swipeagain/recurly-sees-the-invoice-fail-it-cannot-see-why-the-subscriber-stayed-silent-51bi",
+"source":"NeonTiger12",
+"date":"2026-12-20",
+"group":"community",
+"found":"2026-12-20"
 }
 },
 "final":"2027-07-01",
@@ -11032,7 +11146,7 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-19",
+"seen":"2026-12-20",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -11040,7 +11154,7 @@
 "key":"rollout begins in early and is expected to complete by late#1",
 "was":"late Jun 2026",
 "now":"late Mar 2026",
-"seen":"2026-12-19",
+"seen":"2026-12-20",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -24424,6 +24538,26 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"day":"2026-12-20",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"community",
+"title":"What 1,280 Starlette Body Matches Do Not Say About CVE-2026-155940",
+"source":"NeonTiger12",
+"link":"https://dev.to/facilishz/what-1280-starlette-body-matches-do-not-say-about-cve-2026-155940-3pdm"
+},
+{
+"day":"2026-12-20",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"Recurly Sees the Invoice Fail. It Cannot See Why the Subscriber Stayed Silent.",
+"source":"NeonTiger12",
+"link":"https://dev.to/swipeagain/recurly-sees-the-invoice-fail-it-cannot-see-why-the-subscriber-stayed-silent-51bi"
 }
 ],
 "archive":{
@@ -30499,123 +30633,6 @@
 ],
 "archivedOn":"2026-11-26"
 },
-"c-mc1435782":{
-"firstSeen":"2026-10-09",
-"lastSeen":"2026-11-28",
-"name":"Retirement of custom CSS positioning properties in custom branding",
-"status":"Archive",
-"members":[
-"MC1435782",
-"MC1458474"
-],
-"log":[
-{
-"date":"2026-09-29",
-"id":"MC1458474",
-"what":"Act-by date",
-"before":"",
-"after":"2026-10-26",
-"title":"Custom CSS layout properties in company branding retiring",
-"link":"https://mc.merill.net/message/MC1458474"
-},
-{
-"date":"2026-09-28",
-"id":"MC1435782",
-"what":"Entered the brief (Message Center)",
-"before":"",
-"after":"Microsoft Entra ID: Retirement of custom CSS positioning properties in custom branding",
-"title":"Microsoft Entra ID: Retirement of custom CSS positioning properties in custom branding",
-"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1435782"
-}
-],
-"milestones":{
-"MC1435782|new microsoft entra id tenants created after do not have cus#0":{
-"date":"2026-01-05",
-"label":"5 Jan 2026",
-"text":"New Microsoft Entra ID tenants created after January 5, 2026, do not have custom CSS available for company branding."
-},
-"MC1435782|posted":{
-"date":"2026-07-21",
-"label":"21 Jul 2026",
-"text":"Posted: Microsoft Entra ID: Retirement of custom CSS positioning properties in custom branding"
-},
-"MC1435782|organizations that do not use custom css positioning propert#0":{
-"date":"2026-07-21",
-"label":"21 Jul 2026",
-"text":"Organizations that do not use custom CSS positioning properties as of July 21, 2026, are not affected and will not be able to use these properties going forward"
-},
-"MC1458474|posted":{
-"date":"2026-08-21",
-"label":"21 Aug 2026",
-"text":"Posted: Custom CSS layout properties in company branding retiring"
-},
-"MC1458474|to support microsoft s secure future initiative sfi and stre#0":{
-"date":"2026-10-25",
-"label":"late Oct 2026",
-"text":"To support Microsoft's Secure Future Initiative (SFI) and strengthen protection against phishing attacks, Microsoft Entra ID will retire support for custom CSS "
-},
-"MC1435782|beginning on the affected positioning properties will no lon#0":{
-"date":"2026-10-26",
-"label":"26 Oct 2026",
-"text":"Beginning on October 26, 2026, the affected positioning properties will no longer be honored and will stop functioning."
-}
-},
-"moves":[],
-"materials":{
-"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1435782":{
-"title":"Microsoft Entra ID: Retirement of custom CSS positioning properties in custom branding",
-"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1435782",
-"source":"Message Center",
-"id":"MC1435782",
-"date":"2026-07-21",
-"updated":"2026-07-31",
-"group":"microsoft",
-"found":"2026-10-09"
-},
-"https://mc.merill.net/message/MC1458474":{
-"title":"Custom CSS layout properties in company branding retiring",
-"link":"https://mc.merill.net/message/MC1458474",
-"source":"Message Center",
-"id":"MC1458474",
-"date":"2026-08-21",
-"updated":"2026-08-21",
-"group":"microsoft",
-"found":"2026-10-09"
-},
-"https://dev.to/javart/a-free-landing-page-template-with-zero-dependencies-htmlcssjs-only-5cli":{
-"title":"A Free Landing Page Template With Zero Dependencies (HTML/CSS/JS Only)",
-"link":"https://dev.to/javart/a-free-landing-page-template-with-zero-dependencies-htmlcssjs-only-5cli",
-"source":"NeonTiger12",
-"date":"2026-10-30",
-"group":"community",
-"found":"2026-10-30"
-},
-"https://dev.to/sorin_stiuriuc/why-regex-tokenization-and-inherited-css-break-seo-and-accessibility-checkers-1ola":{
-"title":"Why Regex Tokenization and Inherited CSS Break SEO and Accessibility Checkers",
-"link":"https://dev.to/sorin_stiuriuc/why-regex-tokenization-and-inherited-css-break-seo-and-accessibility-checkers-1ola",
-"source":"NeonTiger12",
-"date":"2026-11-15",
-"group":"community",
-"found":"2026-11-15"
-},
-"https://dev.to/kushkrg/what-is-tailwind-css-explained-simply-for-beginners-bge":{
-"title":"What Is Tailwind CSS? Explained Simply for Beginners",
-"link":"https://dev.to/kushkrg/what-is-tailwind-css-explained-simply-for-beginners-bge",
-"source":"NeonTiger12",
-"date":"2026-11-28",
-"group":"community",
-"found":"2026-11-28"
-}
-},
-"final":"2026-10-26",
-"type":"Retirement",
-"tech":"Entra",
-"posts":[
-"MC1435782",
-"MC1458474"
-],
-"archivedOn":"2026-11-26"
-},
 "c-item-mc1542066":{
 "firstSeen":"2026-11-07",
 "lastSeen":"2026-11-26",
@@ -33545,6 +33562,14 @@
 "date":"2026-12-19",
 "group":"community",
 "found":"2026-12-19"
+},
+"https://dev.to/facilishz/what-1280-starlette-body-matches-do-not-say-about-cve-2026-155940-3pdm":{
+"title":"What 1,280 Starlette Body Matches Do Not Say About CVE-2026-155940",
+"link":"https://dev.to/facilishz/what-1280-starlette-body-matches-do-not-say-about-cve-2026-155940-3pdm",
+"source":"NeonTiger12",
+"date":"2026-12-20",
+"group":"community",
+"found":"2026-12-20"
 }
 },
 "final":"2026-10-13",

@@ -1,0 +1,18 @@
+// title: Service principal sign-ins that Conditional Access failed or reported, by policy, over 14 days, to see the managed high-risk service principal policy in Report-
+// date: 2026-12-20
+// product: Entra
+// tables: AADServicePrincipalSignInLogs
+// purpose: Service principal sign-ins whose Conditional Access status is not notApplied, with each policy result expanded, counted per policy, result and service principal. Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 20 Dec 2026 - Conditional Access results on service principal sign-ins
+// Table and columns: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs
+// Not run against a tenant in this pass.
+AADServicePrincipalSignInLogs
+| where TimeGenerated > ago(14d)
+| where ConditionalAccessStatus != "notApplied"
+| mv-expand Policy = todynamic(ConditionalAccessPolicies)
+| extend PolicyName = tostring(Policy.displayName), PolicyResult = tostring(Policy.result)
+| where PolicyResult !in ("notApplied", "notEnabled", "")
+| summarize SignIns = count(), LastSeen = max(TimeGenerated) by PolicyName, PolicyResult, ServicePrincipalName, ServicePrincipalId, AppId
+| order by SignIns desc

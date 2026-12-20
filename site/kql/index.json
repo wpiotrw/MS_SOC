@@ -1,5 +1,41 @@
 [
  {
+  "file": "2026-12-20-service-principals-identity-protection-holds-at-high-risk.kql",
+  "title": "Service principals Identity Protection holds at high risk, with their sign-ins of the last 7 days, before the Microsoft-managed policy starts blocking their tok",
+  "date": "2026-12-20",
+  "product": "Entra",
+  "tables": [
+   "AADServicePrincipalSignInLogs"
+  ],
+  "purpose": "The latest risk record per service principal at high risk and not remediated or dismissed, joined to its sign-ins of the last 7 days, so an owner can be found before the block lands. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-20-service-principal-sign-ins-that-conditional-access-failed.kql",
+  "title": "Service principal sign-ins that Conditional Access failed or reported, by policy, over 14 days, to see the managed high-risk service principal policy in Report-",
+  "date": "2026-12-20",
+  "product": "Entra",
+  "tables": [
+   "AADServicePrincipalSignInLogs"
+  ],
+  "purpose": "Service principal sign-ins whose Conditional Access status is not notApplied, with each policy result expanded, counted per policy, result and service principal. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-20-apps-and-users-that-read-or-act-on.kql",
+  "title": "Apps and users that read or act on Teams join requests through Microsoft Graph in the last 30 days, now that the read endpoints map to TeamMember.ReadWriteNonOw",
+  "date": "2026-12-20",
+  "product": "Entra",
+  "tables": [
+   "MicrosoftGraphActivityLogs"
+  ],
+  "purpose": "Every Graph call whose path names joinRequests, with method, status code, caller and the scopes or roles in its token, so the apps that will need the write permission to keep reading are known before the mapping is merged. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs",
+  "kind": "brief"
+ },
+ {
   "file": "articles/2026-12-19-detection-5-suspicious-linux-process-with-outbound-network.kql",
   "title": "Detection 5: Suspicious Linux Process with Outbound Network Connection - Rekoobe Tiny SHell Backdoor Pattern",
   "date": "2026-12-19",
@@ -180,7 +216,10 @@
   ],
   "purpose": "Copilot interaction events from the Teams workload over 30 days, grouped by account, so the teams whose automations stop on 4 January can be told first. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-20"
+  ]
  },
  {
   "file": "2026-12-19-certificates-on-managed-devices-with-rsa-keys-under.kql",
@@ -192,7 +231,10 @@
   ],
   "purpose": "Device certificates whose key is under 2048 bits or whose signature uses SHA-1 or MD5, counted per algorithm and key size with sample devices. Runs in Defender XDR advanced hunting (the table is not ingested into Sentinel). Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmcertificateinfo-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-20"
+  ]
  },
  {
   "file": "2026-12-19-branding-and-sign-in-page-customization-changes-in.kql",
@@ -204,7 +246,10 @@
   ],
   "purpose": "Every audit event whose operation names branding, with initiator and result, over 30 days. The filter matches on the word branding rather than one exact operation name. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-20"
+  ]
  },
  {
   "file": "incidents/2026-12-18-telegram-bot-api-and-object-store-egress-from.kql",
@@ -395,7 +440,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-emailevents-table",
   "kind": "brief",
   "reused": [
-   "2026-12-19"
+   "2026-12-19",
+   "2026-12-20"
   ]
  },
  {
@@ -410,7 +456,8 @@
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
   "kind": "brief",
   "reused": [
-   "2026-12-19"
+   "2026-12-19",
+   "2026-12-20"
   ]
  },
  {
@@ -425,7 +472,8 @@
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs",
   "kind": "brief",
   "reused": [
-   "2026-12-19"
+   "2026-12-19",
+   "2026-12-20"
   ]
  },
  {
@@ -640,7 +688,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-18",
-   "2026-12-19"
+   "2026-12-19",
+   "2026-12-20"
   ]
  },
  {
@@ -656,7 +705,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-18",
-   "2026-12-19"
+   "2026-12-19",
+   "2026-12-20"
   ]
  },
  {
@@ -672,7 +722,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-18",
-   "2026-12-19"
+   "2026-12-19",
+   "2026-12-20"
   ]
  },
  {
@@ -779,7 +830,8 @@
   "reused": [
    "2026-12-17",
    "2026-12-18",
-   "2026-12-19"
+   "2026-12-19",
+   "2026-12-20"
   ]
  },
  {
@@ -796,7 +848,8 @@
   "reused": [
    "2026-12-17",
    "2026-12-18",
-   "2026-12-19"
+   "2026-12-19",
+   "2026-12-20"
   ]
  },
  {
@@ -813,7 +866,8 @@
   "reused": [
    "2026-12-17",
    "2026-12-18",
-   "2026-12-19"
+   "2026-12-19",
+   "2026-12-20"
   ]
  },
  {

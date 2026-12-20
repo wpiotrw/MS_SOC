@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-20T05:01:26Z",
+ "generated": "2026-12-20T09:35:12Z",
  "day": "2026-12-20",
  "spec": "5gf",
  "source": "site/data/campaigns.json (2026-12-20)",
- "count": 46,
+ "count": 47,
  "byMc": {
   "MC1426371": {
    "says": [
@@ -2121,6 +2121,26 @@
     {
      "id": "c-mc1278920-2",
      "name": "Support for Office LTSC 2021, and additional apps will end on October 13, 2026"
+    }
+   ],
+   "verdict": "newer"
+  },
+  "MC1458474": {
+   "says": [],
+   "others": [],
+   "moved": [],
+   "newer": [
+    {
+     "id": "MC1435782",
+     "date": "2026-09-29",
+     "title": "Microsoft Entra ID: Retirement of custom CSS positioning properties in custom branding"
+    }
+   ],
+   "why": [],
+   "campaigns": [
+    {
+     "id": "c-mc1435782",
+     "name": "Custom CSS layout properties in company branding retiring"
     }
    ],
    "verdict": "newer"

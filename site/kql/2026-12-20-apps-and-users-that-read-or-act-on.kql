@@ -1,0 +1,15 @@
+// title: Apps and users that read or act on Teams join requests through Microsoft Graph in the last 30 days, now that the read endpoints map to TeamMember.ReadWriteNonOw
+// date: 2026-12-20
+// product: Entra
+// tables: MicrosoftGraphActivityLogs
+// purpose: Every Graph call whose path names joinRequests, with method, status code, caller and the scopes or roles in its token, so the apps that will need the write permission to keep reading are known before the mapping is merged. Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 20 Dec 2026 - Teams joinRequests calls through Microsoft Graph
+// Table and columns: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs
+// Not run against a tenant in this pass.
+MicrosoftGraphActivityLogs
+| where TimeGenerated > ago(30d)
+| where RequestUri has "/joinRequests"
+| summarize Calls = count(), Failed = countif(ResponseStatusCode >= 400), Methods = make_set(RequestMethod, 5), Scopes = make_set(Scopes, 5), Roles = make_set(Roles, 5), LastSeen = max(TimeGenerated) by AppId, ServicePrincipalId, UserId
+| order by Calls desc
