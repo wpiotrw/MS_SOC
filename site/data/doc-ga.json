@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T02:00:49Z",
+ "generated": "2026-12-20T04:57:40Z",
  "source": "tools/doc_ga.py (CLAUDE.md 5eo)",
  "sources": [
   {
@@ -13,12 +13,26 @@
    "name": "Microsoft Entra documentation",
    "url": "https://github.com/MicrosoftDocs/entra-docs",
    "state": "ok",
-   "commits": 104,
-   "events": 11,
-   "since": "2026-10-20"
+   "commits": 105,
+   "events": 13,
+   "since": "2026-10-21"
   }
  ],
  "events": [
+  {
+   "url": "https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-configure-cloud-firewall-clients",
+   "title": "Configure cloud firewall for Global Secure Access clients",
+   "before": "Configure cloud firewall for Global Secure Access clients (preview)",
+   "date": "2026-12-18",
+   "how": [
+    "repo"
+   ],
+   "repo": "Microsoft Entra documentation",
+   "commit": "https://github.com/MicrosoftDocs/entra-docs/commit/7df325d1b7f1421030d46e2b972e3ae4dfea859b",
+   "commitMsg": "Cloud Firewall: GA for Windows and mobile clients; macOS remains in preview (#15356)",
+   "evidence": "Microsoft's commit of 2026-12-18 removed the preview label from the page title",
+   "announced": true
+  },
   {
    "url": "https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/how-to-preserve-group-organizational-unit-entra-to-active-directory",
    "title": "Preserve a group's organizational unit",
