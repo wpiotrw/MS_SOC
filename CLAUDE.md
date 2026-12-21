@@ -26657,7 +26657,8 @@ azureme-pulse ("terms of service violation"). Najbardziej prawdopodobna przyczyn
 uruchamia ponownie i petla sleep trzyma runner przez cala dobe (wzorzec "disproportionate burden" / serverless z
 GitHub Terms for Additional Products, sekcja Actions). W MS_SOC ten sam wzorzec mial ms-health.yml (5gr-g: petla 50 min
 co 5 min + gh workflow run na koniec, ~1480 min runnera dziennie). Zmiana: jeden odczyt na przebieg co 2 godziny (:07, decyzja Piotra),
-timeout 10 min, bez samouruchamiania; okno statusu odswieza sie co 2 godziny zamiast co 5 min. Kopia pelna repozytorium:
+timeout 10 min, bez samouruchamiania; okno statusu odswieza sie co 2 godziny zamiast co 5 min. Tego samego dnia Piotr: workflow WSTRZYMANY (tylko workflow_dispatch) do odpowiedzi GitHub
+w sprawie Pulse; okno statusu dziala z publicznego kanalu Microsoft, bez numerow incydentow. Kopia pelna repozytorium:
 mirror na komputerze Piotra (Documents\ClaudeBackups\Backups\MS_SOC_mirror_20261221, 3260 commitow, fsck OK).
 
 **§5ik (18 XII 2026)** — STRAZNIK GUARDZILLA (routine w chmurze co godzine). Piotr, po mailach "Run failed: M365

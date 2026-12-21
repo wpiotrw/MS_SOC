@@ -11,14 +11,10 @@ name: Microsoft 365 Service health
 # reading every 5 minutes for ~50 minutes and then starts the next run itself (workflow_dispatch with github.token is
 # allowed to start a workflow). The hourly cron only restarts the chain if it ever breaks; concurrency keeps one run.
 # Public repository: GitHub-hosted runner minutes are free.
+# 21 XII 2026: PAUSED (owner) - no schedule and no push trigger while GitHub reviews the sister repository. The status
+# window keeps working from Microsoft's public status feed (api/ms-status); only the incident numbers (MO..., EX...)
+# are missing. To resume: restore the schedule block (cron "7 */2 * * *").
 on:
-  schedule:
-    - cron: "7 */2 * * *"   # 21 XII 2026: every 2 hours (owner)
-  push:
-    branches: [main]
-    paths:
-      - 'tools/ms_health.py'
-      - '.github/workflows/ms-health.yml'
   workflow_dispatch:
 
 permissions:
