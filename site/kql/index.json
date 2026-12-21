@@ -260,6 +260,81 @@
   "repo": "Bert-JanP Hunting Queries & Detection Rules"
  },
  {
+  "file": "articles/2026-12-21-detection-5-the-com-bulk-azure-resource-operations.kql",
+  "title": "Detection 5: The Com - Bulk Azure Resource Operations Following Risky Sign-In Indicating Extortion Precursor",
+  "date": "2026-12-21",
+  "product": "Entra",
+  "tables": [
+   "AzureActivity",
+   "SigninLogs"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Monday, December 21, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-21-detection-engineering-brief-monday-december-21-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-21-detection-engineering-brief-monday-december-21-2026/"
+ },
+ {
+  "file": "articles/2026-12-21-detection-4-php2shell-webshell-php-interpreter-spawning-os.kql",
+  "title": "Detection 4: PHP2Shell Webshell - PHP Interpreter Spawning OS Command Interpreter",
+  "date": "2026-12-21",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Monday, December 21, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-21-detection-engineering-brief-monday-december-21-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-21-detection-engineering-brief-monday-december-21-2026/",
+  "incident": "php2shell-php-rce-2026-10"
+ },
+ {
+  "file": "articles/2026-12-21-detection-3-nemesiis-exploitation-iis-worker-process-spawnin.kql",
+  "title": "Detection 3: NemesIIS Exploitation - IIS Worker Process Spawning Unexpected Child Shell",
+  "date": "2026-12-21",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Monday, December 21, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-21-detection-engineering-brief-monday-december-21-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-21-detection-engineering-brief-monday-december-21-2026/",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-21-detection-2-the-com-cloud-lateral-movement-via.kql",
+  "title": "Detection 2: The Com - Cloud Lateral Movement via Cross-Resource Azure Activity After Identity Compromise",
+  "date": "2026-12-21",
+  "product": "Entra",
+  "tables": [
+   "AzureActivity",
+   "SigninLogs"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Monday, December 21, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-21-detection-engineering-brief-monday-december-21-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-21-detection-engineering-brief-monday-december-21-2026/"
+ },
+ {
+  "file": "articles/2026-12-21-detection-1-rekoobe-linux-backdoor-suspicious-binary-executi.kql",
+  "title": "Detection 1: Rekoobe Linux Backdoor - Suspicious Binary Execution with SELinux Context Modification",
+  "date": "2026-12-21",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Monday, December 21, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-21-detection-engineering-brief-monday-december-21-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-21-detection-engineering-brief-monday-december-21-2026/"
+ },
+ {
   "file": "2026-12-21-secrets-certificates-and-federated-credentials-added-to-appl.kql",
   "title": "Secrets, certificates and federated credentials added to applications over 30 days, to check that agent identity blueprints only get credentials from their owne",
   "date": "2026-12-21",

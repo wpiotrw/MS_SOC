@@ -1,0 +1,50 @@
+// title: Detection 5: The Com - Bulk Azure Resource Operations Following Risky Sign-In Indicating Extortion Precursor
+// date: 2026-12-21
+// product: Entra
+// tables: AzureActivity, SigninLogs
+// purpose: From the article: Detection Engineering Brief - Monday, December 21, 2026
+// source: https://devsecopsdadattack.com/2026-12-21-detection-engineering-brief-monday-december-21-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let risky_signins = SigninLogs
+| where TimeGenerated > ago(1d)
+| where ResultType == 0
+| where RiskLevelDuringSignIn == "high"
+| project SigninTime = TimeGenerated, UserPrincipalName = tolower(UserPrincipalName);
+let bulk_access = AzureActivity
+| where TimeGenerated > ago(1d)
+| where ActivityStatus == "Succeeded"
+| where OperationName has_any (
+    "read",
+    "list",
+    "export",
+    "backup",
+    "snapshot",
+    "regenerateKey",
+    "listKeys",
+    "regenerate"
+)
+| summarize
+    OperationCount = count(),
+    DistinctResources = dcount(ResourceGroup),
+    SubscriptionsAccessed = dcount(SubscriptionId),
+    Operations = make_set(OperationName, 20),
+    FirstOp = min(TimeGenerated),
+    LastOp = max(TimeGenerated)
+    by Caller = tolower(Caller)
+| where OperationCount >= 20;
+risky_signins
+| join kind=inner bulk_access on $left.UserPrincipalName == $right.Caller
+| where FirstOp between (SigninTime .. (SigninTime + 2h))
+| project
+    SigninTime,
+    FirstOp,
+    LastOp,
+    UserPrincipalName,
+    RiskLevelDuringSignIn,
+    OperationCount,
+    DistinctResources,
+    SubscriptionsAccessed,
+    Operations
+| order by OperationCount desc

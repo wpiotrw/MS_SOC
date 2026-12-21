@@ -4421,11 +4421,6 @@
 "label":"13 Oct 2026",
 "text":"As previously communicated , support for Office LTSC 2021 will end on October 13, 2026."
 },
-"MC1472429|we will begin rolling out mid and expect to complete by mid#0":{
-"date":"2026-10-15",
-"label":"mid Oct 2026",
-"text":"We will begin rolling out mid-October 2026 and expect to complete by mid-October 2026."
-},
 "MC1278920|office ltsc includes a subset of the value in microsoft apps#0":{
 "date":"2029-10-15",
 "label":"Oct 2029",
@@ -4634,6 +4629,52 @@
 "MC1169587",
 "MC1172446",
 "MC1184891"
+]
+},
+"c-mc1462922":{
+"firstSeen":"2026-10-09",
+"lastSeen":"2026-12-21",
+"name":"Admin app retiring in Teams, Outlook and Microsoft365.com",
+"status":"No date",
+"members":[
+"MC1462922"
+],
+"log":[
+{
+"date":"2026-09-28",
+"id":"MC1462922",
+"what":"Entered the brief (Message Center)",
+"before":"",
+"after":"Admin app retiring in Teams, Outlook and Microsoft365.com",
+"title":"Admin app retiring in Teams, Outlook and Microsoft365.com",
+"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1462922"
+}
+],
+"milestones":{
+"MC1462922|posted":{
+"date":"2026-09-29",
+"label":"29 Sep 2026",
+"text":"Posted: Admin app retiring in Teams, Outlook and Microsoft365.com"
+}
+},
+"moves":[],
+"materials":{
+"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1462922":{
+"title":"Admin app retiring in Teams, Outlook and Microsoft365.com",
+"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1462922",
+"source":"Message Center",
+"id":"MC1462922",
+"date":"2026-08-27",
+"updated":"2026-08-27",
+"group":"microsoft",
+"found":"2026-10-09"
+}
+},
+"final":null,
+"type":"Retirement",
+"tech":"Exchange",
+"posts":[
+"MC1462922"
 ]
 },
 "c-mc1452374":{
@@ -5200,14 +5241,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-19",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-20",
 "text":"August 1, 2026."
 },
@@ -5265,6 +5298,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-20",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-21",
 "text":"August 1, 2026."
 },
 {
@@ -6067,7 +6108,7 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-20",
+"seen":"2026-12-21",
 "text":"early February 2026."
 },
 {
@@ -6075,7 +6116,7 @@
 "key":"#0",
 "was":"Jul 2027",
 "now":"Feb 2027",
-"seen":"2026-12-20",
+"seen":"2026-12-21",
 "text":"February 2027."
 },
 {
@@ -11164,7 +11205,7 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-20",
+"seen":"2026-12-21",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -11172,7 +11213,7 @@
 "key":"rollout begins in early and is expected to complete by late#1",
 "was":"late Jun 2026",
 "now":"late Mar 2026",
-"seen":"2026-12-20",
+"seen":"2026-12-21",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -26604,11 +26645,6 @@
 "date":"2026-09-01",
 "label":"1 Sep 2026",
 "text":"Posted: Microsoft Defender XDR: DLP alerts will be set as behaviors by default"
-},
-"MC1465771|the rule will be enabled by default beginning#0":{
-"date":"2026-10-12",
-"label":"12 Oct 2026",
-"text":"The rule will be enabled by default beginning October 12, 2026."
 }
 },
 "moves":[],
@@ -26624,7 +26660,7 @@
 "found":"2026-10-09"
 }
 },
-"final":"2026-10-12",
+"final":null,
 "type":"Rollout",
 "tech":"Defender",
 "posts":[
@@ -29219,63 +29255,6 @@
 "MC1506287"
 ],
 "archivedOn":"2026-11-13"
-},
-"c-mc1462922":{
-"firstSeen":"2026-10-09",
-"lastSeen":"2026-12-21",
-"name":"Admin app retiring in Teams, Outlook and Microsoft365.com",
-"status":"Archive",
-"members":[
-"MC1462922"
-],
-"log":[
-{
-"date":"2026-09-28",
-"id":"MC1462922",
-"what":"Entered the brief (Message Center)",
-"before":"",
-"after":"Admin app retiring in Teams, Outlook and Microsoft365.com",
-"title":"Admin app retiring in Teams, Outlook and Microsoft365.com",
-"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1462922"
-}
-],
-"milestones":{
-"MC1462922|we will begin rolling out mid and expect to complete by mid#0":{
-"date":"2026-08-15",
-"label":"mid Aug 2026",
-"text":"We will begin rolling out mid-August 2026 and expect to complete by mid-October 2026."
-},
-"MC1462922|posted":{
-"date":"2026-08-27",
-"label":"27 Aug 2026",
-"text":"Posted: Admin app retiring in Teams, Outlook and Microsoft365.com"
-},
-"MC1462922|we will begin rolling out mid and expect to complete by mid#1":{
-"date":"2026-10-15",
-"label":"mid Oct 2026",
-"text":"We will begin rolling out mid-August 2026 and expect to complete by mid-October 2026."
-}
-},
-"moves":[],
-"materials":{
-"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1462922":{
-"title":"Admin app retiring in Teams, Outlook and Microsoft365.com",
-"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1462922",
-"source":"Message Center",
-"id":"MC1462922",
-"date":"2026-08-27",
-"updated":"2026-08-27",
-"group":"microsoft",
-"found":"2026-10-09"
-}
-},
-"final":"2026-10-15",
-"type":"Retirement",
-"tech":"Exchange",
-"posts":[
-"MC1462922"
-],
-"archivedOn":"2026-11-15"
 },
 "c-item-azure-functions-inprocess-eos":{
 "firstSeen":"2026-10-09",

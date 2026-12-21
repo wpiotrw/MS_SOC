@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-21T13:32:42Z",
+ "generated": "2026-12-21T14:01:23Z",
  "day": "2026-12-21",
  "spec": "5gf",
  "source": "site/data/campaigns.json (2026-12-21)",
- "count": 47,
+ "count": 48,
  "byMc": {
   "MC1426371": {
    "says": [
@@ -2124,6 +2124,29 @@
     }
    ],
    "verdict": "newer"
+  },
+  "MC1472429": {
+   "says": [],
+   "others": [
+    {
+     "date": "2029-10-15",
+     "src": "MC1278920",
+     "text": "Office LTSC 2024 includes a subset of the value in Microsoft 365 Apps and will be supported until October 2029 under the Fixed Lifecycle Policy .",
+     "post": "2026-04-13",
+     "later": false,
+     "link": "https://admin.microsoft.com/#/MessageCenter/:/messages/MC1278920"
+    }
+   ],
+   "moved": [],
+   "newer": [],
+   "why": [],
+   "campaigns": [
+    {
+     "id": "c-mc1278920-2",
+     "name": "Support for Office LTSC 2021, and additional apps will end on October 13, 2026"
+    }
+   ],
+   "verdict": "differs"
   },
   "MC1458474": {
    "says": [],

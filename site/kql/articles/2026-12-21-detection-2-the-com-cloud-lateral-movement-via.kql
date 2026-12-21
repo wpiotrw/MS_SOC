@@ -1,0 +1,44 @@
+// title: Detection 2: The Com - Cloud Lateral Movement via Cross-Resource Azure Activity After Identity Compromise
+// date: 2026-12-21
+// product: Entra
+// tables: AzureActivity, SigninLogs
+// purpose: From the article: Detection Engineering Brief - Monday, December 21, 2026
+// source: https://devsecopsdadattack.com/2026-12-21-detection-engineering-brief-monday-december-21-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let risky_signins = SigninLogs
+| where TimeGenerated > ago(1d)
+| where ResultType == 0
+| where RiskLevelDuringSignIn in ("high", "medium")
+| project SigninTime = TimeGenerated, UserPrincipalName = tolower(UserPrincipalName), IPAddress, RiskLevelDuringSignIn, ConditionalAccessStatus;
+let cloud_lateral = AzureActivity
+| where TimeGenerated > ago(1d)
+| where ActivityStatus == "Succeeded"
+| where OperationName !startswith "List"
+    and OperationName !startswith "Get"
+    and OperationName !startswith "list"
+    and OperationName !startswith "get"
+| summarize
+    ResourceGroupsAccessed = dcount(ResourceGroup),
+    SubscriptionsAccessed = dcount(SubscriptionId),
+    Operations = make_set(OperationName, 20),
+    FirstActivity = min(TimeGenerated),
+    LastActivity = max(TimeGenerated)
+    by Caller = tolower(Caller)
+| where ResourceGroupsAccessed >= 3;
+risky_signins
+| join kind=inner cloud_lateral on $left.UserPrincipalName == $right.Caller
+| where FirstActivity between (SigninTime .. (SigninTime + 60m))
+| project
+    SigninTime,
+    FirstActivity,
+    LastActivity,
+    UserPrincipalName,
+    IPAddress,
+    RiskLevelDuringSignIn,
+    ConditionalAccessStatus,
+    ResourceGroupsAccessed,
+    SubscriptionsAccessed,
+    Operations
+| order by SigninTime desc

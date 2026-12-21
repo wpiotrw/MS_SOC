@@ -1,0 +1,49 @@
+// title: Detection 1: Rekoobe Linux Backdoor - Suspicious Binary Execution with SELinux Context Modification
+// date: 2026-12-21
+// product: Defender for Endpoint
+// tables: DeviceFileEvents, DeviceProcessEvents
+// purpose: From the article: Detection Engineering Brief - Monday, December 21, 2026
+// source: https://devsecopsdadattack.com/2026-12-21-detection-engineering-brief-monday-december-21-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let selinux_changes = DeviceProcessEvents
+| where TimeGenerated > ago(7d)
+| where OSPlatform == "Linux"
+| where FileName in~ ("chcon", "semanage")
+| where InitiatingProcessFileName !in~ ("bash", "sh", "ansible", "puppet", "chef-client", "salt-minion", "salt-call")
+| project SELinuxTime = TimeGenerated, DeviceName, SELinuxProcess = FileName, SELinuxCmdLine = ProcessCommandLine, InitiatingProcess = InitiatingProcessFileName, InitiatingProcessCmdLine = InitiatingProcessCommandLine, AccountName;
+let new_binaries = DeviceFileEvents
+| where TimeGenerated > ago(7d)
+| where OSPlatform == "Linux"
+| where ActionType == "FileCreated"
+| where FolderPath !startswith "/usr/"
+    and FolderPath !startswith "/bin/"
+    and FolderPath !startswith "/sbin/"
+    and FolderPath !startswith "/lib/"
+    and FolderPath !startswith "/lib64/"
+    and FolderPath !startswith "/opt/"
+    and FolderPath !startswith "/etc/"
+| where FileName !endswith ".log"
+    and FileName !endswith ".conf"
+    and FileName !endswith ".txt"
+    and FileName !endswith ".json"
+    and FileName !endswith ".yaml"
+    and FileName !endswith ".yml"
+| project FileTime = TimeGenerated, DeviceName, FileName, FolderPath, FileSHA256 = SHA256;
+new_binaries
+| join kind=inner selinux_changes on DeviceName
+| where SELinuxTime between (FileTime .. (FileTime + 30m))
+| project
+    FileTime,
+    SELinuxTime,
+    DeviceName,
+    AccountName,
+    FileName,
+    FolderPath,
+    FileSHA256,
+    SELinuxProcess,
+    SELinuxCmdLine,
+    InitiatingProcess,
+    InitiatingProcessCmdLine
+| order by FileTime desc
