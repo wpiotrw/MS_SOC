@@ -2307,6 +2307,40 @@
      "says": "New pages and notebooks count against the user's OneDrive quota and follow the OneDrive deletion lifecycle; items created before November 2025 stay in a user-owned SharePoint Embedded container named Loop."
     }
    ]
+  },
+  {
+   "key": "copilot-desktop-edge-sync",
+   "ids": [
+    "MC1562269"
+   ],
+   "title": "Sync between the Copilot desktop app and Microsoft Edge (passwords, personal info, settings, history)",
+   "scriptable": false,
+   "checked": "2026-12-21",
+   "why": "The sync is a per-user, opt-in choice in the Copilot desktop app and Edge; the post names no admin control and this routine found no Graph, Exchange Online or Teams PowerShell surface for it, so no script is offered.",
+   "sources": [
+    {
+     "t": "Message Center MC1562269",
+     "u": "https://deltapulse.app/item/MC1562269",
+     "says": "Optional, account-based sync of passwords, personal info, settings and browsing history between the Copilot desktop app and Edge rolls out from mid-January to end of February 2027; payment info is not synced and admins are asked to review browser data governance."
+    }
+   ]
+  },
+  {
+   "key": "copilot-workspaces-agentic-chat",
+   "ids": [
+    "MC1550540"
+   ],
+   "title": "Copilot Workspaces replaces standalone Researcher, Analyst and Designer selection with agentic chat",
+   "scriptable": false,
+   "checked": "2026-12-21",
+   "why": "A change in the Copilot Workspaces user experience that applies automatically; the post says no admin action is required and names no admin setting, so there is nothing to script.",
+   "sources": [
+    {
+     "t": "Message Center MC1550540",
+     "u": "https://deltapulse.app/item/MC1550540",
+     "says": "Researcher, Analyst and Designer stop appearing as separate agent options in Copilot Workspaces (Frontier preview from December 2026) and stay available as separate agents in the Microsoft 365 Copilot app; no admin action is required."
+    }
+   ]
   }
  ]
 }
