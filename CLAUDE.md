@@ -26652,6 +26652,22 @@ popoludniowym?" Porownanie zakladek nawigacji z TABS w `changes_app.html`: brako
 `#indev`, `#kql`, `#portal`. Test 30 XI: 88 KQL, 15 Portal, 3 In development. Poza diff zostaja: Overview i Today (zbiorcze),
 Sources (stan linkow - szum), Products, About.
 
+**§5im (21 XII 2026)** — NOWE ZRODLA PODATNOSCI, FILTR NA NASZE TECHNOLOGIE. Piotr (arkusz narzedzi CERT Polska): "ktore
+narzedzia nam sie przydadza ... jakie zrodla dodac obok innych stron opisujacych podatnosci" -> "wszystkie, ale filtrowane do
+technologii, ktore wspieramy ... nie chcemy problemow jak z pulse". Bez nowych workflow i harmonogramow:
+(1) `tools/collect_msrc.py` (roadmap.yml, 2x dziennie): `enrich()` - FIRST EPSS (epss, epssPct; paczki po 100 CVE, ok. 6
+zapytan) i ENISA EUVD (euKev = data exploitedSince, euvd = id; search vendor=Microsoft&exploited=true, 3 strony) dla CVE z
+`our` albo exploited=Yes; zrodlo, ktore padnie, zostawia wartosci z poprzedniego odczytu; `enrich` i `enrichSources` w
+msrc.json. Test 21 XII: 637 EPSS, 5 w EU KEV z 638. (2) SKRYPT 17 `tab-msrc`: pigulka EU KEV, "EPSS n%" w wierszu (>=10%
+pogrubione), w karcie EPSS z percentylem i EU KEV z data, zrodla EUVD i EPSS, widok "Ours likely exploited (EPSS >= 10%)"
+(tylko `our`), sortowanie po EPSS za exploited/disclosed, w stopce atrybucja FIRST i ENISA. (3) `threat_sources.json`: CERT
+Polska (cert.pl/en/rss.xml) i CERT-EU Security Advisories - zwykly filtr threats.py (Entra/M365 + atak); test 21 XII: CERT-EU 1
+(zero-day Exchange), CERT Polska 0 (polskie oprogramowanie). (4) Nowe IIFE w SKRYPCIE 17: zwiniete `details.s5im-tools` pod
+Threat Research - 5 odnosnikow CERT Polska i uwaga: Lista Ostrzezen ok. 220 tys. domen vs 15 000 wskaznikow MDE i 10 000 blokad
+URL w TABL (MDO P2) - cala lista na lokalnym DNS (RPZ), w Defenderze tylko wycinek. Lista Ostrzezen nie jest pobierana ani
+publikowana (brak licencji na ponowna publikacje). n6 i Moje CERT Polska tylko jako odnosnik/pominiete (wymagaja wlasnej
+adresacji / logowania). What's new 5im i 5im-b. Bramka: lista BRAK bez zmian.
+
 **§5il (21 XII 2026)** — RYZYKO WYLACZENIA REPOZYTORIUM PRZEZ GITHUB. GitHub wylaczyl repozytorium siostrzane
 azureme-pulse ("terms of service violation"). Najbardziej prawdopodobna przyczyna: lancuch workflow, ktory sam sie
 uruchamia ponownie i petla sleep trzyma runner przez cala dobe (wzorzec "disproportionate burden" / serverless z
@@ -49476,14 +49492,16 @@ odtad CZTERNASCIE (4-17).**
     host.appendChild(el("span", sevCls(c.severity), c.severity || "No rating"));
     if (c.exploited === "Yes") host.appendChild(el("span", "s5if-pill s5if-exp", "EXPLOITED"));
     if (c.disclosed === "Yes") host.appendChild(el("span", "s5if-pill s5if-dis", "PUBLICLY DISCLOSED"));
+    if (c.euKev) host.appendChild(el("span", "s5if-pill s5if-eukev", "EU KEV"));   /* §5im: ENISA EU Known Exploited Vulnerabilities */
   }
+  function pct(x) { var v = x * 100; return (v >= 99 ? v.toFixed(1) : v >= 10 ? v.toFixed(0) : v >= 1 ? v.toFixed(1) : v.toFixed(2)) + "%"; }   /* §5im */
   function row(c, e) {
     var r = el("div", "s5hw-row s5if-row"); r.tabIndex = 0; r.setAttribute("role", "button");
     var top = el("div", "s5hw-rt"); pills(c, top);
     if (e) top.appendChild(el("span", "s5hw-kn s5hw-" + (KIND[e.kind] || ["", "changed"])[1], (KIND[e.kind] || [e.kind])[0]));
     top.appendChild(el("span", "s5hw-ti", c.id + " · " + c.title)); r.appendChild(top);
     var m = el("div", "s5hw-rm"); m.appendChild(el("span", "s5hw-id", c.product || "—"));
-    if (c.cvss) m.appendChild(el("span", null, "CVSS " + c.cvss)); if (c.impact) m.appendChild(el("span", null, c.impact));
+    if (c.cvss) m.appendChild(el("span", null, "CVSS " + c.cvss)); if (c.epss != null) m.appendChild(el("span", c.epss >= 0.1 ? "s5if-epss-hi" : null, "EPSS " + pct(c.epss))); if (c.impact) m.appendChild(el("span", null, c.impact));
     m.appendChild(el("span", null, c.release + " · released " + dmy(c.released) + (c.updated && c.updated !== c.released ? " · updated " + dmy(c.updated) : "")));
     if (e) m.appendChild(el("span", "s5hw-chg", dmy(e.day) + " · " + kindTxt(e)));
     r.appendChild(m);
@@ -49516,6 +49534,8 @@ odtad CZTERNASCIE (4-17).**
     var ov = el("div", "s5hw-pane"), dl = el("dl", "s5eb-kv");
     function kv(a, b) { if (!b) return; dl.appendChild(el("dt", null, a)); dl.appendChild(el("dd", null, b)); }
     kv("Severity", c.severity); kv("Impact", c.impact); kv("CVSS 3.1", c.cvss); kv("Exploited", c.exploited); kv("Publicly disclosed", c.disclosed);
+    if (c.epss != null) kv("EPSS - chance of exploitation in the next 30 days", pct(c.epss) + " (higher than " + pct(c.epssPct || 0) + " of all scored CVEs)");   /* §5im */
+    if (c.euKev) kv("EU KEV (ENISA)", "Listed as exploited" + (/^\d{4}-/.test(c.euKev) ? " since " + dmy(c.euKev) : ""));
     kv("Customer action required", c.action ? "Yes" : "No"); kv("Weakness", (c.cwe || []).join(" · ")); kv("Product", c.product); kv("Assigned by", c.cna);
     ov.appendChild(dl); if (c.desc) ov.appendChild(el("p", "s5hw-txt", c.desc));
     var evs = EV[c.id] || []; if (evs.length) { var ce = el("div", "s5hw-ev-l"); evs.forEach(function (e) { var r2 = el("div", "s5hw-ev"); r2.appendChild(el("span", "s5hw-evd", dmy(e.day))); r2.appendChild(el("span", null, kindTxt(e))); ce.appendChild(r2); }); ov.appendChild(ce); }
@@ -49527,7 +49547,7 @@ odtad CZTERNASCIE (4-17).**
     else hu.appendChild(el("p", "s5hw-txt", "No hunting query for " + c.id + " on detections.ai in the last read. Ctrl K also searches this portal's KQL library."));
     if (QI.length && window.__socDAIntel) hu.appendChild(window.__socDAIntel(QI));
     var src = el("div", "s5hw-pane");
-    [["MSRC Security Update Guide", "https://msrc.microsoft.com/update-guide/vulnerability/" + c.id], ["CVE.org record", "https://www.cve.org/CVERecord?id=" + c.id]].concat((c.kb || []).map(function (kb) { return ["KB" + kb, "https://support.microsoft.com/help/" + kb]; }))
+    [["MSRC Security Update Guide", "https://msrc.microsoft.com/update-guide/vulnerability/" + c.id], ["CVE.org record", "https://www.cve.org/CVERecord?id=" + c.id]].concat(c.euvd ? [["ENISA EUVD " + c.euvd, "https://euvd.enisa.europa.eu/vulnerability/" + c.euvd]] : []).concat(c.epss != null ? [["EPSS score (FIRST)", "https://api.first.org/data/v1/epss?cve=" + c.id]] : []).concat((c.kb || []).map(function (kb) { return ["KB" + kb, "https://support.microsoft.com/help/" + kb]; }))
       .forEach(function (s0) { var a = el("a", "s5hw-src", s0[0] + " ↗"); a.href = s0[1]; a.target = "_blank"; a.rel = "noopener"; src.appendChild(a); });
     var panes = [{ key: "ov", label: "Overview", els: [ov] }, { key: "wm", label: "Where we mention it", n: M.length, els: [wm] }, { key: "hu", label: "Hunting", n: Q.length + QI.length, els: [hu] }, { key: "src", label: "Sources", els: [src] }];
     if (window.__socCardTabs) window.__socCardTabs.build(k, panes); else panes.forEach(function (p) { p.els.forEach(function (e2) { k.appendChild(e2); }); });
@@ -49548,10 +49568,11 @@ odtad CZTERNASCIE (4-17).**
       if (E.length > 9) box.appendChild(el("p", "s5bn-empty", "+" + (E.length - 9) + " more in the Changes view below.")); }
     return box;
   }
-  var VIEWS = [["chg", "Changes"], ["hot", "Exploited or disclosed"], ["crit", "Critical"], ["ours", "Our technologies"], ["all", "All"]];
+  var VIEWS = [["chg", "Changes"], ["hot", "Exploited or disclosed"], ["epss", "Ours likely exploited (EPSS ≥ 10%)"], ["crit", "Critical"], ["ours", "Our technologies"], ["all", "All"]];   /* §5im: epss */
   function inView(c) {
     if (S.view === "hot") return c.exploited === "Yes" || c.disclosed === "Yes";
     if (S.view === "crit") return c.severity === "Critical";
+    if (S.view === "epss") return c.our && c.epss != null && c.epss >= 0.1;   /* our technologies only */
     if (S.view === "ours") return c.our;
     return true;
   }
@@ -49582,12 +49603,12 @@ odtad CZTERNASCIE (4-17).**
         return;
       }
       var L = (D.items || []).filter(function (c) { return inView(c) && (!S.rel || c.release === S.rel) && ok(c); });
-      L.sort(function (a, b) { var r = function (c) { return (c.exploited === "Yes" ? 0 : c.disclosed === "Yes" ? 1 : c.severity === "Critical" ? 2 : 3); }; return r(a) - r(b) || (parseFloat(b.cvss) || 0) - (parseFloat(a.cvss) || 0) || (a.id < b.id ? 1 : -1); });
+      L.sort(function (a, b) { var r = function (c) { return (c.exploited === "Yes" ? 0 : c.disclosed === "Yes" ? 1 : c.severity === "Critical" ? 2 : 3); }; return r(a) - r(b) || (b.epss || 0) - (a.epss || 0) || (parseFloat(b.cvss) || 0) - (parseFloat(a.cvss) || 0) || (a.id < b.id ? 1 : -1); });
       host.appendChild(el("p", "s5hw-cnt", n(L.length) + " CVE" + (L.length === 1 ? "" : "s") + (L.length > 400 ? " · the first 400 shown - search to narrow" : "")));
       L.slice(0, 400).forEach(function (c) { host.appendChild(row(c, null)); });
     }
     draw();
-    body.appendChild(el("p", "s5dv-fn", "Read " + dmy(String(D.read).slice(0, 10)) + " " + String(D.read).slice(11, 16) + " UTC from the public MSRC Security Update Guide API (tools/collect_msrc.py) twice a day and on Patch Tuesday evening; compared since " + dmy(D.baseline) + ". " +
+    body.appendChild(el("p", "s5dv-fn", "Read " + dmy(String(D.read).slice(0, 10)) + " " + String(D.read).slice(11, 16) + " UTC from the public MSRC Security Update Guide API (tools/collect_msrc.py) twice a day and on Patch Tuesday evening; compared since " + dmy(D.baseline) + ". " + (D.enrich ? "EPSS scores from FIRST (first.org/epss) and the EU KEV flag from ENISA EUVD (euvd.enisa.europa.eu), read with it for the CVEs of our technologies and every exploited one. " : "") +
       (D.releases || []).map(function (r) { return r.release + ": " + (r.state === "ok" ? n(r.cves) + " CVEs" : "not read - " + r.error); }).join(" · ") + "."));
     panel.setAttribute("data-units", n(C.cves) + " CVEs · " + n(C.exploited) + " exploited");
   }
@@ -50761,6 +50782,46 @@ odtad CZTERNASCIE (4-17).**
   setTimeout(place, 6000);
   window.__s5ms = { load: load, open: openWin };
 })();
+
+/* §5im (21 XII 2026, owner: "which CERT Polska tools fit our portal ... in English ... and what sources describing
+   vulnerabilities can we add"): a folded box under Threat Research with the CERT Polska tools an administrator of
+   Microsoft 365 or on-premises Exchange / AD can use by hand, and why the Warning List does not go into Defender in
+   full. Links only - the portal reads no data from these services (the Warning List has no republication licence). */
+(function () {
+  "use strict";
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function a(txt, href) { var x = el("a", null, txt); x.href = href; x.target = "_blank"; x.rel = "noopener"; return x; }
+  var T = [
+    ["Bezpieczna Poczta", "https://bezpiecznapoczta.cert.pl/", "checks SPF, DKIM, DMARC and TLS of a mail domain - Exchange Online or on-premises Exchange."],
+    ["Moje CERT Polska", "https://moje.cert.pl/", "free monitoring of your own domains: leaked passwords and vulnerability scans (Artemis). Sign-in; the domain is proven with a DNS TXT record."],
+    ["Warning List test", "https://lista.cert.pl/", "shows whether your DNS, proxy, firewall or Defender blocks the domains of the CERT Polska Warning List."],
+    ["Report an incident", "https://incydent.cert.pl/", "phishing, malicious domains, fake sites impersonating your organization."],
+    ["Knowledge base", "https://wiedza.cert.pl/", "documentation of the CERT Polska services, including the Warning List formats and Artemis."]
+  ];
+  function build() {
+    var sec = document.getElementById("threats"); if (!sec) return false;
+    if (sec.querySelector(".s5im-tools")) return true;
+    var d = el("details", "s5im-tools"), sm = el("summary", null, "CERT Polska tools for administrators");
+    sm.appendChild(el("span", "s5im-sub", " · Poland's national CSIRT - links, opened by you"));
+    d.appendChild(sm);
+    var ul = el("ul", "s5im-list");
+    T.forEach(function (t) { var li = el("li"); li.appendChild(a(t[0] + " ↗", t[1])); li.appendChild(document.createTextNode(" - " + t[2])); ul.appendChild(li); });
+    d.appendChild(ul);
+    var n = el("p", "s5im-note");
+    n.appendChild(el("b", null, "The Warning List does not fit into Defender in full. "));
+    n.appendChild(document.createTextNode("It holds about 220,000 malicious domains (January-November 2025); Microsoft Defender for Endpoint allows "));
+    n.appendChild(a("15,000 custom indicators per tenant", "https://learn.microsoft.com/defender-endpoint/indicators-overview"));
+    n.appendChild(document.createTextNode(" and the Tenant Allow/Block List "));
+    n.appendChild(a("at most 10,000 URL block entries", "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-urls-configure"));
+    n.appendChild(document.createTextNode(" (Defender for Office 365 Plan 2). Use the full list on the local DNS - the "));
+    n.appendChild(a("RPZ zone or hosts file", "https://cert.pl/en/warning-list/"));
+    n.appendChild(document.createTextNode(" - and only a selection in Defender."));
+    d.appendChild(n);
+    sec.appendChild(d);
+    return true;
+  }
+  var k = 0; (function w() { if (!build() && ++k < 40) setTimeout(w, 750); })();
+})();
 ```
 
 **To NIE rozszerza listy dozwolonych zmian w trzech skryptach powloki.** `KIND_BADGE` (§5e) i trzy
@@ -50997,6 +51058,14 @@ button.s5ig-go{all:unset;cursor:pointer;color:var(--accent,#1d4ed8);text-decorat
 .s5if-sev.s5if-low{background:color-mix(in srgb,#64748b 12%,transparent);border-color:#64748b}
 .s5if-pill.s5if-exp{background:#b91c1c;border-color:#b91c1c;color:#fff}
 .s5if-pill.s5if-dis{background:color-mix(in srgb,#7c3aed 16%,transparent);border-color:#7c3aed}
+.s5if-pill.s5if-eukev{background:color-mix(in srgb,#003399 14%,transparent);border-color:#003399}   /* §5im: EU KEV */
+:root[data-theme="dark"] .s5if-pill.s5if-eukev{border-color:#6b8cff}
+.s5im-tools{margin:14px 0 0;border:1px solid var(--border);border-radius:12px;padding:10px 14px;background:var(--card,transparent)}
+.s5im-tools>summary{cursor:pointer;font-weight:700;color:var(--text)}.s5im-sub{font-weight:400;color:var(--muted);font-size:13px}
+.s5im-list{margin:10px 0 6px;padding-left:20px;line-height:1.6}.s5im-list li{margin:2px 0}
+.s5im-note{margin:8px 0 2px;padding:8px 12px;border-left:4px solid #b45309;border-radius:0 8px 8px 0;background:color-mix(in srgb,#b45309 8%,transparent);font-size:14px;line-height:1.5}
+.s5if-epss-hi{font-weight:700;color:#b45309}:root[data-theme="dark"] .s5if-epss-hi{color:#fbbf24}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .s5if-pill.s5if-eukev{border-color:#6b8cff}:root:not([data-theme="light"]) .s5if-epss-hi{color:#fbbf24}}
 button.s5if-cve{all:unset;cursor:pointer;color:var(--accent,#1d4ed8);text-decoration:underline dotted;text-underline-offset:3px;font:inherit;white-space:nowrap}
 button.s5if-cve:hover,button.s5if-cve:focus-visible{text-decoration-style:solid;outline:2px solid color-mix(in srgb,var(--accent,#1d4ed8) 40%,transparent);outline-offset:1px;border-radius:3px}
 /* §5hw: M365 Roadmap tab - status pills, change badges, rows like the Message Center list */

@@ -82,6 +82,74 @@ def slim(x):
             "cna": x.get("issuingCna") or "", "desc": strip(x.get("description"))[:280]}
 
 
+
+# CLAUDE.md 5im (21 XII 2026, owner: "all of them, but filtered to the technologies GuardZilla supports"): two scores
+# next to each CVE of the products we track (c["our"]) and every exploited one - the same filter as the rest of the tab.
+#   epss / epssPct - FIRST EPSS (https://www.first.org/epss): probability of exploitation in the next 30 days and its
+#                    percentile; free, no registration, attribution asked. Batches of 100 CVEs (the API is for lookups,
+#                    not a full copy - about 6 calls a run).
+#   euKev          - ENISA EUVD: the day the EU Known Exploited Vulnerabilities catalogue lists it as exploited
+#                    (search vendor=Microsoft, exploited=true - 3 pages of 100).
+# A source that fails keeps the previous run's values. Runs inside roadmap.yml (twice a day) - no new workflow.
+EPSS_API = "https://api.first.org/data/v1/epss?cve="
+EUVD_API = "https://euvdservices.enisa.europa.eu/api/search?vendor=Microsoft&exploited=true&size=100&page="
+
+
+def _getjson(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "MS_SOC-portal (github.com/wpiotrw/MS_SOC)", "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=40) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def enrich(items, prev_items):
+    prev = {c.get("id"): c for c in prev_items or []}
+    want = [c for c in items if c.get("our") or c.get("exploited") == "Yes"]
+    st = {"epss": "ok", "euKev": "ok"}
+    epss = {}
+    try:
+        ids = [c["id"] for c in want]
+        for i in range(0, len(ids), 100):
+            for row in _getjson(EPSS_API + ",".join(ids[i:i + 100])).get("data") or []:
+                epss[row["cve"]] = (round(float(row["epss"]), 4), round(float(row["percentile"]), 4))
+    except Exception as e:
+        st["epss"] = "failed: " + str(e)[:120]
+        epss = None
+    eu = {}
+    try:
+        for page in range(0, 10):
+            rows = (_getjson(EUVD_API + str(page)) or {}).get("items") or []
+            for x in rows:
+                since = x.get("exploitedSince") or ""
+                try:
+                    d = dt.datetime.strptime(since.split(",")[0] + "," + since.split(",")[1], "%b %d, %Y").strftime("%Y-%m-%d")
+                except Exception:
+                    d = None
+                for a in (x.get("aliases") or "").split():
+                    if a.startswith("CVE-"):
+                        eu[a] = {"since": d, "euvd": x.get("id")}
+            if len(rows) < 100:
+                break
+    except Exception as e:
+        st["euKev"] = "failed: " + str(e)[:120]
+        eu = None
+    n_e = n_k = 0
+    for c in want:
+        p = prev.get(c["id"], {})
+        if epss is not None:
+            if c["id"] in epss:
+                c["epss"], c["epssPct"] = epss[c["id"]]
+        elif p.get("epss") is not None:
+            c["epss"], c["epssPct"] = p.get("epss"), p.get("epssPct")
+        k = (eu or {}).get(c["id"]) if eu is not None else ({"since": p.get("euKev"), "euvd": p.get("euvd")} if p.get("euKev") else None)
+        if k:
+            c["euKev"], c["euvd"] = k["since"] or "listed", k["euvd"]
+        n_e += c.get("epss") is not None
+        n_k += bool(c.get("euKev"))
+    st.update({"withEpss": n_e, "euKev": st["euKev"], "inEuKev": n_k, "checked": len(want)})
+    log("epss %s (%d), EU KEV %s (%d of %d)" % (st["epss"], n_e, st["euKev"], n_k, len(want)))
+    return st
+
+
 def main():
     now = dt.datetime.now(dt.timezone.utc)
     day = os.environ.get("SOC_DATE") or now.strftime("%Y-%m-%d")
@@ -137,9 +205,11 @@ def main():
         save(os.path.join(MEM, "snapshot.prev.json"), cur)
     events.sort(key=lambda e: (e["day"], e["kind"], e["id"]), reverse=True)
     items = sorted(cur.values(), key=lambda c: (c["released"], c["id"]), reverse=True)
+    enr = enrich(items, prev_out.get("items"))
     cnt = lambda f: sum(1 for c in items if f(c))
     out = {"read": now.strftime("%Y-%m-%dT%H:%MZ"), "baseline": prev_out.get("baseline") or day, "source": "https://api.msrc.microsoft.com/sug/v2.0 (public MSRC Security Update Guide API)",
-           "releases": R, "items": items, "events": events,
+           "releases": R, "items": items, "events": events, "enrich": enr,
+           "enrichSources": {"epss": "https://www.first.org/epss", "euKev": "https://euvd.enisa.europa.eu"},
            "counts": {"cves": len(items), "our": cnt(lambda c: c["our"]), "exploited": cnt(lambda c: c["exploited"] == "Yes"),
                       "disclosed": cnt(lambda c: c["disclosed"] == "Yes"), "critical": cnt(lambda c: c["severity"] == "Critical"),
                       "ourCritical": cnt(lambda c: c["our"] and c["severity"] == "Critical")}}

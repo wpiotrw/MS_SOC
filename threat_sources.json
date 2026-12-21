@@ -240,5 +240,19 @@
     "Microsoft": false,
     "AllRelevant": null,
     "Note": "CLAUDE.md 5hq (24 XI 2026): published the APIM Classic hunting queries on 21 XI, two days before BleepingComputer linked them"
+  },
+  {
+    "SourceName": "CERT Polska",
+    "SourceURL": "https://cert.pl/en/rss.xml",
+    "Site": "https://cert.pl/en/",
+    "Tier": "core",
+    "Kind": "rss"
+  },
+  {
+    "SourceName": "CERT-EU Security Advisories",
+    "SourceURL": "https://cert.europa.eu/publications/security-advisories-rss",
+    "Site": "https://cert.europa.eu/publications/security-advisories/",
+    "Tier": "core",
+    "Kind": "rss"
   }
 ]
