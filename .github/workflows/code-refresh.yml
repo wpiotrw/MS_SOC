@@ -99,6 +99,15 @@ jobs:
           python3 tools/changes_page.py site | tee changes.log || true
           if grep -q 'wrote\|records' changes.log && [ -n "$(git status --porcelain -- site/diff site/week site/data/changes-7d.json site/history)" ]; then echo "changed=1" >> "$GITHUB_OUTPUT"; else echo "changed=0" >> "$GITHUB_OUTPUT"; fi
 
+      # CLAUDE.md 5in (21 XII 2026): "Confirmed by" chips - who confirms each CVE and story, from files other jobs wrote
+      # (msrc.json, threats.json, kql-found.json, detectionsai.json); no network
+      - name: Confirmed by (MSRC, CISA KEV, EU KEV, CERT, news, KQL)
+        id: confirm
+        run: |
+          set -uo pipefail
+          python3 tools/confirm_index.py site | tee confirm.log || true
+          if [ -n "$(git status --porcelain -- site/data/confirm.json)" ]; then echo "changed=1" >> "$GITHUB_OUTPUT"; else echo "changed=0" >> "$GITHUB_OUTPUT"; fi
+
       # CLAUDE.md 5gr-p (15 XI 2026): between 00:00 UTC and the morning brief the page still carries yesterday's brief, so
       # gate item 104 (class A) stops any new page code - right, the page must not look like today's. But it failed the
       # WHOLE job (e-mails at 02:06 and 02:07, feeds/MSRC/changes not published). Now, when 104 is the ONLY failing item,
@@ -125,7 +134,7 @@ jobs:
           exit "$rc"
 
       - name: Commit the refreshed page
-        if: (steps.swap.outputs.changed == '1' && steps.gate.outputs.postponed != '1') || steps.ret.outputs.changed == '1' || steps.feeds.outputs.changed == '1' || steps.msrc.outputs.changed == '1' || steps.changes.outputs.changed == '1' || steps.anchors.outputs.changed == '1'
+        if: (steps.swap.outputs.changed == '1' && steps.gate.outputs.postponed != '1') || steps.ret.outputs.changed == '1' || steps.feeds.outputs.changed == '1' || steps.msrc.outputs.changed == '1' || steps.changes.outputs.changed == '1' || steps.anchors.outputs.changed == '1' || steps.confirm.outputs.changed == '1'
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"

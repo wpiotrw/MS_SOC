@@ -2,6 +2,14 @@
  "about": "What changed in the Guardzilla portal itself - written for its readers, newest first. CLAUDE.md 5hz: every change of the portal that a reader can see adds one entry here (id = the section, date = the day it went live).",
  "updates": [
   {
+   "id": "5in",
+   "date": "2026-12-21",
+   "type": "new",
+   "title": "Confirmed by · who backs each CVE and incident",
+   "text": "Every CVE in the MSRC tab and every Threat Research incident now carries a \"Confirmed by\" row of rounded chips: MSRC exploited, CISA KEV, EU KEV, CERT-EU, CERT Polska, news and security vendors, Microsoft's own description and detections.ai Intel reports, with the number of independent confirmations. EPSS, KQL and detections.ai queries are shown in dashed chips but not counted. The switch \"Only confirmed by 2+ sources\" in both tabs leaves just what several sources back, and the portal search (Ctrl K) shows the same chips under a CVE or an incident.",
+   "open": "threats"
+  },
+  {
    "id": "5im",
    "date": "2026-12-21",
    "type": "new",

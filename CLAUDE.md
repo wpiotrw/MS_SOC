@@ -26652,6 +26652,18 @@ popoludniowym?" Porownanie zakladek nawigacji z TABS w `changes_app.html`: brako
 `#indev`, `#kql`, `#portal`. Test 30 XI: 88 KQL, 15 Portal, 3 In development. Poza diff zostaja: Overview i Today (zbiorcze),
 Sources (stan linkow - szum), Products, About.
 
+**§5in (21 XII 2026)** — "CONFIRMED BY": KTO POTWIERDZA CVE I INCYDENT. Piotr: "czy w glownej wyszukiwarce bedzie
+oznaczenie w zaokraglonej ramce, ze to od CERT? albo toggle, zeby porownac z CERT to, co znalezlismy w KQL-ach i innych
+zrodlach" -> "tak" + "uzupelnij What's new". (1) `tools/confirm_index.py` (krok `confirm` w code-refresh.yml, bez sieci) z
+msrc.json, threats.json, kql-found.json, detectionsai.json pisze `site/data/confirm.json` (ok. 50 KB): cves/stories ->
+c = [kind, label, url], n = niezalezne potwierdzenia (MSRC exploited, CISA KEV, EU KEV, kazde inne zrodlo artykulu - CERT-EU,
+CERT Polska, news; blogi Microsoftu i "Microsoft described" licza sie RAZ; detections.ai Intel); EPSS, KQL i zapytania
+detections.ai pokazane (ramki przerywane), nieliczone. 21 XII: 652 CVE (5 z 2+), 53 incydenty (12 z 2+). (2) SKRYPT 17:
+IIFE `window.__socConfirm` (row, n, toggle, forHit); MSRC - wiersz i karta CVE, przelacznik "Only confirmed by 2+ sources"
+(widok Changes przechodzi wtedy na Our technologies); Threat Research - wiersz (span, bo wiersz to <button>) i karta
+incydentu, przelacznik nad lista (wszystkie incydenty 2+, nie tylko 15); Ctrl K - ramki pod trafieniem CVE / incydentu
+(tylko liczone, gdy n >= 1; li.s5in-hit zamiast :has). What's new 5in.
+
 **§5im (21 XII 2026)** — NOWE ZRODLA PODATNOSCI, FILTR NA NASZE TECHNOLOGIE. Piotr (arkusz narzedzi CERT Polska): "ktore
 narzedzia nam sie przydadza ... jakie zrodla dodac obok innych stron opisujacych podatnosci" -> "wszystkie, ale filtrowane do
 technologii, ktore wspieramy ... nie chcemy problemow jak z pulse". Bez nowych workflow i harmonogramow:
@@ -32641,6 +32653,7 @@ odtad CZTERNASCIE (4-17).**
           sx.appendChild(document.createTextNode(h.t.slice(at + w0.length, to) + (to < h.t.length ? " …" : "")));
         }
         li.appendChild(sx);
+        if (window.__socConfirm && !h.rel) { var cfw = window.__socConfirm.forHit(h); if (cfw) { li.appendChild(cfw); li.classList.add("s5in-hit"); } }   /* §5in: who confirms a CVE or an incident */
         li.addEventListener("click", function () { go(h); });
         res.appendChild(li);
       });
@@ -45335,6 +45348,7 @@ odtad CZTERNASCIE (4-17).**
     var c2 = el("span", "s5el-c2"); c2.appendChild(el("span", "s5el-rt", s.title));
     c2.appendChild(el("span", "s5el-rm", s.areas.join(" · ") + " · " + s.sources.length + " source" + (s.sources.length === 1 ? "" : "s")));
     c2.appendChild(whyLine(s));   /* §5ey */
+    if (window.__socConfirm) c2.appendChild(window.__socConfirm.row("story", s.id, true, r));   /* §5in: Confirmed by */
     c2.appendChild(el("span", "s5el-rd", "Reported " + dmy(s.firstReported) + " · updated " + dmy(day(s.lastUpdate)) + " · Microsoft: " + (s.microsoft.status === "described" ? "described" : "not yet") + (s.curated ? " · analysed" : "")));   /* the phone shows the columns here */
     h.appendChild(c2);
     var c3 = el("span", "s5el-c3"); c3.setAttribute("data-l", "Reported"); c3.textContent = dmy(s.firstReported); h.appendChild(c3);
@@ -45370,6 +45384,7 @@ odtad CZTERNASCIE (4-17).**
     if (K.t) chips.appendChild(el("span", "s5fo-chip s5hs-kq", K.t + " KQL"));
     c.appendChild(chips);
     c.appendChild(el("h2", "s5fo-t", s.title));
+    if (window.__socConfirm) c.appendChild(window.__socConfirm.row("story", s.id, false));   /* §5in */
     c.appendChild(el("p", "s5hs-meta", "Reported " + dmy(s.firstReported) + " · updated " + dmy(day(s.lastUpdate)) + " · " + s.sources.length + " source" + (s.sources.length === 1 ? "" : "s") +
       " · Microsoft: " + (s.microsoft.status === "described" ? "described" : "not yet") + (s.curated ? " · analysed" : "")));
     var d = el("div", "s5el-det s5hs-det"); details(s, d);
@@ -45517,6 +45532,15 @@ odtad CZTERNASCIE (4-17).**
     S.slice(0, LIM).forEach(function (s) { lst.appendChild(row(s)); });
     cur.appendChild(lst);
     if (S.length > LIM) { var mb = el("button", "s5el-btn s5el-more", "Show all " + S.length + " incidents"); mb.type = "button"; mb.addEventListener("click", function () { S.slice(LIM).forEach(function (s) { lst.appendChild(row(s)); }); mb.remove(); }); cur.appendChild(mb); }
+    /* §5in (21 XII 2026, owner: "a toggle to compare with CERT what we found in the KQLs and other sources"): only the
+       incidents confirmed by 2 or more independent sources (data/confirm.json) - every incident, not the first 15 */
+    if (window.__socConfirm) cur.insertBefore(window.__socConfirm.toggle(function (on) {
+      [].slice.call(lst.querySelectorAll(":scope > .s5el-row")).forEach(function (x) { x.remove(); });
+      var L0 = on ? S.filter(function (s) { return (window.__socConfirm.n("story", s.id) || 0) >= 2; }) : S.slice(0, LIM);
+      L0.forEach(function (s) { lst.appendChild(row(s)); });
+      var mb0 = cur.querySelector(".s5el-more"); if (mb0) mb0.hidden = on;
+      if (on && !L0.length) { var e0 = el("div", "s5el-row s5in-none", "No incident is confirmed by two or more independent sources yet."); lst.appendChild(e0); }
+    }), lst);
     body.appendChild(cur);
     var iw = el("div"); iw.id = "s5fb-wrap"; body.appendChild(iw); infraBox(iw);   /* §5fb */
     var tb = box("Trend", "last " + D.trend.days.length + " days · articles per area and incidents started"); tb.id = "s5el-trend"; tb.appendChild(trend()); body.appendChild(tb);
@@ -49494,7 +49518,7 @@ odtad CZTERNASCIE (4-17).**
     if (c.disclosed === "Yes") host.appendChild(el("span", "s5if-pill s5if-dis", "PUBLICLY DISCLOSED"));
     if (c.euKev) host.appendChild(el("span", "s5if-pill s5if-eukev", "EU KEV"));   /* §5im: ENISA EU Known Exploited Vulnerabilities */
   }
-  function pct(x) { var v = x * 100; return (v >= 99 ? v.toFixed(1) : v >= 10 ? v.toFixed(0) : v >= 1 ? v.toFixed(1) : v.toFixed(2)) + "%"; }   /* §5im */
+  function pct(x) { var v = x * 100; return (v >= 99 ? (Math.floor(v * 10) / 10).toFixed(1) : v >= 10 ? v.toFixed(0) : v >= 1 ? v.toFixed(1) : v.toFixed(2)) + "%"; }   /* §5im */
   function row(c, e) {
     var r = el("div", "s5hw-row s5if-row"); r.tabIndex = 0; r.setAttribute("role", "button");
     var top = el("div", "s5hw-rt"); pills(c, top);
@@ -49505,6 +49529,7 @@ odtad CZTERNASCIE (4-17).**
     m.appendChild(el("span", null, c.release + " · released " + dmy(c.released) + (c.updated && c.updated !== c.released ? " · updated " + dmy(c.updated) : "")));
     if (e) m.appendChild(el("span", "s5hw-chg", dmy(e.day) + " · " + kindTxt(e)));
     r.appendChild(m);
+    if (window.__socConfirm) r.appendChild(window.__socConfirm.row("cve", c.id, true, r));   /* §5in */
     var go = function () { card(c); };
     r.addEventListener("click", go); r.addEventListener("keydown", function (x) { if (x.key === "Enter" || x.key === " ") { x.preventDefault(); go(); } });
     return r;
@@ -49530,6 +49555,7 @@ odtad CZTERNASCIE (4-17).**
     var x = btn("×", "s5fo-x", close); x.setAttribute("aria-label", "Close"); k.appendChild(x);
     var ch = el("div", "s5fo-chips"); pills(c, ch); ch.appendChild(el("span", "s5fo-chip", c.product || "—")); if (c.our) ch.appendChild(el("span", "s5fo-chip", "Tracked technology")); k.appendChild(ch);
     k.appendChild(el("h2", "s5fo-t", c.id + " · " + c.title));
+    if (window.__socConfirm) k.appendChild(window.__socConfirm.row("cve", c.id, false));   /* §5in */
     k.appendChild(el("p", "s5hs-meta", c.release + " release · released " + dmy(c.released) + " · last updated " + dmy(c.updated) + (c.revisions > 1 ? " · " + c.revisions + " revisions" : "")));
     var ov = el("div", "s5hw-pane"), dl = el("dl", "s5eb-kv");
     function kv(a, b) { if (!b) return; dl.appendChild(el("dt", null, a)); dl.appendChild(el("dd", null, b)); }
@@ -49586,6 +49612,7 @@ odtad CZTERNASCIE (4-17).**
     VIEWS.forEach(function (v) { var k = v[0] === "chg" ? (D.events || []).length : (D.items || []).filter(function (c) { var s0 = S.view; S.view = v[0]; var r = inView(c) && (!S.rel || c.release === S.rel); S.view = s0; return r; }).length;
       var b = btn(v[1] + " · " + n(k), "", function () { S.view = v[0]; render(); }); b.setAttribute("aria-selected", String(S.view === v[0])); bar.appendChild(b); });
     body.appendChild(bar);
+    if (window.__socConfirm) body.appendChild(window.__socConfirm.toggle(function (on) { S.c2 = on; if (on && S.view === "chg") S.view = "ours"; render(); }, S.c2));   /* §5in */
     var fl = el("div", "mcb-views s5hw-f");
     rels.concat([""]).forEach(function (r) { var b = btn("", "mcb-view" + (S.rel === r ? " on" : ""), function () { S.rel = r; render(); }); b.appendChild(document.createTextNode(r || "Both releases")); fl.appendChild(b); });
     body.appendChild(fl);
@@ -49602,7 +49629,7 @@ odtad CZTERNASCIE (4-17).**
         var lastDay = ""; E.slice(0, 300).forEach(function (e) { if (e.day !== lastDay) { lastDay = e.day; host.appendChild(el("h3", "s5hw-day", dmy(e.day))); } if (BY[e.id]) host.appendChild(row(BY[e.id], e)); });
         return;
       }
-      var L = (D.items || []).filter(function (c) { return inView(c) && (!S.rel || c.release === S.rel) && ok(c); });
+      var L = (D.items || []).filter(function (c) { return inView(c) && (!S.rel || c.release === S.rel) && ok(c) && (!S.c2 || (window.__socConfirm && (window.__socConfirm.n("cve", c.id) || 0) >= 2)); });   /* §5in */
       L.sort(function (a, b) { var r = function (c) { return (c.exploited === "Yes" ? 0 : c.disclosed === "Yes" ? 1 : c.severity === "Critical" ? 2 : 3); }; return r(a) - r(b) || (b.epss || 0) - (a.epss || 0) || (parseFloat(b.cvss) || 0) - (parseFloat(a.cvss) || 0) || (a.id < b.id ? 1 : -1); });
       host.appendChild(el("p", "s5hw-cnt", n(L.length) + " CVE" + (L.length === 1 ? "" : "s") + (L.length > 400 ? " · the first 400 shown - search to narrow" : "")));
       L.slice(0, 400).forEach(function (c) { host.appendChild(row(c, null)); });
@@ -50822,6 +50849,71 @@ odtad CZTERNASCIE (4-17).**
   }
   var k = 0; (function w() { if (!build() && ++k < 40) setTimeout(w, 750); })();
 })();
+
+/* §5in (21 XII 2026, owner: "will the main search show in a rounded frame that it comes from CERT? or a toggle to compare
+   with CERT what we found in the KQLs and other sources" -> "yes"). data/confirm.json (tools/confirm_index.py, a step of
+   code-refresh.yml, from msrc.json, threats.json, kql-found.json and detectionsai.json): for every CVE of our technologies
+   and every Threat Research incident, who confirms it - MSRC exploited, CISA KEV, EU KEV, CERT-EU, CERT Polska, news and
+   vendors, Microsoft's own description, detections.ai Intel (counted, n) - and EPSS, KQL, detections.ai queries (shown,
+   not counted). window.__socConfirm: row(kind, id, compact, rowEl) - a "Confirmed by" line of rounded chips (spans in a
+   row or a search hit, links in a card); n(kind, id); toggle(fn, on) - the "2+ confirmations" switch; forHit(h) - chips
+   for a Ctrl K hit naming a CVE or an incident (only when something confirms it). */
+(function () {
+  "use strict";
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  var D = null, Q = [], asked = false, RX = /\bCVE-\d{4}-\d{4,7}\b/;
+  var TIP = { msrc: "Microsoft marks it Exploited: Yes in the Security Update Guide", cisa: "In the CISA Known Exploited Vulnerabilities catalog",
+    eukev: "In the ENISA EU Known Exploited Vulnerabilities list (EUVD)", cert: "Published by a national or EU CERT", news: "Reported by this source",
+    ms: "Described by Microsoft (blog, Threat Intelligence, Incident Response)", daintel: "A public detections.ai Intel Exchange report",
+    epss: "FIRST EPSS - chance of exploitation in the next 30 days (shown, not counted)", kql: "KQL queries in this portal (shown, not counted)",
+    daq: "Hunting queries on detections.ai (shown, not counted)" };
+  function load(cb) {
+    if (D) { if (cb) cb(D); return; }
+    if (cb) Q.push(cb);
+    if (asked) return; asked = true;
+    function done(j) { D = j && j.cves ? j : { cves: {}, stories: {} }; var q = Q; Q = []; q.forEach(function (f) { try { f(D); } catch (e) { if (window.console) console.error("[5in]", e); } }); }
+    try { fetch("data/confirm.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(done).catch(function () { done(null); }); } catch (e) { done(null); }
+  }
+  function rec(kind, id) { return D ? ((kind === "story" ? D.stories : D.cves) || {})[id] || null : null; }
+  function fill(host, R, compact) {
+    host.textContent = "";
+    if (!R || !R.c || !R.c.length || (compact && !R.n)) { host.hidden = true; return; }
+    host.hidden = false;
+    host.appendChild(el("span", "s5in-l", "Confirmed by"));
+    R.c.forEach(function (x) {
+      var link = !compact && /^https?:/.test(x[2] || "");
+      var ch = el(link ? "a" : "span", "s5in-c s5in-" + x[0], x[1] + (link ? " \u2197" : ""));
+      ch.title = TIP[x[0]] || ""; if (link) { ch.href = x[2]; ch.target = "_blank"; ch.rel = "noopener"; }
+      host.appendChild(ch);
+    });
+    host.appendChild(el("span", "s5in-n" + (R.n >= 2 ? " s5in-n2" : ""), R.n + (R.n === 1 ? " confirmation" : " confirmations")));
+  }
+  function row(kind, id, compact, rowEl) {
+    var host = el(compact ? "span" : "div", "s5in" + (compact ? " s5in-cmp" : "")); host.hidden = true;   /* a span: the Threat Research row is a <button> */
+    load(function () { var R = rec(kind, id); fill(host, R, compact); if (rowEl) rowEl.setAttribute("data-cn", String(R ? R.n : 0)); });
+    return host;
+  }
+  function n(kind, id) { var R = rec(kind, id); return R ? R.n : (D ? 0 : null); }
+  function toggle(fn, on) {
+    var w = el("div", "s5in-tgw"), b = el("button", "s5in-tg"); b.type = "button";
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.appendChild(el("span", "s5in-sw")); b.appendChild(document.createTextNode("Only confirmed by 2+ sources"));
+    b.addEventListener("click", function (e) { e.preventDefault(); var v = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", v ? "true" : "false"); load(function () { fn(v); }); });
+    w.appendChild(b);
+    w.appendChild(el("span", "s5in-tgh", "Counted: MSRC exploited, CISA KEV, EU KEV, CERT-EU, CERT Polska, news and vendors, Microsoft, detections.ai Intel. EPSS and KQL are shown, not counted."));
+    return w;
+  }
+  function forHit(h) {
+    if (!D) { load(); return null; }
+    var R = null;
+    if (h.sid && D.stories) R = D.stories[h.sid];
+    if (!R) { var m = RX.exec(h.t || ""); if (m) R = D.cves[m[0]]; }
+    if (!R || !R.n) return null;
+    var host = el("div", "s5in s5in-cmp s5in-sk"); fill(host, { c: R.c.filter(function (x) { return ["epss", "kql", "daq"].indexOf(x[0]) < 0; }), n: R.n }, true); return host;   /* search: counted chips only */
+  }
+  window.__socConfirm = { load: load, row: row, n: n, toggle: toggle, forHit: forHit };
+  setTimeout(load, 2500);
+})();
 ```
 
 **To NIE rozszerza listy dozwolonych zmian w trzech skryptach powloki.** `KIND_BADGE` (§5e) i trzy
@@ -51060,6 +51152,30 @@ button.s5ig-go{all:unset;cursor:pointer;color:var(--accent,#1d4ed8);text-decorat
 .s5if-pill.s5if-dis{background:color-mix(in srgb,#7c3aed 16%,transparent);border-color:#7c3aed}
 .s5if-pill.s5if-eukev{background:color-mix(in srgb,#003399 14%,transparent);border-color:#003399}   /* §5im: EU KEV */
 :root[data-theme="dark"] .s5if-pill.s5if-eukev{border-color:#6b8cff}
+.s5in{display:flex;flex-wrap:wrap;gap:4px 5px;align-items:center;margin:6px 0 2px}.s5in[hidden]{display:none}
+.s5in-l{font-size:12px;font-weight:600;color:var(--muted);margin-right:2px}
+.s5in-c{display:inline-block;font:600 11.5px/1.6 var(--sans);border:1px solid var(--border);border-radius:999px;padding:0 8px;color:var(--text);white-space:nowrap;text-decoration:none}
+a.s5in-c:hover,a.s5in-c:focus-visible{text-decoration:underline}
+.s5in-msrc{border-color:#b91c1c;background:color-mix(in srgb,#b91c1c 12%,transparent)}
+.s5in-cisa{border-color:#1e3a8a;background:color-mix(in srgb,#1e3a8a 12%,transparent)}
+.s5in-eukev{border-color:#003399;background:color-mix(in srgb,#003399 14%,transparent)}
+.s5in-cert{border-color:#0f766e;background:color-mix(in srgb,#0f766e 16%,transparent)}
+.s5in-ms{border-color:#2563eb;background:color-mix(in srgb,#2563eb 10%,transparent)}
+.s5in-daintel{border-color:#15803d;background:color-mix(in srgb,#15803d 12%,transparent)}
+.s5in-epss,.s5in-kql,.s5in-daq{border-style:dashed;color:var(--muted)}
+.s5in-n{font-size:12px;color:var(--muted);margin-left:2px}.s5in-n2{color:#15803d;font-weight:700}
+:root[data-theme="dark"] .s5in-n2{color:#4ade80}
+:root[data-theme="dark"] .s5in-cisa,:root[data-theme="dark"] .s5in-eukev{border-color:#6b8cff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .s5in-n2{color:#4ade80}:root:not([data-theme="light"]) .s5in-cisa,:root:not([data-theme="light"]) .s5in-eukev{border-color:#6b8cff}}
+.s5in-sk{margin:3px 0 0;flex-basis:100%}
+.s5bi-skr li.s5in-hit{flex-wrap:wrap}
+.s5in-tgw{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0}
+.s5in-tg{display:inline-flex;align-items:center;gap:8px;font:600 13px/1.4 var(--sans);border:1px solid var(--border);border-radius:999px;padding:4px 12px 4px 6px;background:transparent;color:var(--text);cursor:pointer}
+.s5in-sw{width:28px;height:16px;border-radius:999px;background:var(--border);position:relative;flex:none}
+.s5in-sw::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:left .15s}
+.s5in-tg[aria-pressed="true"]{border-color:#15803d}.s5in-tg[aria-pressed="true"] .s5in-sw{background:#15803d}.s5in-tg[aria-pressed="true"] .s5in-sw::after{left:14px}
+.s5in-tgh{font-size:12px;color:var(--muted)}
+.s5in-none{padding:12px 14px;color:var(--muted)}
 .s5im-tools{margin:14px 0 0;border:1px solid var(--border);border-radius:12px;padding:10px 14px;background:var(--card,transparent)}
 .s5im-tools>summary{cursor:pointer;font-weight:700;color:var(--text)}.s5im-sub{font-weight:400;color:var(--muted);font-size:13px}
 .s5im-list{margin:10px 0 6px;padding-left:20px;line-height:1.6}.s5im-list li{margin:2px 0}
