@@ -26652,6 +26652,14 @@ popoludniowym?" Porownanie zakladek nawigacji z TABS w `changes_app.html`: brako
 `#indev`, `#kql`, `#portal`. Test 30 XI: 88 KQL, 15 Portal, 3 In development. Poza diff zostaja: Overview i Today (zbiorcze),
 Sources (stan linkow - szum), Products, About.
 
+**§5il (21 XII 2026)** — RYZYKO WYLACZENIA REPOZYTORIUM PRZEZ GITHUB. GitHub wylaczyl repozytorium siostrzane
+azureme-pulse ("terms of service violation"). Najbardziej prawdopodobna przyczyna: lancuch workflow, ktory sam sie
+uruchamia ponownie i petla sleep trzyma runner przez cala dobe (wzorzec "disproportionate burden" / serverless z
+GitHub Terms for Additional Products, sekcja Actions). W MS_SOC ten sam wzorzec mial ms-health.yml (5gr-g: petla 50 min
+co 5 min + gh workflow run na koniec, ~1480 min runnera dziennie). Zmiana: jeden odczyt na przebieg co godzine (:07),
+timeout 10 min, bez samouruchamiania; okno statusu odswieza sie co godzine zamiast co 5 min. Kopia pelna repozytorium:
+mirror na komputerze Piotra (Documents\ClaudeBackups\Backups\MS_SOC_mirror_20261221, 3260 commitow, fsck OK).
+
 **§5ik (18 XII 2026)** — STRAZNIK GUARDZILLA (routine w chmurze co godzine). Piotr, po mailach "Run failed: M365
 Roadmap" i "Code refresh" (bb1e142, 20:00 UTC - `actions/checkout`: "Could not connect to server", "bad pack header";
 po ponowieniu oba OK): "zrob routine, jak dla azure pulse, ktora bedzie straznikiem takich bledow i innych dot.

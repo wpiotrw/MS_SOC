@@ -6,6 +6,7 @@ name: Microsoft 365 Service health
 # tools/ms_health.py keeps only issues of origin "microsoft" (the repository and the page are public).
 # The result goes to the branch "status-data" as ONE orphan commit, force-pushed: no history grows, and no other
 # workflow reacts (they all watch main). api/ms-status reads it from raw.githubusercontent.com.
+# 21 XII 2026: the chain below is REMOVED - one read per hourly run (see the step).
 # 5gr-g (13 XI): GitHub dropped most "*/10" runs (one scheduled run between 16:26 and 23:30). Now ONE run keeps
 # reading every 5 minutes for ~50 minutes and then starts the next run itself (workflow_dispatch with github.token is
 # allowed to start a workflow). The hourly cron only restarts the chain if it ever breaks; concurrency keeps one run.
@@ -32,7 +33,7 @@ concurrency:
 jobs:
   health:
     runs-on: ubuntu-latest
-    timeout-minutes: 58
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -51,18 +52,12 @@ jobs:
           git -C "$D" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git -C "$D" remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
           printf '%s\n' "Data for the MS_SOC status window (api/ms-status). Written by .github/workflows/ms-health.yml on main; force-pushed, one commit." > "$D/README.md"
-          END=$(( $(date +%s) + 50*60 ))
-          while :; do
+          # 21 XII 2026: ONE read per run. GitHub disabled the sister repository azureme-pulse for a ToS violation; the
+          # 50-minute loop + self-dispatch kept a runner busy around the clock - the "disproportionate burden" pattern.
+          for _once in 1; do
             python3 tools/ms_health.py "$D/ms-health.json" || true
             python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print('ok', d.get('ok'), 'issues', len(d.get('issues') or []))" "$D/ms-health.json" || true
             ( cd "$D" && rm -rf .git/refs/heads/status-data && git add ms-health.json README.md \
               && git commit -q -m "data: Microsoft 365 Service health $(date -u +%F' '%H:%M) UTC" \
               && for i in 1 2 3; do git push -q -f origin status-data && break; sleep 5; done ) || echo "publish failed"
-            [ $(( $(date +%s) + 300 )) -lt "$END" ] || break
-            sleep 300
           done
-      - name: Start the next run (keeps the 5-minute chain going)
-        if: always() && github.ref == 'refs/heads/main'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run ms-health.yml --ref main -R "${{ github.repository }}" || echo "could not start the next run; the hourly cron restarts the chain"
