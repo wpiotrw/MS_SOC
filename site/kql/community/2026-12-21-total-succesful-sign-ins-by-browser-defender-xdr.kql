@@ -1,0 +1,18 @@
+// title: Total Succesful Sign-Ins by Browser · Defender XDR
+// date: 2026-12-21
+// product: Entra
+// tables: EntraIdSignInEvents
+// purpose: This query lists all the different browsers that are used to succesfully sign in to your Entra ID Tenant. This could be used to detect rare browsers that are used to sign into your tenant.
+// source: https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/82f52292bebe08384a7d7d0fc811a25a45aa306f/Azure%20Active%20Directory/SignInsByBrowser.md
+// kind: repo
+// author: Bert-Jan Pals
+// license: BSD-3-Clause (as stated by the repository)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+EntraIdSignInEvents
+| where isnotempty(UserAgent)
+// Filter for successful sign ins only
+| where ErrorCode == 0
+| extend ParsedAgent = parse_json(parse_user_agent(UserAgent, "browser"))
+| extend Browser = strcat(tostring(ParsedAgent.Browser.Family), " ", tostring(ParsedAgent.Browser.MajorVersion), ".", tostring(ParsedAgent.Browser.MinorVersion))
+| summarize Total = count() by Browser
+| sort by Total

@@ -1,5 +1,265 @@
 [
  {
+  "file": "community/2026-12-21-visualise-time-of-last-password-reset-defender-xdr.kql",
+  "title": "Visualise Time Of Last Password Reset · Defender XDR",
+  "date": "2026-12-21",
+  "product": "Entra",
+  "tables": [
+   "EntraIdSignInEvents"
+  ],
+  "purpose": "Visualise the time of which a password reset has last taken place, the information is grouped in buckets of 10 days. While password expiration requirements do more harm than good it is still recommended to take a look at the accounts from which the password has not changed for years. This is due to ",
+  "source": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/82f52292bebe08384a7d7d0fc811a25a45aa306f/Azure%20Active%20Directory/Visualization%20-%20AccountsLongestPeriodWithoutPasswordReset.md",
+  "kind": "repo",
+  "author": "Bert-Jan Pals",
+  "link": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/82f52292bebe08384a7d7d0fc811a25a45aa306f/Azure%20Active%20Directory/Visualization%20-%20AccountsLongestPeriodWithoutPasswordReset.md",
+  "license": "BSD-3-Clause",
+  "repo": "Bert-JanP Hunting Queries & Detection Rules"
+ },
+ {
+  "file": "community/2026-12-21-total-succesful-sign-ins-by-browser-sentinel.kql",
+  "title": "Total Succesful Sign-Ins by Browser · Sentinel",
+  "date": "2026-12-21",
+  "product": "Entra",
+  "tables": [
+   "SigninLogs"
+  ],
+  "purpose": "This query lists all the different browsers that are used to succesfully sign in to your Entra ID Tenant. This could be used to detect rare browsers that are used to sign into your tenant.",
+  "source": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/82f52292bebe08384a7d7d0fc811a25a45aa306f/Azure%20Active%20Directory/SignInsByBrowser.md",
+  "kind": "repo",
+  "author": "Bert-Jan Pals",
+  "link": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/82f52292bebe08384a7d7d0fc811a25a45aa306f/Azure%20Active%20Directory/SignInsByBrowser.md",
+  "license": "BSD-3-Clause",
+  "repo": "Bert-JanP Hunting Queries & Detection Rules"
+ },
+ {
+  "file": "community/2026-12-21-total-succesful-sign-ins-by-browser-defender-xdr.kql",
+  "title": "Total Succesful Sign-Ins by Browser · Defender XDR",
+  "date": "2026-12-21",
+  "product": "Entra",
+  "tables": [
+   "EntraIdSignInEvents"
+  ],
+  "purpose": "This query lists all the different browsers that are used to succesfully sign in to your Entra ID Tenant. This could be used to detect rare browsers that are used to sign into your tenant.",
+  "source": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/82f52292bebe08384a7d7d0fc811a25a45aa306f/Azure%20Active%20Directory/SignInsByBrowser.md",
+  "kind": "repo",
+  "author": "Bert-Jan Pals",
+  "link": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/82f52292bebe08384a7d7d0fc811a25a45aa306f/Azure%20Active%20Directory/SignInsByBrowser.md",
+  "license": "BSD-3-Clause",
+  "repo": "Bert-JanP Hunting Queries & Detection Rules"
+ },
+ {
+  "file": "community/2026-12-21-top-n-accounts-longest-period-without-password-reset.kql",
+  "title": "Top N Accounts Longest Period Without Password Reset · Defender XDR",
+  "date": "2026-12-21",
+  "product": "Entra",
+  "tables": [
+   "EntraIdSignInEvents"
+  ],
+  "purpose": "List the top N (based on *LatestNChanges*) with the longest time between now and their last password reset. While password expiration requirements do more harm than good it is still recommended to take a look at the accounts from which the password has not changed for years. This is due to the chang",
+  "source": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/82f52292bebe08384a7d7d0fc811a25a45aa306f/Azure%20Active%20Directory/TopNAccountsLongestPeriodWithoutPasswordReset.md",
+  "kind": "repo",
+  "author": "Bert-Jan Pals",
+  "link": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/82f52292bebe08384a7d7d0fc811a25a45aa306f/Azure%20Active%20Directory/TopNAccountsLongestPeriodWithoutPasswordReset.md",
+  "license": "BSD-3-Clause",
+  "repo": "Bert-JanP Hunting Queries & Detection Rules"
+ },
+ {
+  "file": "community/2026-12-21-top-10-users-with-the-most-ips-used.kql",
+  "title": "Top 10 users with the most ips used to succesfully sign in · Defender XDR",
+  "date": "2026-12-21",
+  "product": "Entra",
+  "tables": [
+   "EntraIdSignInEvents"
+  ],
+  "purpose": "Collect the top 10 user with the most IP used to succefully sign in to a tenant. This query displays the 10 users that have used the most IP addresses so sign in. False positives can be a VPN that changes IP addresses, which results in a high number of IPs used to sign in.",
+  "source": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/82f52292bebe08384a7d7d0fc811a25a45aa306f/Azure%20Active%20Directory/Top10UsersWithTheMostSignInIPsUsed.md",
+  "kind": "repo",
+  "author": "Bert-Jan Pals",
+  "link": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/82f52292bebe08384a7d7d0fc811a25a45aa306f/Azure%20Active%20Directory/Top10UsersWithTheMostSignInIPsUsed.md",
+  "license": "BSD-3-Clause",
+  "repo": "Bert-JanP Hunting Queries & Detection Rules"
+ },
+ {
+  "file": "community/2026-12-21-successful-signin-from-new-country-defender-xdr.kql",
+  "title": "Successful signin from new country · Defender XDR",
+  "date": "2026-12-21",
+  "product": "Entra",
+  "tables": [
+   "EntraIdSignInEvents"
+  ],
+  "purpose": "This query detects successful signins from countries that have not been seen before. Depending on where you run this query the lookback period is different, M365D uses 30 days and Sentinel uses 90 days. If you have longer retention periods it is recommended to use longer thresholds.",
+  "source": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/82f52292bebe08384a7d7d0fc811a25a45aa306f/Azure%20Active%20Directory/SuccessfulSignInFromNewCountry.md",
+  "kind": "repo",
+  "author": "Bert-Jan Pals",
+  "link": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/82f52292bebe08384a7d7d0fc811a25a45aa306f/Azure%20Active%20Directory/SuccessfulSignInFromNewCountry.md",
+  "license": "BSD-3-Clause",
+  "repo": "Bert-JanP Hunting Queries & Detection Rules"
+ },
+ {
+  "file": "community/2026-12-21-successful-device-code-sign-in-from-unmanaged-device.kql",
+  "title": "Successful device code sign-in from unmanaged device · Defender XDR",
+  "date": "2026-12-21",
+  "product": "Entra",
+  "tables": [
+   "EntraIdSignInEvents"
+  ],
+  "purpose": "This query lists successful Entra ID sign-ins were device code authentication is used from an unmanaged device. This means that a device which is not managed by your organization has succesfully met the conditions to sign-in to your tenant using a managment API In addition you can filter on the prev",
+  "source": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/82f52292bebe08384a7d7d0fc811a25a45aa306f/Azure%20Active%20Directory/SuccessfulDeviceCodeAuthenticationUnmanagedDevice.md",
+  "kind": "repo",
+  "author": "Bert-Jan Pals",
+  "link": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/82f52292bebe08384a7d7d0fc811a25a45aa306f/Azure%20Active%20Directory/SuccessfulDeviceCodeAuthenticationUnmanagedDevice.md",
+  "license": "BSD-3-Clause",
+  "mitre": [
+   "T1566",
+   "T1566.002"
+  ],
+  "repo": "Bert-JanP Hunting Queries & Detection Rules"
+ },
+ {
+  "file": "community/2026-12-21-signin-from-suspicious-ip-defender-xdr.kql",
+  "title": "SignIn From Suspicious IP · Defender XDR",
+  "date": "2026-12-21",
+  "product": "Entra",
+  "tables": [
+   "EntraIdSignInEvents",
+   "ThreatIntelligenceIndicator"
+  ],
+  "purpose": "This query combines threat intelligence feeds with Entra ID sign-in information.",
+  "source": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/82f52292bebe08384a7d7d0fc811a25a45aa306f/Azure%20Active%20Directory/SignInFromSuspiciousIP.md",
+  "kind": "repo",
+  "author": "Bert-Jan Pals",
+  "link": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/82f52292bebe08384a7d7d0fc811a25a45aa306f/Azure%20Active%20Directory/SignInFromSuspiciousIP.md",
+  "license": "BSD-3-Clause",
+  "repo": "Bert-JanP Hunting Queries & Detection Rules"
+ },
+ {
+  "file": "community/2026-12-21-sign-ins-by-useragent-defender-xdr.kql",
+  "title": "Sign Ins by UserAgent · Defender XDR",
+  "date": "2026-12-21",
+  "product": "Entra",
+  "tables": [
+   "EntraIdSignInEvents"
+  ],
+  "purpose": "This query can be used to detect rare UserAgents that are used to sign into your tenant. Those rare UserAgents can be used for malicious acces into your tenant. The query can be extended by filtering on succesful and failed sign ins.",
+  "source": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/82f52292bebe08384a7d7d0fc811a25a45aa306f/Azure%20Active%20Directory/SignInsByUserAgent.md",
+  "kind": "repo",
+  "author": "Bert-Jan Pals",
+  "link": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/82f52292bebe08384a7d7d0fc811a25a45aa306f/Azure%20Active%20Directory/SignInsByUserAgent.md",
+  "license": "BSD-3-Clause",
+  "repo": "Bert-JanP Hunting Queries & Detection Rules"
+ },
+ {
+  "file": "community/2026-12-21-potential-adversary-in-the-middle-phishing-defender-xdr.kql",
+  "title": "Potential Adversary in the middle Phishing · Defender XDR",
+  "date": "2026-12-21",
+  "product": "Entra",
+  "tables": [
+   "EntraIdSignInEvents"
+  ],
+  "purpose": "List potential adversary in the middle phishing attempts that have been identified by the **OfficeHome** application in combination with an empty deviceid. The OfficeHome application is known to be the default of some AiTM phishing kits. An empty deviceid is the result of an device that is not onboa",
+  "source": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/82f52292bebe08384a7d7d0fc811a25a45aa306f/Azure%20Active%20Directory/PotentialAiTMPhishing.md",
+  "kind": "repo",
+  "author": "Bert-Jan Pals",
+  "link": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/82f52292bebe08384a7d7d0fc811a25a45aa306f/Azure%20Active%20Directory/PotentialAiTMPhishing.md",
+  "license": "BSD-3-Clause",
+  "mitre": [
+   "T1557"
+  ],
+  "repo": "Bert-JanP Hunting Queries & Detection Rules"
+ },
+ {
+  "file": "community/2026-12-21-onedrive-sync-from-rare-ip-defender-xdr.kql",
+  "title": "OneDrive Sync From Rare IP · Defender XDR",
+  "date": "2026-12-21",
+  "product": "Defender for Cloud Apps",
+  "tables": [
+   "CloudAppEvents",
+   "EntraIdSignInEvents"
+  ],
+  "purpose": "This query combines the CloudAppEvents table and the SignInLogs from Entra ID to hunt for OneDrive Sync activities from a rare IP address. The variables should be set based on your needs. False Positive Consideration: - Big file Uploads from new IPs",
+  "source": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/82f52292bebe08384a7d7d0fc811a25a45aa306f/Defender%20For%20Cloud%20Apps/OneDriveSyncFromRareIP.md",
+  "kind": "repo",
+  "author": "Bert-Jan Pals",
+  "link": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/82f52292bebe08384a7d7d0fc811a25a45aa306f/Defender%20For%20Cloud%20Apps/OneDriveSyncFromRareIP.md",
+  "license": "BSD-3-Clause",
+  "mitre": [
+   "T1530"
+  ],
+  "repo": "Bert-JanP Hunting Queries & Detection Rules"
+ },
+ {
+  "file": "community/2026-12-21-new-useragent-used-defender-xdr.kql",
+  "title": "New UserAgent used · Defender XDR",
+  "date": "2026-12-21",
+  "product": "Entra",
+  "tables": [
+   "EntraIdSignInEvents"
+  ],
+  "purpose": "This query can be used to detect new UserAgents that have been used to perform sign in activities (succesful or failed). If you company only uses windows devices it will be interesting to investigate the other UserAgents that have been used. False positives can be new browser updates that trigger ne",
+  "source": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/82f52292bebe08384a7d7d0fc811a25a45aa306f/Azure%20Active%20Directory/NewUserAgentUsed.md",
+  "kind": "repo",
+  "author": "Bert-Jan Pals",
+  "link": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/82f52292bebe08384a7d7d0fc811a25a45aa306f/Azure%20Active%20Directory/NewUserAgentUsed.md",
+  "license": "BSD-3-Clause",
+  "repo": "Bert-JanP Hunting Queries & Detection Rules"
+ },
+ {
+  "file": "community/2026-12-21-new-authentication-app-detected-defender-xdr.kql",
+  "title": "New Authentication App Detected · Defender XDR",
+  "date": "2026-12-21",
+  "product": "Entra",
+  "tables": [
+   "EntraIdSignInEvents"
+  ],
+  "purpose": "Detect a new app that is used to send authentication request to your tenant. The authentication requests do not have to be successful. The app can eighter be an internal app, then the AppID is filled, if that is not the case then it is an external app. A false positive is a new app that is used with",
+  "source": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/82f52292bebe08384a7d7d0fc811a25a45aa306f/Azure%20Active%20Directory/NewAuthenticationAppDetected.md",
+  "kind": "repo",
+  "author": "Bert-Jan Pals",
+  "link": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/82f52292bebe08384a7d7d0fc811a25a45aa306f/Azure%20Active%20Directory/NewAuthenticationAppDetected.md",
+  "license": "BSD-3-Clause",
+  "mitre": [
+   "T1078",
+   "T1078.004"
+  ],
+  "repo": "Bert-JanP Hunting Queries & Detection Rules"
+ },
+ {
+  "file": "community/2026-12-21-detect-when-login-is-performed-using-a-specified.kql",
+  "title": "Detect when login is performed using a specified account (Cloud break glass account) · Defender XDR",
+  "date": "2026-12-21",
+  "product": "Entra",
+  "tables": [
+   "EntraIdSignInEvents"
+  ],
+  "purpose": "It is best practice to have break glass accounts, which are excluded from all conditional access policies. To monitor all login activities under a specified account, this Detection Rule can be used. If any activity is performed using the specified account, an alert will be generated.",
+  "source": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/82f52292bebe08384a7d7d0fc811a25a45aa306f/Azure%20Active%20Directory/MonitorCloudBreakGlassAccount.md",
+  "kind": "repo",
+  "author": "Bert-Jan Pals",
+  "link": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/82f52292bebe08384a7d7d0fc811a25a45aa306f/Azure%20Active%20Directory/MonitorCloudBreakGlassAccount.md",
+  "license": "BSD-3-Clause",
+  "repo": "Bert-JanP Hunting Queries & Detection Rules"
+ },
+ {
+  "file": "community/2026-12-21-big-yellow-taxi-signin-based-defender-xdr.kql",
+  "title": "Big Yellow Taxi - SignIn Based · Defender XDR",
+  "date": "2026-12-21",
+  "product": "Defender for Cloud Apps",
+  "tables": [
+   "CloudAppEvents",
+   "EntraIdSignInEvents"
+  ],
+  "purpose": "The Big Yellow Taxi detections are based on the compromise of the state department in 2023. The following information was shared: State Department was the first victim to discover the intrusion when, on June 15, 2023, State’s security operations center (SOC) detected anomalies in access to its mail ",
+  "source": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/82f52292bebe08384a7d7d0fc811a25a45aa306f/Office%20365/BigYellowTaxi%20-%20SignIn.md",
+  "kind": "repo",
+  "author": "Bert-Jan Pals",
+  "link": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/82f52292bebe08384a7d7d0fc811a25a45aa306f/Office%20365/BigYellowTaxi%20-%20SignIn.md",
+  "license": "BSD-3-Clause",
+  "mitre": [
+   "T1114"
+  ],
+  "repo": "Bert-JanP Hunting Queries & Detection Rules"
+ },
+ {
   "file": "incidents/2026-12-20-downloaded-prompt-or-instruction-file-followed-by-a.kql",
   "title": "Downloaded prompt or instruction file followed by a coding agent start (Defender XDR)",
   "date": "2026-12-20",
