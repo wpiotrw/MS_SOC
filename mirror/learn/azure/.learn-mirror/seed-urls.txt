@@ -302,6 +302,7 @@ https://learn.microsoft.com/en-us/azure/defender-for-cloud/container-image-mappi
 https://learn.microsoft.com/en-us/azure/defender-for-cloud/cost-calculator
 https://learn.microsoft.com/en-us/azure/defender-for-cloud/create-ticket-servicenow
 https://learn.microsoft.com/en-us/azure/defender-for-cloud/data-collection-rule
+https://learn.microsoft.com/en-us/azure/defender-for-cloud/data-ingestion-benefit
 https://learn.microsoft.com/en-us/azure/defender-for-cloud/data-security-posture-enable
 https://learn.microsoft.com/en-us/azure/defender-for-cloud/data-security-review-risks
 https://learn.microsoft.com/en-us/azure/defender-for-cloud/data-sensitivity-settings
