@@ -1,7 +1,7 @@
 {
  "read": "2026-12-21",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 690,
+ "count": 683,
  "note": null,
  "messages": [
   {
@@ -6876,33 +6876,6 @@
    ]
   },
   {
-   "id": "MC1461151",
-   "title": "Action required: Allow new Windows App client-side endpoints for Windows 365",
-   "services": [
-    "Windows 365"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": true,
-   "actionBy": "2026-10-05",
-   "start": "2026-08-24",
-   "end": "2026-12-21",
-   "modified": "2026-08-24",
-   "tags": [
-    "Admin impact"
-   ],
-   "summary": "[What and why:] Beginning in early October 2026 , Windows App will begin using three new wildcard fully qualified domain names (FQDNs) for client-side service traffic to Windows 365. These domains are already included in the cloud-side connectivity requirements. If your organization applies network controls to devices running Windows App, you must allow these endpoints in your client-side network …",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Beginning in early October 2026 , Windows App will begin using three new wildcard fully qualified domain names (FQDNs) for client-side service traffic to Windows 365.",
-    "Windows App will begin using these endpoints in early October 2026.",
-    "Before early October 2026: Allow outbound HTTPS traffic on 443/TCP to all three FQDNs in applicable firewall rules, proxy allow lists, VPN configurations, DNS filters, and Secure Web Gateway policies."
-   ],
-   "bodyHash": "e9d0c193cc5f6784",
-   "rm": []
-  },
-  {
    "id": "MC1461152",
    "title": "(Updated) Create interactive slides in PowerPoint with Copilot skill (Windows and Mac)",
    "services": [
@@ -7149,32 +7122,6 @@
    "rm": []
   },
   {
-   "id": "MC1461704",
-   "title": "Microsoft Defender XDR: Unified response actions across identity accounts",
-   "services": [
-    "Microsoft Defender XDR"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-08-25",
-   "end": "2026-12-21",
-   "modified": "2026-08-25",
-   "tags": [
-    "Admin impact",
-    "New feature"
-   ],
-   "summary": "[What and why:] Microsoft Defender XDR is expanding identity response actions into a unified experience across linked accounts. Security teams will be able to apply supported response actions to all supported accounts associated with an identity, or to selected accounts, from a single workflow. Available actions depend on the identity system or connector managing the account and may include: Disab…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Worldwide, GCC, GCC High, DoD: Rollout begins mid-October 2026 and is expected to complete by mid-October 2026."
-   ],
-   "bodyHash": "70b5225d5c54b56c",
-   "rm": []
-  },
-  {
    "id": "MC1462460",
    "title": "(Updated) Microsoft Entra: Domain update for My Account and identity self-service experiences",
    "services": [
@@ -7310,37 +7257,6 @@
     "The removal is reflected in Windows Insider Preview builds and is part of the August 2026 preview update for Windows 11, versions 24H2 and 25H2."
    ],
    "bodyHash": "03773b02442e5ef0",
-   "rm": []
-  },
-  {
-   "id": "MC1462922",
-   "title": "Admin app retiring in Teams, Outlook and Microsoft365.com",
-   "services": [
-    "Exchange Online",
-    "Microsoft 365 suite",
-    "Microsoft Teams"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": true,
-   "actionBy": null,
-   "start": "2026-08-27",
-   "end": "2026-12-21",
-   "modified": "2026-08-27",
-   "tags": [
-    "Admin impact",
-    "Retirement"
-   ],
-   "summary": "[What and why:] The Admin app is an application built to help very small businesses manage administrative tasks directly in Teams, Outlook and Microsoft365.com. Starting in October 2026, the Admin app will no longer be supported or available. [Rollout schedule:] We will begin rolling out mid-August 2026 and expect to complete by mid-October 2026. [Impact on your organization:] Who is affected? Adm…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Starting in October 2026, the Admin app will no longer be supported or available.",
-    "We will begin rolling out mid-August 2026 and expect to complete by mid-October 2026.",
-    "Starting in August 2026 the Admin app will no longer be pre-pinned or pre-installed in Teams for new very small business admins.",
-    "Starting in October 2026 the Admin app will no longer be supported or available to customers in Teams, Outlook, or Microsoft365.com."
-   ],
-   "bodyHash": "16005e17e2e487a4",
    "rm": []
   },
   {
@@ -7514,34 +7430,6 @@
    ]
   },
   {
-   "id": "MC1465771",
-   "title": "Microsoft Defender XDR: DLP alerts will be set as behaviors by default",
-   "services": [
-    "Microsoft Defender XDR",
-    "Microsoft Purview"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": true,
-   "actionBy": null,
-   "start": "2026-09-01",
-   "end": "2026-12-21",
-   "modified": "2026-09-01",
-   "tags": [
-    "Admin impact",
-    "New feature"
-   ],
-   "summary": "[What and why:] Microsoft Defender XDR is introducing a new built-in alert tuning rule that sets Microsoft Purview Data Loss Prevention (DLP) alerts as behaviors. This change is designed to reduce alert volume in Microsoft Defender XDR while preserving DLP investigation data in Advanced Hunting and the Microsoft Purview portal. Administrators can disable the rule if they prefer DLP events to conti…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "The rule will be enabled by default beginning October 12, 2026.",
-    "If your organization relies on DLP alerts appearing in the Microsoft Defender XDR incident queue, disable the rule before October 12, 2026, to keep the current experience."
-   ],
-   "bodyHash": "f476be8f3eef8023",
-   "rm": []
-  },
-  {
    "id": "MC1465779",
    "title": "(Updated) Outlook for Mac: Sensitivity label recommendations and auto-labeling from attachments",
    "services": [
@@ -7569,36 +7457,6 @@
     "General Availability (Worldwide, GCC, GCC High, DoD): Rollout will begin in mid-November 2026 (previously late September) and is expected to complete in mid-November 2026 (previously late September)."
    ],
    "bodyHash": "7440f1100864f2a1",
-   "rm": []
-  },
-  {
-   "id": "MC1465780",
-   "title": "(Updated) Outlook for iOS and Android: Automatically apply email sensitivity labels from labeled attachments",
-   "services": [
-    "Exchange Online",
-    "Microsoft Purview"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-09-01",
-   "end": "2026-12-21",
-   "modified": "2026-10-07",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated October 7, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] We're introducing support for Microsoft Purview sensitivity label inheritance from attachments in Outlook for iOS and Android. When users attach files that have Microsoft Purview sensitivity labels applied, Outlook can automatically apply or recommend an email sensitivity label based on your organiz…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated October 7, 2026: We have updated the timeline.",
-    "General Availability (Worldwide, GCC, GCC High, DoD): Mid-November 2026 (previously late September)."
-   ],
-   "bodyHash": "c4d2ed7a1b70be58",
    "rm": []
   },
   {
@@ -8269,32 +8127,6 @@
    ]
   },
   {
-   "id": "MC1470425",
-   "title": "Microsoft Copilot Cost Management: September Updates",
-   "services": [
-    "Microsoft 365 Copilot Chat"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-09-10",
-   "end": "2026-12-21",
-   "modified": "2026-09-10",
-   "tags": [
-    "Admin impact",
-    "Feature update"
-   ],
-   "summary": "[What and why:] We're rolling out several enhancements to Cost Management and Copilot Credits governance to simplify policy administration, improve consumption visibility, and provide more flexible spending controls. [Rollout schedule:] These updates will begin rolling out in early September 2026. [Impact on your organization:] Auto-apply new services to spending policies Spending policies can now…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "These updates will begin rolling out in early September 2026."
-   ],
-   "bodyHash": "eef15114c6184e6f",
-   "rm": []
-  },
-  {
    "id": "MC1470756",
    "title": "30-Day Reminder: Windows Server 2022 will reach end of mainstream support on October 13, 2026",
    "services": [
@@ -8727,37 +8559,6 @@
     "DoD: Early December through late December 2026."
    ],
    "bodyHash": "778afa75b7528501",
-   "rm": []
-  },
-  {
-   "id": "MC1472429",
-   "title": "Support for Office LTSC 2021, and additional apps will end on October 13, 2026",
-   "services": [
-    "Microsoft 365 suite"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": true,
-   "actionBy": "2026-10-13",
-   "start": "2026-09-15",
-   "end": "2026-12-21",
-   "modified": "2026-09-15",
-   "tags": [
-    "Admin impact",
-    "Retirement",
-    "User impact"
-   ],
-   "summary": "[What and why:] As previously communicated , support for Office LTSC 2021 will end on October 13, 2026 . After that date, no further updates, security fixes, or technical support will be available for this version of Office. While the applications may continue to function, using unsupported software could lead to potential security risks, compliance risks, system incompatibilities, and other issue…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "As previously communicated , support for Office LTSC 2021 will end on October 13, 2026 .",
-    "Support for Visio LTSC 2021, Microsoft Project LTSC 2021 and several other products will also end on October 13, 2026.",
-    "We will begin rolling out mid-October 2026 and expect to complete by mid-October 2026.",
-    "Office LTSC 2024 is Microsoft’s current supported on-premises version of Office for commercial customers and will be supported until October 2029 under the Fixed Lifecycle Policy .",
-    "Take action before October 13, 2026, to help maintain security, compliance, and access to supported Office apps."
-   ],
-   "bodyHash": "80ffc4a906f2b070",
    "rm": []
   },
   {
@@ -16913,7 +16714,7 @@
   },
   {
    "id": "MC1574663",
-   "title": "Facilitator followup mode",
+   "title": "(Updated) Microsoft Teams: Facilitator follow-up mode",
    "services": [
     "Microsoft Teams"
    ],
@@ -16922,20 +16723,22 @@
    "major": false,
    "actionBy": null,
    "start": "2026-12-01",
-   "end": "2027-03-15",
-   "modified": "2026-12-01",
+   "end": "2027-05-31",
+   "modified": "2026-12-21",
    "tags": [
     "New feature",
+    "Updated message",
     "User impact"
    ],
-   "summary": "[What and Why:] Chat naturally with Facilitator without tagging it each time. Users can continue conversations with Facilitator in Teams meeting chat without repeatedly tagging it. After Facilitator responds, it uses recent conversation context to determine whether subsequent messages are intended as follow-ups. When uncertain, Facilitator remains silent. Users can still explicitly @mention it at …",
+   "summary": "Updated December 21, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] Chat naturally with Facilitator without tagging it each time. Users can continue conversations with Facilitator in Teams meeting chat without repeatedly tagging it. After Facilitator responds, it uses recent conversation context to determine whether subsequent messages are intended as follow-ups. …",
    "when": null,
    "prepare": null,
    "dates": [
-    "Targeted Release (Worldwide): We will begin rolling out on mid December 2026 and expect to complete by late January 2027.",
-    "General Availability (Worldwide): We will begin rolling out on late January 2027 and expect to complete by late January 2027."
+    "Updated December 21, 2026: We have updated the timeline.",
+    "Public Preview (Worldwide): We will begin rolling out early April 2027 (previously mid-December 2026) and expect to complete by mid-April 2027 (previously late January).",
+    "General Availability (Worldwide): We will begin rolling out mid-April 2027 (previously late January) and expect to complete by late April 2027 (previously late January)."
    ],
-   "bodyHash": "b074494efc059893",
+   "bodyHash": "c88a0d64c2fb9491",
    "rm": [
     "566523"
    ]
@@ -23744,6 +23547,86 @@
    "id": "MC1562272",
    "type": "removed",
    "title": "New Contact Support Experience in Outlook for iOS, Android and Mac",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-21",
+   "id": "MC1574663",
+   "type": "changed",
+   "title": "(Updated) Microsoft Teams: Facilitator follow-up mode",
+   "fields": {
+    "title": [
+     "Facilitator followup mode",
+     "(Updated) Microsoft Teams: Facilitator follow-up mode"
+    ],
+    "end": [
+     "2027-03-15",
+     "2027-05-31"
+    ],
+    "tags": [
+     [
+      "New feature",
+      "User impact"
+     ],
+     [
+      "New feature",
+      "Updated message",
+      "User impact"
+     ]
+    ],
+    "bodyHash": [
+     "b074494efc059893",
+     "c88a0d64c2fb9491"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "id": "MC1461151",
+   "type": "removed",
+   "title": "Action required: Allow new Windows App client-side endpoints for Windows 365",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-21",
+   "id": "MC1461704",
+   "type": "removed",
+   "title": "Microsoft Defender XDR: Unified response actions across identity accounts",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-21",
+   "id": "MC1462922",
+   "type": "removed",
+   "title": "Admin app retiring in Teams, Outlook and Microsoft365.com",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-21",
+   "id": "MC1465771",
+   "type": "removed",
+   "title": "Microsoft Defender XDR: DLP alerts will be set as behaviors by default",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-21",
+   "id": "MC1465780",
+   "type": "removed",
+   "title": "(Updated) Outlook for iOS and Android: Automatically apply email sensitivity labels from labeled attachments",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-21",
+   "id": "MC1470425",
+   "type": "removed",
+   "title": "Microsoft Copilot Cost Management: September Updates",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-21",
+   "id": "MC1472429",
+   "type": "removed",
+   "title": "Support for Office LTSC 2021, and additional apps will end on October 13, 2026",
    "fields": {}
   }
  ]
