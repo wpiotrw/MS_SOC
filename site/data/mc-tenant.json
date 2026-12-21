@@ -1,7 +1,7 @@
 {
  "read": "2026-12-21",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 683,
+ "count": 688,
  "note": null,
  "messages": [
   {
@@ -6787,7 +6787,7 @@
   },
   {
    "id": "MC1459130",
-   "title": "Improved capabilities for files with Copilot in OneDrive Web",
+   "title": "(Updated) Improved capabilities for files with Copilot in OneDrive Web",
    "services": [
     "Microsoft OneDrive"
    ],
@@ -6797,21 +6797,23 @@
    "actionBy": null,
    "start": "2026-08-21",
    "end": "2027-03-01",
-   "modified": "2026-08-21",
+   "modified": "2026-12-21",
    "tags": [
     "Admin impact",
     "Feature update",
+    "Updated message",
     "User impact"
    ],
-   "summary": "[What and why:] Copilot experiences that have been available in SharePoint expanded preview are now becoming available directly in OneDrive. Users will be able to find, understand, analyze, create, and act on content using natural language, all without leaving their OneDrive experience. With extended file capabilities in Copilot in OneDrive, users can work across their files without opening each o…",
+   "summary": "Updated December 21, 2026: We have updated the timeline. Thank you for your patience. [What and why:] Copilot experiences that have been available in SharePoint expanded preview are now becoming available directly in OneDrive. Users will be able to find, understand, analyze, create, and act on content using natural language, all without leaving their OneDrive experience. With extended file capabil…",
    "when": null,
    "prepare": null,
    "dates": [
+    "Updated December 21, 2026: We have updated the timeline.",
     "Beginning on August 24 2026, these capabilities will roll out to eligible tenants as an opt-out preview.",
-    "Public Preview (Worldwide): We will begin rolling out on late August 2026 and expect to complete by late September 2026.",
-    "General Availability (Worldwide): We will begin rolling out on late December 2026 and expect to complete by late December 2026."
+    "Public Preview (Worldwide): Completed late September 2026.",
+    "General Availability (Worldwide): Completed late October 2026."
    ],
-   "bodyHash": "60088f626485dc4f",
+   "bodyHash": "607705838b50862c",
    "rm": []
   },
   {
@@ -19134,6 +19136,133 @@
    "rm": []
   },
   {
+   "id": "MC1601732",
+   "title": "Microsoft Purview eDiscovery: Clarification of direct export expiration scope (MC1217141)",
+   "services": [
+    "Microsoft Purview"
+   ],
+   "category": "stayInformed",
+   "severity": "high",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-21",
+   "end": "2027-01-21",
+   "modified": "2026-12-21",
+   "tags": [
+    "Admin impact"
+   ],
+   "summary": "This message clarifies the scope of the direct export expiration described in MC1217141 (\"Microsoft Purview eDiscovery | Direct export expiration change\", published January 13, 2026). The 14-day expiration applies to all direct exports, including those created before February 16, 2026, as described in the Microsoft Purview eDiscovery documentation. This supersedes the statement in MC1217141 that e…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "This message clarifies the scope of the direct export expiration described in MC1217141 (\"Microsoft Purview eDiscovery | Direct export expiration change\", published January 13, 2026).",
+    "The 14-day expiration applies to all direct exports, including those created before February 16, 2026, as described in the Microsoft Purview eDiscovery documentation.",
+    "· This includes direct exports created before February 16, 2026."
+   ],
+   "bodyHash": "6e471d351ca8291b",
+   "rm": []
+  },
+  {
+   "id": "MC1601847",
+   "title": "(Preview) Microsoft 365 admin center – Usage reports: Microsoft Clipchamp usage",
+   "services": [
+    "Microsoft Clipchamp "
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-21",
+   "end": "2027-03-29",
+   "modified": "2026-12-21",
+   "tags": [
+    "Admin impact",
+    "New feature"
+   ],
+   "summary": "[What and why] To help you understand and grow Microsoft Clipchamp adoption in your organization, we're adding a new Clipchamp usage report to the Microsoft 365 admin center as a public preview. The report shows Clipchamp activity for your whole organization and for each user. It covers both Editor activity (creating and editing videos) and Player activity (watching and interacting with videos). M…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "Public Preview (Worldwide): We will begin rolling out on late December 2026 and expect to complete by early February 2027.",
+    "General Availability (Worldwide): We will begin rolling out on early February 2027 and expect to complete by mid-February 2027."
+   ],
+   "bodyHash": "61ed835fbb423023",
+   "rm": []
+  },
+  {
+   "id": "MC1601860",
+   "title": "Updates available for Microsoft 365 Apps for Current Channel",
+   "services": [
+    "Microsoft 365 apps"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-21",
+   "end": "2027-01-04",
+   "modified": "2026-12-21",
+   "tags": [
+    "Feature update"
+   ],
+   "summary": "We've released updates to the following update channel for Microsoft 365 Apps: Current Channel [When this will happen:] We'll be gradually rolling out this update of Microsoft 365 Apps to users on that update channel starting December 21st, 2026 (PST). [How this will affect your organization:] If your Microsoft 365 Apps clients are configured to automatically update from the Office Content Deliver…",
+   "when": "We'll be gradually rolling out this update of Microsoft 365 Apps to users on that update channel starting December 21st, 2026 (PST).",
+   "prepare": "To get more details about this update view the following release notes: Current Channel.",
+   "dates": [],
+   "bodyHash": "a73c9cd74ac57f8d",
+   "rm": []
+  },
+  {
+   "id": "MC1602122",
+   "title": "Add Microsoft 365 Copilot to your Teams Workflows",
+   "services": [
+    "Microsoft Teams"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-21",
+   "end": "2027-04-29",
+   "modified": "2026-12-21",
+   "tags": [
+    "New feature"
+   ],
+   "summary": "[What and why] Create more intelligent automations in the Workflows app in Teams by adding Microsoft 365 Copilot to your automated processes. Use prebuilt templates or build your own workflows with Copilot to summarize, generate, and transform content, with the ability to include human review and approval where needed. [Rollout schedule] General Availability (Worldwide): We will begin rolling out …",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "General Availability (Worldwide): We will begin rolling out on late January 2027 and expect to complete by late February 2027."
+   ],
+   "bodyHash": "a8175d8931a72052",
+   "rm": []
+  },
+  {
+   "id": "MC1602135",
+   "title": "Generate workflow field values with AI",
+   "services": [
+    "Microsoft Teams"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-21",
+   "end": "2027-04-01",
+   "modified": "2026-12-21",
+   "tags": [
+    "New feature"
+   ],
+   "summary": "[What and why] When building workflows in the Workflows app in Microsoft Teams, you can use AI to generate values for supported fields. Simply describe what you want in natural language, and AI uses information available from earlier steps in your workflow to generate the value when the workflow runs. This makes it easier to create dynamic, context-aware workflows without having to manually find a…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "General Availability (Worldwide): We will begin rolling out on mid January 2027 and expect to complete by late January 2027."
+   ],
+   "bodyHash": "04bbccdd98b89c87",
+   "rm": []
+  },
+  {
    "id": "MC676299",
    "title": "(Updated) Retirement of Exchange Web Services in Exchange Online",
    "services": [
@@ -23627,6 +23756,70 @@
    "id": "MC1472429",
    "type": "removed",
    "title": "Support for Office LTSC 2021, and additional apps will end on October 13, 2026",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-21",
+   "id": "MC1459130",
+   "type": "changed",
+   "title": "(Updated) Improved capabilities for files with Copilot in OneDrive Web",
+   "fields": {
+    "title": [
+     "Improved capabilities for files with Copilot in OneDrive Web",
+     "(Updated) Improved capabilities for files with Copilot in OneDrive Web"
+    ],
+    "tags": [
+     [
+      "Admin impact",
+      "Feature update",
+      "User impact"
+     ],
+     [
+      "Admin impact",
+      "Feature update",
+      "Updated message",
+      "User impact"
+     ]
+    ],
+    "bodyHash": [
+     "60088f626485dc4f",
+     "607705838b50862c"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "id": "MC1601732",
+   "type": "new",
+   "title": "Microsoft Purview eDiscovery: Clarification of direct export expiration scope (MC1217141)",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-21",
+   "id": "MC1601847",
+   "type": "new",
+   "title": "(Preview) Microsoft 365 admin center – Usage reports: Microsoft Clipchamp usage",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-21",
+   "id": "MC1601860",
+   "type": "new",
+   "title": "Updates available for Microsoft 365 Apps for Current Channel",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-21",
+   "id": "MC1602122",
+   "type": "new",
+   "title": "Add Microsoft 365 Copilot to your Teams Workflows",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-21",
+   "id": "MC1602135",
+   "type": "new",
+   "title": "Generate workflow field values with AI",
    "fields": {}
   }
  ]
