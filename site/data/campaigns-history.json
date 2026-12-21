@@ -4619,6 +4619,14 @@
 "date":"2026-12-11",
 "group":"community",
 "found":"2026-12-15"
+},
+"https://dev.to/prashant_choudhary_98e226/reach-your-home-ollama-from-your-phone-without-opening-a-port-305p":{
+"title":"Reach your home Ollama from your phone without opening a port",
+"link":"https://dev.to/prashant_choudhary_98e226/reach-your-home-ollama-from-your-phone-without-opening-a-port-305p",
+"source":"NeonTiger12",
+"date":"2026-12-21",
+"group":"community",
+"found":"2026-12-21"
 }
 },
 "final":"2027-10-12",
@@ -4629,52 +4637,6 @@
 "MC1169587",
 "MC1172446",
 "MC1184891"
-]
-},
-"c-mc1462922":{
-"firstSeen":"2026-10-09",
-"lastSeen":"2026-12-21",
-"name":"Admin app retiring in Teams, Outlook and Microsoft365.com",
-"status":"No date",
-"members":[
-"MC1462922"
-],
-"log":[
-{
-"date":"2026-09-28",
-"id":"MC1462922",
-"what":"Entered the brief (Message Center)",
-"before":"",
-"after":"Admin app retiring in Teams, Outlook and Microsoft365.com",
-"title":"Admin app retiring in Teams, Outlook and Microsoft365.com",
-"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1462922"
-}
-],
-"milestones":{
-"MC1462922|posted":{
-"date":"2026-09-29",
-"label":"29 Sep 2026",
-"text":"Posted: Admin app retiring in Teams, Outlook and Microsoft365.com"
-}
-},
-"moves":[],
-"materials":{
-"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1462922":{
-"title":"Admin app retiring in Teams, Outlook and Microsoft365.com",
-"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1462922",
-"source":"Message Center",
-"id":"MC1462922",
-"date":"2026-08-27",
-"updated":"2026-08-27",
-"group":"microsoft",
-"found":"2026-10-09"
-}
-},
-"final":null,
-"type":"Retirement",
-"tech":"Exchange",
-"posts":[
-"MC1462922"
 ]
 },
 "c-mc1452374":{
@@ -5225,14 +5187,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-19",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-20",
 "text":"August 1, 2026."
 },
@@ -5290,6 +5244,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-20",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-21",
 "text":"August 1, 2026."
 },
 {
@@ -6076,7 +6038,7 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-20",
+"seen":"2026-12-21",
 "text":"early February 2026."
 },
 {
@@ -6084,7 +6046,7 @@
 "key":"#0",
 "was":"Jul 2027",
 "now":"Feb 2027",
-"seen":"2026-12-20",
+"seen":"2026-12-21",
 "text":"February 2027."
 },
 {
@@ -6225,6 +6187,52 @@
 "tech":"Graph",
 "posts":[
 "MC985483"
+]
+},
+"c-mc1462922":{
+"firstSeen":"2026-10-09",
+"lastSeen":"2026-12-21",
+"name":"Admin app retiring in Teams, Outlook and Microsoft365.com",
+"status":"No date",
+"members":[
+"MC1462922"
+],
+"log":[
+{
+"date":"2026-09-28",
+"id":"MC1462922",
+"what":"Entered the brief (Message Center)",
+"before":"",
+"after":"Admin app retiring in Teams, Outlook and Microsoft365.com",
+"title":"Admin app retiring in Teams, Outlook and Microsoft365.com",
+"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1462922"
+}
+],
+"milestones":{
+"MC1462922|posted":{
+"date":"2026-09-29",
+"label":"29 Sep 2026",
+"text":"Posted: Admin app retiring in Teams, Outlook and Microsoft365.com"
+}
+},
+"moves":[],
+"materials":{
+"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1462922":{
+"title":"Admin app retiring in Teams, Outlook and Microsoft365.com",
+"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1462922",
+"source":"Message Center",
+"id":"MC1462922",
+"date":"2026-08-27",
+"updated":"2026-08-27",
+"group":"microsoft",
+"found":"2026-10-09"
+}
+},
+"final":null,
+"type":"Retirement",
+"tech":"Exchange",
+"posts":[
+"MC1462922"
 ]
 },
 "c-mc1435782":{
@@ -7710,6 +7718,14 @@
 "date":"2026-12-16",
 "group":"community",
 "found":"2026-12-16"
+},
+"https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/":{
+"title":"OpenAI pauses EIM1 model after AI agents go off-task, plan wedding",
+"link":"https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/",
+"source":"BleepingComputer",
+"date":"2026-12-21",
+"group":"community",
+"found":"2026-12-21"
 }
 },
 "final":"2027-04-20",
@@ -8481,6 +8497,94 @@
 "type":"Rollout",
 "tech":"Entra",
 "posts":[]
+},
+"c-item-mc1602078":{
+"firstSeen":"2026-12-21",
+"lastSeen":"2026-12-21",
+"name":"Microsoft-managed CA policy coming to your tenant: Block high-risk service principals",
+"status":"Active",
+"members":[
+"MC1602018",
+"MC1602078",
+"item:MC1602078"
+],
+"log":[],
+"milestones":{
+"MC1602018|posted":{
+"date":"2026-12-21",
+"label":"21 Dec 2026",
+"text":"Posted: NOTICE: Microsoft-managed CA policy coming to your tenant: Block high-risk service principals"
+},
+"MC1602078|posted":{
+"date":"2026-12-21",
+"label":"21 Dec 2026",
+"text":"Posted: NOTICE: Microsoft-managed CA policy coming to your tenant: Block high-risk service principals"
+},
+"MC1602078|created in report only mode the week of switched on automati#0":{
+"date":"2026-12-22",
+"label":"22 Dec 2026",
+"text":"Created in report-only mode the week of 22 December 2026"
+},
+"MC1602078|created in report only mode the week of switched on automati#1":{
+"date":"2027-01-21",
+"label":"21 Jan 2027",
+"text":"Switched On automatically the week of 21 January 2027 unless set to On or Off"
+}
+},
+"moves":[],
+"materials":{
+"https://mc.merill.net/message/MC1602018":{
+"title":"NOTICE: Microsoft-managed CA policy coming to your tenant: Block high-risk service principals",
+"link":"https://mc.merill.net/message/MC1602018",
+"source":"Message Center",
+"id":"MC1602018",
+"date":"2026-12-21",
+"updated":"2026-12-21",
+"group":"microsoft",
+"found":"2026-12-21"
+},
+"https://mc.merill.net/message/MC1602078":{
+"title":"NOTICE: Microsoft-managed CA policy coming to your tenant: Block high-risk service principals",
+"link":"https://mc.merill.net/message/MC1602078",
+"source":"Message Center",
+"id":"MC1602078",
+"date":"2026-12-21",
+"updated":"2026-12-21",
+"group":"microsoft",
+"found":"2026-12-21"
+},
+"https://daily.entra.news/day/2026-12-21/":{
+"title":"Microsoft-managed Conditional Access policy targets high-risk service principals — 21 December 2026",
+"link":"https://daily.entra.news/day/2026-12-21/",
+"source":"Daily Entra News",
+"date":"2026-12-21",
+"group":"community",
+"found":"2026-12-21"
+},
+"https://blog.admindroid.com/configure-assistive-agent-protections-in-entra/":{
+"title":"How to Block High-Risk Assistive Agents Using Conditional Access",
+"link":"https://blog.admindroid.com/configure-assistive-agent-protections-in-entra/",
+"source":"AdminDroid Blog",
+"date":"2026-12-17",
+"group":"community",
+"found":"2026-12-21"
+},
+"https://daily.entra.news/day/2026-12-07/":{
+"title":"Foreign service principal credential blocks begin rolling out across Entra tenants — 7 December 2026",
+"link":"https://daily.entra.news/day/2026-12-07/",
+"source":"Daily Entra News",
+"date":"2026-12-07",
+"group":"community",
+"found":"2026-12-21"
+}
+},
+"final":"2027-01-21",
+"type":"Enforcement",
+"tech":"Entra",
+"posts":[
+"MC1602018",
+"MC1602078"
+]
 },
 "c-sms-voice-retirement":{
 "firstSeen":"2026-10-09",
@@ -10245,6 +10349,22 @@
 "date":"2026-12-20",
 "group":"community",
 "found":"2026-12-20"
+},
+"https://dev.to/prashant_choudhary_98e226/reach-your-home-ollama-from-your-phone-without-opening-a-port-305p":{
+"title":"Reach your home Ollama from your phone without opening a port",
+"link":"https://dev.to/prashant_choudhary_98e226/reach-your-home-ollama-from-your-phone-without-opening-a-port-305p",
+"source":"NeonTiger12",
+"date":"2026-12-21",
+"group":"community",
+"found":"2026-12-21"
+},
+"https://dev.to/fishpondtools/email-and-phone-extractor-apis-compared-december-2026-price-per-1000-websites-43io":{
+"title":"Email and phone extractor APIs compared (December 2026): price per 1,000 websites",
+"link":"https://dev.to/fishpondtools/email-and-phone-extractor-apis-compared-december-2026-price-per-1000-websites-43io",
+"source":"NeonTiger12",
+"date":"2026-12-21",
+"group":"community",
+"found":"2026-12-21"
 }
 },
 "final":"2027-07-01",
@@ -11173,7 +11293,7 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-20",
+"seen":"2026-12-21",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -11181,7 +11301,7 @@
 "key":"rollout begins in early and is expected to complete by late#1",
 "was":"late Jun 2026",
 "now":"late Mar 2026",
-"seen":"2026-12-20",
+"seen":"2026-12-21",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -24438,6 +24558,66 @@
 "title":"Tech in Ten - What are Passkeys?",
 "source":"John Savill's Technical Training",
 "link":"https://www.youtube.com/watch?v=yLujGO8HYUk"
+},
+{
+"day":"2026-12-21",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"community",
+"title":"CVE-2026-150543 Incident Response: Triage, Evidence, and Containment Before Patch Completion",
+"source":"NeonTiger12",
+"link":"https://dev.to/facilishz/cve-2026-150543-incident-response-triage-evidence-and-containment-before-patch-completion-40h1"
+},
+{
+"day":"2026-12-21",
+"cid":"c-windows-11-24h2-end-of-servicing",
+"type":"material",
+"name":"Windows 11, version 24H2 and Windows 10 LTSB 2016 reaching end of updates on October 13, 2026",
+"group":"community",
+"title":"Reach your home Ollama from your phone without opening a port",
+"source":"NeonTiger12",
+"link":"https://dev.to/prashant_choudhary_98e226/reach-your-home-ollama-from-your-phone-without-opening-a-port-305p"
+},
+{
+"day":"2026-12-21",
+"cid":"c-item-azure-functions-openai-extension-retirement-2027-04-20",
+"type":"material",
+"name":"OpenAI models will soon be available as a subprocessor in Microsoft 365 Copilot",
+"group":"community",
+"title":"OpenAI pauses EIM1 model after AI agents go off-task, plan wedding",
+"source":"BleepingComputer",
+"link":"https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/"
+},
+{
+"day":"2026-12-21",
+"cid":"c-item-mc1602078",
+"type":"new",
+"name":"Microsoft-managed CA policy coming to your tenant: Block high-risk service principals",
+"ctype":"Enforcement",
+"tech":"Entra",
+"next":"22 Dec 2026",
+"text":"Microsoft-managed Conditional Access policy blocks high-risk service principals: report-only from 22 December, enforced automatically from the week of 21 January 2027"
+},
+{
+"day":"2026-12-21",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"Reach your home Ollama from your phone without opening a port",
+"source":"NeonTiger12",
+"link":"https://dev.to/prashant_choudhary_98e226/reach-your-home-ollama-from-your-phone-without-opening-a-port-305p"
+},
+{
+"day":"2026-12-21",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"Email and phone extractor APIs compared (December 2026): price per 1,000 websites",
+"source":"NeonTiger12",
+"link":"https://dev.to/fishpondtools/email-and-phone-extractor-apis-compared-december-2026-price-per-1000-websites-43io"
 }
 ],
 "archive":{
@@ -33396,6 +33576,14 @@
 "date":"2026-12-20",
 "group":"community",
 "found":"2026-12-20"
+},
+"https://dev.to/facilishz/cve-2026-150543-incident-response-triage-evidence-and-containment-before-patch-completion-40h1":{
+"title":"CVE-2026-150543 Incident Response: Triage, Evidence, and Containment Before Patch Completion",
+"link":"https://dev.to/facilishz/cve-2026-150543-incident-response-triage-evidence-and-containment-before-patch-completion-40h1",
+"source":"NeonTiger12",
+"date":"2026-12-21",
+"group":"community",
+"found":"2026-12-21"
 }
 },
 "final":"2026-10-13",
