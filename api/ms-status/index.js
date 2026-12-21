@@ -72,7 +72,7 @@ async function read(f) {
 }
 
 /* 5gr-e (13 XI 2026): incident numbers and their history. The public feed names none; Service health of our developer
-   tenant does. .github/workflows/ms-health.yml (federated credential, no secret) writes it every ~10 minutes to the
+   tenant does. .github/workflows/ms-health.yml (federated credential, no secret) writes it every 2 hours (since 21 XII 2026) to the
    branch status-data, keeping only issues Microsoft publishes to every tenant (origin "microsoft"). Also the consumer
    services and Power Platform from status.cloud.microsoft (the same JSON the status page itself reads). Each part
    fails on its own: the badges never wait for, or break on, these extras. */
