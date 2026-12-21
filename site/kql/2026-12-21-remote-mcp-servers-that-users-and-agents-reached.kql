@@ -1,0 +1,19 @@
+// title: Remote MCP servers that users and agents reached through Global Secure Access in the last 30 days, with the tools they called, users, devices and agents
+// date: 2026-12-21
+// product: Microsoft 365
+// tables: 
+// purpose: One row per MCP server host seen in NetworkAccessTraffic: calls, first and last seen, primitives invoked, distinct users and devices, agent names and platforms, and how many calls were denied. The same data the Discovered MCPs view is built from; it only sees traffic that TLS inspection or the Copil
+// source: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/networkaccesstraffic
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 21 Dec 2026 - remote MCP servers reached through Global Secure Access
+// Table and columns: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/networkaccesstraffic
+// Not run against a tenant in this pass.
+NetworkAccessTraffic
+| where TimeGenerated > ago(30d)
+| where isnotempty(McpProtocolVersion) or isnotempty(McpPrimitiveName)
+| summarize Calls = count(), FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated),
+            Primitives = make_set(McpPrimitiveName, 50), Users = dcount(UserPrincipalName),
+            Devices = dcount(DeviceId), Agents = make_set(AIAgentName, 20),
+            Platforms = make_set(AgentPlatform, 10), Denied = countif(Action == "Denied")
+    by DestinationFqdn
+| order by Calls desc

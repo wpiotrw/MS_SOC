@@ -4780,102 +4780,6 @@
 "MC1448328"
 ]
 },
-"c-mc1435782":{
-"firstSeen":"2026-10-09",
-"lastSeen":"2026-12-21",
-"name":"Custom CSS layout properties in company branding retiring",
-"status":"No date",
-"members":[
-"MC1458474",
-"MC1435782"
-],
-"log":[
-{
-"date":"2026-09-29",
-"id":"MC1458474",
-"what":"Act-by date",
-"before":"",
-"after":"2026-10-26",
-"title":"Custom CSS layout properties in company branding retiring",
-"link":"https://mc.merill.net/message/MC1458474"
-},
-{
-"date":"2026-09-28",
-"id":"MC1435782",
-"what":"Entered the brief (Message Center)",
-"before":"",
-"after":"Microsoft Entra ID: Retirement of custom CSS positioning properties in custom branding",
-"title":"Microsoft Entra ID: Retirement of custom CSS positioning properties in custom branding",
-"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1435782"
-}
-],
-"milestones":{
-"MC1458474|posted":{
-"date":"2026-08-21",
-"label":"21 Aug 2026",
-"text":"Posted: Custom CSS layout properties in company branding retiring"
-},
-"MC1435782|posted":{
-"date":"2026-09-29",
-"label":"29 Sep 2026",
-"text":"Posted: Microsoft Entra ID: Retirement of custom CSS positioning properties in custom branding"
-}
-},
-"moves":[],
-"materials":{
-"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1435782":{
-"title":"Microsoft Entra ID: Retirement of custom CSS positioning properties in custom branding",
-"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1435782",
-"source":"Message Center",
-"id":"MC1435782",
-"date":"2026-07-21",
-"updated":"2026-07-31",
-"group":"microsoft",
-"found":"2026-10-09"
-},
-"https://mc.merill.net/message/MC1458474":{
-"title":"Custom CSS layout properties in company branding retiring",
-"link":"https://mc.merill.net/message/MC1458474",
-"source":"Message Center",
-"id":"MC1458474",
-"date":"2026-08-21",
-"updated":"2026-08-21",
-"group":"microsoft",
-"found":"2026-10-09"
-},
-"https://dev.to/javart/a-free-landing-page-template-with-zero-dependencies-htmlcssjs-only-5cli":{
-"title":"A Free Landing Page Template With Zero Dependencies (HTML/CSS/JS Only)",
-"link":"https://dev.to/javart/a-free-landing-page-template-with-zero-dependencies-htmlcssjs-only-5cli",
-"source":"NeonTiger12",
-"date":"2026-10-30",
-"group":"community",
-"found":"2026-10-30"
-},
-"https://dev.to/sorin_stiuriuc/why-regex-tokenization-and-inherited-css-break-seo-and-accessibility-checkers-1ola":{
-"title":"Why Regex Tokenization and Inherited CSS Break SEO and Accessibility Checkers",
-"link":"https://dev.to/sorin_stiuriuc/why-regex-tokenization-and-inherited-css-break-seo-and-accessibility-checkers-1ola",
-"source":"NeonTiger12",
-"date":"2026-11-15",
-"group":"community",
-"found":"2026-11-15"
-},
-"https://dev.to/kushkrg/what-is-tailwind-css-explained-simply-for-beginners-bge":{
-"title":"What Is Tailwind CSS? Explained Simply for Beginners",
-"link":"https://dev.to/kushkrg/what-is-tailwind-css-explained-simply-for-beginners-bge",
-"source":"NeonTiger12",
-"date":"2026-11-28",
-"group":"community",
-"found":"2026-11-28"
-}
-},
-"final":null,
-"type":"Retirement",
-"tech":"Entra",
-"posts":[
-"MC1458474",
-"MC1435782"
-]
-},
 "c-mc1429010":{
 "firstSeen":"2026-10-09",
 "lastSeen":"2026-12-21",
@@ -5304,14 +5208,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-19",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-20",
 "text":"August 1, 2026."
 },
@@ -5369,6 +5265,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-20",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-21",
 "text":"August 1, 2026."
 },
 {
@@ -6051,22 +5955,6 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-19",
-"text":"early February 2026."
-},
-{
-"src":"MC1182696",
-"key":"#0",
-"was":"Jul 2027",
-"now":"Feb 2027",
-"seen":"2026-12-19",
-"text":"February 2027."
-},
-{
-"src":"MC1182696",
-"key":"early#0",
-"was":"early Dec 2026",
-"now":"early Feb 2026",
 "seen":"2026-12-20",
 "text":"early February 2026."
 },
@@ -6188,6 +6076,22 @@
 "was":"Jul 2027",
 "now":"Feb 2027",
 "seen":"2026-12-20",
+"text":"February 2027."
+},
+{
+"src":"MC1182696",
+"key":"early#0",
+"was":"early Dec 2026",
+"now":"early Feb 2026",
+"seen":"2026-12-21",
+"text":"early February 2026."
+},
+{
+"src":"MC1182696",
+"key":"#0",
+"was":"Jul 2027",
+"now":"Feb 2027",
+"seen":"2026-12-21",
 "text":"February 2027."
 },
 {
@@ -6280,6 +6184,102 @@
 "tech":"Graph",
 "posts":[
 "MC985483"
+]
+},
+"c-mc1435782":{
+"firstSeen":"2026-10-09",
+"lastSeen":"2026-12-21",
+"name":"Custom CSS layout properties in company branding retiring",
+"status":"No date",
+"members":[
+"MC1458474",
+"MC1435782"
+],
+"log":[
+{
+"date":"2026-09-29",
+"id":"MC1458474",
+"what":"Act-by date",
+"before":"",
+"after":"2026-10-26",
+"title":"Custom CSS layout properties in company branding retiring",
+"link":"https://mc.merill.net/message/MC1458474"
+},
+{
+"date":"2026-09-28",
+"id":"MC1435782",
+"what":"Entered the brief (Message Center)",
+"before":"",
+"after":"Microsoft Entra ID: Retirement of custom CSS positioning properties in custom branding",
+"title":"Microsoft Entra ID: Retirement of custom CSS positioning properties in custom branding",
+"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1435782"
+}
+],
+"milestones":{
+"MC1458474|posted":{
+"date":"2026-08-21",
+"label":"21 Aug 2026",
+"text":"Posted: Custom CSS layout properties in company branding retiring"
+},
+"MC1435782|posted":{
+"date":"2026-09-29",
+"label":"29 Sep 2026",
+"text":"Posted: Microsoft Entra ID: Retirement of custom CSS positioning properties in custom branding"
+}
+},
+"moves":[],
+"materials":{
+"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1435782":{
+"title":"Microsoft Entra ID: Retirement of custom CSS positioning properties in custom branding",
+"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1435782",
+"source":"Message Center",
+"id":"MC1435782",
+"date":"2026-07-21",
+"updated":"2026-07-31",
+"group":"microsoft",
+"found":"2026-10-09"
+},
+"https://mc.merill.net/message/MC1458474":{
+"title":"Custom CSS layout properties in company branding retiring",
+"link":"https://mc.merill.net/message/MC1458474",
+"source":"Message Center",
+"id":"MC1458474",
+"date":"2026-08-21",
+"updated":"2026-08-21",
+"group":"microsoft",
+"found":"2026-10-09"
+},
+"https://dev.to/javart/a-free-landing-page-template-with-zero-dependencies-htmlcssjs-only-5cli":{
+"title":"A Free Landing Page Template With Zero Dependencies (HTML/CSS/JS Only)",
+"link":"https://dev.to/javart/a-free-landing-page-template-with-zero-dependencies-htmlcssjs-only-5cli",
+"source":"NeonTiger12",
+"date":"2026-10-30",
+"group":"community",
+"found":"2026-10-30"
+},
+"https://dev.to/sorin_stiuriuc/why-regex-tokenization-and-inherited-css-break-seo-and-accessibility-checkers-1ola":{
+"title":"Why Regex Tokenization and Inherited CSS Break SEO and Accessibility Checkers",
+"link":"https://dev.to/sorin_stiuriuc/why-regex-tokenization-and-inherited-css-break-seo-and-accessibility-checkers-1ola",
+"source":"NeonTiger12",
+"date":"2026-11-15",
+"group":"community",
+"found":"2026-11-15"
+},
+"https://dev.to/kushkrg/what-is-tailwind-css-explained-simply-for-beginners-bge":{
+"title":"What Is Tailwind CSS? Explained Simply for Beginners",
+"link":"https://dev.to/kushkrg/what-is-tailwind-css-explained-simply-for-beginners-bge",
+"source":"NeonTiger12",
+"date":"2026-11-28",
+"group":"community",
+"found":"2026-11-28"
+}
+},
+"final":null,
+"type":"Retirement",
+"tech":"Entra",
+"posts":[
+"MC1458474",
+"MC1435782"
 ]
 },
 "c-mc1430531":{
@@ -8468,6 +8468,15 @@
 ],
 "log":[
 {
+"date":"2026-12-21",
+"id":"MC1540327",
+"what":"Microsoft revised the post",
+"before":"2026-11-20",
+"after":"2026-11-05",
+"title":"Action required: users who cannot use passkeys need another MFA method before Microsoft-provided SMS and voice retire, from 1 February 2027 (Global Administrators and external users from 1 July 2027)",
+"link":"https://mc.merill.net/message/MC1540327"
+},
+{
 "date":"2026-12-11",
 "id":"MC1465763",
 "what":"Microsoft moved the date",
@@ -10233,6 +10242,15 @@
 ],
 "log":[
 {
+"date":"2026-12-21",
+"id":"MC1545694",
+"what":"Microsoft revised the post",
+"before":"2026-11-20",
+"after":"2026-11-09",
+"title":"Microsoft Entra: Updated passkey registration experience in My Sign-ins",
+"link":"https://mc.merill.net/message/MC1545694"
+},
+{
 "date":"2026-12-12",
 "id":"MC1450133",
 "what":"Microsoft revised the post",
@@ -10346,8 +10364,8 @@
 "what":"Microsoft moved the date",
 "before":"mid Nov 2026",
 "after":"early Dec 2026",
-"title":"My Sign-ins changes how users register a passkey in Microsoft Authenticator, with a WebAuthn fallback link",
-"link":"https://deltapulse.app/item/MC1545694"
+"title":"Microsoft Entra: Updated passkey registration experience in My Sign-ins",
+"link":"https://mc.merill.net/message/MC1545694"
 },
 {
 "date":"2026-11-09",
@@ -10355,8 +10373,8 @@
 "what":"Microsoft moved the date",
 "before":"Nov 2027",
 "after":"end of Dec 2026",
-"title":"My Sign-ins changes how users register a passkey in Microsoft Authenticator, with a WebAuthn fallback link",
-"link":"https://deltapulse.app/item/MC1545694"
+"title":"Microsoft Entra: Updated passkey registration experience in My Sign-ins",
+"link":"https://mc.merill.net/message/MC1545694"
 },
 {
 "date":"2026-11-09",
@@ -11034,22 +11052,6 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-19",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#1",
-"was":"late Jun 2026",
-"now":"late Mar 2026",
-"seen":"2026-12-19",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#0",
-"was":"early May 2026",
-"now":"early Mar 2026",
 "seen":"2026-12-20",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
@@ -11171,6 +11173,22 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "seen":"2026-12-20",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#0",
+"was":"early May 2026",
+"now":"early Mar 2026",
+"seen":"2026-12-21",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#1",
+"was":"late Jun 2026",
+"now":"late Mar 2026",
+"seen":"2026-12-21",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -11957,6 +11975,14 @@
 "date":"2026-12-15",
 "group":"community",
 "found":"2026-12-15"
+},
+"https://www.youtube.com/watch?v=yLujGO8HYUk":{
+"title":"Tech in Ten - What are Passkeys?",
+"link":"https://www.youtube.com/watch?v=yLujGO8HYUk",
+"source":"John Savill's Technical Training",
+"date":"2026-12-21",
+"group":"video",
+"found":"2026-12-21"
 }
 },
 "final":"2027-11-15",
@@ -24361,6 +24387,16 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"day":"2026-12-21",
+"cid":"c-passkeys-by-default",
+"type":"material",
+"name":"Passkeys by default in Microsoft Entra ID",
+"group":"video",
+"title":"Tech in Ten - What are Passkeys?",
+"source":"John Savill's Technical Training",
+"link":"https://www.youtube.com/watch?v=yLujGO8HYUk"
 }
 ],
 "archive":{

@@ -260,6 +260,38 @@
   "repo": "Bert-JanP Hunting Queries & Detection Rules"
  },
  {
+  "file": "2026-12-21-secrets-certificates-and-federated-credentials-added-to-appl.kql",
+  "title": "Secrets, certificates and federated credentials added to applications over 30 days, to check that agent identity blueprints only get credentials from their owne",
+  "date": "2026-12-21",
+  "product": "Entra",
+  "tables": [
+   "AuditLogs"
+  ],
+  "purpose": "ApplicationManagement audit events for certificate and secret changes, and any event whose target carries a federated identity credential, with result, actor and target object, so a credential added by anyone other than the blueprint's owner stands out. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-21-remote-mcp-servers-that-users-and-agents-reached.kql",
+  "title": "Remote MCP servers that users and agents reached through Global Secure Access in the last 30 days, with the tools they called, users, devices and agents",
+  "date": "2026-12-21",
+  "product": "Microsoft 365",
+  "tables": [],
+  "purpose": "One row per MCP server host seen in NetworkAccessTraffic: calls, first and last seen, primitives invoked, distinct users and devices, agent names and platforms, and how many calls were denied. The same data the Discovered MCPs view is built from; it only sees traffic that TLS inspection or the Copil",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/networkaccesstraffic",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-21-mcp-tool-calls-whose-names-delete-execute-or.kql",
+  "title": "MCP tool calls whose names delete, execute or write, and every call the Global Secure Access MCP firewall evaluated, over 14 days",
+  "date": "2026-12-21",
+  "product": "Microsoft 365",
+  "tables": [],
+  "purpose": "Calls whose McpPrimitiveName contains delete, remove, drop, exec, execute, run, shell, write or upload, plus every call with PolicyType mcpFirewall, with user, device, agent, server, action and the policy and rule that decided. The name list is a starting heuristic, not a Microsoft classification. N",
+  "source": "https://learn.microsoft.com/en-us/entra/global-secure-access/concept-mcp-server-discovery",
+  "kind": "brief"
+ },
+ {
   "file": "incidents/2026-12-20-downloaded-prompt-or-instruction-file-followed-by-a.kql",
   "title": "Downloaded prompt or instruction file followed by a coding agent start (Defender XDR)",
   "date": "2026-12-20",
@@ -387,7 +419,10 @@
   ],
   "purpose": "The latest risk record per service principal at high risk and not remediated or dismissed, joined to its sign-ins of the last 7 days, so an owner can be found before the block lands. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-21"
+  ]
  },
  {
   "file": "2026-12-20-service-principal-sign-ins-that-conditional-access-failed.kql",
@@ -399,7 +434,10 @@
   ],
   "purpose": "Service principal sign-ins whose Conditional Access status is not notApplied, with each policy result expanded, counted per policy, result and service principal. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-21"
+  ]
  },
  {
   "file": "2026-12-20-apps-and-users-that-read-or-act-on.kql",
@@ -411,7 +449,10 @@
   ],
   "purpose": "Every Graph call whose path names joinRequests, with method, status code, caller and the scopes or roles in its token, so the apps that will need the write permission to keep reading are known before the mapping is merged. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-21"
+  ]
  },
  {
   "file": "articles/2026-12-19-detection-5-suspicious-linux-process-with-outbound-network.kql",
@@ -596,7 +637,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table",
   "kind": "brief",
   "reused": [
-   "2026-12-20"
+   "2026-12-20",
+   "2026-12-21"
   ]
  },
  {
@@ -611,7 +653,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmcertificateinfo-table",
   "kind": "brief",
   "reused": [
-   "2026-12-20"
+   "2026-12-20",
+   "2026-12-21"
   ]
  },
  {
@@ -626,7 +669,8 @@
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
   "kind": "brief",
   "reused": [
-   "2026-12-20"
+   "2026-12-20",
+   "2026-12-21"
   ]
  },
  {
@@ -819,7 +863,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-19",
-   "2026-12-20"
+   "2026-12-20",
+   "2026-12-21"
   ]
  },
  {
@@ -835,7 +880,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-19",
-   "2026-12-20"
+   "2026-12-20",
+   "2026-12-21"
   ]
  },
  {
@@ -851,7 +897,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-19",
-   "2026-12-20"
+   "2026-12-20",
+   "2026-12-21"
   ]
  },
  {
@@ -1067,7 +1114,8 @@
   "reused": [
    "2026-12-18",
    "2026-12-19",
-   "2026-12-20"
+   "2026-12-20",
+   "2026-12-21"
   ]
  },
  {
@@ -1084,7 +1132,8 @@
   "reused": [
    "2026-12-18",
    "2026-12-19",
-   "2026-12-20"
+   "2026-12-20",
+   "2026-12-21"
   ]
  },
  {
@@ -1101,7 +1150,8 @@
   "reused": [
    "2026-12-18",
    "2026-12-19",
-   "2026-12-20"
+   "2026-12-20",
+   "2026-12-21"
   ]
  },
  {
