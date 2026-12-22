@@ -1,0 +1,16 @@
+// title: ADS-15 · Keep unrelated payloads separate
+// date: 2026-12-22
+// product: Defender for Endpoint
+// tables: DeviceFileEvents
+// purpose: From the article: Ransomware after NemesIIS — Weaxor
+// source: https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: SIMKRA · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+DeviceFileEvents
+| where Timestamp > ago(30d)
+| where FileName endswith ".sorry" or FileName =~ "preStartInitList.web"
+    or FileName in~ ("iisexpress_worker.exe","csc_worker.exe")
+| project Timestamp, DeviceId, DeviceName, ReportId, ActionType, FileName,
+    FolderPath, SHA1, InitiatingProcessFileName,
+    InitiatingProcessCommandLine

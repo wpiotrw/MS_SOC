@@ -1,0 +1,32 @@
+// title: H03 — DNS-Based Exfiltration and Encoded Subdomains
+// date: 2026-12-22
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents
+// purpose: From the article: When AI Joins the Intrusion Chain - From Real-World Threat Intelligence to Threat-Informed…
+// source: https://detect.fyi/when-ai-joins-the-intrusion-chain-from-real-world-threat-intelligence-to-threat-informed-eb7b6823aebf?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: SIMKRA · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+DeviceNetworkEvents
+| where Timestamp > ago(14d)
+| where isnotempty(RemoteUrl)
+| extend Host = tolower(RemoteUrl)
+| extend HexLabel = extract(
+    @"(?:^|\.)([0-9a-f]{28,63})(?:\.|$)",
+    1, Host
+)
+| where isnotempty(HexLabel)
+| where InitiatingProcessFileName in~ (
+    "powershell.exe", "pwsh.exe",
+    "python.exe", "python3", "python",
+    "cmd.exe", "bash", "sh"
+)
+| summarize
+    Events = count(),
+    UniqueDestinations = dcount(Host),
+    Examples = make_set(Host, 8)
+    by DeviceId, DeviceName,
+       InitiatingProcessFileName,
+       Window = bin(Timestamp, 5m)
+| where UniqueDestinations >= 5
+| order by UniqueDestinations desc

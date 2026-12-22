@@ -1,0 +1,14 @@
+// title: Alert on selected DLP behaviors with a custom detection
+// date: 2026-12-21
+// product: Defender XDR
+// tables: BehaviorInfo
+// purpose: From the article: Best practices: Hunt for data loss prevention behaviors in Microsoft Defender
+// source: https://techcommunity.microsoft.com/t5/microsoft-defender-blog/best-practices-hunt-for-data-loss-prevention-behaviors-in/ba-p/4573838
+// kind: article
+// author: RyanSmithMSFT · Microsoft Defender XDR Blog
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+BehaviorInfo
+| where ServiceSource == "Microsoft Data Loss Prevention"
+| where Description has "<DLP policy name>"
+| where AccountUpn in~ ("user1@contoso.com", "user2@contoso.com")
+| project Timestamp, BehaviorId, AccountUpn, AccountObjectId, DeviceId, Description, Categories

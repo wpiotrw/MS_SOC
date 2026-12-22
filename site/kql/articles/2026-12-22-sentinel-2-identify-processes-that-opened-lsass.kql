@@ -1,0 +1,18 @@
+// title: Sentinel 2 · Identify processes that opened LSASS
+// date: 2026-12-22
+// product: 
+// tables: 
+// purpose: From the article: Ransomware after NemesIIS — Weaxor
+// source: https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: SIMKRA · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+WindowsEvent
+| where TimeGenerated > ago(30d)
+| where Provider =~ "Microsoft-Windows-Sysmon" and EventID == 10
+| extend Target=tostring(EventData.TargetImage),
+    Source=tostring(EventData.SourceImage),
+    Access=tostring(EventData.GrantedAccess)
+| where Target endswith @"\lsass.exe"
+| project TimeGenerated, Computer, Source, Target, Access,
+    SourceGuid=tostring(EventData.SourceProcessGUID), EventData

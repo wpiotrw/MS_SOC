@@ -1,0 +1,21 @@
+// title: ADS-09 · Measure bursts of .rox changes
+// date: 2026-12-22
+// product: Defender for Endpoint
+// tables: DeviceFileEvents
+// purpose: From the article: Ransomware after NemesIIS — Weaxor
+// source: https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: SIMKRA · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+DeviceFileEvents
+| where Timestamp > ago(30d)
+| where ActionType in ("FileCreated","FileRenamed","FileModified")
+| where FileName endswith ".rox"
+| extend PathKey=tolower(strcat(FolderPath, "|", FileName))
+| summarize arg_max(Timestamp, ReportId),
+    PathCount=dcount(PathKey), Examples=make_set(FileName,8)
+    by DeviceId, DeviceName, InitiatingProcessFileName,
+    InitiatingProcessSHA1, InitiatingProcessId,
+    InitiatingProcessCreationTime, Minute=bin(Timestamp,1m)
+| where PathCount >= 10
+| order by PathCount desc

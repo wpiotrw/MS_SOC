@@ -1,0 +1,41 @@
+// title: ADS-13 · Build a one-hour candidate timeline
+// date: 2026-12-22
+// product: Defender for Endpoint
+// tables: DeviceFileEvents, DeviceNetworkEvents, DeviceProcessEvents
+// purpose: From the article: Ransomware after NemesIIS — Weaxor
+// source: https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: SIMKRA · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let start=ago(30d);
+let iis=DeviceProcessEvents
+| where Timestamp >= start and InitiatingProcessFileName =~ "w3wp.exe"
+| where FileName in~ ("cmd.exe","powershell.exe","pwsh.exe",
+    "notepad.exe","msbuild.exe","certutil.exe","wscript.exe",
+    "vbc.exe","csc.exe","cvtres.exe")
+| project DeviceId, IISStart=Timestamp, IISChild=FileName,
+    IISCommand=ProcessCommandLine, ChildPID=ProcessId,
+    ChildStart=ProcessCreationTime;
+let markers=union
+    (DeviceProcessEvents
+    | where Timestamp >= start and ProcessCommandLine contains "--tel=2"
+    | project DeviceId, DeviceName, Timestamp, ReportId,
+        Indicator="Child marker", Evidence=ProcessCommandLine),
+    (DeviceNetworkEvents
+    | where Timestamp >= start
+    | where (RemoteIP=="91.215.85.158" and RemotePort==18322)
+        or RemoteIP=="193.143.1.163"
+    | project DeviceId, DeviceName, Timestamp, ReportId,
+        Indicator="Network", Evidence=strcat(RemoteIP,":",RemotePort)),
+    (DeviceFileEvents
+    | where Timestamp >= start
+    | where FileName in~ ("RECOVERY INFORMATION.txt","rox.txt")
+        or FileName endswith ".rox"
+    | project DeviceId, DeviceName, Timestamp, ReportId,
+        Indicator="File", Evidence=strcat(FolderPath," | ",FileName));
+markers
+| join kind=inner (iis) on DeviceId
+| where Timestamp between (IISStart .. (IISStart + 1h))
+| project Timestamp, DeviceId, DeviceName, ReportId, IISStart,
+    IISChild, ChildPID, ChildStart, IISCommand, Indicator, Evidence
+| order by Timestamp asc, IISStart desc

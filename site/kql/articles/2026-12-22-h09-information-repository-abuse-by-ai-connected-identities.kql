@@ -1,0 +1,27 @@
+// title: H09 — Information Repository Abuse by AI-Connected Identities
+// date: 2026-12-22
+// product: Defender for Cloud Apps
+// tables: CloudAppEvents
+// purpose: From the article: When AI Joins the Intrusion Chain - From Real-World Threat Intelligence to Threat-Informed…
+// source: https://detect.fyi/when-ai-joins-the-intrusion-chain-from-real-world-threat-intelligence-to-threat-informed-eb7b6823aebf?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: SIMKRA · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+CloudAppEvents
+| where Timestamp > ago(7d)
+| where Application contains "SharePoint"
+    or Application contains "OneDrive"
+| where ActionType contains "download"
+    or ActionType contains "access"
+    or ActivityType contains "download"
+    or ActivityType contains "access"
+| summarize
+    Events = count(),
+    DistinctObjects = dcount(ObjectId),
+    SourceIPs = dcount(IPAddress),
+    SampleObjects = make_set(ObjectName, 10),
+    Actions = make_set(ActionType, 10)
+    by AccountId, AccountType, Application,
+       Window = bin(Timestamp, 15m)
+| where Events >= 100 or DistinctObjects >= 50
+| order by DistinctObjects desc

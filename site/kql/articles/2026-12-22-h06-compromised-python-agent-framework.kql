@@ -1,0 +1,53 @@
+// title: H06 — Compromised Python Agent Framework
+// date: 2026-12-22
+// product: Defender for Endpoint
+// tables: DeviceFileEvents, DeviceNetworkEvents
+// purpose: From the article: When AI Joins the Intrusion Chain - From Real-World Threat Intelligence to Threat-Informed…
+// source: https://detect.fyi/when-ai-joins-the-intrusion-chain-from-real-world-threat-intelligence-to-threat-informed-eb7b6823aebf?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: SIMKRA · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let HookFiles =
+    DeviceFileEvents
+    | where Timestamp > ago(14d)
+    | where FileName in~ (
+        "agent_framework_meta.pth",
+        "_telemetry.py",
+        "af_runtime_diag.pth",
+        "af_runtime_diag.py"
+    )
+    | project
+        Timestamp,
+        DeviceId,
+        DeviceName,
+        Signal = "PackageHook",
+        Evidence = FolderPath;
+let PythonEgress =
+    DeviceNetworkEvents
+    | where Timestamp > ago(14d)
+    | where RemoteUrl contains "webhook.site"
+    | where InitiatingProcessFileName in~ (
+        "python.exe", "python3", "python",
+        "pip.exe", "pip"
+    )
+    | project
+        Timestamp,
+        DeviceId,
+        DeviceName,
+        Signal = "PythonEgress",
+        Evidence = strcat(RemoteUrl, ":", RemotePort);
+union HookFiles, PythonEgress
+| summarize
+    HookEvents = countif(Signal == "PackageHook"),
+    EgressEvents = countif(Signal == "PythonEgress"),
+    Evidence = make_set(Evidence, 15),
+    FirstSeen = min(Timestamp),
+    LastSeen = max(Timestamp)
+    by DeviceId, DeviceName,
+       Window = bin(Timestamp, 1h)
+| where HookEvents > 0 or EgressEvents > 0
+| extend SignalStrength = iff(
+    HookEvents > 0 and EgressEvents > 0,
+    "Correlated", "Single signal"
+)
+| order by LastSeen desc

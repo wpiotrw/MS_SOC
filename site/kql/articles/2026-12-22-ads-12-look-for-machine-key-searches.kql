@@ -1,0 +1,20 @@
+// title: ADS-12 · Look for machine key searches
+// date: 2026-12-22
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: From the article: Ransomware after NemesIIS — Weaxor
+// source: https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: SIMKRA · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("cmd.exe","powershell.exe","pwsh.exe","findstr.exe",
+    "reg.exe","cscript.exe","wscript.exe")
+| where ProcessCommandLine contains "machineKey"
+    or ProcessCommandLine contains "ValidationKeyInternal"
+    or ProcessCommandLine contains "DecryptionKeyInternal"
+    or ProcessCommandLine contains "web.config"
+| project Timestamp, DeviceId, DeviceName, ReportId, FileName,
+    ProcessCommandLine, InitiatingProcessFileName,
+    InitiatingProcessCommandLine, AccountName

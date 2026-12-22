@@ -42,6 +42,534 @@
   "incident": "storm-3429-ivanti-itsm-app-credentials-2026-12"
  },
  {
+  "file": "articles/2026-12-22-sentinel-2-identify-processes-that-opened-lsass.kql",
+  "title": "Sentinel 2 · Identify processes that opened LSASS",
+  "date": "2026-12-22",
+  "product": "",
+  "tables": [],
+  "purpose": "From the article: Ransomware after NemesIIS — Weaxor",
+  "source": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "SIMKRA · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-22-sentinel-1-recover-evidence-of-log-clearing.kql",
+  "title": "Sentinel 1 · Recover evidence of log clearing",
+  "date": "2026-12-22",
+  "product": "",
+  "tables": [],
+  "purpose": "From the article: Ransomware after NemesIIS — Weaxor",
+  "source": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "SIMKRA · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-22-h09-information-repository-abuse-by-ai-connected-identities.kql",
+  "title": "H09 — Information Repository Abuse by AI-Connected Identities",
+  "date": "2026-12-22",
+  "product": "Defender for Cloud Apps",
+  "tables": [
+   "CloudAppEvents"
+  ],
+  "purpose": "From the article: When AI Joins the Intrusion Chain - From Real-World Threat Intelligence to Threat-Informed…",
+  "source": "https://detect.fyi/when-ai-joins-the-intrusion-chain-from-real-world-threat-intelligence-to-threat-informed-eb7b6823aebf?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "SIMKRA · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/when-ai-joins-the-intrusion-chain-from-real-world-threat-intelligence-to-threat-informed-eb7b6823aebf?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-when-ai-joins-the-intrusion-chain-from-r-2026-12-22"
+ },
+ {
+  "file": "articles/2026-12-22-h08-autonomous-security-control-impairment.kql",
+  "title": "H08 — Autonomous Security-Control Impairment",
+  "date": "2026-12-22",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: When AI Joins the Intrusion Chain - From Real-World Threat Intelligence to Threat-Informed…",
+  "source": "https://detect.fyi/when-ai-joins-the-intrusion-chain-from-real-world-threat-intelligence-to-threat-informed-eb7b6823aebf?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "SIMKRA · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/when-ai-joins-the-intrusion-chain-from-real-world-threat-intelligence-to-threat-informed-eb7b6823aebf?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-when-ai-joins-the-intrusion-chain-from-r-2026-12-22"
+ },
+ {
+  "file": "articles/2026-12-22-h07-suspicious-flowise-outbound-connections.kql",
+  "title": "H07 — Suspicious Flowise Outbound Connections",
+  "date": "2026-12-22",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "From the article: When AI Joins the Intrusion Chain - From Real-World Threat Intelligence to Threat-Informed…",
+  "source": "https://detect.fyi/when-ai-joins-the-intrusion-chain-from-real-world-threat-intelligence-to-threat-informed-eb7b6823aebf?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "SIMKRA · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/when-ai-joins-the-intrusion-chain-from-real-world-threat-intelligence-to-threat-informed-eb7b6823aebf?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-when-ai-joins-the-intrusion-chain-from-r-2026-12-22"
+ },
+ {
+  "file": "articles/2026-12-22-h06-compromised-python-agent-framework.kql",
+  "title": "H06 — Compromised Python Agent Framework",
+  "date": "2026-12-22",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents",
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "From the article: When AI Joins the Intrusion Chain - From Real-World Threat Intelligence to Threat-Informed…",
+  "source": "https://detect.fyi/when-ai-joins-the-intrusion-chain-from-real-world-threat-intelligence-to-threat-informed-eb7b6823aebf?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "SIMKRA · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/when-ai-joins-the-intrusion-chain-from-real-world-threat-intelligence-to-threat-informed-eb7b6823aebf?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-when-ai-joins-the-intrusion-chain-from-r-2026-12-22"
+ },
+ {
+  "file": "articles/2026-12-22-h05-credential-collection-and-outbound-transfer.kql",
+  "title": "H05 — Credential Collection and Outbound Transfer",
+  "date": "2026-12-22",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: When AI Joins the Intrusion Chain - From Real-World Threat Intelligence to Threat-Informed…",
+  "source": "https://detect.fyi/when-ai-joins-the-intrusion-chain-from-real-world-threat-intelligence-to-threat-informed-eb7b6823aebf?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "SIMKRA · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/when-ai-joins-the-intrusion-chain-from-real-world-threat-intelligence-to-threat-informed-eb7b6823aebf?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-when-ai-joins-the-intrusion-chain-from-r-2026-12-22"
+ },
+ {
+  "file": "articles/2026-12-22-h04-php2shell-web-spawned-command-execution.kql",
+  "title": "H04 — PHP2Shell Web-Spawned Command Execution",
+  "date": "2026-12-22",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: When AI Joins the Intrusion Chain - From Real-World Threat Intelligence to Threat-Informed…",
+  "source": "https://detect.fyi/when-ai-joins-the-intrusion-chain-from-real-world-threat-intelligence-to-threat-informed-eb7b6823aebf?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "SIMKRA · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/when-ai-joins-the-intrusion-chain-from-real-world-threat-intelligence-to-threat-informed-eb7b6823aebf?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-when-ai-joins-the-intrusion-chain-from-r-2026-12-22"
+ },
+ {
+  "file": "articles/2026-12-22-h03-dns-based-exfiltration-and-encoded-subdomains.kql",
+  "title": "H03 — DNS-Based Exfiltration and Encoded Subdomains",
+  "date": "2026-12-22",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "From the article: When AI Joins the Intrusion Chain - From Real-World Threat Intelligence to Threat-Informed…",
+  "source": "https://detect.fyi/when-ai-joins-the-intrusion-chain-from-real-world-threat-intelligence-to-threat-informed-eb7b6823aebf?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "SIMKRA · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/when-ai-joins-the-intrusion-chain-from-real-world-threat-intelligence-to-threat-informed-eb7b6823aebf?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-when-ai-joins-the-intrusion-chain-from-r-2026-12-22"
+ },
+ {
+  "file": "articles/2026-12-22-h02-rapid-powershell-execution-from-a-web-server.kql",
+  "title": "H02 — Rapid PowerShell Execution from a Web Server",
+  "date": "2026-12-22",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: When AI Joins the Intrusion Chain - From Real-World Threat Intelligence to Threat-Informed…",
+  "source": "https://detect.fyi/when-ai-joins-the-intrusion-chain-from-real-world-threat-intelligence-to-threat-informed-eb7b6823aebf?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "SIMKRA · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/when-ai-joins-the-intrusion-chain-from-real-world-threat-intelligence-to-threat-informed-eb7b6823aebf?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-when-ai-joins-the-intrusion-chain-from-r-2026-12-22"
+ },
+ {
+  "file": "articles/2026-12-22-h01-web-application-exploitation-followed-by-code-execution.kql",
+  "title": "H01 — Web Application Exploitation Followed by Code Execution",
+  "date": "2026-12-22",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: When AI Joins the Intrusion Chain - From Real-World Threat Intelligence to Threat-Informed…",
+  "source": "https://detect.fyi/when-ai-joins-the-intrusion-chain-from-real-world-threat-intelligence-to-threat-informed-eb7b6823aebf?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "SIMKRA · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/when-ai-joins-the-intrusion-chain-from-real-world-threat-intelligence-to-threat-informed-eb7b6823aebf?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-when-ai-joins-the-intrusion-chain-from-r-2026-12-22"
+ },
+ {
+  "file": "articles/2026-12-22-detection-4-anomalous-spike-in-process-creation-rate.kql",
+  "title": "Detection 4: Anomalous Spike in Process Creation Rate Correlated with Outbound Connection Burst from Single Device",
+  "date": "2026-12-22",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Tuesday, December 22, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-22-detection-engineering-brief-tuesday-december-22-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-22-detection-engineering-brief-tuesday-december-22-2026/"
+ },
+ {
+  "file": "articles/2026-12-22-detection-3-high-rate-http-requests-from-single.kql",
+  "title": "Detection 3: High-Rate HTTP Requests from Single Source IP Across Diverse Web Application Endpoints",
+  "date": "2026-12-22",
+  "product": "Sentinel",
+  "tables": [
+   "CommonSecurityLog"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Tuesday, December 22, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-22-detection-engineering-brief-tuesday-december-22-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-22-detection-engineering-brief-tuesday-december-22-2026/"
+ },
+ {
+  "file": "articles/2026-12-22-detection-2-single-process-initiating-connections-to-high.kql",
+  "title": "Detection 2: Single Process Initiating Connections to High Count of Distinct Remote IPs in Short Interval",
+  "date": "2026-12-22",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Tuesday, December 22, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-22-detection-engineering-brief-tuesday-december-22-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-22-detection-engineering-brief-tuesday-december-22-2026/"
+ },
+ {
+  "file": "articles/2026-12-22-detection-1-high-volume-logon-activity-correlated-with.kql",
+  "title": "Detection 1: High-Volume Logon Activity Correlated with Rapid Child Process Spawning on Single Device",
+  "date": "2026-12-22",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceLogonEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Tuesday, December 22, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-22-detection-engineering-brief-tuesday-december-22-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-22-detection-engineering-brief-tuesday-december-22-2026/"
+ },
+ {
+  "file": "articles/2026-12-22-ads-15-keep-unrelated-payloads-separate.kql",
+  "title": "ADS-15 · Keep unrelated payloads separate",
+  "date": "2026-12-22",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents"
+  ],
+  "purpose": "From the article: Ransomware after NemesIIS — Weaxor",
+  "source": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "SIMKRA · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-22-ads-14-trace-accounts-to-other-devices.kql",
+  "title": "ADS-14 · Trace accounts to other devices",
+  "date": "2026-12-22",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceLogonEvents"
+  ],
+  "purpose": "From the article: Ransomware after NemesIIS — Weaxor",
+  "source": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "SIMKRA · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-22-ads-13-build-a-one-hour-candidate-timeline.kql",
+  "title": "ADS-13 · Build a one-hour candidate timeline",
+  "date": "2026-12-22",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents",
+   "DeviceNetworkEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Ransomware after NemesIIS — Weaxor",
+  "source": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "SIMKRA · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-22-ads-12-look-for-machine-key-searches.kql",
+  "title": "ADS-12 · Look for machine key searches",
+  "date": "2026-12-22",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Ransomware after NemesIIS — Weaxor",
+  "source": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "SIMKRA · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-22-ads-11-check-for-writes-outside-the-cache.kql",
+  "title": "ADS-11 · Check for writes outside the cache",
+  "date": "2026-12-22",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents"
+  ],
+  "purpose": "From the article: Ransomware after NemesIIS — Weaxor",
+  "source": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "SIMKRA · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-22-ads-10c-check-desktop-restore-activity.kql",
+  "title": "ADS-10C · Check desktop restore activity",
+  "date": "2026-12-22",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceImageLoadEvents"
+  ],
+  "purpose": "From the article: Ransomware after NemesIIS — Weaxor",
+  "source": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "SIMKRA · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-22-ads-10b-review-administrative-utilities.kql",
+  "title": "ADS-10B · Review administrative utilities",
+  "date": "2026-12-22",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Ransomware after NemesIIS — Weaxor",
+  "source": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "SIMKRA · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-22-ads-10-discover-available-event-types.kql",
+  "title": "ADS-10 · Discover available event types",
+  "date": "2026-12-22",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceEvents"
+  ],
+  "purpose": "From the article: Ransomware after NemesIIS — Weaxor",
+  "source": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "SIMKRA · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-22-ads-09-measure-bursts-of-rox-changes.kql",
+  "title": "ADS-09 · Measure bursts of .rox changes",
+  "date": "2026-12-22",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents"
+  ],
+  "purpose": "From the article: Ransomware after NemesIIS — Weaxor",
+  "source": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "SIMKRA · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-22-ads-08-find-the-note-and-affected-paths.kql",
+  "title": "ADS-08 · Find the note and affected paths",
+  "date": "2026-12-22",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents"
+  ],
+  "purpose": "From the article: Ransomware after NemesIIS — Weaxor",
+  "source": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "SIMKRA · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-22-ads-07-separate-the-inbound-source-from-outbound.kql",
+  "title": "ADS-07 · Separate the inbound source from outbound activity",
+  "date": "2026-12-22",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "From the article: Ransomware after NemesIIS — Weaxor",
+  "source": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "SIMKRA · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-22-ads-06b-review-the-suspected-source.kql",
+  "title": "ADS-06B · Review the suspected source",
+  "date": "2026-12-22",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceEvents"
+  ],
+  "purpose": "From the article: Ransomware after NemesIIS — Weaxor",
+  "source": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "SIMKRA · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-22-ads-06-inventory-lsass-telemetry.kql",
+  "title": "ADS-06 · Inventory LSASS telemetry",
+  "date": "2026-12-22",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceEvents"
+  ],
+  "purpose": "From the article: Ransomware after NemesIIS — Weaxor",
+  "source": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "SIMKRA · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-22-ads-05-find-the-disguised-service-executable.kql",
+  "title": "ADS-05 · Find the disguised service executable",
+  "date": "2026-12-22",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Ransomware after NemesIIS — Weaxor",
+  "source": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "SIMKRA · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-22-ads-04-reconstruct-the-second-launch.kql",
+  "title": "ADS-04 · Reconstruct the second launch",
+  "date": "2026-12-22",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Ransomware after NemesIIS — Weaxor",
+  "source": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "SIMKRA · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-22-ads-03-match-the-three-published-builds.kql",
+  "title": "ADS-03 · Match the three published builds",
+  "date": "2026-12-22",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents",
+   "DeviceImageLoadEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Ransomware after NemesIIS — Weaxor",
+  "source": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "SIMKRA · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-22-ads-02-recover-the-compilation-pair.kql",
+  "title": "ADS-02 · Recover the compilation pair",
+  "date": "2026-12-22",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents"
+  ],
+  "purpose": "From the article: Ransomware after NemesIIS — Weaxor",
+  "source": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "SIMKRA · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-22-ads-01-find-direct-children-of-the-iis.kql",
+  "title": "ADS-01 · Find direct children of the IIS worker",
+  "date": "2026-12-22",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Ransomware after NemesIIS — Weaxor",
+  "source": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "SIMKRA · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "articles/2026-12-22-ads-00b-check-the-vulnerability-inventory.kql",
+  "title": "ADS-00B · Check the vulnerability inventory",
+  "date": "2026-12-22",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceTvmSoftwareVulnerabilities"
+  ],
+  "purpose": "From the article: Ransomware after NemesIIS — Weaxor",
+  "source": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "SIMKRA · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11",
+  "cves": [
+   "CVE-2026-142748",
+   "CVE-2026-145705"
+  ]
+ },
+ {
+  "file": "articles/2026-12-22-additional-research-query-ai-agent-audit-correlation.kql",
+  "title": "Additional Research Query — AI-Agent Audit Correlation",
+  "date": "2026-12-22",
+  "product": "",
+  "tables": [],
+  "purpose": "From the article: When AI Joins the Intrusion Chain - From Real-World Threat Intelligence to Threat-Informed…",
+  "source": "https://detect.fyi/when-ai-joins-the-intrusion-chain-from-real-world-threat-intelligence-to-threat-informed-eb7b6823aebf?source=rss----d5fd8f494f6a---4",
+  "kind": "article",
+  "author": "SIMKRA · Detect FYI (detection engineering, KQL)",
+  "link": "https://detect.fyi/when-ai-joins-the-intrusion-chain-from-real-world-threat-intelligence-to-threat-informed-eb7b6823aebf?source=rss----d5fd8f494f6a---4",
+  "incident": "auto-when-ai-joins-the-intrusion-chain-from-r-2026-12-22"
+ },
+ {
   "file": "2026-12-22-third-party-service-principals-that-signed-in-successfully.kql",
   "title": "Third-party service principals that signed in successfully in the last 4 days from an IP address they had not used in the 26 days before",
   "date": "2026-12-22",
@@ -339,6 +867,35 @@
   "repo": "Bert-JanP Hunting Queries & Detection Rules"
  },
  {
+  "file": "articles/2026-12-21-review-recent-dlp-behaviors-with-their-evidence.kql",
+  "title": "Review recent DLP behaviors with their evidence",
+  "date": "2026-12-21",
+  "product": "Defender XDR",
+  "tables": [
+   "BehaviorEntities",
+   "BehaviorInfo"
+  ],
+  "purpose": "From the article: Best practices: Hunt for data loss prevention behaviors in Microsoft Defender",
+  "source": "https://techcommunity.microsoft.com/t5/microsoft-defender-blog/best-practices-hunt-for-data-loss-prevention-behaviors-in/ba-p/4573838",
+  "kind": "article",
+  "author": "RyanSmithMSFT · Microsoft Defender XDR Blog",
+  "link": "https://techcommunity.microsoft.com/t5/microsoft-defender-blog/best-practices-hunt-for-data-loss-prevention-behaviors-in/ba-p/4573838"
+ },
+ {
+  "file": "articles/2026-12-21-identify-repeated-dlp-behavior-patterns.kql",
+  "title": "Identify repeated DLP behavior patterns",
+  "date": "2026-12-21",
+  "product": "Defender XDR",
+  "tables": [
+   "BehaviorInfo"
+  ],
+  "purpose": "From the article: Best practices: Hunt for data loss prevention behaviors in Microsoft Defender",
+  "source": "https://techcommunity.microsoft.com/t5/microsoft-defender-blog/best-practices-hunt-for-data-loss-prevention-behaviors-in/ba-p/4573838",
+  "kind": "article",
+  "author": "RyanSmithMSFT · Microsoft Defender XDR Blog",
+  "link": "https://techcommunity.microsoft.com/t5/microsoft-defender-blog/best-practices-hunt-for-data-loss-prevention-behaviors-in/ba-p/4573838"
+ },
+ {
   "file": "articles/2026-12-21-detection-5-the-com-bulk-azure-resource-operations.kql",
   "title": "Detection 5: The Com - Bulk Azure Resource Operations Following Risky Sign-In Indicating Extortion Precursor",
   "date": "2026-12-21",
@@ -412,6 +969,20 @@
   "kind": "article",
   "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
   "link": "https://devsecopsdadattack.com/2026-12-21-detection-engineering-brief-monday-december-21-2026/"
+ },
+ {
+  "file": "articles/2026-12-21-alert-on-selected-dlp-behaviors-with-a-custom.kql",
+  "title": "Alert on selected DLP behaviors with a custom detection",
+  "date": "2026-12-21",
+  "product": "Defender XDR",
+  "tables": [
+   "BehaviorInfo"
+  ],
+  "purpose": "From the article: Best practices: Hunt for data loss prevention behaviors in Microsoft Defender",
+  "source": "https://techcommunity.microsoft.com/t5/microsoft-defender-blog/best-practices-hunt-for-data-loss-prevention-behaviors-in/ba-p/4573838",
+  "kind": "article",
+  "author": "RyanSmithMSFT · Microsoft Defender XDR Blog",
+  "link": "https://techcommunity.microsoft.com/t5/microsoft-defender-blog/best-practices-hunt-for-data-loss-prevention-behaviors-in/ba-p/4573838"
  },
  {
   "file": "2026-12-21-secrets-certificates-and-federated-credentials-added-to-appl.kql",
@@ -9591,7 +10162,8 @@
   "link": "https://devsecopsdadattack.com/2026-11-03-detection-engineering-brief-tuesday-november-3-2026/",
   "cves": [
    "CVE-2026-118527"
-  ]
+  ],
+  "incident": "storm-3429-ivanti-itsm-app-credentials-2026-12"
  },
  {
   "file": "community/2026-11-02-wp2shell-exposure-detection.kql",

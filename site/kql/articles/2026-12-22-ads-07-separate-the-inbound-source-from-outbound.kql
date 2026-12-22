@@ -1,0 +1,25 @@
+// title: ADS-07 · Separate the inbound source from outbound activity
+// date: 2026-12-22
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents
+// purpose: From the article: Ransomware after NemesIIS — Weaxor
+// source: https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: SIMKRA · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where RemoteIP in ("103.96.1.40","91.215.85.158","193.143.1.163")
+    or RemoteUrl contains "/Ujdu8jjooue/biweax.php"
+| extend Pivot=case(
+    RemoteIP == "103.96.1.40", "Incident source IP",
+    RemoteIP == "91.215.85.158" and RemotePort == 18322,
+        "Configured child endpoint",
+    RemoteIP == "91.215.85.158", "Same IP, different port",
+    "Parent reporting IP or URI")
+| project Timestamp, DeviceId, DeviceName, ReportId, ActionType,
+    LocalIP, LocalPort, RemoteIP, RemotePort, RemoteUrl, Pivot,
+    InitiatingProcessId, InitiatingProcessCreationTime,
+    InitiatingProcessFileName, InitiatingProcessCommandLine,
+    InitiatingProcessSHA1
+| order by Timestamp asc

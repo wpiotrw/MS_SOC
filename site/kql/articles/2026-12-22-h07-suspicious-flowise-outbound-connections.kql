@@ -1,0 +1,39 @@
+// title: H07 — Suspicious Flowise Outbound Connections
+// date: 2026-12-22
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents
+// purpose: From the article: When AI Joins the Intrusion Chain - From Real-World Threat Intelligence to Threat-Informed…
+// source: https://detect.fyi/when-ai-joins-the-intrusion-chain-from-real-world-threat-intelligence-to-threat-informed-eb7b6823aebf?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: SIMKRA · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let PriorDestinations =
+    DeviceNetworkEvents
+    | where Timestamp between (ago(30d) .. ago(7d))
+    | where InitiatingProcessFileName in~ (
+        "node", "node.exe"
+    )
+    | where InitiatingProcessCommandLine contains "flowise"
+        or InitiatingProcessFolderPath contains "flowise"
+    | where isnotempty(RemoteIP)
+    | distinct DeviceId, RemoteIP;
+DeviceNetworkEvents
+| where Timestamp > ago(7d)
+| where InitiatingProcessFileName in~ (
+    "node", "node.exe"
+)
+| where InitiatingProcessCommandLine contains "flowise"
+    or InitiatingProcessFolderPath contains "flowise"
+| where RemoteIPType =~ "Public"
+| where RemotePort between (1024 .. 65535)
+| join kind=leftanti PriorDestinations on DeviceId, RemoteIP
+| summarize
+    NewDestinations = dcount(RemoteIP),
+    DestinationDetails = make_set(
+        strcat(RemoteIP, ":", RemotePort), 20
+    ),
+    FirstSeen = min(Timestamp),
+    LastSeen = max(Timestamp)
+    by DeviceId, DeviceName
+| where NewDestinations > 0
+| order by NewDestinations desc

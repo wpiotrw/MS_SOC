@@ -1,0 +1,44 @@
+// title: Additional Research Query — AI-Agent Audit Correlation
+// date: 2026-12-22
+// product: 
+// tables: 
+// purpose: From the article: When AI Joins the Intrusion Chain - From Real-World Threat Intelligence to Threat-Informed…
+// source: https://detect.fyi/when-ai-joins-the-intrusion-chain-from-real-world-threat-intelligence-to-threat-informed-eb7b6823aebf?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: SIMKRA · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let ContentIngestion =
+    AIAgentAudit_CL
+    | where TimeGenerated > ago(7d)
+    | where EventType_s == "ContentIngested"
+    | where TrustLevel_s == "Untrusted"
+    | project
+        WorkflowId_s,
+        IngestTime = TimeGenerated,
+        ArtifactId_s;
+let DefensiveChanges =
+    AIAgentAudit_CL
+    | where TimeGenerated > ago(7d)
+    | where EventType_s in (
+        "DetectionSuppressed",
+        "SecurityControlDisableRequested",
+        "SecurityDecisionChanged"
+    )
+    | project
+        WorkflowId_s,
+        ChangeTime = TimeGenerated,
+        EventType_s,
+        Decision_s;
+ContentIngestion
+| join kind=inner DefensiveChanges on WorkflowId_s
+| where ChangeTime between (
+    IngestTime .. IngestTime + 10m
+)
+| project
+    WorkflowId_s,
+    ArtifactId_s,
+    IngestTime,
+    ChangeTime,
+    EventType_s,
+    Decision_s
+| order by ChangeTime desc

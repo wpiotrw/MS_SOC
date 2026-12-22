@@ -1,0 +1,23 @@
+// title: ADS-04 · Reconstruct the second launch
+// date: 2026-12-22
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: From the article: Ransomware after NemesIIS — Weaxor
+// source: https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: SIMKRA · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where ActionType == "ProcessCreated"
+| where ProcessCommandLine matches regex @"(?i)(^|\s)--tel=2(\s|$)"
+| extend ImageComparison=case(
+    isempty(SHA1) or isempty(InitiatingProcessSHA1), "Unknown",
+    SHA1 =~ InitiatingProcessSHA1, "Same hash", "Different hashes")
+| project Timestamp, DeviceId, DeviceName, ReportId,
+    FileName, FolderPath, ProcessId, ProcessCreationTime,
+    ProcessCommandLine, SHA1, AccountName, ImageComparison,
+    InitiatingProcessFileName, InitiatingProcessFolderPath,
+    InitiatingProcessId, InitiatingProcessCreationTime,
+    InitiatingProcessCommandLine, InitiatingProcessSHA1
+| order by Timestamp asc

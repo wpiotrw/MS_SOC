@@ -1,0 +1,26 @@
+// title: ADS-14 · Trace accounts to other devices
+// date: 2026-12-22
+// product: Defender for Endpoint
+// tables: DeviceLogonEvents
+// purpose: From the article: Ransomware after NemesIIS — Weaxor
+// source: https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: SIMKRA · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let victim="REPLACE-WITH-FQDN";
+let incidentStart=datetime(2026-12-10T00:00:00Z);
+let exposed=DeviceLogonEvents
+| where Timestamp between ((incidentStart-7d) .. (incidentStart+1d))
+| where DeviceName =~ victim and ActionType =~ "LogonSuccess"
+| where isnotempty(AccountSid) and AccountSid !in ("S-1-5-18","S-1-5-19",
+    "S-1-5-20")
+| summarize FirstOnHost=min(Timestamp) by AccountSid;
+DeviceLogonEvents
+| where Timestamp >= incidentStart
+| where DeviceName !~ victim and ActionType =~ "LogonSuccess"
+| join kind=inner (exposed) on AccountSid
+| where Timestamp >= FirstOnHost
+| project Timestamp, DeviceId, DeviceName, ReportId, FirstOnHost,
+    AccountDomain, AccountName, AccountSid, LogonType, RemoteIP,
+    RemoteDeviceName, IsLocalAdmin
+| order by Timestamp asc

@@ -1,0 +1,19 @@
+// title: ADS-11 · Check for writes outside the cache
+// date: 2026-12-22
+// product: Defender for Endpoint
+// tables: DeviceFileEvents
+// purpose: From the article: Ransomware after NemesIIS — Weaxor
+// source: https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: SIMKRA · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+DeviceFileEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("w3wp.exe","vbc.exe","csc.exe",
+    "cmd.exe","powershell.exe","msbuild.exe","certutil.exe")
+| where (FolderPath contains @"\inetpub\" and FileName endswith ".aspx")
+    or (FolderPath contains @"\Windows\Temp\"
+    and FileName endswith ".exe") or FileName =~ "preStartInitList.web"
+| project Timestamp, DeviceId, DeviceName, ReportId, ActionType, FileName,
+    FolderPath, SHA1, InitiatingProcessFileName,
+    InitiatingProcessCommandLine

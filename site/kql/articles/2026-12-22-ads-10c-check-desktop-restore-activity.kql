@@ -1,0 +1,19 @@
+// title: ADS-10C · Check desktop restore activity
+// date: 2026-12-22
+// product: Defender for Endpoint
+// tables: DeviceImageLoadEvents
+// purpose: From the article: Ransomware after NemesIIS — Weaxor
+// source: https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: SIMKRA · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+DeviceImageLoadEvents
+| where Timestamp > ago(30d)
+| where FileName =~ "srclient.dll"
+| where InitiatingProcessFileName !in~ ("svchost.exe","SystemSettings.exe",
+    "rstrui.exe","srtasks.exe")
+    or InitiatingProcessCommandLine contains "--tel=2"
+    or InitiatingProcessFolderPath contains @"\Temp\"
+| project Timestamp, DeviceId, DeviceName, ReportId, FileName, FolderPath,
+    InitiatingProcessFileName, InitiatingProcessFolderPath,
+    InitiatingProcessCommandLine

@@ -1,0 +1,39 @@
+// title: H02 — Rapid PowerShell Execution from a Web Server
+// date: 2026-12-22
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: From the article: When AI Joins the Intrusion Chain - From Real-World Threat Intelligence to Threat-Informed…
+// source: https://detect.fyi/when-ai-joins-the-intrusion-chain-from-real-world-threat-intelligence-to-threat-informed-eb7b6823aebf?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: SIMKRA · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+DeviceProcessEvents
+| where Timestamp > ago(14d)
+| where FileName in~ ("powershell.exe", "pwsh.exe")
+| extend WebParent =
+    InitiatingProcessFileName in~ (
+        "w3wp.exe", "httpd.exe", "php.exe",
+        "cmd.exe", "apache2", "httpd"
+    )
+| extend SuspiciousArgs =
+    ProcessCommandLine contains "-enc"
+    or ProcessCommandLine contains "-nop"
+    or ProcessCommandLine contains "FromBase64String"
+    or ProcessCommandLine contains "DownloadString"
+    or ProcessCommandLine contains "Invoke-Expression"
+| summarize
+    Launches = count(),
+    WebRelatedStarts = countif(WebParent),
+    SuspiciousStarts = countif(SuspiciousArgs),
+    FirstSeen = min(Timestamp),
+    LastSeen = max(Timestamp),
+    Parents = make_set(InitiatingProcessFileName, 10),
+    Examples = make_set(
+        substring(ProcessCommandLine, 0, 220), 8
+    )
+    by DeviceId, DeviceName, AccountName,
+       Window = bin(Timestamp, 5m)
+| where WebRelatedStarts > 0
+    or Launches >= 6
+    or (Launches >= 3 and SuspiciousStarts >= 2)
+| order by Launches desc

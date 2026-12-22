@@ -1,0 +1,46 @@
+// title: Detection 3: High-Rate HTTP Requests from Single Source IP Across Diverse Web Application Endpoints
+// date: 2026-12-22
+// product: Sentinel
+// tables: CommonSecurityLog
+// purpose: From the article: Detection Engineering Brief - Tuesday, December 22, 2026
+// source: https://devsecopsdadattack.com/2026-12-22-detection-engineering-brief-tuesday-december-22-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let timeWindow = 5m;
+let requestThreshold = 200;
+let distinctPathThreshold = 20;
+let errorRateThreshold = 0.30;
+CommonSecurityLog
+| where TimeGenerated > ago(1h)
+| where isnotempty(RequestURL) and isnotempty(SourceIP)
+| extend StatusCode = toint(extract(@"(\d{3})", 1, Activity))
+| summarize
+    TotalRequests = count(),
+    DistinctPaths = dcount(RequestURL),
+    ErrorRequests = countif(StatusCode >= 400 and isnotnull(StatusCode)),
+    StatusCodeNullCount = countif(isnull(StatusCode)),
+    SampleURLs = make_set(RequestURL, 5),
+    DestHost = any(DestinationHostName),
+    DeviceVendor = any(DeviceVendor),
+    DeviceProduct = any(DeviceProduct)
+    by SourceIP, bin(TimeGenerated, timeWindow)
+| where TotalRequests >= requestThreshold
+| where DistinctPaths >= distinctPathThreshold
+| extend ErrorRate = iff(TotalRequests > 0 and (TotalRequests - StatusCodeNullCount) > 0,
+    todouble(ErrorRequests) / todouble(TotalRequests - StatusCodeNullCount),
+    todouble(0))
+| where ErrorRate >= errorRateThreshold
+| project
+    TimeWindow = TimeGenerated,
+    SourceIP,
+    DestHost,
+    DeviceVendor,
+    DeviceProduct,
+    TotalRequests,
+    DistinctPaths,
+    ErrorRequests,
+    ErrorRate = round(ErrorRate, 3),
+    StatusCodeNullCount,
+    SampleURLs
+| order by TotalRequests desc

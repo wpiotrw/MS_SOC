@@ -1,0 +1,45 @@
+// title: Detection 1: High-Volume Logon Activity Correlated with Rapid Child Process Spawning on Single Device
+// date: 2026-12-22
+// product: Defender for Endpoint
+// tables: DeviceLogonEvents, DeviceProcessEvents
+// purpose: From the article: Detection Engineering Brief - Tuesday, December 22, 2026
+// source: https://devsecopsdadattack.com/2026-12-22-detection-engineering-brief-tuesday-december-22-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let timeWindow = 10m;
+let logonThreshold = 50;
+let childProcThreshold = 20;
+let scriptingEngines = dynamic(["powershell.exe", "python.exe", "python3", "cmd.exe", "wscript.exe", "cscript.exe", "bash", "sh"]);
+let relevantLogonTypes = dynamic([2, 3, 7, 10]);
+let highLogonDevices =
+    DeviceLogonEvents
+    | where Timestamp > ago(1h)
+    | where LogonType in (relevantLogonTypes)
+    | where ActionType in ("LogonSuccess", "LogonFailed")
+    | summarize
+        LogonCount = count(),
+        UniqueAccounts = dcount(AccountName)
+        by DeviceName, bin(Timestamp, timeWindow)
+    | where LogonCount >= logonThreshold;
+let highChildProcDevices =
+    DeviceProcessEvents
+    | where Timestamp > ago(1h)
+    | where InitiatingProcessFileName in~ (scriptingEngines)
+    | summarize
+        ChildProcCount = count(),
+        ScriptingEngine = any(InitiatingProcessFileName),
+        SampleChildProcesses = make_set(FileName, 5)
+        by DeviceName, bin(Timestamp, timeWindow)
+    | where ChildProcCount >= childProcThreshold;
+highLogonDevices
+| join kind=inner highChildProcDevices on DeviceName, Timestamp
+| project
+    TimeWindow = Timestamp,
+    DeviceName,
+    LogonCount,
+    UniqueAccounts,
+    ScriptingEngine,
+    ChildProcCount,
+    SampleChildProcesses
+| order by LogonCount desc

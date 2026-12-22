@@ -1,0 +1,22 @@
+// title: ADS-03 · Match the three published builds
+// date: 2026-12-22
+// product: Defender for Endpoint
+// tables: DeviceFileEvents, DeviceImageLoadEvents, DeviceProcessEvents
+// purpose: From the article: Ransomware after NemesIIS — Weaxor
+// source: https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: SIMKRA · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let hashes=dynamic([
+    "090fac412b5897f9b174da5845606b8ca2b6a8e1e062f18880644fa1fbf9d79d",
+    "0c1abd84493b0f6b8599c643fdfa448c3f48b50035f2df16e09f4d1f803e39b7",
+    "46c447852825f49b87f2334633d5d4473248184424a1ccb85f5eee9483182689"
+]);
+union withsource=SourceTable DeviceProcessEvents, DeviceFileEvents,
+    DeviceImageLoadEvents
+| where Timestamp > ago(30d)
+| where SHA256 in~ (hashes) or InitiatingProcessSHA256 in~ (hashes)
+| project Timestamp, DeviceId, DeviceName, ReportId, SourceTable,
+    ActionType, FileName, FolderPath, SHA1, SHA256,
+    InitiatingProcessFileName, InitiatingProcessCommandLine,
+    InitiatingProcessSHA256

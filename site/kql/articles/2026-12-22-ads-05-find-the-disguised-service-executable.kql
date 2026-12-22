@@ -1,0 +1,25 @@
+// title: ADS-05 · Find the disguised service executable
+// date: 2026-12-22
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: From the article: Ransomware after NemesIIS — Weaxor
+// source: https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1?source=rss----d5fd8f494f6a---4
+// kind: article
+// author: SIMKRA · Detect FYI (detection engineering, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName startswith "svchost" and FileName endswith ".exe"
+| extend VariantName=FileName matches regex
+    @"(?i)^svchost\.[a-z0-9]{5}\.exe$",
+    UnexpectedPath=not(FolderPath endswith @"\Windows\System32\svchost.exe"
+        or FolderPath endswith @"\Windows\SysWOW64\svchost.exe"
+        or FolderPath endswith @"\Windows\System32"
+        or FolderPath endswith @"\Windows\SysWOW64")
+| where VariantName or (UnexpectedPath
+    and InitiatingProcessFileName !in~ ("services.exe","smss.exe",
+    "wininit.exe"))
+| project Timestamp, DeviceId, DeviceName, ReportId, FileName, FolderPath,
+    ProcessCommandLine, SHA1, SHA256, InitiatingProcessFileName,
+    InitiatingProcessCommandLine, VariantName,
+    UnexpectedPath
