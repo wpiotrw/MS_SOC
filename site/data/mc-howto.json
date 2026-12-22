@@ -2341,6 +2341,84 @@
      "says": "Researcher, Analyst and Designer stop appearing as separate agent options in Copilot Workspaces (Frontier preview from December 2026) and stay available as separate agents in the Microsoft 365 Copilot app; no admin action is required."
     }
    ]
+  },
+  {
+   "key": "ca-managed-block-high-risk-sp",
+   "ids": [
+    "MC1602078",
+    "MC1602018"
+   ],
+   "title": "Microsoft-managed Conditional Access policy: Block high-risk service principals",
+   "scriptable": true,
+   "checked": "2026-12-22",
+   "sdk": "Microsoft Graph PowerShell SDK (Microsoft.Graph.Authentication, Microsoft.Graph.Identity.SignIns)",
+   "blocks": [
+    {
+     "t": "Find the Microsoft-managed policy and its state",
+     "kind": "read",
+     "scopes": "Policy.Read.All",
+     "code": "# Read only. Shows the managed policy once Microsoft has created it in the tenant (it starts in Report-only).\nConnect-MgGraph -Scopes 'Policy.Read.All' -NoWelcome\nGet-MgIdentityConditionalAccessPolicy -All |\n    Where-Object { $_.DisplayName -like '*high-risk service principals*' } |\n    Select-Object DisplayName, Id, State, CreatedDateTime,\n        @{n='IncludedSPs';e={$_.Conditions.ClientApplications.IncludeServicePrincipals -join ', '}},\n        @{n='ExcludedSPs';e={$_.Conditions.ClientApplications.ExcludeServicePrincipals -join ', '}},\n        @{n='SPRisk';e={$_.Conditions.ServicePrincipalRiskLevels -join ', '}}",
+     "src": [
+      "https://learn.microsoft.com/entra/identity/conditional-access/managed-policies",
+      "https://learn.microsoft.com/graph/api/conditionalaccessroot-list-policies?view=graph-rest-1.0"
+     ]
+    },
+    {
+     "t": "List service principals ID Protection rates high risk today",
+     "kind": "read",
+     "scopes": "IdentityRiskyServicePrincipal.Read.All",
+     "code": "# Read only. These are the single-tenant service principals the policy would block once it is On.\nConnect-MgGraph -Scopes 'IdentityRiskyServicePrincipal.Read.All' -NoWelcome\nGet-MgRiskyServicePrincipal -All -Filter \"riskLevel eq 'high'\" |\n    Select-Object DisplayName, AppId, Id, RiskState, RiskLevel, RiskLastUpdatedDateTime |\n    Sort-Object RiskLastUpdatedDateTime -Descending",
+     "src": [
+      "https://learn.microsoft.com/entra/id-protection/concept-workload-identity-risk",
+      "https://learn.microsoft.com/graph/api/identityprotectionroot-list-riskyserviceprincipals?view=graph-rest-1.0"
+     ]
+    },
+    {
+     "t": "Exclude one service principal from the managed policy",
+     "kind": "write",
+     "scopes": "Policy.Read.All, Policy.ReadWrite.ConditionalAccess",
+     "warn": "Only the state and the exclusions of a Microsoft-managed policy can be changed. Exclude an app only after its owner has investigated the risk; an excluded compromised app keeps getting tokens. Remove -WhatIf only after reviewing the output.",
+     "code": "# Adds one service principal (object ID) to the exclusions and keeps the existing ones.\nConnect-MgGraph -Scopes 'Policy.Read.All','Policy.ReadWrite.ConditionalAccess' -NoWelcome\n$policy = Get-MgIdentityConditionalAccessPolicy -All |\n    Where-Object { $_.DisplayName -like '*high-risk service principals*' } | Select-Object -First 1\n$exclude = @($policy.Conditions.ClientApplications.ExcludeServicePrincipals) + '<service principal object ID>' |\n    Where-Object { $_ } | Select-Object -Unique\n$body = @{ conditions = @{ clientApplications = @{\n    includeServicePrincipals = @($policy.Conditions.ClientApplications.IncludeServicePrincipals)\n    excludeServicePrincipals = @($exclude) } } }\nUpdate-MgIdentityConditionalAccessPolicy -ConditionalAccessPolicyId $policy.Id -BodyParameter $body -WhatIf",
+     "src": [
+      "https://learn.microsoft.com/entra/identity/conditional-access/managed-policies",
+      "https://learn.microsoft.com/graph/api/conditionalaccesspolicy-update?view=graph-rest-1.0"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "t": "Microsoft-managed Conditional Access policies (Microsoft Learn)",
+     "u": "https://learn.microsoft.com/entra/identity/conditional-access/managed-policies",
+     "says": "The 'Block high-risk service principals' policy blocks token requests from single-tenant service principals that ID Protection rates high risk; it starts in Report-only, only its state and exclusions can be edited, and Microsoft enables it on the schedule communicated to the tenant."
+    },
+    {
+     "t": "Conditional Access for workload identities (Microsoft Learn)",
+     "u": "https://learn.microsoft.com/entra/identity/conditional-access/workload-identity",
+     "says": "Workload-identity policies cover single-tenant service principals registered in the tenant, not multitenant SaaS apps or managed identities; the Report-only tab of the service principal sign-in logs shows what the policy would block."
+    },
+    {
+     "t": "Securing workload identities with ID Protection (Microsoft Learn)",
+     "u": "https://learn.microsoft.com/entra/id-protection/concept-workload-identity-risk",
+     "says": "Risky service principals are listed under ID Protection > Risky workload identities and through the riskyServicePrincipals Graph collection."
+    }
+   ]
+  },
+  {
+   "key": "copilot-mai-work-flash",
+   "ids": [
+    "MC1601982"
+   ],
+   "title": "MAI Work Flash model in Microsoft Copilot Chat (Frontier, North America)",
+   "scriptable": false,
+   "checked": "2026-12-22",
+   "why": "A new model in the Copilot Chat model picker; the post says there is no model-specific admin control to enable or disable it, so there is nothing to script.",
+   "sources": [
+    {
+     "t": "Message Center MC1601982",
+     "u": "https://deltapulse.app/item/MC1601982",
+     "says": "MAI Work Flash rolls out from mid-December 2026 to Frontier users in North America with a Microsoft 365 Copilot licence; users pick it in the Chat model picker and there is no model-specific admin control."
+    }
+   ]
   }
  ]
 }
