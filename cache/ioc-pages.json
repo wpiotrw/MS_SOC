@@ -263,6 +263,10 @@
 "iocs": [],
 "read": "2026-12-18"
 },
+"https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html": {
+"iocs": [],
+"read": "2026-12-22"
+},
 "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html": {
 "iocs": [],
 "read": "2026-12-18"
