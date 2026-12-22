@@ -139,6 +139,10 @@
 ],
 "read": "2026-12-18"
 },
+"https://cert.europa.eu/publications/security-advisories/2026-023/": {
+"iocs": [],
+"read": "2026-12-22"
+},
 "https://cloud.google.com/blog/topics/threat-intelligence/recovering-active-adfs-signing-keys-machine-dpapi/": {
 "iocs": [],
 "read": "2026-10-31"
@@ -3448,5 +3452,9 @@
 ]
 ],
 "read": "2026-12-18"
+},
+"https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/": {
+"iocs": [],
+"read": "2026-12-22"
 }
 }
