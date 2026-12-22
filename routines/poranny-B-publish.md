@@ -108,6 +108,16 @@ say so in the reply and stop the step; the page stays published.
    a sign-in hunt unions interactive and non-interactive sign-ins (token replay shows only in the latter); for a
    flaw on Microsoft's side also hunt AuditLogs and AzureActivity for the service's resource provider over the
    exposure window; the second comment line names the diagnostic category the query needs.
+   **IOC addresses (§5io, owner 22 XII 2026: "we had a KQL with the vendor's IP list in a variable, compared with
+   the sign-in logs ... and CIDR ranges"):** when any source of the story lists IP addresses or CIDR ranges of the
+   attacker, put them ALL in `iocs` (defanged) and add a query that compares sign-ins with them through
+   `ipv4_is_in_any_range(IPAddress, iocIPs)` (single addresses and CIDR in one `dynamic` list; IPv6 -
+   `ipv6_is_in_any_range`), on the sign-in table the story is about (`AADServicePrincipalSignInLogs` for apps,
+   `SigninLogs` / `AADNonInteractiveUserSignInLogs` for users) and labelling the rest by `NetworkLocationDetails`
+   (named location, trusted) and `AppOwnerTenantId == AADTenantId` (own app or third-party). Model: the first query of
+   the note `storm-3429-ivanti-itsm-app-credentials-2026-12`. Not `ipv4_lookup` - it does not run in Sentinel / Log
+   Analytics. A note written before a later article printed the addresses is updated the day that article arrives:
+   for every note whose story got a new article since the note's `updated`, read that article for new IOCs.
    Only when no tenant telemetry can show it write `kqlNone` with the reason instead. `threat_todo.py check` fails a
    new note without either, and `todo` lists older notes without them as `enrich` with `kql` in `missing`,** `portal` (`label`, `kind`
    `permission`/`role`) only for Graph permissions and Entra roles the portal catalogs, `microsoft` (`what`, `title`,

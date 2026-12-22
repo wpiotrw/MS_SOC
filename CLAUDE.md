@@ -26652,6 +26652,17 @@ popoludniowym?" Porownanie zakladek nawigacji z TABS w `changes_app.html`: brako
 `#indev`, `#kql`, `#portal`. Test 30 XI: 88 KQL, 15 Portal, 3 In development. Poza diff zostaja: Overview i Today (zbiorcze),
 Sources (stan linkow - szum), Products, About.
 
+**§5io (22 XII 2026)** — ARTYKUL POMINIETY PRZEZ FILTR + IOC W KQL. Piotr podeslal THN "Ivanti Takes Cloud ITSM Offline
+After Attackers Use Stolen Credentials to Access Microsoft 365" (21 XII 18:53 UTC): portal mial historie Storm-3429 (z
+kolejnego artykulu THN, 22 XII) z 3 wlasnymi KQL, ale bez 23 adresow IOC. Przyczyna: `relevance()` w threats.py dal 3 pkt
+(Microsoft 365 + slowo ogolne), prog 4. Zmiana: tytul, ktory sam nazywa produkt Entra/M365 (STRONG/M365 w tytule), ma prog
+3 jak kanal tylko z tytulami; wymog kontekstu Microsoft i slowa ataku zostaje. Test na wszystkich kanalach 22 XII: +3
+artykuly (ten, Demon Cookies phishing M365, Datadog o pakietach dostepu Entra), bez falszywych. Notatka storm-3429: 23 IOC
+(zdefangowane), pierwsze zapytanie "Service principal sign-ins by origin" - ipv4_is_in_any_range na liscie IOC i zakresach
+dostawcy, tabela named locations (Name, Trusted, Ranges) przez mv-apply, NetworkLocationDetails, AppOwnerTenantId
+(ipv4_lookup nie dziala w Sentinel/Log Analytics - Learn). Regula w poranny-B-publish.md STEP -1b: adresy IP ze zrodla ->
+iocs + takie zapytanie; notatka aktualizowana, gdy pozniejszy artykul doda IOC.
+
 **§5in (21 XII 2026)** — "CONFIRMED BY": KTO POTWIERDZA CVE I INCYDENT. Piotr: "czy w glownej wyszukiwarce bedzie
 oznaczenie w zaokraglonej ramce, ze to od CERT? albo toggle, zeby porownac z CERT to, co znalezlismy w KQL-ach i innych
 zrodlach" -> "tak" + "uzupelnij What's new". (1) `tools/confirm_index.py` (krok `confirm` w code-refresh.yml, bez sieci) z

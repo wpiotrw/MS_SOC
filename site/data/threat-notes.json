@@ -5938,7 +5938,7 @@
    ],
    "status": "active",
    "updated": "2026-12-22",
-   "by": "morning routine",
+   "by": "owner session 22 XII (IOC addresses and sign-in origin query, CLAUDE.md 5io)",
    "summary": "Microsoft disclosed on 21 December 2026 (in an X post reported by The Hacker News) an AI-assisted campaign it tracks as Storm-3429 that has targeted Ivanti's service principals and application integrations created in customers' Entra ID tenants since 19 December 2026. Microsoft says the activity used application credentials without authorisation to access Microsoft Graph, run reconnaissance, search mailboxes and establish persistent access. Ivanti took its cloud-hosted IT Service Management (ITSM) service offline after suspicious logins from Hong Kong, China and Singapore, says only a handful of customers may have had data affected, and says credentials harvested in the attack have been used in a limited number of customer environments. Ivanti corroborates that the attack was automated with AI-driven tooling, including ARTEX, and says there is no evidence of a zero-day vulnerability. Ivanti asks customers to rotate the secrets stored in the service, starting with e-mail and collaboration and identity and access management.",
    "timeline": [
     {
@@ -5965,7 +5965,30 @@
     "Used credentials harvested from the ITSM service in a limited number of customer environments."
    ],
    "iocs": [
-    "Microsoft refers to IP addresses attributed to the activity; they are not printed in the article this note was written from."
+    "23 IP addresses Microsoft attributes to Storm-3429 (The Hacker News, 22 Dec 2026); first sign-ins came from Hong Kong, China and Singapore:",
+    "43[.]129[.]162[.]44",
+    "43[.]132[.]115[.]221",
+    "43[.]132[.]131[.]52",
+    "43[.]132[.]192[.]10",
+    "43[.]132[.]193[.]105",
+    "43[.]132[.]198[.]185",
+    "43[.]135[.]15[.]21",
+    "43[.]135[.]19[.]148",
+    "43[.]135[.]41[.]35",
+    "43[.]135[.]87[.]132",
+    "43[.]154[.]207[.]124",
+    "43[.]159[.]193[.]195",
+    "43[.]162[.]132[.]81",
+    "43[.]162[.]133[.]89",
+    "43[.]162[.]217[.]241",
+    "101[.]32[.]72[.]225",
+    "101[.]32[.]76[.]2",
+    "101[.]32[.]202[.]214",
+    "101[.]32[.]207[.]229",
+    "119[.]28[.]10[.]96",
+    "124[.]156[.]107[.]54",
+    "129[.]226[.]67[.]248",
+    "150[.]109[.]104[.]46"
    ],
    "apps": [
     {
@@ -6017,6 +6040,10 @@
    ],
    "kql": [
     {
+     "title": "Service principal sign-ins by origin: IOC, vendor ranges, named locations (Sentinel)",
+     "query": "// Storm-3429 / Ivanti ITSM application credential abuse (Dec 2026)\n// Microsoft Sentinel - Entra diagnostic category ServicePrincipalSignInLogs -> AADServicePrincipalSignInLogs\n// Where do service principals sign in from: the 23 IOC addresses, your vendors' ranges, your named locations.\n// ipv4_is_in_any_range() takes single addresses (= /32) and CIDR ranges in the same list.\nlet lookback = 30d;\n// 1. IOC - Storm-3429 (The Hacker News, 22 Dec 2026); add CIDR ranges here too when a source gives them\nlet iocIPs = dynamic([\"43.129.162.44\",\"43.132.115.221\",\"43.132.131.52\",\"43.132.192.10\",\"43.132.193.105\",\n  \"43.132.198.185\",\"43.135.15.21\",\"43.135.19.148\",\"43.135.41.35\",\"43.135.87.132\",\"43.154.207.124\",\n  \"43.159.193.195\",\"43.162.132.81\",\"43.162.133.89\",\"43.162.217.241\",\"101.32.72.225\",\"101.32.76.2\",\n  \"101.32.202.214\",\"101.32.207.229\",\"119.28.10.96\",\"124.156.107.54\",\"129.226.67.248\",\"150.109.104.46\"]);\n// 2. Ranges a third-party vendor publishes for its integration (CIDR) - replace the example\nlet vendorRanges = dynamic([\"198.51.100.0/24\"]);\n// 3. Your named locations with their ranges (Entra > Conditional Access > Named locations, or\n//    Get-MgIdentityConditionalAccessNamedLocation) - replace the example. Entra itself also records the matched\n//    named location in NetworkLocationDetails; this table adds your own names and covers logs without that field.\nlet namedLocations = datatable(Name:string, Trusted:bool, Ranges:dynamic) [\n  \"HQ Warsaw\", true, dynamic([\"10.10.10.0/24\", \"203.0.113.0/27\"]),\n  \"Branch VPN\", false, dynamic([\"192.0.2.0/25\"])\n];\nlet nl = toscalar(namedLocations | summarize make_list(bag_pack(\"n\", Name, \"t\", Trusted, \"r\", Ranges)));\nAADServicePrincipalSignInLogs\n| where TimeGenerated > ago(lookback)\n| extend Own = AppOwnerTenantId == AADTenantId\n| mv-apply N = todynamic(NetworkLocationDetails) on (\n    summarize EntraNamedLocation = make_set(N.networkNames), EntraNetType = make_set(tostring(N.networkType)))\n| mv-apply L = nl on (\n    where ipv4_is_in_any_range(IPAddress, L.r)\n    | summarize OurNamedLocation = make_set(tostring(L.n)), OurTrusted = max(tobool(L.t)))\n| extend Origin = case(\n    ipv4_is_in_any_range(IPAddress, iocIPs), \"1 IOC\",\n    OurTrusted == true or EntraNetType has \"trustedNamedLocation\", \"Named location - trusted\",\n    array_length(OurNamedLocation) > 0 or EntraNetType has \"namedNetwork\", \"Named location - not trusted\",\n    not(Own) and ipv4_is_in_any_range(IPAddress, vendorRanges), \"Vendor range\",\n    \"0 Unexpected\")\n| summarize SignIns = count(), First = min(TimeGenerated), Last = max(TimeGenerated),\n    IPs = make_set(IPAddress, 20), ASN = make_set(AutonomousSystemNumber, 10),\n    NamedLocations = make_set(OurNamedLocation, 10), Resources = make_set(ResourceDisplayName, 10),\n    Credential = make_set(ClientCredentialType, 5)\n    by ServicePrincipalName, AppId, Own, Origin\n| order by Origin asc, SignIns desc"
+    },
+    {
      "title": "Ivanti service principal sign-ins from new IP addresses (Sentinel)",
      "query": "// Storm-3429 / Ivanti ITSM application credential abuse (Dec 2026)\n// Microsoft Sentinel - Entra diagnostic category ServicePrincipalSignInLogs -> AADServicePrincipalSignInLogs (Workload ID logs need Entra ID P1/P2)\nlet ivantiApps = dynamic([\"<Ivanti app (client) ID 1>\", \"<Ivanti app (client) ID 2>\"]);\nlet baseline = AADServicePrincipalSignInLogs\n    | where TimeGenerated between (ago(60d) .. datetime(2026-12-19))\n    | where AppId in (ivantiApps) or ServicePrincipalName has \"Ivanti\"\n    | summarize by IPAddress;\nAADServicePrincipalSignInLogs\n| where TimeGenerated >= datetime(2026-12-19)\n| where AppId in (ivantiApps) or ServicePrincipalName has \"Ivanti\"\n| where IPAddress !in (baseline)\n| summarize SignIns = count(), Resources = make_set(ResourceDisplayName, 10), First = min(TimeGenerated), Last = max(TimeGenerated)\n    by ServicePrincipalName, AppId, IPAddress, ClientCredentialType, ServicePrincipalCredentialKeyId, ResultType\n| order by First asc"
     },
@@ -6040,6 +6067,11 @@
    ],
    "links": [
     {
+     "text": "Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365 (The Hacker News)",
+     "url": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html",
+     "date": "2026-12-22"
+    },
+    {
      "text": "Microsoft Links Ivanti Credential Abuse to Suspected AI-Assisted Storm-3429 Campaign (The Hacker News)",
      "url": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html",
      "date": "2026-12-22"
@@ -6047,6 +6079,16 @@
     {
      "text": "AADServicePrincipalSignInLogs table reference",
      "url": "https://learn.microsoft.com/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs",
+     "date": "2026-12-22"
+    },
+    {
+     "text": "ipv4_is_in_any_range() - Kusto reference",
+     "url": "https://learn.microsoft.com/kusto/query/ipv4-is-in-any-range-function?view=azure-monitor",
+     "date": "2026-12-22"
+    },
+    {
+     "text": "Conditional Access for workload identities - block service principals outside known ranges",
+     "url": "https://learn.microsoft.com/entra/identity/conditional-access/workload-identity",
      "date": "2026-12-22"
     }
    ]

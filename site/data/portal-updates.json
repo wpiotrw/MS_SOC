@@ -2,6 +2,14 @@
  "about": "What changed in the Guardzilla portal itself - written for its readers, newest first. CLAUDE.md 5hz: every change of the portal that a reader can see adds one entry here (id = the section, date = the day it went live).",
  "updates": [
   {
+   "id": "5io",
+   "date": "2026-12-22",
+   "type": "improved",
+   "title": "Storm-3429 (Ivanti): IOC addresses and a sign-in origin query",
+   "text": "The Storm-3429 incident now lists the 23 IP addresses Microsoft attributes to the campaign and a new KQL query that sorts every service principal sign-in by origin: an IOC address, a vendor's published range, one of your named locations (trusted or not) or unexpected. Threat Research also keeps articles whose title names an Entra or Microsoft 365 product with a little less supporting text - it missed the first report of the Ivanti incident.",
+   "open": "threats"
+  },
+  {
    "id": "5in",
    "date": "2026-12-21",
    "type": "new",

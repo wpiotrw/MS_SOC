@@ -292,8 +292,12 @@ def relevance(title, summary, src):
     score = 3 * len(set(strong)) + 2 * len(set(m365)) + 2 * len(set(azure)) + (1 if gen else 0)
     ms_t, ms_any = set(has(tt, MSCTX)), set(has(t, MSCTX))
     ms_ok = bool(ms_t) or len(ms_any) >= 2
+    # CLAUDE.md 5io (22 XII 2026): a title that itself names an Entra / Microsoft 365 product counts as a title-only
+    # feed - one point less. "Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft
+    # 365" scored 3 (Microsoft 365 + one general word) and was dropped while the follow-up story was kept.
+    in_title = bool(has(tt, STRONG) or has(tt, M365))
     keep = bool(src.get("AllRelevant") and ms_any) or \
-           (ms_ok and att and score >= (3 if src.get("TitleOnly") else 4) and not MARKETING.search(title))
+           (ms_ok and att and score >= (3 if (src.get("TitleOnly") or in_title) else 4) and not MARKETING.search(title))
     # CLAUDE.md 5hk: a feed that carries the title only (Cybernews through Google News) can reach 3 at most - one point
     # less, the Microsoft context and an attack word are still required
     if src.get("Name") == "Microsoft Threat Intelligence":
