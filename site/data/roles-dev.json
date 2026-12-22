@@ -1,9 +1,9 @@
 {
- "read": "2026-12-18T17:45Z",
+ "read": "2026-12-22T16:44Z",
  "source": "our second tenant (tools/graph_sp.py)",
  "sourceLabel": "our developer tenant",
  "sourceNote": "built-in role definitions of our second (developer) tenant, read every 3 hours with the same app permissions",
- "thereRead": "2026-12-18T09:33Z",
+ "thereRead": "2026-12-22T16:44Z",
  "ourRead": "2026-12-18T17:44Z",
  "keepDays": 90,
  "counts": {
@@ -14,6 +14,22 @@
  },
  "roles": {},
  "events": [
+  {
+   "day": "2026-12-22",
+   "name": "Graph permissions",
+   "change": "perms-there-only",
+   "actions": [
+    "AiTeammate.ManageSelected",
+    "CredentialProvenance.ReadWrite.All",
+    "File.ReadSelected.User",
+    "File.ReadWriteSelected.User",
+    "IdentityVerification.Read",
+    "IdentityVerification.Read.All",
+    "IdentityVerification.ReadWrite.All",
+    "Policy.Read.PasswordManagement",
+    "Policy.ReadWrite.PasswordManagement"
+   ]
+  },
   {
    "day": "2026-12-18",
    "name": "Cloud Device Administrator",
@@ -85,10 +101,40 @@
    ]
   }
  ],
- "permsThereOnly": [],
- "permsFirst": {},
+ "permsThereOnly": [
+  "AiTeammate.ManageSelected",
+  "CredentialProvenance.ReadWrite.All",
+  "File.ReadSelected.User",
+  "File.ReadWriteSelected.User",
+  "IdentityVerification.Read",
+  "IdentityVerification.Read.All",
+  "IdentityVerification.ReadWrite.All",
+  "Policy.Read.PasswordManagement",
+  "Policy.ReadWrite.PasswordManagement"
+ ],
+ "permsFirst": {
+  "AiTeammate.ManageSelected": "2026-12-22",
+  "CredentialProvenance.ReadWrite.All": "2026-12-22",
+  "File.ReadSelected.User": "2026-12-22",
+  "File.ReadWriteSelected.User": "2026-12-22",
+  "IdentityVerification.Read": "2026-12-22",
+  "IdentityVerification.Read.All": "2026-12-22",
+  "IdentityVerification.ReadWrite.All": "2026-12-22",
+  "Policy.Read.PasswordManagement": "2026-12-22",
+  "Policy.ReadWrite.PasswordManagement": "2026-12-22"
+ },
  "actionsThereOnly": [],
  "actionsFirst": {},
- "permsText": {},
+ "permsText": {
+  "AiTeammate.ManageSelected": "Allows the app to create AI teammates and read lifecycle operation status for selected AI teammates the signed-in user can access, on behalf of the signed-in user.",
+  "CredentialProvenance.ReadWrite.All": "Allows the app to read and write identity-verification provenance (Chain of Trust) on user credentials without a signed-in user.",
+  "File.ReadSelected.User": "",
+  "File.ReadWriteSelected.User": "",
+  "IdentityVerification.Read": "Allows the app to read the signed-in user's identity verification status on their behalf.",
+  "IdentityVerification.Read.All": "Allows the app to read identity verification status and verification events for all users in your organization without a signed-in user.",
+  "IdentityVerification.ReadWrite.All": "Allows the app to read and update identity verification status and verification events for all users in your organization without a signed-in user.",
+  "Policy.Read.PasswordManagement": "Allows the application to read the organization's password management policy without a signed-in user.",
+  "Policy.ReadWrite.PasswordManagement": "Allows the application to read and update the organization's password management policy without a signed-in user."
+ },
  "actionsText": {}
 }
