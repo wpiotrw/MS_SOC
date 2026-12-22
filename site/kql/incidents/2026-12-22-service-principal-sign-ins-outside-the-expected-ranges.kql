@@ -1,0 +1,37 @@
+// title: Service principal sign-ins outside the expected ranges - allowlist, no IOC needed (Sentinel)
+// date: 2026-12-22
+// product: Entra
+// tables: AADServicePrincipalSignInLogs
+// purpose: Threat Research: Storm-3429: AI-assisted abuse of Ivanti application credentials in Entra ID tenants after the Ivanti cloud ITSM incident
+// source: https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Storm-3429 / Ivanti ITSM application credential abuse (Dec 2026) - and any app whose expected source addresses you know
+// Microsoft Sentinel - Entra diagnostic category ServicePrincipalSignInLogs -> AADServicePrincipalSignInLogs
+// ALLOWLIST: no IOC needed. For each application you list where it is supposed to sign in from - a third-party app:
+// the ranges its vendor publishes; your own app: the addresses of your organisation (developers, servers). The query
+// shows only sign-ins from OUTSIDE those ranges. Single addresses (= /32) and CIDR ranges can be mixed in one list.
+let lookback = 14d;
+let expected = datatable(AppId:string, Who:string, Ranges:dynamic) [
+  "00000000-0000-0000-0000-000000000001", "Vendor integration (e.g. Ivanti ITSM)", dynamic(["198.51.100.0/24", "198.51.101.10"]),
+  "00000000-0000-0000-0000-000000000002", "Our HR sync app (developers)", dynamic(["10.10.10.0/24", "203.0.113.0/27"])
+];
+// Your organisation's public ranges (e.g. from your named locations) - used for YOUR OWN apps that have no row above
+let orgRanges = dynamic(["203.0.113.0/27", "192.0.2.0/25"]);
+AADServicePrincipalSignInLogs
+| where TimeGenerated > ago(lookback)
+| where ResultType == "0"                      // successful sign-ins; remove the line to see failed attempts too
+| extend Own = AppOwnerTenantId == AADTenantId
+| join kind=leftouter (expected | project AppId, Who, Ranges) on AppId
+| extend Allowed = case(isnotempty(Who), Ranges, Own, orgRanges, dynamic(null))
+| where isnotnull(Allowed)                     // only apps whose expected ranges you know
+| extend Inside = coalesce(ipv4_is_in_any_range(IPAddress, Allowed), false)   // an IPv6 address counts as outside
+| where not(Inside)
+| summarize SignIns = count(), First = min(TimeGenerated), Last = max(TimeGenerated),
+    IPs = make_set(IPAddress, 20), ASN = make_set(AutonomousSystemNumber, 10),
+    Resources = make_set(ResourceDisplayName, 10), Credential = make_set(ClientCredentialType, 5)
+    by ServicePrincipalName, AppId, Expected = iff(isnotempty(Who), Who, "own app - organisation ranges"), Own
+| order by SignIns desc
+// Third-party apps with no row yet: AADServicePrincipalSignInLogs | where AppOwnerTenantId != AADTenantId
+//   | summarize SignIns = count(), IPs = make_set(IPAddress, 20) by ServicePrincipalName, AppId  - then add their vendor ranges above
