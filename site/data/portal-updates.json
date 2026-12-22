@@ -4,9 +4,9 @@
   {
    "id": "5io",
    "date": "2026-12-22",
-   "type": "improved",
+   "type": "updated",
    "title": "Storm-3429 (Ivanti): IOC addresses and a sign-in origin query",
-   "text": "The Storm-3429 incident now lists the 23 IP addresses Microsoft attributes to the campaign and a new KQL query that sorts every service principal sign-in by origin: an IOC address, a vendor's published range, one of your named locations (trusted or not) or unexpected. Threat Research also keeps articles whose title names an Entra or Microsoft 365 product with a little less supporting text - it missed the first report of the Ivanti incident.",
+   "text": "The Storm-3429 incident now lists the 23 IP addresses Microsoft attributes to the campaign and two new KQL queries for service principal sign-ins: one sorts every sign-in by origin (an IOC address, a vendor's published range, one of your named locations, or unexpected); the other needs no IOC at all - you list where each app should sign in from (the vendor's ranges, or your organisation's addresses for your own apps) and it shows only sign-ins from outside. Threat Research also keeps articles whose title names an Entra or Microsoft 365 product with a little less supporting text - it missed the first report of the Ivanti incident.",
    "open": "threats"
   },
   {

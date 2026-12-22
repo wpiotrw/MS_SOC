@@ -115,7 +115,9 @@ say so in the reply and stop the step; the page stays published.
    `ipv6_is_in_any_range`), on the sign-in table the story is about (`AADServicePrincipalSignInLogs` for apps,
    `SigninLogs` / `AADNonInteractiveUserSignInLogs` for users) and labelling the rest by `NetworkLocationDetails`
    (named location, trusted) and `AppOwnerTenantId == AADTenantId` (own app or third-party). Model: the first query of
-   the note `storm-3429-ivanti-itsm-app-credentials-2026-12`. Not `ipv4_lookup` - it does not run in Sentinel / Log
+   the note `storm-3429-ivanti-itsm-app-credentials-2026-12`. When the story is about applications, add also the
+   ALLOWLIST query (its second query): expected ranges per AppId (vendor ranges / own organisation) -> only sign-ins from
+   outside; it works with no IOC at all. Not `ipv4_lookup` - it does not run in Sentinel / Log
    Analytics. A note written before a later article printed the addresses is updated the day that article arrives:
    for every note whose story got a new article since the note's `updated`, read that article for new IOCs.
    Only when no tenant telemetry can show it write `kqlNone` with the reason instead. `threat_todo.py check` fails a
