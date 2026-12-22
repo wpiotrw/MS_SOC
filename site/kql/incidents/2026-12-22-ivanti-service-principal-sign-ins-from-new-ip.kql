@@ -1,0 +1,23 @@
+// title: Ivanti service principal sign-ins from new IP addresses (Sentinel)
+// date: 2026-12-22
+// product: Entra
+// tables: AADServicePrincipalSignInLogs
+// purpose: Threat Research: Storm-3429: AI-assisted abuse of Ivanti application credentials in Entra ID tenants after the Ivanti cloud ITSM incident
+// source: https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Storm-3429 / Ivanti ITSM application credential abuse (Dec 2026)
+// Microsoft Sentinel - Entra diagnostic category ServicePrincipalSignInLogs -> AADServicePrincipalSignInLogs (Workload ID logs need Entra ID P1/P2)
+let ivantiApps = dynamic(["<Ivanti app (client) ID 1>", "<Ivanti app (client) ID 2>"]);
+let baseline = AADServicePrincipalSignInLogs
+    | where TimeGenerated between (ago(60d) .. datetime(2026-12-19))
+    | where AppId in (ivantiApps) or ServicePrincipalName has "Ivanti"
+    | summarize by IPAddress;
+AADServicePrincipalSignInLogs
+| where TimeGenerated >= datetime(2026-12-19)
+| where AppId in (ivantiApps) or ServicePrincipalName has "Ivanti"
+| where IPAddress !in (baseline)
+| summarize SignIns = count(), Resources = make_set(ResourceDisplayName, 10), First = min(TimeGenerated), Last = max(TimeGenerated)
+    by ServicePrincipalName, AppId, IPAddress, ClientCredentialType, ServicePrincipalCredentialKeyId, ResultType
+| order by First asc

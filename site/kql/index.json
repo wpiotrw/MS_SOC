@@ -1,5 +1,47 @@
 [
  {
+  "file": "incidents/2026-12-22-mailbox-and-directory-reads-by-ivanti-applications-in.kql",
+  "title": "Mailbox and directory reads by Ivanti applications in Graph (Sentinel)",
+  "date": "2026-12-22",
+  "product": "Entra",
+  "tables": [
+   "MicrosoftGraphActivityLogs"
+  ],
+  "purpose": "Threat Research: Storm-3429: AI-assisted abuse of Ivanti application credentials in Entra ID tenants after the Ivanti cloud ITSM incident",
+  "source": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "storm-3429-ivanti-itsm-app-credentials-2026-12"
+ },
+ {
+  "file": "incidents/2026-12-22-ivanti-service-principal-sign-ins-from-new-ip.kql",
+  "title": "Ivanti service principal sign-ins from new IP addresses (Sentinel)",
+  "date": "2026-12-22",
+  "product": "Entra",
+  "tables": [
+   "AADServicePrincipalSignInLogs"
+  ],
+  "purpose": "Threat Research: Storm-3429: AI-assisted abuse of Ivanti application credentials in Entra ID tenants after the Ivanti cloud ITSM incident",
+  "source": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "storm-3429-ivanti-itsm-app-credentials-2026-12"
+ },
+ {
+  "file": "incidents/2026-12-22-credentials-added-to-applications-and-service-principals-sin.kql",
+  "title": "Credentials added to applications and service principals since 19 Dec (Sentinel)",
+  "date": "2026-12-22",
+  "product": "Entra",
+  "tables": [
+   "AuditLogs"
+  ],
+  "purpose": "Threat Research: Storm-3429: AI-assisted abuse of Ivanti application credentials in Entra ID tenants after the Ivanti cloud ITSM incident",
+  "source": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "storm-3429-ivanti-itsm-app-credentials-2026-12"
+ },
+ {
   "file": "2026-12-22-third-party-service-principals-that-signed-in-successfully.kql",
   "title": "Third-party service principals that signed in successfully in the last 4 days from an IP address they had not used in the 26 days before",
   "date": "2026-12-22",

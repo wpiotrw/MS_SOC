@@ -1,0 +1,18 @@
+// title: Mailbox and directory reads by Ivanti applications in Graph (Sentinel)
+// date: 2026-12-22
+// product: Entra
+// tables: MicrosoftGraphActivityLogs
+// purpose: Threat Research: Storm-3429: AI-assisted abuse of Ivanti application credentials in Entra ID tenants after the Ivanti cloud ITSM incident
+// source: https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Storm-3429 / Ivanti ITSM application credential abuse (Dec 2026)
+// Microsoft Sentinel - Entra diagnostic category MicrosoftGraphActivityLogs -> MicrosoftGraphActivityLogs
+let ivantiApps = dynamic(["<Ivanti app (client) ID 1>", "<Ivanti app (client) ID 2>"]);
+MicrosoftGraphActivityLogs
+| where TimeGenerated >= datetime(2026-12-19)
+| where AppId in (ivantiApps)
+| extend Kind = case(RequestUri has_any ("/messages", "/mailFolders", "/search/query"), "mail", RequestUri has_any ("/users", "/groups", "/directoryRoles", "/servicePrincipals", "/applications"), "directory", "other")
+| summarize Calls = count(), Uris = make_set(RequestUri, 20), First = min(TimeGenerated), Last = max(TimeGenerated) by AppId, IPAddress, Kind, RequestMethod
+| order by Calls desc
