@@ -5184,14 +5184,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-19",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-20",
 "text":"August 1, 2026."
 },
@@ -5289,6 +5281,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-21",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-22",
 "text":"August 1, 2026."
 },
 {
@@ -6075,7 +6075,7 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-21",
+"seen":"2026-12-22",
 "text":"early February 2026."
 },
 {
@@ -6083,7 +6083,7 @@
 "key":"#0",
 "was":"Jul 2027",
 "now":"Feb 2027",
-"seen":"2026-12-21",
+"seen":"2026-12-22",
 "text":"February 2027."
 },
 {
@@ -7720,6 +7720,14 @@
 "date":"2026-12-21",
 "group":"community",
 "found":"2026-12-21"
+},
+"https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html":{
+"title":"Anthropic and OpenAI Launch New AI Models With Stronger Offensive Cyber Capabilities",
+"link":"https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html",
+"source":"Hacker News",
+"date":"2026-12-22",
+"group":"community",
+"found":"2026-12-22"
 }
 },
 "final":"2027-04-20",
@@ -11301,7 +11309,7 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-21",
+"seen":"2026-12-22",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -11309,7 +11317,7 @@
 "key":"rollout begins in early and is expected to complete by late#1",
 "was":"late Jun 2026",
 "now":"late Mar 2026",
-"seen":"2026-12-21",
+"seen":"2026-12-22",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -24556,6 +24564,156 @@
 "title":"FIDO2 attestation gains MDS 302 entries as Global Secure Access reaches 1.5.5193.0 — 22 December 2026",
 "source":"Daily Entra News",
 "link":"https://daily.entra.news/day/2026-12-22/"
+},
+{
+"day":"2026-12-22",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-96321 Remote Desktop Display Driver Information Disclosure Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-96321"
+},
+{
+"day":"2026-12-22",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-105537 Mailslot File System Information Disclosure Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105537"
+},
+{
+"day":"2026-12-22",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-141687: Use after free in SVG in Google Chrome",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141687"
+},
+{
+"day":"2026-12-22",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-141701: Use after free in Chromoting in Google Chrome",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141701"
+},
+{
+"day":"2026-12-22",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-141714: Use after free in FedCM in Google Chrome",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141714"
+},
+{
+"day":"2026-12-22",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-141726: Out of bounds read in FileSystem in Google Chrome",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141726"
+},
+{
+"day":"2026-12-22",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-141760: Out of bounds write in Loader in Google Chrome",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141760"
+},
+{
+"day":"2026-12-22",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-141774: Use after free in Safebrowsing in Google Chrome",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141774"
+},
+{
+"day":"2026-12-22",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-141782: Use after free in Bluetooth in Google Chrome",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141782"
+},
+{
+"day":"2026-12-22",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-141766: Use after free in Network in Google Chrome",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141766"
+},
+{
+"day":"2026-12-22",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-141859: Use after free in FedCM in Google Chrome",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141859"
+},
+{
+"day":"2026-12-22",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-141849: Uninitialized resource in GPU in Google Chrome on on Windows",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141849"
+},
+{
+"day":"2026-12-22",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"Chromium CVE-2026-141843: Use after free in PDF in Google Chrome",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141843"
+},
+{
+"day":"2026-12-22",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"community",
+"title":"Browser-Side Trust and MCP Authorization in CVE-2026-151212",
+"source":"NeonTiger12",
+"link":"https://dev.to/ioneyrezende/browser-side-trust-and-mcp-authorization-in-cve-2026-151212-43cl"
+},
+{
+"day":"2026-12-22",
+"cid":"c-item-azure-functions-openai-extension-retirement-2027-04-20",
+"type":"material",
+"name":"OpenAI models will soon be available as a subprocessor in Microsoft 365 Copilot",
+"group":"community",
+"title":"Anthropic and OpenAI Launch New AI Models With Stronger Offensive Cyber Capabilities",
+"source":"Hacker News",
+"link":"https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html"
 }
 ],
 "archive":{
@@ -33536,6 +33694,118 @@
 "link":"https://ourcloudnetwork.com/nemesiis-cve-2026-142748-patch-and-rethink-legacy-iis/?utm_medium=rss",
 "source":"Ourcloudnetwork",
 "date":"2026-12-10",
+"group":"community",
+"found":"2026-12-22"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-96321":{
+"title":"CVE-2026-96321 Remote Desktop Display Driver Information Disclosure Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-96321",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-22",
+"group":"microsoft",
+"found":"2026-12-22"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105537":{
+"title":"CVE-2026-105537 Mailslot File System Information Disclosure Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105537",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-22",
+"group":"microsoft",
+"found":"2026-12-22"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141687":{
+"title":"Chromium CVE-2026-141687: Use after free in SVG in Google Chrome",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141687",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-22",
+"group":"microsoft",
+"found":"2026-12-22"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141701":{
+"title":"Chromium CVE-2026-141701: Use after free in Chromoting in Google Chrome",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141701",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-22",
+"group":"microsoft",
+"found":"2026-12-22"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141714":{
+"title":"Chromium CVE-2026-141714: Use after free in FedCM in Google Chrome",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141714",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-22",
+"group":"microsoft",
+"found":"2026-12-22"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141726":{
+"title":"Chromium CVE-2026-141726: Out of bounds read in FileSystem in Google Chrome",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141726",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-22",
+"group":"microsoft",
+"found":"2026-12-22"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141760":{
+"title":"Chromium CVE-2026-141760: Out of bounds write in Loader in Google Chrome",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141760",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-22",
+"group":"microsoft",
+"found":"2026-12-22"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141774":{
+"title":"Chromium CVE-2026-141774: Use after free in Safebrowsing in Google Chrome",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141774",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-22",
+"group":"microsoft",
+"found":"2026-12-22"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141782":{
+"title":"Chromium CVE-2026-141782: Use after free in Bluetooth in Google Chrome",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141782",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-22",
+"group":"microsoft",
+"found":"2026-12-22"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141766":{
+"title":"Chromium CVE-2026-141766: Use after free in Network in Google Chrome",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141766",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-22",
+"group":"microsoft",
+"found":"2026-12-22"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141859":{
+"title":"Chromium CVE-2026-141859: Use after free in FedCM in Google Chrome",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141859",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-22",
+"group":"microsoft",
+"found":"2026-12-22"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141849":{
+"title":"Chromium CVE-2026-141849: Uninitialized resource in GPU in Google Chrome on on Windows",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141849",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-22",
+"group":"microsoft",
+"found":"2026-12-22"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141843":{
+"title":"Chromium CVE-2026-141843: Use after free in PDF in Google Chrome",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141843",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-22",
+"group":"microsoft",
+"found":"2026-12-22"
+},
+"https://dev.to/ioneyrezende/browser-side-trust-and-mcp-authorization-in-cve-2026-151212-43cl":{
+"title":"Browser-Side Trust and MCP Authorization in CVE-2026-151212",
+"link":"https://dev.to/ioneyrezende/browser-side-trust-and-mcp-authorization-in-cve-2026-151212-43cl",
+"source":"NeonTiger12",
+"date":"2026-12-22",
 "group":"community",
 "found":"2026-12-22"
 }

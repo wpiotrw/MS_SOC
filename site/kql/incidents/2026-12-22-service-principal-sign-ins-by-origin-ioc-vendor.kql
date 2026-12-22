@@ -1,0 +1,49 @@
+// title: Service principal sign-ins by origin: IOC, vendor ranges, named locations (Sentinel)
+// date: 2026-12-22
+// product: Entra
+// tables: AADServicePrincipalSignInLogs
+// purpose: Threat Research: Storm-3429: AI-assisted abuse of Ivanti application credentials in Entra ID tenants after the Ivanti cloud ITSM incident
+// source: https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Storm-3429 / Ivanti ITSM application credential abuse (Dec 2026)
+// Microsoft Sentinel - Entra diagnostic category ServicePrincipalSignInLogs -> AADServicePrincipalSignInLogs
+// Where do service principals sign in from: the 23 IOC addresses, your vendors' ranges, your named locations.
+// ipv4_is_in_any_range() takes single addresses (= /32) and CIDR ranges in the same list.
+let lookback = 30d;
+// 1. IOC - Storm-3429 (The Hacker News, 22 Dec 2026); add CIDR ranges here too when a source gives them
+let iocIPs = dynamic(["43.129.162.44","43.132.115.221","43.132.131.52","43.132.192.10","43.132.193.105",
+  "43.132.198.185","43.135.15.21","43.135.19.148","43.135.41.35","43.135.87.132","43.154.207.124",
+  "43.159.193.195","43.162.132.81","43.162.133.89","43.162.217.241","101.32.72.225","101.32.76.2",
+  "101.32.202.214","101.32.207.229","119.28.10.96","124.156.107.54","129.226.67.248","150.109.104.46"]);
+// 2. Ranges a third-party vendor publishes for its integration (CIDR) - replace the example
+let vendorRanges = dynamic(["198.51.100.0/24"]);
+// 3. Your named locations with their ranges (Entra > Conditional Access > Named locations, or
+//    Get-MgIdentityConditionalAccessNamedLocation) - replace the example. Entra itself also records the matched
+//    named location in NetworkLocationDetails; this table adds your own names and covers logs without that field.
+let namedLocations = datatable(Name:string, Trusted:bool, Ranges:dynamic) [
+  "HQ Warsaw", true, dynamic(["10.10.10.0/24", "203.0.113.0/27"]),
+  "Branch VPN", false, dynamic(["192.0.2.0/25"])
+];
+let nl = toscalar(namedLocations | summarize make_list(bag_pack("n", Name, "t", Trusted, "r", Ranges)));
+AADServicePrincipalSignInLogs
+| where TimeGenerated > ago(lookback)
+| extend Own = AppOwnerTenantId == AADTenantId
+| mv-apply N = todynamic(NetworkLocationDetails) on (
+    summarize EntraNamedLocation = make_set(N.networkNames), EntraNetType = make_set(tostring(N.networkType)))
+| mv-apply L = nl on (
+    where ipv4_is_in_any_range(IPAddress, L.r)
+    | summarize OurNamedLocation = make_set(tostring(L.n)), OurTrusted = max(tobool(L.t)))
+| extend Origin = case(
+    ipv4_is_in_any_range(IPAddress, iocIPs), "1 IOC",
+    OurTrusted == true or EntraNetType has "trustedNamedLocation", "Named location - trusted",
+    array_length(OurNamedLocation) > 0 or EntraNetType has "namedNetwork", "Named location - not trusted",
+    not(Own) and ipv4_is_in_any_range(IPAddress, vendorRanges), "Vendor range",
+    "0 Unexpected")
+| summarize SignIns = count(), First = min(TimeGenerated), Last = max(TimeGenerated),
+    IPs = make_set(IPAddress, 20), ASN = make_set(AutonomousSystemNumber, 10),
+    NamedLocations = make_set(OurNamedLocation, 10), Resources = make_set(ResourceDisplayName, 10),
+    Credential = make_set(ClientCredentialType, 5)
+    by ServicePrincipalName, AppId, Own, Origin
+| order by Origin asc, SignIns desc

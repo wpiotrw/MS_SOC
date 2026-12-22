@@ -1,5 +1,33 @@
 [
  {
+  "file": "incidents/2026-12-22-service-principal-sign-ins-outside-the-expected-ranges.kql",
+  "title": "Service principal sign-ins outside the expected ranges - allowlist, no IOC needed (Sentinel)",
+  "date": "2026-12-22",
+  "product": "Entra",
+  "tables": [
+   "AADServicePrincipalSignInLogs"
+  ],
+  "purpose": "Threat Research: Storm-3429: AI-assisted abuse of Ivanti application credentials in Entra ID tenants after the Ivanti cloud ITSM incident",
+  "source": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "storm-3429-ivanti-itsm-app-credentials-2026-12"
+ },
+ {
+  "file": "incidents/2026-12-22-service-principal-sign-ins-by-origin-ioc-vendor.kql",
+  "title": "Service principal sign-ins by origin: IOC, vendor ranges, named locations (Sentinel)",
+  "date": "2026-12-22",
+  "product": "Entra",
+  "tables": [
+   "AADServicePrincipalSignInLogs"
+  ],
+  "purpose": "Threat Research: Storm-3429: AI-assisted abuse of Ivanti application credentials in Entra ID tenants after the Ivanti cloud ITSM incident",
+  "source": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "storm-3429-ivanti-itsm-app-credentials-2026-12"
+ },
+ {
   "file": "incidents/2026-12-22-mailbox-and-directory-reads-by-ivanti-applications-in.kql",
   "title": "Mailbox and directory reads by Ivanti applications in Graph (Sentinel)",
   "date": "2026-12-22",
