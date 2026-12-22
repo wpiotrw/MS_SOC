@@ -425,9 +425,9 @@
     "M365 workloads"
    ],
    "status": "active",
-   "updated": "2026-12-13",
+   "updated": "2026-12-22",
    "by": "morning routine",
-   "summary": "On 21 October Microsoft Threat Intelligence published its analysis of a large, AI-automated campaign by Storm-0940, which it describes as a China-state aligned actor active since 2021, using the open-source ARTEX penetration-testing framework. Microsoft says it assesses that Storm-0940 was responsible for the ConnectWise supply-chain compromise of the multi-tenant Cloud Backup application, and that the actor reached privileged cloud access in some cases less than three hours after first targeting. After taking control of ConnectWise application identities, the actor signed in to more than 2,250 downstream tenants through applications those customers had already trusted, and in some tenants moved on to Graph reconnaissance, credential additions to applications and privileged role changes, including one application that gave itself Global Administrator. Microsoft states this was not caused by a vulnerability in or compromise of Microsoft systems, and that a sign-in does not by itself prove data was accessed. The page does not say how the ConnectWise identities were first compromised. On 6 November Microsoft reported a second, unrelated actor (Storm-3358) using the same ARTEX framework against the financial sector, so ARTEX tooling alone does not identify Storm-0940. On 25 November Microsoft published a defender guide to ARTEX itself: an AI penetration-testing framework released in July 2026, whose agents use common tools (nmap, sqlmap, hydra, Metasploit, hashcat) and by default do not hide their activity; it names Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon and Salt Typhoon as actors integrating it, and lists the default user agents artex-enrich/* and norma/*. On 5 December the FBI (IC3 PSA I-120526-PSA) warned that ARTEX and similar frameworks are used against government and critical-infrastructure organizations since at least October 2026, including testing of ADFS, Azure AD and Exchange EWS sign-in and the hijacking of service accounts and API tokens; the PSA does not name Storm-0940.",
+   "summary": "On 21 October Microsoft Threat Intelligence published its analysis of a large, AI-automated campaign by Storm-0940, which it describes as a China-state aligned actor active since 2021, using the open-source ARTEX penetration-testing framework. Microsoft says it assesses that Storm-0940 was responsible for the ConnectWise supply-chain compromise of the multi-tenant Cloud Backup application, and that the actor reached privileged cloud access in some cases less than three hours after first targeting. After taking control of ConnectWise application identities, the actor signed in to more than 2,250 downstream tenants through applications those customers had already trusted, and in some tenants moved on to Graph reconnaissance, credential additions to applications and privileged role changes, including one application that gave itself Global Administrator. Microsoft states this was not caused by a vulnerability in or compromise of Microsoft systems, and that a sign-in does not by itself prove data was accessed. The page does not say how the ConnectWise identities were first compromised. On 6 November Microsoft reported a second, unrelated actor (Storm-3358) using the same ARTEX framework against the financial sector, so ARTEX tooling alone does not identify Storm-0940. On 25 November Microsoft published a defender guide to ARTEX itself: an AI penetration-testing framework released in July 2026, whose agents use common tools (nmap, sqlmap, hydra, Metasploit, hashcat) and by default do not hide their activity; it names Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon and Salt Typhoon as actors integrating it, and lists the default user agents artex-enrich/* and norma/*. On 5 December the FBI (IC3 PSA I-120526-PSA) warned that ARTEX and similar frameworks are used against government and critical-infrastructure organizations since at least October 2026, including testing of ADFS, Azure AD and Exchange EWS sign-in and the hijacking of service accounts and API tokens; the PSA does not name Storm-0940. On 21 December Microsoft added that ARTEX is not the only agentic offensive framework in malicious use: it linked infrastructure hosting a CyberStrikeAI console to an intrusion at an internet service provider, where web shells reached three more servers within 13 minutes of the first recorded command. The same day it reported 12,551 potentially ARTEX-related hosts in 71 countries between 1 October and 21 December 2026 and announced new agentic defences in Microsoft Perception, including a remediation playbook that handles compromised service principals first.",
    "timeline": [
     {
      "date": "2026-10-10",
@@ -473,6 +473,16 @@
      "date": "2026-12-11",
      "text": "Microsoft Security (Ron Pessner) reports that attackers use ARTEX and similar frameworks to exploit NemesIIS (CVE-2026-142748) and CVE-2026-105519 in IIS/ASP.NET; in one campaign they went from initial targeting to highly privileged cloud access in under three hours, and stolen machine keys can keep access after patching. The post does not name Storm-0940 or ConnectWise.",
      "src": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/"
+    },
+    {
+     "date": "2026-12-21",
+     "text": "Microsoft Threat Intelligence describes CyberStrikeAI, another agentic offensive framework, and an ISP intrusion linked to a CyberStrikeAI console: database credentials and subscriber records were reached within about seven minutes and PHP web shells placed on three peer servers within 13 minutes of the first recovered command.",
+     "src": "Microsoft Security blog"
+    },
+    {
+     "date": "2026-12-21",
+     "text": "Microsoft reports 12,551 potentially ARTEX-related hosts in 71 countries (1 Oct - 21 Dec 2026) and announces Perception playbooks (web pen test, threat hunting, triage, investigation, 'Remediate incident' for compromised service principals), in preview from 22 Dec.",
+     "src": "Microsoft Security blog"
     }
    ],
    "rootCause": "Microsoft names no software vulnerability. The contributing factors it lists are compromised multi-tenant application identities holding high privileges, the trust and consent customers had already granted to those applications, password spraying against Microsoft 365 accounts, and machine-speed automation. It does not describe how the ConnectWise identities were initially compromised.",
@@ -592,6 +602,12 @@
      "phase": "contain",
      "from": "source",
      "src": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/"
+    },
+    {
+     "text": "Keep an inventory of internet-facing assets, keep credentials out of reach of compromised applications and limit outbound traffic to approved destinations - Microsoft's defensive priorities against agentic offensive frameworks such as ARTEX and CyberStrikeAI.",
+     "from": "source",
+     "src": "Microsoft Security blog",
+     "phase": "harden"
     }
    ],
    "kql": [
@@ -634,6 +650,18 @@
      "title": "Beyond patching: protecting your business against AI-enabled attacks like ARTEX",
      "link": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
      "date": "2026-12-11"
+    },
+    {
+     "what": "described",
+     "title": "Beyond ARTEX: What CyberStrikeAI teaches defenders about agentic offensive frameworks",
+     "link": "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/",
+     "date": "2026-12-21"
+    },
+    {
+     "what": "described",
+     "title": "Meeting the pace of AI-powered attacks: New agentic defenses against ARTEX",
+     "link": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/",
+     "date": "2026-12-21"
     }
    ],
    "links": [
@@ -671,6 +699,16 @@
      "text": "Beyond patching: protecting your business against AI-enabled attacks like ARTEX (Microsoft Security blog)",
      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
      "date": "2026-12-11"
+    },
+    {
+     "text": "Beyond ARTEX: What CyberStrikeAI teaches defenders about agentic offensive frameworks (Microsoft Threat Intelligence)",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/",
+     "date": "2026-12-21"
+    },
+    {
+     "text": "Meeting the pace of AI-powered attacks: New agentic defenses against ARTEX (Microsoft Threat Intelligence)",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/",
+     "date": "2026-12-21"
     }
    ],
    "apps": [
@@ -5883,6 +5921,133 @@
      "text": "ClickFix attacks install OpenCode AI agent to steal victims' data (BleepingComputer)",
      "url": "https://www.bleepingcomputer.com/news/security/clickfix-attacks-install-opencode-ai-agent-to-steal-victims-data/",
      "date": "2026-12-09"
+    }
+   ]
+  },
+  {
+   "id": "storm-3429-ivanti-itsm-app-credentials-2026-12",
+   "title": "Storm-3429: AI-assisted abuse of Ivanti application credentials in Entra ID tenants after the Ivanti cloud ITSM incident",
+   "match": [
+    "Storm-3429",
+    "Ivanti"
+   ],
+   "areas": [
+    "Apps & OAuth",
+    "M365 workloads",
+    "Identity attacks"
+   ],
+   "status": "active",
+   "updated": "2026-12-22",
+   "by": "morning routine",
+   "summary": "Microsoft disclosed on 21 December 2026 (in an X post reported by The Hacker News) an AI-assisted campaign it tracks as Storm-3429 that has targeted Ivanti's service principals and application integrations created in customers' Entra ID tenants since 19 December 2026. Microsoft says the activity used application credentials without authorisation to access Microsoft Graph, run reconnaissance, search mailboxes and establish persistent access. Ivanti took its cloud-hosted IT Service Management (ITSM) service offline after suspicious logins from Hong Kong, China and Singapore, says only a handful of customers may have had data affected, and says credentials harvested in the attack have been used in a limited number of customer environments. Ivanti corroborates that the attack was automated with AI-driven tooling, including ARTEX, and says there is no evidence of a zero-day vulnerability. Ivanti asks customers to rotate the secrets stored in the service, starting with e-mail and collaboration and identity and access management.",
+   "timeline": [
+    {
+     "date": "2026-12-19",
+     "text": "Storm-3429 activity against Ivanti service principals and application integrations in Entra ID tenants begins, per Microsoft.",
+     "src": "The Hacker News"
+    },
+    {
+     "date": "2026-12-21",
+     "text": "Microsoft discloses the Storm-3429 campaign in an X post; Ivanti takes its cloud-hosted ITSM service offline and stops the VPN, BIDS and Anonymous User services as a precaution.",
+     "src": "The Hacker News"
+    },
+    {
+     "date": "2026-12-22",
+     "text": "The Hacker News reports Microsoft's guidance and Ivanti's list of credential types to rotate.",
+     "src": "The Hacker News"
+    }
+   ],
+   "rootCause": "No zero-day vulnerability, according to Ivanti. The attacker used credentials harvested from Ivanti's cloud ITSM service - application client secrets and other stored secrets - and then the trust those Ivanti application identities already had in customer tenants, without interactive user sign-ins. How the ITSM service was first accessed is not described beyond suspicious logins from Hong Kong, China and Singapore.",
+   "attacker": [
+    "Used AI-driven tooling (an agentic offensive framework, including ARTEX per Ivanti) to automate the activity.",
+    "Used Ivanti application credentials to call Microsoft Graph, run reconnaissance and search mailboxes.",
+    "Established persistent access in affected tenants (Microsoft does not say how in the reported text).",
+    "Used credentials harvested from the ITSM service in a limited number of customer environments."
+   ],
+   "iocs": [
+    "Microsoft refers to IP addresses attributed to the activity; they are not printed in the article this note was written from."
+   ],
+   "apps": [
+    {
+     "name": "Ivanti service principals and application integrations (e.g. Ivanti Neurons / Bots / Patch app registrations, Microsoft Graph and Entra ID integrations of Ivanti ITSM)",
+     "kind": "Other app in the tenant",
+     "did": "Their application credentials were used without authorisation to access Microsoft Graph, run reconnaissance, search mailboxes and establish persistence.",
+     "roles": [],
+     "permissions": [],
+     "action": "Review service-principal sign-ins and credential additions; rotate potentially exposed secrets",
+     "src": "The Hacker News (citing Microsoft and Ivanti)",
+     "link": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html"
+    }
+   ],
+   "appsNote": "No application (client) IDs, tenant IDs or Graph permissions are printed in the source; find the Ivanti applications in your tenant by publisher and by the integrations you configured in Ivanti ITSM.",
+   "remediation": [
+    {
+     "text": "Review service principal sign-ins for unusual activity, especially from network ranges not normally used by Ivanti applications or from the IP addresses Microsoft attributes to the activity.",
+     "from": "source",
+     "src": "Microsoft (via The Hacker News)",
+     "phase": "investigate"
+    },
+    {
+     "text": "Investigate unauthorized credential additions to applications.",
+     "from": "source",
+     "src": "Microsoft (via The Hacker News)",
+     "phase": "investigate"
+    },
+    {
+     "text": "Rotate potentially exposed secrets - start with e-mail and collaboration (Exchange OAuth client secrets and mailbox passwords, Microsoft Graph application client secrets, Teams bot secrets) and identity and access management (Entra ID application client secrets, AD FS / SAML certificate private keys, LDAP bind-account passwords), then the remaining categories in Ivanti's order.",
+     "from": "source",
+     "src": "Ivanti (via The Hacker News)",
+     "phase": "eradicate"
+    },
+    {
+     "text": "List every application credential added since 19 December 2026 to an Ivanti-related app registration or service principal, remove the ones nobody in IT added, and then rotate the remaining ones.",
+     "from": "ours",
+     "phase": "eradicate"
+    },
+    {
+     "text": "Check MicrosoftGraphActivityLogs for mailbox reads (/messages, /mailFolders) and directory enumeration by the Ivanti applications since 19 December and compare with what the integration normally does.",
+     "from": "ours",
+     "phase": "investigate"
+    },
+    {
+     "text": "Restrict the Ivanti applications with a Conditional Access policy for workload identities (known IP ranges) and remove Graph application permissions the integration does not need, such as broad Mail.Read.",
+     "from": "ours",
+     "phase": "harden"
+    }
+   ],
+   "kql": [
+    {
+     "title": "Ivanti service principal sign-ins from new IP addresses (Sentinel)",
+     "query": "// Storm-3429 / Ivanti ITSM application credential abuse (Dec 2026)\n// Microsoft Sentinel - Entra diagnostic category ServicePrincipalSignInLogs -> AADServicePrincipalSignInLogs (Workload ID logs need Entra ID P1/P2)\nlet ivantiApps = dynamic([\"<Ivanti app (client) ID 1>\", \"<Ivanti app (client) ID 2>\"]);\nlet baseline = AADServicePrincipalSignInLogs\n    | where TimeGenerated between (ago(60d) .. datetime(2026-12-19))\n    | where AppId in (ivantiApps) or ServicePrincipalName has \"Ivanti\"\n    | summarize by IPAddress;\nAADServicePrincipalSignInLogs\n| where TimeGenerated >= datetime(2026-12-19)\n| where AppId in (ivantiApps) or ServicePrincipalName has \"Ivanti\"\n| where IPAddress !in (baseline)\n| summarize SignIns = count(), Resources = make_set(ResourceDisplayName, 10), First = min(TimeGenerated), Last = max(TimeGenerated)\n    by ServicePrincipalName, AppId, IPAddress, ClientCredentialType, ServicePrincipalCredentialKeyId, ResultType\n| order by First asc"
+    },
+    {
+     "title": "Credentials added to applications and service principals since 19 Dec (Sentinel)",
+     "query": "// Storm-3429 / Ivanti ITSM application credential abuse (Dec 2026)\n// Microsoft Sentinel - Entra diagnostic category AuditLogs -> AuditLogs\nAuditLogs\n| where TimeGenerated >= datetime(2026-12-19)\n| where OperationName has_any (\"Add service principal credentials\", \"Certificates and secrets management\", \"Add owner to application\", \"Add app role assignment to service principal\")\n| extend Target = tostring(TargetResources[0].displayName), TargetId = tostring(TargetResources[0].id)\n| extend Actor = coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName))\n| where Target has \"Ivanti\" or TargetId in (\"<Ivanti service principal object IDs>\")\n| project TimeGenerated, OperationName, Target, TargetId, Actor, Result, CorrelationId\n| order by TimeGenerated asc"
+    },
+    {
+     "title": "Mailbox and directory reads by Ivanti applications in Graph (Sentinel)",
+     "query": "// Storm-3429 / Ivanti ITSM application credential abuse (Dec 2026)\n// Microsoft Sentinel - Entra diagnostic category MicrosoftGraphActivityLogs -> MicrosoftGraphActivityLogs\nlet ivantiApps = dynamic([\"<Ivanti app (client) ID 1>\", \"<Ivanti app (client) ID 2>\"]);\nMicrosoftGraphActivityLogs\n| where TimeGenerated >= datetime(2026-12-19)\n| where AppId in (ivantiApps)\n| extend Kind = case(RequestUri has_any (\"/messages\", \"/mailFolders\", \"/search/query\"), \"mail\", RequestUri has_any (\"/users\", \"/groups\", \"/directoryRoles\", \"/servicePrincipals\", \"/applications\"), \"directory\", \"other\")\n| summarize Calls = count(), Uris = make_set(RequestUri, 20), First = min(TimeGenerated), Last = max(TimeGenerated) by AppId, IPAddress, Kind, RequestMethod\n| order by Calls desc"
+    }
+   ],
+   "kqlSearched": "2026-12-22",
+   "microsoft": [
+    {
+     "what": "Microsoft disclosed the campaign and its guidance in an X post (quoted by The Hacker News); no Microsoft blog post found yet",
+     "title": "Microsoft Threat Intelligence post on Storm-3429 (via The Hacker News)",
+     "link": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html",
+     "date": "2026-12-21"
+    }
+   ],
+   "links": [
+    {
+     "text": "Microsoft Links Ivanti Credential Abuse to Suspected AI-Assisted Storm-3429 Campaign (The Hacker News)",
+     "url": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html",
+     "date": "2026-12-22"
+    },
+    {
+     "text": "AADServicePrincipalSignInLogs table reference",
+     "url": "https://learn.microsoft.com/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs",
+     "date": "2026-12-22"
     }
    ]
   }
