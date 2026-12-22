@@ -1,5 +1,5 @@
 {
- "read": "2026-12-21",
+ "read": "2026-12-22",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
  "count": 688,
  "note": null,
@@ -19543,87 +19543,6 @@
   }
  ],
  "changes": [
-  {
-   "date": "2026-11-21",
-   "id": "MC1559642",
-   "type": "changed",
-   "title": "(Updated) Continuous interpreter visibility with pop out video in Teams",
-   "fields": {
-    "title": [
-     "Continuous interpreter visibility with pop out video in Teams",
-     "(Updated) Continuous interpreter visibility with pop out video in Teams"
-    ],
-    "tags": [
-     [
-      "New feature"
-     ],
-     [
-      "New feature",
-      "Updated message"
-     ]
-    ],
-    "bodyHash": [
-     "1fd75f77f61b79cb",
-     "a42717c8452b7471"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-21",
-   "id": "MC1562269",
-   "type": "new",
-   "title": "Sync between Copilot desktop app and Microsoft Edge",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-21",
-   "id": "MC1562272",
-   "type": "new",
-   "title": "New Contact Support Experience in Outlook for iOS, Android and Mac",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-21",
-   "id": "MC1562277",
-   "type": "new",
-   "title": "Microsoft Teams: Copilot in channels provides channel-wide context",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-21",
-   "id": "MC1562278",
-   "type": "new",
-   "title": "Microsoft Teams: Expanded Markdown support in the compose box",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-21",
-   "id": "MC1562279",
-   "type": "new",
-   "title": "Microsoft Teams: View files and conversations side by side",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-21",
-   "id": "MC1188557",
-   "type": "removed",
-   "title": "The November 2025 Windows non-security preview update is now available for Windows 11, version 23H2",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-21",
-   "id": "MC1188558",
-   "type": "removed",
-   "title": "Take Action: Out-of-band update to address November 2025 hotpatch update being reoffered after Windows update scan",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-21",
-   "id": "MC1519846",
-   "type": "removed",
-   "title": "Microsoft 365 apps: Updated Brand Kit management experience",
-   "fields": {}
-  },
   {
    "date": "2026-11-22",
    "id": "MC1188937",
