@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T02:23:12Z",
+ "generated": "2026-12-22T06:45:27Z",
  "day": "2026-12-22",
  "spec": "5gi",
  "window": {
@@ -12,7 +12,8 @@
    "2026-12-18",
    "2026-12-19",
    "2026-12-20",
-   "2026-12-21"
+   "2026-12-21",
+   "2026-12-22"
   ]
  },
  "mustCover": 7,
@@ -23,10 +24,9 @@
    "title": "Microsoft Office 2016: Retirement of Insert Online Video in Word and PowerPoint",
    "why": [
     "major",
-    "act by 2026-12-21",
     "retirement"
    ],
-   "action": "2026-12-21",
+   "action": null,
    "tech": [
     "Microsoft 365 apps"
    ],
