@@ -10532,21 +10532,21 @@
    "major": false,
    "actionBy": null,
    "start": "2026-10-09",
-   "end": "2026-12-30",
-   "modified": "2026-10-26",
+   "end": "2027-02-22",
+   "modified": "2026-12-22",
    "tags": [
     "New feature",
     "Updated message",
     "User impact"
    ],
-   "summary": "Updated October 26, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] Microsoft is rolling out new capabilities in Audio Overview to make it easier to navigate longer content, support enterprise information protection, and create audio overviews from more types of content. Episodes For longer and more content-rich notebooks, Audio Overview can organize the discussion…",
+   "summary": "Updated December 22, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] Microsoft is rolling out new capabilities in Audio Overview to make it easier to navigate longer content, support enterprise information protection, and create audio overviews from more types of content. Episodes For longer and more content-rich notebooks, Audio Overview can organize the discussio…",
    "when": null,
    "prepare": null,
    "dates": [
-    "Updated October 26, 2026: We have updated the timeline.",
-    "General Availability (Worldwide): We will begin rolling out in early November 2026 (previously late October) and expect to complete by late November 2026."
+    "Updated December 22, 2026: We have updated the timeline.",
+    "General Availability (Worldwide): We will begin rolling out in early November 2026 (previously late October) and expect to complete by mid-January 2027 (previously late November 2026)."
    ],
-   "bodyHash": "f879ba7dd659c9f2",
+   "bodyHash": "1112a80f25c0d4bf",
    "rm": []
   },
   {
@@ -23740,6 +23740,22 @@
    "type": "new",
    "title": "Generate workflow field values with AI",
    "fields": {}
+  },
+  {
+   "date": "2026-12-22",
+   "id": "MC1492959",
+   "type": "changed",
+   "title": "(Updated) Audio Overview Updates",
+   "fields": {
+    "end": [
+     "2026-12-30",
+     "2027-02-22"
+    ],
+    "bodyHash": [
+     "f879ba7dd659c9f2",
+     "1112a80f25c0d4bf"
+    ]
+   }
   }
  ]
 }
