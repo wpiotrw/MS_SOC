@@ -71,18 +71,6 @@
   "title": "JIT registration reminder during Apple MDM push certificate renewal for iOS and iPadOS",
   "url": "https://learn.microsoft.com/en-us/intune/whats-new/in-development#jit-registration-reminder-during-apple-mdm-push-certificate-renewal-for-ios-and-ipados-"
  },
- "intune:just-in-time-registration-automatically-enabled-for-eligible-iosipados-tenants-": {
-  "ado": "39425741",
-  "area": "Device enrollment",
-  "h": "59cbe855b0ff",
-  "id": "intune:just-in-time-registration-automatically-enabled-for-eligible-iosipados-tenants-",
-  "notice": false,
-  "page": "intune",
-  "product": "Intune",
-  "text": "Microsoft Intune will automatically enable just-in-time (JIT) registration for eligible iOS/iPadOS tenants with the 2611 release. This change will apply to tenants with Microsoft Authenticator deployed as a required app and an existing device single sign-on (SSO) extension policy that doesn't already include the required JIT registration configuration. Intune will add the required configuration to the existing policy, so no administrator action will be needed. Users will be able to complete device registration from a supported work or school app without an additional Company Portal sign-in.\nApplies to:\n- iOS/iPadOS",
-  "title": "Just-in-time registration automatically enabled for eligible iOS/iPadOS tenants",
-  "url": "https://learn.microsoft.com/en-us/intune/whats-new/in-development#just-in-time-registration-automatically-enabled-for-eligible-iosipados-tenants-"
- },
  "intune:mark-windows-devices-noncompliant-when-prohibited-ai-agents-are-discovered": {
   "ado": "37387056",
   "area": "Device security",

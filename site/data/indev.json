@@ -2,15 +2,24 @@
  "baseline": "2026-11-29",
  "counts": {
   "byPage": {
-   "intune": 27,
+   "intune": 26,
    "w365-agents": 1,
    "w365-business": 1,
    "w365-enterprise": 23
   },
-  "items": 52,
+  "items": 51,
   "notices": 14
  },
  "events": [
+  {
+   "area": "Device enrollment",
+   "day": "2026-12-22",
+   "id": "intune:just-in-time-registration-automatically-enabled-for-eligible-iosipados-tenants-",
+   "kind": "removed",
+   "page": "intune",
+   "product": "Intune",
+   "title": "Just-in-time registration automatically enabled for eligible iOS/iPadOS tenants"
+  },
   {
    "area": "Device configuration",
    "day": "2026-12-17",
@@ -76,6 +85,21 @@
   }
  ],
  "gone": [
+  {
+   "ado": "39425741",
+   "area": "Device enrollment",
+   "day": "2026-12-22",
+   "first": "2026-11-29",
+   "h": "59cbe855b0ff",
+   "id": "intune:just-in-time-registration-automatically-enabled-for-eligible-iosipados-tenants-",
+   "kind": "removed",
+   "notice": false,
+   "page": "intune",
+   "product": "Intune",
+   "text": "Microsoft Intune will automatically enable just-in-time (JIT) registration for eligible iOS/iPadOS tenants with the 2611 release. This change will apply to tenants with Microsoft Authenticator deployed as a required app and an existing device single sign-on (SSO) extension policy that doesn't already include the required JIT registration configuration. Intune will add the required configuration to the existing policy, so no administrator action will be needed. Users will be able to complete device registration from a supported work or school app without an additional Company Portal sign-in.\nApplies to:\n- iOS/iPadOS",
+   "title": "Just-in-time registration automatically enabled for eligible iOS/iPadOS tenants",
+   "url": "https://learn.microsoft.com/en-us/intune/whats-new/in-development#just-in-time-registration-automatically-enabled-for-eligible-iosipados-tenants-"
+  },
   {
    "ado": "36122302",
    "area": "Device configuration",
@@ -161,18 +185,6 @@
    "text": "Microsoft Intune will add support for the KEYENCE OEMConfig app (com.keyence.autoid.oemconfigs) for Android Enterprise devices. You'll be able to use the app with Intune's OEMConfig workflow to configure the device settings that KEYENCE exposes through its app schema.\nThe app will be included in Intune's supported OEMConfig apps list. This addition will extend OEM-specific configuration support for organizations that use compatible KEYENCE devices. The settings available to configure will depend on the schema provided by KEYENCE, rather than a new set of Intune-defined settings.\nApplies to:\n- Android Enterprise",
    "title": "Support for the KEYENCE OEMConfig app on Android Enterprise",
    "url": "https://learn.microsoft.com/en-us/intune/whats-new/in-development#support-for-the-keyence-oemconfig-app-on-android-enterprise-"
-  },
-  {
-   "ado": "39425741",
-   "area": "Device enrollment",
-   "first": "2026-11-29",
-   "id": "intune:just-in-time-registration-automatically-enabled-for-eligible-iosipados-tenants-",
-   "notice": false,
-   "page": "intune",
-   "product": "Intune",
-   "text": "Microsoft Intune will automatically enable just-in-time (JIT) registration for eligible iOS/iPadOS tenants with the 2611 release. This change will apply to tenants with Microsoft Authenticator deployed as a required app and an existing device single sign-on (SSO) extension policy that doesn't already include the required JIT registration configuration. Intune will add the required configuration to the existing policy, so no administrator action will be needed. Users will be able to complete device registration from a supported work or school app without an additional Company Portal sign-in.\nApplies to:\n- iOS/iPadOS",
-   "title": "Just-in-time registration automatically enabled for eligible iOS/iPadOS tenants",
-   "url": "https://learn.microsoft.com/en-us/intune/whats-new/in-development#just-in-time-registration-automatically-enabled-for-eligible-iosipados-tenants-"
   },
   {
    "ado": "25850932",
@@ -777,13 +789,13 @@
  ],
  "pages": [
   {
-   "items": 27,
+   "items": 26,
    "key": "intune",
    "msDate": "2026-12-16",
    "name": "Intune - in development",
    "product": "Intune",
    "state": "ok",
-   "updated": "2026-12-16",
+   "updated": "2026-12-21",
    "url": "https://learn.microsoft.com/en-us/intune/whats-new/in-development",
    "whatsnew": "https://learn.microsoft.com/en-us/intune/whats-new/"
   },
@@ -821,5 +833,5 @@
    "whatsnew": "https://learn.microsoft.com/en-us/windows-365/agents/whats-new"
   }
  ],
- "read": "2026-12-21T22:44Z"
+ "read": "2026-12-22T10:44Z"
 }
