@@ -5,7 +5,7 @@
 "firstSeen":"2026-12-09",
 "lastSeen":"2026-12-22",
 "name":"Updates to reading and exporting Researcher reports",
-"status":"Recently closed",
+"status":"No date",
 "members":[
 "MC1584662",
 "item:MC1584662"
@@ -44,11 +44,6 @@
 "date":"2026-12-08",
 "label":"8 Dec 2026",
 "text":"Posted: Microsoft 365 Copilot: Updates to reading and exporting Researcher reports"
-},
-"MC1584662|rollout begins mid with no admin action required#0":{
-"date":"2026-12-15",
-"label":"mid Dec 2026",
-"text":"Rollout begins mid-December 2026, with no admin action required."
 }
 },
 "moves":[],
@@ -73,7 +68,7 @@
 "found":"2026-12-09"
 }
 },
-"final":"2026-12-15",
+"final":null,
 "type":"Retirement",
 "tech":"Copilot",
 "posts":[
@@ -381,10 +376,10 @@
 "label":"15 Dec 2026",
 "text":"Starting December 15, 2026 , or soon after, Intune will no longer support domain name server (DNS) CNAME-based auto-discovery for Windows MDM-only enrollment sc"
 },
-"MC1509780|starting intune will end support for dns cname auto discover#0":{
+"MC1509780|updated we have updated the effective date and starting or s#2":{
 "date":"2027-01-15",
 "label":"15 Jan 2027",
-"text":"Starting January 15, 2027, Intune will end support for DNS CNAME auto-discovery in Windows MDM-only enrollment."
+"text":"Intune will no longer support …” (was January 15, 2027)."
 }
 },
 "moves":[],
@@ -930,10 +925,10 @@
 "label":"early Oct 2026",
 "text":"Beginning in early October 2026 and expected to complete by late April 2027."
 },
-"MC1485116|starting exchange online tenants must configure ewsallowedap#0":{
+"MC1485116|beginning setting ewsenabled true will no longer be sufficie#0":{
 "date":"2026-10-10",
 "label":"10 Oct 2026",
-"text":"Starting October 10, 2026, Exchange Online tenants must configure EWSAllowedAppIDs to allow Exchange Web Services (EWS) access; EWSEnabled=True alone will no lo"
+"text":"Beginning October 10, 2026, setting EWSEnabled=True will no longer be sufficient to allow EWS access for affected Worldwide tenants."
 },
 "MC1446796|cross tenant free busy mailtips will be available by and cal#0":{
 "date":"2026-12-05",
@@ -2312,11 +2307,6 @@
 "date":"2027-03-15",
 "label":"Mar 2027",
 "text":"Retirement is expected to complete by end of January 2027 (previously March 2027)."
-},
-"MC1481315|microsoft will retire microsoft purview dspm classic and dsp#0":{
-"date":"2027-03-25",
-"label":"late Mar 2027",
-"text":"Microsoft will retire Microsoft Purview DSPM classic and DSPM for AI classic experiences by late March 2027, unifying capabilities into a single current DSPM ex"
 }
 },
 "moves":[],
@@ -2400,7 +2390,7 @@
 "found":"2026-11-10"
 }
 },
-"final":"2027-03-25",
+"final":"2027-03-15",
 "type":"Retirement",
 "tech":"Purview",
 "posts":[
@@ -3453,15 +3443,10 @@
 "label":"21 Oct 2026",
 "text":"Posted: Outlook: Copilot Prioritize feature will be retired"
 },
-"MC1519861|the outlook copilot prioritize feature will be retired start#1":{
+"MC1519861|starting we ll begin to roll back the feature and remove the#0":{
 "date":"2026-10-26",
 "label":"26 Oct 2026",
-"text":"The Outlook Copilot Prioritize feature will be retired starting October 26, 2026, with removal completed by mid-November 2026 across all Outlook clients."
-},
-"MC1519861|the outlook copilot prioritize feature will be retired start#0":{
-"date":"2026-11-15",
-"label":"mid Nov 2026",
-"text":"The Outlook Copilot Prioritize feature will be retired starting October 26, 2026, with removal completed by mid-November 2026 across all Outlook clients."
+"text":"Starting October 26, 2026, we'll begin to roll back the feature and remove the corresponding user experience from all Outlook clients as part of the cleanup eff"
 },
 "MC1519861|we will begin this change on and expect to complete by end o#0":{
 "date":"2027-03-31",
@@ -3497,6 +3482,71 @@
 "tech":"Exchange",
 "posts":[
 "MC1519861"
+]
+},
+"c-mc1515929":{
+"firstSeen":"2026-10-20",
+"lastSeen":"2026-12-22",
+"name":"GitHub app consolidation and legacy GitHub app deprecation",
+"status":"No date",
+"members":[
+"MC1515929"
+],
+"log":[
+{
+"date":"2026-10-20",
+"id":"MC1515929",
+"what":"Entered the brief (Deadlines)",
+"before":"",
+"after":"Teams consolidates GitHub Notifications and GitHub Copilot into one GitHub app; the legacy app is deprecated by 16 November 2026",
+"title":"Teams consolidates GitHub Notifications and GitHub Copilot into one GitHub app; the legacy app is deprecated by 16 November 2026",
+"link":"https://deltapulse.app/item/MC1515929"
+}
+],
+"milestones":{
+"MC1515929|posted":{
+"date":"2026-10-19",
+"label":"19 Oct 2026",
+"text":"Posted: Microsoft Teams: GitHub app consolidation and legacy GitHub app deprecation"
+}
+},
+"moves":[],
+"materials":{
+"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1515929":{
+"title":"Microsoft Teams: GitHub app consolidation and legacy GitHub app deprecation",
+"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1515929",
+"source":"Message Center",
+"id":"MC1515929",
+"date":"2026-10-19",
+"updated":"2026-10-19",
+"group":"microsoft",
+"found":"2026-10-20"
+},
+"https://mc.merill.net/message/MC1515929":{
+"title":"Microsoft Teams: GitHub app consolidation and legacy GitHub app deprecation",
+"link":"https://mc.merill.net/message/MC1515929",
+"source":"Message Center",
+"id":"MC1515929",
+"date":"2026-10-19",
+"updated":"2026-10-19",
+"group":"microsoft",
+"found":"2026-10-20"
+},
+"https://deltapulse.app/item/MC1515929":{
+"title":"Microsoft Teams: GitHub app consolidation and legacy GitHub app deprecation",
+"link":"https://deltapulse.app/item/MC1515929",
+"source":"Main list source",
+"id":"MC1515929",
+"date":"2026-10-19",
+"group":"microsoft",
+"found":"2026-10-20"
+}
+},
+"final":null,
+"type":"Retirement",
+"tech":"Teams",
+"posts":[
+"MC1515929"
 ]
 },
 "c-mc1511071":{
@@ -3700,11 +3750,6 @@
 "date":"2026-10-13",
 "label":"13 Oct 2026",
 "text":"Posted: Action may be required: Review who can create agents in Microsoft Entra"
-},
-"MC1506733|starting default users in microsoft entra can create agent b#0":{
-"date":"2026-11-04",
-"label":"4 Nov 2026",
-"text":"Starting November 4, 2026, default users in Microsoft Entra can create agent blueprints unless administrators disable this via the \"Users can create agent bluep"
 },
 "MC1506733|beginning in early and expected to complete by late#0":{
 "date":"2026-11-05",
@@ -4091,10 +4136,10 @@
 "label":"31 Oct 2026",
 "text":"Act by this date (Message Center)"
 },
-"MC1490899|microsoft targeted release will retire in replaced by fronti#0":{
+"MC1490899|targeted release for microsoft services will be retiring in #0":{
 "date":"2027-01-15",
 "label":"Jan 2027",
-"text":"Microsoft 365 Targeted Release will retire in January 2027, replaced by Frontier, Standard, and Deferred release options."
+"text":"Targeted release for Microsoft 365 services will be retiring in January 2027 as Microsoft 365 transitions to three release options: Frontier, Standard release, "
 }
 },
 "moves":[],
@@ -5171,14 +5216,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-19",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-20",
 "text":"August 1, 2026."
 },
@@ -5276,6 +5313,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-21",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-22",
 "text":"August 1, 2026."
 },
 {
@@ -5889,6 +5934,14 @@
 "date":"2026-11-08",
 "group":"community",
 "found":"2026-11-08"
+},
+"https://daily.entra.news/day/2026-12-22/":{
+"title":"FIDO2 attestation gains MDS 302 entries as Global Secure Access reaches 1.5.5193.0 — 22 December 2026",
+"link":"https://daily.entra.news/day/2026-12-22/",
+"source":"Daily Entra News",
+"date":"2026-12-22",
+"group":"community",
+"found":"2026-12-22"
 }
 },
 "final":"2027-11-15",
@@ -6006,22 +6059,6 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-20",
-"text":"early February 2026."
-},
-{
-"src":"MC1182696",
-"key":"#0",
-"was":"Jul 2027",
-"now":"Feb 2027",
-"seen":"2026-12-20",
-"text":"February 2027."
-},
-{
-"src":"MC1182696",
-"key":"early#0",
-"was":"early Dec 2026",
-"now":"early Feb 2026",
 "seen":"2026-12-21",
 "text":"early February 2026."
 },
@@ -6095,6 +6132,22 @@
 "was":"Jul 2027",
 "now":"Feb 2027",
 "seen":"2026-12-21",
+"text":"February 2027."
+},
+{
+"src":"MC1182696",
+"key":"early#0",
+"was":"early Dec 2026",
+"now":"early Feb 2026",
+"seen":"2026-12-22",
+"text":"early February 2026."
+},
+{
+"src":"MC1182696",
+"key":"#0",
+"was":"Jul 2027",
+"now":"Feb 2027",
+"seen":"2026-12-22",
 "text":"February 2027."
 },
 {
@@ -6727,6 +6780,14 @@
 "date":"2026-12-18",
 "group":"community",
 "found":"2026-12-18"
+},
+"https://office365itpros.com/2026/12/18/linkedin-info-user-profile/?utm_medium=rss":{
+"title":"LinkedIn Content Removed from Microsoft 365 User Profile Card",
+"link":"https://office365itpros.com/2026/12/18/linkedin-info-user-profile/?utm_medium=rss",
+"source":"Office 365 IT Pros",
+"date":"2026-12-18",
+"group":"community",
+"found":"2026-12-22"
 }
 },
 "final":"2027-04-25",
@@ -6829,15 +6890,10 @@
 "label":"12 Dec 2026",
 "text":"Posted: Welcome to Microsoft Sentinel in the Defender portal"
 },
-"MC1588806|microsoft sentinel support in the azure portal ends with aut#1":{
-"date":"2026-12-15",
-"label":"Dec 2026",
-"text":"Microsoft Sentinel support in the Azure portal ends March 31, 2027, with automatic redirection to the Microsoft Defender portal starting December 2026."
-},
-"MC1588806|microsoft sentinel support in the azure portal ends with aut#0":{
+"MC1588806|microsoft sentinel support in the azure portal ends as print#0":{
 "date":"2027-03-31",
 "label":"31 Mar 2027",
-"text":"Microsoft Sentinel support in the Azure portal ends March 31, 2027, with automatic redirection to the Microsoft Defender portal starting December 2026."
+"text":"31 March 2027: Microsoft Sentinel support in the Azure portal ends, as printed in the post"
 }
 },
 "moves":[],
@@ -7456,68 +7512,6 @@
 "MC1483974"
 ]
 },
-"c-item-mc1558030":{
-"firstSeen":"2026-11-18",
-"lastSeen":"2026-12-22",
-"name":"Node_modules folders will be excluded from sync by default",
-"status":"Active",
-"members":[
-"MC1558030",
-"item:MC1558030"
-],
-"log":[
-{
-"date":"2026-11-18",
-"id":"MC1558030",
-"what":"Entered the brief (Deadlines)",
-"before":"",
-"after":"OneDrive sync stops syncing new node_modules folders by default from 14 December; admins can turn the exclusion off by policy",
-"title":"OneDrive sync stops syncing new node_modules folders by default from 14 December; admins can turn the exclusion off by policy",
-"link":"https://mc.merill.net/message/MC1558030"
-}
-],
-"milestones":{
-"MC1558030|this change extends onedrive s existing default exclusion li#0":{
-"date":"2026-10-05",
-"label":"5 Oct 2026",
-"text":"This change extends OneDrive's existing default exclusion list, which includes .db-wal files, as mentioned in MC1457838 on October 5, 2026."
-},
-"MC1558030|posted":{
-"date":"2026-11-17",
-"label":"17 Nov 2026",
-"text":"Posted: Microsoft OneDrive for Windows and Mac: node_modules folders will be excluded from sync by default"
-},
-"MC1558030|we are updating the onedrive sync app for windows and mac to#0":{
-"date":"2026-12-14",
-"label":"14 Dec 2026",
-"text":"We are updating the OneDrive sync app for Windows and Mac to exclude new folders named node_modules from syncing by default , beginning December 14, 2026."
-},
-"MC1558030|rollout will begin on and is expected to complete by mid#0":{
-"date":"2027-01-15",
-"label":"mid Jan 2027",
-"text":"Rollout will begin on December 14, 2026, and is expected to complete by mid-January 2027."
-}
-},
-"moves":[],
-"materials":{
-"https://mc.merill.net/message/MC1558030":{
-"title":"Microsoft OneDrive for Windows and Mac: node_modules folders will be excluded from sync by default",
-"link":"https://mc.merill.net/message/MC1558030",
-"source":"Message Center",
-"id":"MC1558030",
-"date":"2026-11-17",
-"updated":"2026-11-17",
-"group":"microsoft",
-"found":"2026-11-18"
-}
-},
-"final":"2027-01-15",
-"type":"Rollout",
-"tech":"SharePoint",
-"posts":[
-"MC1558030"
-]
-},
 "c-item-mc1560922":{
 "firstSeen":"2026-11-20",
 "lastSeen":"2026-12-22",
@@ -8086,15 +8080,15 @@
 "label":"9 Dec 2026",
 "text":"Posted: Browser on by default in Copilot Cowork"
 },
-"MC1585902|rollout starts frontier and worldwide#0":{
+"MC1585902|the worldwide rollout start stated by microsoft frontier fro#1":{
 "date":"2026-12-15",
 "label":"15 Dec 2026",
-"text":"Rollout starts December 15, 2026 (Frontier) and January 21, 2027 (worldwide)."
+"text":"21 January 2027, the worldwide rollout start stated by Microsoft (Frontier from 15 December 2026)"
 },
-"MC1585902|rollout starts frontier and worldwide#1":{
+"MC1585902|the worldwide rollout start stated by microsoft frontier fro#0":{
 "date":"2027-01-21",
 "label":"21 Jan 2027",
-"text":"Rollout starts December 15, 2026 (Frontier) and January 21, 2027 (worldwide)."
+"text":"21 January 2027, the worldwide rollout start stated by Microsoft (Frontier from 15 December 2026)"
 }
 },
 "moves":[],
@@ -8287,20 +8281,15 @@
 }
 ],
 "milestones":{
-"MC1595002|microsoft is expanding grok model availability in copilot vi#0":{
-"date":"2026-12-15",
-"label":"15 Dec 2026",
-"text":"With a new admin setting rolling out December 15, 2026, enabled by default January 21, 2027."
-},
 "MC1595002|posted":{
 "date":"2026-12-16",
 "label":"16 Dec 2026",
 "text":"Posted: Microsoft Copilot: Expanded availability of Grok models through SpaceXSI as a Microsoft subprocessor"
 },
-"MC1595002|microsoft is expanding grok model availability in copilot vi#1":{
+"MC1595002|on microsoft will enable this setting by default the all use#0":{
 "date":"2027-01-21",
 "label":"21 Jan 2027",
-"text":"With a new admin setting rolling out December 15, 2026, enabled by default January 21, 2027."
+"text":"“On January 21, 2027, Microsoft will enable this setting by default (the “All users” option will be selected) for eligible organizations who have not yet config"
 }
 },
 "moves":[],
@@ -8444,6 +8433,14 @@
 "date":"2026-12-18",
 "group":"community",
 "found":"2026-12-18"
+},
+"https://office365itpros.com/2026/12/18/linkedin-info-user-profile/?utm_medium=rss":{
+"title":"LinkedIn Content Removed from Microsoft 365 User Profile Card",
+"link":"https://office365itpros.com/2026/12/18/linkedin-info-user-profile/?utm_medium=rss",
+"source":"Office 365 IT Pros",
+"date":"2026-12-18",
+"group":"community",
+"found":"2026-12-22"
 }
 },
 "final":"2026-12-17",
@@ -8508,7 +8505,26 @@
 "MC1602078",
 "item:MC1602078"
 ],
-"log":[],
+"log":[
+{
+"date":"2026-12-21",
+"id":"MC1602078",
+"what":"Entered the brief (Deadlines)",
+"before":"",
+"after":"Microsoft-managed Conditional Access policy blocks high-risk service principals: report-only from 22 December, enforced automatically from the week of 21 January 2027",
+"title":"Microsoft-managed Conditional Access policy blocks high-risk service principals: report-only from 22 December, enforced automatically from the week of 21 January 2027",
+"link":"https://mc.merill.net/message/MC1602078"
+},
+{
+"date":"2026-12-21",
+"id":"MC1602018",
+"what":"Entered the brief (Message Center)",
+"before":"",
+"after":"NOTICE: Microsoft-managed CA policy coming to your tenant: Block high-risk service principals",
+"title":"NOTICE: Microsoft-managed CA policy coming to your tenant: Block high-risk service principals",
+"link":"https://mc.merill.net/message/MC1602018"
+}
+],
 "milestones":{
 "MC1602018|posted":{
 "date":"2026-12-21",
@@ -10365,6 +10381,14 @@
 "date":"2026-12-21",
 "group":"community",
 "found":"2026-12-21"
+},
+"https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html":{
+"title":"Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks",
+"link":"https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
+"source":"Hacker News",
+"date":"2026-12-22",
+"group":"community",
+"found":"2026-12-22"
 }
 },
 "final":"2027-07-01",
@@ -11261,22 +11285,6 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-20",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#1",
-"was":"late Jun 2026",
-"now":"late Mar 2026",
-"seen":"2026-12-20",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#0",
-"was":"early May 2026",
-"now":"early Mar 2026",
 "seen":"2026-12-21",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
@@ -11350,6 +11358,22 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "seen":"2026-12-21",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#0",
+"was":"early May 2026",
+"now":"early Mar 2026",
+"seen":"2026-12-22",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#1",
+"was":"late Jun 2026",
+"now":"late Mar 2026",
+"seen":"2026-12-22",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -12144,6 +12168,14 @@
 "date":"2026-12-21",
 "group":"video",
 "found":"2026-12-21"
+},
+"https://daily.entra.news/day/2026-12-22/":{
+"title":"FIDO2 attestation gains MDS 302 entries as Global Secure Access reaches 1.5.5193.0 — 22 December 2026",
+"link":"https://daily.entra.news/day/2026-12-22/",
+"source":"Daily Entra News",
+"date":"2026-12-22",
+"group":"community",
+"found":"2026-12-22"
 }
 },
 "final":"2027-11-15",
@@ -24454,6 +24486,76 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"day":"2026-12-22",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"community",
+"title":"Keeping CatDV Visible: Asset Discovery and Version Governance After CVE-2026-156441",
+"source":"NeonTiger12",
+"link":"https://dev.to/onaeiuspkz/keeping-catdv-visible-asset-discovery-and-version-governance-after-cve-2026-156441-5154"
+},
+{
+"day":"2026-12-22",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"community",
+"title":"NemesIIS CVE-2026-142748: patch and rethink legacy IIS",
+"source":"Ourcloudnetwork",
+"link":"https://ourcloudnetwork.com/nemesiis-cve-2026-142748-patch-and-rethink-legacy-iis/?utm_medium=rss"
+},
+{
+"day":"2026-12-22",
+"cid":"c-mc1188230",
+"type":"material",
+"name":"Retirement of duplicative properties in passkey (FIDO2) authentication methods policy",
+"group":"community",
+"title":"FIDO2 attestation gains MDS 302 entries as Global Secure Access reaches 1.5.5193.0 — 22 December 2026",
+"source":"Daily Entra News",
+"link":"https://daily.entra.news/day/2026-12-22/"
+},
+{
+"day":"2026-12-22",
+"cid":"c-item-mc1596381",
+"type":"material",
+"name":"Retirement of Highlights, Messages, and Files in profile cards",
+"group":"community",
+"title":"LinkedIn Content Removed from Microsoft 365 User Profile Card",
+"source":"Office 365 IT Pros",
+"link":"https://office365itpros.com/2026/12/18/linkedin-info-user-profile/?utm_medium=rss"
+},
+{
+"day":"2026-12-22",
+"cid":"c-mc1597155",
+"type":"material",
+"name":"Microsoft 365 profile cards lose their LinkedIn sections, including the LinkedIn tab, with effect from 17…",
+"group":"community",
+"title":"LinkedIn Content Removed from Microsoft 365 User Profile Card",
+"source":"Office 365 IT Pros",
+"link":"https://office365itpros.com/2026/12/18/linkedin-info-user-profile/?utm_medium=rss"
+},
+{
+"day":"2026-12-22",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks",
+"source":"Hacker News",
+"link":"https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html"
+},
+{
+"day":"2026-12-22",
+"cid":"c-passkeys-by-default",
+"type":"material",
+"name":"Passkeys by default in Microsoft Entra ID",
+"group":"community",
+"title":"FIDO2 attestation gains MDS 302 entries as Global Secure Access reaches 1.5.5193.0 — 22 December 2026",
+"source":"Daily Entra News",
+"link":"https://daily.entra.news/day/2026-12-22/"
 }
 ],
 "archive":{
@@ -33420,6 +33522,22 @@
 "date":"2026-12-21",
 "group":"community",
 "found":"2026-12-21"
+},
+"https://dev.to/onaeiuspkz/keeping-catdv-visible-asset-discovery-and-version-governance-after-cve-2026-156441-5154":{
+"title":"Keeping CatDV Visible: Asset Discovery and Version Governance After CVE-2026-156441",
+"link":"https://dev.to/onaeiuspkz/keeping-catdv-visible-asset-discovery-and-version-governance-after-cve-2026-156441-5154",
+"source":"NeonTiger12",
+"date":"2026-12-22",
+"group":"community",
+"found":"2026-12-22"
+},
+"https://ourcloudnetwork.com/nemesiis-cve-2026-142748-patch-and-rethink-legacy-iis/?utm_medium=rss":{
+"title":"NemesIIS CVE-2026-142748: patch and rethink legacy IIS",
+"link":"https://ourcloudnetwork.com/nemesiis-cve-2026-142748-patch-and-rethink-legacy-iis/?utm_medium=rss",
+"source":"Ourcloudnetwork",
+"date":"2026-12-10",
+"group":"community",
+"found":"2026-12-22"
 }
 },
 "final":"2026-10-13",
@@ -33492,77 +33610,6 @@
 "posts":[
 "MC1248389"
 ]
-},
-"c-mc1515929":{
-"firstSeen":"2026-10-20",
-"lastSeen":"2026-12-22",
-"name":"GitHub app consolidation and legacy GitHub app deprecation",
-"status":"Archive",
-"members":[
-"MC1515929"
-],
-"log":[
-{
-"date":"2026-10-20",
-"id":"MC1515929",
-"what":"Entered the brief (Deadlines)",
-"before":"",
-"after":"Teams consolidates GitHub Notifications and GitHub Copilot into one GitHub app; the legacy app is deprecated by 16 November 2026",
-"title":"Teams consolidates GitHub Notifications and GitHub Copilot into one GitHub app; the legacy app is deprecated by 16 November 2026",
-"link":"https://deltapulse.app/item/MC1515929"
-}
-],
-"milestones":{
-"MC1515929|posted":{
-"date":"2026-10-19",
-"label":"19 Oct 2026",
-"text":"Posted: Microsoft Teams: GitHub app consolidation and legacy GitHub app deprecation"
-},
-"MC1515929|microsoft teams is consolidating github notifications and gi#0":{
-"date":"2026-11-16",
-"label":"16 Nov 2026",
-"text":"Microsoft Teams is consolidating GitHub Notifications and GitHub Copilot into a single GitHub app, deprecating the legacy app by November 16, 2026."
-}
-},
-"moves":[],
-"materials":{
-"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1515929":{
-"title":"Microsoft Teams: GitHub app consolidation and legacy GitHub app deprecation",
-"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1515929",
-"source":"Message Center",
-"id":"MC1515929",
-"date":"2026-10-19",
-"updated":"2026-10-19",
-"group":"microsoft",
-"found":"2026-10-20"
-},
-"https://mc.merill.net/message/MC1515929":{
-"title":"Microsoft Teams: GitHub app consolidation and legacy GitHub app deprecation",
-"link":"https://mc.merill.net/message/MC1515929",
-"source":"Message Center",
-"id":"MC1515929",
-"date":"2026-10-19",
-"updated":"2026-10-19",
-"group":"microsoft",
-"found":"2026-10-20"
-},
-"https://deltapulse.app/item/MC1515929":{
-"title":"Microsoft Teams: GitHub app consolidation and legacy GitHub app deprecation",
-"link":"https://deltapulse.app/item/MC1515929",
-"source":"Main list source",
-"id":"MC1515929",
-"date":"2026-10-19",
-"group":"microsoft",
-"found":"2026-10-20"
-}
-},
-"final":"2026-11-16",
-"type":"Retirement",
-"tech":"Teams",
-"posts":[
-"MC1515929"
-],
-"archivedOn":"2026-12-17"
 },
 "c-mc1474124":{
 "firstSeen":"2026-10-09",
@@ -33677,6 +33724,68 @@
 "type":"Retirement",
 "tech":"Azure",
 "posts":[]
+},
+"c-item-mc1558030":{
+"firstSeen":"2026-11-18",
+"lastSeen":"2026-12-22",
+"name":"Node_modules folders will be excluded from sync by default",
+"status":"Archive",
+"members":[
+"MC1558030",
+"item:MC1558030"
+],
+"log":[
+{
+"date":"2026-11-18",
+"id":"MC1558030",
+"what":"Entered the brief (Deadlines)",
+"before":"",
+"after":"OneDrive sync stops syncing new node_modules folders by default from 14 December; admins can turn the exclusion off by policy",
+"title":"OneDrive sync stops syncing new node_modules folders by default from 14 December; admins can turn the exclusion off by policy",
+"link":"https://mc.merill.net/message/MC1558030"
+}
+],
+"milestones":{
+"MC1558030|this change extends onedrive s existing default exclusion li#0":{
+"date":"2026-10-05",
+"label":"5 Oct 2026",
+"text":"This change extends OneDrive's existing default exclusion list, which includes .db-wal files, as mentioned in MC1457838 on October 5, 2026."
+},
+"MC1558030|posted":{
+"date":"2026-11-17",
+"label":"17 Nov 2026",
+"text":"Posted: Microsoft OneDrive for Windows and Mac: node_modules folders will be excluded from sync by default"
+},
+"MC1558030|we are updating the onedrive sync app for windows and mac to#0":{
+"date":"2026-12-14",
+"label":"14 Dec 2026",
+"text":"We are updating the OneDrive sync app for Windows and Mac to exclude new folders named node_modules from syncing by default , beginning December 14, 2026."
+},
+"MC1558030|rollout will begin on and is expected to complete by mid#0":{
+"date":"2027-01-15",
+"label":"mid Jan 2027",
+"text":"Rollout will begin on December 14, 2026, and is expected to complete by mid-January 2027."
+}
+},
+"moves":[],
+"materials":{
+"https://mc.merill.net/message/MC1558030":{
+"title":"Microsoft OneDrive for Windows and Mac: node_modules folders will be excluded from sync by default",
+"link":"https://mc.merill.net/message/MC1558030",
+"source":"Message Center",
+"id":"MC1558030",
+"date":"2026-11-17",
+"updated":"2026-11-17",
+"group":"microsoft",
+"found":"2026-11-18"
+}
+},
+"final":"2027-01-15",
+"type":"Rollout",
+"tech":"SharePoint",
+"posts":[
+"MC1558030"
+]
 }
 }
 }

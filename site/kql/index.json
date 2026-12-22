@@ -1,5 +1,42 @@
 [
  {
+  "file": "2026-12-22-third-party-service-principals-that-signed-in-successfully.kql",
+  "title": "Third-party service principals that signed in successfully in the last 4 days from an IP address they had not used in the 26 days before",
+  "date": "2026-12-22",
+  "product": "Entra",
+  "tables": [
+   "AADServicePrincipalSignInLogs"
+  ],
+  "purpose": "One row per service principal and new IP address: sign-ins, first and last seen, resources and locations. Filter AppId to the Ivanti applications first, then widen to every third-party app. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-22-app-only-microsoft-graph-calls-in-the-last.kql",
+  "title": "App-only Microsoft Graph calls in the last 14 days that read or search mailboxes, messages, attachments or calendars, by application and service principal",
+  "date": "2026-12-22",
+  "product": "Entra",
+  "tables": [
+   "MicrosoftGraphActivityLogs"
+  ],
+  "purpose": "An empty UserId with a ServicePrincipalId marks an app-only call. Mailboxes counts distinct /users/{id}/ segments. An application that never needed mail and now reads many mailboxes is the lead. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-22-a-secret-or-certificate-added-to-an-application.kql",
+  "title": "A secret or certificate added to an application, followed within 48 hours by that service principal's first successful sign-in from a new IP address",
+  "date": "2026-12-22",
+  "product": "Entra",
+  "tables": [
+   "AADServicePrincipalSignInLogs",
+   "AuditLogs"
+  ],
+  "purpose": "Joins the credential-management audit events to the first successful sign-in per service principal and IP. The join is by display name, so check renamed applications by hand. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
+  "kind": "brief"
+ },
+ {
   "file": "community/2026-12-21-visualise-time-of-last-password-reset-defender-xdr.kql",
   "title": "Visualise Time Of Last Password Reset · Defender XDR",
   "date": "2026-12-21",
@@ -344,7 +381,10 @@
   ],
   "purpose": "ApplicationManagement audit events for certificate and secret changes, and any event whose target carries a federated identity credential, with result, actor and target object, so a credential added by anyone other than the blueprint's owner stands out. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-22"
+  ]
  },
  {
   "file": "2026-12-21-remote-mcp-servers-that-users-and-agents-reached.kql",
@@ -354,7 +394,10 @@
   "tables": [],
   "purpose": "One row per MCP server host seen in NetworkAccessTraffic: calls, first and last seen, primitives invoked, distinct users and devices, agent names and platforms, and how many calls were denied. The same data the Discovered MCPs view is built from; it only sees traffic that TLS inspection or the Copil",
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/networkaccesstraffic",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-22"
+  ]
  },
  {
   "file": "2026-12-21-mcp-tool-calls-whose-names-delete-execute-or.kql",
@@ -364,7 +407,10 @@
   "tables": [],
   "purpose": "Calls whose McpPrimitiveName contains delete, remove, drop, exec, execute, run, shell, write or upload, plus every call with PolicyType mcpFirewall, with user, device, agent, server, action and the policy and rule that decided. The name list is a starting heuristic, not a Microsoft classification. N",
   "source": "https://learn.microsoft.com/en-us/entra/global-secure-access/concept-mcp-server-discovery",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-22"
+  ]
  },
  {
   "file": "incidents/2026-12-20-downloaded-prompt-or-instruction-file-followed-by-a.kql",
@@ -496,7 +542,8 @@
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs",
   "kind": "brief",
   "reused": [
-   "2026-12-21"
+   "2026-12-21",
+   "2026-12-22"
   ]
  },
  {
@@ -511,7 +558,8 @@
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs",
   "kind": "brief",
   "reused": [
-   "2026-12-21"
+   "2026-12-21",
+   "2026-12-22"
   ]
  },
  {
@@ -526,7 +574,8 @@
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs",
   "kind": "brief",
   "reused": [
-   "2026-12-21"
+   "2026-12-21",
+   "2026-12-22"
   ]
  },
  {
@@ -713,7 +762,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-20",
-   "2026-12-21"
+   "2026-12-21",
+   "2026-12-22"
   ]
  },
  {
@@ -729,7 +779,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-20",
-   "2026-12-21"
+   "2026-12-21",
+   "2026-12-22"
   ]
  },
  {
@@ -745,7 +796,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-20",
-   "2026-12-21"
+   "2026-12-21",
+   "2026-12-22"
   ]
  },
  {
@@ -939,7 +991,8 @@
   "reused": [
    "2026-12-19",
    "2026-12-20",
-   "2026-12-21"
+   "2026-12-21",
+   "2026-12-22"
   ]
  },
  {
@@ -956,7 +1009,8 @@
   "reused": [
    "2026-12-19",
    "2026-12-20",
-   "2026-12-21"
+   "2026-12-21",
+   "2026-12-22"
   ]
  },
  {
@@ -973,7 +1027,8 @@
   "reused": [
    "2026-12-19",
    "2026-12-20",
-   "2026-12-21"
+   "2026-12-21",
+   "2026-12-22"
   ]
  },
  {

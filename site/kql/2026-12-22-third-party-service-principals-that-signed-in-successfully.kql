@@ -1,0 +1,24 @@
+// title: Third-party service principals that signed in successfully in the last 4 days from an IP address they had not used in the 26 days before
+// date: 2026-12-22
+// product: Entra
+// tables: AADServicePrincipalSignInLogs
+// purpose: One row per service principal and new IP address: sign-ins, first and last seen, resources and locations. Filter AppId to the Ivanti applications first, then widen to every third-party app. Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 22 Dec 2026 - third-party service principals signing in from addresses they never used before
+// Table and columns: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs
+// Context: Storm-3429 (Microsoft Threat Intelligence, 21 Dec 2026). Not run against a tenant in this pass.
+let lookback = 30d;
+let recent = 4d;
+let known = AADServicePrincipalSignInLogs
+| where TimeGenerated between (ago(lookback) .. ago(recent))
+| where ResultType == "0"
+| summarize by ServicePrincipalId, IPAddress;
+AADServicePrincipalSignInLogs
+| where TimeGenerated > ago(recent)
+| where ResultType == "0"
+| join kind=leftanti known on ServicePrincipalId, IPAddress
+| summarize SignIns = count(), FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated),
+            Resources = make_set(ResourceDisplayName, 20), Locations = make_set(Location, 10)
+    by ServicePrincipalName, ServicePrincipalId, AppId, IPAddress
+| order by FirstSeen asc

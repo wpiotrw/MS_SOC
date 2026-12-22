@@ -1,0 +1,19 @@
+// title: App-only Microsoft Graph calls in the last 14 days that read or search mailboxes, messages, attachments or calendars, by application and service principal
+// date: 2026-12-22
+// product: Entra
+// tables: MicrosoftGraphActivityLogs
+// purpose: An empty UserId with a ServicePrincipalId marks an app-only call. Mailboxes counts distinct /users/{id}/ segments. An application that never needed mail and now reads many mailboxes is the lead. Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 22 Dec 2026 - app-only Microsoft Graph calls that search or read mailboxes
+// Table and columns: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs
+// Context: Storm-3429 searched mailboxes through Microsoft Graph with stolen app credentials. Not run against a tenant in this pass.
+MicrosoftGraphActivityLogs
+| where TimeGenerated > ago(14d)
+| where isempty(UserId) and isnotempty(ServicePrincipalId)
+| where RequestUri has_any ("/messages", "/mailFolders", "/search/query", "/events", "/attachments")
+| summarize Calls = count(), Mailboxes = dcount(extract(@"/users/([^/]+)/", 1, RequestUri)),
+            FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated),
+            IPs = make_set(IPAddress, 20), Methods = make_set(RequestMethod, 5), Roles = take_any(Roles)
+    by AppId, ServicePrincipalId
+| order by Mailboxes desc, Calls desc
