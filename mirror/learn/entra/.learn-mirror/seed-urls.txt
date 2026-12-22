@@ -123,6 +123,7 @@ https://learn.microsoft.com/en-us/entra/fundamentals/identity/role-based-access-
 https://learn.microsoft.com/en-us/entra/fundamentals/security-copilot/conditional-access-agent-optimization-passkeys
 https://learn.microsoft.com/en-us/entra/fundamentals/security-copilot/conditional-access-agent-optimization-phased-rollout
 https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults
+https://learn.microsoft.com/en-us/entra/fundamentals/try-microsoft-entra-suite
 https://learn.microsoft.com/en-us/entra/fundamentals/users-default-permissions
 https://learn.microsoft.com/en-us/entra/fundamentals/users-reset-password-azure-portal
 https://learn.microsoft.com/en-us/entra/fundamentals/whatis

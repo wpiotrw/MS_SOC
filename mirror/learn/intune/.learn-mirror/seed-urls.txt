@@ -170,6 +170,7 @@ https://learn.microsoft.com/en-us/intune/device-enrollment/setup-time-grouping
 https://learn.microsoft.com/en-us/intune/device-enrollment/windows/create-bulk-package
 https://learn.microsoft.com/en-us/intune/device-enrollment/windows/guide
 https://learn.microsoft.com/en-us/intune/device-management/actions
+https://learn.microsoft.com/en-us/intune/device-management/actions/collect-diagnostics
 https://learn.microsoft.com/en-us/intune/device-management/actions/remove-apps-config
 https://learn.microsoft.com/en-us/intune/device-management/actions/rename
 https://learn.microsoft.com/en-us/intune/device-management/actions/restore-managed-home-screen
