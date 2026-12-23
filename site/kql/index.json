@@ -26,6 +26,19 @@
   "author": "GuardZilla (Threat Research)"
  },
  {
+  "file": "packs/2026-12-23-privileged-permissions-and-directory-roles-given-to-applicat.kql",
+  "title": "Privileged permissions and directory roles given to applications – the rights that let an app take over other apps",
+  "date": "2026-12-23",
+  "product": "Entra",
+  "tables": [
+   "AuditLogs"
+  ],
+  "purpose": "Hunting pack Workload identities: Application.ReadWrite.All, AppRoleAssignment.ReadWrite.All, RoleManagement.ReadWrite.Directory and admin roles given to a service principal in 90 days; ByApp marks an application granting them.",
+  "source": null,
+  "kind": "pack",
+  "author": "GuardZilla (Threat Research)"
+ },
+ {
   "file": "packs/2026-12-23-owners-added-to-applications-and-service-principals.kql",
   "title": "Owners added to applications and service principals",
   "date": "2026-12-23",

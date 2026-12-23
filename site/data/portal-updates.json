@@ -2,6 +2,14 @@
  "about": "What changed in the Guardzilla portal itself - written for its readers, newest first. CLAUDE.md 5hz: every change of the portal that a reader can see adds one entry here (id = the section, date = the day it went live).",
  "updates": [
   {
+   "id": "5ip-b",
+   "date": "2026-12-23",
+   "type": "new",
+   "title": "Workload identities: which apps can take over other apps",
+   "text": "A secret works for one application only, so how did the attackers in Ivanti and ConnectWise add secrets to other applications? The Workload identities block now explains it: the compromised application held a right to manage applications - Application.ReadWrite.All, AppRoleAssignment.ReadWrite.All (it can grant permissions to itself), RoleManagement.ReadWrite.Directory or an admin role. A new query lists these permissions and roles given to applications in the last 90 days, tier 1 first, and marks the ones an application granted by itself.",
+   "open": "hunting"
+  },
+  {
    "id": "5ip",
    "date": "2026-12-23",
    "type": "new",

@@ -26684,6 +26684,15 @@ czyta hunting-packs.json (kind `pack`, katalog `site/kql/packs/`, 17 plikow). (4
 po polsku (sekrety dodane, nowy klucz + kto dodal, wlasciciele, nieudane logowania), MD5 zgodne z wersja sprawdzona parserem.
 Test: gate bez BRAK, node --check, Playwright jasny/ciemny/telefon - 0 bledow JS, blok 17 zapytan, link w karcie Storm-3429
 otwiera blok, biblioteka "Hunting packs · 17". What's new 5ip.
+(5ip-b, 23 XII, Piotr: "skad mial uprawnienia, zeby dodawac do innych aplikacji? sekret jest per aplikacja" -> "dobry pomysl,
+dzialaj") Ramka "Why one stolen secret opens other applications" (Application.ReadWrite.All, AppRoleAssignment.ReadWrite.All -
+Learn: moze nadac uprawnienia takze sobie, RoleManagement.ReadWrite.Directory, role Application/Cloud Application/Privileged Role/
+Global Administrator; OwnedBy tylko wlasne aplikacje) i 18. zapytanie "Privileged permissions and directory roles given to
+applications" (90 dni, Tier 1/2, ByApp; role SP z "member to role" po typie celu ServicePrincipal, nazwa roli z Role.DisplayName
+albo celu Role). Stan biezacy: skrypt Piotra POZA repo `PS\SKRYPTY\Entra\Privileged_App_Permissions\Get-PrivilegedAppPermissions.ps1`
+1.0.0 (tylko odczyt; Application.Read.All, RoleManagement.Read.Directory, RoleEligibilitySchedule.Read.Directory potwierdzone
+Find-MgGraphCommand; parser PS 7 i 5.1, PSScriptAnalyzer 0) - strona go nie linkuje. KQL takze w OneDrive Piotra
+`KQL\track_privileged_app_permissions_granted.txt`.
 
 **§5io (22 XII 2026)** — ARTYKUL POMINIETY PRZEZ FILTR + IOC W KQL. Piotr podeslal THN "Ivanti Takes Cloud ITSM Offline
 After Attackers Use Stolen Credentials to Access Microsoft 365" (21 XII 18:53 UTC): portal mial historie Storm-3429 (z

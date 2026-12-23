@@ -1,0 +1,50 @@
+// title: Privileged permissions and directory roles given to applications – the rights that let an app take over other apps
+// date: 2026-12-23
+// product: Entra
+// tables: AuditLogs
+// purpose: Hunting pack Workload identities: Application.ReadWrite.All, AppRoleAssignment.ReadWrite.All, RoleManagement.ReadWrite.Directory and admin roles given to a service principal in 90 days; ByApp marks an application granting them.
+// source: site/data/hunting-packs.json (Hunting & actions > Workload identities)
+// kind: pack
+// author: GuardZilla (Threat Research)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Privileged permissions and directory roles given to applications in the last 90 days (Microsoft Sentinel)
+// A secret works for one application only. To add secrets to OTHER applications, or to raise its own rights, an
+// application needs one of the permissions or roles below. Tier 1 lets it take over other applications or the tenant;
+// tier 2 is broad. ByApp = true means an application gave the right - that is the escalation itself.
+// The audit log only goes back as far as your retention. For the current state list, in Microsoft Graph PowerShell, the app role
+// assignments of the Microsoft Graph service principal (Get-MgServicePrincipalAppRoleAssignedTo) and the directory role
+// assignments whose principal is a service principal (Get-MgRoleManagementDirectoryRoleAssignment -ExpandProperty principal).
+let lookback = 90d;
+let Tier1Perms = dynamic(["Application.ReadWrite.All", "AppRoleAssignment.ReadWrite.All", "RoleManagement.ReadWrite.Directory"]);
+let Tier2Perms = dynamic(["Application.ReadWrite.OwnedBy", "Directory.ReadWrite.All", "Policy.ReadWrite.ConditionalAccess",
+                          "RoleAssignmentSchedule.ReadWrite.Directory", "PrivilegedAccess.ReadWrite.AzureADGroup",
+                          "Mail.ReadWrite", "full_access_as_app"]);
+let Tier1Roles = dynamic(["Global Administrator", "Privileged Role Administrator", "Privileged Authentication Administrator",
+                          "Application Administrator", "Cloud Application Administrator"]);
+let Base = AuditLogs
+    | where TimeGenerated > ago(lookback) and Result =~ "success"
+    | extend Actor = coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName)),
+             ByApp = isnotempty(tostring(InitiatedBy.app.servicePrincipalId)),
+             ActorIP = coalesce(tostring(InitiatedBy.user.ipAddress), tostring(InitiatedBy.app.ipAddress));
+let AppPerms = Base
+    | where OperationName == "Add app role assignment to service principal"
+    | mv-apply mp = TargetResources[0].modifiedProperties on (
+        summarize P = make_bag(bag_pack(tostring(mp.displayName), trim(@'"', tostring(mp.newValue)))))
+    | extend Right = tostring(P["AppRole.Value"]), Grantee = tostring(P["ServicePrincipal.DisplayName"]),
+             GranteeAppId = tostring(P["ServicePrincipal.AppId"]), Resource = tostring(TargetResources[0].displayName)
+    | where Right in (Tier1Perms) or Right in (Tier2Perms)
+    | extend Kind = "Application permission", Tier = iff(Right in (Tier1Perms), 1, 2);
+let DirRoles = Base
+    | where OperationName has "member to role"            // Add member to role, Add eligible member to role, ... in PIM
+    | where OperationName startswith "Add"
+    | mv-expand tr = TargetResources
+    | extend TType = tostring(tr.type), TName = tostring(tr.displayName), TId = tostring(tr.id), TProps = tostring(tr.modifiedProperties)
+    | summarize Grantee = take_anyif(TName, TType =~ "ServicePrincipal"), GranteeId = take_anyif(TId, TType =~ "ServicePrincipal"),
+                RoleTarget = take_anyif(TName, TType =~ "Role"), Props = make_list(TProps)
+        by TimeGenerated, OperationName, CorrelationId, Actor, ByApp, ActorIP
+    | where isnotempty(Grantee)                            // only roles given to a service principal
+    | extend Right = coalesce(extract(@'Role\.DisplayName[^}]*?newValue[^A-Za-z]*([A-Za-z][^"\\]+)', 1, tostring(Props)), RoleTarget)
+    | extend Kind = "Directory role", Tier = iff(Right in (Tier1Roles), 1, 2), Resource = "Microsoft Entra ID", GranteeAppId = "";
+union AppPerms, DirRoles
+| project TimeGenerated, Tier, Kind, Right, Grantee, GranteeAppId, Resource, Actor, ByApp, ActorIP, OperationName, CorrelationId
+| order by Tier asc, ByApp desc, TimeGenerated desc
