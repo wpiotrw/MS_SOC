@@ -2419,6 +2419,93 @@
      "says": "MAI Work Flash rolls out from mid-December 2026 to Frontier users in North America with a Microsoft 365 Copilot licence; users pick it in the Chat model picker and there is no model-specific admin control."
     }
    ]
+  },
+  {
+   "key": "smtp-auth-basic-auth-default-off-2027",
+   "ids": [
+    "MC1603745"
+   ],
+   "title": "SMTP AUTH Basic authentication off by default from late January 2027: find who still submits with it, move to OAuth or exempt",
+   "scriptable": true,
+   "checked": "2026-12-23",
+   "sdk": "Exchange Online PowerShell (ExchangeOnlineManagement module)",
+   "dates": "Rollout from late January 2027, complete by mid-March 2027; act by 29/01/2027; self-service exemption for up to 50 mailboxes until 31/03/2027 (MC1603745, published 23/12/2026).",
+   "blocks": [
+    {
+     "t": "Where SMTP AUTH is allowed: organisation setting and per-mailbox overrides",
+     "kind": "read",
+     "scopes": "Exchange Online: a role that can run Get-TransportConfig and Get-CASMailbox (for example View-Only Organization Management)",
+     "code": "# Read only. Organisation-wide switch and the mailboxes that override it.\nConnect-ExchangeOnline -ShowBanner:$false\nGet-TransportConfig | Format-List SmtpClientAuthenticationDisabled\n# False on a mailbox = SMTP AUTH allowed even if the organisation disables it; blank = follows the organisation setting\nGet-CASMailbox -ResultSize Unlimited |\n    Where-Object { $_.SmtpClientAuthenticationDisabled -eq $false } |\n    Select-Object PrimarySmtpAddress, SmtpClientAuthenticationDisabled |\n    Export-Csv -Path .\\smtp-auth-enabled-mailboxes.csv -NoTypeInformation -Encoding UTF8",
+     "src": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/authenticated-client-smtp-submission"
+    },
+    {
+     "t": "Authentication policies that still allow Basic authentication for SMTP",
+     "kind": "read",
+     "scopes": "Exchange Online: a role that can run Get-AuthenticationPolicy (for example View-Only Organization Management)",
+     "code": "# Read only. An authentication policy with AllowBasicAuthSmtp = True still lets assigned users submit with Basic auth until the change reaches the tenant.\nConnect-ExchangeOnline -ShowBanner:$false\nGet-AuthenticationPolicy | Format-Table Name, AllowBasicAuthSmtp\nGet-OrganizationConfig | Format-List DefaultAuthenticationPolicy, OAuth2ClientProfileEnabled",
+     "src": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/disable-basic-authentication-in-exchange-online"
+    },
+    {
+     "t": "Return mailboxes that no longer need SMTP AUTH to the organisation setting",
+     "kind": "write",
+     "scopes": "Exchange Online: Exchange Administrator (Set-CASMailbox)",
+     "warn": "Run only for mailboxes the SMTP AUTH Clients Submission report shows as unused; a device or app that still sends through them stops sending. Remove -WhatIf after reviewing the output.",
+     "code": "# Write. The text file lists one mailbox per line (alias or address) that you confirmed no longer submits mail with SMTP AUTH.\nConnect-ExchangeOnline -ShowBanner:$false\n$done = Get-Content '<path to text file>'\n$done | ForEach-Object { Set-CASMailbox -Identity $_ -SmtpClientAuthenticationDisabled $null -WhatIf }",
+     "src": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/authenticated-client-smtp-submission"
+    },
+    {
+     "t": "After moving the senders to OAuth, turn SMTP AUTH off for the organisation",
+     "kind": "write",
+     "scopes": "Exchange Online: Exchange Administrator (Set-TransportConfig)",
+     "warn": "Mailboxes with SmtpClientAuthenticationDisabled = False keep SMTP AUTH (also with OAuth); every other mailbox loses it. Check block 1 first and remove -WhatIf after reviewing.",
+     "code": "# Write. Disables SMTP AUTH organisation-wide; per-mailbox overrides (False) still win.\nConnect-ExchangeOnline -ShowBanner:$false\nSet-TransportConfig -SmtpClientAuthenticationDisabled $true -WhatIf\nGet-TransportConfig | Format-List SmtpClientAuthenticationDisabled",
+     "src": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/authenticated-client-smtp-submission"
+    }
+   ],
+   "sources": [
+    {
+     "t": "Message Center MC1603745",
+     "u": "https://deltapulse.app/item/MC1603745",
+     "says": "Exchange Online disables Basic authentication for SMTP AUTH client submission by default from late January 2027 (complete by mid-March); find affected mailboxes with the SMTP AUTH Clients Submission report, move to OAuth, or exempt up to 50 mailboxes until 31 March 2027 with a self-service diagnostic."
+    },
+    {
+     "t": "Microsoft Exchange Team blog: Reminder - SMTP AUTH Basic authentication will be disabled by default soon",
+     "u": "https://techcommunity.microsoft.com/blog/exchange/reminder-smtp-auth-basic-authentication-will-be-disabled-by-default-soon/4583078",
+     "says": "The post the MC links for the step-by-step use of the self-service exemption diagnostic."
+    },
+    {
+     "t": "Microsoft Learn: Enable or disable authenticated client SMTP submission (SMTP AUTH) in Exchange Online",
+     "u": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/authenticated-client-smtp-submission",
+     "says": "Documents the organisation switch (Set-TransportConfig -SmtpClientAuthenticationDisabled) and the per-mailbox override (Set-CASMailbox, $true / $false / $null), and how to list mailboxes by their setting."
+    },
+    {
+     "t": "Microsoft Learn: Disable Basic authentication in Exchange Online",
+     "u": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/disable-basic-authentication-in-exchange-online",
+     "says": "Authentication policies (AllowBasicAuthSmtp) can block Basic auth for SMTP per user, even when SMTP AUTH itself is enabled."
+    }
+   ]
+  },
+  {
+   "key": "clipchamp-usage-report-preview",
+   "ids": [
+    "MC1601847"
+   ],
+   "title": "Microsoft 365 admin center: Clipchamp usage report (preview from late December 2026, GA February 2027)",
+   "scriptable": false,
+   "checked": "2026-12-23",
+   "why": "The post adds a report page under Reports > Usage > Clipchamp with CSV export in the Microsoft 365 admin center; this routine found no Microsoft Graph reports API or PowerShell cmdlet for Clipchamp usage, so no script is offered.",
+   "sources": [
+    {
+     "t": "Message Center MC1601847",
+     "u": "https://deltapulse.app/item/MC1601847",
+     "says": "A Clipchamp usage report (Editor and Player active users, daily trend, per-user offering, active days, last activity; 7/28/90/180 days; CSV export) rolls out in preview from late December 2026 and to GA by mid-February 2027; no admin action."
+    },
+    {
+     "t": "Microsoft Learn: Microsoft Clipchamp usage report",
+     "u": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/clipchamp-activity",
+     "says": "The Learn page the MC links for the new report in the Microsoft 365 admin center."
+    }
+   ]
   }
  ]
 }
