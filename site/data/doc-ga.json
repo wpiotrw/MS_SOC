@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T06:46:24Z",
+ "generated": "2026-12-23T05:57:41Z",
  "source": "tools/doc_ga.py (CLAUDE.md 5eo)",
  "sources": [
   {
@@ -14,11 +14,25 @@
    "url": "https://github.com/MicrosoftDocs/entra-docs",
    "state": "ok",
    "commits": 105,
-   "events": 13,
-   "since": "2026-10-23"
+   "events": 14,
+   "since": "2026-10-24"
   }
  ],
  "events": [
+  {
+   "url": "https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-configure-home-network-support",
+   "title": "Configure home network support for Microsoft Entra Private Access",
+   "before": "Configure home network support for Microsoft Entra Private Access (preview)",
+   "date": "2026-12-22",
+   "how": [
+    "repo"
+   ],
+   "repo": "Microsoft Entra documentation",
+   "commit": "https://github.com/MicrosoftDocs/entra-docs/commit/e56221487dd493f872cfb6acfccc3a0ed5720574",
+   "commitMsg": "Update home network support documentation for GA (#15381)",
+   "evidence": "Microsoft's commit of 2026-12-22 removed the preview label from the page heading",
+   "announced": true
+  },
   {
    "url": "https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-configure-cloud-firewall-clients",
    "title": "Configure cloud firewall for Global Secure Access clients",

@@ -1,7 +1,7 @@
 {
- "read": "2026-12-22",
+ "read": "2026-12-23",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 688,
+ "count": 692,
  "note": null,
  "messages": [
   {
@@ -17764,29 +17764,6 @@
    "rm": []
   },
   {
-   "id": "MC1584733",
-   "title": "Updates available for Microsoft 365 Apps for all channels",
-   "services": [
-    "Microsoft 365 apps"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-12-09",
-   "end": "2026-12-23",
-   "modified": "2026-12-09",
-   "tags": [
-    "Feature update"
-   ],
-   "summary": "We've released updates to the following update channels for Microsoft 365 Apps: Current Channel Monthly Enterprise Channel Semi-Annual Enterprise Channel [When this will happen:] We'll be gradually rolling out these updates of Microsoft 365 Apps to users on those update channels starting December 8th, 2026 (PST). [How this will affect your organization:] If your Microsoft 365 Apps clients are conf…",
-   "when": "We'll be gradually rolling out these updates of Microsoft 365 Apps to users on those update channels starting December 8th, 2026 (PST).",
-   "prepare": "To get more details about these updates view the following release notes: Current Channel. Monthly Enterprise Channel. Semi-Annual Enterprise Channel.",
-   "dates": [],
-   "bodyHash": "19d20979d241fcba",
-   "rm": []
-  },
-  {
    "id": "MC1584763",
    "title": "The December 2026 Scan Cab is available",
    "services": [
@@ -19263,6 +19240,135 @@
    "rm": []
   },
   {
+   "id": "MC1603745",
+   "title": "Reminder: SMTP AUTH Basic authentication will be disabled by default starting late January 2027",
+   "services": [
+    "Exchange Online"
+   ],
+   "category": "preventOrFixIssue",
+   "severity": "high",
+   "major": false,
+   "actionBy": "2027-01-29",
+   "start": "2026-12-23",
+   "end": "2027-05-11",
+   "modified": "2026-12-23",
+   "tags": [
+    "Admin impact"
+   ],
+   "summary": "[What and why] As announced earlier this year, Exchange Online will soon disable Basic authentication for SMTP AUTH client submission by default. The rollout starts in late January 2027 and will reach tenants gradually. [Rollout schedule] General Availability (Worldwide, GCC, GCC High, DoD): We will begin rolling out on late January 2027 and expect to complete by mid-March 2027. [Impact on your or…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "The rollout starts in late January 2027 and will reach tenants gradually.",
+    "General Availability (Worldwide, GCC, GCC High, DoD): We will begin rolling out on late January 2027 and expect to complete by mid-March 2027.",
+    "For those needing more time who have not contacted support to request an exemption yet, you can use the new self-service diagnostic to exempt up to 50 mailboxes until March 31, 2027."
+   ],
+   "bodyHash": "93a6fd4fe00560ca",
+   "rm": []
+  },
+  {
+   "id": "MC1603746",
+   "title": "AI-powered workflows in SharePoint",
+   "services": [
+    "SharePoint Online"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-23",
+   "end": "2027-04-01",
+   "modified": "2026-12-23",
+   "tags": [
+    "New feature"
+   ],
+   "summary": "[Introduction] We are introducing AI-powered workflows in SharePoint, enabling users to automate business processes by combining AI capabilities with existing workflow actions. Users can create workflows using natural language, incorporate AI steps that analyze and reason over SharePoint content, and automatically run workflows based on triggers or schedules. For example, when a new document is up…",
+   "when": "General Availability (Worldwide): We will begin rolling out on early January 2027 and expect to complete by late January 2027. .",
+   "prepare": "We recommend that administrators take the following steps to prepare: Review your organization's Copilot Studio billing configuration, Copilot Credits availability, and applicable spending policies. Inform users that running AI-powered workflows consumes Copilot Credits. Communicate this change to users and update relevant internal documentation and training materials. .",
+   "dates": [
+    "General Availability (Worldwide): We will begin rolling out on early January 2027 and expect to complete by late January 2027."
+   ],
+   "bodyHash": "04563d19e99a8581",
+   "rm": []
+  },
+  {
+   "id": "MC1603750",
+   "title": "iOS 27: Blocked websites may remain accessible in Microsoft Defender for Endpoint",
+   "services": [
+    "Microsoft Defender XDR"
+   ],
+   "category": "preventOrFixIssue",
+   "severity": "high",
+   "major": false,
+   "actionBy": "2027-03-31",
+   "start": "2026-12-23",
+   "end": "2027-05-30",
+   "modified": "2026-12-23",
+   "tags": [
+    "User impact"
+   ],
+   "summary": "[Introduction] On iOS 27, websites blocked by Microsoft Defender for Endpoint Web Protection may still open in the browser. This behavior is associated with Apple's new Connectivity Assist feature, which can switch website requests from Wi-Fi to cellular data, and open a website blocked by Web Protection. [When this will happen:] This is an ongoing issue affecting devices running iOS 27 with Conne…",
+   "when": "This is an ongoing issue affecting devices running iOS 27 with Connectivity Assist enabled. Apple has confirmed they are working on a fix, but no fix timeline has been established yet. This advisory will remain active while the issue is ongoing. .",
+   "prepare": "Keep Defender Web Protection enabled and ask end users to turn off Connectivity Assist by following these steps: . Open Settings on their devices. Tap Wi-Fi. Turn off Connectivity Assist for the device-level setting on this page. Then tap the ⓘ next to each connected Wi-Fi network. Turn off Connectivity Assist for each Wi-Fi network. . This is a device-level setting that end users will need to change on their own devices; admins should communicat…",
+   "dates": [],
+   "bodyHash": "bfd8e374b0679eaa",
+   "rm": []
+  },
+  {
+   "id": "MC1603751",
+   "title": "1080p Resolution Support for Microsoft Teams Town Hall Silent Testing",
+   "services": [
+    "Microsoft Teams"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-23",
+   "end": "2027-04-01",
+   "modified": "2026-12-23",
+   "tags": [
+    "New feature"
+   ],
+   "summary": "[What and Why:] IT administrators can now select 720p or 1080p (4 Mbps) when scheduling a Microsoft Teams Town Hall silent test through the Teams Admin Center (TAC). This lets organizations test network readiness using the resolution and bitrate planned for an upcoming Town Hall event. [Rollout Schedule:] General Availability (Worldwide): We will begin rolling out in mid January 2027 and expect to…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "General Availability (Worldwide): We will begin rolling out in mid January 2027 and expect to complete by late January 2027."
+   ],
+   "bodyHash": "2d929771487ed53d",
+   "rm": [
+    "582565"
+   ]
+  },
+  {
+   "id": "MC1603756",
+   "title": "Microsoft Planner: Introducing a new Blocked status and editable Completion (%) column",
+   "services": [
+    "Planner"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-23",
+   "end": "2027-02-19",
+   "modified": "2026-12-23",
+   "tags": [
+    "Admin impact",
+    "New feature",
+    "User impact"
+   ],
+   "summary": "[What and why] We are introducing a new Blocked status and an editable Completion (%) column in Microsoft Planner, giving teams a more precise way to communicate task progress. This rollout supports EVO plans only , excluding legacy To Do and Premium plans. Because Blocked is a new status value, legacy clients won't support it and will continue to map status from Completion (%) as they do today. […",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "General Availability (Worldwide): Rollout will begin in mid-January 2027 and is expected to complete by mid-January 2027."
+   ],
+   "bodyHash": "ffab288a60c31d74",
+   "rm": []
+  },
+  {
    "id": "MC676299",
    "title": "(Updated) Retirement of Exchange Web Services in Exchange Online",
    "services": [
@@ -19543,27 +19649,6 @@
   }
  ],
  "changes": [
-  {
-   "date": "2026-11-22",
-   "id": "MC1188937",
-   "type": "removed",
-   "title": "WINS removal: Moving forward with modern name resolution",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-22",
-   "id": "MC1470884",
-   "type": "removed",
-   "title": "Microsoft Purview eDiscovery: Select user-owned SharePoint Embedded containers as a data source",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-22",
-   "id": "MC1472592",
-   "type": "removed",
-   "title": "(Updated) Microsoft Purview: Auto-expanding archive capacity increases to 3 TB for eligible mailboxes",
-   "fields": {}
-  },
   {
    "date": "2026-11-23",
    "id": "MC1521616",
@@ -23756,6 +23841,48 @@
      "1112a80f25c0d4bf"
     ]
    }
+  },
+  {
+   "date": "2026-12-23",
+   "id": "MC1603745",
+   "type": "new",
+   "title": "Reminder: SMTP AUTH Basic authentication will be disabled by default starting late January 2027",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-23",
+   "id": "MC1603746",
+   "type": "new",
+   "title": "AI-powered workflows in SharePoint",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-23",
+   "id": "MC1603750",
+   "type": "new",
+   "title": "iOS 27: Blocked websites may remain accessible in Microsoft Defender for Endpoint",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-23",
+   "id": "MC1603751",
+   "type": "new",
+   "title": "1080p Resolution Support for Microsoft Teams Town Hall Silent Testing",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-23",
+   "id": "MC1603756",
+   "type": "new",
+   "title": "Microsoft Planner: Introducing a new Blocked status and editable Completion (%) column",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-23",
+   "id": "MC1584733",
+   "type": "removed",
+   "title": "Updates available for Microsoft 365 Apps for all channels",
+   "fields": {}
   }
  ]
 }
