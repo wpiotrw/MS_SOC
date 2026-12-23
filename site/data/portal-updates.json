@@ -2,6 +2,14 @@
  "about": "What changed in the Guardzilla portal itself - written for its readers, newest first. CLAUDE.md 5hz: every change of the portal that a reader can see adds one entry here (id = the section, date = the day it went live).",
  "updates": [
   {
+   "id": "5ip-c",
+   "date": "2026-12-23",
+   "type": "fixed",
+   "title": "Workload identities: the licence explained more precisely",
+   "text": "The licence note now separates two things: service principals can appear in the picker of a new Conditional Access policy, but Microsoft requires Workload ID Premium to create or change such a policy. It also corrects a statement about risk: detections for workload identities are raised without the licence, with limited details; full details and risk-based policies need Premium.",
+   "open": "hunting"
+  },
+  {
    "id": "5ip-b",
    "date": "2026-12-23",
    "type": "new",
