@@ -271,7 +271,7 @@
     "Compare with the other methods' includeTargets when you review the authentication methods policy"
    ],
    "basis": "name",
-   "checked": "2026-12-08",
+   "checked": "2026-12-23",
    "articles": [
     {
      "title": "ScubaGear sample report (ScubaResults JSON) showing authenticationMethodConfigurations('FederatedIdentityCredential')",
@@ -299,7 +299,9 @@
    "searched": [
     "Microsoft Learn MCP: \"federatedIdentityCredentialAuthenticationMethodConfiguration authentication methods policy\" (23 Nov 2026) - the Graph authentication methods policies overview still lists ten method configurations and no federated identity credential method",
     "Microsoft Learn MCP: \"federatedIdentityCredentialAuthenticationMethodConfiguration authentication methods policy\" (8 Dec 2026) - the Graph authentication methods policies overview still lists ten method configurations and no federated identity credential method",
-    "WebSearch: \"federatedIdentityCredentialAuthenticationMethodConfiguration\" (8 Dec 2026) - only Learn pages on app federated identity credentials (workload identity federation) and unrelated Oracle docs; nothing on this authentication method"
+    "WebSearch: \"federatedIdentityCredentialAuthenticationMethodConfiguration\" (8 Dec 2026) - only Learn pages on app federated identity credentials (workload identity federation) and unrelated Oracle docs; nothing on this authentication method",
+    "Microsoft Learn MCP: \"federatedIdentityCredentialAuthenticationMethodConfiguration authentication methods policy\" (23 Dec 2026) - the Graph authentication methods policies overview still lists ten method configurations and no federated identity credential method",
+    "WebSearch: \"federatedIdentityCredentialAuthenticationMethodConfiguration\" (23 Dec 2026) - only pages about federated identity credentials on applications (workload identity federation) and unrelated Oracle docs; nothing on this method"
    ]
   },
   "federatedIdentityCredentialAuthenticationMethodConfiguration|profiles": {
@@ -310,7 +312,7 @@
     "Keep it on the watch list with includeTargets of the same method"
    ],
    "basis": "name",
-   "checked": "2026-12-08",
+   "checked": "2026-12-23",
    "articles": [
     {
      "title": "ScubaGear sample report (ScubaResults JSON) showing FederatedIdentityCredential profiles",
@@ -338,7 +340,9 @@
    "searched": [
     "Microsoft Learn MCP: \"federatedIdentityCredentialAuthenticationMethodConfiguration authentication methods policy\" (23 Nov 2026) - the Graph authentication methods policies overview still lists ten method configurations and no federated identity credential method",
     "Microsoft Learn MCP: \"federatedIdentityCredentialAuthenticationMethodConfiguration authentication methods policy\" (8 Dec 2026) - the Graph authentication methods policies overview still lists ten method configurations and no federated identity credential method",
-    "WebSearch: \"federatedIdentityCredentialAuthenticationMethodConfiguration\" (8 Dec 2026) - only Learn pages on app federated identity credentials (workload identity federation) and unrelated Oracle docs; nothing on this authentication method"
+    "WebSearch: \"federatedIdentityCredentialAuthenticationMethodConfiguration\" (8 Dec 2026) - only Learn pages on app federated identity credentials (workload identity federation) and unrelated Oracle docs; nothing on this authentication method",
+    "Microsoft Learn MCP: \"federatedIdentityCredentialAuthenticationMethodConfiguration authentication methods policy\" (23 Dec 2026) - the Graph authentication methods policies overview still lists ten method configurations and no federated identity credential method",
+    "WebSearch: \"federatedIdentityCredentialAuthenticationMethodConfiguration\" (23 Dec 2026) - only pages about federated identity credentials on applications (workload identity federation) and unrelated Oracle docs; nothing on this method"
    ]
   },
   "conditionalAccessApplications|includeAgentActions": {
