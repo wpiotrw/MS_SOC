@@ -165,6 +165,14 @@
 "iocs": [],
 "read": "2026-12-18"
 },
+"https://techcommunity.microsoft.com/t5/microsoft-defender-blog/part-4-see-investigate-and-measure-email-and-collaboration/ba-p/4562274": {
+"iocs": [],
+"read": "2026-12-23"
+},
+"https://techcommunity.microsoft.com/t5/microsoft-defender-blog/protect-against-agentic-offensive-frameworks-with-microsoft/ba-p/4583399": {
+"iocs": [],
+"read": "2026-12-23"
+},
 "https://thehackernews.com/2026/10/attackers-use-microsoft-teams-it.html": {
 "iocs": [
 [
@@ -263,9 +271,163 @@
 "iocs": [],
 "read": "2026-12-18"
 },
+"https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html": {
+"iocs": [],
+"read": "2026-12-23"
+},
+"https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html": {
+"iocs": [
+[
+"ip",
+"43.129.162.44",
+"In the text: IP : 43[.]129[.]162[.]44 IP : 43[.]132[.]115[.]221 IP : 43[.]132[.]131[.]52 IP : 43[.]132[.]192[.]10 IP : 43[.]132[.]193[.]105 IP : 43[.]132[.]198[.]185 IP : 43[.]135[.]15[.]21 IP "
+],
+[
+"ip",
+"43.132.115.221",
+"In the text: IP : 43[.]129[.]162[.]44 IP : 43[.]132[.]115[.]221 IP : 43[.]132[.]131[.]52 IP : 43[.]132[.]192[.]10 IP : 43[.]132[.]193[.]105 IP : 43[.]132[.]198[.]185 IP : 43[.]135[.]15[.]21 IP "
+],
+[
+"ip",
+"43.132.131.52",
+"In the text: IP : 43[.]129[.]162[.]44 IP : 43[.]132[.]115[.]221 IP : 43[.]132[.]131[.]52 IP : 43[.]132[.]192[.]10 IP : 43[.]132[.]193[.]105 IP : 43[.]132[.]198[.]185 IP : 43[.]135[.]15[.]21 IP "
+],
+[
+"ip",
+"43.132.192.10",
+"In the text: IP : 43[.]129[.]162[.]44 IP : 43[.]132[.]115[.]221 IP : 43[.]132[.]131[.]52 IP : 43[.]132[.]192[.]10 IP : 43[.]132[.]193[.]105 IP : 43[.]132[.]198[.]185 IP : 43[.]135[.]15[.]21 IP "
+],
+[
+"ip",
+"43.132.193.105",
+"In the text: IP : 43[.]129[.]162[.]44 IP : 43[.]132[.]115[.]221 IP : 43[.]132[.]131[.]52 IP : 43[.]132[.]192[.]10 IP : 43[.]132[.]193[.]105 IP : 43[.]132[.]198[.]185 IP : 43[.]135[.]15[.]21 IP "
+],
+[
+"ip",
+"43.132.198.185",
+"In the text: IP : 43[.]129[.]162[.]44 IP : 43[.]132[.]115[.]221 IP : 43[.]132[.]131[.]52 IP : 43[.]132[.]192[.]10 IP : 43[.]132[.]193[.]105 IP : 43[.]132[.]198[.]185 IP : 43[.]135[.]15[.]21 IP "
+],
+[
+"ip",
+"43.135.15.21",
+"In the text: IP : 43[.]129[.]162[.]44 IP : 43[.]132[.]115[.]221 IP : 43[.]132[.]131[.]52 IP : 43[.]132[.]192[.]10 IP : 43[.]132[.]193[.]105 IP : 43[.]132[.]198[.]185 IP : 43[.]135[.]15[.]21 IP "
+],
+[
+"ip",
+"43.135.19.148",
+"In the text: IP : 43[.]129[.]162[.]44 IP : 43[.]132[.]115[.]221 IP : 43[.]132[.]131[.]52 IP : 43[.]132[.]192[.]10 IP : 43[.]132[.]193[.]105 IP : 43[.]132[.]198[.]185 IP : 43[.]135[.]15[.]21 IP "
+],
+[
+"ip",
+"43.135.41.35",
+"In the text: IP : 43[.]129[.]162[.]44 IP : 43[.]132[.]115[.]221 IP : 43[.]132[.]131[.]52 IP : 43[.]132[.]192[.]10 IP : 43[.]132[.]193[.]105 IP : 43[.]132[.]198[.]185 IP : 43[.]135[.]15[.]21 IP "
+],
+[
+"ip",
+"43.135.87.132",
+"In the text: IP : 43[.]129[.]162[.]44 IP : 43[.]132[.]115[.]221 IP : 43[.]132[.]131[.]52 IP : 43[.]132[.]192[.]10 IP : 43[.]132[.]193[.]105 IP : 43[.]132[.]198[.]185 IP : 43[.]135[.]15[.]21 IP "
+],
+[
+"ip",
+"43.154.207.124",
+"In the text: IP : 43[.]129[.]162[.]44 IP : 43[.]132[.]115[.]221 IP : 43[.]132[.]131[.]52 IP : 43[.]132[.]192[.]10 IP : 43[.]132[.]193[.]105 IP : 43[.]132[.]198[.]185 IP : 43[.]135[.]15[.]21 IP "
+],
+[
+"ip",
+"43.159.193.195",
+"In the text: IP : 43[.]129[.]162[.]44 IP : 43[.]132[.]115[.]221 IP : 43[.]132[.]131[.]52 IP : 43[.]132[.]192[.]10 IP : 43[.]132[.]193[.]105 IP : 43[.]132[.]198[.]185 IP : 43[.]135[.]15[.]21 IP "
+],
+[
+"ip",
+"43.162.132.81",
+"In the text: IP : 43[.]129[.]162[.]44 IP : 43[.]132[.]115[.]221 IP : 43[.]132[.]131[.]52 IP : 43[.]132[.]192[.]10 IP : 43[.]132[.]193[.]105 IP : 43[.]132[.]198[.]185 IP : 43[.]135[.]15[.]21 IP "
+],
+[
+"ip",
+"43.162.133.89",
+"In the text: IP : 43[.]129[.]162[.]44 IP : 43[.]132[.]115[.]221 IP : 43[.]132[.]131[.]52 IP : 43[.]132[.]192[.]10 IP : 43[.]132[.]193[.]105 IP : 43[.]132[.]198[.]185 IP : 43[.]135[.]15[.]21 IP "
+],
+[
+"ip",
+"43.162.217.241",
+"In the text: IP : 43[.]129[.]162[.]44 IP : 43[.]132[.]115[.]221 IP : 43[.]132[.]131[.]52 IP : 43[.]132[.]192[.]10 IP : 43[.]132[.]193[.]105 IP : 43[.]132[.]198[.]185 IP : 43[.]135[.]15[.]21 IP "
+],
+[
+"ip",
+"101.32.72.225",
+"In the text: IP : 43[.]129[.]162[.]44 IP : 43[.]132[.]115[.]221 IP : 43[.]132[.]131[.]52 IP : 43[.]132[.]192[.]10 IP : 43[.]132[.]193[.]105 IP : 43[.]132[.]198[.]185 IP : 43[.]135[.]15[.]21 IP "
+],
+[
+"ip",
+"101.32.76.2",
+"In the text: IP : 43[.]129[.]162[.]44 IP : 43[.]132[.]115[.]221 IP : 43[.]132[.]131[.]52 IP : 43[.]132[.]192[.]10 IP : 43[.]132[.]193[.]105 IP : 43[.]132[.]198[.]185 IP : 43[.]135[.]15[.]21 IP "
+],
+[
+"ip",
+"101.32.202.214",
+"In the text: IP : 43[.]129[.]162[.]44 IP : 43[.]132[.]115[.]221 IP : 43[.]132[.]131[.]52 IP : 43[.]132[.]192[.]10 IP : 43[.]132[.]193[.]105 IP : 43[.]132[.]198[.]185 IP : 43[.]135[.]15[.]21 IP "
+],
+[
+"ip",
+"101.32.207.229",
+"In the text: IP : 43[.]129[.]162[.]44 IP : 43[.]132[.]115[.]221 IP : 43[.]132[.]131[.]52 IP : 43[.]132[.]192[.]10 IP : 43[.]132[.]193[.]105 IP : 43[.]132[.]198[.]185 IP : 43[.]135[.]15[.]21 IP "
+],
+[
+"ip",
+"119.28.10.96",
+"In the text: IP : 43[.]129[.]162[.]44 IP : 43[.]132[.]115[.]221 IP : 43[.]132[.]131[.]52 IP : 43[.]132[.]192[.]10 IP : 43[.]132[.]193[.]105 IP : 43[.]132[.]198[.]185 IP : 43[.]135[.]15[.]21 IP "
+],
+[
+"ip",
+"124.156.107.54",
+"In the text: IP : 43[.]129[.]162[.]44 IP : 43[.]132[.]115[.]221 IP : 43[.]132[.]131[.]52 IP : 43[.]132[.]192[.]10 IP : 43[.]132[.]193[.]105 IP : 43[.]132[.]198[.]185 IP : 43[.]135[.]15[.]21 IP "
+],
+[
+"ip",
+"129.226.67.248",
+"In the text: IP : 43[.]129[.]162[.]44 IP : 43[.]132[.]115[.]221 IP : 43[.]132[.]131[.]52 IP : 43[.]132[.]192[.]10 IP : 43[.]132[.]193[.]105 IP : 43[.]132[.]198[.]185 IP : 43[.]135[.]15[.]21 IP "
+],
+[
+"ip",
+"150.109.104.46",
+"In the text: IP : 43[.]129[.]162[.]44 IP : 43[.]132[.]115[.]221 IP : 43[.]132[.]131[.]52 IP : 43[.]132[.]192[.]10 IP : 43[.]132[.]193[.]105 IP : 43[.]132[.]198[.]185 IP : 43[.]135[.]15[.]21 IP "
+]
+],
+"read": "2026-12-23"
+},
 "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html": {
 "iocs": [],
 "read": "2026-12-22"
+},
+"https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html": {
+"iocs": [
+[
+"domain",
+"noacss.pk",
+"In the text: The discovery, reported by ZeroBEC, comes after it identified a phishing campaign on December 11, 2026, disguised as an Adobe Sign request lure containing a funding agreement PDF a"
+],
+[
+"domain",
+"98oiukjq.f1maimigp.com",
+"In the text: Once the fake document challenge is complete, the browser is redirected to a Microsoft 365 lookalike login page hosted on \"98oiukjq.f1maimigp[.]com\" (with \"av.f1maimigp[.]com\" hard"
+],
+[
+"domain",
+"av.f1maimigp.com",
+"In the text: Once the fake document challenge is complete, the browser is redirected to a Microsoft 365 lookalike login page hosted on \"98oiukjq.f1maimigp[.]com\" (with \"av.f1maimigp[.]com\" hard"
+],
+[
+"ip",
+"94.154.32.198",
+"In the text: ZeroBEC said it identified some level of source code overlap between Demon Cookies and DEBULL JavaScript, adding it identified two Microsoft 365 sign-ins for the same compromised a"
+],
+[
+"domain",
+"sip.refund.ac",
+"In the text: Infrastructure linked to the operation (\"sip.refund[.]ac\") has been found to stage a browser-based softphone running as a Telegram Mini App and JuggedSMS, a two-way SMS and MMS too"
+]
+],
+"read": "2026-12-23"
 },
 "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html": {
 "iocs": [],
@@ -3460,5 +3622,134 @@
 "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/": {
 "iocs": [],
 "read": "2026-12-22"
+},
+"https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/": {
+"iocs": [],
+"read": "2026-12-23"
+},
+"https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/": {
+"iocs": [
+[
+"ip",
+"43.162.217.241",
+"IOC table: Service principal sign-ins and Microsoft Graph activity observed by Microsoft"
+],
+[
+"ip",
+"43.162.133.89",
+"IOC table: Service principal sign-ins and Microsoft Graph activity observed by Microsoft"
+],
+[
+"ip",
+"119.28.10.96",
+"IOC table: Service principal sign-ins and Microsoft Graph activity observed by Microsoft"
+],
+[
+"ip",
+"101.32.76.2",
+"IOC table: Service principal sign-ins and Microsoft Graph activity observed by Microsoft"
+],
+[
+"ip",
+"43.132.115.221",
+"IOC table: Service principal sign-ins and Microsoft Graph activity observed by Microsoft"
+],
+[
+"ip",
+"43.132.131.52",
+"IOC table: Service principal sign-ins and Microsoft Graph activity observed by Microsoft"
+],
+[
+"ip",
+"43.162.132.81",
+"IOC table: Service principal sign-ins and Microsoft Graph activity observed by Microsoft"
+],
+[
+"ip",
+"101.32.72.225",
+"IOC table: Service principal sign-ins and Microsoft Graph activity observed by Microsoft"
+],
+[
+"ip",
+"43.132.193.105",
+"IOC table: Service principal sign-ins and Microsoft Graph activity observed by Microsoft"
+],
+[
+"ip",
+"43.154.207.124",
+"IOC table: Service principal sign-ins and Microsoft Graph activity observed by Microsoft"
+],
+[
+"ip",
+"129.226.120.225",
+"IOC table: Service principal sign-ins and Microsoft Graph activity observed by Microsoft"
+],
+[
+"ip",
+"43.135.41.35",
+"IOC table: Service principal sign-ins and Microsoft Graph activity observed by Microsoft; also in Ivanti&#8217;s advisory"
+],
+[
+"ip",
+"43.135.19.148",
+"IOC table: Service principal sign-ins and Microsoft Graph activity observed by Microsoft; also in Ivanti&#8217;s advisory"
+],
+[
+"ip",
+"43.129.162.44",
+"IOC table: Service principal sign-ins and Microsoft Graph activity observed by Microsoft; also in Ivanti&#8217;s advisory"
+],
+[
+"ip",
+"43.135.87.132",
+"IOC table: Service principal sign-ins and Microsoft Graph activity observed by Microsoft; also in Ivanti&#8217;s advisory"
+],
+[
+"ip",
+"43.135.15.21",
+"IOC table: Service principal sign-ins and Microsoft Graph activity observed by Microsoft; also in Ivanti&#8217;s advisory"
+],
+[
+"ip",
+"43.132.198.185",
+"IOC table: Service principal sign-ins and Microsoft Graph activity observed by Microsoft; also in Ivanti&#8217;s advisory"
+],
+[
+"ip",
+"43.132.192.10",
+"IOC table: Service principal sign-ins and Microsoft Graph activity observed by Microsoft; also in Ivanti&#8217;s advisory"
+],
+[
+"ip",
+"101.32.202.214",
+"IOC table: Service principal sign-ins and Microsoft Graph activity observed by Microsoft; also in Ivanti&#8217;s advisory"
+],
+[
+"ip",
+"124.156.107.54",
+"IOC table: Service principal sign-ins and Microsoft Graph activity observed by Microsoft; also in Ivanti&#8217;s advisory"
+],
+[
+"ip",
+"43.159.193.195",
+"IOC table: Service principal sign-ins and Microsoft Graph activity observed by Microsoft; also in Ivanti&#8217;s advisory"
+],
+[
+"ip",
+"150.109.104.46",
+"IOC table: Service principal sign-ins and Microsoft Graph activity observed by Microsoft; also in Ivanti&#8217;s advisory"
+],
+[
+"ip",
+"101.32.207.229",
+"IOC table: Service principal sign-ins and Microsoft Graph activity observed by Microsoft; also in Ivanti&#8217;s advisory"
+],
+[
+"ip",
+"129.226.67.248",
+"IOC table: Listed in Ivanti&#8217;s advisory"
+]
+],
+"read": "2026-12-23"
 }
 }
