@@ -1,10 +1,10 @@
 {
- "read": "2026-12-16T17:10Z",
+ "read": "2026-12-23T18:26Z",
  "source": "merill/microsoft-info (another tenant, twice a day)",
  "sourceLabel": "merill/microsoft-info (another tenant, twice a day)",
  "sourceNote": "public repository: merill/microsoft-info (another tenant, twice a day)",
  "thereRead": null,
- "ourRead": "2026-12-16T17:09Z",
+ "ourRead": "2026-12-18T17:44Z",
  "keepDays": 90,
  "counts": {
   "rolesThere": 0,
@@ -14,6 +14,20 @@
  },
  "roles": {},
  "events": [
+  {
+   "day": "2026-12-23",
+   "name": "Graph permissions",
+   "change": "perms-there-only",
+   "actions": [
+    "AiTeammate.ManageSelected",
+    "CredentialProvenance.ReadWrite.All",
+    "IdentityVerification.Read",
+    "IdentityVerification.Read.All",
+    "IdentityVerification.ReadWrite.All",
+    "Policy.Read.PasswordManagement",
+    "Policy.ReadWrite.PasswordManagement"
+   ]
+  },
   {
    "day": "2026-12-16",
    "name": "Graph permissions",
@@ -43,10 +57,34 @@
    ]
   }
  ],
- "permsThereOnly": [],
- "permsFirst": {},
+ "permsThereOnly": [
+  "AiTeammate.ManageSelected",
+  "CredentialProvenance.ReadWrite.All",
+  "IdentityVerification.Read",
+  "IdentityVerification.Read.All",
+  "IdentityVerification.ReadWrite.All",
+  "Policy.Read.PasswordManagement",
+  "Policy.ReadWrite.PasswordManagement"
+ ],
+ "permsFirst": {
+  "AiTeammate.ManageSelected": "2026-12-23",
+  "CredentialProvenance.ReadWrite.All": "2026-12-23",
+  "IdentityVerification.Read": "2026-12-23",
+  "IdentityVerification.Read.All": "2026-12-23",
+  "IdentityVerification.ReadWrite.All": "2026-12-23",
+  "Policy.Read.PasswordManagement": "2026-12-23",
+  "Policy.ReadWrite.PasswordManagement": "2026-12-23"
+ },
  "actionsThereOnly": [],
  "actionsFirst": {},
- "permsText": {},
+ "permsText": {
+  "AiTeammate.ManageSelected": "Allows the app to create AI teammates and read lifecycle operation status for selected AI teammates the signed-in user can access, on behalf of the signed-in user.",
+  "CredentialProvenance.ReadWrite.All": "Allows the app to read and write identity-verification provenance (Chain of Trust) on user credentials without a signed-in user.",
+  "IdentityVerification.Read": "Allows the app to read the signed-in user's identity verification status on their behalf.",
+  "IdentityVerification.Read.All": "Allows the app to read identity verification status and verification events for all users in your organization without a signed-in user.",
+  "IdentityVerification.ReadWrite.All": "Allows the app to read and update identity verification status and verification events for all users in your organization without a signed-in user.",
+  "Policy.Read.PasswordManagement": "Allows the application to read the organization's password management policy without a signed-in user.",
+  "Policy.ReadWrite.PasswordManagement": "Allows the application to read and update the organization's password management policy without a signed-in user."
+ },
  "actionsText": {}
 }
