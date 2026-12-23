@@ -1,0 +1,24 @@
+// title: Clicks and mail with the Demon Cookies domains (Defender XDR)
+// date: 2026-12-23
+// product: Defender for Office 365
+// tables: EmailEvents, EmailUrlInfo, UrlClickEvents
+// purpose: Threat Research: Demon Cookies: AitM phishing kit with an Adobe Sign lure and a fake local verification code takes over Microsoft 365 accounts despite MFA
+// source: https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Demon Cookies AitM phishing kit - lure and lookalike domains (ZeroBEC via The Hacker News, 22 Dec 2026)
+// Microsoft Defender XDR advanced hunting - Defender for Office 365 P2 (EmailUrlInfo, EmailEvents, UrlClickEvents)
+let lookback = 30d;
+let domains = dynamic(["noacss.pk","f1maimigp.com"]);
+let mails = EmailUrlInfo
+  | where Timestamp > ago(lookback)
+  | where UrlDomain has_any (domains)
+  | join kind=inner (EmailEvents | where Timestamp > ago(lookback)) on NetworkMessageId
+  | project Timestamp, Kind = "mail", Recipient = RecipientEmailAddress, SenderFromAddress, Subject, Url, DeliveryAction;
+let clicks = UrlClickEvents
+  | where Timestamp > ago(lookback)
+  | where Url has_any (domains)
+  | project Timestamp, Kind = "click", Recipient = AccountUpn, SenderFromAddress = "", Subject = "", Url, DeliveryAction = ActionType;
+union mails, clicks
+| order by Timestamp asc

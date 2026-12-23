@@ -1,0 +1,20 @@
+// title: One IP address failing app-only sign-in to three or more applications with invalid or expired client secret errors (7000215, 7000222, 700016, 700027), the Storm
+// date: 2026-12-23
+// product: Entra
+// tables: AADServicePrincipalSignInLogs
+// purpose: One row per IP and hour with three or more distinct applications failing. Works with no IOC at all, so it still fires after the actor changes addresses. A misconfigured integration produces the same errors: check the application owner before you act. Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 23 Dec 2026 - one address failing app-only sign-in to several applications (Storm-3429 pattern)
+// AADServicePrincipalSignInLogs (diagnostic category ServicePrincipalSignInLogs; Entra ID P1/P2). Table: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs
+// Error codes from the Microsoft Security Blog, 23 Dec 2026: https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/
+// Not run against a tenant in this pass.
+let codes = dynamic(["7000215", "7000222", "700016", "700027"]);
+AADServicePrincipalSignInLogs
+| where TimeGenerated > ago(14d)
+| where ResultType in (codes)
+| summarize Apps = dcount(AppId), AppNames = make_set(ServicePrincipalName, 20), Attempts = count(),
+    Codes = make_set(ResultType), FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated)
+    by IPAddress, bin(TimeGenerated, 1h)
+| where Apps >= 3
+| order by Apps desc, Attempts desc

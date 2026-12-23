@@ -1,0 +1,19 @@
+// title: Devices with Node.js 26 below 26.15.1, or a 27 alpha build up to 27.0.0-alpha.0.3.0, exposed to CVE-2026-143945
+// date: 2026-12-23
+// product: Defender for Endpoint
+// tables: DeviceTvmSoftwareInventory
+// purpose: One row per device and Node.js version from the Defender Vulnerability Management inventory, internet-facing state not included. Version strings are compared with parse_version. It shows installed software, not which runtime a running application uses, and it misses container images. Defender XDR ad
+// source: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwareinventory-table
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 23 Dec 2026 - Node.js versions exposed to CVE-2026-143945 (JSON.parse use-after-free)
+// DeviceTvmSoftwareInventory (Defender for Endpoint with Defender Vulnerability Management; Defender XDR advanced hunting only).
+// Table: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwareinventory-table
+// Affected and fixed versions: Microsoft Security Blog, 23 Dec 2026, https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/
+// Not run against a tenant in this pass.
+DeviceTvmSoftwareInventory
+| where SoftwareName has "node" and (SoftwareName has "js" or SoftwareVendor has_any ("nodejs", "openjs"))
+| extend V = parse_version(SoftwareVersion)
+| where (SoftwareVersion startswith "26." and V < parse_version("26.15.1"))
+     or (SoftwareVersion startswith "27.0.0-alpha")
+| summarize Devices = dcount(DeviceId), DeviceNames = make_set(DeviceName, 50) by SoftwareVendor, SoftwareName, SoftwareVersion, OSPlatform
+| order by Devices desc

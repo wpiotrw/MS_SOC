@@ -1,6 +1,115 @@
 {
 "updated":"2026-12-23",
 "campaigns":{
+"c-mc1603745":{
+"firstSeen":"2026-12-23",
+"lastSeen":"2026-12-23",
+"name":"SMTP AUTH Basic authentication will be disabled by default starting late January 2027",
+"status":"Active",
+"members":[
+"MC1603745",
+"item:MC1603745"
+],
+"log":[
+{
+"date":"2026-12-23",
+"id":"MC1603745",
+"what":"Entered the brief (Deadlines)",
+"before":"",
+"after":"Exchange Online turns off Basic authentication for SMTP AUTH client submission by default from late January 2027 (complete by mid-March); apps and devices still using it stop sending mail",
+"title":"Exchange Online turns off Basic authentication for SMTP AUTH client submission by default from late January 2027 (complete by mid-March); apps and devices still using it stop sending mail",
+"link":"https://mc.merill.net/message/MC1603745"
+}
+],
+"milestones":{
+"MC1603745|posted":{
+"date":"2026-12-23",
+"label":"23 Dec 2026",
+"text":"Posted: SMTP AUTH Basic authentication will be disabled by default starting late January 2027"
+},
+"MC1603745|the rollout starts in late and will reach tenants gradually#0":{
+"date":"2027-01-25",
+"label":"late Jan 2027",
+"text":"The rollout starts in late January 2027 and will reach tenants gradually."
+},
+"MC1603745|deadline":{
+"date":"2027-01-29",
+"label":"29 Jan 2027",
+"text":"Act by 29 January 2027; rollout starts late January 2027 and is expected to finish by mid-March 2027; a self-service exemption for up to 50 mailboxes is valid u"
+},
+"MC1603745|general availability worldwide gcc gcc high dod we will begi#1":{
+"date":"2027-03-15",
+"label":"mid Mar 2027",
+"text":"We will begin rolling out on late January 2027 and expect to complete by mid-March 2027."
+},
+"MC1603745|for those needing more time who have not contacted support t#0":{
+"date":"2027-03-31",
+"label":"31 Mar 2027",
+"text":"For those needing more time who have not contacted support to request an exemption yet, you can use the new self-service diagnostic to exempt up to 50 mailboxes"
+}
+},
+"moves":[],
+"materials":{
+"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1603745":{
+"title":"SMTP AUTH Basic authentication will be disabled by default starting late January 2027",
+"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1603745",
+"source":"Message Center",
+"id":"MC1603745",
+"date":"2026-12-23",
+"updated":"2026-12-23",
+"group":"microsoft",
+"found":"2026-12-23"
+},
+"https://techcommunity.microsoft.com/t5/exchange-team-blog/reminder-smtp-auth-basic-authentication-will-be-disabled-by/ba-p/4583078":{
+"title":"Reminder: SMTP AUTH Basic Authentication Will Be Disabled by Default Soon",
+"link":"https://techcommunity.microsoft.com/t5/exchange-team-blog/reminder-smtp-auth-basic-authentication-will-be-disabled-by/ba-p/4583078",
+"source":"Exchange Team Blog",
+"date":"2026-12-16",
+"group":"microsoft",
+"found":"2026-12-23"
+},
+"https://petri.com/exchange-online-smtp-auth-basic-auth-exemptions/":{
+"title":"Exchange Online Adds Temporary Exemptions Ahead of SMTP AUTH Basic Auth Retirement",
+"link":"https://petri.com/exchange-online-smtp-auth-basic-auth-exemptions/",
+"source":"Petri IT Knowledgebase",
+"date":"2026-12-18",
+"group":"community",
+"found":"2026-12-23"
+},
+"https://office365itpros.com/2026/12/09/smtp-auth-oauth2/?utm_source=rss&utm_medium=rss&utm_campaign=smtp-auth-oauth2":{
+"title":"Use SMTP AUTH and OAuth 2.0 to Send Email Via Exchange Online",
+"link":"https://office365itpros.com/2026/12/09/smtp-auth-oauth2/?utm_source=rss&utm_medium=rss&utm_campaign=smtp-auth-oauth2",
+"source":"Office 365 IT Pros",
+"date":"2026-12-09",
+"group":"community",
+"found":"2026-12-23"
+},
+"https://mc.merill.net/message/MC1603745":{
+"title":"SMTP AUTH Basic authentication will be disabled by default starting late January 2027",
+"link":"https://mc.merill.net/message/MC1603745",
+"source":"Message Center",
+"id":"MC1603745",
+"date":"2026-12-23",
+"updated":"2026-12-23",
+"group":"microsoft",
+"found":"2026-12-23"
+},
+"https://office365itpros.com/2026/12/09/smtp-auth-oauth2/?utm_medium=rss":{
+"title":"Use SMTP AUTH and OAuth 2.0 to Send Email Via Exchange Online",
+"link":"https://office365itpros.com/2026/12/09/smtp-auth-oauth2/?utm_medium=rss",
+"source":"Office 365 IT Pros",
+"date":"2026-12-09",
+"group":"community",
+"found":"2026-12-23"
+}
+},
+"final":"2027-03-31",
+"type":"Rollout",
+"tech":"Exchange",
+"posts":[
+"MC1603745"
+]
+},
 "c-mc1584662":{
 "firstSeen":"2026-12-09",
 "lastSeen":"2026-12-23",
@@ -86,6 +195,15 @@
 "MC1469551"
 ],
 "log":[
+{
+"date":"2026-12-23",
+"id":"MC1448373",
+"what":"Act-by date",
+"before":"",
+"after":"2026-09-01",
+"title":"Teams device management leaves the Teams admin center: complete for every device type in Worldwide, GCC and GCC High/DoD follow as early as January 2027",
+"link":"https://deltapulse.app/item/MC1448373"
+},
 {
 "date":"2026-12-17",
 "id":"MC1469551",
@@ -286,25 +404,60 @@
 "firstSeen":"2026-10-16",
 "lastSeen":"2026-12-23",
 "name":"Intune ending support for Windows MDM-only enrollment CNAME auto-discovery",
-"status":"Active",
+"status":"Recently closed",
 "members":[
-"MC1509780",
-"item:MC1509780"
+"MC1509780"
 ],
 "log":[
 {
+"date":"2026-12-23",
+"id":"MC1509780",
+"what":"Act-by date",
+"before":"",
+"after":"2026-12-15",
+"title":"Intune ending support for Windows MDM-only enrollment CNAME auto-discovery",
+"link":"https://mc.merill.net/message/MC1509780"
+},
+{
 "date":"2026-12-16",
 "id":"MC1509780",
-"what":"Deadline",
-"before":"2027-01-15",
-"after":"2026-12-15",
-"title":"Intune ends CNAME auto-discovery for Windows MDM-only enrollment: effective date brought forward to 15 December 2026",
-"link":"https://deltapulse.app/item/MC1509780"
+"what":"Title",
+"before":"Intune ending support for Windows MDM-only enrollment CNAME auto-discovery",
+"after":"(Updated) Intune ending support for Windows MDM-only enrollment CNAME auto-discovery",
+"title":"Intune ending support for Windows MDM-only enrollment CNAME auto-discovery",
+"link":"https://mc.merill.net/message/MC1509780"
 },
 {
 "date":"2026-12-16",
 "id":"MC1509780",
 "what":"Act-by date",
+"before":"2027-01-15",
+"after":"2026-12-15",
+"title":"Intune ending support for Windows MDM-only enrollment CNAME auto-discovery",
+"link":"https://mc.merill.net/message/MC1509780"
+},
+{
+"date":"2026-12-16",
+"id":"MC1509780",
+"what":"Message Center end date",
+"before":"2027-03-31",
+"after":"2027-02-01",
+"title":"Intune ending support for Windows MDM-only enrollment CNAME auto-discovery",
+"link":"https://mc.merill.net/message/MC1509780"
+},
+{
+"date":"2026-12-16",
+"id":"MC1509780",
+"what":"Microsoft edited the post text",
+"before":"",
+"after":"see the post",
+"title":"Intune ending support for Windows MDM-only enrollment CNAME auto-discovery",
+"link":"https://mc.merill.net/message/MC1509780"
+},
+{
+"date":"2026-12-16",
+"id":"MC1509780",
+"what":"Deadline",
 "before":"2027-01-15",
 "after":"2026-12-15",
 "title":"Intune ends CNAME auto-discovery for Windows MDM-only enrollment: effective date brought forward to 15 December 2026",
@@ -320,40 +473,13 @@
 "link":"https://deltapulse.app/item/MC1509780"
 },
 {
-"date":"2026-12-16",
-"id":"MC1509780",
-"what":"Title",
-"before":"Intune ending support for Windows MDM-only enrollment CNAME auto-discovery",
-"after":"(Updated) Intune ending support for Windows MDM-only enrollment CNAME auto-discovery",
-"title":"Intune ends CNAME auto-discovery for Windows MDM-only enrollment: effective date brought forward to 15 December 2026",
-"link":"https://deltapulse.app/item/MC1509780"
-},
-{
-"date":"2026-12-16",
-"id":"MC1509780",
-"what":"Message Center end date",
-"before":"2027-03-31",
-"after":"2027-02-01",
-"title":"Intune ends CNAME auto-discovery for Windows MDM-only enrollment: effective date brought forward to 15 December 2026",
-"link":"https://deltapulse.app/item/MC1509780"
-},
-{
-"date":"2026-12-16",
-"id":"MC1509780",
-"what":"Microsoft edited the post text",
-"before":"",
-"after":"see the post",
-"title":"Intune ends CNAME auto-discovery for Windows MDM-only enrollment: effective date brought forward to 15 December 2026",
-"link":"https://deltapulse.app/item/MC1509780"
-},
-{
 "date":"2026-12-15",
 "id":"MC1509780",
 "what":"Microsoft's update note",
 "before":"",
 "after":"We have updated the effective date.",
-"title":"Intune ends CNAME auto-discovery for Windows MDM-only enrollment: effective date brought forward to 15 December 2026",
-"link":"https://deltapulse.app/item/MC1509780"
+"title":"Intune ending support for Windows MDM-only enrollment CNAME auto-discovery",
+"link":"https://mc.merill.net/message/MC1509780"
 },
 {
 "date":"2026-10-16",
@@ -375,11 +501,6 @@
 "date":"2026-12-15",
 "label":"15 Dec 2026",
 "text":"Starting December 15, 2026 , or soon after, Intune will no longer support domain name server (DNS) CNAME-based auto-discovery for Windows MDM-only enrollment sc"
-},
-"MC1509780|updated we have updated the effective date and starting or s#2":{
-"date":"2027-01-15",
-"label":"15 Jan 2027",
-"text":"Intune will no longer support …” (was January 15, 2027)."
 }
 },
 "moves":[],
@@ -422,7 +543,7 @@
 "found":"2026-10-30"
 }
 },
-"final":"2027-01-15",
+"final":"2026-12-15",
 "type":"Retirement",
 "tech":"Intune",
 "posts":[
@@ -451,18 +572,18 @@
 {
 "date":"2026-12-16",
 "id":"MC1446796",
-"what":"Published",
-"before":"2026-08-01",
-"after":"2026-08-03",
+"what":"Message Center end date",
+"before":"2027-01-11",
+"after":"2027-02-15",
 "title":"EWS cross-tenant Free/Busy, MailTips and Calendar Sharing migration to Cross-Tenant Access Policy: GCC High and DoD rollout resumed, completion mid-January 2027",
 "link":"https://deltapulse.app/item/MC1446796"
 },
 {
 "date":"2026-12-16",
 "id":"MC1446796",
-"what":"Message Center end date",
-"before":"2027-01-11",
-"after":"2027-02-15",
+"what":"Published",
+"before":"2026-08-01",
+"after":"2026-08-03",
 "title":"EWS cross-tenant Free/Busy, MailTips and Calendar Sharing migration to Cross-Tenant Access Policy: GCC High and DoD rollout resumed, completion mid-January 2027",
 "link":"https://deltapulse.app/item/MC1446796"
 },
@@ -1717,8 +1838,7 @@
 "name":"Windows Server 2025 hotpatch update: Action required if you manually enabled the optional SMI-S feature, off by default",
 "status":"Recently closed",
 "members":[
-"MC1584388",
-"item:MC1584388"
+"MC1584388"
 ],
 "log":[
 {
@@ -2410,6 +2530,15 @@
 ],
 "log":[
 {
+"date":"2026-12-23",
+"id":"MC1567258",
+"what":"Act-by date",
+"before":"",
+"after":"2027-03-31",
+"title":"Teams mobile drops pre-authenticated (tempauth) file URLs for Entra ID tokens on 1 Apr 2027: Android 1416/1.0.0.2026151302 and iOS 8.19.0 or later required",
+"link":"https://mc.merill.net/message/MC1567258"
+},
+{
 "date":"2026-11-25",
 "id":"MC1567258",
 "what":"Entered the brief (Deadlines)",
@@ -2486,6 +2615,15 @@
 "item:MC1556088"
 ],
 "log":[
+{
+"date":"2026-12-23",
+"id":"MC1556088",
+"what":"Act-by date",
+"before":"",
+"after":"2027-01-02",
+"title":"New Teams releases need iOS or iPadOS 18 from mid-December; devices left on 17 keep an unsupported Teams",
+"link":"https://deltapulse.app/item/MC1556088"
+},
 {
 "date":"2026-12-19",
 "id":"MC1556088",
@@ -2598,6 +2736,15 @@
 "MC1552387"
 ],
 "log":[
+{
+"date":"2026-12-23",
+"id":"MC1552387",
+"what":"Act-by date",
+"before":"",
+"after":"2026-11-30",
+"title":"Retired: Microsoft Defender for Identity classic alerts (Remote code execution attempt and pass-the-hash)",
+"link":"https://mc.merill.net/message/MC1552387"
+},
 {
 "date":"2026-11-14",
 "id":"MC1552387",
@@ -3559,6 +3706,15 @@
 ],
 "log":[
 {
+"date":"2026-12-23",
+"id":"MC1511071",
+"what":"Act-by date",
+"before":"",
+"after":"2026-11-15",
+"title":"Review property changes for Exchange Online scenarios",
+"link":"https://mc.merill.net/message/MC1511071"
+},
+{
 "date":"2026-10-17",
 "id":"MC1511071",
 "what":"Entered the brief (Deadlines)",
@@ -3980,6 +4136,15 @@
 ],
 "log":[
 {
+"date":"2026-12-23",
+"id":"MC1492958",
+"what":"Act-by date",
+"before":"",
+"after":"2027-04-01",
+"title":"Pre-authenticated (tempauth) file URLs retire on 1 April 2027: Graph file APIs stop returning URLs with an embedded token, and a tenant control lets you test per application first",
+"link":"https://deltapulse.app/item/MC1492958"
+},
+{
 "date":"2026-10-10",
 "id":"MC1492958",
 "what":"Entered the brief (New)",
@@ -4115,6 +4280,15 @@
 "MC1490899"
 ],
 "log":[
+{
+"date":"2026-12-23",
+"id":"MC1490899",
+"what":"Act-by date",
+"before":"",
+"after":"2026-10-31",
+"title":"Microsoft 365: Targeted Release retirement",
+"link":"https://mc.merill.net/message/MC1490899"
+},
 {
 "date":"2026-10-08",
 "id":"MC1490899",
@@ -5000,6 +5174,14 @@
 "date":"2026-12-14",
 "group":"community",
 "found":"2026-12-15"
+},
+"https://www.microsoft.com/microsoft-365/roadmap?id=583635":{
+"title":"Microsoft Purview: Data Loss Prevention for Microsoft Cowork",
+"link":"https://www.microsoft.com/microsoft-365/roadmap?id=583635",
+"source":"Microsoft 365 Roadmap",
+"date":"2026-12-23",
+"group":"community",
+"found":"2026-12-23"
 }
 },
 "final":"2027-01-15",
@@ -5208,14 +5390,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-20",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-21",
 "text":"August 1, 2026."
 },
@@ -5313,6 +5487,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-22",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-23",
 "text":"August 1, 2026."
 },
 {
@@ -6123,7 +6305,7 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-22",
+"seen":"2026-12-23",
 "text":"early February 2026."
 },
 {
@@ -6131,7 +6313,7 @@
 "key":"#0",
 "was":"Jul 2027",
 "now":"Feb 2027",
-"seen":"2026-12-22",
+"seen":"2026-12-23",
 "text":"February 2027."
 },
 {
@@ -6707,86 +6889,6 @@
 "MC1172447"
 ]
 },
-"c-mc1603745":{
-"firstSeen":"2026-12-23",
-"lastSeen":"2026-12-23",
-"name":"SMTP AUTH Basic authentication will be disabled by default starting late January 2027",
-"status":"Active",
-"members":[
-"MC1603745"
-],
-"log":[],
-"milestones":{
-"MC1603745|posted":{
-"date":"2026-12-23",
-"label":"23 Dec 2026",
-"text":"Posted: SMTP AUTH Basic authentication will be disabled by default starting late January 2027"
-},
-"MC1603745|the rollout starts in late and will reach tenants gradually#0":{
-"date":"2027-01-25",
-"label":"late Jan 2027",
-"text":"The rollout starts in late January 2027 and will reach tenants gradually."
-},
-"MC1603745|actionBy":{
-"date":"2027-01-29",
-"label":"29 Jan 2027",
-"text":"Act by this date (Message Center)"
-},
-"MC1603745|general availability worldwide gcc gcc high dod we will begi#1":{
-"date":"2027-03-15",
-"label":"mid Mar 2027",
-"text":"We will begin rolling out on late January 2027 and expect to complete by mid-March 2027."
-},
-"MC1603745|for those needing more time who have not contacted support t#0":{
-"date":"2027-03-31",
-"label":"31 Mar 2027",
-"text":"For those needing more time who have not contacted support to request an exemption yet, you can use the new self-service diagnostic to exempt up to 50 mailboxes"
-}
-},
-"moves":[],
-"materials":{
-"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1603745":{
-"title":"SMTP AUTH Basic authentication will be disabled by default starting late January 2027",
-"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1603745",
-"source":"Message Center",
-"id":"MC1603745",
-"date":"2026-12-23",
-"updated":"2026-12-23",
-"group":"microsoft",
-"found":"2026-12-23"
-},
-"https://techcommunity.microsoft.com/t5/exchange-team-blog/reminder-smtp-auth-basic-authentication-will-be-disabled-by/ba-p/4583078":{
-"title":"Reminder: SMTP AUTH Basic Authentication Will Be Disabled by Default Soon",
-"link":"https://techcommunity.microsoft.com/t5/exchange-team-blog/reminder-smtp-auth-basic-authentication-will-be-disabled-by/ba-p/4583078",
-"source":"Exchange Team Blog",
-"date":"2026-12-16",
-"group":"microsoft",
-"found":"2026-12-23"
-},
-"https://petri.com/exchange-online-smtp-auth-basic-auth-exemptions/":{
-"title":"Exchange Online Adds Temporary Exemptions Ahead of SMTP AUTH Basic Auth Retirement",
-"link":"https://petri.com/exchange-online-smtp-auth-basic-auth-exemptions/",
-"source":"Petri IT Knowledgebase",
-"date":"2026-12-18",
-"group":"community",
-"found":"2026-12-23"
-},
-"https://office365itpros.com/2026/12/09/smtp-auth-oauth2/?utm_source=rss&utm_medium=rss&utm_campaign=smtp-auth-oauth2":{
-"title":"Use SMTP AUTH and OAuth 2.0 to Send Email Via Exchange Online",
-"link":"https://office365itpros.com/2026/12/09/smtp-auth-oauth2/?utm_source=rss&utm_medium=rss&utm_campaign=smtp-auth-oauth2",
-"source":"Office 365 IT Pros",
-"date":"2026-12-09",
-"group":"community",
-"found":"2026-12-23"
-}
-},
-"final":"2027-03-31",
-"type":"Rollout",
-"tech":"Exchange",
-"posts":[
-"MC1603745"
-]
-},
 "c-item-mc1596381":{
 "firstSeen":"2026-12-17",
 "lastSeen":"2026-12-23",
@@ -6887,6 +6989,15 @@
 "item:MC1588800"
 ],
 "log":[
+{
+"date":"2026-12-23",
+"id":"MC1588800",
+"what":"Act-by date",
+"before":"",
+"after":"2027-03-01",
+"title":"iOS apps under Intune app protection must use Intune App SDK or App Wrapping Tool 21.8.0+ (Xcode 26) or 22.1.0+ (Xcode 27) by 1 March 2027 or may be blocked from launching",
+"link":"https://deltapulse.app/item/MC1588800"
+},
 {
 "date":"2026-12-12",
 "id":"MC1588800",
@@ -7513,6 +7624,15 @@
 ],
 "log":[
 {
+"date":"2026-12-23",
+"id":"MC1483974",
+"what":"Act-by date",
+"before":"",
+"after":"2027-03-26",
+"title":"Exchange Online PowerShell enforces stricter sign-in from 31 March 2027; ExchangeOnlineManagement below 3.10.1 can fail to authenticate",
+"link":"https://mc.merill.net/message/MC1483974"
+},
+{
 "date":"2026-10-01",
 "id":"MC1483974",
 "what":"Entered the brief (Deadlines)",
@@ -8003,6 +8123,15 @@
 "item:MC1575961"
 ],
 "log":[
+{
+"date":"2026-12-23",
+"id":"MC1575961",
+"what":"Act-by date",
+"before":"",
+"after":"2027-01-17",
+"title":"Microsoft eCDN legacy Silent Test runners need a tenant-specific runner key from 18 January 2027; runners configured with the tenant ID alone stop receiving tests",
+"link":"https://deltapulse.app/item/MC1575961"
+},
 {
 "date":"2026-12-02",
 "id":"MC1575961",
@@ -8716,6 +8845,33 @@
 "item:MC1550537"
 ],
 "log":[
+{
+"date":"2026-12-23",
+"id":"MC1536049",
+"what":"Act-by date",
+"before":"",
+"after":"2027-03-22",
+"title":"Microsoft-provided SMS and voice stop working for self-service password reset 50 days after the SMS/voice sign-in retirement reaches the tenant: from 1 February 2027 for most users, 1 July 2027 for Global Administrators and external users",
+"link":"https://deltapulse.app/item/MC1536049"
+},
+{
+"date":"2026-12-23",
+"id":"MC1528000",
+"what":"Act-by date",
+"before":"",
+"after":"2027-02-01",
+"title":"Reminder: Microsoft-provided SMS and voice authentication retires from 1 February 2027; users with only SMS or voice get one last use, then must register a passkey",
+"link":"https://mc.merill.net/message/MC1528000"
+},
+{
+"date":"2026-12-23",
+"id":"MC1474104",
+"what":"Act-by date",
+"before":"",
+"after":"2027-02-01",
+"title":"SMS first-factor sign-in retires for workforce tenants on 1 February 2027, worldwide and in GCC",
+"link":"https://deltapulse.app/item/MC1474104"
+},
 {
 "date":"2026-12-21",
 "id":"MC1540327",
@@ -11437,7 +11593,7 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-22",
+"seen":"2026-12-23",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -11445,7 +11601,7 @@
 "key":"rollout begins in early and is expected to complete by late#1",
 "was":"late Jun 2026",
 "now":"late Mar 2026",
-"seen":"2026-12-22",
+"seen":"2026-12-23",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -12264,6 +12420,14 @@
 "date":"2026-12-22",
 "group":"community",
 "found":"2026-12-22"
+},
+"https://daily.entra.news/day/2026-12-10/":{
+"title":"Entra SMS first-factor guidance sets February 1, 2027 migration target — 10 December 2026",
+"link":"https://daily.entra.news/day/2026-12-10/",
+"source":"Daily Entra News",
+"date":"2026-12-10",
+"group":"community",
+"found":"2026-12-23"
 }
 },
 "final":"2027-11-15",
@@ -12290,6 +12454,15 @@
 "MC1400824"
 ],
 "log":[
+{
+"date":"2026-12-23",
+"id":"MC1325414",
+"what":"Act-by date",
+"before":"",
+"after":"2026-11-06",
+"title":"Entra SSPR stops accepting directory contact details for verification: enforcement moves from November 2026 to March 2027",
+"link":"https://deltapulse.app/item/MC1325414"
+},
 {
 "date":"2026-12-09",
 "id":"MC1325414",
@@ -24679,6 +24852,52 @@
 "tech":"Exchange",
 "next":"late Jan 2027",
 "text":"As announced earlier this year, Exchange Online will soon disable Basic authentication for SMTP AUTH client submission by default."
+},
+{
+"day":"2026-12-23",
+"cid":"c-mc1603745",
+"type":"milestone",
+"name":"SMTP AUTH Basic authentication will be disabled by default starting late January 2027",
+"src":"MC1603745",
+"now":"29 Jan 2027",
+"text":"Act by 29 January 2027; rollout starts late January 2027 and is expected to finish by mid-March 2027; a self-service exemption for up to 50 mailboxes is valid until 31 March 2027"
+},
+{
+"day":"2026-12-23",
+"cid":"c-mc1603745",
+"type":"material",
+"name":"SMTP AUTH Basic authentication will be disabled by default starting late January 2027",
+"group":"community",
+"title":"Use SMTP AUTH and OAuth 2.0 to Send Email Via Exchange Online",
+"source":"Office 365 IT Pros",
+"link":"https://office365itpros.com/2026/12/09/smtp-auth-oauth2/?utm_medium=rss"
+},
+{
+"day":"2026-12-23",
+"cid":"c-mc1509780",
+"type":"closed",
+"name":"Intune ending support for Windows MDM-only enrollment CNAME auto-discovery",
+"final":"15 Dec 2026"
+},
+{
+"day":"2026-12-23",
+"cid":"c-mc1429010",
+"type":"material",
+"name":"Instances policy location in Microsoft Purview Data Loss Prevention",
+"group":"community",
+"title":"Microsoft Purview: Data Loss Prevention for Microsoft Cowork",
+"source":"Microsoft 365 Roadmap",
+"link":"https://www.microsoft.com/microsoft-365/roadmap?id=583635"
+},
+{
+"day":"2026-12-23",
+"cid":"c-passkeys-by-default",
+"type":"material",
+"name":"Passkeys by default in Microsoft Entra ID",
+"group":"community",
+"title":"Entra SMS first-factor guidance sets February 1, 2027 migration target — 10 December 2026",
+"source":"Daily Entra News",
+"link":"https://daily.entra.news/day/2026-12-10/"
 }
 ],
 "archive":{
@@ -32117,6 +32336,15 @@
 "MC1526468"
 ],
 "log":[
+{
+"date":"2026-12-23",
+"id":"MC1526468",
+"what":"Act-by date",
+"before":"",
+"after":"2026-11-01",
+"title":"Update to MC1510951: Canada 2026 time zone changes — Microsoft 365 impact and required admin actions",
+"link":"https://mc.merill.net/message/MC1526468"
+},
 {
 "date":"2026-10-26",
 "id":"MC1526468",

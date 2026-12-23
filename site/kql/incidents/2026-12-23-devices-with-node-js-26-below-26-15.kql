@@ -1,0 +1,23 @@
+// title: Devices with Node.js 26 below 26.15.1 or 27 alpha below 27.0.0-alpha.0.4.0 (Defender XDR)
+// date: 2026-12-23
+// product: Defender for Endpoint
+// tables: DeviceTvmSoftwareInventory, DeviceTvmSoftwareVulnerabilities
+// purpose: Threat Research: CVE-2026-143945: use-after-free in JSON.parse() of Node.js 26 (V8 14.6) - one malformed JSON request crashes the app, RCE under narrow conditions
+// source: https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-nodejs/
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// CVE-2026-143945 - Node.js 26 JSON.parse use-after-free (Microsoft Security Blog, 22 Dec 2026)
+// Microsoft Defender XDR advanced hunting - Defender Vulnerability Management (DeviceTvmSoftwareInventory, DeviceTvmSoftwareVulnerabilities)
+let byCve = DeviceTvmSoftwareVulnerabilities
+  | where CveId == "CVE-2026-143945"
+  | project DeviceId, DeviceName, SoftwareName, SoftwareVersion, Source = "TVM CVE";
+let byVersion = DeviceTvmSoftwareInventory
+  | where SoftwareName has "node"
+  | where SoftwareVersion startswith "26." or SoftwareVersion startswith "27.0.0-alpha"
+  | extend v = parse_version(extract(@"^(\d+\.\d+\.\d+)", 1, SoftwareVersion))
+  | where (SoftwareVersion startswith "26." and v < parse_version("26.15.1")) or SoftwareVersion startswith "27.0.0-alpha"
+  | project DeviceId, DeviceName, SoftwareName, SoftwareVersion, Source = "inventory (check 27 alpha builds by hand)";
+union byCve, byVersion
+| summarize Sources = make_set(Source), Versions = make_set(SoftwareVersion) by DeviceId, DeviceName
+| order by DeviceName asc

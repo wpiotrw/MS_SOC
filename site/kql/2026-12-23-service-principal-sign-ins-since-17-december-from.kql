@@ -1,0 +1,45 @@
+// title: Service principal sign-ins since 17 December from the 24 IP addresses Microsoft published for Storm-3429, successful and failed, with the network location and w
+// date: 2026-12-23
+// product: Entra
+// tables: AADServicePrincipalSignInLogs
+// purpose: One row per service principal and IP: sign-ins, failures, first and last seen, resources. IpInRange uses ipv4_is_in_any_range, so single addresses and CIDR ranges can sit in one list. Microsoft notes that an IP match alone does not confirm compromise. Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 23 Dec 2026 - Storm-3429 (Ivanti integration credentials): service principal sign-ins from the published IP addresses
+// AADServicePrincipalSignInLogs (diagnostic category ServicePrincipalSignInLogs; Entra ID P1/P2). Table: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs
+// Addresses: Microsoft Security Blog, 23 Dec 2026, https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/
+// Not run against a tenant in this pass.
+let iocIPs = dynamic([
+    "43.162.217.241",
+    "43.162.133.89",
+    "119.28.10.96",
+    "101.32.76.2",
+    "43.132.115.221",
+    "43.132.131.52",
+    "43.162.132.81",
+    "101.32.72.225",
+    "43.132.193.105",
+    "43.154.207.124",
+    "129.226.120.225",
+    "43.135.41.35",
+    "43.135.19.148",
+    "43.129.162.44",
+    "43.135.87.132",
+    "43.135.15.21",
+    "43.132.198.185",
+    "43.132.192.10",
+    "101.32.202.214",
+    "124.156.107.54",
+    "43.159.193.195",
+    "150.109.104.46",
+    "101.32.207.229",
+    "129.226.67.248"
+]);
+AADServicePrincipalSignInLogs
+| where TimeGenerated >= datetime(2026-12-17)
+| where ipv4_is_in_any_range(IPAddress, iocIPs)
+| extend OwnApp = AppOwnerTenantId == AADTenantId
+| summarize SignIns = count(), Failures = countif(ResultType != "0"), FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated),
+    Resources = make_set(ResourceDisplayName, 20), ResultTypes = make_set(ResultType, 10), Locations = make_set(Location, 5)
+    by ServicePrincipalName, ServicePrincipalId, AppId, IPAddress, OwnApp
+| order by FirstSeen asc

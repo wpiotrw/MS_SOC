@@ -1,5 +1,124 @@
 [
  {
+  "file": "incidents/2026-12-23-weaxor-after-nemesiis-random-svchost-names-lsass-reads.kql",
+  "title": "Weaxor after NemesIIS: random svchost names, LSASS reads and the published C2 addresses (Defender XDR)",
+  "date": "2026-12-23",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceEvents",
+   "DeviceNetworkEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "Threat Research: NemesIIS (CVE-2026-142748) and CVE-2026-105519: exploited one-request RCE in classic ASP.NET on IIS, machine keys stolen, patch and restart",
+  "source": "https://www.helpnetsecurity.com/2026/12/09/nemesiis-cve-2026-142748/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11"
+ },
+ {
+  "file": "incidents/2026-12-23-sign-ins-from-the-demon-cookies-address-interactive.kql",
+  "title": "Sign-ins from the Demon Cookies address, interactive and non-interactive (Sentinel)",
+  "date": "2026-12-23",
+  "product": "Entra",
+  "tables": [
+   "AADNonInteractiveUserSignInLogs",
+   "SigninLogs"
+  ],
+  "purpose": "Threat Research: Demon Cookies: AitM phishing kit with an Adobe Sign lure and a fake local verification code takes over Microsoft 365 accounts despite MFA",
+  "source": "https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-new-demon-cookies-phishing-kit-enables-m-2026-12-22"
+ },
+ {
+  "file": "incidents/2026-12-23-service-principal-sign-ins-by-origin-ioc-vendor.kql",
+  "title": "Service principal sign-ins by origin: IOC, vendor ranges, named locations (Sentinel)",
+  "date": "2026-12-23",
+  "product": "Entra",
+  "tables": [
+   "AADServicePrincipalSignInLogs"
+  ],
+  "purpose": "Threat Research: Storm-3429: AI-assisted abuse of Ivanti application credentials in Entra ID tenants after the Ivanti cloud ITSM incident",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "storm-3429-ivanti-itsm-app-credentials-2026-12"
+ },
+ {
+  "file": "incidents/2026-12-23-second-sign-in-to-the-same-account-from.kql",
+  "title": "Second sign-in to the same account from another country within 10 minutes (Sentinel)",
+  "date": "2026-12-23",
+  "product": "Entra",
+  "tables": [
+   "AADNonInteractiveUserSignInLogs",
+   "SigninLogs"
+  ],
+  "purpose": "Threat Research: Demon Cookies: AitM phishing kit with an Adobe Sign lure and a fake local verification code takes over Microsoft 365 accounts despite MFA",
+  "source": "https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-new-demon-cookies-phishing-kit-enables-m-2026-12-22"
+ },
+ {
+  "file": "incidents/2026-12-23-node-js-processes-that-start-shells-discovery-or.kql",
+  "title": "Node.js processes that start shells, discovery or download tools (Defender XDR)",
+  "date": "2026-12-23",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "Threat Research: CVE-2026-143945: use-after-free in JSON.parse() of Node.js 26 (V8 14.6) - one malformed JSON request crashes the app, RCE under narrow conditions",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-nodejs/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-defending-against-a-critical-json-parse-2026-12-23"
+ },
+ {
+  "file": "incidents/2026-12-23-devices-with-node-js-26-below-26-15.kql",
+  "title": "Devices with Node.js 26 below 26.15.1 or 27 alpha below 27.0.0-alpha.0.4.0 (Defender XDR)",
+  "date": "2026-12-23",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceTvmSoftwareInventory",
+   "DeviceTvmSoftwareVulnerabilities"
+  ],
+  "purpose": "Threat Research: CVE-2026-143945: use-after-free in JSON.parse() of Node.js 26 (V8 14.6) - one malformed JSON request crashes the app, RCE under narrow conditions",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-nodejs/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-defending-against-a-critical-json-parse-2026-12-23"
+ },
+ {
+  "file": "incidents/2026-12-23-clicks-and-mail-with-the-demon-cookies-domains.kql",
+  "title": "Clicks and mail with the Demon Cookies domains (Defender XDR)",
+  "date": "2026-12-23",
+  "product": "Defender for Office 365",
+  "tables": [
+   "EmailEvents",
+   "EmailUrlInfo",
+   "UrlClickEvents"
+  ],
+  "purpose": "Threat Research: Demon Cookies: AitM phishing kit with an Adobe Sign lure and a fake local verification code takes over Microsoft 365 accounts despite MFA",
+  "source": "https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-new-demon-cookies-phishing-kit-enables-m-2026-12-22"
+ },
+ {
+  "file": "incidents/2026-12-23-azure-credential-access-by-applications-storage-keys-aks.kql",
+  "title": "Azure credential access by applications: storage keys, AKS admin credentials, VM run command (Sentinel)",
+  "date": "2026-12-23",
+  "product": "Sentinel",
+  "tables": [
+   "AzureActivity"
+  ],
+  "purpose": "Threat Research: Storm-3429: AI-assisted abuse of Ivanti application credentials in Entra ID tenants after the Ivanti cloud ITSM incident",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "storm-3429-ivanti-itsm-app-credentials-2026-12"
+ },
+ {
   "file": "articles/2026-12-23-mitigation-and-protection-guidance.kql",
   "title": "Mitigation and protection guidance",
   "date": "2026-12-23",
@@ -184,6 +303,55 @@
   "author": "Microsoft Security Research · Microsoft Security Blog",
   "link": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
   "incident": "auto-defending-against-a-critical-json-parse-2026-12-23"
+ },
+ {
+  "file": "2026-12-23-service-principal-sign-ins-since-17-december-from.kql",
+  "title": "Service principal sign-ins since 17 December from the 24 IP addresses Microsoft published for Storm-3429, successful and failed, with the network location and w",
+  "date": "2026-12-23",
+  "product": "Entra",
+  "tables": [
+   "AADServicePrincipalSignInLogs"
+  ],
+  "purpose": "One row per service principal and IP: sign-ins, failures, first and last seen, resources. IpInRange uses ipv4_is_in_any_range, so single addresses and CIDR ranges can sit in one list. Microsoft notes that an IP match alone does not confirm compromise. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-23-one-ip-address-failing-app-only-sign-in.kql",
+  "title": "One IP address failing app-only sign-in to three or more applications with invalid or expired client secret errors (7000215, 7000222, 700016, 700027), the Storm",
+  "date": "2026-12-23",
+  "product": "Entra",
+  "tables": [
+   "AADServicePrincipalSignInLogs"
+  ],
+  "purpose": "One row per IP and hour with three or more distinct applications failing. Works with no IOC at all, so it still fires after the actor changes addresses. A misconfigured integration produces the same errors: check the application owner before you act. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-23-devices-with-node-js-26-below-26-15.kql",
+  "title": "Devices with Node.js 26 below 26.15.1, or a 27 alpha build up to 27.0.0-alpha.0.3.0, exposed to CVE-2026-143945",
+  "date": "2026-12-23",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceTvmSoftwareInventory"
+  ],
+  "purpose": "One row per device and Node.js version from the Defender Vulnerability Management inventory, internet-facing state not included. Version strings are compared with parse_version. It shows installed software, not which runtime a running application uses, and it misses container images. Defender XDR ad",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwareinventory-table",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-23-accounts-and-apps-that-still-submit-mail-with.kql",
+  "title": "Accounts and apps that still submit mail with SMTP AUTH over Basic authentication, 30 days, interactive and non-interactive sign-ins",
+  "date": "2026-12-23",
+  "product": "Entra",
+  "tables": [
+   "AADNonInteractiveUserSignInLogs",
+   "SigninLogs"
+  ],
+  "purpose": "One row per account and client: sign-ins, failures, source addresses and the last time it was used. ClientAppUsed carries the legacy protocol name. A row here is a sender that stops working when the change reaches the tenant, unless it moves to OAuth or is exempted. Not run against a tenant in this ",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs",
+  "kind": "brief"
  },
  {
   "file": "incidents/2026-12-22-service-principal-sign-ins-outside-the-expected-ranges.kql",
@@ -793,7 +961,10 @@
   ],
   "purpose": "One row per service principal and new IP address: sign-ins, first and last seen, resources and locations. Filter AppId to the Ivanti applications first, then widen to every third-party app. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-23"
+  ]
  },
  {
   "file": "2026-12-22-app-only-microsoft-graph-calls-in-the-last.kql",
@@ -805,7 +976,10 @@
   ],
   "purpose": "An empty UserId with a ServicePrincipalId marks an app-only call. Mailboxes counts distinct /users/{id}/ segments. An application that never needed mail and now reads many mailboxes is the lead. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-23"
+  ]
  },
  {
   "file": "2026-12-22-a-secret-or-certificate-added-to-an-application.kql",
@@ -818,7 +992,10 @@
   ],
   "purpose": "Joins the credential-management audit events to the first successful sign-in per service principal and IP. The join is by display name, so check renamed applications by hand. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-23"
+  ]
  },
  {
   "file": "community/2026-12-21-visualise-time-of-last-password-reset-defender-xdr.kql",
@@ -1210,7 +1387,8 @@
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
   "kind": "brief",
   "reused": [
-   "2026-12-22"
+   "2026-12-22",
+   "2026-12-23"
   ]
  },
  {
@@ -1223,7 +1401,8 @@
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/networkaccesstraffic",
   "kind": "brief",
   "reused": [
-   "2026-12-22"
+   "2026-12-22",
+   "2026-12-23"
   ]
  },
  {
@@ -1236,7 +1415,8 @@
   "source": "https://learn.microsoft.com/en-us/entra/global-secure-access/concept-mcp-server-discovery",
   "kind": "brief",
   "reused": [
-   "2026-12-22"
+   "2026-12-22",
+   "2026-12-23"
   ]
  },
  {
@@ -1370,7 +1550,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-21",
-   "2026-12-22"
+   "2026-12-22",
+   "2026-12-23"
   ]
  },
  {
@@ -1386,7 +1567,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-21",
-   "2026-12-22"
+   "2026-12-22",
+   "2026-12-23"
   ]
  },
  {
@@ -1402,7 +1584,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-21",
-   "2026-12-22"
+   "2026-12-22",
+   "2026-12-23"
   ]
  },
  {
@@ -1590,7 +1773,8 @@
   "reused": [
    "2026-12-20",
    "2026-12-21",
-   "2026-12-22"
+   "2026-12-22",
+   "2026-12-23"
   ]
  },
  {
@@ -1607,7 +1791,8 @@
   "reused": [
    "2026-12-20",
    "2026-12-21",
-   "2026-12-22"
+   "2026-12-22",
+   "2026-12-23"
   ]
  },
  {
@@ -1624,7 +1809,8 @@
   "reused": [
    "2026-12-20",
    "2026-12-21",
-   "2026-12-22"
+   "2026-12-22",
+   "2026-12-23"
   ]
  },
  {

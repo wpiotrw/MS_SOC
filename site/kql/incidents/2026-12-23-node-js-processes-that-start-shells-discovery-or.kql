@@ -1,0 +1,19 @@
+// title: Node.js processes that start shells, discovery or download tools (Defender XDR)
+// date: 2026-12-23
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: Threat Research: CVE-2026-143945: use-after-free in JSON.parse() of Node.js 26 (V8 14.6) - one malformed JSON request crashes the app, RCE under narrow conditions
+// source: https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-nodejs/
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// CVE-2026-143945 - possible post-exploitation from a Node.js process (Microsoft Security Blog, 22 Dec 2026)
+// Microsoft Defender XDR advanced hunting - Defender for Endpoint P2 (DeviceProcessEvents), Windows and Linux
+DeviceProcessEvents
+| where Timestamp > ago(14d)
+| where InitiatingProcessFileName in~ ("node", "node.exe")
+| where FileName in~ ("sh", "bash", "dash", "cmd.exe", "powershell.exe", "pwsh", "pwsh.exe", "whoami", "whoami.exe",
+                      "id", "uname", "pwd", "curl", "curl.exe", "wget", "nc", "ncat")
+| summarize Count = count(), Commands = make_set(ProcessCommandLine, 20), FirstSeen = min(Timestamp), LastSeen = max(Timestamp)
+          by DeviceName, InitiatingProcessCommandLine, AccountName
+| order by FirstSeen desc

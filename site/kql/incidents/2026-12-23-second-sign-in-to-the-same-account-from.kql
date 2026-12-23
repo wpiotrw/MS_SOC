@@ -1,0 +1,23 @@
+// title: Second sign-in to the same account from another country within 10 minutes (Sentinel)
+// date: 2026-12-23
+// product: Entra
+// tables: AADNonInteractiveUserSignInLogs, SigninLogs
+// purpose: Threat Research: Demon Cookies: AitM phishing kit with an Adobe Sign lure and a fake local verification code takes over Microsoft 365 accounts despite MFA
+// source: https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Demon Cookies AitM pattern - victim sign-in followed almost at once by the attacker's (ZeroBEC: two sign-ins back to back)
+// Microsoft Sentinel - Entra diagnostic categories SignInLogs + NonInteractiveUserSignInLogs (Entra ID P1/P2)
+let lookback = 7d;
+let s = union isfuzzy=true SigninLogs, AADNonInteractiveUserSignInLogs
+  | where TimeGenerated > ago(lookback) and ResultType == "0"
+  | extend Country = tostring(parse_json(LocationDetails).countryOrRegion)
+  | project TimeGenerated, UserPrincipalName, IPAddress, Country, AppDisplayName, UserAgent;
+s
+| join kind=inner (s) on UserPrincipalName
+| where TimeGenerated1 between (TimeGenerated .. TimeGenerated + 10m)
+| where Country != Country1 and IPAddress != IPAddress1
+| project First = TimeGenerated, UserPrincipalName, FirstIP = IPAddress, FirstCountry = Country,
+          Second = TimeGenerated1, SecondIP = IPAddress1, SecondCountry = Country1, SecondApp = AppDisplayName1, SecondUA = UserAgent1
+| order by First desc

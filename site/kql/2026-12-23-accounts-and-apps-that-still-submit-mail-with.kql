@@ -1,0 +1,17 @@
+// title: Accounts and apps that still submit mail with SMTP AUTH over Basic authentication, 30 days, interactive and non-interactive sign-ins
+// date: 2026-12-23
+// product: Entra
+// tables: AADNonInteractiveUserSignInLogs, SigninLogs
+// purpose: One row per account and client: sign-ins, failures, source addresses and the last time it was used. ClientAppUsed carries the legacy protocol name. A row here is a sender that stops working when the change reaches the tenant, unless it moves to OAuth or is exempted. Not run against a tenant in this 
+// source: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 23 Dec 2026 - SMTP AUTH with Basic authentication before Exchange Online turns it off (MC1603745)
+// SigninLogs + AADNonInteractiveUserSignInLogs (diagnostic categories SignInLogs, NonInteractiveUserSignInLogs).
+// Table: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs
+// Not run against a tenant in this pass.
+union isfuzzy=true SigninLogs, AADNonInteractiveUserSignInLogs
+| where TimeGenerated > ago(30d)
+| where ClientAppUsed has "SMTP"
+| summarize SignIns = count(), Failures = countif(ResultType != "0"), IPs = make_set(IPAddress, 20),
+    LastUsed = max(TimeGenerated) by UserPrincipalName, ClientAppUsed, AppDisplayName
+| order by SignIns desc

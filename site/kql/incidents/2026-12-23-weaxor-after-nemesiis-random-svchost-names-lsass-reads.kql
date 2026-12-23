@@ -1,0 +1,30 @@
+// title: Weaxor after NemesIIS: random svchost names, LSASS reads and the published C2 addresses (Defender XDR)
+// date: 2026-12-23
+// product: Defender for Endpoint
+// tables: DeviceEvents, DeviceNetworkEvents, DeviceProcessEvents
+// purpose: Threat Research: NemesIIS (CVE-2026-142748) and CVE-2026-105519: exploited one-request RCE in classic ASP.NET on IIS, machine keys stolen, patch and restart
+// source: https://www.helpnetsecurity.com/2026/12/09/nemesiis-cve-2026-142748/
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// NemesIIS (CVE-2026-142748) follow-on: Weaxor ransomware (ThreatDown, Sophos, VMRay via Detect FYI, 22 Dec 2026)
+// Microsoft Defender XDR advanced hunting - Defender for Endpoint P2 (DeviceProcessEvents, DeviceNetworkEvents, DeviceEvents)
+let lookback = 30d;
+let c2 = dynamic(["193.143.1.163","91.215.85.158","103.96.1.40"]);
+let weaxor = dynamic(["090fac412b5897f9b174da5845606b8ca2b6a8e1e062f18880644fa1fbf9d79d",
+  "0c1abd84493b0f6b8599c643fdfa448c3f48b50035f2df16e09f4d1f803e39b7",
+  "46c447852825f49b87f2334633d5d4473248184424a1ccb85f5eee9483182689"]);
+union
+( DeviceProcessEvents | where Timestamp > ago(lookback)
+  | where FileName matches regex @"(?i)^svchost\.[a-z0-9]{5}\.exe$" or SHA256 in (weaxor)
+      or (InitiatingProcessFileName =~ "notepad.exe" and InitiatingProcessParentFileName =~ "w3wp.exe")
+  | extend Signal = "Weaxor process", Detail = ProcessCommandLine ),
+( DeviceNetworkEvents | where Timestamp > ago(lookback)
+  | where RemoteIP in (c2)
+  | extend Signal = "Weaxor / NemesIIS address", Detail = strcat(RemoteIP, ":", tostring(RemotePort), " ", InitiatingProcessFileName) ),
+( DeviceEvents | where Timestamp > ago(lookback)
+  | where ActionType == "OpenProcessApiCall" and FileName =~ "lsass.exe"
+  | where InitiatingProcessFileName matches regex @"(?i)^svchost\.[a-z0-9]{5}\.exe$"
+  | extend Signal = "LSASS opened by renamed svchost", Detail = InitiatingProcessCommandLine )
+| project Timestamp, DeviceName, Signal, Detail, FileName, InitiatingProcessFileName, AccountName
+| order by Timestamp asc

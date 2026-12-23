@@ -1,0 +1,20 @@
+// title: Sign-ins from the Demon Cookies address, interactive and non-interactive (Sentinel)
+// date: 2026-12-23
+// product: Entra
+// tables: AADNonInteractiveUserSignInLogs, SigninLogs
+// purpose: Threat Research: Demon Cookies: AitM phishing kit with an Adobe Sign lure and a fake local verification code takes over Microsoft 365 accounts despite MFA
+// source: https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Demon Cookies AitM phishing kit (ZeroBEC via The Hacker News, 22 Dec 2026)
+// Microsoft Sentinel - Entra diagnostic categories SignInLogs + NonInteractiveUserSignInLogs (Entra ID P1/P2)
+let lookback = 30d;
+let iocIPs = dynamic(["94.154.32.198"]);   // add the other panel addresses when a source prints them
+union isfuzzy=true SigninLogs, AADNonInteractiveUserSignInLogs
+| where TimeGenerated > ago(lookback)
+| where ipv4_is_in_any_range(IPAddress, iocIPs)
+| extend Country = tostring(parse_json(LocationDetails).countryOrRegion)
+| project TimeGenerated, Type, UserPrincipalName, AppDisplayName, IPAddress, Country, ResultType, ResultDescription,
+          AuthenticationRequirement, ConditionalAccessStatus, UserAgent, CorrelationId
+| order by TimeGenerated asc
