@@ -2,6 +2,14 @@
  "about": "What changed in the Guardzilla portal itself - written for its readers, newest first. CLAUDE.md 5hz: every change of the portal that a reader can see adds one entry here (id = the section, date = the day it went live).",
  "updates": [
   {
+   "id": "5ip-d",
+   "date": "2026-12-23",
+   "type": "fixed",
+   "title": "Workload identities: saving a policy does not prove the licence",
+   "text": "We tested it: in a tenant without Workload ID Premium, Microsoft Graph created and renamed a report-only Conditional Access policy for a service principal. The licence note no longer suggests using a successful save as a check. Microsoft still requires the licence, and enforcement without it was not tested.",
+   "open": "hunting"
+  },
+  {
    "id": "5ip-c",
    "date": "2026-12-23",
    "type": "fixed",

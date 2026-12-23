@@ -26696,6 +26696,9 @@ Find-MgGraphCommand; parser PS 7 i 5.1, PSScriptAnalyzer 0) - strona go nie link
 (5ip-c, 23 XII, Piotr: "nawet jak nie mam licencji, moge przy tworzeniu CA wyszukac i dodac SPN") Ramka Licence poprawiona: lista
 wyboru SPN nie dowodzi licencji (Learn: licencja do utworzenia i zmiany polityki); wykrycia ryzyka WI sa tez bez Premium, tylko z
 ograniczonymi szczegolami (Learn concept-workload-identity-risk) - wczesniej strona mowila, ze odblokowuje je licencja.
+(5ip-d, 23 XII, test za zgoda Piotra) W dzierzawie testowej bez Workload ID Premium Graph v1.0 POZWOLIL utworzyc (POST) i zmienic
+(PATCH nazwy) polityke Report-only dla jednego single-tenant SP; polityka usunieta zaraz po tescie. Zapis NIE dowodzi licencji;
+egzekwowania i portalu nie testowano. Ramka Licence poprawiona.
 
 **§5io (22 XII 2026)** — ARTYKUL POMINIETY PRZEZ FILTR + IOC W KQL. Piotr podeslal THN "Ivanti Takes Cloud ITSM Offline
 After Attackers Use Stolen Credentials to Access Microsoft 365" (21 XII 18:53 UTC): portal mial historie Storm-3429 (z
