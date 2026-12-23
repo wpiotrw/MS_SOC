@@ -1,0 +1,33 @@
+// title: Detection 1: ScanWorkX RCE - Unexpected Child Process Spawned by Service Account
+// date: 2026-12-23
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents, DeviceProcessEvents
+// purpose: From the article: Detection Engineering Brief - Wednesday, December 23, 2026
+// source: https://devsecopsdadattack.com/2026-12-23-detection-engineering-brief-wednesday-december-23-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let lookback = 5m;
+let suspiciousChildren = dynamic(["cmd.exe", "powershell.exe", "pwsh.exe", "wscript.exe", "cscript.exe", "mshta.exe", "rundll32.exe", "certutil.exe", "bash", "sh", "python", "python3", "perl"]);
+let scanworkxSpawns = DeviceProcessEvents
+| where InitiatingProcessFileName =~ "scanworkx.exe"
+| where FileName in~ (suspiciousChildren)
+| project SpawnTime = Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessAccountName,
+    InitiatingProcessCommandLine, InitiatingProcessId, FileName, ProcessCommandLine, ProcessId;
+let inboundConnections = DeviceNetworkEvents
+| where LocalPort == 20001
+| where ActionType in~ ("InboundConnectionAccepted", "ConnectionSuccess")
+| project ConnTime = Timestamp, DeviceName, RemoteIP;
+scanworkxSpawns
+| join kind=inner (
+    inboundConnections
+) on DeviceName
+| where SpawnTime between (ConnTime .. (ConnTime + lookback))
+| summarize
+    arg_min(SpawnTime, *),
+    ConnTime = min(ConnTime),
+    RemoteIPs = make_set(RemoteIP, 10)
+    by DeviceName, InitiatingProcessFileName, InitiatingProcessAccountName,
+       InitiatingProcessCommandLine, InitiatingProcessId, FileName, ProcessCommandLine, ProcessId
+| project SpawnTime, ConnTime, DeviceName, InitiatingProcessFileName, InitiatingProcessAccountName,
+    InitiatingProcessCommandLine, InitiatingProcessId, FileName, ProcessCommandLine, ProcessId, RemoteIPs

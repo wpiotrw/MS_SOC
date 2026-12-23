@@ -1,0 +1,20 @@
+// title: Detection 2: ScanWorkX Arbitrary File Write by Service Account to Sensitive Paths
+// date: 2026-12-23
+// product: Defender for Endpoint
+// tables: DeviceFileEvents
+// purpose: From the article: Detection Engineering Brief - Wednesday, December 23, 2026
+// source: https://devsecopsdadattack.com/2026-12-23-detection-engineering-brief-wednesday-december-23-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let suspiciousExtensions = dynamic([".exe", ".dll", ".ps1", ".bat", ".cmd", ".vbs", ".js", ".aspx", ".asp", ".php", ".jsp", ".war", ".sh"]);
+let sensitivePathFragments = dynamic([@"\inetpub", @"\wwwroot", @"\Temp", @"\Windows\System32", @"\Startup", @"\AppData\Roaming\Microsoft\Windows\Start Menu"]);
+DeviceFileEvents
+| where InitiatingProcessFileName =~ "scanworkx.exe"
+| where ActionType in ("FileCreated", "FileModified")
+| where FolderPath !startswith @"C:\Program Files\ScanWorkX"
+| extend FileExtension = tolower(extract(@"\.([^.]+)$", 1, FileName))
+| where strcat(".", FileExtension) in~ (suspiciousExtensions)
+    or FolderPath has_any (sensitivePathFragments)
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessAccountName,
+    InitiatingProcessCommandLine, FileName, FolderPath, ActionType, SHA256, MD5

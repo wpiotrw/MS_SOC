@@ -196,6 +196,80 @@
   "incident": "storm-3429-ivanti-itsm-app-credentials-2026-12"
  },
  {
+  "file": "articles/2026-12-23-detection-5-scanworkx-exploitation-precursor-inbound-connect.kql",
+  "title": "Detection 5: ScanWorkX Exploitation Precursor - Inbound Connection to Port 20001 from External IP",
+  "date": "2026-12-23",
+  "product": "Sentinel",
+  "tables": [
+   "CommonSecurityLog"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Wednesday, December 23, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-23-detection-engineering-brief-wednesday-december-23-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-23-detection-engineering-brief-wednesday-december-23-2026/"
+ },
+ {
+  "file": "articles/2026-12-23-detection-4-storm-3429-entra-audit-log-credential.kql",
+  "title": "Detection 4: Storm-3429 - Entra Audit Log Credential Access on Ivanti App Registration",
+  "date": "2026-12-23",
+  "product": "Entra",
+  "tables": [
+   "AuditLogs"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Wednesday, December 23, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-23-detection-engineering-brief-wednesday-december-23-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-23-detection-engineering-brief-wednesday-december-23-2026/",
+  "incident": "storm-3429-ivanti-itsm-app-credentials-2026-12"
+ },
+ {
+  "file": "articles/2026-12-23-detection-3-storm-3429-ivanti-service-principal-mailbox.kql",
+  "title": "Detection 3: Storm-3429 - Ivanti Service Principal Mailbox Search via Microsoft Graph",
+  "date": "2026-12-23",
+  "product": "Entra",
+  "tables": [
+   "AADServicePrincipalSignInLogs",
+   "OfficeActivity"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Wednesday, December 23, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-23-detection-engineering-brief-wednesday-december-23-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-23-detection-engineering-brief-wednesday-december-23-2026/",
+  "incident": "storm-3429-ivanti-itsm-app-credentials-2026-12"
+ },
+ {
+  "file": "articles/2026-12-23-detection-2-scanworkx-arbitrary-file-write-by-service.kql",
+  "title": "Detection 2: ScanWorkX Arbitrary File Write by Service Account to Sensitive Paths",
+  "date": "2026-12-23",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Wednesday, December 23, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-23-detection-engineering-brief-wednesday-december-23-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-23-detection-engineering-brief-wednesday-december-23-2026/"
+ },
+ {
+  "file": "articles/2026-12-23-detection-1-scanworkx-rce-unexpected-child-process-spawned.kql",
+  "title": "Detection 1: ScanWorkX RCE - Unexpected Child Process Spawned by Service Account",
+  "date": "2026-12-23",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Wednesday, December 23, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-23-detection-engineering-brief-wednesday-december-23-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-23-detection-engineering-brief-wednesday-december-23-2026/"
+ },
+ {
   "file": "articles/2026-12-23-credentials-added-to-applications-or-service-principals-by.kql",
   "title": "Credentials added to applications or service principals by an application",
   "date": "2026-12-23",
