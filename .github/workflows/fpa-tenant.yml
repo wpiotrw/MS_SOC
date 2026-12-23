@@ -90,7 +90,7 @@ jobs:
       - name: Every Microsoft API and the permissions it offers, as our tenant sees them (CLAUDE.md 5dr)
         # Application.Read.All (already granted); a failure is recorded in the log and never stops the snapshot
         continue-on-error: true
-        run: python3 tools/api_surfaces.py site/data/api-surfaces.json
+        run: python3 tools/api_surfaces.py site/data/api-surfaces.json && python3 tools/stamp.py apisurfaces   # 5ik #6: proof of a good read for the guard
       - name: Our copy of the first-party app sources and Microsoft's docs list (CLAUDE.md 5cw-b)
         continue-on-error: true
         run: python3 tools/fpa_sources.py
@@ -112,6 +112,7 @@ jobs:
           git add site/data/api-surfaces.json 2>/dev/null || true
           git add site/data/fresh/graphsp.json 2>/dev/null || true   # 5ik: the guard's proof that graph_sp read the tenant
           git add site/data/fresh/graphsp-dev.json 2>/dev/null || true   # 5ik #2: the same proof for the developer tenant
+          git add site/data/fresh/apisurfaces.json 2>/dev/null || true   # 5ik #6: the same proof for api_surfaces
           if git diff --cached --quiet; then echo "No change."; else
             python3 tools/stamp.py tenant || true; git add site/data/fresh   # CLAUDE.md 5cz
             # a new Graph permission or role change goes live now, not with the next morning run (5cy)

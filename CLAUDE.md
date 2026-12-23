@@ -26748,6 +26748,9 @@ odrzuca routine w chmurze (odmowa polaczenia, zgoda na WebFetch wygasla). Workfl
 pelny tekst z kanalu RSS: threats.py zapisuje go do `cache/articles/<id>.txt` (tylko przy zmianie, max 60 000 znakow,
 pliki artykulow spoza threats.json usuwane; poza site/, nie trafia na strone), threat_todo.py todo dodaje `text` do
 artykulu, STEP -1b pkt 2: gdy link odmawia - czytaj plik, cytuj link.
+23 XII 2026, #6 - naprawiacz: api-surfaces.json ("read" 81 h przy limicie 80 h) zapisywany tylko przy zmianie, wiec
+falszywy alarm; fpa-tenant.yml po udanym api_surfaces.py robi `stamp.py apisurfaces`, guard_runs.py czyta
+fresh/apisurfaces.json "at" (8 h) zamiast api-surfaces.json "read" (80 h) - surowiej, awaria odczytu nadal widoczna.
 
 **§5ij (17 XII 2026)** — "GRAPH PERMISSIONS · LAST 7 DAYS" NA GORZE ZAKLADKI GRAPH API. Piotr: "sekcja z uprawnieniami
 nowymi / zaktualizowanymi / usunietymi z ostatnich 7 dni"; po czterech makietach: "duze zielone napisy psuja widok",
