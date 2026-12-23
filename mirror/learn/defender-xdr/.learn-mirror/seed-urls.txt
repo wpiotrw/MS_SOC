@@ -115,7 +115,9 @@ https://learn.microsoft.com/en-us/defender-xdr/microsoft-365-defender-portal
 https://learn.microsoft.com/en-us/defender-xdr/microsoft-threat-actor-naming
 https://learn.microsoft.com/en-us/defender-xdr/move-alert-to-another-incident-case
 https://learn.microsoft.com/en-us/defender-xdr/mto-distribution-profiles
+https://learn.microsoft.com/en-us/defender-xdr/mto-investigate-across-tenants
 https://learn.microsoft.com/en-us/defender-xdr/mto-urbac
+https://learn.microsoft.com/en-us/defender-xdr/mto-workbooks
 https://learn.microsoft.com/en-us/defender-xdr/okta-attack-disruption
 https://learn.microsoft.com/en-us/defender-xdr/onboard-isoc-workspace
 https://learn.microsoft.com/en-us/defender-xdr/phishing-triage-agent

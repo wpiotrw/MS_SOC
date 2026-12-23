@@ -143,9 +143,11 @@ https://learn.microsoft.com/en-us/entra/global-secure-access/concept-web-filteri
 https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-compliant-network
 https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-configure-cloud-firewall
 https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-configure-cloud-firewall-clients
+https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-configure-connectors
 https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-configure-custom-headers
 https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-configure-domain-controllers
 https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-configure-home-network-support
+https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-configure-linux-connectors
 https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-configure-mcp-firewall
 https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-configure-sign-in-every-time
 https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-create-device-access-profile
@@ -157,6 +159,7 @@ https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-network-cont
 https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-transport-layer-security-settings-managed-certificate
 https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-use-gsatracert
 https://learn.microsoft.com/en-us/entra/global-secure-access/reference-current-known-limitations
+https://learn.microsoft.com/en-us/entra/global-secure-access/reference-linux-connector-release-history
 https://learn.microsoft.com/en-us/entra/global-secure-access/reference-microsoft-defender-cloud-apps-coexistence
 https://learn.microsoft.com/en-us/entra/global-secure-access/reference-private-access-sensor-release-history
 https://learn.microsoft.com/en-us/entra/global-secure-access/reference-version-history
