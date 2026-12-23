@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T20:47:04Z",
+ "generated": "2026-12-23T21:29:22Z",
  "day": "2026-12-23",
  "spec": "5gi",
  "window": {
@@ -32,8 +32,8 @@
     "Microsoft 365 apps"
    ],
    "first": "2026-12-19",
-   "summary": "",
-   "link": "https://mc.merill.net/message/MC1598968",
+   "summary": "The Insert Online Video feature in Word 2016 and PowerPoint 2016 will retire starting December 18, 2026, disabling YouTube video search and embed insertion. This affects only Office 2016; Microsoft 365 Apps remain unaffected. No admin action is needed, but users should be notified and documentation updated.",
+   "link": "https://msmessagecenter.com/MC1598968",
    "skip": "Retires the Insert Online Video dialog in Word 2016 and PowerPoint 2016 only (Office 2016 out of support since 14 October 2025); Microsoft 365 Apps are not affected and nothing changes for identity, detection or data access."
   }
  ],
