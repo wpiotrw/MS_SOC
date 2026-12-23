@@ -1,0 +1,69 @@
+// title: Application sign-ins against your named locations, owner tenant and Microsoft apps marked
+// date: 2026-12-23
+// product: Entra
+// tables: AADNonInteractiveUserSignInLogs, AADServicePrincipalSignInLogs
+// purpose: Hunting pack Workload identities: Written to plan Conditional Access for workload identities: which applications sign in from which addresses.
+// source: site/data/hunting-packs.json (Hunting & actions > Workload identities)
+// kind: pack
+// author: Piotr Wiśniewski
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Application sign-ins against your named locations, with the owner tenant and Microsoft first-party apps marked (Microsoft Sentinel)
+// Author: Piotr Wiśniewski. Written to plan Conditional Access for workload identities: which applications sign in
+// from which addresses, and whether those addresses fall in your named locations.
+// FILL IN BEFORE RUNNING (the values below are placeholders, not real ones):
+//   NamedLocation   - your named locations: range (single address or CIDR), name, "trusted" / "untrusted"
+//                     (Entra > Conditional Access > Named locations, or Get-MgIdentityConditionalAccessNamedLocation)
+//   TenantsList     - your tenant ID (Entra > Overview > Tenant ID) and any partner tenants you want named
+//   MicrosoftApps   - a few Microsoft first-party apps as an example; paste the full list from the sources named below
+// The query reads AADNonInteractiveUserSignInLogs (users signing in through apps). For application-only sign-ins
+// replace it with AADServicePrincipalSignInLogs - it has the same AppDisplayName/ServicePrincipalName, AppId,
+// AppOwnerTenantId and IPAddress columns (use ServicePrincipalName as AppDisplayName there).
+let NamedLocation = datatable(IPRange: string, NamedLocationName: string, Trusted: string)
+[
+    "<PASTE: public address or CIDR, e.g. 203.0.113.10>", "<PASTE: named location name>", "trusted",
+    "<PASTE: CIDR, e.g. 198.51.100.0/24>", "<PASTE: named location name>", "trusted",
+    "10.0.0.0/8", "internal_network", "trusted",
+    "<PASTE: CIDR of a location you do not trust>", "<PASTE: named location name>", "untrusted"
+];
+let TenantsList = datatable(HomeTenantId:string, HomeTenantName:string, TenantLocation:string)
+[
+    "<PASTE: your tenant ID>", "Home Tenant", "Internal",
+    "f8cdef31-a31e-4b4a-93e4-5f571e91255a", "Microsoft Services tenant", "External",   // public, Microsoft Learn: verify first-party apps
+    "72f988bf-86f1-41af-91ab-2d7cd011db47", "Microsoft tenant", "External"             // public, same page
+];
+// Microsoft first-party apps - sample. Full lists: https://learn.microsoft.com/troubleshoot/entra/entra-id/governance/verify-first-party-apps-sign-in
+// and https://learn.microsoft.com/power-platform/admin/apps-to-allow
+let MicrosoftApps = datatable(AppId:string, AppName:string)
+[
+    "00000003-0000-0000-c000-000000000000", "Microsoft Graph",
+    "00000002-0000-0ff1-ce00-000000000000", "Office 365 Exchange Online",
+    "de8bc8b5-d9f9-48b1-a8ad-b748da725064", "Microsoft Graph Explorer",
+    "14d82eec-204b-4c2f-b7e8-296a70dab67e", "Microsoft Graph Command Line Tools",
+    "04b07795-8ddb-461a-bbee-02f9e1bf7b46", "Microsoft Azure CLI",
+    "1950a258-227b-4e31-a9cf-717495945fc2", "Microsoft Azure PowerShell"
+];
+// distinct app and IP combinations from the sign-in logs
+let AppIPData = AADNonInteractiveUserSignInLogs
+| project AppDisplayName, AppOwnerTenantId, AppId, IPAddress
+| distinct AppDisplayName, AppOwnerTenantId, AppId, IPAddress;
+// match the addresses to the named locations
+let MatchedRanges = AppIPData
+| extend key = 1
+| join kind=inner (NamedLocation | extend key = 1) on key
+| where ipv4_is_in_any_range(IPAddress, IPRange)
+| summarize IPRange = any(IPRange), NamedLocationName = any(NamedLocationName), Trusted = any(Trusted)
+  by IPAddress, AppDisplayName, AppOwnerTenantId, AppId;
+// combine with the tenant and app classification
+AppIPData
+| join kind=leftouter MatchedRanges on IPAddress, AppDisplayName
+| extend IPRange = iif(isempty(IPRange), "", IPRange),
+         NamedLocationName = iif(isempty(NamedLocationName), "No Match", NamedLocationName),
+         Trusted = iif(isempty(Trusted), "No match", Trusted)
+| join kind=leftouter TenantsList on $left.AppOwnerTenantId == $right.HomeTenantId
+| extend HomeTenantName = iif(isempty(HomeTenantName), "Unknown", HomeTenantName),
+         TenantType = iif(isempty(HomeTenantName), "Unknown", TenantLocation)
+| join kind=leftouter MicrosoftApps on AppId
+| extend AppType = iif(isempty(AppName), "unknown app", "MS app"),
+         AppDisplayName = coalesce(AppName, AppDisplayName)
+| project AppDisplayName, AppId, AppType, AppOwnerTenantId, HomeTenantName, TenantType, IPAddress, IPRange, NamedLocationName, Trusted
+| order by AppDisplayName asc, IPAddress asc

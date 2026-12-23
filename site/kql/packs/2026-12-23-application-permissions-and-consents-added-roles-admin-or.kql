@@ -1,0 +1,46 @@
+// title: Application permissions and consents: added roles, admin or user consent, all users or one
+// date: 2026-12-23
+// product: Entra
+// tables: AuditLogs
+// purpose: Hunting pack Workload identities: One row per consent operation with the app roles it added.
+// source: site/data/hunting-packs.json (Hunting & actions > Workload identities)
+// kind: pack
+// author: Piotr Wiśniewski
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Application permissions (app roles) and consents: what was added, admin or user consent, for all users or one (Microsoft Sentinel)
+// Author: Piotr Wiśniewski.
+AuditLogs
+| where Category == "ApplicationManagement"
+| where Result == "success"
+| where OperationName == "Add app role assignment to service principal"
+    or OperationName contains "Consent"
+| mv-expand TR = TargetResources
+| mv-expand MP = TR.modifiedProperties
+| extend
+    PropertyName = tostring(MP.displayName),
+    NewValue = replace_string(tostring(MP.newValue), '"', '')
+| summarize
+    AppRoleOperation = anyif(OperationName, OperationName == "Add app role assignment to service principal"),
+    ConsentOperation = anyif(OperationName, OperationName contains "Consent"),
+    ClientAppName = anyif(NewValue, PropertyName == "ServicePrincipal.DisplayName"),
+    ClientAppId = anyif(NewValue, PropertyName == "ServicePrincipal.AppId"),
+    AddedPermissions = make_set_if(NewValue, PropertyName == "AppRole.Value"),
+    PermissionDescriptions = make_set_if(NewValue, PropertyName == "AppRole.DisplayName"),
+    IsAdminConsent = anyif(NewValue, PropertyName == "ConsentContext.IsAdminConsent"),
+    IsAppOnly = anyif(NewValue, PropertyName == "ConsentContext.IsAppOnly"),
+    OnBehalfOfAll = anyif(NewValue, PropertyName == "ConsentContext.OnBehalfOfAll"),
+    EventTime = max(TimeGenerated)
+by
+    CorrelationId,
+    Actor = tostring(InitiatedBy.user.userPrincipalName),
+    SourceIP = tostring(InitiatedBy.user.ipAddress)
+| extend
+    PermissionType = case(tolower(IsAppOnly) == "true", "Application permissions",
+                          tolower(IsAppOnly) == "false", "Delegated permissions", "Unknown"),
+    ConsentLevel = case(tolower(IsAdminConsent) == "true", "Admin consent",
+                        tolower(IsAdminConsent) == "false", "User consent", "Unknown"),
+    ConsentScope = case(tolower(OnBehalfOfAll) == "true", "Consent on behalf of all users",
+                        tolower(OnBehalfOfAll) == "false", "Consent for an individual user", "Unknown")
+| project TimeGenerated = EventTime, Actor, SourceIP, ClientAppName, ClientAppId, AddedPermissions, PermissionDescriptions,
+          PermissionType, ConsentLevel, ConsentScope, AppRoleOperation, ConsentOperation, CorrelationId
+| order by TimeGenerated desc

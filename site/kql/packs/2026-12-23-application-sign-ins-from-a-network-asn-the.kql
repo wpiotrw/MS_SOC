@@ -1,0 +1,27 @@
+// title: Application sign-ins from a network (ASN) the application has not used before
+// date: 2026-12-23
+// product: Entra
+// tables: AADServicePrincipalSignInLogs
+// purpose: Hunting pack Workload identities: A vendor integration runs from a few fixed networks; a new ASN says more than a new IP address. No vendor ranges needed.
+// source: site/data/hunting-packs.json (Hunting & actions > Workload identities)
+// kind: pack
+// author: GuardZilla (Threat Research)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Application sign-ins from a network (ASN) the application has not used before (Microsoft Sentinel)
+// No vendor IP ranges needed. A vendor's integration usually runs from a few fixed networks; a new ASN
+// (for example a hosting provider instead of the vendor's cloud) says more than a new IP address.
+let baseline = 30d;
+let recent = 1d;
+let known = AADServicePrincipalSignInLogs
+    | where TimeGenerated between (ago(baseline) .. ago(recent)) and ResultType == "0"
+    | summarize KnownASN = make_set(AutonomousSystemNumber, 200) by AppId;
+AADServicePrincipalSignInLogs
+| where TimeGenerated > ago(recent) and ResultType == "0"
+| join kind=inner known on AppId          // applications with no history at all are covered by the new-key query
+| where not(set_has_element(KnownASN, AutonomousSystemNumber))
+| extend Country = tostring(parse_json(LocationDetails).countryOrRegion)
+| summarize SignIns = count(), First = min(TimeGenerated), NewIPs = make_set(IPAddress, 20),
+            NewASN = make_set(AutonomousSystemNumber, 10), Countries = make_set(Country, 10),
+            Resources = make_set(ResourceDisplayName, 10)
+    by ServicePrincipalName, AppId, AppOwnerTenantId
+| order by SignIns desc

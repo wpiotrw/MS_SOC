@@ -2,6 +2,14 @@
  "about": "What changed in the Guardzilla portal itself - written for its readers, newest first. CLAUDE.md 5hz: every change of the portal that a reader can see adds one entry here (id = the section, date = the day it went live).",
  "updates": [
   {
+   "id": "5ip",
+   "date": "2026-12-23",
+   "type": "new",
+   "title": "Workload identities: Conditional Access explained and a standing hunting pack",
+   "text": "Hunting & actions has a new block, Workload identities. It explains what a workload identity is and how it relates to a service principal, the two patterns of the Ivanti and ConnectWise incidents, what Conditional Access for workload identities protects and what it does not (multitenant and third-party apps are not covered; a policy that excludes the vendor's service principal does nothing in an incident), the Workload ID Premium licence, how to build the policy and what to do after a detection. Below it, 17 Microsoft Sentinel queries in four groups: sign-ins that need no vendor IP ranges (a new credential key and who added it, a new network, failed attempts, ID Protection risk), credentials and permissions added, what an application did after signing in, and allowlists for when you do have ranges. Placeholders are marked <PASTE: ...>. Every Apps & OAuth incident card links to the block, and the KQL library has a Hunting packs view.",
+   "open": "hunting"
+  },
+  {
    "id": "5io",
    "date": "2026-12-22",
    "type": "updated",

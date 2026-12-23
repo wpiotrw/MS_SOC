@@ -1,0 +1,48 @@
+// title: Microsoft Graph permissions granted: who, to which app, delegated or application, high-risk flagged
+// date: 2026-12-23
+// product: Entra
+// tables: AuditLogs
+// purpose: Hunting pack Workload identities: Every grant of a Graph permission with its consent context; HighRisk marks mail, files, directory and role write.
+// source: site/data/hunting-packs.json (Hunting & actions > Workload identities)
+// kind: pack
+// author: Piotr Wiśniewski
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft Graph permissions granted: who, when, to which application, which (delegated / application) (Microsoft Sentinel)
+// Author: Piotr Wiśniewski. Flags high-risk permissions (mail, files, directory and role write) - edit HighRiskRegex to your policy.
+let lookback = 90d;
+let GraphAppId = "00000003-0000-0000-c000-000000000000";   // Microsoft Graph - the same in every tenant
+let HighRiskRegex = @"(?i)(Mail\.|Files\.|Sites\.|Directory\.ReadWrite|Application\.ReadWrite|AppRoleAssignment\.ReadWrite|RoleManagement\.ReadWrite|User\.ReadWrite\.All|Group\.ReadWrite\.All|Chat\.|ChannelMessage\.|full_access_as_app)";
+// Consent context: client application, admin or user consent
+let Consents = AuditLogs
+    | where TimeGenerated > ago(lookback)
+    | where OperationName == "Consent to application" and Result =~ "success"
+    | extend ClientFromConsent = tostring(TargetResources[0].displayName)
+    | mv-apply mp = TargetResources[0].modifiedProperties on (
+        summarize CP = make_bag(bag_pack(tostring(mp.displayName), trim(@'"', tostring(mp.newValue)))))
+    | extend IsAdminConsent = tostring(CP["ConsentContext.IsAdminConsent"]),
+             OnBehalfOfAll  = tostring(CP["ConsentContext.OnBehalfOfAll"])
+    | project CorrelationId, ClientFromConsent, IsAdminConsent, OnBehalfOfAll;
+AuditLogs
+| where TimeGenerated > ago(lookback)
+| where OperationName in ("Add delegated permission grant", "Update delegated permission grant",
+                          "Add app role assignment to service principal")
+| where Result =~ "success"
+| extend ResourceName = tostring(TargetResources[0].displayName)   // the resource = Microsoft Graph
+| mv-apply mp = TargetResources[0].modifiedProperties on (
+    summarize NewP = make_bag(bag_pack(tostring(mp.displayName), trim(@'"', tostring(mp.newValue)))),
+              OldP = make_bag(bag_pack(tostring(mp.displayName), trim(@'"', tostring(mp.oldValue)))))
+| where ResourceName =~ "Microsoft Graph" or tostring(NewP) has GraphAppId
+| extend PermissionType = iff(OperationName has "app role", "Application", "Delegated")
+| extend NewScopes = iff(PermissionType == "Application",
+                         pack_array(tostring(NewP["AppRole.Value"])),
+                         split(trim(" ", tostring(NewP["DelegatedPermissionGrant.Scope"])), " "))
+| extend OldScopes = split(trim(" ", tostring(OldP["DelegatedPermissionGrant.Scope"])), " ")
+| extend AddedPermissions = set_difference(NewScopes, OldScopes)   // for "Update" only the newly added ones
+| join kind=leftouter Consents on CorrelationId
+| extend ClientApp = coalesce(tostring(NewP["ServicePrincipal.DisplayName"]), ClientFromConsent)
+| extend Actor   = coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName)),
+         ActorIP = tostring(InitiatedBy.user.ipAddress)
+| extend HighRisk = tostring(AddedPermissions) matches regex HighRiskRegex
+| project TimeGenerated, Actor, ActorIP, ClientApp, PermissionType, AddedPermissions, HighRisk,
+          IsAdminConsent, OnBehalfOfAll, OperationName, CorrelationId
+| order by TimeGenerated desc

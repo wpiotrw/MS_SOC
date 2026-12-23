@@ -1,5 +1,230 @@
 [
  {
+  "file": "packs/2026-12-23-workload-identity-risk-from-microsoft-entra-id-protection.kql",
+  "title": "Workload identity risk from Microsoft Entra ID Protection",
+  "date": "2026-12-23",
+  "product": "Entra",
+  "tables": [
+   "AADServicePrincipalRiskEvents"
+  ],
+  "purpose": "Hunting pack Workload identities: Leaked credentials, suspicious sign-ins, anomalous activity. Covers single-tenant and multitenant service principals.",
+  "source": null,
+  "kind": "pack",
+  "author": "GuardZilla (Threat Research)"
+ },
+ {
+  "file": "packs/2026-12-23-secrets-and-certificates-added-to-applications-added-by.kql",
+  "title": "Secrets and certificates added to applications – added by an application first",
+  "date": "2026-12-23",
+  "product": "Entra",
+  "tables": [
+   "AuditLogs"
+  ],
+  "purpose": "Hunting pack Workload identities: In Ivanti and ConnectWise the attacker, signed in as one application, added his own secrets to other applications.",
+  "source": null,
+  "kind": "pack",
+  "author": "GuardZilla (Threat Research)"
+ },
+ {
+  "file": "packs/2026-12-23-owners-added-to-applications-and-service-principals.kql",
+  "title": "Owners added to applications and service principals",
+  "date": "2026-12-23",
+  "product": "Entra",
+  "tables": [
+   "AuditLogs"
+  ],
+  "purpose": "Hunting pack Workload identities: An owner can add credentials later – a quiet way to come back.",
+  "source": null,
+  "kind": "pack",
+  "author": "GuardZilla (Threat Research)"
+ },
+ {
+  "file": "packs/2026-12-23-new-microsoft-graph-operations-by-an-application.kql",
+  "title": "New Microsoft Graph operations by an application",
+  "date": "2026-12-23",
+  "product": "Entra",
+  "tables": [
+   "MicrosoftGraphActivityLogs"
+  ],
+  "purpose": "Hunting pack Workload identities: An application that suddenly lists the directory or reads mailboxes it never read.",
+  "source": null,
+  "kind": "pack",
+  "author": "GuardZilla (Threat Research)"
+ },
+ {
+  "file": "packs/2026-12-23-new-credential-used-to-sign-in-as-an.kql",
+  "title": "New credential used to sign in as an application – and who added it",
+  "date": "2026-12-23",
+  "product": "Entra",
+  "tables": [
+   "AADServicePrincipalSignInLogs",
+   "AuditLogs"
+  ],
+  "purpose": "Hunting pack Workload identities: A key the application has not used in 30 days is a new secret or certificate. This is how Microsoft tied the Storm-3429 sign-ins to secrets the attacker created. No vendor ranges needed.",
+  "source": null,
+  "kind": "pack",
+  "author": "GuardZilla (Threat Research)"
+ },
+ {
+  "file": "packs/2026-12-23-microsoft-graph-permissions-granted-who-to-which-app.kql",
+  "title": "Microsoft Graph permissions granted: who, to which app, delegated or application, high-risk flagged",
+  "date": "2026-12-23",
+  "product": "Entra",
+  "tables": [
+   "AuditLogs"
+  ],
+  "purpose": "Hunting pack Workload identities: Every grant of a Graph permission with its consent context; HighRisk marks mail, files, directory and role write.",
+  "source": null,
+  "kind": "pack",
+  "author": "Piotr Wiśniewski"
+ },
+ {
+  "file": "packs/2026-12-23-mailboxes-read-by-applications-without-a-user.kql",
+  "title": "Mailboxes read by applications without a user",
+  "date": "2026-12-23",
+  "product": "Entra",
+  "tables": [
+   "MicrosoftGraphActivityLogs"
+  ],
+  "purpose": "Hunting pack Workload identities: Many mailboxes read by one application in a short time – the pattern of Ivanti and Commvault.",
+  "source": null,
+  "kind": "pack",
+  "author": "GuardZilla (Threat Research)"
+ },
+ {
+  "file": "packs/2026-12-23-mail-read-mail-readwrite-granted-to-an-application.kql",
+  "title": "Mail.Read / Mail.ReadWrite granted to an application",
+  "date": "2026-12-23",
+  "product": "Entra",
+  "tables": [
+   "AuditLogs"
+  ],
+  "purpose": "Hunting pack Workload identities: Who granted mailbox access, from which address and user agent.",
+  "source": null,
+  "kind": "pack",
+  "author": "Piotr Wiśniewski (built on the Microsoft Sentinel rule “Mail.Read Permissions Granted to Application”)"
+ },
+ {
+  "file": "packs/2026-12-23-failed-application-sign-ins-old-revoked-or-someone.kql",
+  "title": "Failed application sign-ins – old, revoked or someone else's secrets",
+  "date": "2026-12-23",
+  "product": "Entra",
+  "tables": [
+   "AADServicePrincipalSignInLogs"
+  ],
+  "purpose": "Hunting pack Workload identities: Bursts of 7000215 (invalid secret) or 7000222 (expired secret) from new addresses.",
+  "source": null,
+  "kind": "pack",
+  "author": "GuardZilla (Threat Research)"
+ },
+ {
+  "file": "packs/2026-12-23-delegated-permissions-added-one-row-per-added-permission.kql",
+  "title": "Delegated permissions added, one row per added permission",
+  "date": "2026-12-23",
+  "product": "Entra",
+  "tables": [
+   "AuditLogs"
+  ],
+  "purpose": "Hunting pack Workload identities: Compares the old and new scope list, so an update shows only what was added.",
+  "source": null,
+  "kind": "pack",
+  "author": "Piotr Wiśniewski"
+ },
+ {
+  "file": "packs/2026-12-23-consent-to-an-application-analytics-rule-every-5.kql",
+  "title": "Consent to an application – analytics rule (every 5 minutes)",
+  "date": "2026-12-23",
+  "product": "Entra",
+  "tables": [
+   "AuditLogs"
+  ],
+  "purpose": "Hunting pack Workload identities: Ready as a scheduled rule; uncomment the time line.",
+  "source": null,
+  "kind": "pack",
+  "author": "Piotr Wiśniewski"
+ },
+ {
+  "file": "packs/2026-12-23-conditional-access-policy-updated-before-and-after.kql",
+  "title": "Conditional Access policy updated – before and after",
+  "date": "2026-12-23",
+  "product": "Entra",
+  "tables": [
+   "AuditLogs"
+  ],
+  "purpose": "Hunting pack Workload identities: After an application compromise check that nobody excluded the application or a location.",
+  "source": null,
+  "kind": "pack",
+  "author": "Piotr Wiśniewski"
+ },
+ {
+  "file": "packs/2026-12-23-application-sign-ins-outside-the-ranges-you-expect.kql",
+  "title": "Application sign-ins outside the ranges you expect (allowlist)",
+  "date": "2026-12-23",
+  "product": "Entra",
+  "tables": [
+   "AADServicePrincipalSignInLogs",
+   "AADTenantId"
+  ],
+  "purpose": "Hunting pack Workload identities: For each application, where it is supposed to sign in from; shows only sign-ins from outside.",
+  "source": null,
+  "kind": "pack",
+  "author": "GuardZilla (Threat Research)"
+ },
+ {
+  "file": "packs/2026-12-23-application-sign-ins-from-a-network-asn-the.kql",
+  "title": "Application sign-ins from a network (ASN) the application has not used before",
+  "date": "2026-12-23",
+  "product": "Entra",
+  "tables": [
+   "AADServicePrincipalSignInLogs"
+  ],
+  "purpose": "Hunting pack Workload identities: A vendor integration runs from a few fixed networks; a new ASN says more than a new IP address. No vendor ranges needed.",
+  "source": null,
+  "kind": "pack",
+  "author": "GuardZilla (Threat Research)"
+ },
+ {
+  "file": "packs/2026-12-23-application-sign-ins-by-origin-ioc-vendor-ranges.kql",
+  "title": "Application sign-ins by origin: IOC, vendor ranges, your named locations",
+  "date": "2026-12-23",
+  "product": "Entra",
+  "tables": [
+   "AADServicePrincipalSignInLogs",
+   "AADTenantId"
+  ],
+  "purpose": "Hunting pack Workload identities: Classifies every sign-in: IOC address, trusted or untrusted named location, vendor range, unexpected.",
+  "source": null,
+  "kind": "pack",
+  "author": "GuardZilla (Threat Research)"
+ },
+ {
+  "file": "packs/2026-12-23-application-sign-ins-against-your-named-locations-owner.kql",
+  "title": "Application sign-ins against your named locations, owner tenant and Microsoft apps marked",
+  "date": "2026-12-23",
+  "product": "Entra",
+  "tables": [
+   "AADNonInteractiveUserSignInLogs",
+   "AADServicePrincipalSignInLogs"
+  ],
+  "purpose": "Hunting pack Workload identities: Written to plan Conditional Access for workload identities: which applications sign in from which addresses.",
+  "source": null,
+  "kind": "pack",
+  "author": "Piotr Wiśniewski"
+ },
+ {
+  "file": "packs/2026-12-23-application-permissions-and-consents-added-roles-admin-or.kql",
+  "title": "Application permissions and consents: added roles, admin or user consent, all users or one",
+  "date": "2026-12-23",
+  "product": "Entra",
+  "tables": [
+   "AuditLogs"
+  ],
+  "purpose": "Hunting pack Workload identities: One row per consent operation with the app roles it added.",
+  "source": null,
+  "kind": "pack",
+  "author": "Piotr Wiśniewski"
+ },
+ {
   "file": "incidents/2026-12-23-weaxor-after-nemesiis-random-svchost-names-lsass-reads.kql",
   "title": "Weaxor after NemesIIS: random svchost names, LSASS reads and the published C2 addresses (Defender XDR)",
   "date": "2026-12-23",

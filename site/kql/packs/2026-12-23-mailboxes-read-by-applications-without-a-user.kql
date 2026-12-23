@@ -1,0 +1,21 @@
+// title: Mailboxes read by applications without a user
+// date: 2026-12-23
+// product: Entra
+// tables: MicrosoftGraphActivityLogs
+// purpose: Hunting pack Workload identities: Many mailboxes read by one application in a short time – the pattern of Ivanti and Commvault.
+// source: site/data/hunting-packs.json (Hunting & actions > Workload identities)
+// kind: pack
+// author: GuardZilla (Threat Research)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Mailboxes read by applications without a user (app-only) (Microsoft Sentinel)
+// Needs Microsoft Graph activity logs. Many mailboxes read by one application in a short time, from a new
+// address, is the pattern of the Ivanti and Commvault incidents.
+MicrosoftGraphActivityLogs
+| where TimeGenerated > ago(7d)
+| where isnotempty(AppId) and isempty(UserId)
+| where RequestUri has_any ("/messages", "/mailFolders", "/mailboxSettings", "/attachments")
+| extend Mailbox = extract(@"/users/([^/?]+)", 1, tolower(RequestUri))
+| summarize Calls = count(), Mailboxes = dcount(Mailbox), Sample = make_set(Mailbox, 10), IPs = make_set(IPAddress, 10),
+            First = min(TimeGenerated), Last = max(TimeGenerated)
+    by AppId, ServicePrincipalId
+| order by Mailboxes desc

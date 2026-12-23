@@ -1,0 +1,23 @@
+// title: Consent to an application – analytics rule (every 5 minutes)
+// date: 2026-12-23
+// product: Entra
+// tables: AuditLogs
+// purpose: Hunting pack Workload identities: Ready as a scheduled rule; uncomment the time line.
+// source: site/data/hunting-packs.json (Hunting & actions > Workload identities)
+// kind: pack
+// author: Piotr Wiśniewski
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Consent to an application - analytics rule (Microsoft Sentinel, scheduled: every 5 minutes, look back 5 minutes)
+// Author: Piotr Wiśniewski. As a rule, uncomment the TimeGenerated line; as a hunt, set your own window.
+AuditLogs
+//| where TimeGenerated > ago(5m)
+| where Category == "ApplicationManagement"
+| where OperationName has_any ("Consent", "OAuth2PermissionGrant")
+| where Result == "success"
+| extend User = tostring(InitiatedBy.user.userPrincipalName),
+         AppName = tostring(TargetResources[0].displayName),
+         AppId = tostring(TargetResources[0].id),
+         Permissions = tostring(TargetResources[0].modifiedProperties[0].newValue)
+| where isnotempty(User) and isnotempty(AppName)
+| project TimeGenerated, User, AppName, AppId, Permissions, OperationName
+| sort by TimeGenerated desc

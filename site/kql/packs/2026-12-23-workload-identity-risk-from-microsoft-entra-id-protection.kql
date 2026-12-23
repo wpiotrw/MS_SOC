@@ -1,0 +1,19 @@
+// title: Workload identity risk from Microsoft Entra ID Protection
+// date: 2026-12-23
+// product: Entra
+// tables: AADServicePrincipalRiskEvents
+// purpose: Hunting pack Workload identities: Leaked credentials, suspicious sign-ins, anomalous activity. Covers single-tenant and multitenant service principals.
+// source: site/data/hunting-packs.json (Hunting & actions > Workload identities)
+// kind: pack
+// author: GuardZilla (Threat Research)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Workload identity risk from Microsoft Entra ID Protection (Microsoft Sentinel)
+// Needs Workload Identities Premium and the Entra diagnostic categories ServicePrincipalRiskEvents and
+// RiskyServicePrincipals. Detections include leaked credentials, suspicious sign-ins and anomalous activity;
+// KeyIds names the credential involved - compare it with the new-key query.
+AADServicePrincipalRiskEvents
+| where TimeGenerated > ago(30d)
+| extend Country = tostring(Location.countryOrRegion)
+| project TimeGenerated, ServicePrincipalDisplayName, AppId, ServicePrincipalId, RiskEventType, RiskLevel, RiskState,
+          RiskDetail, IpAddress, Country, KeyIds, DetectionTimingType, AdditionalInfo
+| order by TimeGenerated desc

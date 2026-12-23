@@ -1,0 +1,42 @@
+// title: Mail.Read / Mail.ReadWrite granted to an application
+// date: 2026-12-23
+// product: Entra
+// tables: AuditLogs
+// purpose: Hunting pack Workload identities: Who granted mailbox access, from which address and user agent.
+// source: site/data/hunting-packs.json (Hunting & actions > Workload identities)
+// kind: pack
+// author: Piotr Wiśniewski (built on the Microsoft Sentinel rule “Mail.Read Permissions Granted to Application”)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Mail.Read / Mail.ReadWrite granted to an application, with who granted it and from where (Microsoft Sentinel)
+// From Piotr Wiśniewski's collection, built on the Microsoft Sentinel rule "Mail.Read Permissions Granted to Application".
+AuditLogs
+| where Category =~ "ApplicationManagement"
+| where ActivityDisplayName has_any ("Add delegated permission grant", "Add app role assignment to service principal")
+| where Result =~ "success"
+| where tostring(InitiatedBy.user.userPrincipalName) has "@" or tostring(InitiatedBy.app.displayName) has "@"
+| mv-apply TargetResource = TargetResources on (
+      where TargetResource.type =~ "ServicePrincipal" and array_length(TargetResource.modifiedProperties) > 0 and isnotnull(TargetResource.displayName)
+      | extend props = TargetResource.modifiedProperties, Type = tostring(TargetResource.type), PermissionsAddedTo = tostring(TargetResource.displayName))
+| mv-apply Property = props on (
+      where Property.displayName =~ "DelegatedPermissionGrant.Scope"
+      | extend DisplayName = tostring(Property.displayName), Permissions = trim('"', tostring(Property.newValue)))
+| where Permissions has_any ("Mail.Read", "Mail.ReadWrite")
+| mv-apply AdditionalDetail = AdditionalDetails on (
+      where AdditionalDetail.key =~ "User-Agent"
+      | extend InitiatingUserAgent = tostring(AdditionalDetail.value))
+| extend InitiatingAppName = tostring(InitiatedBy.app.displayName),
+         InitiatingAppServicePrincipalId = tostring(InitiatedBy.app.servicePrincipalId),
+         InitiatingUserPrincipalName = tostring(InitiatedBy.user.userPrincipalName),
+         InitiatingAadUserId = tostring(InitiatedBy.user.id),
+         InitiatingIpAddress = tostring(iff(isnotempty(InitiatedBy.user.ipAddress), InitiatedBy.user.ipAddress, InitiatedBy.app.ipAddress))
+| project-away props, TargetResource, AdditionalDetail, Property
+| join kind=leftouter (
+    AuditLogs
+    | where ActivityDisplayName has "Consent to application"
+    | mv-apply TargetResource = TargetResources on (
+        where TargetResource.type =~ "ServicePrincipal"
+        | extend AppName = tostring(TargetResource.displayName), AppId = tostring(TargetResource.id))
+    | project AppName, AppId, CorrelationId) on CorrelationId
+| project-away CorrelationId1
+| project-reorder TimeGenerated, OperationName, InitiatingUserPrincipalName, InitiatingAadUserId, InitiatingAppName, InitiatingAppServicePrincipalId,
+                  InitiatingIpAddress, InitiatingUserAgent, PermissionsAddedTo, Permissions, AppName, AppId, CorrelationId

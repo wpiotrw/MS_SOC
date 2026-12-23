@@ -1,0 +1,20 @@
+// title: Owners added to applications and service principals
+// date: 2026-12-23
+// product: Entra
+// tables: AuditLogs
+// purpose: Hunting pack Workload identities: An owner can add credentials later – a quiet way to come back.
+// source: site/data/hunting-packs.json (Hunting & actions > Workload identities)
+// kind: pack
+// author: GuardZilla (Threat Research)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Owners added to applications and service principals - an owner can add credentials later (Microsoft Sentinel)
+AuditLogs
+| where TimeGenerated > ago(30d) and Result =~ "success"
+| where OperationName in ("Add owner to application", "Add owner to service principal")
+| extend Actor = coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName)),
+         ActorIP = coalesce(tostring(InitiatedBy.user.ipAddress), tostring(InitiatedBy.app.ipAddress))
+| mv-apply tr = TargetResources on (
+    summarize NewOwner = take_anyif(tostring(tr.userPrincipalName), tostring(tr.type) == "User"),
+              OwnedObject = take_anyif(tostring(tr.displayName), tostring(tr.type) in ("Application", "ServicePrincipal")))
+| project TimeGenerated, OperationName, Actor, ActorIP, NewOwner, OwnedObject, CorrelationId
+| order by TimeGenerated desc

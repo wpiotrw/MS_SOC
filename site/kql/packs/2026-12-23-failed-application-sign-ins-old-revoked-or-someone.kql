@@ -1,0 +1,22 @@
+// title: Failed application sign-ins – old, revoked or someone else's secrets
+// date: 2026-12-23
+// product: Entra
+// tables: AADServicePrincipalSignInLogs
+// purpose: Hunting pack Workload identities: Bursts of 7000215 (invalid secret) or 7000222 (expired secret) from new addresses.
+// source: site/data/hunting-packs.json (Hunting & actions > Workload identities)
+// kind: pack
+// author: GuardZilla (Threat Research)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Failed application sign-ins - old, revoked or someone else's secrets being tried (Microsoft Sentinel)
+// Typical codes: 7000215 invalid client secret, 7000222 expired client secret, 53003 blocked by Conditional Access.
+let lookback = 7d;
+let minFailures = 5;     // adjust to the noise in your tenant
+AADServicePrincipalSignInLogs
+| where TimeGenerated > ago(lookback)
+| where ResultType != "0"
+| summarize Failures = count(), Errors = make_set(ResultType, 10), Descriptions = make_set(ResultDescription, 5),
+            IPs = make_set(IPAddress, 20), ASNs = make_set(AutonomousSystemNumber, 10),
+            Keys = make_set(ServicePrincipalCredentialKeyId, 10), First = min(TimeGenerated), Last = max(TimeGenerated)
+    by ServicePrincipalName, AppId, AppOwnerTenantId
+| where Failures >= minFailures
+| order by Failures desc

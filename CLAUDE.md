@@ -26652,6 +26652,39 @@ popoludniowym?" Porownanie zakladek nawigacji z TABS w `changes_app.html`: brako
 `#indev`, `#kql`, `#portal`. Test 30 XI: 88 KQL, 15 Portal, 3 In development. Poza diff zostaja: Overview i Today (zbiorcze),
 Sources (stan linkow - szum), Products, About.
 
+**§5ip (23 XII 2026)** — WORKLOAD IDENTITIES: OSOBNY BLOK W HUNTING + STALY ZESTAW KQL. Piotr: "dodajmy co piszesz i radzisz
+wraz z moimi KQL-ami, usunmy identyfikatory i wstawmy informacje, co trzeba wstawic"; "KQL do sledzenia dodawania credentiali
+tez uwzglednij i dopisz w moim katalogu KQL w OneDrive jako oddzielny plik"; "dopisz informacje o CA dla workload identities:
+co chroni, a czego nie, czy multitenant, jaka licencja, jak sie buduje"; "to bedzie oddzielna sekcja? wyjasnij, co to jest
+workload identity i czym sie rozni od zwyklego SPN, i dlaczego potrzebna jest licencja". (1) `site/data/hunting-packs.json`
+(packs[]: id, title, sub, updated, areas, stories, explain[] {h, kind info|warn|lic|steps, p[]}, groups, queries[] {id, group,
+title, purpose, author, needs, tables, fill, placeholders, query}, sources). Pakiet `workload-identity`: 6 ramek (czym jest
+workload identity vs application object / service principal / managed identity; dwa wzorce: dostawca trzyma sekret Twojej
+aplikacji - Ivanti, Commvault - oraz przejeta aplikacja multitenant dostawcy - ConnectWise/SkyKick; CA for workload identities:
+tylko single-tenant SP z Twojej dzierzawy, nie multitenant/SaaS/Microsoft/managed identity, SP w grupie nie jest egzekwowany,
+jedyna kontrola Block, polityka z WYKLUCZENIEM SP dostawcy nic nie daje - wlaczyc SP i dopuscic tylko zakresy dostawcy, bez
+zakresow: polityka ryzyka + zapytania; licencja Workload ID Premium - osobny produkt, nie w E5/P2, wymagana do tworzenia i
+zmiany polityk CA ze SP, odblokowuje ID Protection dla WI (obejmuje tez multitenant SP), access reviews, app health; logi
+SP i audyt sa darmowe; $3/WI/miesiac wg FAQ Learn 23 XII; jak zbudowac polityke; co po wykryciu). 17 zapytan w 4 grupach:
+logowania bez zakresow dostawcy (nowy klucz ServicePrincipalCredentialKeyId + kto go dodal po KeyIdentifier z KeyDescription,
+nowy ASN, nieudane logowania, ryzyko ID Protection), poswiadczenia i uprawnienia (sekrety dodane - najpierw przez aplikacje,
+wlasciciele, 6 zapytan Piotra: uprawnienia Graph z HighRisk, app roles i zgody, delegated, Mail.Read wg reguly Sentinel,
+regula zgody, zmiana polityki CA), aktywnosc po logowaniu (nowe operacje Graph, odczyt skrzynek - MicrosoftGraphActivityLogs),
+zakresy (allowlist i by-origin z §5io w wersji ogolnej, zapytanie Piotra named locations + tenant + aplikacje Microsoft).
+Identyfikatory Piotra (tenant, adresy) zastapione `<PASTE: ...>`; zostaly tylko publiczne ID Microsoft (Graph, tenanty
+f8cdef31 i 72f988bf z Learn verify-first-party-apps). Skladnia KAZDEGO zapytania sprawdzona parserem Kusto.Language
+(`@kusto/language-service-next`, KustoCode.Parse + GetDiagnostics: 0 bledow), kolumny tabel z Learn; nieuruchamiane w
+dzierzawie. (2) SKRYPT 17, nowe IIFE §5ip: blok `details.s5ip#s5ip-workload-identity` przed `#kql` w Hunting & actions
+(rodzic #kql, bo #kql bywa w opakowaniu), ramki w kolorach znaczenia, grupy z `details.s5ip-q`, pigulki "needs ..." i
+"fill in N", `window.__socOpenPack(id)`, `window.__socPackLink(story, host)` - karta "Hunting queries (KQL)" incydentu z
+obszaru Apps & OAuth (lub z `stories`) dostaje przycisk do bloku (jedna linia po `ck.appendChild(sum)`). Copy dodaje sam
+portal (§5bz). CSS `.s5ip-*`, bez :has(). (3) KQL library: widok "Hunting packs", etykieta HUNTING PACK; `tools/kql_archive.py`
+czyta hunting-packs.json (kind `pack`, katalog `site/kql/packs/`, 17 plikow). (4) Plik dla Piotra (lokalnie, NIE w repo):
+`C:\Users\piowis\OneDrive - APN PROMISE S.A\KQL\track_app_spn_credentials_added_and_used.txt` - 4 zapytania z komentarzami
+po polsku (sekrety dodane, nowy klucz + kto dodal, wlasciciele, nieudane logowania), MD5 zgodne z wersja sprawdzona parserem.
+Test: gate bez BRAK, node --check, Playwright jasny/ciemny/telefon - 0 bledow JS, blok 17 zapytan, link w karcie Storm-3429
+otwiera blok, biblioteka "Hunting packs · 17". What's new 5ip.
+
 **§5io (22 XII 2026)** — ARTYKUL POMINIETY PRZEZ FILTR + IOC W KQL. Piotr podeslal THN "Ivanti Takes Cloud ITSM Offline
 After Attackers Use Stolen Credentials to Access Microsoft 365" (21 XII 18:53 UTC): portal mial historie Storm-3429 (z
 kolejnego artykulu THN, 22 XII) z 3 wlasnymi KQL, ale bez 23 adresow IOC. Przyczyna: `relevance()` w threats.py dal 3 pkt
@@ -41119,8 +41152,9 @@ odtad CZTERNASCIE (4-17).**
   var VIEWS = [["brief", "From the briefs", function (e) { return e.kind === "brief"; }],
     ["incident", "From incidents", function (e) { return e.kind === "incident-note" || (e.kind === "article" && e.incident); }],
     ["community", "From the community", function (e) { return e.kind === "repo" || (e.kind === "article" && !e.incident); }],
+    ["pack", "Hunting packs", function (e) { return e.kind === "pack"; }],   /* §5ip */
     ["all", "All", function () { return true; }]];
-  var KL = { brief: "BRIEF", "incident-note": "INCIDENT ANALYSIS", article: "ARTICLE", repo: "COMMUNITY REPO" };
+  var KL = { brief: "BRIEF", "incident-note": "INCIDENT ANALYSIS", article: "ARTICLE", repo: "COMMUNITY REPO", pack: "HUNTING PACK" };
   function host() { return document.querySelector("#tab-hunting #kql .sec-body") || document.querySelector("#tab-hunting"); }
   function build() {
     var h = host(); if (built || !h || !IX) return; built = true;
@@ -45273,6 +45307,7 @@ odtad CZTERNASCIE (4-17).**
     var kb = el("button", "s5el-lnk s5hh-tolib", "Open this incident's queries in the KQL library \u203a"); kb.type = "button";
     kb.addEventListener("click", function () { if (window.__socKqlFor) window.__socKqlFor(s.id); }); sum.appendChild(kb);
     ck.appendChild(sum);
+    if (window.__socPackLink) try { window.__socPackLink(s, ck); } catch (e) {}   /* §5ip: the workload identity block for Apps & OAuth incidents */
     function kq(q, host, by) {
       var k = el("div", "s5el-kql"); k.appendChild(el("p", "s5el-kqt", q.title || q.articleTitle || "Hunting query"));
       if (by) k.appendChild(by);
@@ -50928,6 +50963,116 @@ odtad CZTERNASCIE (4-17).**
   window.__socConfirm = { load: load, row: row, n: n, toggle: toggle, forHit: forHit };
   setTimeout(load, 2500);
 })();
+/* §5ip (23 XII 2026, owner: "a separate section for workload identities: what a workload identity is and how it differs
+   from a service principal, what Conditional Access for workload identities protects and what it does not, multitenant
+   apps, the licence, how to build such a policy; add the credential-tracking KQL and my own KQL, identifiers replaced
+   with what to paste"). Hunting & actions gets a block "Workload identities" above "KQL and threat hunting", built from
+   site/data/hunting-packs.json: the explanations in coloured frames (information, warning, licence, steps), then the
+   standing hunting pack in four groups - every query with its purpose, author, tables, what it needs (a licence or a
+   log), what to paste, and the query with Copy. An incident card of the area "Apps & OAuth" (or named in the pack)
+   gets a line in its "Hunting queries (KQL)" card that opens the block (window.__socPackLink, §5ip). */
+(function () {
+  "use strict";
+  if (window.__s5ip) return; window.__s5ip = 1;
+  var P = null, want = null, loading = null;
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function load() {
+    if (P) return Promise.resolve(P);
+    if (!loading) loading = fetch("data/hunting-packs.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { P = (j && j.packs) || []; return P; }).catch(function () { P = []; return P; });
+    return loading;
+  }
+  function row(q) {
+    var d = el("details", "s5ip-q"); d.id = "s5ip-q-" + q.id;
+    var sm = el("summary"); sm.appendChild(el("span", "s5ip-qt", q.title));
+    if (q.needs) sm.appendChild(el("span", "s5ip-pill s5ip-need", "needs " + q.needs));
+    if (q.placeholders) sm.appendChild(el("span", "s5ip-pill s5ip-fillp", "fill in " + q.placeholders));
+    d.appendChild(sm);
+    var b = el("div", "s5ip-qb");
+    b.appendChild(el("p", "s5ip-qp", q.purpose));
+    var m = el("p", "s5ip-meta"); m.appendChild(el("span", null, "Author: " + q.author));
+    if (q.tables && q.tables.length) m.appendChild(el("span", null, " · Tables: " + q.tables.join(", ")));
+    b.appendChild(m);
+    if (q.fill && q.fill.length) {
+      var f = el("div", "s5ip-fill"); f.appendChild(el("b", null, "Before you run it, paste: "));
+      f.appendChild(document.createTextNode(q.fill.join("; ") + ". Every place is marked <PASTE: \u2026> in the query."));
+      b.appendChild(f);
+    }
+    var pre = el("pre", "s5ip-pre"); pre.textContent = q.query; b.appendChild(pre);   /* the portal adds "Copy query" to every pre (§5bz) */
+    d.appendChild(b);
+    return d;
+  }
+  function build() {
+    var tab = document.getElementById("tab-hunting"); if (!tab || !P || !P.length) return false;
+    var anchor = tab.querySelector("#kql");
+    P.forEach(function (pk) {
+      if (document.getElementById("s5ip-" + pk.id)) return;
+      var box = el("details", "s5ip"); box.id = "s5ip-" + pk.id;
+      var sm = el("summary"); sm.appendChild(el("span", "s5ip-h", pk.title));
+      sm.appendChild(el("span", "s5ip-sub", "\u2013 " + pk.sub));
+      sm.appendChild(el("span", "s5ip-n", (pk.queries || []).length + " queries"));
+      box.appendChild(sm);
+      var ex = el("div", "s5ip-ex");
+      (pk.explain || []).forEach(function (x) {
+        var fr = el("div", "s5ip-f s5ip-" + x.kind); fr.appendChild(el("h4", null, x.h));
+        if (x.kind === "steps") { var ol = el("ol"); x.p.forEach(function (t) { ol.appendChild(el("li", null, t)); }); fr.appendChild(ol); }
+        else x.p.forEach(function (t) { fr.appendChild(el("p", null, t)); });
+        ex.appendChild(fr);
+      });
+      box.appendChild(ex);
+      box.appendChild(el("h4", "s5ip-ph", "Standing hunting pack \u2013 Microsoft Sentinel"));
+      box.appendChild(el("p", "s5ip-note", "Syntax of every query is checked with the Kusto parser; none was run against a tenant here, so check the tables exist in your workspace. A value written <PASTE: \u2026> is a placeholder for your own data. The same queries are files of the KQL library (view \u201cHunting packs\u201d). Updated " + (pk.updated || "") + "."));
+      (pk.groups || []).forEach(function (g) {
+        var qs = (pk.queries || []).filter(function (q) { return q.group === g[0]; }); if (!qs.length) return;
+        var gb = el("div", "s5ip-g"); gb.appendChild(el("h5", null, g[1] + " \u00b7 " + qs.length));
+        qs.forEach(function (q) { gb.appendChild(row(q)); }); box.appendChild(gb);
+      });
+      if (pk.sources && pk.sources.length) {
+        var so = el("div", "s5ip-src"); so.appendChild(el("b", null, "Sources (Microsoft Learn): "));
+        pk.sources.forEach(function (s, i) { if (i) so.appendChild(document.createTextNode(" \u00b7 ")); var a = el("a", null, s[0]); a.href = s[1]; a.target = "_blank"; a.rel = "noopener"; so.appendChild(a); });
+        box.appendChild(so);
+      }
+      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(box, anchor); else tab.insertBefore(box, tab.firstChild);   /* #kql may sit inside a wrapper */
+    });
+    if (want) open(want);
+    return true;
+  }
+  function open(id) {
+    var b = document.getElementById("s5ip-" + id); if (!b) { want = id; return; }
+    want = null; b.open = true;
+    setTimeout(function () { b.scrollIntoView({ block: "start" }); if (window.__socMark) try { window.__socMark(b); } catch (x) {} }, 80);
+  }
+  window.__socOpenPack = function (id) {
+    var tb = document.querySelector('nav.anchors .tab[aria-controls="tab-hunting"]'); if (tb) tb.click();
+    want = id || "workload-identity"; load().then(function () { setTimeout(build, 60); });
+  };
+  function forStory(s) {
+    if (!P || !s) return null;
+    var ar = s.areas || (s.area ? [s.area] : []);
+    for (var i = 0; i < P.length; i++) {
+      var pk = P[i];
+      if ((pk.stories || []).indexOf(s.id) >= 0) return pk;
+      for (var j = 0; j < ar.length; j++) if ((pk.areas || []).indexOf(ar[j]) >= 0) return pk;
+    }
+    return null;
+  }
+  window.__socPackLink = function (s, host) {
+    var add = function () {
+      var pk = forStory(s); if (!pk || !host || host.querySelector(".s5ip-link")) return;
+      var b = el("button", "s5el-lnk s5ip-link", pk.title + ": what Conditional Access protects, the licence, and the standing hunting pack (" + (pk.queries || []).length + " queries) \u203a");
+      b.type = "button"; b.addEventListener("click", function () { window.__socOpenPack(pk.id); });
+      var p = el("p", "s5ip-lp"); p.appendChild(b); host.appendChild(p);
+    };
+    if (P) add(); else load().then(add);
+  };
+  function wire() {
+    var tb = document.querySelector('nav.anchors .tab[aria-controls="tab-hunting"]');
+    if (tb && !tb.__s5ip) { tb.__s5ip = 1; tb.addEventListener("click", function () { load().then(function () { setTimeout(build, 30); }); }); }
+    load().then(build);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(wire, 1500); });
+  else setTimeout(wire, 1500);
+})();
 ```
 
 **To NIE rozszerza listy dozwolonych zmian w trzech skryptach powloki.** `KIND_BADGE` (§5e) i trzy
@@ -55182,6 +55327,34 @@ html.s5hs-lock{overflow:hidden}
 .sec-body a[href^="http"][class]:hover{text-decoration:underline}
 .mcb-view.on:hover,.s5cd-bar button[aria-selected="true"]:hover{background:var(--accent);color:var(--on-accent)}
 @media (max-width:760px){.s5ht-tabs{flex-wrap:nowrap;overflow-x:auto}.s5ht-tab{white-space:nowrap}}
+/* §5ip: Workload identities on Hunting & actions */
+.s5ip{margin:0 0 18px;border:1px solid var(--border);border-left:4px solid var(--accent,#1d4ed8);border-radius:12px;padding:12px 16px;background:var(--card,transparent)}
+.s5ip>summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.s5ip-h{font-weight:800;font-size:18px;color:var(--text)}.s5ip-sub{color:var(--muted);font-size:14px}
+.s5ip-n{font-size:12px;font-weight:700;border:1px solid var(--border);border-radius:999px;padding:1px 9px;color:var(--muted)}
+.s5ip-ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px;margin:14px 0 6px}
+.s5ip-f{border:1px solid var(--border);border-left:4px solid #1d4ed8;border-radius:0 10px 10px 0;padding:10px 14px;background:color-mix(in srgb,#1d4ed8 6%,transparent)}
+.s5ip-f h4{margin:0 0 6px;font-size:15px}.s5ip-f p{margin:0 0 7px;line-height:1.55;font-size:14px}.s5ip-f p:last-child{margin-bottom:0}
+.s5ip-f ol{margin:0;padding-left:20px;line-height:1.55;font-size:14px}.s5ip-f li{margin:2px 0}
+.s5ip-f.s5ip-warn{border-left-color:#b45309;background:color-mix(in srgb,#b45309 8%,transparent)}
+.s5ip-f.s5ip-lic{border-left-color:#7c3aed;background:color-mix(in srgb,#7c3aed 7%,transparent)}
+.s5ip-f.s5ip-steps{border-left-color:#15803d;background:color-mix(in srgb,#15803d 6%,transparent)}
+.s5ip-ph{margin:16px 0 4px;font-size:16px}.s5ip-note{margin:0 0 10px;color:var(--muted);font-size:13px;line-height:1.5}
+.s5ip-g{border:1px solid var(--border);border-radius:10px;padding:8px 12px;margin:10px 0;background:var(--surface,transparent)}
+.s5ip-g h5{margin:2px 0 6px;font-size:14px;color:var(--text)}
+.s5ip-q{border-top:1px solid var(--border);padding:6px 0}.s5ip-q:first-of-type{border-top:0}
+.s5ip-q>summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:14px}
+.s5ip-qt{font-weight:600;color:var(--text)}
+.s5ip-pill{font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 8px;border:1px solid var(--border);color:var(--muted)}
+.s5ip-need{border-color:#7c3aed;color:#6d28d9}.s5ip-fillp{border-style:dashed;border-color:#b45309;color:#92400e}
+.s5ip-qb{padding:6px 0 4px}.s5ip-qp{margin:0 0 4px;font-size:14px;line-height:1.5}.s5ip-meta{margin:0 0 6px;font-size:12.5px;color:var(--muted)}
+.s5ip-fill{font-size:13px;margin:0 0 6px;padding:6px 10px;border-left:3px solid #b45309;border-radius:0 6px 6px 0;background:color-mix(in srgb,#b45309 7%,transparent)}
+.s5ip-pre{max-height:420px;overflow:auto;font-size:12.5px;line-height:1.45;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2,transparent);white-space:pre}
+.s5ip-src{margin:10px 0 2px;font-size:13px;line-height:1.6;color:var(--muted)}
+.s5ip-lp{margin:8px 0 0}
+:root[data-theme="dark"] .s5ip-need{border-color:#a78bfa;color:#c4b5fd}:root[data-theme="dark"] .s5ip-fillp{border-color:#f59e0b;color:#fbbf24}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .s5ip-need{border-color:#a78bfa;color:#c4b5fd}:root:not([data-theme="light"]) .s5ip-fillp{border-color:#f59e0b;color:#fbbf24}}
+@media (max-width:640px){.s5ip-ex{grid-template-columns:1fr}.s5ip{padding:10px 12px}}
 ```
 
 ### Pulapka zmierzona przy tej zmianie: „na koncu `<style>`" znaczy W TYM `<style>`

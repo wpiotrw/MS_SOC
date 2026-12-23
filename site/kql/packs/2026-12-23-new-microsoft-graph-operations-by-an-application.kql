@@ -1,0 +1,29 @@
+// title: New Microsoft Graph operations by an application
+// date: 2026-12-23
+// product: Entra
+// tables: MicrosoftGraphActivityLogs
+// purpose: Hunting pack Workload identities: An application that suddenly lists the directory or reads mailboxes it never read.
+// source: site/data/hunting-packs.json (Hunting & actions > Workload identities)
+// kind: pack
+// author: GuardZilla (Threat Research)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// New Microsoft Graph operations by an application (Microsoft Sentinel)
+// Needs Microsoft Graph activity logs (Entra diagnostic setting MicrosoftGraphActivityLogs).
+// An application that suddenly lists the directory or reads mailboxes it never read is the next step after a
+// stolen secret. IDs and addresses in the URL are replaced with {id}, so the same operation on another object is not "new".
+let baseline = 30d;
+let recent = 1d;
+let norm = (u:string) { replace_regex(tolower(tostring(parse_url(u).Path)), @"/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|/[^/]*@[^/]*|/'[^/]*'", "/{id}") };
+let known = MicrosoftGraphActivityLogs
+    | where TimeGenerated between (ago(baseline) .. ago(recent))
+    | where isnotempty(AppId) and isempty(UserId)        // app-only calls; remove isempty(UserId) to include delegated calls
+    | extend Op = strcat(RequestMethod, " ", norm(RequestUri))
+    | distinct AppId, Op;
+MicrosoftGraphActivityLogs
+| where TimeGenerated > ago(recent)
+| where isnotempty(AppId) and isempty(UserId)
+| extend Op = strcat(RequestMethod, " ", norm(RequestUri))
+| join kind=leftanti known on AppId, Op
+| summarize Calls = count(), NewOps = make_set(Op, 30), IPs = make_set(IPAddress, 10), Status = make_set(ResponseStatusCode, 10), First = min(TimeGenerated)
+    by AppId, ServicePrincipalId
+| order by Calls desc

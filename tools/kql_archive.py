@@ -166,6 +166,21 @@ def extra_queries():
                     "product": q.get("product") or "", "tables": q.get("tables") or [], "purpose": "From the article: " + (q.get("articleTitle") or ""),
                     "source": q.get("link"), "link": q.get("link"), "author": " · ".join(x for x in (q.get("author"), q.get("source")) if x),
                     "incident": q.get("story") or None, "cves": q.get("cves") or [], "query": q["query"], "key": body_key(q["query"])})
+    # 5ip: the standing hunting packs (site/data/hunting-packs.json) - our own and the owner's queries, placeholders marked <PASTE: ...>
+    try:
+        packs = json.load(open(os.path.join(SITE, "data", "hunting-packs.json"), encoding="utf-8")).get("packs") or []
+    except (OSError, ValueError):
+        packs = []
+    for pk in packs:
+        for q in pk.get("queries") or []:
+            code = (q.get("query") or "").strip()
+            if not code:
+                continue
+            tb = q.get("tables") or sorted(set(TABLE.findall(code)))
+            out.append({"kind": "pack", "title": q.get("title") or "Hunting query", "date": pk.get("updated") or "",
+                        "product": next((p for rx, p in PRODUCT for t in tb if re.search(rx, t)), "Microsoft Entra ID"), "tables": tb,
+                        "purpose": "Hunting pack " + (pk.get("title") or "") + ": " + (q.get("purpose") or ""), "source": None, "link": None,
+                        "author": q.get("author") or "", "query": code, "key": body_key(code)})
     try:
         rq = json.load(open(os.path.join(ROOT, "cache", "kql-repos.json"), encoding="utf-8")).get("queries") or []
     except (OSError, ValueError):
@@ -344,7 +359,7 @@ def main(argv):
                     reused += 1
                 continue
             kind = q.get("kind") or "brief"
-            sub = {"brief": "", "incident-note": "incidents/", "article": "articles/", "repo": "community/"}.get(kind, "")
+            sub = {"brief": "", "incident-note": "incidents/", "article": "articles/", "repo": "community/", "pack": "packs/"}.get(kind, "")
             if sub:
                 os.makedirs(os.path.join(KQL, sub), exist_ok=True)
             name = sub + "%s-%s.kql" % (q["date"] or day or "undated", slug(q["title"]))
@@ -354,7 +369,7 @@ def main(argv):
                 n += 1
             head = ["// title: " + q["title"], "// date: " + (q["date"] or day), "// product: " + q["product"],
                     "// tables: " + ", ".join(q["tables"]), "// purpose: " + re.sub(r"\s+", " ", q["purpose"] or q["title"])[:300],
-                    "// source: " + (q["source"] or "see the brief of that day")]
+                    "// source: " + (q["source"] or ("site/data/hunting-packs.json (Hunting & actions > Workload identities)" if kind == "pack" else "see the brief of that day"))]
             if kind != "brief":
                 head += ["// kind: " + kind, "// author: " + (q.get("author") or "not stated")]
                 if q.get("license"):

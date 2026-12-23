@@ -1,0 +1,392 @@
+{
+ "updated": "2026-12-23",
+ "packs": [
+  {
+   "id": "workload-identity",
+   "title": "Workload identities",
+   "sub": "applications and service principals: what they are, what Conditional Access protects, and a standing hunting pack",
+   "updated": "2026-12-23",
+   "areas": [
+    "Apps & OAuth"
+   ],
+   "stories": [
+    "storm-3429-ivanti-itsm-app-credentials-2026-12",
+    "storm-0940-artex-connectwise-2026-10"
+   ],
+   "explain": [
+    {
+     "h": "What a workload identity is",
+     "kind": "info",
+     "p": [
+      "In Microsoft Entra, workload identities are applications, service principals and managed identities. It is an umbrella name, not a different object from a service principal.",
+      "The application object (App registrations) is the global template, kept in the tenant that registered the app. The service principal (Enterprise applications) is its local instance in every tenant that uses the app: it signs in, holds the permissions and is what your logs show. A managed identity is a service principal whose credentials Azure handles for you.",
+      "What matters for security is who owns the application object. Your own single-tenant app: you hold its secrets and certificates. A vendor's multitenant app: the secret lives in the vendor's tenant – in your tenant you can only disable its service principal or revoke the consent.",
+      "Unlike a user, a workload identity cannot do multifactor authentication, keeps its credential somewhere (a server, a vendor's database) and often has no owner or lifecycle."
+     ]
+    },
+    {
+     "h": "Two patterns of these incidents",
+     "kind": "info",
+     "p": [
+      "Pattern 1 – the vendor stores your app's secret (Ivanti Storm-3429 in December 2026, Commvault Metallic in 2025). You register an app in your tenant and give its secret to the vendor's service. The vendor is breached, the secret database is stolen, and the attacker signs in as your app from anywhere – no user, no MFA.",
+      "Pattern 2 – the vendor's own multitenant app is taken over (ConnectWise Cloud Backup / SkyKick, Storm-0940, October 2026). One credential works in every tenant that ever consented to the app; Microsoft counted more than 2,250 downstream tenants.",
+      "In both, the next step was the same: the attacker added his own secrets to other applications. Rotating only the stolen secret leaves him a way back."
+     ]
+    },
+    {
+     "h": "Conditional Access for workload identities – what it protects and what it does not",
+     "kind": "warn",
+     "p": [
+      "Protects: single-tenant service principals registered in your tenant. It can block token requests from outside your named locations, block on service principal risk from ID Protection, and combine with authentication contexts. The only grant control is Block.",
+      "Does not protect: multitenant and third-party SaaS apps (Microsoft's included) and managed identities. A service principal added to a group is not enforced either – it must be selected directly in the policy as a workload identity.",
+      "So in pattern 2 Conditional Access cannot help at all. What does help: ID Protection for workload identities, which covers single-tenant and multitenant service principals, the hunting queries below, and disabling the service principal or revoking consent.",
+      "In pattern 1 it helps only if it is built the right way round. A policy that excludes the vendor's service principals does nothing in an incident. Include the service principal and allow only the vendor's published ranges (Include: any location, Exclude: a named location with those ranges): the attacker's token request from his own infrastructure is then blocked even with a valid stolen secret.",
+      "If the vendor cannot give ranges, a location policy cannot be built. Use the risk-based policy (block on high risk), the queries below without ranges (new key, new ASN, new Graph operations), and ask the vendor for a certificate or federated credential instead of a secret. Broad public-cloud ranges help less: an attacker can rent addresses there too."
+     ]
+    },
+    {
+     "h": "Licence",
+     "kind": "lic",
+     "p": [
+      "Microsoft Entra Workload ID Premium – a standalone product, not included in Microsoft 365 E5 or Entra ID P2. It is required to create or modify Conditional Access policies scoped to service principals; in a tenant without it, existing policies keep working but cannot be changed. So a service principal cannot be added to Conditional Access without it.",
+      "The same licence unlocks ID Protection for workload identities (risk detections and the AADRiskyServicePrincipals / AADServicePrincipalRiskEvents tables), access reviews for service principals in privileged roles and app health recommendations.",
+      "Free with any Azure or Microsoft 365 subscription: service principal sign-in and audit logs, managed identities, workload identity federation, application management policies. Every query below except the risk query works without Premium.",
+      "Microsoft Learn FAQ (read 23 Dec 2026): $3 per workload identity per month; only eligible workload identities need licences; licences are not assigned to individual identities; 90-day trial in the Entra admin center."
+     ]
+    },
+    {
+     "h": "How to build the policy",
+     "kind": "steps",
+     "p": [
+      "Run the named-locations query below (or the allowlist query) to see where each app signs in from.",
+      "Create a named location with the vendor's published ranges (Entra ID › Conditional Access › Named locations).",
+      "New policy › Users or workload identities › What does this policy apply to: Workload identities › Include: Select service principals (the Object ID from Enterprise applications, not from App registrations).",
+      "Target resources: All resources. Conditions › Locations: Include any location, Exclude the vendor's named location. Grant: Block access.",
+      "Save in Report-only, check Sign-in logs › Service principal sign-ins › Conditional Access tab for a few days, then turn it On.",
+      "Add a second policy for the same service principals: Conditions › Service principal risk: High (and Medium if you accept the noise) › Block.",
+      "Role: at least Conditional Access Administrator. In Microsoft Graph (beta): conditions.clientApplications.includeServicePrincipals and locations.excludeLocations."
+     ]
+    },
+    {
+     "h": "After a detection",
+     "kind": "steps",
+     "p": [
+      "List every credential added since the suspected start (“Secrets and certificates added”) and every key used in sign-ins (“New credential used”).",
+      "Remove unknown secrets and certificates and rotate the credentials of every application the compromised one could change – not only the stolen secret.",
+      "Vendor multitenant app: disable its service principal (Enterprise applications › Properties › Enabled for users to sign-in = No) or remove the consent until the vendor confirms the fix.",
+      "Check app role assignments, delegated grants and owners added in the same period, and Conditional Access changes.",
+      "Use Microsoft Graph activity logs to see what the application read: mailboxes, directory, files."
+     ]
+    }
+   ],
+   "groups": [
+    [
+     "signin",
+     "Sign-ins – no vendor ranges needed"
+    ],
+    [
+     "creds",
+     "Credentials and permissions"
+    ],
+    [
+     "after",
+     "Activity after sign-in"
+    ],
+    [
+     "ranges",
+     "When you have ranges – allowlist and named locations"
+    ]
+   ],
+   "queries": [
+    {
+     "id": "new-key",
+     "group": "signin",
+     "title": "New credential used to sign in as an application – and who added it",
+     "purpose": "A key the application has not used in 30 days is a new secret or certificate. This is how Microsoft tied the Storm-3429 sign-ins to secrets the attacker created. No vendor ranges needed.",
+     "author": "GuardZilla (Threat Research)",
+     "needs": "",
+     "tables": [
+      "AADServicePrincipalSignInLogs",
+      "AuditLogs"
+     ],
+     "fill": [],
+     "placeholders": 0,
+     "query": "// New credential used to sign in as an application - and who added it (Microsoft Sentinel)\n// No vendor IP ranges needed. Every application sign-in records the ID of the key it used\n// (ServicePrincipalCredentialKeyId). A key the application has not used in the baseline period is a new\n// secret or certificate. This is how Microsoft tied the Storm-3429 sign-ins to the secrets the attacker created.\n// The second part looks the key up in the audit log (KeyIdentifier in KeyDescription): who added it, and when.\n// A legitimate rotation shows up too - AddedBy tells you whether it was your administrator or the application itself.\nlet baseline = 30d;      // what counts as \"known\"\nlet recent = 1d;         // the window you check\nlet knownKeys = AADServicePrincipalSignInLogs\n    | where TimeGenerated between (ago(baseline) .. ago(recent))\n    | where ResultType == \"0\" and isnotempty(ServicePrincipalCredentialKeyId)\n    | distinct AppId, ServicePrincipalCredentialKeyId;\nlet addedKeys = AuditLogs\n    | where TimeGenerated > ago(baseline) and Result =~ \"success\"\n    | where OperationName == \"Add service principal credentials\" or OperationName has \"Certificates and secrets management\"\n    | mv-expand mp = TargetResources[0].modifiedProperties\n    | where tostring(mp.displayName) == \"KeyDescription\"\n    | mv-expand KeyId = extract_all(@\"KeyIdentifier=([0-9a-fA-F-]{36})\", tostring(mp.newValue))\n    | extend KeyId = tolower(tostring(KeyId)),\n             Actor = coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName))\n    | summarize AddedAt = max(TimeGenerated), AddedBy = make_set(Actor, 5), AddedTo = make_set(tostring(TargetResources[0].displayName), 5) by KeyId;\nAADServicePrincipalSignInLogs\n| where TimeGenerated > ago(recent)\n| where ResultType == \"0\" and isnotempty(ServicePrincipalCredentialKeyId)\n| join kind=leftanti knownKeys on AppId, ServicePrincipalCredentialKeyId\n| extend KeyId = tolower(ServicePrincipalCredentialKeyId)\n| summarize SignIns = count(), FirstSeen = min(TimeGenerated), IPs = make_set(IPAddress, 20),\n            ASNs = make_set(AutonomousSystemNumber, 10), CredentialType = make_set(ClientCredentialType, 5)\n    by ServicePrincipalName, AppId, KeyId\n| join kind=leftouter addedKeys on KeyId\n| project FirstSeen, ServicePrincipalName, AppId, KeyId, AddedAt, AddedBy, AddedTo, SignIns, IPs, ASNs, CredentialType\n| order by FirstSeen desc\n"
+    },
+    {
+     "id": "new-asn",
+     "group": "signin",
+     "title": "Application sign-ins from a network (ASN) the application has not used before",
+     "purpose": "A vendor integration runs from a few fixed networks; a new ASN says more than a new IP address. No vendor ranges needed.",
+     "author": "GuardZilla (Threat Research)",
+     "needs": "",
+     "tables": [
+      "AADServicePrincipalSignInLogs"
+     ],
+     "fill": [],
+     "placeholders": 0,
+     "query": "// Application sign-ins from a network (ASN) the application has not used before (Microsoft Sentinel)\n// No vendor IP ranges needed. A vendor's integration usually runs from a few fixed networks; a new ASN\n// (for example a hosting provider instead of the vendor's cloud) says more than a new IP address.\nlet baseline = 30d;\nlet recent = 1d;\nlet known = AADServicePrincipalSignInLogs\n    | where TimeGenerated between (ago(baseline) .. ago(recent)) and ResultType == \"0\"\n    | summarize KnownASN = make_set(AutonomousSystemNumber, 200) by AppId;\nAADServicePrincipalSignInLogs\n| where TimeGenerated > ago(recent) and ResultType == \"0\"\n| join kind=inner known on AppId          // applications with no history at all are covered by the new-key query\n| where not(set_has_element(KnownASN, AutonomousSystemNumber))\n| extend Country = tostring(parse_json(LocationDetails).countryOrRegion)\n| summarize SignIns = count(), First = min(TimeGenerated), NewIPs = make_set(IPAddress, 20),\n            NewASN = make_set(AutonomousSystemNumber, 10), Countries = make_set(Country, 10),\n            Resources = make_set(ResourceDisplayName, 10)\n    by ServicePrincipalName, AppId, AppOwnerTenantId\n| order by SignIns desc\n"
+    },
+    {
+     "id": "failed",
+     "group": "signin",
+     "title": "Failed application sign-ins – old, revoked or someone else's secrets",
+     "purpose": "Bursts of 7000215 (invalid secret) or 7000222 (expired secret) from new addresses.",
+     "author": "GuardZilla (Threat Research)",
+     "needs": "",
+     "tables": [
+      "AADServicePrincipalSignInLogs"
+     ],
+     "fill": [],
+     "placeholders": 0,
+     "query": "// Failed application sign-ins - old, revoked or someone else's secrets being tried (Microsoft Sentinel)\n// Typical codes: 7000215 invalid client secret, 7000222 expired client secret, 53003 blocked by Conditional Access.\nlet lookback = 7d;\nlet minFailures = 5;     // adjust to the noise in your tenant\nAADServicePrincipalSignInLogs\n| where TimeGenerated > ago(lookback)\n| where ResultType != \"0\"\n| summarize Failures = count(), Errors = make_set(ResultType, 10), Descriptions = make_set(ResultDescription, 5),\n            IPs = make_set(IPAddress, 20), ASNs = make_set(AutonomousSystemNumber, 10),\n            Keys = make_set(ServicePrincipalCredentialKeyId, 10), First = min(TimeGenerated), Last = max(TimeGenerated)\n    by ServicePrincipalName, AppId, AppOwnerTenantId\n| where Failures >= minFailures\n| order by Failures desc\n"
+    },
+    {
+     "id": "risk",
+     "group": "signin",
+     "title": "Workload identity risk from Microsoft Entra ID Protection",
+     "purpose": "Leaked credentials, suspicious sign-ins, anomalous activity. Covers single-tenant and multitenant service principals.",
+     "author": "GuardZilla (Threat Research)",
+     "needs": "Workload ID Premium",
+     "tables": [
+      "AADServicePrincipalRiskEvents"
+     ],
+     "fill": [],
+     "placeholders": 0,
+     "query": "// Workload identity risk from Microsoft Entra ID Protection (Microsoft Sentinel)\n// Needs Workload Identities Premium and the Entra diagnostic categories ServicePrincipalRiskEvents and\n// RiskyServicePrincipals. Detections include leaked credentials, suspicious sign-ins and anomalous activity;\n// KeyIds names the credential involved - compare it with the new-key query.\nAADServicePrincipalRiskEvents\n| where TimeGenerated > ago(30d)\n| extend Country = tostring(Location.countryOrRegion)\n| project TimeGenerated, ServicePrincipalDisplayName, AppId, ServicePrincipalId, RiskEventType, RiskLevel, RiskState,\n          RiskDetail, IpAddress, Country, KeyIds, DetectionTimingType, AdditionalInfo\n| order by TimeGenerated desc\n"
+    },
+    {
+     "id": "cred-added",
+     "group": "creds",
+     "title": "Secrets and certificates added to applications – added by an application first",
+     "purpose": "In Ivanti and ConnectWise the attacker, signed in as one application, added his own secrets to other applications.",
+     "author": "GuardZilla (Threat Research)",
+     "needs": "",
+     "tables": [
+      "AuditLogs"
+     ],
+     "fill": [],
+     "placeholders": 0,
+     "query": "// Secrets and certificates added to applications and service principals - added BY AN APPLICATION first (Microsoft Sentinel)\n// In Ivanti (Storm-3429) and ConnectWise (Storm-0940) the attacker, signed in as one application, added his own\n// secrets to other applications. A credential added by an application rather than a person is the first thing to check.\nlet lookback = 30d;\nAuditLogs\n| where TimeGenerated > ago(lookback) and Result =~ \"success\"\n| where OperationName == \"Add service principal credentials\" or OperationName has \"Certificates and secrets management\"\n| extend ByApp = isnotempty(tostring(InitiatedBy.app.servicePrincipalId))\n| extend Actor = iff(ByApp, tostring(InitiatedBy.app.displayName), tostring(InitiatedBy.user.userPrincipalName)),\n         ActorIP = coalesce(tostring(InitiatedBy.user.ipAddress), tostring(InitiatedBy.app.ipAddress)),\n         Target = tostring(TargetResources[0].displayName), TargetType = tostring(TargetResources[0].type)\n| mv-apply mp = TargetResources[0].modifiedProperties on (\n    where tostring(mp.displayName) == \"KeyDescription\"\n    | summarize NewKeys = make_list(tostring(mp.newValue)))\n| project TimeGenerated, Actor, ByApp, ActorIP, Target, TargetType, OperationName, NewKeys, CorrelationId\n| order by ByApp desc, TimeGenerated desc\n"
+    },
+    {
+     "id": "owner",
+     "group": "creds",
+     "title": "Owners added to applications and service principals",
+     "purpose": "An owner can add credentials later – a quiet way to come back.",
+     "author": "GuardZilla (Threat Research)",
+     "needs": "",
+     "tables": [
+      "AuditLogs"
+     ],
+     "fill": [],
+     "placeholders": 0,
+     "query": "// Owners added to applications and service principals - an owner can add credentials later (Microsoft Sentinel)\nAuditLogs\n| where TimeGenerated > ago(30d) and Result =~ \"success\"\n| where OperationName in (\"Add owner to application\", \"Add owner to service principal\")\n| extend Actor = coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName)),\n         ActorIP = coalesce(tostring(InitiatedBy.user.ipAddress), tostring(InitiatedBy.app.ipAddress))\n| mv-apply tr = TargetResources on (\n    summarize NewOwner = take_anyif(tostring(tr.userPrincipalName), tostring(tr.type) == \"User\"),\n              OwnedObject = take_anyif(tostring(tr.displayName), tostring(tr.type) in (\"Application\", \"ServicePrincipal\")))\n| project TimeGenerated, OperationName, Actor, ActorIP, NewOwner, OwnedObject, CorrelationId\n| order by TimeGenerated desc\n"
+    },
+    {
+     "id": "graph-perms",
+     "group": "creds",
+     "title": "Microsoft Graph permissions granted: who, to which app, delegated or application, high-risk flagged",
+     "purpose": "Every grant of a Graph permission with its consent context; HighRisk marks mail, files, directory and role write.",
+     "author": "Piotr Wiśniewski",
+     "needs": "",
+     "tables": [
+      "AuditLogs"
+     ],
+     "fill": [],
+     "placeholders": 0,
+     "query": "// Microsoft Graph permissions granted: who, when, to which application, which (delegated / application) (Microsoft Sentinel)\n// Author: Piotr Wiśniewski. Flags high-risk permissions (mail, files, directory and role write) - edit HighRiskRegex to your policy.\nlet lookback = 90d;\nlet GraphAppId = \"00000003-0000-0000-c000-000000000000\";   // Microsoft Graph - the same in every tenant\nlet HighRiskRegex = @\"(?i)(Mail\\.|Files\\.|Sites\\.|Directory\\.ReadWrite|Application\\.ReadWrite|AppRoleAssignment\\.ReadWrite|RoleManagement\\.ReadWrite|User\\.ReadWrite\\.All|Group\\.ReadWrite\\.All|Chat\\.|ChannelMessage\\.|full_access_as_app)\";\n// Consent context: client application, admin or user consent\nlet Consents = AuditLogs\n    | where TimeGenerated > ago(lookback)\n    | where OperationName == \"Consent to application\" and Result =~ \"success\"\n    | extend ClientFromConsent = tostring(TargetResources[0].displayName)\n    | mv-apply mp = TargetResources[0].modifiedProperties on (\n        summarize CP = make_bag(bag_pack(tostring(mp.displayName), trim(@'\"', tostring(mp.newValue)))))\n    | extend IsAdminConsent = tostring(CP[\"ConsentContext.IsAdminConsent\"]),\n             OnBehalfOfAll  = tostring(CP[\"ConsentContext.OnBehalfOfAll\"])\n    | project CorrelationId, ClientFromConsent, IsAdminConsent, OnBehalfOfAll;\nAuditLogs\n| where TimeGenerated > ago(lookback)\n| where OperationName in (\"Add delegated permission grant\", \"Update delegated permission grant\",\n                          \"Add app role assignment to service principal\")\n| where Result =~ \"success\"\n| extend ResourceName = tostring(TargetResources[0].displayName)   // the resource = Microsoft Graph\n| mv-apply mp = TargetResources[0].modifiedProperties on (\n    summarize NewP = make_bag(bag_pack(tostring(mp.displayName), trim(@'\"', tostring(mp.newValue)))),\n              OldP = make_bag(bag_pack(tostring(mp.displayName), trim(@'\"', tostring(mp.oldValue)))))\n| where ResourceName =~ \"Microsoft Graph\" or tostring(NewP) has GraphAppId\n| extend PermissionType = iff(OperationName has \"app role\", \"Application\", \"Delegated\")\n| extend NewScopes = iff(PermissionType == \"Application\",\n                         pack_array(tostring(NewP[\"AppRole.Value\"])),\n                         split(trim(\" \", tostring(NewP[\"DelegatedPermissionGrant.Scope\"])), \" \"))\n| extend OldScopes = split(trim(\" \", tostring(OldP[\"DelegatedPermissionGrant.Scope\"])), \" \")\n| extend AddedPermissions = set_difference(NewScopes, OldScopes)   // for \"Update\" only the newly added ones\n| join kind=leftouter Consents on CorrelationId\n| extend ClientApp = coalesce(tostring(NewP[\"ServicePrincipal.DisplayName\"]), ClientFromConsent)\n| extend Actor   = coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName)),\n         ActorIP = tostring(InitiatedBy.user.ipAddress)\n| extend HighRisk = tostring(AddedPermissions) matches regex HighRiskRegex\n| project TimeGenerated, Actor, ActorIP, ClientApp, PermissionType, AddedPermissions, HighRisk,\n          IsAdminConsent, OnBehalfOfAll, OperationName, CorrelationId\n| order by TimeGenerated desc\n"
+    },
+    {
+     "id": "app-perms",
+     "group": "creds",
+     "title": "Application permissions and consents: added roles, admin or user consent, all users or one",
+     "purpose": "One row per consent operation with the app roles it added.",
+     "author": "Piotr Wiśniewski",
+     "needs": "",
+     "tables": [
+      "AuditLogs"
+     ],
+     "fill": [],
+     "placeholders": 0,
+     "query": "// Application permissions (app roles) and consents: what was added, admin or user consent, for all users or one (Microsoft Sentinel)\n// Author: Piotr Wiśniewski.\nAuditLogs\n| where Category == \"ApplicationManagement\"\n| where Result == \"success\"\n| where OperationName == \"Add app role assignment to service principal\"\n    or OperationName contains \"Consent\"\n| mv-expand TR = TargetResources\n| mv-expand MP = TR.modifiedProperties\n| extend\n    PropertyName = tostring(MP.displayName),\n    NewValue = replace_string(tostring(MP.newValue), '\"', '')\n| summarize\n    AppRoleOperation = anyif(OperationName, OperationName == \"Add app role assignment to service principal\"),\n    ConsentOperation = anyif(OperationName, OperationName contains \"Consent\"),\n    ClientAppName = anyif(NewValue, PropertyName == \"ServicePrincipal.DisplayName\"),\n    ClientAppId = anyif(NewValue, PropertyName == \"ServicePrincipal.AppId\"),\n    AddedPermissions = make_set_if(NewValue, PropertyName == \"AppRole.Value\"),\n    PermissionDescriptions = make_set_if(NewValue, PropertyName == \"AppRole.DisplayName\"),\n    IsAdminConsent = anyif(NewValue, PropertyName == \"ConsentContext.IsAdminConsent\"),\n    IsAppOnly = anyif(NewValue, PropertyName == \"ConsentContext.IsAppOnly\"),\n    OnBehalfOfAll = anyif(NewValue, PropertyName == \"ConsentContext.OnBehalfOfAll\"),\n    EventTime = max(TimeGenerated)\nby\n    CorrelationId,\n    Actor = tostring(InitiatedBy.user.userPrincipalName),\n    SourceIP = tostring(InitiatedBy.user.ipAddress)\n| extend\n    PermissionType = case(tolower(IsAppOnly) == \"true\", \"Application permissions\",\n                          tolower(IsAppOnly) == \"false\", \"Delegated permissions\", \"Unknown\"),\n    ConsentLevel = case(tolower(IsAdminConsent) == \"true\", \"Admin consent\",\n                        tolower(IsAdminConsent) == \"false\", \"User consent\", \"Unknown\"),\n    ConsentScope = case(tolower(OnBehalfOfAll) == \"true\", \"Consent on behalf of all users\",\n                        tolower(OnBehalfOfAll) == \"false\", \"Consent for an individual user\", \"Unknown\")\n| project TimeGenerated = EventTime, Actor, SourceIP, ClientAppName, ClientAppId, AddedPermissions, PermissionDescriptions,\n          PermissionType, ConsentLevel, ConsentScope, AppRoleOperation, ConsentOperation, CorrelationId\n| order by TimeGenerated desc\n"
+    },
+    {
+     "id": "delegated",
+     "group": "creds",
+     "title": "Delegated permissions added, one row per added permission",
+     "purpose": "Compares the old and new scope list, so an update shows only what was added.",
+     "author": "Piotr Wiśniewski",
+     "needs": "",
+     "tables": [
+      "AuditLogs"
+     ],
+     "fill": [],
+     "placeholders": 0,
+     "query": "// Delegated permissions added to applications, one row per added permission, with the consent context (Microsoft Sentinel)\n// Author: Piotr Wiśniewski.\nlet ConsentEvents =\nAuditLogs\n| where Category == \"ApplicationManagement\"\n| where OperationName contains \"Consent\"\n| mv-expand TR = TargetResources\n| mv-expand MP = TR.modifiedProperties\n| summarize\n    IsAdminConsent = anyif(replace_string(tostring(MP.newValue), '\"', ''), tostring(MP.displayName) == \"ConsentContext.IsAdminConsent\"),\n    IsAppOnly = anyif(replace_string(tostring(MP.newValue), '\"', ''), tostring(MP.displayName) == \"ConsentContext.IsAppOnly\"),\n    OnBehalfOfAll = anyif(replace_string(tostring(MP.newValue), '\"', ''), tostring(MP.displayName) == \"ConsentContext.OnBehalfOfAll\")\nby CorrelationId;\nAuditLogs\n| where Category == \"ApplicationManagement\"\n| where OperationName contains \"grant\"\n| mv-expand TR = TargetResources\n| mv-expand MP = TR.modifiedProperties\n| where tostring(MP.displayName) == \"DelegatedPermissionGrant.Scope\"\n| extend OldPerms = split(tostring(MP.oldValue), \" \"), NewPerms = split(tostring(MP.newValue), \" \")\n| mv-expand Permission = NewPerms\n| extend Permission = tostring(Permission)\n| where tostring(OldPerms) !contains Permission\n| extend AddedPermission = replace_string(Permission, '\"', '')\n| join kind=leftouter ConsentEvents on CorrelationId\n| extend\n    ConsentType = case(tolower(IsAdminConsent) == \"true\", \"Admin Consent\", tolower(IsAdminConsent) == \"false\", \"User Consent\", \"Unknown\"),\n    PermissionType = case(tolower(IsAppOnly) == \"true\", \"Application Permissions\", tolower(IsAppOnly) == \"false\", \"Delegated Permissions\", \"Unknown\"),\n    ConsentScope = case(tolower(OnBehalfOfAll) == \"true\", \"All Users\", tolower(OnBehalfOfAll) == \"false\", \"Single User\", \"Unknown\")\n| project TimeGenerated, OperationName, Actor = tostring(InitiatedBy.user.userPrincipalName), SourceIP = tostring(InitiatedBy.user.ipAddress),\n          AppName = tostring(TR.displayName), AddedPermission, ConsentType, PermissionType, ConsentScope,\n          IsAdminConsent, IsAppOnly, OnBehalfOfAll, CorrelationId\n| order by TimeGenerated desc\n"
+    },
+    {
+     "id": "mail-perms",
+     "group": "creds",
+     "title": "Mail.Read / Mail.ReadWrite granted to an application",
+     "purpose": "Who granted mailbox access, from which address and user agent.",
+     "author": "Piotr Wiśniewski (built on the Microsoft Sentinel rule “Mail.Read Permissions Granted to Application”)",
+     "needs": "",
+     "tables": [
+      "AuditLogs"
+     ],
+     "fill": [],
+     "placeholders": 0,
+     "query": "// Mail.Read / Mail.ReadWrite granted to an application, with who granted it and from where (Microsoft Sentinel)\n// From Piotr Wiśniewski's collection, built on the Microsoft Sentinel rule \"Mail.Read Permissions Granted to Application\".\nAuditLogs\n| where Category =~ \"ApplicationManagement\"\n| where ActivityDisplayName has_any (\"Add delegated permission grant\", \"Add app role assignment to service principal\")\n| where Result =~ \"success\"\n| where tostring(InitiatedBy.user.userPrincipalName) has \"@\" or tostring(InitiatedBy.app.displayName) has \"@\"\n| mv-apply TargetResource = TargetResources on (\n      where TargetResource.type =~ \"ServicePrincipal\" and array_length(TargetResource.modifiedProperties) > 0 and isnotnull(TargetResource.displayName)\n      | extend props = TargetResource.modifiedProperties, Type = tostring(TargetResource.type), PermissionsAddedTo = tostring(TargetResource.displayName))\n| mv-apply Property = props on (\n      where Property.displayName =~ \"DelegatedPermissionGrant.Scope\"\n      | extend DisplayName = tostring(Property.displayName), Permissions = trim('\"', tostring(Property.newValue)))\n| where Permissions has_any (\"Mail.Read\", \"Mail.ReadWrite\")\n| mv-apply AdditionalDetail = AdditionalDetails on (\n      where AdditionalDetail.key =~ \"User-Agent\"\n      | extend InitiatingUserAgent = tostring(AdditionalDetail.value))\n| extend InitiatingAppName = tostring(InitiatedBy.app.displayName),\n         InitiatingAppServicePrincipalId = tostring(InitiatedBy.app.servicePrincipalId),\n         InitiatingUserPrincipalName = tostring(InitiatedBy.user.userPrincipalName),\n         InitiatingAadUserId = tostring(InitiatedBy.user.id),\n         InitiatingIpAddress = tostring(iff(isnotempty(InitiatedBy.user.ipAddress), InitiatedBy.user.ipAddress, InitiatedBy.app.ipAddress))\n| project-away props, TargetResource, AdditionalDetail, Property\n| join kind=leftouter (\n    AuditLogs\n    | where ActivityDisplayName has \"Consent to application\"\n    | mv-apply TargetResource = TargetResources on (\n        where TargetResource.type =~ \"ServicePrincipal\"\n        | extend AppName = tostring(TargetResource.displayName), AppId = tostring(TargetResource.id))\n    | project AppName, AppId, CorrelationId) on CorrelationId\n| project-away CorrelationId1\n| project-reorder TimeGenerated, OperationName, InitiatingUserPrincipalName, InitiatingAadUserId, InitiatingAppName, InitiatingAppServicePrincipalId,\n                  InitiatingIpAddress, InitiatingUserAgent, PermissionsAddedTo, Permissions, AppName, AppId, CorrelationId\n"
+    },
+    {
+     "id": "consent",
+     "group": "creds",
+     "title": "Consent to an application – analytics rule (every 5 minutes)",
+     "purpose": "Ready as a scheduled rule; uncomment the time line.",
+     "author": "Piotr Wiśniewski",
+     "needs": "",
+     "tables": [
+      "AuditLogs"
+     ],
+     "fill": [],
+     "placeholders": 0,
+     "query": "// Consent to an application - analytics rule (Microsoft Sentinel, scheduled: every 5 minutes, look back 5 minutes)\n// Author: Piotr Wiśniewski. As a rule, uncomment the TimeGenerated line; as a hunt, set your own window.\nAuditLogs\n//| where TimeGenerated > ago(5m)\n| where Category == \"ApplicationManagement\"\n| where OperationName has_any (\"Consent\", \"OAuth2PermissionGrant\")\n| where Result == \"success\"\n| extend User = tostring(InitiatedBy.user.userPrincipalName),\n         AppName = tostring(TargetResources[0].displayName),\n         AppId = tostring(TargetResources[0].id),\n         Permissions = tostring(TargetResources[0].modifiedProperties[0].newValue)\n| where isnotempty(User) and isnotempty(AppName)\n| project TimeGenerated, User, AppName, AppId, Permissions, OperationName\n| sort by TimeGenerated desc\n"
+    },
+    {
+     "id": "ca-updated",
+     "group": "creds",
+     "title": "Conditional Access policy updated – before and after",
+     "purpose": "After an application compromise check that nobody excluded the application or a location.",
+     "author": "Piotr Wiśniewski",
+     "needs": "",
+     "tables": [
+      "AuditLogs"
+     ],
+     "fill": [],
+     "placeholders": 0,
+     "query": "// Conditional Access policy updated - who changed it, before and after (Microsoft Sentinel)\n// Author: Piotr Wiśniewski. After an application compromise, check that nobody excluded the application or a location.\nAuditLogs\n| where OperationName == \"Update conditional access policy\"\n| extend policy = tostring(TargetResources[0].displayName),\n         modifiedBy = tostring(InitiatedBy.user.userPrincipalName),\n         oldPolicy = tostring(TargetResources[0].modifiedProperties[0].oldValue),\n         newPolicy = tostring(TargetResources[0].modifiedProperties[0].newValue)\n| extend accountName = tostring(split(modifiedBy, \"@\")[0]), upnSuffix = tostring(split(modifiedBy, \"@\")[1])\n| project TimeGenerated, OperationName, policy, modifiedBy, accountName, upnSuffix, oldPolicy, newPolicy, Result\n"
+    },
+    {
+     "id": "graph-new",
+     "group": "after",
+     "title": "New Microsoft Graph operations by an application",
+     "purpose": "An application that suddenly lists the directory or reads mailboxes it never read.",
+     "author": "GuardZilla (Threat Research)",
+     "needs": "Microsoft Graph activity logs",
+     "tables": [
+      "MicrosoftGraphActivityLogs"
+     ],
+     "fill": [],
+     "placeholders": 0,
+     "query": "// New Microsoft Graph operations by an application (Microsoft Sentinel)\n// Needs Microsoft Graph activity logs (Entra diagnostic setting MicrosoftGraphActivityLogs).\n// An application that suddenly lists the directory or reads mailboxes it never read is the next step after a\n// stolen secret. IDs and addresses in the URL are replaced with {id}, so the same operation on another object is not \"new\".\nlet baseline = 30d;\nlet recent = 1d;\nlet norm = (u:string) { replace_regex(tolower(tostring(parse_url(u).Path)), @\"/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|/[^/]*@[^/]*|/'[^/]*'\", \"/{id}\") };\nlet known = MicrosoftGraphActivityLogs\n    | where TimeGenerated between (ago(baseline) .. ago(recent))\n    | where isnotempty(AppId) and isempty(UserId)        // app-only calls; remove isempty(UserId) to include delegated calls\n    | extend Op = strcat(RequestMethod, \" \", norm(RequestUri))\n    | distinct AppId, Op;\nMicrosoftGraphActivityLogs\n| where TimeGenerated > ago(recent)\n| where isnotempty(AppId) and isempty(UserId)\n| extend Op = strcat(RequestMethod, \" \", norm(RequestUri))\n| join kind=leftanti known on AppId, Op\n| summarize Calls = count(), NewOps = make_set(Op, 30), IPs = make_set(IPAddress, 10), Status = make_set(ResponseStatusCode, 10), First = min(TimeGenerated)\n    by AppId, ServicePrincipalId\n| order by Calls desc\n"
+    },
+    {
+     "id": "mail-reads",
+     "group": "after",
+     "title": "Mailboxes read by applications without a user",
+     "purpose": "Many mailboxes read by one application in a short time – the pattern of Ivanti and Commvault.",
+     "author": "GuardZilla (Threat Research)",
+     "needs": "Microsoft Graph activity logs",
+     "tables": [
+      "MicrosoftGraphActivityLogs"
+     ],
+     "fill": [],
+     "placeholders": 0,
+     "query": "// Mailboxes read by applications without a user (app-only) (Microsoft Sentinel)\n// Needs Microsoft Graph activity logs. Many mailboxes read by one application in a short time, from a new\n// address, is the pattern of the Ivanti and Commvault incidents.\nMicrosoftGraphActivityLogs\n| where TimeGenerated > ago(7d)\n| where isnotempty(AppId) and isempty(UserId)\n| where RequestUri has_any (\"/messages\", \"/mailFolders\", \"/mailboxSettings\", \"/attachments\")\n| extend Mailbox = extract(@\"/users/([^/?]+)\", 1, tolower(RequestUri))\n| summarize Calls = count(), Mailboxes = dcount(Mailbox), Sample = make_set(Mailbox, 10), IPs = make_set(IPAddress, 10),\n            First = min(TimeGenerated), Last = max(TimeGenerated)\n    by AppId, ServicePrincipalId\n| order by Mailboxes desc\n"
+    },
+    {
+     "id": "allowlist",
+     "group": "ranges",
+     "title": "Application sign-ins outside the ranges you expect (allowlist)",
+     "purpose": "For each application, where it is supposed to sign in from; shows only sign-ins from outside.",
+     "author": "GuardZilla (Threat Research)",
+     "needs": "",
+     "tables": [
+      "AADServicePrincipalSignInLogs",
+      "AADTenantId"
+     ],
+     "fill": [
+      "application (client) ID of each vendor app and of your own apps",
+      "the ranges the vendor publishes",
+      "your organisation's public ranges"
+     ],
+     "placeholders": 7,
+     "query": "// Application sign-ins outside the ranges you expect - allowlist, no IOC needed (Microsoft Sentinel)\n// Microsoft Sentinel - Entra diagnostic category ServicePrincipalSignInLogs -> AADServicePrincipalSignInLogs\n// ALLOWLIST: no IOC needed. For each application you list where it is supposed to sign in from - a third-party app:\n// the ranges its vendor publishes; your own app: the addresses of your organisation (developers, servers). The query\n// shows only sign-ins from OUTSIDE those ranges. Single addresses (= /32) and CIDR ranges can be mixed in one list.\nlet lookback = 14d;\nlet expected = datatable(AppId:string, Who:string, Ranges:dynamic) [\n  \"<PASTE: application (client) ID of the vendor app>\", \"Vendor integration\", dynamic([\"<PASTE: vendor range, e.g. 198.51.100.0/24>\", \"<PASTE: single address>\"]),\n  \"<PASTE: application (client) ID of your own app>\", \"Our HR sync app (developers)\", dynamic([\"<PASTE: your developers or servers, CIDR>\"])\n];\n// Your organisation's public ranges (e.g. from your named locations) - used for YOUR OWN apps that have no row above\nlet orgRanges = dynamic([\"<PASTE: your public range, CIDR>\", \"<PASTE: another range>\"]);\nAADServicePrincipalSignInLogs\n| where TimeGenerated > ago(lookback)\n| where ResultType == \"0\"                      // successful sign-ins; remove the line to see failed attempts too\n| extend Own = AppOwnerTenantId == AADTenantId\n| join kind=leftouter (expected | project AppId, Who, Ranges) on AppId\n| extend Allowed = case(isnotempty(Who), Ranges, Own, orgRanges, dynamic(null))\n| where isnotnull(Allowed)                     // only apps whose expected ranges you know\n| extend Inside = coalesce(ipv4_is_in_any_range(IPAddress, Allowed), false)   // an IPv6 address counts as outside\n| where not(Inside)\n| summarize SignIns = count(), First = min(TimeGenerated), Last = max(TimeGenerated),\n    IPs = make_set(IPAddress, 20), ASN = make_set(AutonomousSystemNumber, 10),\n    Resources = make_set(ResourceDisplayName, 10), Credential = make_set(ClientCredentialType, 5)\n    by ServicePrincipalName, AppId, Expected = iff(isnotempty(Who), Who, \"own app - organisation ranges\"), Own\n| order by SignIns desc\n// Third-party apps with no row yet: AADServicePrincipalSignInLogs | where AppOwnerTenantId != AADTenantId\n//   | summarize SignIns = count(), IPs = make_set(IPAddress, 20) by ServicePrincipalName, AppId  - then add their vendor ranges above\n"
+    },
+    {
+     "id": "by-origin",
+     "group": "ranges",
+     "title": "Application sign-ins by origin: IOC, vendor ranges, your named locations",
+     "purpose": "Classifies every sign-in: IOC address, trusted or untrusted named location, vendor range, unexpected.",
+     "author": "GuardZilla (Threat Research)",
+     "needs": "",
+     "tables": [
+      "AADServicePrincipalSignInLogs",
+      "AADTenantId"
+     ],
+     "fill": [
+      "IOC addresses from an incident card",
+      "vendor ranges",
+      "your named locations with their ranges"
+     ],
+     "placeholders": 8,
+     "query": "// Application sign-ins by origin: IOC, vendor ranges, your named locations (Microsoft Sentinel)\n// Microsoft Sentinel - Entra diagnostic category ServicePrincipalSignInLogs -> AADServicePrincipalSignInLogs\n// Where do service principals sign in from: the IOC addresses of an incident, your vendors' ranges, your named locations.\n// ipv4_is_in_any_range() takes single addresses (= /32) and CIDR ranges in the same list.\nlet lookback = 30d;\n// 1. IOC - the addresses an incident report publishes (single addresses and CIDR ranges); see the incident cards in Threat Research\nlet iocIPs = dynamic([\"<PASTE: IOC address>\", \"<PASTE: IOC range, CIDR>\"]);\n// 2. Ranges a third-party vendor publishes for its integration (CIDR) - replace the example\nlet vendorRanges = dynamic([\"<PASTE: vendor range, CIDR>\"]);\n// 3. Your named locations with their ranges (Entra > Conditional Access > Named locations, or\n//    Get-MgIdentityConditionalAccessNamedLocation) - replace the example. Entra itself also records the matched\n//    named location in NetworkLocationDetails; this table adds your own names and covers logs without that field.\nlet namedLocations = datatable(Name:string, Trusted:bool, Ranges:dynamic) [\n  \"<PASTE: named location name>\", true, dynamic([\"<PASTE: CIDR>\", \"<PASTE: single address>\"]),\n  \"<PASTE: untrusted named location>\", false, dynamic([\"<PASTE: CIDR>\"])\n];\nlet nl = toscalar(namedLocations | summarize make_list(bag_pack(\"n\", Name, \"t\", Trusted, \"r\", Ranges)));\nAADServicePrincipalSignInLogs\n| where TimeGenerated > ago(lookback)\n| extend Own = AppOwnerTenantId == AADTenantId\n| mv-apply N = todynamic(NetworkLocationDetails) on (\n    summarize EntraNamedLocation = make_set(N.networkNames), EntraNetType = make_set(tostring(N.networkType)))\n| mv-apply L = nl on (\n    where ipv4_is_in_any_range(IPAddress, L.r)\n    | summarize OurNamedLocation = make_set(tostring(L.n)), OurTrusted = max(tobool(L.t)))\n| extend Origin = case(\n    ipv4_is_in_any_range(IPAddress, iocIPs), \"1 IOC\",\n    OurTrusted == true or EntraNetType has \"trustedNamedLocation\", \"Named location - trusted\",\n    array_length(OurNamedLocation) > 0 or EntraNetType has \"namedNetwork\", \"Named location - not trusted\",\n    not(Own) and ipv4_is_in_any_range(IPAddress, vendorRanges), \"Vendor range\",\n    \"0 Unexpected\")\n| summarize SignIns = count(), First = min(TimeGenerated), Last = max(TimeGenerated),\n    IPs = make_set(IPAddress, 20), ASN = make_set(AutonomousSystemNumber, 10),\n    NamedLocations = make_set(OurNamedLocation, 10), Resources = make_set(ResourceDisplayName, 10),\n    Credential = make_set(ClientCredentialType, 5)\n    by ServicePrincipalName, AppId, Own, Origin\n| order by Origin asc, SignIns desc\n"
+    },
+    {
+     "id": "named-loc-apps",
+     "group": "ranges",
+     "title": "Application sign-ins against your named locations, owner tenant and Microsoft apps marked",
+     "purpose": "Written to plan Conditional Access for workload identities: which applications sign in from which addresses.",
+     "author": "Piotr Wiśniewski",
+     "needs": "",
+     "tables": [
+      "AADNonInteractiveUserSignInLogs",
+      "AADServicePrincipalSignInLogs"
+     ],
+     "fill": [
+      "your named locations (range, name, trusted)",
+      "your tenant ID",
+      "the full list of Microsoft first-party apps (two Learn pages named in the query)"
+     ],
+     "placeholders": 7,
+     "query": "// Application sign-ins against your named locations, with the owner tenant and Microsoft first-party apps marked (Microsoft Sentinel)\n// Author: Piotr Wiśniewski. Written to plan Conditional Access for workload identities: which applications sign in\n// from which addresses, and whether those addresses fall in your named locations.\n// FILL IN BEFORE RUNNING (the values below are placeholders, not real ones):\n//   NamedLocation   - your named locations: range (single address or CIDR), name, \"trusted\" / \"untrusted\"\n//                     (Entra > Conditional Access > Named locations, or Get-MgIdentityConditionalAccessNamedLocation)\n//   TenantsList     - your tenant ID (Entra > Overview > Tenant ID) and any partner tenants you want named\n//   MicrosoftApps   - a few Microsoft first-party apps as an example; paste the full list from the sources named below\n// The query reads AADNonInteractiveUserSignInLogs (users signing in through apps). For application-only sign-ins\n// replace it with AADServicePrincipalSignInLogs - it has the same AppDisplayName/ServicePrincipalName, AppId,\n// AppOwnerTenantId and IPAddress columns (use ServicePrincipalName as AppDisplayName there).\nlet NamedLocation = datatable(IPRange: string, NamedLocationName: string, Trusted: string)\n[\n    \"<PASTE: public address or CIDR, e.g. 203.0.113.10>\", \"<PASTE: named location name>\", \"trusted\",\n    \"<PASTE: CIDR, e.g. 198.51.100.0/24>\", \"<PASTE: named location name>\", \"trusted\",\n    \"10.0.0.0/8\", \"internal_network\", \"trusted\",\n    \"<PASTE: CIDR of a location you do not trust>\", \"<PASTE: named location name>\", \"untrusted\"\n];\nlet TenantsList = datatable(HomeTenantId:string, HomeTenantName:string, TenantLocation:string)\n[\n    \"<PASTE: your tenant ID>\", \"Home Tenant\", \"Internal\",\n    \"f8cdef31-a31e-4b4a-93e4-5f571e91255a\", \"Microsoft Services tenant\", \"External\",   // public, Microsoft Learn: verify first-party apps\n    \"72f988bf-86f1-41af-91ab-2d7cd011db47\", \"Microsoft tenant\", \"External\"             // public, same page\n];\n// Microsoft first-party apps - sample. Full lists: https://learn.microsoft.com/troubleshoot/entra/entra-id/governance/verify-first-party-apps-sign-in\n// and https://learn.microsoft.com/power-platform/admin/apps-to-allow\nlet MicrosoftApps = datatable(AppId:string, AppName:string)\n[\n    \"00000003-0000-0000-c000-000000000000\", \"Microsoft Graph\",\n    \"00000002-0000-0ff1-ce00-000000000000\", \"Office 365 Exchange Online\",\n    \"de8bc8b5-d9f9-48b1-a8ad-b748da725064\", \"Microsoft Graph Explorer\",\n    \"14d82eec-204b-4c2f-b7e8-296a70dab67e\", \"Microsoft Graph Command Line Tools\",\n    \"04b07795-8ddb-461a-bbee-02f9e1bf7b46\", \"Microsoft Azure CLI\",\n    \"1950a258-227b-4e31-a9cf-717495945fc2\", \"Microsoft Azure PowerShell\"\n];\n// distinct app and IP combinations from the sign-in logs\nlet AppIPData = AADNonInteractiveUserSignInLogs\n| project AppDisplayName, AppOwnerTenantId, AppId, IPAddress\n| distinct AppDisplayName, AppOwnerTenantId, AppId, IPAddress;\n// match the addresses to the named locations\nlet MatchedRanges = AppIPData\n| extend key = 1\n| join kind=inner (NamedLocation | extend key = 1) on key\n| where ipv4_is_in_any_range(IPAddress, IPRange)\n| summarize IPRange = any(IPRange), NamedLocationName = any(NamedLocationName), Trusted = any(Trusted)\n  by IPAddress, AppDisplayName, AppOwnerTenantId, AppId;\n// combine with the tenant and app classification\nAppIPData\n| join kind=leftouter MatchedRanges on IPAddress, AppDisplayName\n| extend IPRange = iif(isempty(IPRange), \"\", IPRange),\n         NamedLocationName = iif(isempty(NamedLocationName), \"No Match\", NamedLocationName),\n         Trusted = iif(isempty(Trusted), \"No match\", Trusted)\n| join kind=leftouter TenantsList on $left.AppOwnerTenantId == $right.HomeTenantId\n| extend HomeTenantName = iif(isempty(HomeTenantName), \"Unknown\", HomeTenantName),\n         TenantType = iif(isempty(HomeTenantName), \"Unknown\", TenantLocation)\n| join kind=leftouter MicrosoftApps on AppId\n| extend AppType = iif(isempty(AppName), \"unknown app\", \"MS app\"),\n         AppDisplayName = coalesce(AppName, AppDisplayName)\n| project AppDisplayName, AppId, AppType, AppOwnerTenantId, HomeTenantName, TenantType, IPAddress, IPRange, NamedLocationName, Trusted\n| order by AppDisplayName asc, IPAddress asc\n"
+    }
+   ],
+   "sources": [
+    [
+     "Conditional Access for workload identities",
+     "https://learn.microsoft.com/entra/identity/conditional-access/workload-identity"
+    ],
+    [
+     "What are workload identities?",
+     "https://learn.microsoft.com/entra/workload-id/workload-identities-overview"
+    ],
+    [
+     "Workload ID FAQ: editions, licences, price",
+     "https://learn.microsoft.com/entra/workload-id/workload-identities-faqs"
+    ],
+    [
+     "Securing workload identities with ID Protection",
+     "https://learn.microsoft.com/entra/id-protection/concept-workload-identity-risk"
+    ],
+    [
+     "Security operations guide for applications",
+     "https://learn.microsoft.com/entra/architecture/security-operations-applications"
+    ],
+    [
+     "AADServicePrincipalSignInLogs table",
+     "https://learn.microsoft.com/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs"
+    ],
+    [
+     "MicrosoftGraphActivityLogs table",
+     "https://learn.microsoft.com/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs"
+    ],
+    [
+     "AADServicePrincipalRiskEvents table",
+     "https://learn.microsoft.com/azure/azure-monitor/reference/tables/aadserviceprincipalriskevents"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+// title: Application sign-ins by origin: IOC, vendor ranges, your named locations
+// date: 2026-12-23
+// product: Entra
+// tables: AADServicePrincipalSignInLogs, AADTenantId
+// purpose: Hunting pack Workload identities: Classifies every sign-in: IOC address, trusted or untrusted named location, vendor range, unexpected.
+// source: site/data/hunting-packs.json (Hunting & actions > Workload identities)
+// kind: pack
+// author: GuardZilla (Threat Research)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Application sign-ins by origin: IOC, vendor ranges, your named locations (Microsoft Sentinel)
+// Microsoft Sentinel - Entra diagnostic category ServicePrincipalSignInLogs -> AADServicePrincipalSignInLogs
+// Where do service principals sign in from: the IOC addresses of an incident, your vendors' ranges, your named locations.
+// ipv4_is_in_any_range() takes single addresses (= /32) and CIDR ranges in the same list.
+let lookback = 30d;
+// 1. IOC - the addresses an incident report publishes (single addresses and CIDR ranges); see the incident cards in Threat Research
+let iocIPs = dynamic(["<PASTE: IOC address>", "<PASTE: IOC range, CIDR>"]);
+// 2. Ranges a third-party vendor publishes for its integration (CIDR) - replace the example
+let vendorRanges = dynamic(["<PASTE: vendor range, CIDR>"]);
+// 3. Your named locations with their ranges (Entra > Conditional Access > Named locations, or
+//    Get-MgIdentityConditionalAccessNamedLocation) - replace the example. Entra itself also records the matched
+//    named location in NetworkLocationDetails; this table adds your own names and covers logs without that field.
+let namedLocations = datatable(Name:string, Trusted:bool, Ranges:dynamic) [
+  "<PASTE: named location name>", true, dynamic(["<PASTE: CIDR>", "<PASTE: single address>"]),
+  "<PASTE: untrusted named location>", false, dynamic(["<PASTE: CIDR>"])
+];
+let nl = toscalar(namedLocations | summarize make_list(bag_pack("n", Name, "t", Trusted, "r", Ranges)));
+AADServicePrincipalSignInLogs
+| where TimeGenerated > ago(lookback)
+| extend Own = AppOwnerTenantId == AADTenantId
+| mv-apply N = todynamic(NetworkLocationDetails) on (
+    summarize EntraNamedLocation = make_set(N.networkNames), EntraNetType = make_set(tostring(N.networkType)))
+| mv-apply L = nl on (
+    where ipv4_is_in_any_range(IPAddress, L.r)
+    | summarize OurNamedLocation = make_set(tostring(L.n)), OurTrusted = max(tobool(L.t)))
+| extend Origin = case(
+    ipv4_is_in_any_range(IPAddress, iocIPs), "1 IOC",
+    OurTrusted == true or EntraNetType has "trustedNamedLocation", "Named location - trusted",
+    array_length(OurNamedLocation) > 0 or EntraNetType has "namedNetwork", "Named location - not trusted",
+    not(Own) and ipv4_is_in_any_range(IPAddress, vendorRanges), "Vendor range",
+    "0 Unexpected")
+| summarize SignIns = count(), First = min(TimeGenerated), Last = max(TimeGenerated),
+    IPs = make_set(IPAddress, 20), ASN = make_set(AutonomousSystemNumber, 10),
+    NamedLocations = make_set(OurNamedLocation, 10), Resources = make_set(ResourceDisplayName, 10),
+    Credential = make_set(ClientCredentialType, 5)
+    by ServicePrincipalName, AppId, Own, Origin
+| order by Origin asc, SignIns desc
