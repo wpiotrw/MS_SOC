@@ -1,0 +1,13 @@
+// title: Advanced hunting queries
+// date: 2026-12-23
+// product: Defender for Endpoint
+// tables: DeviceTvmSoftwareVulnerabilities
+// purpose: From the article: Defending against a critical JSON.parse vulnerability in Node.js
+// source: https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/
+// kind: article
+// author: Microsoft Security Research · Microsoft Security Blog
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+DeviceTvmSoftwareVulnerabilities
+| where CveId == "CVE-2026-143945"
+| project DeviceId, DeviceName, OSPlatform, SoftwareVendor,
+SoftwareName, SoftwareVersion, RecommendedSecurityUpdate

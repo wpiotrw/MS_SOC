@@ -1,0 +1,20 @@
+// title: 3. Devices that recently ran a vulnerable Node.js version
+// date: 2026-12-23
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: From the article: Defending against a critical JSON.parse vulnerability in Node.js
+// source: https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/
+// kind: article
+// author: Microsoft Security Research · Microsoft Security Blog
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+DeviceProcessEvents
+| where Timestamp > ago(30d) and FileName in~ ("node", "node.exe", "nodejs")
+| extend NodeVersion = iff(isnotempty(ProcessVersionInfoProductVersion),
+ProcessVersionInfoProductVersion,
+extract(@"[\\/]v?(2[67]\.\d+\.\d+(?:-alpha\.\d+\.\d+)?)", 1, FolderPath))
+| extend AlphaBuild = extract(@"^27\.0\.0-alpha\.0\.(\d+)", 1, NodeVersion)
+| where (NodeVersion startswith "26."
+and parse_version(NodeVersion) < parse_version("26.15.1"))
+or (isnotempty(AlphaBuild) and toint(AlphaBuild) <= 3)
+| summarize LastRun = max(Timestamp) by DeviceName, NodeVersion, FolderPath
+| order by LastRun desc

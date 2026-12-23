@@ -1,0 +1,31 @@
+// title: Individual message retrieval through Microsoft Graph
+// date: 2026-12-23
+// product: Entra
+// tables: MicrosoftGraphActivityLogs
+// purpose: From the article: Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access
+// source: https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/
+// kind: article
+// author: Microsoft Security Research · Microsoft Security Blog
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let Lookback = 7d;
+MicrosoftGraphActivityLogs
+| where TimeGenerated >= ago(Lookback)
+| where RequestMethod == "GET"
+    and toint(ResponseStatusCode) between (200 .. 299)
+| extend RawUri = tostring(RequestUri)
+| extend DecodedUri = url_decode(RawUri),
+    Path = tolower(url_decode(
+        tostring(parse_url(RawUri).Path)))
+| extend Mailbox = extract(
+    @"(?i)/users/([^/?]+)/(?:mailfolders/[^/?]+/)?messages/",
+    1, DecodedUri),
+    SelectFields = tolower(url_decode(extract(
+    @"(?i)[?&](?:\$|%24)select=([^&#]+)",
+    1, RawUri)))
+| where Path matches regex @"/messages/[^/]+$"
+| where isnotempty(Mailbox)
+| where isempty(SelectFields) or SelectFields has "body"
+| project TimeGenerated, AadTenantId, AppId,
+    ServicePrincipalId, Mailbox, SelectFields,
+    ResponseSizeBytes, IPAddress, UserAgent
+| order by TimeGenerated desc

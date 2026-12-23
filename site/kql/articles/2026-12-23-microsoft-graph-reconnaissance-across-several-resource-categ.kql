@@ -1,0 +1,37 @@
+// title: Microsoft Graph reconnaissance across several resource categories
+// date: 2026-12-23
+// product: 
+// tables: 
+// purpose: From the article: Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access
+// source: https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/
+// kind: article
+// author: Microsoft Security Research · Microsoft Security Blog
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+GraphAPIAuditEvents
+| where Timestamp >= ago(7d) and RequestMethod =~ "GET"
+| where isnotempty(ApplicationId)
+| extend Status = toint(ResponseStatusCode),
+    Path = tolower(extract(@"(?i)/(?:v1\.0|beta)/([^?]+)", 1, RequestUri))
+| extend Root = extract(@"^([a-z0-9]+)(?:/|\(|$)", 1, Path)
+| extend IsIntune = Root in ("devicemanagement", "deviceappmanagement")
+| extend Category = case(
+    Root in ("directoryroles", "directoryroletemplates")
+        or Path startswith "rolemanagement/directory/", "Directory roles",
+    Root in ("applications", "serviceprincipals", "oauth2permissiongrants"),
+        "Applications and service principals",
+    Root in ("organization", "domains"), "Tenant",
+    Root == "devices" or IsIntune, "Devices and Intune",
+    Root == "users", "Users",
+    Root in ("groups", "directoryobjects"), "Groups and directory objects",
+    "Other")
+| where Category != "Other"
+| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp),
+    Requests = count(), Successes = countif(Status between (200 .. 299)),
+    Errors = countif(Status between (400 .. 599)),
+    Categories = make_set(Category, 6), IntuneRequests = countif(IsIntune),
+    SamplePaths = make_set(Path, 15)
+    by TenantId, ApplicationId, ServicePrincipalId, IpAddress,
+       WindowStart = bin(Timestamp, 30m)
+| extend CategoryCount = array_length(Categories)
+| where CategoryCount >= 3 or (IntuneRequests > 0 and CategoryCount >= 2)
+| order by CategoryCount desc, Requests desc

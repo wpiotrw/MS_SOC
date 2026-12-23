@@ -1,5 +1,191 @@
 [
  {
+  "file": "articles/2026-12-23-mitigation-and-protection-guidance.kql",
+  "title": "Mitigation and protection guidance",
+  "date": "2026-12-23",
+  "product": "Defender XDR",
+  "tables": [
+   "ExposureGraphEdges",
+   "ExposureGraphNodes"
+  ],
+  "purpose": "From the article: Defending against a critical JSON.parse vulnerability in Node.js",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
+  "kind": "article",
+  "author": "Microsoft Security Research · Microsoft Security Blog",
+  "link": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
+  "incident": "auto-defending-against-a-critical-json-parse-2026-12-23",
+  "cves": [
+   "CVE-2026-143945"
+  ]
+ },
+ {
+  "file": "articles/2026-12-23-microsoft-graph-reconnaissance-across-several-resource-categ.kql",
+  "title": "Microsoft Graph reconnaissance across several resource categories",
+  "date": "2026-12-23",
+  "product": "",
+  "tables": [],
+  "purpose": "From the article: Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+  "kind": "article",
+  "author": "Microsoft Security Research · Microsoft Security Blog",
+  "link": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+  "incident": "storm-3429-ivanti-itsm-app-credentials-2026-12"
+ },
+ {
+  "file": "articles/2026-12-23-mailbox-discovery-through-microsoft-graph.kql",
+  "title": "Mailbox discovery through Microsoft Graph",
+  "date": "2026-12-23",
+  "product": "Entra",
+  "tables": [
+   "MicrosoftGraphActivityLogs"
+  ],
+  "purpose": "From the article: Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+  "kind": "article",
+  "author": "Microsoft Security Research · Microsoft Security Blog",
+  "link": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+  "incident": "storm-3429-ivanti-itsm-app-credentials-2026-12"
+ },
+ {
+  "file": "articles/2026-12-23-individual-message-retrieval-through-microsoft-graph.kql",
+  "title": "Individual message retrieval through Microsoft Graph",
+  "date": "2026-12-23",
+  "product": "Entra",
+  "tables": [
+   "MicrosoftGraphActivityLogs"
+  ],
+  "purpose": "From the article: Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+  "kind": "article",
+  "author": "Microsoft Security Research · Microsoft Security Blog",
+  "link": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+  "incident": "storm-3429-ivanti-itsm-app-credentials-2026-12"
+ },
+ {
+  "file": "articles/2026-12-23-failed-app-only-sign-ins-to-three-or.kql",
+  "title": "Failed app-only sign-ins to three or more applications from one IP address.",
+  "date": "2026-12-23",
+  "product": "Entra",
+  "tables": [
+   "EntraIdSpnSignInEvents"
+  ],
+  "purpose": "From the article: Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+  "kind": "article",
+  "author": "Microsoft Security Research · Microsoft Security Blog",
+  "link": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+  "incident": "storm-3429-ivanti-itsm-app-credentials-2026-12"
+ },
+ {
+  "file": "articles/2026-12-23-credentials-added-to-applications-or-service-principals-by.kql",
+  "title": "Credentials added to applications or service principals by an application",
+  "date": "2026-12-23",
+  "product": "Entra",
+  "tables": [
+   "AuditLogs"
+  ],
+  "purpose": "From the article: Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+  "kind": "article",
+  "author": "Microsoft Security Research · Microsoft Security Blog",
+  "link": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+  "incident": "storm-3429-ivanti-itsm-app-credentials-2026-12"
+ },
+ {
+  "file": "articles/2026-12-23-advanced-hunting-queries.kql",
+  "title": "Advanced hunting queries",
+  "date": "2026-12-23",
+  "product": "Entra",
+  "tables": [
+   "EntraIdSpnSignInEvents"
+  ],
+  "purpose": "From the article: Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+  "kind": "article",
+  "author": "Microsoft Security Research · Microsoft Security Blog",
+  "link": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+  "incident": "storm-3429-ivanti-itsm-app-credentials-2026-12"
+ },
+ {
+  "file": "articles/2026-12-23-advanced-hunting-queries-2.kql",
+  "title": "Advanced hunting queries",
+  "date": "2026-12-23",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceTvmSoftwareVulnerabilities"
+  ],
+  "purpose": "From the article: Defending against a critical JSON.parse vulnerability in Node.js",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
+  "kind": "article",
+  "author": "Microsoft Security Research · Microsoft Security Blog",
+  "link": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
+  "incident": "auto-defending-against-a-critical-json-parse-2026-12-23",
+  "cves": [
+   "CVE-2026-143945"
+  ]
+ },
+ {
+  "file": "articles/2026-12-23-5-node-js-processes-downloading-a-payload-and.kql",
+  "title": "5. Node.js processes downloading a payload and piping it to a shell",
+  "date": "2026-12-23",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Defending against a critical JSON.parse vulnerability in Node.js",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
+  "kind": "article",
+  "author": "Microsoft Security Research · Microsoft Security Blog",
+  "link": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
+  "incident": "auto-defending-against-a-critical-json-parse-2026-12-23"
+ },
+ {
+  "file": "articles/2026-12-23-4-node-js-processes-spawning-a-shell.kql",
+  "title": "4. Node.js processes spawning a shell",
+  "date": "2026-12-23",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Defending against a critical JSON.parse vulnerability in Node.js",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
+  "kind": "article",
+  "author": "Microsoft Security Research · Microsoft Security Blog",
+  "link": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
+  "incident": "auto-defending-against-a-critical-json-parse-2026-12-23"
+ },
+ {
+  "file": "articles/2026-12-23-3-devices-that-recently-ran-a-vulnerable-node.kql",
+  "title": "3. Devices that recently ran a vulnerable Node.js version",
+  "date": "2026-12-23",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Defending against a critical JSON.parse vulnerability in Node.js",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
+  "kind": "article",
+  "author": "Microsoft Security Research · Microsoft Security Blog",
+  "link": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
+  "incident": "auto-defending-against-a-critical-json-parse-2026-12-23"
+ },
+ {
+  "file": "articles/2026-12-23-2-vulnerable-node-js-26-and-27-alpha.kql",
+  "title": "2. Vulnerable Node.js 26 and 27 alpha installations, internet-facing first",
+  "date": "2026-12-23",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceInfo",
+   "DeviceTvmSoftwareInventory"
+  ],
+  "purpose": "From the article: Defending against a critical JSON.parse vulnerability in Node.js",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
+  "kind": "article",
+  "author": "Microsoft Security Research · Microsoft Security Blog",
+  "link": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
+  "incident": "auto-defending-against-a-critical-json-parse-2026-12-23"
+ },
+ {
   "file": "incidents/2026-12-22-service-principal-sign-ins-outside-the-expected-ranges.kql",
   "title": "Service principal sign-ins outside the expected ranges - allowlist, no IOC needed (Sentinel)",
   "date": "2026-12-22",

@@ -1,0 +1,17 @@
+// title: Mitigation and protection guidance
+// date: 2026-12-23
+// product: Defender XDR
+// tables: ExposureGraphEdges, ExposureGraphNodes
+// purpose: From the article: Defending against a critical JSON.parse vulnerability in Node.js
+// source: https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/
+// kind: article
+// author: Microsoft Security Research · Microsoft Security Blog
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+ExposureGraphNodes
+| where NodeProperties.rawData.onboardingStatus != "Onboarded" // Not MDE onboarded
+| where NodeProperties.rawData has_any ("exposedToInternet", "internetReachableByExternalScannerDetails")
+| project-keep NodeId
+| join kind = inner (ExposureGraphEdges
+    | where SourceNodeName == "CVE-2026-143945"
+) on $left.NodeId == $right.TargetNodeId
+| project-keep TargetNodeId, TargetNodeLabel, TargetNodeName

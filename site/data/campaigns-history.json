@@ -5216,14 +5216,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-20",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-21",
 "text":"August 1, 2026."
 },
@@ -5321,6 +5313,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-22",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-23",
 "text":"August 1, 2026."
 },
 {
@@ -6011,22 +6011,6 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-21",
-"text":"early February 2026."
-},
-{
-"src":"MC1182696",
-"key":"#0",
-"was":"Jul 2027",
-"now":"Feb 2027",
-"seen":"2026-12-21",
-"text":"February 2027."
-},
-{
-"src":"MC1182696",
-"key":"early#0",
-"was":"early Dec 2026",
-"now":"early Feb 2026",
 "seen":"2026-12-22",
 "text":"early February 2026."
 },
@@ -6148,6 +6132,22 @@
 "was":"Jul 2027",
 "now":"Feb 2027",
 "seen":"2026-12-22",
+"text":"February 2027."
+},
+{
+"src":"MC1182696",
+"key":"early#0",
+"was":"early Dec 2026",
+"now":"early Feb 2026",
+"seen":"2026-12-23",
+"text":"early February 2026."
+},
+{
+"src":"MC1182696",
+"key":"#0",
+"was":"Jul 2027",
+"now":"Feb 2027",
+"seen":"2026-12-23",
 "text":"February 2027."
 },
 {
@@ -6705,6 +6705,86 @@
 "tech":"Windows",
 "posts":[
 "MC1172447"
+]
+},
+"c-mc1603745":{
+"firstSeen":"2026-12-23",
+"lastSeen":"2026-12-23",
+"name":"SMTP AUTH Basic authentication will be disabled by default starting late January 2027",
+"status":"Active",
+"members":[
+"MC1603745"
+],
+"log":[],
+"milestones":{
+"MC1603745|posted":{
+"date":"2026-12-23",
+"label":"23 Dec 2026",
+"text":"Posted: SMTP AUTH Basic authentication will be disabled by default starting late January 2027"
+},
+"MC1603745|the rollout starts in late and will reach tenants gradually#0":{
+"date":"2027-01-25",
+"label":"late Jan 2027",
+"text":"The rollout starts in late January 2027 and will reach tenants gradually."
+},
+"MC1603745|actionBy":{
+"date":"2027-01-29",
+"label":"29 Jan 2027",
+"text":"Act by this date (Message Center)"
+},
+"MC1603745|general availability worldwide gcc gcc high dod we will begi#1":{
+"date":"2027-03-15",
+"label":"mid Mar 2027",
+"text":"We will begin rolling out on late January 2027 and expect to complete by mid-March 2027."
+},
+"MC1603745|for those needing more time who have not contacted support t#0":{
+"date":"2027-03-31",
+"label":"31 Mar 2027",
+"text":"For those needing more time who have not contacted support to request an exemption yet, you can use the new self-service diagnostic to exempt up to 50 mailboxes"
+}
+},
+"moves":[],
+"materials":{
+"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1603745":{
+"title":"SMTP AUTH Basic authentication will be disabled by default starting late January 2027",
+"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1603745",
+"source":"Message Center",
+"id":"MC1603745",
+"date":"2026-12-23",
+"updated":"2026-12-23",
+"group":"microsoft",
+"found":"2026-12-23"
+},
+"https://techcommunity.microsoft.com/t5/exchange-team-blog/reminder-smtp-auth-basic-authentication-will-be-disabled-by/ba-p/4583078":{
+"title":"Reminder: SMTP AUTH Basic Authentication Will Be Disabled by Default Soon",
+"link":"https://techcommunity.microsoft.com/t5/exchange-team-blog/reminder-smtp-auth-basic-authentication-will-be-disabled-by/ba-p/4583078",
+"source":"Exchange Team Blog",
+"date":"2026-12-16",
+"group":"microsoft",
+"found":"2026-12-23"
+},
+"https://petri.com/exchange-online-smtp-auth-basic-auth-exemptions/":{
+"title":"Exchange Online Adds Temporary Exemptions Ahead of SMTP AUTH Basic Auth Retirement",
+"link":"https://petri.com/exchange-online-smtp-auth-basic-auth-exemptions/",
+"source":"Petri IT Knowledgebase",
+"date":"2026-12-18",
+"group":"community",
+"found":"2026-12-23"
+},
+"https://office365itpros.com/2026/12/09/smtp-auth-oauth2/?utm_source=rss&utm_medium=rss&utm_campaign=smtp-auth-oauth2":{
+"title":"Use SMTP AUTH and OAuth 2.0 to Send Email Via Exchange Online",
+"link":"https://office365itpros.com/2026/12/09/smtp-auth-oauth2/?utm_source=rss&utm_medium=rss&utm_campaign=smtp-auth-oauth2",
+"source":"Office 365 IT Pros",
+"date":"2026-12-09",
+"group":"community",
+"found":"2026-12-23"
+}
+},
+"final":"2027-03-31",
+"type":"Rollout",
+"tech":"Exchange",
+"posts":[
+"MC1603745"
 ]
 },
 "c-item-mc1596381":{
@@ -11245,22 +11325,6 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-21",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#1",
-"was":"late Jun 2026",
-"now":"late Mar 2026",
-"seen":"2026-12-21",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#0",
-"was":"early May 2026",
-"now":"early Mar 2026",
 "seen":"2026-12-22",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
@@ -11382,6 +11446,22 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "seen":"2026-12-22",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#0",
+"was":"early May 2026",
+"now":"early Mar 2026",
+"seen":"2026-12-23",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#1",
+"was":"late Jun 2026",
+"now":"late Mar 2026",
+"seen":"2026-12-23",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -24589,6 +24669,16 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"day":"2026-12-23",
+"cid":"c-mc1603745",
+"type":"new",
+"name":"SMTP AUTH Basic authentication will be disabled by default starting late January 2027",
+"ctype":"Rollout",
+"tech":"Exchange",
+"next":"late Jan 2027",
+"text":"As announced earlier this year, Exchange Online will soon disable Basic authentication for SMTP AUTH client submission by default."
 }
 ],
 "archive":{
