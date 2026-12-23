@@ -26699,6 +26699,10 @@ ograniczonymi szczegolami (Learn concept-workload-identity-risk) - wczesniej str
 (5ip-d, 23 XII, test za zgoda Piotra) W dzierzawie testowej bez Workload ID Premium Graph v1.0 POZWOLIL utworzyc (POST) i zmienic
 (PATCH nazwy) polityke Report-only dla jednego single-tenant SP; polityka usunieta zaraz po tescie. Zapis NIE dowodzi licencji;
 egzekwowania i portalu nie testowano. Ramka Licence poprawiona.
+(5ip-e, 23 XII, test za zgoda Piotra) Polityka Report-only (All resources, Any location, Block) dla jednego single-tenant SP z logowaniem
+federacyjnym: 3 z 3 logowan maja w signIns `appliedConditionalAccessPolicies.result = reportOnlyFailure`, czyli Entra OCENIA polityke
+bez Workload ID Premium. `conditionalAccessStatus` pokazuje przy tym `notApplied` - wynik Report-only czytac z listy polityk, nie z
+tego pola. Polityka usunieta. Wlaczonej polityki (realne blokowanie) nie testowano - skrypt Piotra poza repo.
 
 **§5io (22 XII 2026)** — ARTYKUL POMINIETY PRZEZ FILTR + IOC W KQL. Piotr podeslal THN "Ivanti Takes Cloud ITSM Offline
 After Attackers Use Stolen Credentials to Access Microsoft 365" (21 XII 18:53 UTC): portal mial historie Storm-3429 (z

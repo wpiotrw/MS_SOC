@@ -2,6 +2,14 @@
  "about": "What changed in the Guardzilla portal itself - written for its readers, newest first. CLAUDE.md 5hz: every change of the portal that a reader can see adds one entry here (id = the section, date = the day it went live).",
  "updates": [
   {
+   "id": "5ip-e",
+   "date": "2026-12-23",
+   "type": "updated",
+   "title": "Workload identities: Entra evaluates the policy without the licence",
+   "text": "A second test in a tenant without Workload ID Premium: a report-only Conditional Access policy for one service principal was evaluated at three real sign-ins, and each log entry shows Report-only: Failure, meaning the policy would have blocked the sign-in. An enabled policy was not tested, and Microsoft still requires the licence.",
+   "open": "hunting"
+  },
+  {
    "id": "5ip-d",
    "date": "2026-12-23",
    "type": "fixed",
