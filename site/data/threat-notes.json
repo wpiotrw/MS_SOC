@@ -2,6 +2,211 @@
  "about": "Threat Research notes written by the morning routine (CLAUDE.md 5el-b). Same shape as threat_notes.json in the repository root, which a person writes; on a repeated id the person's note wins. tools/threat_todo.py todo lists the stories to analyse, tools/threat_todo.py check validates this file before commit. Every note carries `by` and `updated`; every remediation step says `from: source` (with `src`) or `from: ours` (inferred, labelled on the page).",
  "stories": [
   {
+   "id": "auto-defending-against-a-critical-json-parse-2026-12-23",
+   "title": "CVE-2026-143945: use-after-free in JSON.parse() of Node.js 26 (V8 14.6) - one malformed JSON request crashes the app, RCE under narrow conditions",
+   "match": [
+    "CVE-2026-143945",
+    "JSON.parse"
+   ],
+   "areas": [
+    "Vulnerabilities"
+   ],
+   "status": "active",
+   "updated": "2026-12-23",
+   "by": "morning routine",
+   "summary": "On 17 December 2026 the Node.js project disclosed CVE-2026-143945, a critical (CVSS 3.0 9.8) use-after-free in the JSON parser of V8 14.6 that ships with Node.js 26: when JSON.parse() rejects certain deeply nested malformed documents it throws the expected SyntaxError but the process keeps running with corrupted memory, and catching the error or using a framework body parser does not help. Any unauthenticated client that can send JSON can crash the process, even behind nginx; a privately reported exploit reached code execution on an official 26.15.0 build, but only when the app echoes the parsed JSON, runs that exact build and is reached without a reverse proxy. Public proof-of-concept code crashes an app with one request; as of 22 December Microsoft and the Node.js project have seen no exploitation. Node.js 26 through 26.15.0 and 27 alpha through 27.0.0-alpha.0.3.0 are affected (22 and 24 are not); the fix is 26.15.1 or 27.0.0-alpha.0.4.0, followed by restarting every Node.js process and rebuilding containers.",
+   "timeline": [
+    {
+     "date": "2026-12-09",
+     "text": "Node.js 26.15.0 security release - it does NOT fix this flaw.",
+     "src": "Microsoft Security Blog (22 Dec 2026)"
+    },
+    {
+     "date": "2026-12-17",
+     "text": "The Node.js project discloses CVE-2026-143945 and releases 26.15.1 as a routine update, then urges users to apply it as a security update.",
+     "src": "Microsoft Security Blog (22 Dec 2026)"
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Microsoft publishes guidance: no exploitation observed, Defender Antivirus detections Trojan:JS/CVE-2026-143945.DA!MTB and .DD!MTB, hunting queries.",
+     "src": "Microsoft Security Blog (22 Dec 2026)"
+    }
+   ],
+   "rootCause": "Use-after-free (CWE-416) in the V8 14.6 JSON parser: rejecting certain deeply nested malformed JSON leaves memory corrupted while the application continues; application error handling cannot prevent it.",
+   "attacker": [
+    "No exploitation observed (22 Dec 2026). Expected path per Microsoft: send deeply nested malformed JSON to an internet-facing endpoint, crash the process or, with a build-specific exploit, run code as the Node.js process.",
+    "Possible post-exploitation from the Node.js process: whoami, id, pwd, uname, then curl or wget piped to sh or bash, for example a reverse shell."
+   ],
+   "iocs": [],
+   "remediation": [
+    {
+     "text": "Upgrade Node.js 26 to 26.15.1 or later and 27 alpha to 27.0.0-alpha.0.4.0 or later; 26.15.0 from the 9 December release is still vulnerable.",
+     "from": "source",
+     "src": "Microsoft Security Blog (22 Dec 2026)",
+     "phase": "eradicate"
+    },
+    {
+     "text": "Restart every Node.js process and rebuild and redeploy containers built on a vulnerable base image; verify the runtime each running application actually uses.",
+     "from": "source",
+     "src": "Microsoft Security Blog (22 Dec 2026)",
+     "phase": "eradicate"
+    },
+    {
+     "text": "Find vulnerable runtimes on servers, VMs, container images, developer workstations, CI/CD and products that bundle Node.js; start with internet-facing apps that accept untrusted JSON, are reachable without a reverse proxy, or return parsed JSON.",
+     "from": "source",
+     "src": "Microsoft Security Blog (22 Dec 2026)",
+     "phase": "investigate"
+    },
+    {
+     "text": "Until upgraded, restrict inbound access to the application and turn off non-essential endpoints that accept untrusted JSON; a reverse proxy or WAF is an extra layer, not a fix.",
+     "from": "source",
+     "src": "Microsoft Security Blog (22 Dec 2026)",
+     "phase": "contain"
+    },
+    {
+     "text": "Keep Defender Antivirus real-time and cloud-delivered protection on and onboard Node.js servers to Defender for Endpoint; watch for unexpected Node.js crashes, repeated malformed JSON, unusual child processes and outbound connections.",
+     "from": "source",
+     "src": "Microsoft Security Blog (22 Dec 2026)",
+     "phase": "detect"
+    },
+    {
+     "text": "Pin the fixed version in Dockerfiles, Kubernetes manifests, .nvmrc / .node-version, package.json engines and CI/CD so a vulnerable runtime is not deployed again.",
+     "from": "source",
+     "src": "Microsoft Security Blog (22 Dec 2026)",
+     "phase": "harden"
+    },
+    {
+     "text": "Run the inventory query below weekly until it returns nothing, and alert on shells or download tools started by node processes on servers.",
+     "from": "ours",
+     "phase": "detect"
+    }
+   ],
+   "microsoft": [
+    {
+     "what": "Microsoft Security guidance: how the exploit works, what Microsoft sees, potential attack path, find / shield / detect / patch, Defender detections and hunting queries",
+     "title": "Defending against a critical JSON.parse vulnerability in Node.js",
+     "link": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-nodejs/",
+     "date": "2026-12-22"
+    }
+   ],
+   "links": [
+    {
+     "text": "Microsoft Security Blog: Defending against a critical JSON.parse vulnerability in Node.js",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-nodejs/",
+     "date": "2026-12-22"
+    }
+   ],
+   "kqlSearched": "2026-12-23",
+   "kql": [
+    {
+     "title": "Devices with Node.js 26 below 26.15.1 or 27 alpha below 27.0.0-alpha.0.4.0 (Defender XDR)",
+     "query": "// CVE-2026-143945 - Node.js 26 JSON.parse use-after-free (Microsoft Security Blog, 22 Dec 2026)\n// Microsoft Defender XDR advanced hunting - Defender Vulnerability Management (DeviceTvmSoftwareInventory, DeviceTvmSoftwareVulnerabilities)\nlet byCve = DeviceTvmSoftwareVulnerabilities\n  | where CveId == \"CVE-2026-143945\"\n  | project DeviceId, DeviceName, SoftwareName, SoftwareVersion, Source = \"TVM CVE\";\nlet byVersion = DeviceTvmSoftwareInventory\n  | where SoftwareName has \"node\"\n  | where SoftwareVersion startswith \"26.\" or SoftwareVersion startswith \"27.0.0-alpha\"\n  | extend v = parse_version(extract(@\"^(\\d+\\.\\d+\\.\\d+)\", 1, SoftwareVersion))\n  | where (SoftwareVersion startswith \"26.\" and v < parse_version(\"26.15.1\")) or SoftwareVersion startswith \"27.0.0-alpha\"\n  | project DeviceId, DeviceName, SoftwareName, SoftwareVersion, Source = \"inventory (check 27 alpha builds by hand)\";\nunion byCve, byVersion\n| summarize Sources = make_set(Source), Versions = make_set(SoftwareVersion) by DeviceId, DeviceName\n| order by DeviceName asc"
+    },
+    {
+     "title": "Node.js processes that start shells, discovery or download tools (Defender XDR)",
+     "query": "// CVE-2026-143945 - possible post-exploitation from a Node.js process (Microsoft Security Blog, 22 Dec 2026)\n// Microsoft Defender XDR advanced hunting - Defender for Endpoint P2 (DeviceProcessEvents), Windows and Linux\nDeviceProcessEvents\n| where Timestamp > ago(14d)\n| where InitiatingProcessFileName in~ (\"node\", \"node.exe\")\n| where FileName in~ (\"sh\", \"bash\", \"dash\", \"cmd.exe\", \"powershell.exe\", \"pwsh\", \"pwsh.exe\", \"whoami\", \"whoami.exe\",\n                      \"id\", \"uname\", \"pwd\", \"curl\", \"curl.exe\", \"wget\", \"nc\", \"ncat\")\n| summarize Count = count(), Commands = make_set(ProcessCommandLine, 20), FirstSeen = min(Timestamp), LastSeen = max(Timestamp)\n          by DeviceName, InitiatingProcessCommandLine, AccountName\n| order by FirstSeen desc"
+    }
+   ]
+  },
+  {
+   "id": "auto-new-demon-cookies-phishing-kit-enables-m-2026-12-22",
+   "title": "Demon Cookies: AitM phishing kit with an Adobe Sign lure and a fake local verification code takes over Microsoft 365 accounts despite MFA",
+   "match": [
+    "Demon Cookies",
+    "f1maimigp"
+   ],
+   "areas": [
+    "Identity attacks",
+    "M365 workloads"
+   ],
+   "status": "active",
+   "updated": "2026-12-23",
+   "by": "morning routine",
+   "summary": "ZeroBEC disclosed a previously unreported adversary-in-the-middle (AitM) phishing kit, Demon Cookies, after a campaign it found on 11 December 2026. The lure is an Adobe Sign request with a funding agreement PDF and a calendar invitation for a payment reminder; both links lead to noacss[.]pk. A fake Adobe page asks for the e-mail address, shows a nine-digit verification code generated and checked locally in the browser (not by Microsoft, and not device code phishing), and then sends the victim to a Microsoft 365 lookalike sign-in page that relays the credentials and MFA to take over the account. ZeroBEC saw two Microsoft 365 sign-ins for the same compromised account almost back to back, the second from 94[.]154[.]32[.]198 in France, which also hosts a Demon Cookies v3.5.9 admin panel; six more panels sit in Turkey, Germany, the Netherlands, Romania, Spain and Singapore.",
+   "timeline": [
+    {
+     "date": "2026-12-11",
+     "text": "ZeroBEC identifies the phishing campaign with the Adobe Sign lure, PDF and calendar invitation.",
+     "src": "The Hacker News (22 Dec 2026, citing ZeroBEC)"
+    },
+    {
+     "date": "2026-12-22",
+     "text": "ZeroBEC's findings on Demon Cookies are published (The Hacker News).",
+     "src": "The Hacker News (22 Dec 2026, citing ZeroBEC)"
+    }
+   ],
+   "rootCause": "Credential and session relay through an AitM sign-in page: MFA that can be relayed (push, SMS, OTP) does not stop it; the local nine-digit code only adds legitimacy to the lure. Phishing-resistant authentication (passkeys, Windows Hello for Business, certificate-based) is what an AitM proxy cannot replay.",
+   "attacker": [
+    "Sent Adobe Sign themed mail with a funding agreement PDF and a calendar invitation, both linking to noacss[.]pk.",
+    "Showed a fake Adobe sign-in and a nine-digit verification code generated in the browser (stored in localStorage and sessionStorage) after a POST to office_poll.php failed.",
+    "Redirected to a Microsoft 365 lookalike sign-in on 98oiukjq.f1maimigp[.]com (fallback av.f1maimigp[.]com) to relay credentials and MFA.",
+    "Signed in to the compromised Microsoft 365 account right after the victim, from 94[.]154[.]32[.]198.",
+    "Runs Flask/Werkzeug admin panels with their own six-digit operator authenticator; the code overlaps with DEBULL JavaScript and a design brief suggests AI-assisted development."
+   ],
+   "iocs": [
+    "noacss[.]pk",
+    "98oiukjq.f1maimigp[.]com",
+    "av.f1maimigp[.]com",
+    "94[.]154[.]32[.]198 (attacker sign-in and Demon Cookies v3.5.9 panel on port 8443)",
+    "hxxps://noacss[.]pk/office_poll.php (backend endpoint the fake Adobe page calls)"
+   ],
+   "remediation": [
+    {
+     "text": "Search sign-in logs for 94[.]154[.]32[.]198 and for a second successful sign-in to the same account within minutes from a different country or ASN after a click on noacss[.]pk or f1maimigp[.]com.",
+     "from": "ours",
+     "phase": "investigate"
+    },
+    {
+     "text": "For an account that signed in from the attacker address: revoke sessions (Revoke-MgUserSignInSession), reset the password, remove MFA methods and devices registered since the click, and review inbox rules and OAuth consents.",
+     "from": "ours",
+     "phase": "contain"
+    },
+    {
+     "text": "Block noacss[.]pk and f1maimigp[.]com in Defender for Office 365 Tenant Allow/Block List and in web filtering.",
+     "from": "ours",
+     "phase": "contain"
+    },
+    {
+     "text": "Require phishing-resistant MFA (Conditional Access authentication strength) for users who handle contracts and payments, the target of Adobe Sign and funding agreement lures.",
+     "from": "ours",
+     "phase": "harden"
+    },
+    {
+     "text": "Enable token protection or compliant-device requirements so a relayed session cannot be used from the attacker's infrastructure.",
+     "from": "ours",
+     "phase": "harden"
+    }
+   ],
+   "microsoft": [],
+   "links": [
+    {
+     "text": "The Hacker News: New Demon Cookies phishing kit enables Microsoft 365 account takeover despite MFA",
+     "url": "https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html",
+     "date": "2026-12-22"
+    },
+    {
+     "text": "Microsoft Learn: ipv4_is_in_any_range()",
+     "url": "https://learn.microsoft.com/kusto/query/ipv4-is-in-any-range-function?view=azure-monitor",
+     "date": "2026-12-23"
+    }
+   ],
+   "kqlSearched": "2026-12-23",
+   "kql": [
+    {
+     "title": "Sign-ins from the Demon Cookies address, interactive and non-interactive (Sentinel)",
+     "query": "// Demon Cookies AitM phishing kit (ZeroBEC via The Hacker News, 22 Dec 2026)\n// Microsoft Sentinel - Entra diagnostic categories SignInLogs + NonInteractiveUserSignInLogs (Entra ID P1/P2)\nlet lookback = 30d;\nlet iocIPs = dynamic([\"94.154.32.198\"]);   // add the other panel addresses when a source prints them\nunion isfuzzy=true SigninLogs, AADNonInteractiveUserSignInLogs\n| where TimeGenerated > ago(lookback)\n| where ipv4_is_in_any_range(IPAddress, iocIPs)\n| extend Country = tostring(parse_json(LocationDetails).countryOrRegion)\n| project TimeGenerated, Type, UserPrincipalName, AppDisplayName, IPAddress, Country, ResultType, ResultDescription,\n          AuthenticationRequirement, ConditionalAccessStatus, UserAgent, CorrelationId\n| order by TimeGenerated asc"
+    },
+    {
+     "title": "Clicks and mail with the Demon Cookies domains (Defender XDR)",
+     "query": "// Demon Cookies AitM phishing kit - lure and lookalike domains (ZeroBEC via The Hacker News, 22 Dec 2026)\n// Microsoft Defender XDR advanced hunting - Defender for Office 365 P2 (EmailUrlInfo, EmailEvents, UrlClickEvents)\nlet lookback = 30d;\nlet domains = dynamic([\"noacss.pk\",\"f1maimigp.com\"]);\nlet mails = EmailUrlInfo\n  | where Timestamp > ago(lookback)\n  | where UrlDomain has_any (domains)\n  | join kind=inner (EmailEvents | where Timestamp > ago(lookback)) on NetworkMessageId\n  | project Timestamp, Kind = \"mail\", Recipient = RecipientEmailAddress, SenderFromAddress, Subject, Url, DeliveryAction;\nlet clicks = UrlClickEvents\n  | where Timestamp > ago(lookback)\n  | where Url has_any (domains)\n  | project Timestamp, Kind = \"click\", Recipient = AccountUpn, SenderFromAddress = \"\", Subject = \"\", Url, DeliveryAction = ActionType;\nunion mails, clicks\n| order by Timestamp asc"
+    },
+    {
+     "title": "Second sign-in to the same account from another country within 10 minutes (Sentinel)",
+     "query": "// Demon Cookies AitM pattern - victim sign-in followed almost at once by the attacker's (ZeroBEC: two sign-ins back to back)\n// Microsoft Sentinel - Entra diagnostic categories SignInLogs + NonInteractiveUserSignInLogs (Entra ID P1/P2)\nlet lookback = 7d;\nlet s = union isfuzzy=true SigninLogs, AADNonInteractiveUserSignInLogs\n  | where TimeGenerated > ago(lookback) and ResultType == \"0\"\n  | extend Country = tostring(parse_json(LocationDetails).countryOrRegion)\n  | project TimeGenerated, UserPrincipalName, IPAddress, Country, AppDisplayName, UserAgent;\ns\n| join kind=inner (s) on UserPrincipalName\n| where TimeGenerated1 between (TimeGenerated .. TimeGenerated + 10m)\n| where Country != Country1 and IPAddress != IPAddress1\n| project First = TimeGenerated, UserPrincipalName, FirstIP = IPAddress, FirstCountry = Country,\n          Second = TimeGenerated1, SecondIP = IPAddress1, SecondCountry = Country1, SecondApp = AppDisplayName1, SecondUA = UserAgent1\n| order by First desc"
+    }
+   ]
+  },
+  {
    "id": "eviltokens-device-code-2026-09",
    "title": "EvilTokens: a phishing-as-a-service kit that steals Microsoft 365 tokens through device code phishing",
    "match": [
@@ -4914,9 +5119,9 @@
     "Vulnerabilities"
    ],
    "status": "active",
-   "updated": "2026-12-12",
+   "updated": "2026-12-23",
    "by": "morning routine",
-   "summary": "Microsoft fixed CVE-2026-142748 (NemesIIS), a pre-authentication remote code execution in classic ASP.NET on .NET Framework under IIS, in the .NET Framework updates of 8 December 2026. One crafted HTTP request makes ASP.NET compile attacker code, which runs in the IIS worker process (w3wp.exe) with the web application's rights; SharePoint and Exchange use the same pipeline. Exploitation began on 9 December and became widespread; CISA added the CVE to its KEV catalog the same day. While investigating it Microsoft found a second exploited IIS flaw, CVE-2026-105519 (path equivalence, CVSS 8.1, needs Forms authentication with configuration-based access rules), and shipped out-of-band cumulative updates on 10 December that also carry the NemesIIS fix. Attackers ran discovery commands, escalated with GodPotato, dropped web shells and stole ASP.NET machine keys, which keep working after the patch; patching alone does not remove an intruder.",
+   "summary": "Microsoft fixed CVE-2026-142748 (NemesIIS), a pre-authentication remote code execution in classic ASP.NET on .NET Framework under IIS, in the .NET Framework updates of 8 December 2026. One crafted HTTP request makes ASP.NET compile attacker code, which runs in the IIS worker process (w3wp.exe) with the web application's rights; SharePoint and Exchange use the same pipeline. Exploitation began on 9 December and became widespread; CISA added the CVE to its KEV catalog the same day. While investigating it Microsoft found a second exploited IIS flaw, CVE-2026-105519 (path equivalence, CVSS 8.1, needs Forms authentication with configuration-based access rules), and shipped out-of-band cumulative updates on 10 December that also carry the NemesIIS fix. Attackers ran discovery commands, escalated with GodPotato, dropped web shells and stole ASP.NET machine keys, which keep working after the patch; patching alone does not remove an intruder. Follow-on intrusions include ransomware: on 10 December the IIS worker of an unpatched server compiled attacker code, started notepad.exe and through it Weaxor ransomware, which encrypted 441 files (extension .ROX) in 68 seconds; Sophos saw Weaxor on 22 servers of 21 organisations by 11 December, and VMRay found that a second copy of the ransomware reads LSASS and the SAM, so credentials used on a restored server must be treated as exposed. GreyNoise reports exploitation attempts from more than 15,360 addresses, 15 threat clusters and, since 15 December, a self-spreading worm that turns compromised servers into relays.",
    "timeline": [
     {
      "date": "2026-12-08",
@@ -4937,6 +5142,26 @@
      "date": "2026-12-11",
      "text": "Microsoft Threat Intelligence publishes exploitation, mitigation and Defender guidance for both flaws.",
      "src": "Microsoft Threat Intelligence"
+    },
+    {
+     "date": "2026-12-10",
+     "text": "08:38: a request from 103[.]96[.]1[.]40 reaches w3wp.exe on an unpatched IIS server; the worker compiles attacker code, starts notepad.exe and Weaxor ransomware, which encrypts 441 files within 68 seconds (ThreatDown).",
+     "src": "Detect FYI (22 Dec 2026, citing ThreatDown, Sophos, VMRay and GreyNoise)"
+    },
+    {
+     "date": "2026-12-11",
+     "text": "Sophos has seen Weaxor on 22 servers belonging to 21 organisations.",
+     "src": "Detect FYI (22 Dec 2026, citing ThreatDown, Sophos, VMRay and GreyNoise)"
+    },
+    {
+     "date": "2026-12-15",
+     "text": "GreyNoise: a self-spreading worm starts turning compromised IIS servers into relays that attack the next target.",
+     "src": "Detect FYI (22 Dec 2026, citing ThreatDown, Sophos, VMRay and GreyNoise)"
+    },
+    {
+     "date": "2026-12-18",
+     "text": "VMRay publishes its analysis of three Weaxor builds: the child process reads LSASS and the SAM and has its own credential upload destination.",
+     "src": "Detect FYI (22 Dec 2026, citing ThreatDown, Sophos, VMRay and GreyNoise)"
     }
    ],
    "rootCause": "A logic flaw in classic ASP.NET runtime compilation: text from the request URL path reaches the source ASP.NET compiles dynamically, so one unauthenticated request runs code in w3wp.exe (CVE-2026-142748). CVE-2026-105519 is an improper path-equivalence resolution in IIS that bypasses configuration-based access restrictions of Forms-authenticated applications.",
@@ -4945,7 +5170,9 @@
     "Confirms execution and runs discovery from w3wp.exe: whoami, hostname, ipconfig, tasklist, netstat -ano, net user, route print; output written to text files in Windows\\Temp.",
     "Fetches GodPotato with certutil (saved as C:\\Windows\\Temp\\gp.exe) to escalate from the app pool account to SYSTEM.",
     "Searches web.config files and the registry for machineKey, connection strings and cloud secrets, and steals the ASP.NET machine key - usable to forge authentication cookies and ViewState after patching.",
-    "Drops keyed web shells named _vti_<6hex>.aspx in writable subfolders (aspnet_client, system_web, Config, App_Start) and a backdoor with a scheduled task MicrosoftEdgeUpdateTask<4hex>; payloads include XMRig miners, NukeRAT and Invoke-ConPtyShell."
+    "Drops keyed web shells named _vti_<6hex>.aspx in writable subfolders (aspnet_client, system_web, Config, App_Start) and a backdoor with a scheduled task MicrosoftEdgeUpdateTask<4hex>; payloads include XMRig miners, NukeRAT and Invoke-ConPtyShell.",
+    "Planted Visual Basic code in a compiled page (App_Web_*.dll with its .compiled companion in Temporary ASP.NET Files) that runs a program delivered in an HTTP header named X-P inside w3wp.exe.",
+    "Deployed Weaxor ransomware through notepad.exe running as SYSTEM; its child process (svchost.exe --tel=2) reads LSASS and the SAM, and the parent clears event logs through Windows APIs."
    ],
    "iocs": [
     "kaquanhao.oss-cn-hongkong[.]aliyuncs[.]com",
@@ -4957,7 +5184,14 @@
     "104.243.43[.]115",
     "99d8cac47b4375cc521d625fdbb3ef80dd735fb0b698c79b5d43dac1fb974820",
     "904f2ba6d5a4d7d1987170f87d21b6d8c2cb32dc17bb2a3576e168ea2fd6dbb9",
-    "9a8e9d587b570d4074f1c8317b163aa8d0c566efd88f294d9d85bc7776352a28"
+    "9a8e9d587b570d4074f1c8317b163aa8d0c566efd88f294d9d85bc7776352a28",
+    "103[.]96[.]1[.]40 (source of the 10 Dec request that led to Weaxor, ThreatDown)",
+    "193[.]143[.]1[.]163 (Weaxor parent - HTTP reporting seen in the lab, VMRay)",
+    "91[.]215[.]85[.]158:18322 (Weaxor child - configured credential transfer destination, VMRay)",
+    "090fac412b5897f9b174da5845606b8ca2b6a8e1e062f18880644fa1fbf9d79d (Weaxor build, SHA-256)",
+    "0c1abd84493b0f6b8599c643fdfa448c3f48b50035f2df16e09f4d1f803e39b7 (Weaxor build, SHA-256)",
+    "46c447852825f49b87f2334633d5d4473248184424a1ccb85f5eee9483182689 (Weaxor build, SHA-256)",
+    "C:\\Windows\\System32\\svchost.eJqZs.exe / svchost.yPSV0.exe (Weaxor file names), ransom note RECOVERY INFORMATION.txt, encrypted files *.ROX"
    ],
    "remediation": [
     {
@@ -5005,6 +5239,23 @@
      "text": "Turn on Defender for Endpoint on every IIS server and alert on the Defender detection Exploit:Win32/IISMemLeak.BT and on w3wp.exe child shells.",
      "from": "ours",
      "phase": "detect"
+    },
+    {
+     "text": "Collect the App_Web_*.dll and its .compiled companion from Temporary ASP.NET Files before rebuilding - they hold the code that explains the request.",
+     "from": "source",
+     "src": "Detect FYI (22 Dec 2026, citing ThreatDown, Sophos, VMRay and GreyNoise)",
+     "phase": "investigate"
+    },
+    {
+     "text": "After ransomware on an IIS server, treat the application pool account and every account that signed in to the server as exposed: reset their passwords where they also work (databases, file shares), even after a full restore.",
+     "from": "source",
+     "src": "Detect FYI (22 Dec 2026, citing ThreatDown, Sophos, VMRay and GreyNoise)",
+     "phase": "eradicate"
+    },
+    {
+     "text": "Search proxy, firewall and DeviceNetworkEvents for 193[.]143[.]1[.]163 and 91[.]215[.]85[.]158 and for svchost.<5 characters>.exe processes, and isolate any server that matches before restoring it.",
+     "from": "ours",
+     "phase": "contain"
     }
    ],
    "kql": [
@@ -5019,9 +5270,13 @@
     {
      "title": "New ASPX/ASHX/ASMX files or GodPotato written by the IIS worker, and the published file hashes",
      "query": "// NemesIIS CVE-2026-142748: web shells and tools dropped on IIS servers\n// Defender XDR advanced hunting or Sentinel with the Defender XDR connector (DeviceFileEvents, Defender for Endpoint P1/P2)\nlet hashes = dynamic([\"99d8cac47b4375cc521d625fdbb3ef80dd735fb0b698c79b5d43dac1fb974820\", \"904f2ba6d5a4d7d1987170f87d21b6d8c2cb32dc17bb2a3576e168ea2fd6dbb9\", \"9a8e9d587b570d4074f1c8317b163aa8d0c566efd88f294d9d85bc7776352a28\"]);\nDeviceFileEvents\n| where Timestamp > datetime(2026-12-08)\n| where ActionType in (\"FileCreated\", \"FileRenamed\", \"FileModified\")\n| where SHA256 in (hashes)\n    or (InitiatingProcessFileName in~ (\"w3wp.exe\", \"certutil.exe\", \"cmd.exe\", \"powershell.exe\") and (FileName matches regex @\"(?i)\\.(aspx|ashx|asmx)$\" or FileName matches regex @\"(?i)^(_vti_[0-9a-f]{6}\\.aspx|gp\\.exe|godpotato.*\\.exe|m15\\.dll)$\"))\n| project Timestamp, DeviceName, FolderPath, FileName, SHA256, InitiatingProcessFileName, InitiatingProcessCommandLine\n| order by Timestamp desc"
+    },
+    {
+     "title": "Weaxor after NemesIIS: random svchost names, LSASS reads and the published C2 addresses (Defender XDR)",
+     "query": "// NemesIIS (CVE-2026-142748) follow-on: Weaxor ransomware (ThreatDown, Sophos, VMRay via Detect FYI, 22 Dec 2026)\n// Microsoft Defender XDR advanced hunting - Defender for Endpoint P2 (DeviceProcessEvents, DeviceNetworkEvents, DeviceEvents)\nlet lookback = 30d;\nlet c2 = dynamic([\"193.143.1.163\",\"91.215.85.158\",\"103.96.1.40\"]);\nlet weaxor = dynamic([\"090fac412b5897f9b174da5845606b8ca2b6a8e1e062f18880644fa1fbf9d79d\",\n  \"0c1abd84493b0f6b8599c643fdfa448c3f48b50035f2df16e09f4d1f803e39b7\",\n  \"46c447852825f49b87f2334633d5d4473248184424a1ccb85f5eee9483182689\"]);\nunion\n( DeviceProcessEvents | where Timestamp > ago(lookback)\n  | where FileName matches regex @\"(?i)^svchost\\.[a-z0-9]{5}\\.exe$\" or SHA256 in (weaxor)\n      or (InitiatingProcessFileName =~ \"notepad.exe\" and InitiatingProcessParentFileName =~ \"w3wp.exe\")\n  | extend Signal = \"Weaxor process\", Detail = ProcessCommandLine ),\n( DeviceNetworkEvents | where Timestamp > ago(lookback)\n  | where RemoteIP in (c2)\n  | extend Signal = \"Weaxor / NemesIIS address\", Detail = strcat(RemoteIP, \":\", tostring(RemotePort), \" \", InitiatingProcessFileName) ),\n( DeviceEvents | where Timestamp > ago(lookback)\n  | where ActionType == \"OpenProcessApiCall\" and FileName =~ \"lsass.exe\"\n  | where InitiatingProcessFileName matches regex @\"(?i)^svchost\\.[a-z0-9]{5}\\.exe$\"\n  | extend Signal = \"LSASS opened by renamed svchost\", Detail = InitiatingProcessCommandLine )\n| project Timestamp, DeviceName, Signal, Detail, FileName, InitiatingProcessFileName, AccountName\n| order by Timestamp asc"
     }
    ],
-   "kqlSearched": "2026-12-12",
+   "kqlSearched": "2026-12-23",
    "microsoft": [
     {
      "what": "Microsoft Threat Intelligence blog",
@@ -5068,6 +5323,11 @@
      "text": "Huntress - Exploitation of NemesIIS (CVE-2026-142748) targets IIS servers running ASP.NET",
      "url": "https://huntress.com/blog/nemesiis-exploitation-iis-aspnet",
      "date": "2026-12-10"
+    },
+    {
+     "text": "Detect FYI: ransomware after NemesIIS - Weaxor locked 441 files in 68 seconds",
+     "url": "https://detect.fyi/ransomware-after-nemesiis-weaxor-75f067cd12a1",
+     "date": "2026-12-22"
     }
    ]
   },
@@ -5937,111 +6197,199 @@
     "Identity attacks"
    ],
    "status": "active",
-   "updated": "2026-12-22",
-   "by": "owner session 22 XII (IOC addresses and sign-in origin query, CLAUDE.md 5io)",
-   "summary": "Microsoft disclosed on 21 December 2026 (in an X post reported by The Hacker News) an AI-assisted campaign it tracks as Storm-3429 that has targeted Ivanti's service principals and application integrations created in customers' Entra ID tenants since 19 December 2026. Microsoft says the activity used application credentials without authorisation to access Microsoft Graph, run reconnaissance, search mailboxes and establish persistent access. Ivanti took its cloud-hosted IT Service Management (ITSM) service offline after suspicious logins from Hong Kong, China and Singapore, says only a handful of customers may have had data affected, and says credentials harvested in the attack have been used in a limited number of customer environments. Ivanti corroborates that the attack was automated with AI-driven tooling, including ARTEX, and says there is no evidence of a zero-day vulnerability. Ivanti asks customers to rotate the secrets stored in the service, starting with e-mail and collaboration and identity and access management.",
+   "updated": "2026-12-23",
+   "by": "morning routine",
+   "summary": "Microsoft Defender Experts investigated, from 18 December 2026, a campaign it tracks as Storm-3429 against the application registrations that organisations create in their own Entra ID tenants for Ivanti IT Service Management (ITSM); Microsoft assesses the actor automated it with an agentic offensive framework (AOF). Ivanti confirmed that a database storing the credentials customers shared with Ivanti ITSM was accessed and suspended its ITSM cloud environments. With the stolen client secrets the actor signed in as the integrations (app-only, no user and no MFA prompt), mapped users, groups, directory roles, applications and, where permitted, Intune devices through Microsoft Graph, searched mailboxes for passwords and secrets and retrieved selected messages. In some tenants it added client secrets and certificates to other applications and later signed in with them, and where the applications reached Azure it retrieved storage account keys and AKS cluster admin credentials and probed Key Vault. Every application Microsoft identified is single-tenant and registered by the customer, so only the tenant owner - not Ivanti - can disable it or replace its credentials.",
    "timeline": [
     {
+     "date": "2026-12-17",
+     "text": "First activity date in Ivanti's advisory; Microsoft asks to review service principal sign-ins and audit logs from this day.",
+     "src": "Microsoft Security Blog (22 Dec 2026)"
+    },
+    {
+     "date": "2026-12-18",
+     "text": "08:13 UTC: earliest successful service principal sign-in Microsoft observed, to an application named Ivanti Entra ID Connector; from 18 to 21 December the actor adds client secrets and certificates to other applications in several tenants.",
+     "src": "Microsoft Security Blog (22 Dec 2026)"
+    },
+    {
      "date": "2026-12-19",
-     "text": "Storm-3429 activity against Ivanti service principals and application integrations in Entra ID tenants begins, per Microsoft.",
-     "src": "The Hacker News"
+     "text": "22:16 UTC: a broader sign-in wave starts from a pool of 23 Hong Kong addresses of one autonomous system and runs about seven and a half hours, with a burst between 01:35 and 01:40 on 20 December.",
+     "src": "Microsoft Security Blog (22 Dec 2026)"
     },
     {
      "date": "2026-12-21",
-     "text": "Microsoft discloses the Storm-3429 campaign in an X post; Ivanti takes its cloud-hosted ITSM service offline and stops the VPN, BIDS and Anonymous User services as a precaution.",
-     "src": "The Hacker News"
+     "text": "03:20 UTC: Ivanti publishes its security advisory and suspends all Ivanti ITSM cloud environments; Microsoft discloses the campaign in an X post.",
+     "src": "Microsoft Security Blog (22 Dec 2026)"
     },
     {
      "date": "2026-12-22",
-     "text": "The Hacker News reports Microsoft's guidance and Ivanti's list of credential types to rotate.",
-     "src": "The Hacker News"
+     "text": "Microsoft publishes its analysis with hunting queries, Defender XDR alerts and the IOC table; The Hacker News reports the guidance.",
+     "src": "Microsoft Security Blog (22 Dec 2026)"
     }
    ],
-   "rootCause": "No zero-day vulnerability, according to Ivanti. The attacker used credentials harvested from Ivanti's cloud ITSM service - application client secrets and other stored secrets - and then the trust those Ivanti application identities already had in customer tenants, without interactive user sign-ins. How the ITSM service was first accessed is not described beyond suspicious logins from Hong Kong, China and Singapore.",
+   "rootCause": "Ivanti reports that a database containing credentials customers shared with Ivanti ITSM (client IDs, tenant IDs and client secrets of the integrations, and other stored secrets) was accessed; Ivanti says there is no evidence of a zero-day. The integrations use application permissions such as Mail.ReadWrite, so whoever holds a secret can request an app-only token and reach every mailbox unless access is limited, for example with RBAC for Applications in Exchange Online. Most sign-ins succeeded at once, so the actor held valid secrets before the campaign started.",
    "attacker": [
-    "Used AI-driven tooling (an agentic offensive framework, including ARTEX per Ivanti) to automate the activity.",
-    "Used Ivanti application credentials to call Microsoft Graph, run reconnaissance and search mailboxes.",
-    "Established persistent access in affected tenants (Microsoft does not say how in the reported text).",
-    "Used credentials harvested from the ITSM service in a limited number of customer environments."
+    "Signed in to Entra ID as the organisations' Ivanti integrations with their client secrets, from rotating cloud-hosted addresses; failures were AADSTS7000215 (invalid secret) and AADSTS7000222 (expired secret).",
+    "Used scripted HTTP clients, mostly python-requests/2.31.0, also Python-urllib/3.12 and curl/7.88.1 (common in tooling, not unique to this actor).",
+    "Ran Microsoft Graph reconnaissance within minutes: tenant and domains, users, groups, directory roles, applications and service principals with credential metadata, and Intune devices and configuration where the app had Intune permissions.",
+    "Searched mailboxes through Graph with $search for password, secret, vpn, sql, connection string, api key and passwd, then retrieved selected messages by ID with the full body.",
+    "Added client secrets (expiring December 2028) and certificates (expiring January 2027) to other applications and service principals and later signed in with them (ServicePrincipalCredentialKeyId matched the new keys).",
+    "Where the apps had Azure access: listKeys on storage accounts, listClusterAdminCredential on AKS, read a Key Vault role assignment, tried SecretList, KeyList and CertificateList, and sent a virtual machine runCommand request (output not observed).",
+    "Ivanti corroborates the use of AI-driven tooling, including ARTEX."
    ],
    "iocs": [
-    "23 IP addresses Microsoft attributes to Storm-3429 (The Hacker News, 22 Dec 2026); first sign-ins came from Hong Kong, China and Singapore:",
-    "43[.]129[.]162[.]44",
+    "24 IP addresses from Microsoft's IOC table (22 Dec 2026): 23 observed by Microsoft in service principal sign-ins and Graph activity (13 of them also in Ivanti's advisory), plus 129[.]226[.]67[.]248 listed only in Ivanti's advisory. Microsoft: an IP match alone does not confirm a compromise; the actor rotates cloud addresses.",
+    "43[.]162[.]217[.]241",
+    "43[.]162[.]133[.]89",
+    "119[.]28[.]10[.]96",
+    "101[.]32[.]76[.]2",
     "43[.]132[.]115[.]221",
     "43[.]132[.]131[.]52",
-    "43[.]132[.]192[.]10",
-    "43[.]132[.]193[.]105",
-    "43[.]132[.]198[.]185",
-    "43[.]135[.]15[.]21",
-    "43[.]135[.]19[.]148",
-    "43[.]135[.]41[.]35",
-    "43[.]135[.]87[.]132",
-    "43[.]154[.]207[.]124",
-    "43[.]159[.]193[.]195",
     "43[.]162[.]132[.]81",
-    "43[.]162[.]133[.]89",
-    "43[.]162[.]217[.]241",
     "101[.]32[.]72[.]225",
-    "101[.]32[.]76[.]2",
+    "43[.]132[.]193[.]105",
+    "43[.]154[.]207[.]124",
+    "129[.]226[.]120[.]225",
+    "43[.]135[.]41[.]35",
+    "43[.]135[.]19[.]148",
+    "43[.]129[.]162[.]44",
+    "43[.]135[.]87[.]132",
+    "43[.]135[.]15[.]21",
+    "43[.]132[.]198[.]185",
+    "43[.]132[.]192[.]10",
     "101[.]32[.]202[.]214",
-    "101[.]32[.]207[.]229",
-    "119[.]28[.]10[.]96",
     "124[.]156[.]107[.]54",
-    "129[.]226[.]67[.]248",
-    "150[.]109[.]104[.]46"
+    "43[.]159[.]193[.]195",
+    "150[.]109[.]104[.]46",
+    "101[.]32[.]207[.]229",
+    "129[.]226[.]67[.]248"
    ],
    "apps": [
     {
-     "name": "Ivanti service principals and application integrations (e.g. Ivanti Neurons / Bots / Patch app registrations, Microsoft Graph and Entra ID integrations of Ivanti ITSM)",
+     "name": "Ivanti integration app registrations in your own tenant - display names seen: \"Ivanti\", \"Ivanti Service Manager (ISM)\", \"Ivanti ITSM Email\", \"Ivanti Entra ID Connector\"",
+     "kind": "App registration",
+     "did": "Their client secrets, stored in Ivanti ITSM, were used to sign in app-only, enumerate the tenant through Graph, search and read mailboxes, add credentials to other apps and, where permitted, reach Azure resources.",
+     "roles": [],
+     "permissions": [
+      "Mail.ReadWrite",
+      "Directory.Read.All",
+      "User.Read.All"
+     ],
+     "action": "Disable sign-in for the service principal - do not delete the enterprise application as a first step; then replace its credentials",
+     "src": "Microsoft Security Blog (22 Dec 2026); The Hacker News",
+     "link": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+    },
+    {
+     "name": "Any other application or service principal that received a client secret or certificate from an application since 17 December 2026",
      "kind": "Other app in the tenant",
-     "did": "Their application credentials were used without authorisation to access Microsoft Graph, run reconnaissance, search mailboxes and establish persistence.",
+     "did": "Used by the actor for persistence: new secrets and certificates were added by the compromised Ivanti apps and later used to sign in.",
      "roles": [],
      "permissions": [],
-     "action": "Review service-principal sign-ins and credential additions; rotate potentially exposed secrets",
-     "src": "The Hacker News (citing Microsoft and Ivanti)",
-     "link": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html"
+     "action": "Remove credentials you did not authorise, then review its sign-ins by ServicePrincipalCredentialKeyId",
+     "src": "Microsoft Security Blog (22 Dec 2026)",
+     "link": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
     }
    ],
-   "appsNote": "No application (client) IDs, tenant IDs or Graph permissions are printed in the source; find the Ivanti applications in your tenant by publisher and by the integrations you configured in Ivanti ITSM.",
+   "appsNote": "Each organisation registers its own copy, so every tenant has its own application ID; Microsoft prints no app IDs and says the display names are not a list of affected Ivanti products - review every application whose name or purpose relates to Ivanti and every application whose credentials you stored in Ivanti ITSM. Permissions above are Microsoft's examples: Mail.ReadWrite as an application permission, and Directory.Read.All / User.Read.All delegated on SSO registrations, which work app-only only together with an Entra role or an Exchange RBAC for Applications assignment.",
    "remediation": [
     {
-     "text": "Review service principal sign-ins for unusual activity, especially from network ranges not normally used by Ivanti applications or from the IP addresses Microsoft attributes to the activity.",
+     "text": "Disable sign-in for each affected service principal to stop new tokens; do not delete the enterprise application first - disabling keeps its configuration and evidence. App-only tokens already issued keep working for 60 to 90 minutes by default.",
      "from": "source",
-     "src": "Microsoft (via The Hacker News)",
+     "src": "Microsoft Security Blog (22 Dec 2026)",
+     "phase": "contain"
+    },
+    {
+     "text": "If the integration cannot be stopped, reduce the application's permissions to the minimum and monitor it closely until you can disable it; check Ivanti's advisory for the status of ITSM before re-enabling anything.",
+     "from": "source",
+     "src": "Microsoft Security Blog (22 Dec 2026)",
+     "phase": "contain"
+    },
+    {
+     "text": "Preserve evidence first: export Entra sign-in and audit logs (7 days with Entra ID Free, 30 with P1/P2), Purview audit records and Microsoft Graph activity logs, without delaying containment.",
+     "from": "source",
+     "src": "Microsoft Security Blog (22 Dec 2026)",
      "phase": "investigate"
     },
     {
-     "text": "Investigate unauthorized credential additions to applications.",
+     "text": "Review service principal sign-ins from 17 December 2026 onward, successful and failed separately, with source IPs and resources; repeated failed sign-ins to several apps from one IP were part of this activity.",
      "from": "source",
-     "src": "Microsoft (via The Hacker News)",
+     "src": "Microsoft Security Blog (22 Dec 2026)",
      "phase": "investigate"
     },
     {
-     "text": "Rotate potentially exposed secrets - start with e-mail and collaboration (Exchange OAuth client secrets and mailbox passwords, Microsoft Graph application client secrets, Teams bot secrets) and identity and access management (Entra ID application client secrets, AD FS / SAML certificate private keys, LDAP bind-account passwords), then the remaining categories in Ivanti's order.",
+     "text": "Use Microsoft Graph activity logs to see user enumeration, mailbox searches ($search in RequestUri) and message retrieval by the service principal; review MailItemsAccessed and check the mailboxes for new inbox rules, forwarding and delegated permissions.",
+     "from": "source",
+     "src": "Microsoft Security Blog (22 Dec 2026)",
+     "phase": "investigate"
+    },
+    {
+     "text": "Review Entra audit logs from 17 December 2026 for credentials, owners, app role assignments and consent grants added to ANY application or service principal - especially changes made by an application, and client secrets expiring in December 2028 - and remove what you did not authorise.",
+     "from": "source",
+     "src": "Microsoft Security Blog (22 Dec 2026)",
+     "phase": "eradicate"
+    },
+    {
+     "text": "Replace the credentials of the affected registrations yourself (single-tenant apps cannot be rotated by Ivanti), and confirm with the vendor that the exposure is fixed before giving it a new credential.",
+     "from": "source",
+     "src": "Microsoft Security Blog (22 Dec 2026)",
+     "phase": "eradicate"
+    },
+    {
+     "text": "Rotate passwords, keys, VPN and database credentials found in messages that were or may have been read; replacing the app credential does not protect what was already read.",
+     "from": "source",
+     "src": "Microsoft Security Blog (22 Dec 2026)",
+     "phase": "eradicate"
+    },
+    {
+     "text": "Rotate the credentials stored in Ivanti ITSM, starting with e-mail and collaboration (Exchange OAuth client secrets, Graph client secrets, Teams bot secrets) and identity and access management (Entra client secrets, AD FS / SAML certificate keys, LDAP bind passwords).",
      "from": "source",
      "src": "Ivanti (via The Hacker News)",
      "phase": "eradicate"
     },
     {
-     "text": "List every application credential added since 19 December 2026 to an Ivanti-related app registration or service principal, remove the ones nobody in IT added, and then rotate the remaining ones.",
-     "from": "ours",
-     "phase": "eradicate"
+     "text": "Limit mailbox access to specific mailboxes with RBAC for Applications in Exchange Online and remove the matching tenant-wide Entra grant (the two are additive).",
+     "from": "source",
+     "src": "Microsoft Security Blog (22 Dec 2026)",
+     "phase": "harden"
     },
     {
-     "text": "Check MicrosoftGraphActivityLogs for mailbox reads (/messages, /mailFolders) and directory enumeration by the Ivanti applications since 19 December and compare with what the integration normally does.",
+     "text": "Use Conditional Access for workload identities (Workload Identities Premium) to block sign-ins of your single-tenant apps from outside known IP ranges or on service principal risk; select the service principals directly and start in report-only.",
+     "from": "source",
+     "src": "Microsoft Security Blog (22 Dec 2026)",
+     "phase": "harden"
+    },
+    {
+     "text": "Move integrations away from stored client secrets where supported, shorten credential lifetimes and remove applications you no longer use.",
+     "from": "source",
+     "src": "Microsoft Security Blog (22 Dec 2026)",
+     "phase": "harden"
+    },
+    {
+     "text": "Watch the Defender XDR alerts 'Failed service principal sign-ins across multiple applications from a suspicious IP address' and 'Suspicious service principal sign-in from a threat-associated IP address' - their absence does not rule out the activity.",
+     "from": "source",
+     "src": "Microsoft Security Blog (22 Dec 2026)",
+     "phase": "detect"
+    },
+    {
+     "text": "For applications with Azure RBAC roles, review AzureActivity since 17 December for listKeys on storage accounts, listClusterAdminCredential on AKS and runCommand on virtual machines by the app, and rotate the storage keys and AKS credentials it could reach.",
      "from": "ours",
      "phase": "investigate"
     },
     {
-     "text": "Restrict the Ivanti applications with a Conditional Access policy for workload identities (known IP ranges) and remove Graph application permissions the integration does not need, such as broad Mail.Read.",
+     "text": "List every application credential added since 17 December 2026 to an Ivanti-related app registration or service principal, remove the ones nobody in IT added, and then rotate the remaining ones.",
      "from": "ours",
-     "phase": "harden"
+     "phase": "eradicate"
+    },
+    {
+     "text": "Add a scheduled Sentinel rule on service principal sign-ins from outside the expected ranges per AppId (the allowlist query below) so a stolen secret used from new infrastructure raises an incident.",
+     "from": "ours",
+     "phase": "detect"
     }
    ],
    "kql": [
     {
      "title": "Service principal sign-ins by origin: IOC, vendor ranges, named locations (Sentinel)",
-     "query": "// Storm-3429 / Ivanti ITSM application credential abuse (Dec 2026)\n// Microsoft Sentinel - Entra diagnostic category ServicePrincipalSignInLogs -> AADServicePrincipalSignInLogs\n// Where do service principals sign in from: the 23 IOC addresses, your vendors' ranges, your named locations.\n// ipv4_is_in_any_range() takes single addresses (= /32) and CIDR ranges in the same list.\nlet lookback = 30d;\n// 1. IOC - Storm-3429 (The Hacker News, 22 Dec 2026); add CIDR ranges here too when a source gives them\nlet iocIPs = dynamic([\"43.129.162.44\",\"43.132.115.221\",\"43.132.131.52\",\"43.132.192.10\",\"43.132.193.105\",\n  \"43.132.198.185\",\"43.135.15.21\",\"43.135.19.148\",\"43.135.41.35\",\"43.135.87.132\",\"43.154.207.124\",\n  \"43.159.193.195\",\"43.162.132.81\",\"43.162.133.89\",\"43.162.217.241\",\"101.32.72.225\",\"101.32.76.2\",\n  \"101.32.202.214\",\"101.32.207.229\",\"119.28.10.96\",\"124.156.107.54\",\"129.226.67.248\",\"150.109.104.46\"]);\n// 2. Ranges a third-party vendor publishes for its integration (CIDR) - replace the example\nlet vendorRanges = dynamic([\"198.51.100.0/24\"]);\n// 3. Your named locations with their ranges (Entra > Conditional Access > Named locations, or\n//    Get-MgIdentityConditionalAccessNamedLocation) - replace the example. Entra itself also records the matched\n//    named location in NetworkLocationDetails; this table adds your own names and covers logs without that field.\nlet namedLocations = datatable(Name:string, Trusted:bool, Ranges:dynamic) [\n  \"HQ Warsaw\", true, dynamic([\"10.10.10.0/24\", \"203.0.113.0/27\"]),\n  \"Branch VPN\", false, dynamic([\"192.0.2.0/25\"])\n];\nlet nl = toscalar(namedLocations | summarize make_list(bag_pack(\"n\", Name, \"t\", Trusted, \"r\", Ranges)));\nAADServicePrincipalSignInLogs\n| where TimeGenerated > ago(lookback)\n| extend Own = AppOwnerTenantId == AADTenantId\n| mv-apply N = todynamic(NetworkLocationDetails) on (\n    summarize EntraNamedLocation = make_set(N.networkNames), EntraNetType = make_set(tostring(N.networkType)))\n| mv-apply L = nl on (\n    where ipv4_is_in_any_range(IPAddress, L.r)\n    | summarize OurNamedLocation = make_set(tostring(L.n)), OurTrusted = max(tobool(L.t)))\n| extend Origin = case(\n    ipv4_is_in_any_range(IPAddress, iocIPs), \"1 IOC\",\n    OurTrusted == true or EntraNetType has \"trustedNamedLocation\", \"Named location - trusted\",\n    array_length(OurNamedLocation) > 0 or EntraNetType has \"namedNetwork\", \"Named location - not trusted\",\n    not(Own) and ipv4_is_in_any_range(IPAddress, vendorRanges), \"Vendor range\",\n    \"0 Unexpected\")\n| summarize SignIns = count(), First = min(TimeGenerated), Last = max(TimeGenerated),\n    IPs = make_set(IPAddress, 20), ASN = make_set(AutonomousSystemNumber, 10),\n    NamedLocations = make_set(OurNamedLocation, 10), Resources = make_set(ResourceDisplayName, 10),\n    Credential = make_set(ClientCredentialType, 5)\n    by ServicePrincipalName, AppId, Own, Origin\n| order by Origin asc, SignIns desc"
+     "query": "// Storm-3429 / Ivanti ITSM application credential abuse (Dec 2026)\n// Microsoft Sentinel - Entra diagnostic category ServicePrincipalSignInLogs -> AADServicePrincipalSignInLogs\n// Where do service principals sign in from: the 24 IOC addresses, your vendors' ranges, your named locations.\n// ipv4_is_in_any_range() takes single addresses (= /32) and CIDR ranges in the same list.\nlet lookback = 30d;\n// 1. IOC - Storm-3429 (Microsoft Security Blog IOC table, 22 Dec 2026: 23 Microsoft + 1 Ivanti-only); add CIDR ranges here too when a source gives them\nlet iocIPs = dynamic([\"43.162.217.241\",\"43.162.133.89\",\"119.28.10.96\",\"101.32.76.2\",\"43.132.115.221\",\"43.132.131.52\",\"43.162.132.81\",\"101.32.72.225\",\"43.132.193.105\",\"43.154.207.124\",\"129.226.120.225\",\"43.135.41.35\",\"43.135.19.148\",\"43.129.162.44\",\"43.135.87.132\",\"43.135.15.21\",\"43.132.198.185\",\"43.132.192.10\",\"101.32.202.214\",\"124.156.107.54\",\"43.159.193.195\",\"150.109.104.46\",\"101.32.207.229\",\"129.226.67.248\"]);\n// 2. Ranges a third-party vendor publishes for its integration (CIDR) - replace the example\nlet vendorRanges = dynamic([\"198.51.100.0/24\"]);\n// 3. Your named locations with their ranges (Entra > Conditional Access > Named locations, or\n//    Get-MgIdentityConditionalAccessNamedLocation) - replace the example. Entra itself also records the matched\n//    named location in NetworkLocationDetails; this table adds your own names and covers logs without that field.\nlet namedLocations = datatable(Name:string, Trusted:bool, Ranges:dynamic) [\n  \"HQ Warsaw\", true, dynamic([\"10.10.10.0/24\", \"203.0.113.0/27\"]),\n  \"Branch VPN\", false, dynamic([\"192.0.2.0/25\"])\n];\nlet nl = toscalar(namedLocations | summarize make_list(bag_pack(\"n\", Name, \"t\", Trusted, \"r\", Ranges)));\nAADServicePrincipalSignInLogs\n| where TimeGenerated > ago(lookback)\n| extend Own = AppOwnerTenantId == AADTenantId\n| mv-apply N = todynamic(NetworkLocationDetails) on (\n    summarize EntraNamedLocation = make_set(N.networkNames), EntraNetType = make_set(tostring(N.networkType)))\n| mv-apply L = nl on (\n    where ipv4_is_in_any_range(IPAddress, L.r)\n    | summarize OurNamedLocation = make_set(tostring(L.n)), OurTrusted = max(tobool(L.t)))\n| extend Origin = case(\n    ipv4_is_in_any_range(IPAddress, iocIPs), \"1 IOC\",\n    OurTrusted == true or EntraNetType has \"trustedNamedLocation\", \"Named location - trusted\",\n    array_length(OurNamedLocation) > 0 or EntraNetType has \"namedNetwork\", \"Named location - not trusted\",\n    not(Own) and ipv4_is_in_any_range(IPAddress, vendorRanges), \"Vendor range\",\n    \"0 Unexpected\")\n| summarize SignIns = count(), First = min(TimeGenerated), Last = max(TimeGenerated),\n    IPs = make_set(IPAddress, 20), ASN = make_set(AutonomousSystemNumber, 10),\n    NamedLocations = make_set(OurNamedLocation, 10), Resources = make_set(ResourceDisplayName, 10),\n    Credential = make_set(ClientCredentialType, 5)\n    by ServicePrincipalName, AppId, Own, Origin\n| order by Origin asc, SignIns desc"
     },
     {
      "title": "Service principal sign-ins outside the expected ranges - allowlist, no IOC needed (Sentinel)",
@@ -6058,18 +6406,33 @@
     {
      "title": "Mailbox and directory reads by Ivanti applications in Graph (Sentinel)",
      "query": "// Storm-3429 / Ivanti ITSM application credential abuse (Dec 2026)\n// Microsoft Sentinel - Entra diagnostic category MicrosoftGraphActivityLogs -> MicrosoftGraphActivityLogs\nlet ivantiApps = dynamic([\"<Ivanti app (client) ID 1>\", \"<Ivanti app (client) ID 2>\"]);\nMicrosoftGraphActivityLogs\n| where TimeGenerated >= datetime(2026-12-19)\n| where AppId in (ivantiApps)\n| extend Kind = case(RequestUri has_any (\"/messages\", \"/mailFolders\", \"/search/query\"), \"mail\", RequestUri has_any (\"/users\", \"/groups\", \"/directoryRoles\", \"/servicePrincipals\", \"/applications\"), \"directory\", \"other\")\n| summarize Calls = count(), Uris = make_set(RequestUri, 20), First = min(TimeGenerated), Last = max(TimeGenerated) by AppId, IPAddress, Kind, RequestMethod\n| order by Calls desc"
+    },
+    {
+     "title": "Azure credential access by applications: storage keys, AKS admin credentials, VM run command (Sentinel)",
+     "query": "// Storm-3429 / Ivanti ITSM application credential abuse (Dec 2026) - Azure Resource Manager actions that return credentials\n// Microsoft Sentinel - Azure Activity log (subscription diagnostic setting, category Administrative) -> AzureActivity; keep 90+ days\n// Microsoft saw listKeys on storage accounts, listClusterAdminCredential on AKS and runCommand on VMs by compromised apps.\nlet start = datetime(2026-12-17);\nlet appIds = dynamic([\"<ivanti-app-id-1>\",\"<ivanti-app-id-2>\"]);   // optional: the AppIds of your Ivanti registrations\nAzureActivity\n| where TimeGenerated >= start\n| where OperationNameValue in~ (\n    \"Microsoft.Storage/storageAccounts/listKeys/action\",\n    \"Microsoft.ContainerService/managedClusters/listClusterAdminCredential/action\",\n    \"Microsoft.Compute/virtualMachines/runCommand/action\",\n    \"Microsoft.KeyVault/vaults/read\")\n| extend Claims = parse_json(Claims)\n| extend AppId = tostring(Claims.appid), IdType = tostring(Claims.idtyp)\n| where IdType == \"app\" or Caller in (appIds) or AppId in (appIds)\n| summarize Actions = count(), Operations = make_set(OperationNameValue), Resources = make_set(_ResourceId, 20),\n            IPs = make_set(CallerIpAddress, 20), FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated)\n          by Caller, AppId, ActivityStatusValue\n| order by FirstSeen asc"
     }
    ],
-   "kqlSearched": "2026-12-22",
+   "kqlSearched": "2026-12-23",
    "microsoft": [
     {
-     "what": "Microsoft disclosed the campaign and its guidance in an X post (quoted by The Hacker News); no Microsoft blog post found yet",
+     "what": "Microsoft Threat Intelligence / Defender Experts analysis: attack chain, timeline, Graph reconnaissance categories, persistence through added credentials, Azure activity, guidance, Defender XDR alerts, six hunting queries and the IOC table",
+     "title": "Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access",
+     "link": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+     "date": "2026-12-22"
+    },
+    {
+     "what": "Microsoft disclosed the campaign and its first guidance in an X post (quoted by The Hacker News)",
      "title": "Microsoft Threat Intelligence post on Storm-3429 (via The Hacker News)",
      "link": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html",
      "date": "2026-12-21"
     }
    ],
    "links": [
+    {
+     "text": "Microsoft Security Blog: Storm-3429 uses AOFs and targets Ivanti integration credentials",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+     "date": "2026-12-22"
+    },
     {
      "text": "Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365 (The Hacker News)",
      "url": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html",
