@@ -2,6 +2,22 @@
  "about": "What changed in the Guardzilla portal itself - written for its readers, newest first. CLAUDE.md 5hz: every change of the portal that a reader can see adds one entry here (id = the section, date = the day it went live).",
  "updates": [
   {
+   "id": "5jr",
+   "date": "2026-12-24",
+   "type": "new",
+   "title": "Overview: daily sentences name Graph permissions that are coming",
+   "text": "A permission that is not grantable in our tenant yet now has its own sentence under its technology, marked “Coming”. More permission families are matched to a technology, for example CredentialProvenance and IdentityVerification to Entra ID.",
+   "open": "overview"
+  },
+  {
+   "id": "5jr-b",
+   "date": "2026-12-24",
+   "type": "fixed",
+   "title": "Graph permissions: descriptions and labels corrected",
+   "text": "Coming permissions show Microsoft's own description where one exists, and our notes are no longer quoted as Microsoft's words. “Not on Learn yet” now says exactly what is missing: the entry in Microsoft's permissions reference. The biggest new item in Overview carries its own product instead of Graph API.",
+   "open": "graph"
+  },
+  {
    "id": "5iq-d",
    "date": "2026-12-24",
    "type": "new",

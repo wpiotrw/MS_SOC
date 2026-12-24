@@ -27916,17 +27916,19 @@ AADRiskyServicePrincipals
   }
 
   /* ---------- P2: a permission family or a role names its technology ---------- */
-  var FAM = [[/^(Copilot|AiEnterpriseInteraction|AIModel)/i, "Copilot"],
-    [/^CrossTenantContentMigration|^(Sites|Files|FileStorage|SharePoint|OneDrive|Lists)/i, "SharePoint & OneDrive"],
+  /* §5jr (24 XII 2026, owner: "do the daily sentences carry it too?"): CredentialProvenance and 15 more families had no
+     technology here, so the daily sentences skipped them silently. Only families whose owner is certain are listed. */
+  var FAM = [[/^(Copilot|AiEnterpriseInteraction|AIModel|AiTeammate|WorkIQ)/i, "Copilot"],
+    [/^CrossTenantContentMigration|^File\.|^(Sites|Files|FileStorage|SharePoint|OneDrive|Lists)/i, "SharePoint & OneDrive"],
     [/^(Mail|Calendars|Contacts|Exchange|MailboxSettings|MailboxFolder|MailboxItem|EWS|SMTP|IMAP|POP|Place)/i, "Exchange & Outlook"],
     [/^(Team|Channel|Chat|OnlineMeeting|Call|VirtualEvent|TeamsApp|TeamsTab|TeamsActivity|TeamMember)/i, "Teams"],
     [/^(Security|ThreatHunting|ThreatIntelligence|ThreatAssessment|ThreatSubmission|Incident|Alert|Defender|SecurityEvents|AttackSimulation)/i, "Defender"],
-    [/^(InformationProtection|RecordsManagement|eDiscovery|SensitivityLabel|DataLossPrevention|Compliance|ProtectionScopes|ContentActivity|Purview|SubjectRightsRequest)/i, "Purview"],
+    [/^(InformationProtection|InfoProtect|RecordsManagement|eDiscovery|SensitivityLabel|DataLossPrevention|Compliance|ProtectionScopes|ContentActivity|Purview|SubjectRightsRequest)/i, "Purview"],
     [/^(DeviceManagement|DeviceLocalCredential|CloudPC)/i, "Intune"],
     [/^(WindowsUpdates|Windows)/i, "Windows"],
     [/^(PowerPlatform|Dataverse|Dynamics)/i, "Power Platform"],
-    [/^Sentinel/i, "Sentinel"],
-    [/^(NetworkAccess|GlobalSecureAccess|PrivilegedAccess|RoleManagement|RoleAssignmentSchedule|RoleEligibilitySchedule|Policy|Application|AppFederatedCredential|AgentIdentity|Agent|User|Group|Directory|IdentityRisk|IdentityProvider|IdentityUserFlow|AuditLog|AccessReview|EntitlementManagement|LifecycleWorkflows|UserAuthenticationMethod|Synchronization|OnPremDirectorySynchronization|CustomSecAttribute|Domain|Organization|ConsentRequest|DelegatedPermissionGrant|AppRoleAssignment|Tenant|CrossTenant|Device|BitlockerKey|ExternalUserProfile|PendingExternalUserProfile|MultiTenantOrganization)/i, "Entra ID"],
+    [/^(Sentinel|ContentHub)/i, "Sentinel"],
+    [/^(CredentialProvenance|IdentityVerification|IdentityDiagnostic|LifecyclePolicies|ServicePrincipal|AppRegistration|AppCertTrust|AppManagement|AdministrativeUnit|PrivilegedAssignment|PrivilegedEligibility|ManagedIdentity|EntraBackup|CustomAuthenticationExtension|TokenRevocations|ResourcePolicy|DynamicPermission|NetworkAccess|GlobalSecureAccess|PrivilegedAccess|RoleManagement|RoleAssignmentSchedule|RoleEligibilitySchedule|Policy|Application|AppFederatedCredential|AgentIdentity|Agent|User|Group|Directory|IdentityRisk|IdentityProvider|IdentityUserFlow|AuditLog|AccessReview|EntitlementManagement|LifecycleWorkflows|UserAuthenticationMethod|Synchronization|OnPremDirectorySynchronization|CustomSecAttribute|Domain|Organization|ConsentRequest|DelegatedPermissionGrant|AppRoleAssignment|Tenant|CrossTenant|Device|BitlockerKey|ExternalUserProfile|PendingExternalUserProfile|MultiTenantOrganization)/i, "Entra ID"],
     [/^(Reports|ServiceHealth|ServiceMessage|Tasks|Notes|Bookings|Presence|People|Viva|Learning|Engagement|Forms|Planner|Printer|Print|ReportSettings)/i, "Microsoft 365"]];
   function techOfPerm(n) { for (var i = 0; i < FAM.length; i++) if (FAM[i][0].test(n)) return FAM[i][1]; return ""; }
   function techOfRole(n) {
@@ -28011,7 +28013,9 @@ AADRiskyServicePrincipals
   function enrich(d, e) {
     if (e.surface === "permission") {
       var g = d.G[e.name] || {}, types = g.permTypes || [], desc = "";
-      var db = g.descriptionByType || {}; desc = db.Application || db.Delegated || g.description || e.text || "";
+      /* §5jr: the catalog's own notes ("Deployed somewhere in Microsoft's service...") were quoted as Microsoft's words */
+      var db = g.descriptionByType || {}, own = function (t) { return t && !/^(Deployed somewhere|Microsoft publishes no description|Listed by )/i.test(t) ? t : ""; };
+      desc = own(db.Application) || own(db.Delegated) || own(g.description) || own(e.text) || "";
       e.types = types; e.desc = desc; e.undoc = g.docStatus === "undocumented" || /not yet documented/i.test(g.kind || "");
       /* the name decides when it says Read or ReadWrite; Microsoft's text only when the name says neither */
       var verb = String(e.name).split(".").slice(1).join(".");   /* "Read.All" of CopilotCostManagement-Assignment.Read.All */
@@ -28056,8 +28060,8 @@ AADRiskyServicePrincipals
       var day = g.all.reduce(function (a, b) { return b.day < a ? b.day : a; }, e.day);
       /* §5dn: "X and 11 more permissions ARE now documented" - the verb agrees with the group, not the head */
       x.text = (n > 1 ? "and " + (n - 1) + " more " + family(e.name) + " permission" + (n === 2 ? "" : "s") + " " : "") + ((n > 1 ? VERBS[e.change] : VERB[e.change]) || VERB[e.change] || e.change) +
-        (e.detail ? " (" + e.detail + ")" : "") + (e.undoc ? ", not yet documented" : "") +
-        (e.change === "elsewhere" ? " · " + (e.where || "another tenant") + ", noticed " + dm(e.noticed || day) :
+        (e.detail ? " (" + e.detail + ")" : "") + (e.undoc ? ", not in Microsoft\u2019s permissions reference yet" : "") +
+        (e.change === "elsewhere" ? " · noticed " + dm(day) :
          e.tenant ? " · seen in our tenant " + dm(e.tenant) : " · first seen in the " + dm(day) + " brief") +
         (e.desc ? " — Microsoft: “" + firstSentence(e.desc, 150) + "”" : "");
       x.tag = (e.lv ? "L" + e.lv : "no level") + " · " + (e.write ? "read-write" : "read") + (e.types.length ? " · " + typesShort(e.types) : "") + " · " + dm(day);
@@ -28098,7 +28102,7 @@ AADRiskyServicePrincipals
       if (e.lv) P.badges.push(["Level " + e.lv, e.lv >= 4 ? "bad" : e.lv >= 3 ? "warn" : ""]);
       P.badges.push([e.write ? "Read-write" : "Read", e.write ? "warn" : ""]);
       if (e.types && e.types.length) P.badges.push([cap(typesShort(e.types)), ""]);
-      P.what = cap((n > 1 ? VERBS[e.change] : VERB[e.change]) || e.change) + (e.detail ? " (" + e.detail + ")" : "") + (e.undoc ? ", not yet documented" : "");
+      P.what = cap((n > 1 ? VERBS[e.change] : VERB[e.change]) || e.change) + (e.detail ? " (" + e.detail + ")" : "") + (e.undoc ? ", not in Microsoft\u2019s permissions reference yet" : "");
       if (n > 1) P.more = "and " + (n - 1) + " more " + family(e.name) + " permission" + (n === 2 ? "" : "s");
       P.facts.push(["Date", dm(day)]);
       if (e.change === "elsewhere") P.facts.push(["Where", (e.where || "another tenant") + ", noticed " + dm(e.noticed || day)]);
@@ -28242,17 +28246,18 @@ AADRiskyServicePrincipals
   function pool(days, shown) {
     var by = {}, skip = {}; (shown || []).forEach(function (g) { if (g && g.name) skip[g.name] = 1; });
     groups(days || 7).forEach(function (g) {
-      var x = describe(g); if (!x.tech || x.surface === "app" || skip[x.name]) return;
+      var x = describe(g); if (!x.tech || x.surface === "app" || (skip[x.name] && !(x.surface === "permission" && x.change === "elsewhere"))) return;   /* §5jr: a coming permission keeps its own sentence */
       if (x.surface === "permission" && !/grantable|removed|new|consent|elsewhere/.test(x.change)) return;
-      if (!by[x.tech] || x.score > by[x.tech].score) by[x.tech] = x;
+      var bk = x.tech + (x.change === "elsewhere" ? "|coming" : "");   /* §5jr: a coming permission is its own candidate; a change new since the previous brief still goes first, two sentences per technology stay the limit */
+      if (!by[bk] || x.score > by[bk].score) by[bk] = x;
     });
     return Object.keys(by).map(function (t) {
-      var x = by[t], e = x.surface === "permission" ? "Graph permission" : "Entra role";
+      var x = by[t], e = (x.change === "elsewhere" && x.surface === "permission" ? "Coming: " : "") + (x.surface === "permission" ? "Graph permission" : "Entra role");
       /* fresh = since the previous brief (or read in our tenant in the last day): it then leads its technology;
          an older change only fills a technology that has nothing else */
       var prevB = String(((data().ST.comparedWith || {}).date) || "") || plus(data().day, -1);
       var fresh = (x.day && x.day > prevB) || (x.tenant && x.tenant.slice(0, 10) >= plus(data().day, -1)) || (x.noticed && x.noticed > prevB);   /* §5ed */
-      return { id: "ident:" + x.name + ":" + x.change, tech: t, score: x.score, go: x.go, fresh: !!fresh,
+      return { id: "ident:" + x.name + ":" + x.change, tech: x.tech, score: x.score, go: x.go, fresh: !!fresh,
         text: e + " " + x.name + " " + x.text.split(" — ")[0],
         sub: (x.text.split(" — ")[1] || "").replace(/^Microsoft: /, ""), meta: x.tag };
     }).sort(function (a, b) { return b.score - a.score; });
@@ -28313,7 +28318,7 @@ AADRiskyServicePrincipals
   function dmy7(d) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ""); return m ? (+m[3]) + " " + MONS[+m[2] - 1] + " " + m[1] : (d || ""); }
   function hm7(iso) { var m = /T(\d{2}:\d{2})/.exec(iso || ""); return m ? m[1] + " UTC" : ""; }
   function p7what(cat, e, n) {
-    if (cat === "add") return "Added \u2014 " + (e.change === "new" ? (n > 1 ? "new permissions" : "a new permission") : "became grantable") + (e.undoc ? ", not yet documented" : "");
+    if (cat === "add") return "Added \u2014 " + (e.change === "new" ? (n > 1 ? "new permissions" : "a new permission") : "became grantable") + (e.undoc ? ", not in Microsoft\u2019s permissions reference yet" : "");
     if (cat === "rem") return "Removed \u2014 no longer in the service";
     if (cat === "ahead") return "Coming \u2014 grantable in our developer tenant, not yet in ours";
     if (e.change === "text") return "Changed \u2014 Microsoft rewrote the consent text";
@@ -28409,7 +28414,7 @@ AADRiskyServicePrincipals
         if (e.tenant) meta.push("seen in our tenant " + dmy7(e.tenant).replace(/ \d{4}$/, "") + " " + hm7(e.tenant));
         else if (cat === "ahead") meta.push("in " + (e.where || "our developer tenant") + " since " + dmy7(e.noticed || e.day).replace(/ \d{4}$/, ""));
         else meta.push("from the " + dmy7(e.day).replace(/ \d{4}$/, "") + " brief");
-        if (cat !== "rem" && g.docStatus) meta.push(g.docStatus === "documented" ? "documented on Learn" : "not on Learn yet");
+        if (cat !== "rem" && g.docStatus) meta.push(g.docStatus === "documented" ? "in Microsoft\u2019s permissions reference" : "not in Microsoft\u2019s permissions reference yet");
         row.appendChild(el("p", "s5ij-meta", meta.join(" \u00b7 ")));
         sec.appendChild(row);
       });
@@ -36512,6 +36517,8 @@ AADRiskyServicePrincipals
     return best || (urgent ? today() : null);
   }
   function fmt(d) { return ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2) + "/" + d.getFullYear(); }
+  /* §5jr: the biggest new item always said "Graph API" - a Windows SMB flaw carried that badge; now its own product */
+  function techName(p) { return { "entra": "Entra ID", "graph": "Graph API", "exchange": "Exchange & Outlook" }[String(p).toLowerCase()] || p; }
   function read(ol) {
     var E = [], R = [];
     [].forEach.call(ol.children, function (li) {
@@ -36522,7 +36529,7 @@ AADRiskyServicePrincipals
       var urgent = /most urgent/i.test(key), big = /biggest new/i.test(key);
       [].forEach.call(its, function (it, i) {
         var pills = [].map.call(it.querySelectorAll(".s5bk-pill"), tx);
-        var tech = li.getAttribute("data-tech") || (big ? "Graph API" : (pills.filter(function (p) { return !/^(due|new|one of)/i.test(p); })[0] || "Microsoft"));
+        var tech = li.getAttribute("data-tech") || techName(pills.filter(function (p) { return !/^(due|new|one of|mc\d|no date|major)/i.test(p); })[0] || "Microsoft");
         E.push({ it: it, li: li, tech: tech, urgent: urgent, big: big, due: due(it, urgent), pills: pills,
           title: tx(it.querySelector(".s5bk-itt")) || tx(it), why: tx(it.querySelector(".s5bk-its")),
           mcs: [].slice.call(it.querySelectorAll(".mcchip")), dc: i === its.length - 1 ? [].slice.call(li.querySelectorAll(":scope > .s5gf-dc")) : [] });
