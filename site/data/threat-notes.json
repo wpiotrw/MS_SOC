@@ -2,6 +2,181 @@
  "about": "Threat Research notes written by the morning routine (CLAUDE.md 5el-b). Same shape as threat_notes.json in the repository root, which a person writes; on a repeated id the person's note wins. tools/threat_todo.py todo lists the stories to analyse, tools/threat_todo.py check validates this file before commit. Every note carries `by` and `updated`; every remediation step says `from: source` (with `src`) or `from: ours` (inferred, labelled on the page).",
  "stories": [
   {
+   "id": "auto-when-ai-joins-the-intrusion-chain-from-r-2026-12-22",
+   "title": "AI-enabled intrusions turned into hunts: Cairn agents, an AI-assisted IIS toolkit, PHP2Shell and a PyPI startup-hook stealer mapped to ATT&CK and ATLAS (Detect FYI)",
+   "match": [
+    "When AI Joins the Intrusion Chain",
+    "Cairn"
+   ],
+   "areas": [
+    "Vulnerabilities"
+   ],
+   "status": "active",
+   "updated": "2026-12-24",
+   "by": "morning routine",
+   "summary": "A Detect FYI detection-engineering post (22 Dec 2026) takes recent AI-enabled intrusions and turns them into hunting hypotheses mapped to MITRE ATT&CK v20.1, MITRE ATLAS, OWASP and the CIS Community Defense Model v3.0. Its cases: Amazon Threat Intelligence (20 Nov 2026) on a Chinese-nexus operator whose Cairn autonomous agents found a path traversal zero-day in an open-source medical imaging AI application and used a planted sitecustomize.py for a reverse shell; Symantec (19 Nov 2026) on a 41-module PowerShell toolkit, consistent with AI-assisted code, run through a web shell on an IIS server at an African stock exchange in about three minutes; SOCRadar on the PHP2Shell flaws CVE-2026-109618 and CVE-2026-109619; and malicious PyPI releases (17 Nov 2026) that used Python startup hooks to steal credentials. The author's point: do not try to detect whether a model wrote the code - hunt the evidence its actions leave (web-spawned shells, rapid PowerShell from a web server, DNS exfiltration, credential collection), and the post publishes five hunts (H01-H05).",
+   "timeline": [
+    {
+     "date": "2026-11-17",
+     "text": "Malicious versions 1.26.1 and 1.26.2 of a PyPI package carry Python startup hooks and credential-stealing code (Elastic Security Labs, as cited).",
+     "src": "Detect FYI"
+    },
+    {
+     "date": "2026-11-19",
+     "text": "Symantec publishes the African stock exchange intrusion: a 41-module PowerShell toolkit run through an IIS web shell in about three minutes.",
+     "src": "Detect FYI"
+    },
+    {
+     "date": "2026-11-20",
+     "text": "Amazon Threat Intelligence publishes the Cairn case: autonomous agents find and exploit a path traversal zero-day and plant sitecustomize.py.",
+     "src": "Detect FYI"
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Detect FYI publishes the mapping and five hunts H01-H05.",
+     "src": "Detect FYI"
+    }
+   ],
+   "rootCause": "Internet-facing applications with exploitable flaws and servers that let a web worker process start shells give AI-driven operators a fast path; AI shortens the attack but the actions still leave process, file, DNS and network evidence.",
+   "attacker": [
+    "Let AI agents pick targets, find a vulnerability and choose the exploitation path with little human direction (Cairn, per Amazon).",
+    "Wrote a malicious sitecustomize.py so the next Python process ran a reverse shell.",
+    "Ran a large PowerShell toolkit through an IIS web shell to collect credentials, secrets and API keys (Symantec).",
+    "Abused Python .pth startup files in malicious PyPI releases to run code at interpreter start."
+   ],
+   "iocs": [],
+   "remediation": [
+    {
+     "text": "Hunt web-application exploitation followed by code execution, rapid PowerShell from a web server, DNS exfiltration with encoded subdomains, PHP2Shell web-spawned commands and credential collection with outbound transfer (hunts H01-H05).",
+     "from": "source",
+     "src": "Detect FYI",
+     "phase": "detect"
+    },
+    {
+     "text": "Map each hunt to the telemetry it needs and test that the analytic fires before relying on it.",
+     "from": "source",
+     "src": "Detect FYI",
+     "phase": "detect"
+    },
+    {
+     "text": "Block web worker processes (w3wp.exe, php-cgi, python app servers) from starting shells with Defender attack surface reduction or App Control where the application allows it, and run the two queries below weekly.",
+     "from": "ours",
+     "phase": "harden"
+    },
+    {
+     "text": "Inventory Python environments on servers and developer machines and alert on new sitecustomize.py or .pth files outside package installs.",
+     "from": "ours",
+     "phase": "investigate"
+    }
+   ],
+   "kql": [
+    {
+     "title": "Web worker process starting shells or a burst of PowerShell",
+     "query": "// When AI Joins the Intrusion Chain (Detect FYI, 22 Dec 2026) - web exploitation followed by code execution\n// Defender XDR advanced hunting - DeviceProcessEvents (Microsoft Defender for Endpoint Plan 2)\nDeviceProcessEvents\n| where Timestamp > ago(14d)\n| where InitiatingProcessFileName in~ (\"w3wp.exe\", \"php-cgi.exe\", \"php.exe\", \"httpd.exe\", \"nginx.exe\", \"tomcat9.exe\", \"java.exe\", \"python.exe\", \"node.exe\")\n| where FileName in~ (\"cmd.exe\", \"powershell.exe\", \"pwsh.exe\", \"sh\", \"bash\", \"certutil.exe\", \"curl.exe\")\n| summarize Children = count(), Commands = make_set(ProcessCommandLine, 20), First = min(Timestamp), Last = max(Timestamp)\n    by DeviceName, InitiatingProcessFileName, bin(Timestamp, 5m)\n| where Children >= 5\n| order by First desc"
+    },
+    {
+     "title": "New sitecustomize.py or .pth files written outside a package install",
+     "query": "// When AI Joins the Intrusion Chain (Detect FYI, 22 Dec 2026) - Python startup-hook persistence (Cairn, malicious PyPI releases)\n// Defender XDR advanced hunting - DeviceFileEvents (Microsoft Defender for Endpoint Plan 2)\nDeviceFileEvents\n| where Timestamp > ago(30d)\n| where ActionType in (\"FileCreated\", \"FileModified\")\n| where FileName =~ \"sitecustomize.py\" or FileName endswith \".pth\"\n| where not(InitiatingProcessCommandLine has_any (\"pip install\", \"pip3 install\", \"conda install\", \"uv pip\", \"poetry install\"))\n| project Timestamp, DeviceName, FolderPath, FileName, InitiatingProcessFileName, InitiatingProcessCommandLine, InitiatingProcessAccountName\n| order by Timestamp desc"
+    }
+   ],
+   "kqlSearched": "2026-12-24",
+   "links": [
+    {
+     "text": "Detect FYI - When AI Joins the Intrusion Chain: From Real-World Threat Intelligence to Threat-Informed Detection Engineering",
+     "url": "https://detect.fyi/when-ai-joins-the-intrusion-chain-from-real-world-threat-intelligence-to-threat-informed-eb7b6823aebf",
+     "date": "2026-12-22"
+    },
+    {
+     "text": "Symantec - AI-assisted attack on an African stock exchange (cited by the post)",
+     "url": "https://www.security.com/threat-intelligence/african-stock-exchange-ai-assisted-attack",
+     "date": "2026-11-19"
+    }
+   ]
+  },
+  {
+   "id": "auto-part-4-see-investigate-and-measure-email-2026-10-27",
+   "title": "Defender 'Detections and Insights' v4: Teams & Collaboration view, impersonation/BEC tab and 125 new or improved hunting queries for email and Teams",
+   "match": [
+    "Detections and Insights",
+    "Teams & Collaboration"
+   ],
+   "areas": [
+    "M365 workloads"
+   ],
+   "status": "active",
+   "updated": "2026-12-24",
+   "by": "morning routine",
+   "summary": "The Microsoft Defender XDR blog (27 Oct 2026) released version 4 of the Detections and Insights reports, ready-made templates that turn Defender's email and collaboration data into a Microsoft Sentinel workbook or a Power BI report. It answers the Teams 'IT support' campaign Microsoft Threat Intelligence described in September: a new Teams & Collaboration view shows threats in chats and channels, senders and callers with support-style names such as 'IT Helpdesk', new external senders, risky links and reported calls, and a new Email - Impersonation & BEC tab shows impersonation that reached inboxes. Microsoft added 71 new and improved 54 existing advanced hunting community queries, including a Microsoft Teams protection folder, and a new Attack Simulation Training Insights report for Power BI. This is guidance and tooling, not an incident.",
+   "timeline": [
+    {
+     "date": "2026-10-27",
+     "text": "Microsoft releases Detections and Insights version 4 with the Teams & Collaboration view, the Email - Impersonation & BEC tab, 125 new or improved hunting queries and the Attack Simulation Training Insights report.",
+     "src": "Microsoft Defender XDR Blog"
+    }
+   ],
+   "rootCause": "Attacks cross channels: spam email, an external Teams chat and a call from a fake help desk can belong to one attempt, so watching email alone misses the Teams part.",
+   "attacker": [
+    "Poses as IT support in an external Teams chat or call, often with a help-desk display name, and talks the user into a remote session (the September campaign the post refers to)."
+   ],
+   "iocs": [],
+   "remediation": [
+    {
+     "text": "In Microsoft Sentinel, install or update the Microsoft Defender XDR solution from Content Hub (version 3.0.18 or later) and save a new workbook from the Detections and Insights template; existing workbooks stay as they are.",
+     "from": "source",
+     "src": "Microsoft Defender XDR Blog",
+     "phase": "detect"
+    },
+    {
+     "text": "In Defender advanced hunting open Queries > Community queries > Microsoft Teams protection and run the queries for suspicious caller identities, new external senders, user-reported calls and impersonation; turn tuned queries into custom detection rules.",
+     "from": "source",
+     "src": "Microsoft Defender XDR Blog",
+     "phase": "detect"
+    },
+    {
+     "text": "Use the Attack Simulation Training Insights report to find repeat clickers and focus training on the users the reports show as most targeted.",
+     "from": "source",
+     "src": "Microsoft Defender XDR Blog",
+     "phase": "harden"
+    },
+    {
+     "text": "Run the two queries below weekly and review every external Teams sender with a help-desk style display name; limit external Teams access to the domains you work with.",
+     "from": "ours",
+     "phase": "investigate"
+    }
+   ],
+   "kql": [
+    {
+     "title": "External Teams senders with help-desk style display names",
+     "query": "// Defender Detections and Insights v4 - Teams 'IT support' impersonation (Microsoft Defender XDR Blog, 27 Oct 2026)\n// Defender XDR advanced hunting - MessageEvents (Microsoft Defender for Office 365 Plan 2 / Teams protection)\nMessageEvents\n| where Timestamp > ago(30d)\n| where IsExternalThread == true\n| where SenderDisplayName matches regex @\"(?i)(help\\s*desk|it\\s*support|service\\s*desk|tech\\s*support|it\\s*team|admin)\"\n| summarize Messages = count(), FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Threats = make_set(ThreatTypes, 5), Delivery = make_set(DeliveryAction, 5)\n    by SenderEmailAddress, SenderDisplayName, SenderType\n| order by FirstSeen desc"
+    },
+    {
+     "title": "New external Teams senders not seen in the previous 30 days",
+     "query": "// Defender Detections and Insights v4 - new external senders in Teams (Microsoft Defender XDR Blog, 27 Oct 2026)\n// Defender XDR advanced hunting - MessageEvents (Microsoft Defender for Office 365 Plan 2 / Teams protection)\nlet baseline = MessageEvents\n    | where Timestamp between (ago(37d) .. ago(7d))\n    | where IsExternalThread == true\n    | distinct SenderEmailAddress;\nMessageEvents\n| where Timestamp > ago(7d)\n| where IsExternalThread == true\n| where SenderEmailAddress !in (baseline)\n| summarize Messages = count(), FirstSeen = min(Timestamp), DisplayNames = make_set(SenderDisplayName, 5), Threats = make_set(ThreatTypes, 5)\n    by SenderEmailAddress\n| order by FirstSeen desc"
+    }
+   ],
+   "kqlSearched": "2026-12-24",
+   "microsoft": [
+    {
+     "what": "Microsoft Defender XDR Blog release post",
+     "title": "Part 4: See, investigate, and measure email and collaboration attacks with Defender reporting",
+     "link": "https://techcommunity.microsoft.com/t5/microsoft-defender-blog/part-4-see-investigate-and-measure-email-and-collaboration/ba-p/4562274",
+     "date": "2026-10-27"
+    }
+   ],
+   "links": [
+    {
+     "text": "Microsoft Defender XDR Blog - Part 4: See, investigate, and measure email and collaboration attacks with Defender reporting",
+     "url": "https://techcommunity.microsoft.com/t5/microsoft-defender-blog/part-4-see-investigate-and-measure-email-and-collaboration/ba-p/4562274",
+     "date": "2026-10-27"
+    },
+    {
+     "text": "Microsoft Learn - MessageEvents table in the advanced hunting schema",
+     "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-messageevents-table",
+     "date": "2026-12-24"
+    }
+   ]
+  },
+  {
    "id": "auto-defending-against-a-critical-json-parse-2026-12-23",
    "title": "CVE-2026-143945: use-after-free in JSON.parse() of Node.js 26 (V8 14.6) - one malformed JSON request crashes the app, RCE under narrow conditions",
    "match": [
@@ -5609,9 +5784,9 @@
     "Identity attacks"
    ],
    "status": "active",
-   "updated": "2026-12-17",
+   "updated": "2026-12-24",
    "by": "morning routine",
-   "summary": "Microsoft Threat Intelligence (14 Dec 2026) describes a software supply chain attack through SerDia, the engine-diagnostic software of DEUTZ AG. The attacker breached the hosting of the update channel (deutz-diagnose[.]de) and the official updater DeutzUpdateTool.exe installed credential-collecting scripts on more than 1,000 devices in hundreds of organisations. Microsoft links the operation to an agentic offensive framework, likely derived from ARTEX, but says this does not tie it to a specific group and AI involvement is not proven. The scripts persist in the all-users Startup folder and a Group Policy startup path, run hidden PowerShell at sign-in, and stage browser, Credential Manager, SSH, cloud, Git, vault, VPN and mail data in C:\\ProgramData\\zz9911probe before chunked uploads to the update server. Field Effect reported the same campaign first, on 4 Dec 2026.",
+   "summary": "Microsoft Threat Intelligence (14 Dec 2026) describes a software supply chain attack through SerDia, the engine-diagnostic software of DEUTZ AG. The attacker breached the hosting of the update channel (deutz-diagnose[.]de) and the official updater DeutzUpdateTool.exe installed credential-collecting scripts on more than 1,000 devices in hundreds of organisations. Microsoft links the operation to an agentic offensive framework, likely derived from ARTEX, but says this does not tie it to a specific group and AI involvement is not proven. The scripts persist in the all-users Startup folder and a Group Policy startup path, run hidden PowerShell at sign-in, and stage browser, Credential Manager, SSH, cloud, Git, vault, VPN and mail data in C:\\ProgramData\\zz9911probe before chunked uploads to the update server. Field Effect reported the same campaign first, on 4 Dec 2026. On 23 Dec 2026 Microsoft added research from exposed ARTEX and CyberStrikeAI servers showing how cheaply such frameworks run and that a compromised application keeps its identity and permissions while working for the attacker; it names no new SerDia indicators.",
    "timeline": [
     {
      "date": "2026-12-02",
@@ -5637,6 +5812,11 @@
      "date": "2026-12-15",
      "text": "BleepingComputer reports the attack; DEUTZ had not commented.",
      "src": "BleepingComputer"
+    },
+    {
+     "date": "2026-12-23",
+     "text": "Microsoft Threat Intelligence publishes what it found on hundreds of exposed attacker servers running agentic offensive frameworks (ARTEX, CyberStrikeAI, DeepSeek Harness): coordinator agents directing worker agents, about $30 of inference over five days against 25 financial targets, and stolen KYC data left on an ARTEX server. The post adds no new SerDia indicators.",
+     "src": "Microsoft Threat Intelligence"
     }
    ],
    "rootCause": "The update channel's hosting was compromised, so the vendor's own signed updater delivered attacker scripts to every installation that checked for updates; scripts staged in user-writable C:\\ProgramData and autorun locations ran at the next sign-in.",
@@ -5707,6 +5887,12 @@
      "text": "For every user who signed in on an affected device, run Revoke-MgUserSignInSession and review AADNonInteractiveUserSignInLogs for token use from new IP addresses after 2 Dec 2026.",
      "from": "ours",
      "phase": "investigate"
+    },
+    {
+     "text": "Watch applications and service accounts for behaviour outside their normal job (for example an application suddenly reading millions of records) and keep automatic attack disruption in Microsoft Defender turned on.",
+     "from": "source",
+     "src": "Microsoft Threat Intelligence",
+     "phase": "detect"
     }
    ],
    "kql": [
@@ -5729,6 +5915,12 @@
      "title": "Agentic offensive framework used in software supply chain attack affecting hundreds",
      "link": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
      "date": "2026-12-14"
+    },
+    {
+     "what": "Microsoft Threat Intelligence research on exposed agentic offensive framework servers (ARTEX, CyberStrikeAI)",
+     "title": "Behind the prompts: What agentic attackers' own conversations reveal",
+     "link": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
+     "date": "2026-12-23"
     }
    ],
    "links": [
@@ -5751,6 +5943,11 @@
      "text": "Credential-stealing VBS malware via DEUTZ (Field Effect)",
      "url": "https://fieldeffect.com/blog/credential-stealing-vbs-malware-deutz",
      "date": "2026-12-04"
+    },
+    {
+     "text": "Microsoft Threat Intelligence - Behind the prompts: What agentic attackers' own conversations reveal",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
+     "date": "2026-12-23"
     }
    ],
    "kqlSearched": "2026-12-17"
