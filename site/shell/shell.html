@@ -6754,6 +6754,34 @@ html.s5hs-lock{overflow:hidden}
 .sec-body a[href^="http"][class]:hover{text-decoration:underline}
 .mcb-view.on:hover,.s5cd-bar button[aria-selected="true"]:hover{background:var(--accent);color:var(--on-accent)}
 @media (max-width:760px){.s5ht-tabs{flex-wrap:nowrap;overflow-x:auto}.s5ht-tab{white-space:nowrap}}
+/* §5ip: Workload identities on Hunting & actions */
+.s5ip{margin:0 0 18px;border:1px solid var(--border);border-left:4px solid var(--accent,#1d4ed8);border-radius:12px;padding:12px 16px;background:var(--card,transparent)}
+.s5ip>summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.s5ip-h{font-weight:800;font-size:18px;color:var(--text)}.s5ip-sub{color:var(--muted);font-size:14px}
+.s5ip-n{font-size:12px;font-weight:700;border:1px solid var(--border);border-radius:999px;padding:1px 9px;color:var(--muted)}
+.s5ip-ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px;margin:14px 0 6px}
+.s5ip-f{border:1px solid var(--border);border-left:4px solid #1d4ed8;border-radius:0 10px 10px 0;padding:10px 14px;background:color-mix(in srgb,#1d4ed8 6%,transparent)}
+.s5ip-f h4{margin:0 0 6px;font-size:15px}.s5ip-f p{margin:0 0 7px;line-height:1.55;font-size:14px}.s5ip-f p:last-child{margin-bottom:0}
+.s5ip-f ol{margin:0;padding-left:20px;line-height:1.55;font-size:14px}.s5ip-f li{margin:2px 0}
+.s5ip-f.s5ip-warn{border-left-color:#b45309;background:color-mix(in srgb,#b45309 8%,transparent)}
+.s5ip-f.s5ip-lic{border-left-color:#7c3aed;background:color-mix(in srgb,#7c3aed 7%,transparent)}
+.s5ip-f.s5ip-steps{border-left-color:#15803d;background:color-mix(in srgb,#15803d 6%,transparent)}
+.s5ip-ph{margin:16px 0 4px;font-size:16px}.s5ip-note{margin:0 0 10px;color:var(--muted);font-size:13px;line-height:1.5}
+.s5ip-g{border:1px solid var(--border);border-radius:10px;padding:8px 12px;margin:10px 0;background:var(--surface,transparent)}
+.s5ip-g h5{margin:2px 0 6px;font-size:14px;color:var(--text)}
+.s5ip-q{border-top:1px solid var(--border);padding:6px 0}.s5ip-q:first-of-type{border-top:0}
+.s5ip-q>summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:14px}
+.s5ip-qt{font-weight:600;color:var(--text)}
+.s5ip-pill{font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 8px;border:1px solid var(--border);color:var(--muted)}
+.s5ip-need{border-color:#7c3aed;color:#6d28d9}.s5ip-fillp{border-style:dashed;border-color:#b45309;color:#92400e}
+.s5ip-qb{padding:6px 0 4px}.s5ip-qp{margin:0 0 4px;font-size:14px;line-height:1.5}.s5ip-meta{margin:0 0 6px;font-size:12.5px;color:var(--muted)}
+.s5ip-fill{font-size:13px;margin:0 0 6px;padding:6px 10px;border-left:3px solid #b45309;border-radius:0 6px 6px 0;background:color-mix(in srgb,#b45309 7%,transparent)}
+.s5ip-pre{max-height:420px;overflow:auto;font-size:12.5px;line-height:1.45;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2,transparent);white-space:pre}
+.s5ip-src{margin:10px 0 2px;font-size:13px;line-height:1.6;color:var(--muted)}
+.s5ip-lp{margin:8px 0 0}
+:root[data-theme="dark"] .s5ip-need{border-color:#a78bfa;color:#c4b5fd}:root[data-theme="dark"] .s5ip-fillp{border-color:#f59e0b;color:#fbbf24}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .s5ip-need{border-color:#a78bfa;color:#c4b5fd}:root:not([data-theme="light"]) .s5ip-fillp{border-color:#f59e0b;color:#fbbf24}}
+@media (max-width:640px){.s5ip-ex{grid-template-columns:1fr}.s5ip{padding:10px 12px}}
 
 </style>
 <!--SOC-SHELL part=script1-->
@@ -9599,7 +9627,7 @@ html.s5hs-lock{overflow:hidden}
 
 </script>
 <!--SOC-SHELL part=masthead-->
-<header class="top"><div class="top-inner"><div class="title-row"><h1>Microsoft SOC Brief</h1><p class="dateline"><b>Wednesday 23 December 2026</b> &middot; published 07:49 Warsaw &middot; 9 &ndash; 23 December 2026 &middot; Piotr Wi&#347;niewski &middot; <a href="/diff/">changes since the last brief</a></p><div class="hdr-tools"><button class="themebtn" type="button" onclick="__socToggleTheme()">Theme</button></div></div><div class="counts"><a class="count crit" href="#deadlines"><b>43</b> deadlines in 60 days<span>&middot; 28 inside 30, 0 due today or tomorrow</span></a><a class="count" href="#graph"><b>982</b> undocumented at Microsoft<span>&middot; 982 permissions, 0 roles</span></a><a class="count" href="#graph"><b>340</b> deployed, not in this tenant<span>&middot; read from the deployment map, not from documentation</span></a><a class="count" href="#elapsed"><b>1</b> passed in the last 7 days<span>&middot; every one keeps its row</span></a><a class="count" href="#horizon"><b>133</b> beyond 60 days<span>&middot; every one of them has a row</span></a><a class="count chg" href="#delta"><b>19</b> changes since 22 Dec<span>&middot; 4 at Microsoft, 15 in this report</span></a><a class="count" href="#chg14"><b>2310</b> changes in 7 days<span>&middot; 7 days with a run, 0 with none</span></a></div><div class="navstack"><div class="navrow daily"><span class="rowlab">Daily</span><nav class="anchors"></nav></div><div class="navrow ref"><span class="rowlab">Reference</span><nav class="anchors"></nav></div></div></div></header>
+<header class="top"><div class="top-inner"><div class="title-row"><h1>Microsoft SOC Brief</h1><p class="byline">By Piotr Wiśniewski <a class="byline-li" href="https://www.linkedin.com/in/wpiotrw" target="_blank" rel="author me noopener" title="Piotr Wiśniewski on LinkedIn"><svg class="byline-ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="1" y="1" width="14" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="6.2" r="2.2" fill="currentColor"/><path d="M4 12.6c.6-2.1 2.1-3.2 4-3.2s3.4 1.1 4 3.2" fill="currentColor"/></svg>LinkedIn</a></p><p class="dateline"><b>Thursday 24 December 2026</b> &middot; published 07:50 Warsaw &middot; 10 &ndash; 24 December 2026 &middot; <a href="/diff/">changes since the last brief</a></p><div class="hdr-tools"><button class="themebtn" type="button" onclick="__socToggleTheme()">Theme</button></div></div><div class="counts"><a class="count crit" href="#deadlines"><b>43</b> deadlines in 60 days<span>&middot; 28 inside 30, 0 due today or tomorrow</span></a><a class="count" href="#graph"><b>895</b> undocumented at Microsoft<span>&middot; 895 permissions, 0 roles</span></a><a class="count" href="#graph"><b>340</b> deployed, not in this tenant<span>&middot; read from the deployment map, not from documentation</span></a><a class="count" href="#elapsed"><b>0</b> passed in the last 7 days<span>&middot; every one keeps its row</span></a><a class="count" href="#horizon"><b>131</b> beyond 60 days<span>&middot; every one of them has a row</span></a><a class="count chg" href="#delta"><b>18</b> changes since 23 Dec<span>&middot; 5 at Microsoft, 13 in this report</span></a><a class="count" href="#chg14"><b>2265</b> changes in 7 days<span>&middot; 7 days with a run, 0 with none</span></a></div><div class="navstack"><div class="navrow daily"><span class="rowlab">Daily</span><nav class="anchors"></nav></div><div class="navrow ref"><span class="rowlab">Reference</span><nav class="anchors"></nav></div></div></div></header>
 <!--SOC-SHELL part=contract-->
 <!-- SHELL CONTRACT v1 — the UI rules for this page live here, with the shell they describe.
      The scheduled runs read this block out of yesterday's artifact and obey it verbatim.
