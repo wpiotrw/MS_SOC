@@ -1523,6 +1523,14 @@
 "date":"2026-12-11",
 "group":"community",
 "found":"2026-12-12"
+},
+"https://dev.to/skeylap/we-asked-two-ai-assistants-24-category-questions-neither-mentioned-our-product-3lm2":{
+"title":"We asked two AI assistants 24 category questions. Neither mentioned our product.",
+"link":"https://dev.to/skeylap/we-asked-two-ai-assistants-24-category-questions-neither-mentioned-our-product-3lm2",
+"source":"NeonTiger12",
+"date":"2026-12-24",
+"group":"community",
+"found":"2026-12-24"
 }
 },
 "final":null,
@@ -5413,14 +5421,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-22",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-23",
 "text":"August 1, 2026."
 },
@@ -5470,6 +5470,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-23",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-24",
 "text":"August 1, 2026."
 },
 {
@@ -6248,7 +6256,7 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-23",
+"seen":"2026-12-24",
 "text":"early February 2026."
 },
 {
@@ -6256,7 +6264,7 @@
 "key":"#0",
 "was":"Jul 2027",
 "now":"Feb 2027",
-"seen":"2026-12-23",
+"seen":"2026-12-24",
 "text":"February 2027."
 },
 {
@@ -10641,6 +10649,14 @@
 "date":"2026-12-24",
 "group":"community",
 "found":"2026-12-24"
+},
+"https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/":{
+"title":"MongoDB warns of critical flaw enabling admin password resets",
+"link":"https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/",
+"source":"BleepingComputer",
+"date":"2026-12-24",
+"group":"community",
+"found":"2026-12-24"
 }
 },
 "final":"2027-07-01",
@@ -11537,7 +11553,7 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-23",
+"seen":"2026-12-24",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -11545,7 +11561,7 @@
 "key":"rollout begins in early and is expected to complete by late#1",
 "was":"late Jun 2026",
 "now":"late Mar 2026",
-"seen":"2026-12-23",
+"seen":"2026-12-24",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -12994,6 +13010,14 @@
 "date":"2026-12-23",
 "group":"community",
 "found":"2026-12-23"
+},
+"https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/":{
+"title":"MongoDB warns of critical flaw enabling admin password resets",
+"link":"https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/",
+"source":"BleepingComputer",
+"date":"2026-12-24",
+"group":"community",
+"found":"2026-12-24"
 }
 },
 "final":"2027-03-15",
@@ -24940,6 +24964,36 @@
 "title":"Entra’s SMS and voice retirement guidance sets migration path before 2027 rollout — 24 December 2026",
 "source":"Daily Entra News",
 "link":"https://daily.entra.news/day/2026-12-24/"
+},
+{
+"day":"2026-12-24",
+"cid":"c-mc1588533",
+"type":"material",
+"name":"Frequently asked questions",
+"group":"community",
+"title":"We asked two AI assistants 24 category questions. Neither mentioned our product.",
+"source":"NeonTiger12",
+"link":"https://dev.to/skeylap/we-asked-two-ai-assistants-24-category-questions-neither-mentioned-our-product-3lm2"
+},
+{
+"day":"2026-12-24",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"MongoDB warns of critical flaw enabling admin password resets",
+"source":"BleepingComputer",
+"link":"https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/"
+},
+{
+"day":"2026-12-24",
+"cid":"c-item-mc1519855",
+"type":"material",
+"name":"SSPR requires registered authentication methods",
+"group":"community",
+"title":"MongoDB warns of critical flaw enabling admin password resets",
+"source":"BleepingComputer",
+"link":"https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/"
 }
 ],
 "archive":{
