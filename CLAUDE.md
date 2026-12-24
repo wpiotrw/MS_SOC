@@ -26667,6 +26667,15 @@ zapytaniu (pakiet i `kql` notatki) -> pigulka "rule" i ramka (`window.__socRuleB
 a detection rule". Kiedy dawac `rule`: `routines/poranny-B-publish.md` STEP -1b. Encja Cloud application: Name, nie AppId (AppId = numer z
 listy Microsoft). Regula Sentinel: najwyzej 14 dni wstecz. (5) Poza repo: skrypt Piotra Get-ServicePrincipalCredentials.ps1 i pliki KQL w
 OneDrive. UWAGA: `tools/threats.py` nie ma --help - kazde uruchomienie przebudowuje dane.
+(5js, 24 XII, Piotr: "Graph API ma na gorze sekcje z najnowszymi, czy inne zakladki tez?" -> "Robimy wszystko. Po kolei.")
+(1) `tools/changes_page.py` tab_changes() pisze `site/data/tabchg/<karta>.json` i `index.json` (14 dni, najwyzej 80 wierszy na dzien) z tych
+samych rekordow co /diff/. Blok 5js na koncu SCRIPT 17: panel `section.s5js` i JEDEN przelacznik (since the last brief, 3, 7, 14 dni;
+`window.__socPeriodBar`, uzywany tez w Graph API perm7 i Roles last3). FULL (learn, deadlines, hunting, fpa, products, components) = lista
+w kazdym okresie; OWN = karta ma wlasny blok "od briefu", przelacznik podmienia go na dluzsza liste. Zero zmian = ostatnia zmiana z data.
+Nowa karta: wpis w TABCHG (python) i w FULL albo OWN + NOUN (js). Licznik w naglowku i szynie kart FULL bierze __socTabCnt.
+(2) M365 endpoints: `m365-endpoints.json` zmienia sie tylko z nowa wersja, wiec D.day to dzien OSTATNIEJ zmiany, nie dzis.
+(3) `#exec` od 3 do 24 XII mial te same 53 punkty (routine kopiowala strone); pisze go teraz `tools/exec_summary.py` w `publish.yml` ze
+stanu dnia. Watchlist, strategic i coverageByArea tez staly od 3 XII: zasada "nic nie jest kopiowane" w `routines/poranny-A-build.md` STEP 2.
 (5jr, 24 XII, Piotr o CredentialProvenance.ReadWrite.All: "czy w zdaniach per dzien opisujacych technologie tez?" -> "Robic")
 (1) FAM w SCRIPT 17 nie znal rodzin CredentialProvenance, IdentityVerification i kilkunastu innych, wiec techOfPerm dawal "" i zdania
 je pomijaly bez sladu; pool() pomijal tez nazwy pokazane juz w ramce Identity surface - uprawnienie "Coming" ma teraz wlasne zdanie.
@@ -37668,6 +37677,7 @@ odtad CZTERNASCIE (4-17).**
 
   /* what moved, read from the tab's own strip (§5bn) */
   function moved(pid) {
+    var own = window.__socTabCnt && window.__socTabCnt(pid); if (own) return own;   /* §5js: the number the change list shows */
     var s = document.querySelector("#" + pid + " > .s5bn"); if (!s) return null;
     var out = { n: 0, parts: [] };
     [["added", "a"], ["changed", "c"], ["removed", "r"]].forEach(function (k) {
@@ -37909,7 +37919,7 @@ odtad CZTERNASCIE (4-17).**
     var day = ST.briefDate || "", cw = ST.comparedWith || "", prev = typeof cw === "string" ? cw : (cw.date || "");
     var ft = rail.querySelector(".s5ca-ft"); if (ft) ft.textContent = "Columns: what moved since the " + (prev ? dmy(prev) + " " : "previous ") + "brief, not how many the tab holds. + added: new items. ~ changed: items already listed whose content changed. \u2212 removed: items that left the list. A dot: nothing in that column. Grey line under a quiet tab: its last change and the changes of the last 14 days (First-party apps: 30).";
     [].forEach.call(rail.querySelectorAll(".s5ca-it"), function (it) {
-      var pid = it.getAttribute("data-pid"), m = pid === "tab-products" ? movedProducts(day) : moved(pid), mv = it.querySelector(".s5ca-mv");
+      var pid = it.getAttribute("data-pid"), m = (window.__socTabCnt && window.__socTabCnt(pid)) || (pid === "tab-products" ? movedProducts(day) : moved(pid)), mv = it.querySelector(".s5ca-mv");
       /* §5dt: a rail entry without the badge (seen 14 X 2026: "[5ca fill] TypeError ... classList" on every load) fills the rest */
       if (!mv) mv = document.createElement("span");
       mv.classList.toggle("zero", !!(m && !m.n));
@@ -37949,6 +37959,7 @@ odtad CZTERNASCIE (4-17).**
     });
   }
 
+  window.__s5caFill = function () { if (rail) fill(); };
   function start() {
     try {
       if (!window.matchMedia || !window.matchMedia(MQ).matches) {
@@ -41844,7 +41855,7 @@ odtad CZTERNASCIE (4-17).**
     condition: "changed a condition", removed: "was removed", elsewhere: "gained actions in another tenant, not yet in ours" };
   function typesShort(t) { return (t || []).map(function (x) { return x === "Application" ? "app-only" : x === "Delegated" ? "delegated" : x; }).join(" + "); }
   function groups(days) {
-    var d = data(), from = plus(d.day, -(days || 7)), G = {}, order = [];
+    var d = data(), from = days === "since" ? plus(prevBrief(d), 1) : plus(d.day, -(days || 7)), G = {}, order = [];
     d.ev.filter(function (e) { return e.day && e.day >= from && e.day <= plus(d.day, 1); }).forEach(function (e) {
       var k = e.surface === "permission" ? "p|" + family(e.name) + "|" + e.change : e.surface === "app" ? "a|new" : "r|" + e.name;
       var g = G[k]; if (!g) { g = G[k] = { key: k, head: e, all: [] }; order.push(k); }
@@ -42066,11 +42077,12 @@ odtad CZTERNASCIE (4-17).**
      changed" blocks below read the morning brief's catalog; this one reads what moved in the last three days from every
      source of the identity ranking - our tenant every 3 h (tools/graph_sp.py), another tenant (roles_elsewhere.py),
      the briefs - newest first, each row opening its permission or role. */
+  var R3 = { v: 3 };   /* §5js: Roles has the switch too */
   function last3(which) {
     var p = document.getElementById(which === "graph" ? "tab-graph" : "tab-roles"); if (!p) return;
     var surf = which === "graph" ? "permission" : "role";
-    var d = data(), from = plus(d.day, -3);
-    var gs = groups(3).filter(function (g) { return g.head.surface === surf; }).map(describe)
+    var d = data(), V3 = R3.v, from = V3 === "since" ? plus(prevBrief(d), 1) : plus(d.day, -V3), L3 = V3 === "since" ? "Since the last brief" : "Last " + V3 + " days";
+    var gs = groups(V3).filter(function (g) { return g.head.surface === surf; }).map(describe)
       .sort(function (a, b) { return String(b.day).localeCompare(String(a.day)) || b.score - a.score; });
     var box = p.querySelector(":scope > details.s5ed-l3");
     if (!box) {
@@ -42080,12 +42092,13 @@ odtad CZTERNASCIE (4-17).**
     }
     box.innerHTML = "";
     var sm = el("summary");
-    sm.appendChild(el("span", "s5ed-t", "Last 3 days · " + (which === "graph" ? "Graph permissions" : "Entra roles")));
+    sm.appendChild(el("span", "s5ed-t", L3 + " · " + (which === "graph" ? "Graph permissions" : "Entra roles")));
     sm.appendChild(el("span", "s5ed-n", String(gs.length)));
     sm.appendChild(el("span", "s5ed-s", "since " + from.slice(8) + "/" + from.slice(5, 7) + " · our tenant every 3 h, other tenants (" + (ELSS.map(function (X) { return String(X.sourceLabel || "msadminroles.com").replace(/ \(.*$/, ""); }).join(", ") || "msadminroles.com") + ") and the briefs"));
     box.appendChild(sm);
+    if (window.__socPeriodBar) box.appendChild(window.__socPeriodBar(V3, function (n) { R3.v = n; last3(which); }));
     if (!gs.length) {
-      box.appendChild(el("p", "s5ed-none", "Nothing moved in " + (which === "graph" ? "Graph permissions" : "built-in roles") + " in the last three days in any source we read."));
+      box.appendChild(el("p", "s5ed-none", "Nothing moved in " + (which === "graph" ? "Graph permissions" : "built-in roles") + (V3 === "since" ? " since the last brief" : " in the last " + V3 + " days") + " in any source we read."));
       /* §5et (owner 21 X: "if nothing new was found, always show what was found last"): the newest earlier day of the
          last 30, the same rows under "Last found" */
       var older = groups(30).filter(function (g) { return g.head.surface === surf; }).map(describe);
@@ -42134,10 +42147,11 @@ odtad CZTERNASCIE (4-17).**
     var t = e.change === "text" ? (e.text || "") : (e.src === "tenant" && e.text ? e.text : e.desc || "");
     return /^(Deployed somewhere|Microsoft publishes no description|Listed by )/i.test(t) ? "" : t;
   }
+  function prevBrief(d) { var c = d.ST.comparedWith || {}; return (typeof c === "string" ? c : c.date) || plus(d.day, -1); }   /* §5js */
   function perm7() {
     var p = document.getElementById("tab-graph"); if (!p) return;
     var old = p.querySelector(":scope > details.s5ed-l3"); if (old) old.remove();
-    var d = data(), N = P7.days, from = plus(d.day, -N);
+    var d = data(), N = P7.days, SB = N === "since", from = SB ? plus(prevBrief(d), 1) : plus(d.day, -N), NW = SB ? "since the last brief" : "in the last " + N + " days";   /* §5js */
     /* one entry per permission and group: the tenant's event wins over the brief's for the same name (it carries the hour) */
     var by = {};
     d.ev.forEach(function (e) {
@@ -42166,13 +42180,10 @@ odtad CZTERNASCIE (4-17).**
     var sec = p.querySelector(":scope > section.s5ij"), fresh = !sec;
     if (fresh) { sec = el("section", "s5ci-card s5ci-c-acc s5ij"); sec.id = "s5ij-perm7"; }
     sec.innerHTML = "";
-    var h = el("div", "s5ci-ch"); h.appendChild(el("h3", null, "Graph permissions \u00b7 last " + N + " days"));
+    var h = el("div", "s5ci-ch"); h.appendChild(el("h3", null, "Graph permissions \u00b7 " + (SB ? "since the last brief" : "last " + N + " days")));
     var rd = TEN && TEN.lastRead ? "our tenant read " + dmy7(TEN.lastRead) + " " + hm7(TEN.lastRead) : "from the briefs";
     h.appendChild(el("span", "s5cr-chk", dmy7(from).replace(/ \d{4}$/, "") + " \u2013 " + dmy7(d.day) + " \u00b7 " + rd)); sec.appendChild(h);
-    var sw = el("div", "s5ij-sw"); sw.appendChild(el("span", "s5cr-lab", "Show"));
-    [3, 7, 14].forEach(function (n) { var b = el("button", "s5ij-swb" + (n === N ? " on" : ""), n + " days"); b.type = "button"; b.setAttribute("aria-pressed", String(n === N));
-      b.addEventListener("click", function () { P7.days = n; perm7(); }); sw.appendChild(b); });
-    sec.appendChild(sw);
+    sec.appendChild(window.__socPeriodBar(N, function (n) { P7.days = n; perm7(); }));   /* §5js: the switch every tab has */
     var st = el("div", "s5cr-stats s5ij-stats");
     [["add", "added", "became grantable or new"], ["chg", "changed", "consent, reach or text"], ["rem", "removed", "no longer in the service"]].forEach(function (s) {
       var b = el("button", "s5cr-st s5ij-st s5ij-" + s[0] + (cnt[s[0]] && s[0] !== "chg" ? " s5cr-warn" : "")); b.type = "button";
@@ -42186,7 +42197,7 @@ odtad CZTERNASCIE (4-17).**
       var L = R.filter(function (r) { return r.cat === cat; });
       if (!L.length && cat === "ahead") return;
       var gh = el("div", "s5ij-h s5ij-g-" + cat); gh.appendChild(document.createTextNode(HEAD[cat][0] + " \u00b7 " + cnt[cat]));
-      gh.appendChild(el("span", null, L.length ? HEAD[cat][1] : "nothing " + HEAD[cat][0].toLowerCase() + " in the last " + N + " days")); sec.appendChild(gh);
+      gh.appendChild(el("span", null, L.length ? HEAD[cat][1] : "nothing " + HEAD[cat][0].toLowerCase() + " " + NW)); sec.appendChild(gh);
       var MAX7 = 6, moreBox = null;
       L.forEach(function (r, ri) {
         var e = r.head.e, row = el("div", "s5ij-row s5ij-" + cat), top = el("div", "s5ij-top");
@@ -42223,8 +42234,8 @@ odtad CZTERNASCIE (4-17).**
         var w7 = el("p", "s5ij-more"); w7.appendChild(mb7); sec.appendChild(w7);
       }
     });
-    var mo = el("p", "s5ij-more"), mb = el("button", "s5ij-moreb", N < 14 ? "Show 14 days \u203a" : "What Microsoft changed in Graph API \u203a"); mb.type = "button";
-    mb.addEventListener("click", function () { if (N < 14) { P7.days = 14; perm7(); } else if (window.__socGoWin) window.__socGoWin("graph", "14"); });
+    var mo = el("p", "s5ij-more"), mb = el("button", "s5ij-moreb", SB || N < 14 ? "Show 14 days \u203a" : "What Microsoft changed in Graph API \u203a"); mb.type = "button";
+    mb.addEventListener("click", function () { if (SB || N < 14) { P7.days = 14; perm7(); } else if (window.__socGoWin) window.__socGoWin("graph", "14"); });
     mo.appendChild(mb); sec.appendChild(mo);
     if (fresh) { var after = p.querySelector(":scope > .s5bn"); if (after && after.parentNode === p) p.insertBefore(sec, after.nextSibling); else p.insertBefore(sec, p.firstChild); }
     p.setAttribute("data-s5ij", cnt.add + "/" + cnt.chg + "/" + cnt.rem);
@@ -48975,15 +48986,17 @@ odtad CZTERNASCIE (4-17).**
   }
   function strip() {
     if (!panel) return; var old = panel.querySelector(":scope > .s5bn"); if (old) old.remove();
-    var day = D.day, T = (D.changes || []).filter(function (c) { return c.day === day; });
+    /* §5js: m365-endpoints.json is written only when Microsoft publishes a version, so D.day is the day of the LAST change -
+       on 24 XII the tab still said "published version 2026113000 today". New = published after the previous brief. */
+    var prev = since(), T = (D.changes || []).filter(function (c) { return prev ? c.day > prev : c.day === new Date().toISOString().slice(0, 10); });
     var cnt = { added: 0, changed: 0, removed: 0 }; T.forEach(function (c) { cnt[sk(c)]++; });
-    var box = el("div", "s5bn s5dv-bn"); box.setAttribute("role", "region"); box.setAttribute("aria-label", "What changed in the Microsoft 365 endpoints today"); box.setAttribute("data-s5do", "1");
-    var h = el("div", "s5bn-h"); h.appendChild(el("span", "s5bn-t", "Today, all runs · " + dmy(day)));
+    var box = el("div", "s5bn s5dv-bn"); box.setAttribute("role", "region"); box.setAttribute("aria-label", "What changed in the Microsoft 365 endpoints since the previous brief"); box.setAttribute("data-s5do", "1");
+    var h = el("div", "s5bn-h"); h.appendChild(el("span", "s5bn-t", prev ? "Since the " + dmy(prev) + " brief" : "Today"));
     [["added", "+", "new"], ["changed", "~", "changed"], ["removed", "−", "removed"]].forEach(function (k) { var b = el("span", "s5bn-n s5bn-" + k[0], k[1] + cnt[k[0]] + " " + k[2]); if (!cnt[k[0]]) b.classList.add("zero"); h.appendChild(b); });
     box.appendChild(h);
-    if (!T.length) box.appendChild(el("p", "s5bn-empty", "No new version of the Microsoft 365 endpoints today. Current version " + D.version + ", published " + dmy(D.versionDay) + "."));
+    if (!T.length) box.appendChild(el("p", "s5bn-empty", "No new version of the Microsoft 365 endpoints" + (prev ? " since the last brief" : " today") + ". Current version " + D.version + ", published " + dmy(D.versionDay) + "."));
     else {
-      box.appendChild(el("p", "s5ft-sl", "Microsoft published version " + D.version + " today: " + T.length + " change" + (T.length === 1 ? "" : "s") + " — a tile opens its card."));
+      box.appendChild(el("p", "s5ft-sl", "Microsoft published version " + D.version + " on " + dmy(D.versionDay) + ": " + T.length + " change" + (T.length === 1 ? "" : "s") + " — a tile opens its card."));
       var grid = el("div", "s5do-grid");
       T.forEach(function (c) {
         var t = el("article", "s5do-tile s5do-" + sk(c)); t.tabIndex = 0; t.setAttribute("role", "button");
@@ -49010,7 +49023,7 @@ odtad CZTERNASCIE (4-17).**
     body.appendChild(kpis());
     var host = el("div", "s5ft-view"); body.appendChild(host);
     if (S.view === "list") vList(host); else if (S.view === "how") vHow(host); else vChanges(host);
-    body.appendChild(el("p", "s5dv-fn", "Read " + dmy(D.day) + " " + String(D.generated || "").slice(11, 16) + " UTC from Microsoft's web service (tools/m365_endpoints.py), instance Worldwide."));
+    body.appendChild(el("p", "s5dv-fn", "This version was read " + dmy(D.day) + " " + String(D.generated || "").slice(11, 16) + " UTC from Microsoft's web service (tools/m365_endpoints.py), instance Worldwide. A job checks for a newer one twice a day."));
   }
   function openTab(view) { if (view) S.view = view; goTab(); setTimeout(function () { render(); if (panel) window.scrollTo(0, Math.max(0, window.scrollY + panel.getBoundingClientRect().top - 90)); }, 120); }
   window.__socM365ep = openTab;
@@ -51147,6 +51160,140 @@ odtad CZTERNASCIE (4-17).**
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(wire, 1500); });
   else setTimeout(wire, 1500);
+})();
+/* §5js (24 XII 2026, owner: "Graph API has the newest changes on top - do the other tabs have it too?" -> "we do all of it,
+   step by step"). ONE change list and ONE period switch in every tab: since the previous brief | 3 | 7 | 14 days.
+   Data: data/tabchg/index.json (counts, read once) and data/tabchg/<tab>.json (rows, read when the tab is opened), both
+   written by tools/changes_page.py from the same records as /diff/.
+   Two kinds of tabs: "full" (Learn, Deadlines, Hunting & actions, First-party apps, Products, Component versions) get the
+   list for every period; the others keep their own "since the previous brief" block as it was, and the switch swaps it for
+   the longer list. A quiet period always names the last change and its day. Graph API and Roles have the same switch in
+   their own blocks (perm7, last3). Without the data files nothing is drawn and nothing is hidden. */
+(function () {
+  "use strict";
+  var FULL = { learn: 1, deadlines: 1, hunting: 1, fpa: 1, products: 1, components: 1 };
+  /* the tab's own block that answers "since the previous brief" */
+  var OWN = { mc: ".s5ei", blogs: ".s5ei", community: ".s5ei", threats: ".s5ei", roadmap: ":scope > .s5bn", radar: ":scope > .s5bn", m365ep: ":scope > .s5bn",
+    campaigns: ":scope > .s5bn", msrc: ":scope > .s5bn", baselines: ":scope > .s5bn" };
+  var NOUN = { learn: "Microsoft Learn", deadlines: "deadlines", hunting: "KQL queries", fpa: "first-party apps", products: "items of every product", components: "component versions",
+    mc: "Message Center", blogs: "Microsoft Blogs", community: "community articles", threats: "incidents", roadmap: "Roadmap items", radar: "Microsoft Graph metadata", m365ep: "Microsoft 365 endpoints",
+    campaigns: "campaigns", msrc: "CVEs", baselines: "security baselines" };
+  var NOTE = { learn: "Pages our copy only started or stopped watching are not changes, so they are not counted.",
+    deadlines: "Removed: the date passed, or Microsoft took it back or changed it.",
+    products: "The morning brief and the afternoon check. Removed: the item left our list; Microsoft did not necessarily withdraw it.",
+    hunting: "Every query is in the KQL library below." };
+  var IX = null, D = {}, S = {}, MAX = 5;
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  var M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function dm(d) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ""); return m ? (+m[3]) + " " + M[+m[2] - 1] : ""; }
+  function dmy(d) { var m = /^(\d{4})/.exec(d || ""); return m ? dm(d) + " " + m[1] : ""; }
+  function plus(d, n) { var x = new Date(d + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); }
+  function sum(days, from) { var t = { added: 0, changed: 0, removed: 0 }; Object.keys(days || {}).forEach(function (d) { if (d >= from) ["added", "changed", "removed"].forEach(function (k) { t[k] += days[d][k] || 0; }); }); return t; }
+  function fromOf(j, v) { return v === "since" ? plus(j.prev || j.day, 1) : plus(j.day, 1 - v); }
+  function openRow(key, r) {
+    if (/^MC\d+$/.test(r.id) && window.__socOpenMC) { window.__socOpenMC(r.id); return; }
+    if (key === "hunting" && /\.kql$/.test(r.id)) { window.open("/kql/" + r.id, "_blank", "noopener"); return; }
+    if (/^https:\/\//.test(r.u)) { window.open(r.u, "_blank", "noopener"); return; }
+    var q = document.querySelector("#tab-" + key + " input[type=search]"); if (q) { q.value = r.t; q.dispatchEvent(new Event("input", { bubbles: true })); q.scrollIntoView({ block: "center" }); }
+  }
+  function canOpen(key, r) { return /^MC\d+$/.test(r.id) || /\.kql$/.test(r.id) || /^https:\/\//.test(r.u) || key === "fpa"; }
+  function row(key, r) {
+    var c = r.k === "added" ? "add" : r.k === "removed" ? "rem" : "chg", x = el("div", "s5ij-row s5js-row s5ij-" + c), top = el("div", "s5ij-top"), nm;
+    if (canOpen(key, r)) { nm = el("button", "s5ij-name", r.t); nm.type = "button"; nm.addEventListener("click", function () { openRow(key, r); }); }
+    else nm = el("span", "s5js-name", r.t);
+    top.appendChild(nm); top.appendChild(el("span", "s5ij-when", dmy(r.d))); x.appendChild(top);
+    if (r.w) x.appendChild(el("p", "s5ij-allow", r.w.charAt(0).toUpperCase() + r.w.slice(1)));
+    var meta = [r.p, /^(MC\d+|CVE-[\d-]+|ADV\d+|RM\d+|MT\.\d+)$/.test(r.id) && r.t.indexOf(r.id) < 0 ? r.id : ""].filter(Boolean).join(" \u00b7 ");
+    if (meta) x.appendChild(el("p", "s5ij-meta", meta));
+    return x;
+  }
+  var HEAD = { added: ["Added", "add"], changed: ["Changed", "chg"], removed: ["Removed", "rem"] };
+  function groups(host, key, R, t) {
+    ["added", "changed", "removed"].forEach(function (k) {
+      var L = R.filter(function (r) { return r.k === k; }); if (!L.length) return;
+      host.appendChild(el("div", "s5ij-h s5ij-g-" + HEAD[k][1], HEAD[k][0] + " \u00b7 " + t[k]));
+      var rest = [];
+      L.forEach(function (r, i) { var n = row(key, r); if (i >= MAX) { n.hidden = true; rest.push(n); } host.appendChild(n); });
+      if (rest.length) {
+        var step = 25, p = el("p", "s5ij-more"), b = el("button", "s5ij-moreb"); b.type = "button";
+        var lab = function () { b.textContent = "Show " + (rest.length > step ? step + " of " + rest.length + " more " : rest.length + " more ") + k; }; lab();
+        b.addEventListener("click", function () { rest.splice(0, step).forEach(function (n) { n.hidden = false; }); if (rest.length) lab(); else p.remove(); });
+        p.appendChild(b); host.appendChild(p);
+      }
+      if (t[k] > L.length) host.appendChild(el("p", "s5ij-meta", (t[k] - L.length) + " more are on the changes page: at most 80 a day are listed here."));
+    });
+  }
+  function switchBar(cur, set) {
+    var sw = el("div", "s5ij-sw"); sw.setAttribute("role", "group"); sw.setAttribute("aria-label", "Period"); sw.appendChild(el("span", "s5cr-lab", "Show"));
+    [["since", "Since the last brief"], [3, "3 days"], [7, "7 days"], [14, "14 days"]].forEach(function (o) {
+      var b = el("button", "s5ij-swb" + (o[0] === cur ? " on" : ""), o[1]); b.type = "button"; b.setAttribute("aria-pressed", String(o[0] === cur));
+      b.addEventListener("click", function () { set(o[0]); }); sw.appendChild(b); });
+    return sw;
+  }
+  window.__socPeriodBar = switchBar;   /* Graph API and Roles draw the same switch */
+  function render(key) {
+    var j = D[key], p = document.getElementById("tab-" + key); if (!j || !p) return;
+    var v = S[key] || "since", own = OWN[key] ? p.querySelector(OWN[key]) : null, full = !!FULL[key] || !own;
+    var sec = p.querySelector(":scope > section.s5js"); if (!sec) { sec = el("section", "s5ci-card s5ci-c-acc s5js"); sec.id = "s5js-" + key; }
+    sec.textContent = "";
+    var from = fromOf(j, v), t = sum(j.days, from), n = t.added + t.changed + t.removed, R = j.rows.filter(function (r) { return r.d >= from; });
+    var h = el("div", "s5ci-ch"); h.appendChild(el("h3", null, "What changed \u00b7 " + (v === "since" ? "since the " + dm(j.prev) + " brief" : "last " + v + " days")));
+    h.appendChild(el("span", "s5cr-chk", from === j.day ? dmy(j.day) : dm(from) + " \u2013 " + dmy(j.day))); sec.appendChild(h);
+    sec.appendChild(switchBar(v, function (x) { S[key] = x; render(key); }));
+    var showOwn = !full && v === "since";
+    p.classList.toggle("s5js-alt", !full && !showOwn);
+    if (!showOwn) {
+      var st = el("div", "s5cr-stats s5ij-stats");
+      ["added", "changed", "removed"].forEach(function (k) { var b = el("button", "s5cr-st s5ij-st"); b.type = "button"; b.disabled = !t[k]; b.appendChild(el("b", null, String(t[k]))); b.appendChild(el("span", null, k));
+        b.addEventListener("click", function () { var g = sec.querySelector(".s5ij-g-" + HEAD[k][1]); if (g) g.scrollIntoView({ block: "center" }); }); st.appendChild(b); });
+      sec.appendChild(st);
+    }
+    if (!n) {
+      var last = j.rows.filter(function (r) { return r.d === j.last; });
+      if (!showOwn || last.length) sec.appendChild(el("p", "s5js-last", "Nothing changed in " + NOUN[key] + (v === "since" ? " since the last brief" : " in the last " + v + " days") + "." +
+        (j.last ? " Last change: " + dmy(j.last) + "." : " No change in the last 90 days.")));
+      if (last.length && !(showOwn && j.last < plus(j.day, -30))) groups(sec, key, last, sum(j.days, j.last));
+    } else if (!showOwn) groups(sec, key, R, t);
+    if (NOTE[key] && !showOwn) sec.appendChild(el("p", "s5js-note", NOTE[key]));
+    if (sec.parentNode !== p) {
+      var a = p.querySelector(":scope > .s5cz-chip") || p.querySelector(":scope > .s5cd-bar") || p.querySelector(":scope > .s5fg-nav") || p.querySelector(":scope > .s5ca-head");
+      var o2 = own && own.parentNode === p ? own : null;
+      if (o2) p.insertBefore(sec, o2); else if (a) p.insertBefore(sec, a.nextSibling); else p.insertBefore(sec, p.firstChild);
+      if (p.querySelector(":scope > .s5cd-bar")) sec.setAttribute("data-s5cd-v", "find");
+      p.classList.add("s5js-on");
+    }
+    if (key === "products") oldSummary(p, j);
+  }
+  /* the per-product summary is written by a routine; when its period ended more than 3 days before the brief, it says so */
+  function oldSummary(p, j) {
+    if (p.querySelector(".s5js-old")) return;
+    var m = /published nothing in the\s+(\d{1,2} \w+)(?: \d{4})?\s+to\s+(\d{1,2}) (\w+) (\d{4})/.exec((p.textContent || "").replace(/\s+/g, " ")); if (!m) return;
+    var mi = M.indexOf(m[3].slice(0, 3)); if (mi < 0) return;
+    var end = m[4] + "-" + ("0" + (mi + 1)).slice(-2) + "-" + ("0" + m[2]).slice(-2); if (end >= plus(j.day, -3)) return;
+    var d = p.querySelector(":scope > details.ntsec"); if (!d) return;
+    var w = el("p", "s5js-old", "The summary below covers " + m[1] + " \u2013 " + dmy(end) + ". Newer changes are in the list above."); w.setAttribute("data-s5cd-v", "find"); p.insertBefore(w, d);
+  }
+  function need(key) {
+    if (!IX || !(key in NOUN) || !IX.tabs[key] || D[key]) return;
+    D[key] = null;
+    fetch("/data/tabchg/" + key + ".json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (!j) return; D[key] = j; render(key); }).catch(function () { delete D[key]; });
+  }
+  function current() { var b = document.querySelector('nav.anchors .tab[aria-selected="true"]'); var k = b && (b.getAttribute("aria-controls") || "").replace(/^tab-/, ""); if (k) need(k); }
+  function start() {
+    if (!window.fetch) return;
+    fetch("/data/tabchg/index.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || !j.tabs) return; IX = j;
+      /* the header and the rail say the number the list shows */
+      window.__socTabCnt = function (pid) { var k = pid.replace(/^tab-/, ""), x = FULL[k] && k !== "components" && IX.tabs[k]; if (!x) return null;
+        var s = x.since, o = { n: s.added + s.changed + s.removed, parts: [], last: x.last, lastN: x.lastN || {} };
+        if (s.added) o.parts.push(["a", "+" + s.added + " new"]); if (s.changed) o.parts.push(["c", "~" + s.changed + " changed"]); if (s.removed) o.parts.push(["r", "\u2212" + s.removed + " removed"]); return o; };
+      if (window.__s5caFill) try { window.__s5caFill(); } catch (e) {}
+      current();
+      new MutationObserver(current).observe(document.querySelector("nav.anchors") || document.body, { attributes: true, subtree: true, attributeFilter: ["aria-selected"] });
+    }).catch(function () {});
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(start, 1200); }); else setTimeout(start, 1200);
 })();
 ```
 
@@ -55434,6 +55581,17 @@ html.s5hs-lock{overflow:hidden}
 :root[data-theme="dark"] .s5ip-need{border-color:#a78bfa;color:#c4b5fd}:root[data-theme="dark"] .s5ip-fillp{border-color:#f59e0b;color:#fbbf24}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .s5ip-need{border-color:#a78bfa;color:#c4b5fd}:root:not([data-theme="light"]) .s5ip-fillp{border-color:#f59e0b;color:#fbbf24}}
 @media (max-width:640px){.s5ip-ex{grid-template-columns:1fr}.s5ip{padding:10px 12px}}
+/* §5js (24 XII 2026): one change list and one period switch at the top of a tab */
+.s5js{margin:0 0 18px}.s5js .s5ij-row{padding:9px 14px;margin:0 0 8px}
+.s5js button.s5ij-name,.s5js-name{font:600 15.5px/1.4 var(--sans);color:var(--text);flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.s5js .s5ij-allow{font-size:14px;margin-top:3px}.s5js .s5ij-meta{margin-top:4px}
+.s5js .s5ij-st:disabled{opacity:.6;cursor:default}
+.s5js-last{margin:12px 0 4px;font:15px/1.55 var(--sans);color:var(--text)}
+.s5js-note{margin:12px 0 0;font:13px/1.5 var(--sans);color:var(--muted)}
+.s5js-old{margin:0 0 12px;padding:9px 14px;border-left:4px solid #b45309;background:color-mix(in srgb,#b45309 10%,transparent);font:15px/1.5 var(--sans);color:var(--text)}
+.tabpanel.s5js-alt > .s5bn,.tabpanel.s5js-alt .s5ei,#tab-learn.s5js-on #s5ei-learn{display:none!important}
+.tabpanel.s5ci-on:not(.s5ci-full) > .s5js.s5js.s5js.s5js{display:block!important}
+@media (max-width:600px){.s5js button.s5ij-name,.s5js-name{font-size:15px}}
 ```
 
 ### Pulapka zmierzona przy tej zmianie: „na koncu `<style>`" znaczy W TYM `<style>`

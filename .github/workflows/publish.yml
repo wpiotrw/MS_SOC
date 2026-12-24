@@ -52,6 +52,8 @@ jobs:
           if ! git diff --quiet HEAD -- site; then python3 tools/stamp.py publish "${GITHUB_REF_NAME}" || true; fi
           # CLAUDE.md 5eq: a routine writes its page to site/diff/index.html (evening) or site/week/index.html (morning);
           # the "What changed" app takes those addresses and the routine's page moves to diff/full.html / week/print.html
+          # CLAUDE.md 5js (24 XII 2026): "Executive summary by product" is written from the day's state, never copied
+          python3 tools/exec_summary.py site || true
           python3 tools/changes_page.py site || true
           git add -A site
           if git diff --cached --quiet; then

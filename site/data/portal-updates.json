@@ -2,6 +2,30 @@
  "about": "What changed in the Guardzilla portal itself - written for its readers, newest first. CLAUDE.md 5hz: every change of the portal that a reader can see adds one entry here (id = the section, date = the day it went live).",
  "updates": [
   {
+   "id": "5js",
+   "date": "2026-12-24",
+   "type": "new",
+   "title": "What changed: the same list and period switch in every tab",
+   "text": "Microsoft Learn, Deadlines, Hunting & actions, First-party apps, Products and Component versions now open with a list of what was added, changed and removed. In the other tabs that show changes you can switch the period too: since the last brief, 3, 7 or 14 days. When nothing is new, you see the last change and its date.",
+   "open": "learn"
+  },
+  {
+   "id": "5js-b",
+   "date": "2026-12-24",
+   "type": "fixed",
+   "title": "Microsoft 365 endpoints: an old version is no longer shown as today's",
+   "text": "The tab said that Microsoft published the version of 30 November today. It now shows only versions newer than the last brief, and names the date of the current one.",
+   "open": "m365ep"
+  },
+  {
+   "id": "5js-c",
+   "date": "2026-12-24",
+   "type": "fixed",
+   "title": "Products: the summary covers the last 14 days again",
+   "text": "The executive summary by product still described 19 November to 3 December. It is now written from each day's data.",
+   "open": "products"
+  },
+  {
    "id": "5jr",
    "date": "2026-12-24",
    "type": "new",

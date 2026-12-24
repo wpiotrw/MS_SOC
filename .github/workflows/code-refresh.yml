@@ -97,7 +97,7 @@ jobs:
         run: |
           set -uo pipefail
           python3 tools/changes_page.py site | tee changes.log || true
-          if grep -q 'wrote\|records' changes.log && [ -n "$(git status --porcelain -- site/diff site/week site/data/changes-7d.json site/history)" ]; then echo "changed=1" >> "$GITHUB_OUTPUT"; else echo "changed=0" >> "$GITHUB_OUTPUT"; fi
+          if grep -q 'wrote\|records' changes.log && [ -n "$(git status --porcelain -- site/diff site/week site/data/changes-7d.json site/data/tabchg site/history)" ]; then echo "changed=1" >> "$GITHUB_OUTPUT"; else echo "changed=0" >> "$GITHUB_OUTPUT"; fi
 
       # CLAUDE.md 5in (21 XII 2026): "Confirmed by" chips - who confirms each CVE and story, from files other jobs wrote
       # (msrc.json, threats.json, kql-found.json, detectionsai.json); no network

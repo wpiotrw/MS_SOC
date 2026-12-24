@@ -434,6 +434,17 @@ run now WRITES the day's queries:
 - a day with nothing worth a query is said in the section's `sec-note` with today's date and what was checked — never a
   silent copy of yesterday's list.
 
+**Nothing on the page is carried over as if it were today's (§5js, 24 Dec 2026).** From 3 to 24 December four sections were
+copied unchanged with the previous page. Section D is now written by `tools/exec_summary.py` on publication - do not
+write it by hand. The other three are yours, every morning:
+- **F, Authentication watchlist** (`watchlist` in the state): compare each row with today's items, Learn and Message Center;
+  update what moved, put it first, and write in the `sec-note` the date of THIS read and how many rows moved;
+- **M, Strategic watchlist** (`strategic`): a subject with no new fact for 30 days leaves; a subject the last two weeks brought
+  enters; the `sec-note` says the date and what was exchanged;
+- **Coverage by area** (`coverageByArea`): `Checked on` is the day the area was really read. An area not read today keeps its
+  old date - never stamp today's date on an old read.
+A day with no change is said with today's date and what was checked, never by a silent copy.
+
 Never invent an MC ID, roadmap ID, date, deadline, version number, permission string, role action or KQL table. Unpublished detail is "not stated by Microsoft"; anything inferred is labelled "(inferred)".
 
 # STEP 2b — THE 14-DAY CHANGE LEDGER (`CLAUDE.md` §5aj and §5al are binding in full)

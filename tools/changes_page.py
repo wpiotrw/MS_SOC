@@ -405,6 +405,86 @@ def xcheck_static(path, dc, home="../"):
     return False
 
 
+# ---------------------------------------------------------------- 5js (24 XII 2026): the change list at the top of a tab
+# Owner: "Graph API has the newest changes on top - do the other tabs have it too?" -> one list, one period switch
+# (since the previous brief | 3 | 7 | 14 days) in every tab. Built from the SAME records as /diff/, 14 days back, one small
+# file per tab, read by the page only when the tab is opened; index.json carries the counts for the header and the rail.
+TABCHG = {"learn": "Microsoft Learn", "deadlines": "Deadlines", "hunting": "KQL", "fpa": "First-party apps", "products": "New",
+          "components": "Component versions", "mc": "Message Center", "roadmap": "M365 Roadmap", "radar": "Graph API Radar",
+          "m365ep": "M365 endpoints", "campaigns": "Campaigns", "blogs": "Microsoft Blogs", "community": "Community Articles",
+          "threats": "Threat Research", "msrc": "MSRC", "baselines": "Security baselines"}
+TABCHG_DAYS, TABCHG_PER_DAY = 14, 80
+
+
+def _what(r):
+    """one plain sentence part per change: label, before -> after, note; nothing invented when the record has no field"""
+    out = []
+    if r["tab"] == "KQL":
+        f = (list((r.get("f") or [[]])[0]) + ["", "", "", ""])[:4]
+        return clip("New query \u00b7 " + ("our standing hunting pack" if f[2] == "pack" else " \u00b7 ".join(x for x in (f[2], f[3]) if x) or "KQL library"), 260)
+    for f in (r.get("f") or []):
+        lab, a, b, note = (list(f) + ["", "", "", ""])[:4]
+        if r["tab"] == "Microsoft Learn" and lab == "text":
+            lab, b = "page text edited, lines", b
+        if r["tab"] == "Component versions" and str(lab).startswith("Version on"):
+            lab = "version"
+        v = ("%s \u2192 %s" % (a, b)) if a and b else (b or a or "")
+        t = " ".join(x for x in ((str(lab) + ":") if lab and v else str(lab or ""), str(v)) if x)
+        if note:
+            t += (" \u00b7 " if t else "") + str(note)
+        if t and t not in out:
+            out.append(t)
+    return clip("; ".join(out[:3]) or (r.get("x") or ""), 260)
+
+
+def tab_changes(site, state, ents, hi, prev):
+    far = (dt.date.fromisoformat(hi) - dt.timedelta(days=89)).isoformat()
+    lo = (dt.date.fromisoformat(hi) - dt.timedelta(days=TABCHG_DAYS - 1)).isoformat()
+    recs = merge_register(ents, far)[0] + [r for r in extras(site, state, far, hi) if r["tab"] != "Threat Research"]
+    for i in range(TABCHG_DAYS):                       # a story is one record per DAY here, so 3 days never call an old story new
+        d = (dt.date.fromisoformat(hi) - dt.timedelta(days=i)).isoformat()
+        recs += [r for r in extras(site, state, d, d) if r["tab"] == "Threat Research"]
+    if not any(r["tab"] == "Threat Research" for r in recs):
+        recs += [r for r in extras(site, state, far, hi) if r["tab"] == "Threat Research"]
+    out = os.path.join(site, "data", "tabchg")
+    os.makedirs(out, exist_ok=True)
+    idx, wrote = {}, 0
+    comp = {c.get("id"): c.get("name") for c in state.get("components") or []}
+
+    def put(name, body):
+        p = os.path.join(out, name + ".json")
+        if load(p) != body:
+            json.dump(body, open(p, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+            return 1
+        return 0
+    for key, tab in TABCHG.items():
+        R, seen = [], set()
+        for r in sorted((r for r in recs if r["tab"] == tab and r["d"] <= hi), key=lambda r: r["d"], reverse=True):
+            u = (r["d"], r["k"], r.get("id"), r.get("t"))
+            if u not in seen:
+                seen.add(u)
+                R.append(r)
+        last = R[0]["d"] if R else ""
+        keep = [r for r in R if r["d"] >= lo or r["d"] == last]
+        days = {}
+        rows = []
+        for r in keep:
+            c = days.setdefault(r["d"], {"added": 0, "changed": 0, "removed": 0})
+            c[r["k"]] = c.get(r["k"], 0) + 1
+            if sum(c.values()) <= TABCHG_PER_DAY:
+                rows.append({"d": r["d"], "k": r["k"], "t": clip(comp.get(r.get("id")) or r.get("t") or r.get("id") or "", 200), "id": clip(r.get("id") or "", 200),
+                             "u": r.get("u") or "", "p": clip(r.get("p") or "", 60), "w": _what(r)})
+        since = {"added": 0, "changed": 0, "removed": 0}
+        for d, c in days.items():
+            if d > prev:
+                for k in since:
+                    since[k] += c.get(k, 0)
+        idx[key] = {"since": since, "last": last, "lastN": days.get(last) or {}}
+        wrote += put(key, {"day": hi, "prev": prev, "from": lo, "last": last, "days": days, "rows": rows})
+    wrote += put("index", {"day": hi, "prev": prev, "tabs": idx})
+    return wrote
+
+
 def main(site="site"):
     app_src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "changes_app.html")
     app = open(app_src, encoding="utf-8").read()
@@ -432,6 +512,12 @@ def main(site="site"):
         body = dict(generated=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), **body)
         json.dump(body, open(out, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     wrote = []
+    try:                                               # 5js: never stops the page the run came for
+        nt = tab_changes(site, state, ents, hi, body["previousBrief"])
+        if nt:
+            wrote.append("%d tab lists" % nt)
+    except Exception as ex:
+        print("changes_page: tab lists skipped - %s" % ex)
     for sub, aside, rng in (("diff", "full.html", "brief"), ("week", "print.html", "week")):
         d = os.path.join(site, sub)
         os.makedirs(d, exist_ok=True)
