@@ -7,6 +7,7 @@ https://learn.microsoft.com/en-us/graph/api/accessreviewstage-acceptrecommendati
 https://learn.microsoft.com/en-us/graph/api/agentidentity-update-communicationconfiguration
 https://learn.microsoft.com/en-us/graph/api/approverdelegate-get
 https://learn.microsoft.com/en-us/graph/api/authenticationfeaturetogglepolicy-get
+https://learn.microsoft.com/en-us/graph/api/auth…
 https://learn.microsoft.com/en-us/graph/api/backuprestoreroot-list-activitylogs
 https://learn.microsoft.com/en-us/graph/api/crosstenantaccesspolicyconfigurationdefault-list-m365capabilities
 https://learn.microsoft.com/en-us/graph/api/crosstenantaccesspolicyconfigurationdefault-post-m365capabilities
@@ -167,6 +168,7 @@ https://learn.microsoft.com/en-us/graph/api/resources/security-huntingqueryresul
 https://learn.microsoft.com/en-us/graph/api/resources/security-huntingrowresult
 https://learn.microsoft.com/en-us/graph/api/resources/security-huntingsavedfunction
 https://learn.microsoft.com/en-us/graph/api/resources/security-incidentconfiguration
+https://learn.microsoft.com/en-us/graph/api/resources/security-organizationalscope
 https://learn.microsoft.com/en-us/graph/api/resources/security-processevidence
 https://learn.microsoft.com/en-us/graph/api/resources/security-ruleschedule
 https://learn.microsoft.com/en-us/graph/api/resources/security-sensorcandidate

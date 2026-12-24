@@ -129,6 +129,7 @@ https://learn.microsoft.com/en-us/entra/fundamentals/users-reset-password-azure-
 https://learn.microsoft.com/en-us/entra/fundamentals/whatis
 https://learn.microsoft.com/en-us/entra/fundamentals/whats-new
 https://learn.microsoft.com/en-us/entra/fu…
+https://learn.microsoft.com/en-us/entra/f…
 https://learn.microsoft.com/en-us/entra/global-secure-access/concept-ai-agent-discovery
 https://learn.microsoft.com/en-us/entra/global-secure-access/concept-bring-your-own-device
 https://learn.microsoft.com/en-us/entra/global-secure-access/concept-connector-groups
@@ -365,6 +366,7 @@ https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-authentic
 https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-enable-authenticator-passkey
 https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-mfa-number-match
 https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-mfa-registration-campaign
+https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-migrate-sms-voice-passwordless-phone-sign-in
 https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-set-up-sms-voice-api
 https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-sms-signin
 https://learn.microsoft.com/en-us/entra/identity/authentication/howto-sspr-authenticationdata
