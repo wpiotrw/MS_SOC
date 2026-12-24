@@ -1,8 +1,8 @@
 {
  "key": "graphsp-dev",
- "at": "2026-12-24T09:55Z",
+ "at": "2026-12-24T10:15Z",
  "workflow": "First-party apps tenant snapshot",
- "run": "51559735915",
- "sha": "3ee2f42",
+ "run": "51562886180",
+ "sha": "cccbd8f",
  "note": ""
 }
