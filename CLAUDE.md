@@ -26667,6 +26667,9 @@ zapytaniu (pakiet i `kql` notatki) -> pigulka "rule" i ramka (`window.__socRuleB
 a detection rule". Kiedy dawac `rule`: `routines/poranny-B-publish.md` STEP -1b. Encja Cloud application: Name, nie AppId (AppId = numer z
 listy Microsoft). Regula Sentinel: najwyzej 14 dni wstecz. (5) Poza repo: skrypt Piotra Get-ServicePrincipalCredentials.ps1 i pliki KQL w
 OneDrive. UWAGA: `tools/threats.py` nie ma --help - kazde uruchomienie przebudowuje dane.
+(5iq-c, 24 XII, Piotr: "czy do XDR musi byc wpiety Sentinel?") 23. zapytanie `xdr-cred-added` z `CloudAppEvents`, bez Sentinela, z `rule`.
+Dla zdarzen Entra kolumna IPAddress jest pusta (encji IP nie mapowac), nazwa celu to element Type=1 w RawEventData.Target
+(ObjectId bywa samym identyfikatorem). Tabela AuditLogs w Defender dziala tylko z podlaczonym workspace Sentinel.
 (5iq-b, 24 XII, Piotr: "warto sledzic kazda akcje na credentialach, tez usuwanie"; "przy innych incydentach osobno czy odnosniki?")
 22. zapytanie `cred-changes` (added / removed / changed, sekrety, certyfikaty, sfederowane; bez `rule`, bo rotacja daje szum). Zasada
 w STEP -1b: notatka incydentu ma tylko zapytania specyficzne, reszta przez link do pakietu.

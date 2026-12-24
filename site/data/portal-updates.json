@@ -2,6 +2,14 @@
  "about": "What changed in the Guardzilla portal itself - written for its readers, newest first. CLAUDE.md 5hz: every change of the portal that a reader can see adds one entry here (id = the section, date = the day it went live).",
  "updates": [
   {
+   "id": "5iq-d",
+   "date": "2026-12-24",
+   "type": "new",
+   "title": "Workload identities: added credentials without Sentinel",
+   "text": "A new query finds secrets, certificates and federated credentials added to applications and service principals using only Microsoft Defender XDR. It needs the Microsoft 365 connector in Defender for Cloud Apps and comes with settings for a custom detection rule.",
+   "open": "hunting"
+  },
+  {
    "id": "5iq-c",
    "date": "2026-12-24",
    "type": "new",
