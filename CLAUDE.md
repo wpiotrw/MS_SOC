@@ -26652,6 +26652,22 @@ popoludniowym?" Porownanie zakladek nawigacji z TABS w `changes_app.html`: brako
 `#indev`, `#kql`, `#portal`. Test 30 XI: 88 KQL, 15 Portal, 3 In development. Poza diff zostaja: Overview i Today (zbiorcze),
 Sources (stan linkow - szum), Products, About.
 
+**§5iq (24 XII 2026)** — POSWIADCZENIA NA SERVICE PRINCIPALU, POSWIADCZENIA SFEDEROWANE, KQL -> REGULA. Piotr przyslal artykul Ugura
+Koca (ugurkoc.de, reakcja na przejety SP): "jak sie maja nasze KQL do tych? poswiadczen w service principal nie widac w portalu -
+jak to sprawdzamy?"; "gdzie umiescic, jak zrobic analytic rule w Sentinel i regule w Defender XDR? przy jakich KQL na przyszlosc?".
+(1) BLAD naszych zapytan: `KeyDescription` w AuditLogs zawiera CALA liste kluczy przed i po, a usuniecie klucza ma te sama operacje -
+"Secrets and certificates added" pokazywalo tez usuniecia, a "New credential used" moglo wskazac zla osobe jako dodajaca. Teraz tylko
+klucze nieobecne w `oldValue`. Notatka Storm-3429 szukala zmian tylko NA aplikacjach Ivanti - teraz na wszystkich. Stare pliki
+usuniete z `site/kql` i `index.json` (archiwizator sam nie usuwa wersji zastapionych). (2) Kolumna OnServicePrincipal
+(`TargetResources.type`), nowe: `fic` (Update application + FederatedIdentityCredentials), `key-graph` (SignInActivityId =
+UniqueTokenIdentifier), `xdr-country` (EntraIdSpnSignInEvents; tabela nie ma ID poswiadczenia). Razem 21. (3) Ramka "The credential the
+portal does not show" i uzupelnione "After a detection"; `reading` = linki do artykulow. (4) Pakiet `detection-rules` (bez zapytan):
+blok "From a query to a detection rule" z krokami Sentinel i Defender XDR; `rule` {sentinel, defender, severity, entities} przy
+zapytaniu (pakiet i `kql` notatki) -> pigulka "rule" i ramka (`window.__socRuleBox`), w karcie KQL incydentu przycisk "Turn a query into
+a detection rule". Kiedy dawac `rule`: `routines/poranny-B-publish.md` STEP -1b. Encja Cloud application: Name, nie AppId (AppId = numer z
+listy Microsoft). Regula Sentinel: najwyzej 14 dni wstecz. (5) Poza repo: skrypt Piotra Get-ServicePrincipalCredentials.ps1 i pliki KQL w
+OneDrive. UWAGA: `tools/threats.py` nie ma --help - kazde uruchomienie przebudowuje dane.
+
 **§5ip (23 XII 2026)** — WORKLOAD IDENTITIES: OSOBNY BLOK W HUNTING + STALY ZESTAW KQL. Piotr: "dodajmy co piszesz i radzisz
 wraz z moimi KQL-ami, usunmy identyfikatory i wstawmy informacje, co trzeba wstawic"; "KQL do sledzenia dodawania credentiali
 tez uwzglednij i dopisz w moim katalogu KQL w OneDrive jako oddzielny plik"; "dopisz informacje o CA dla workload identities:
@@ -45321,12 +45337,17 @@ odtad CZTERNASCIE (4-17).**
     /* §5hh: the same queries as files of the KQL library - search them, filter them, open the file */
     var kb = el("button", "s5el-lnk s5hh-tolib", "Open this incident's queries in the KQL library \u203a"); kb.type = "button";
     kb.addEventListener("click", function () { if (window.__socKqlFor) window.__socKqlFor(s.id); }); sum.appendChild(kb);
+    /* §5iq (24 XII 2026, owner: "how to create an analytics rule from these KQL in Sentinel, and the same in Defender XDR") */
+    var rb = el("button", "s5el-lnk s5iq-how", "Turn a query into a detection rule \u203a"); rb.type = "button";
+    rb.addEventListener("click", function () { if (window.__socOpenPack) window.__socOpenPack("detection-rules"); }); sum.appendChild(rb);
     ck.appendChild(sum);
     if (window.__socPackLink) try { window.__socPackLink(s, ck); } catch (e) {}   /* §5ip: the workload identity block for Apps & OAuth incidents */
     function kq(q, host, by) {
       var k = el("div", "s5el-kql"); k.appendChild(el("p", "s5el-kqt", q.title || q.articleTitle || "Hunting query"));
       if (by) k.appendChild(by);
-      var pre = el("pre"); pre.textContent = q.query; k.appendChild(pre); k.appendChild(zcopy(q.query)); host.appendChild(k);
+      var pre = el("pre"); pre.textContent = q.query; k.appendChild(pre); k.appendChild(zcopy(q.query));
+      if (q.rule && window.__socRuleBox) k.appendChild(window.__socRuleBox(q.rule));   /* §5iq */
+      host.appendChild(k);
     }
     function byline(q) {
       var by = el("p", "s5el-mut s5eu-by"); by.appendChild(document.createTextNode([q.author, q.source, q.published ? dmy(q.published) : ""].filter(Boolean).join(" · ") + (q.link ? " — " : "")));
@@ -45361,7 +45382,7 @@ odtad CZTERNASCIE (4-17).**
       KG.push({ g: g, tab: "detections.ai · " + (dai.length + dint.length), cls: "s5ic-kg" });
     }
     if (KG.length < 2) { KG.forEach(function (x) { ck.appendChild(x.g); }); return; }
-    [].slice.call(sum.children).forEach(function (ch) { if (ch !== kb && !ch.classList.contains("s5ez-ks")) ch.remove(); });   /* the tabs carry the counts now */
+    [].slice.call(sum.children).forEach(function (ch) { if (ch !== kb && ch !== rb && !ch.classList.contains("s5ez-ks")) ch.remove(); });   /* the tabs carry the counts now */
     var kbar = el("div", "s5ht-tabs"); kbar.setAttribute("role", "tablist"); ck.appendChild(kbar);
     KG.forEach(function (x, i) {
       var b = el("button", "s5ht-tab " + x.cls + "-t", x.tab); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(i === 0));
@@ -50997,9 +51018,23 @@ odtad CZTERNASCIE (4-17).**
       .then(function (j) { P = (j && j.packs) || []; return P; }).catch(function () { P = []; return P; });
     return loading;
   }
+  /* §5iq: the suggested settings of a query that is worth a detection rule - here and in the incident card */
+  function ruleBox(r) {
+    var b = el("div", "s5iq-rule"); b.appendChild(el("b", null, "As a detection rule"));
+    var ul = el("ul");
+    [["Sentinel analytics rule: ", r.sentinel], ["Defender custom detection: ", r.defender], ["Severity: ", r.severity], ["Entities: ", r.entities]].forEach(function (x) {
+      if (!x[1]) return; var li = el("li"); li.appendChild(el("span", "s5iq-k", x[0])); li.appendChild(document.createTextNode(x[1])); ul.appendChild(li);
+    });
+    b.appendChild(ul);
+    var a = el("button", "s5el-lnk", "How to create the rule, step by step \u203a"); a.type = "button";
+    a.addEventListener("click", function () { window.__socOpenPack("detection-rules"); }); b.appendChild(a);
+    return b;
+  }
+  window.__socRuleBox = ruleBox;
   function row(q) {
     var d = el("details", "s5ip-q"); d.id = "s5ip-q-" + q.id;
     var sm = el("summary"); sm.appendChild(el("span", "s5ip-qt", q.title));
+    if (q.rule) sm.appendChild(el("span", "s5ip-pill s5iq-pill", "rule"));
     if (q.needs) sm.appendChild(el("span", "s5ip-pill s5ip-need", "needs " + q.needs));
     if (q.placeholders) sm.appendChild(el("span", "s5ip-pill s5ip-fillp", "fill in " + q.placeholders));
     d.appendChild(sm);
@@ -51014,6 +51049,7 @@ odtad CZTERNASCIE (4-17).**
       b.appendChild(f);
     }
     var pre = el("pre", "s5ip-pre"); pre.textContent = q.query; b.appendChild(pre);   /* the portal adds "Copy query" to every pre (§5bz) */
+    if (q.rule) b.appendChild(ruleBox(q.rule));
     d.appendChild(b);
     return d;
   }
@@ -51025,7 +51061,7 @@ odtad CZTERNASCIE (4-17).**
       var box = el("details", "s5ip"); box.id = "s5ip-" + pk.id;
       var sm = el("summary"); sm.appendChild(el("span", "s5ip-h", pk.title));
       sm.appendChild(el("span", "s5ip-sub", "\u2013 " + pk.sub));
-      sm.appendChild(el("span", "s5ip-n", (pk.queries || []).length + " queries"));
+      if ((pk.queries || []).length) sm.appendChild(el("span", "s5ip-n", pk.queries.length + " queries"));
       box.appendChild(sm);
       var ex = el("div", "s5ip-ex");
       (pk.explain || []).forEach(function (x) {
@@ -51035,8 +51071,8 @@ odtad CZTERNASCIE (4-17).**
         ex.appendChild(fr);
       });
       box.appendChild(ex);
-      box.appendChild(el("h4", "s5ip-ph", "Standing hunting pack \u2013 Microsoft Sentinel"));
-      box.appendChild(el("p", "s5ip-note", "Syntax of every query is checked with the Kusto parser; none was run against a tenant here, so check the tables exist in your workspace. A value written <PASTE: \u2026> is a placeholder for your own data. The same queries are files of the KQL library (view \u201cHunting packs\u201d). Updated " + (pk.updated || "") + "."));
+      if ((pk.queries || []).length) box.appendChild(el("h4", "s5ip-ph", "Standing hunting pack"));
+      if ((pk.queries || []).length) box.appendChild(el("p", "s5ip-note", "Queries marked \u201crule\u201d are worth an automatic alert. Syntax of every query is checked with the Kusto parser; none was run against a tenant here, so check the tables exist in your workspace. A value written <PASTE: \u2026> is a placeholder for your own data. The same queries are files of the KQL library (view \u201cHunting packs\u201d). Updated " + (pk.updated || "") + "."));
       (pk.groups || []).forEach(function (g) {
         var qs = (pk.queries || []).filter(function (q) { return q.group === g[0]; }); if (!qs.length) return;
         var gb = el("div", "s5ip-g"); gb.appendChild(el("h5", null, g[1] + " \u00b7 " + qs.length));
@@ -51046,6 +51082,11 @@ odtad CZTERNASCIE (4-17).**
         var so = el("div", "s5ip-src"); so.appendChild(el("b", null, "Sources (Microsoft Learn): "));
         pk.sources.forEach(function (s, i) { if (i) so.appendChild(document.createTextNode(" \u00b7 ")); var a = el("a", null, s[0]); a.href = s[1]; a.target = "_blank"; a.rel = "noopener"; so.appendChild(a); });
         box.appendChild(so);
+      }
+      if (pk.reading && pk.reading.length) {   /* §5iq */
+        var rd = el("div", "s5ip-src"); rd.appendChild(el("b", null, "Further reading: "));
+        pk.reading.forEach(function (s, i) { if (i) rd.appendChild(document.createTextNode(" \u00b7 ")); var a = el("a", null, s[0]); a.href = s[1]; a.target = "_blank"; a.rel = "noopener"; rd.appendChild(a); });
+        box.appendChild(rd);
       }
       if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(box, anchor); else tab.insertBefore(box, tab.firstChild);   /* #kql may sit inside a wrapper */
     });
@@ -51291,7 +51332,7 @@ details.s5ei-day[data-kf="new"] .s5ei-tile:not(.s5ei-new),details.s5ei-day[data-
 .s5hh-bt{font:700 13.5px/1.35 var(--sans);color:var(--text);overflow-wrap:anywhere}
 .s5hh-clr{font:700 12.5px/1 var(--sans);color:#fff;background:var(--ok);border:0;border-radius:999px;padding:6px 12px;cursor:pointer}
 .s5hh-kbtn{margin-left:8px;font-weight:700}
-.s5hh-tolib{margin-left:8px;font-weight:700}
+.s5hh-tolib,.s5iq-how{margin-left:8px;font-weight:700}
 .s5bi-skr li.s5bi-relhit{margin:0 12px 0 22px;border-left:4px solid #b45309;padding-left:10px;background:rgba(180,83,9,.10)}
 .s5bi-skr li.s5bi-relhit.s5bi-rel-kql{border-left-color:#1d4ed8;background:rgba(29,78,216,.12)}
 .s5bi-skr li.s5bi-relhead{margin-top:2px;border-radius:0 10px 0 0;font-weight:700}
@@ -55367,6 +55408,10 @@ html.s5hs-lock{overflow:hidden}
 .s5ip-pre{max-height:420px;overflow:auto;font-size:12.5px;line-height:1.45;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2,transparent);white-space:pre}
 .s5ip-src{margin:10px 0 2px;font-size:13px;line-height:1.6;color:var(--muted)}
 .s5ip-lp{margin:8px 0 0}
+.s5iq-rule{margin:8px 0 4px;padding:8px 12px;border-left:3px solid #15803d;border-radius:0 8px 8px 0;background:color-mix(in srgb,#15803d 7%,transparent);font-size:13px;line-height:1.5}
+.s5iq-rule ul{margin:4px 0;padding-left:18px}.s5iq-k{font-weight:600}
+.s5iq-pill{border-color:#15803d;color:#166534}:root[data-theme="dark"] .s5iq-pill{border-color:#4ade80;color:#86efac}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .s5iq-pill{border-color:#4ade80;color:#86efac}}
 :root[data-theme="dark"] .s5ip-need{border-color:#a78bfa;color:#c4b5fd}:root[data-theme="dark"] .s5ip-fillp{border-color:#f59e0b;color:#fbbf24}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .s5ip-need{border-color:#a78bfa;color:#c4b5fd}:root:not([data-theme="light"]) .s5ip-fillp{border-color:#f59e0b;color:#fbbf24}}
 @media (max-width:640px){.s5ip-ex{grid-template-columns:1fr}.s5ip{padding:10px 12px}}

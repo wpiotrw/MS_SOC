@@ -2,6 +2,22 @@
  "about": "What changed in the Guardzilla portal itself - written for its readers, newest first. CLAUDE.md 5hz: every change of the portal that a reader can see adds one entry here (id = the section, date = the day it went live).",
  "updates": [
   {
+   "id": "5iq",
+   "date": "2026-12-24",
+   "type": "new",
+   "title": "From a query to a detection rule: Microsoft Sentinel and Defender XDR",
+   "text": "Hunting & actions has a new block that shows step by step how to turn a KQL query into an analytics rule in Microsoft Sentinel or a custom detection in Microsoft Defender XDR, with the limits that matter: look back, required columns, frequency. Queries worth an automatic alert are marked \"rule\" and carry suggested frequency, severity and entity columns. Every incident card links to the block.",
+   "open": "hunting"
+  },
+  {
+   "id": "5iq-b",
+   "date": "2026-12-24",
+   "type": "fixed",
+   "title": "Workload identities: credentials the portal does not show, and corrected queries",
+   "text": "A secret or certificate placed directly on a service principal is not listed on the app registration page and survives a rotation done there. The Workload identities block explains how to find it, and the queries mark it. If you copied \"Secrets and certificates added\", \"New credential used to sign in\" or the Storm-3429 credential query before 24 December, copy them again: they now return only credentials that were really added, and the Storm-3429 query covers every application. New queries: federated credentials added, what one credential did in Microsoft Graph, and application sign-ins from a new country in Defender XDR.",
+   "open": "hunting"
+  },
+  {
    "id": "5ip-c",
    "date": "2026-12-23",
    "type": "fixed",

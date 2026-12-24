@@ -1,0 +1,23 @@
+// title: Application sign-ins from a new country – Defender XDR, no Sentinel needed
+// date: 2026-12-24
+// product: Entra
+// tables: EntraIdSpnSignInEvents
+// purpose: Hunting pack Workload identities: The same idea on Defender's own sign-in table, ready as a custom detection.
+// source: site/data/hunting-packs.json (Hunting & actions > Workload identities)
+// kind: pack
+// author: GuardZilla (Threat Research)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Application sign-ins from a country the application has not used before (Microsoft Defender XDR advanced hunting)
+// Runs on Defender's own table - no Microsoft Sentinel needed (Entra ID P2). Ready as a custom detection: it returns
+// Timestamp and ReportId of the same event. Run it every 24 hours: Defender then looks back 30 days, which the baseline needs.
+// This table has no credential ID; to find a new secret or certificate you need the Sentinel sign-in table.
+let recent = 1d;
+let known = EntraIdSpnSignInEvents
+    | where Timestamp <= ago(recent) and ErrorCode == 0 and IsManagedIdentity == false
+    | summarize KnownCountries = make_set(Country, 100) by ApplicationId;
+EntraIdSpnSignInEvents
+| where Timestamp > ago(recent) and ErrorCode == 0 and IsManagedIdentity == false and isnotempty(Country)
+| join kind=inner known on ApplicationId
+| where not(set_has_element(KnownCountries, Country))
+| summarize (Timestamp, ReportId) = arg_max(Timestamp, ReportId), SignIns = count(), IPAddress = take_any(IPAddress), IPs = make_set(IPAddress, 20), Resources = make_set(ResourceDisplayName, 10)
+    by ServicePrincipalName, ServicePrincipalId, ApplicationId, Country

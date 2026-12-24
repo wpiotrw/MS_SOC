@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "packs": [
   {
    "id": "workload-identity",
    "title": "Workload identities",
    "sub": "applications and service principals: what they are, what Conditional Access protects, and a standing hunting pack",
-   "updated": "2026-12-23",
+   "updated": "2026-12-24",
    "areas": [
     "Apps & OAuth"
    ],
@@ -40,6 +40,17 @@
       "A secret works for one application only. To add a secret to ANOTHER application, the compromised one needs a right to manage applications in your tenant: Application.ReadWrite.All (all app registrations and service principals, their secrets and certificates included), AppRoleAssignment.ReadWrite.All (it can grant any application permission, to itself too – Microsoft warns it can raise its own privileges), RoleManagement.ReadWrite.Directory, or a directory role such as Application Administrator, Cloud Application Administrator, Privileged Role Administrator or Global Administrator. Application.ReadWrite.OwnedBy limits this to the apps it owns.",
       "Integrations such as ITSM and backup often get such rights. The attacker then uses app A's rights to add his own secret to app B and signs in as B – so rotating A's secret alone changes nothing. In ConnectWise one application gave itself Global Administrator.",
       "Prevention starts with a list: which applications in your tenant hold these rights. The query “Privileged permissions and directory roles given to applications” shows the grants of the last 90 days; the current state comes from Microsoft Graph (app role assignments of the Microsoft Graph service principal and directory role assignments of service principals)."
+     ]
+    },
+    {
+     "h": "The credential the portal does not show",
+     "kind": "warn",
+     "p": [
+      "A secret or certificate can sit in two places: on the application object (App registrations › Certificates & secrets) or directly on the service principal. The second one is not on the app registration page. Rotating the secret there leaves it in place, so an attacker who added his own secret to the service principal still signs in.",
+      "See what was added: the query “Secrets and certificates added”, column OnServicePrincipal. It reaches back only as far as your log retention.",
+      "See what is there now: in Microsoft Graph PowerShell, Get-MgServicePrincipal -All -Property displayName,appId,servicePrincipalType,passwordCredentials,keyCredentials. For managed identities certificates are normal, and so are keys with usage Sign (SAML token signing). Investigate a password, or a key with usage Verify, that you cannot explain.",
+      "A third place is the federated credential on the application: no secret at all, only trust in an outside issuer. Check Get-MgApplicationFederatedIdentityCredential for every application.",
+      "Prevention: Microsoft is turning on “Block foreign service principal credentials” in all tenants gradually from 7 December 2026. It covers only apps registered in another tenant. For your own apps turn on “Block service principal credentials” (Enterprise apps › Application policies) or app instance property lock, which is on by default for new applications since June 2026. Neither removes credentials that already exist."
      ]
     },
     {
@@ -81,8 +92,9 @@
      "kind": "steps",
      "p": [
       "List every credential added since the suspected start (“Secrets and certificates added”) and every key used in sign-ins (“New credential used”).",
-      "Remove unknown secrets and certificates and rotate the credentials of every application the compromised one could change – not only the stolen secret.",
-      "Vendor multitenant app: disable its service principal (Enterprise applications › Properties › Enabled for users to sign-in = No) or remove the consent until the vendor confirms the fix.",
+      "Remove unknown secrets, certificates and federated credentials – on the application AND on its service principal – and rotate the credentials of every application the compromised one could change – not only the stolen secret.",
+      "First disable, do not delete: Enterprise applications › Properties › Enabled for users to sign-in = No. It stops new tokens and keeps the evidence. For a vendor's multitenant app keep it disabled until the vendor confirms the fix.",
+      "Tokens already issued usually live 60–90 minutes more – keep watching. Only single-tenant apps that call Microsoft Graph with continuous access evaluation (client capability cp1) are cut off at once.",
       "Check app role assignments, delegated grants and owners added in the same period, and Conditional Access changes.",
       "Use Microsoft Graph activity logs to see what the application read: mailboxes, directory, files."
      ]
@@ -111,7 +123,7 @@
      "id": "new-key",
      "group": "signin",
      "title": "New credential used to sign in as an application – and who added it",
-     "purpose": "A key the application has not used in 30 days is a new secret or certificate. This is how Microsoft tied the Storm-3429 sign-ins to secrets the attacker created. No vendor ranges needed.",
+     "purpose": "A credential the application has not used in 30 days – secret, certificate or federated credential – is a new way in. This is how Microsoft tied the Storm-3429 sign-ins to secrets the attacker created. No vendor ranges needed.",
      "author": "GuardZilla (Threat Research)",
      "needs": "",
      "tables": [
@@ -120,7 +132,13 @@
      ],
      "fill": [],
      "placeholders": 0,
-     "query": "// New credential used to sign in as an application - and who added it (Microsoft Sentinel)\n// No vendor IP ranges needed. Every application sign-in records the ID of the key it used\n// (ServicePrincipalCredentialKeyId). A key the application has not used in the baseline period is a new\n// secret or certificate. This is how Microsoft tied the Storm-3429 sign-ins to the secrets the attacker created.\n// The second part looks the key up in the audit log (KeyIdentifier in KeyDescription): who added it, and when.\n// A legitimate rotation shows up too - AddedBy tells you whether it was your administrator or the application itself.\nlet baseline = 30d;      // what counts as \"known\"\nlet recent = 1d;         // the window you check\nlet knownKeys = AADServicePrincipalSignInLogs\n    | where TimeGenerated between (ago(baseline) .. ago(recent))\n    | where ResultType == \"0\" and isnotempty(ServicePrincipalCredentialKeyId)\n    | distinct AppId, ServicePrincipalCredentialKeyId;\nlet addedKeys = AuditLogs\n    | where TimeGenerated > ago(baseline) and Result =~ \"success\"\n    | where OperationName == \"Add service principal credentials\" or OperationName has \"Certificates and secrets management\"\n    | mv-expand mp = TargetResources[0].modifiedProperties\n    | where tostring(mp.displayName) == \"KeyDescription\"\n    | mv-expand KeyId = extract_all(@\"KeyIdentifier=([0-9a-fA-F-]{36})\", tostring(mp.newValue))\n    | extend KeyId = tolower(tostring(KeyId)),\n             Actor = coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName))\n    | summarize AddedAt = max(TimeGenerated), AddedBy = make_set(Actor, 5), AddedTo = make_set(tostring(TargetResources[0].displayName), 5) by KeyId;\nAADServicePrincipalSignInLogs\n| where TimeGenerated > ago(recent)\n| where ResultType == \"0\" and isnotempty(ServicePrincipalCredentialKeyId)\n| join kind=leftanti knownKeys on AppId, ServicePrincipalCredentialKeyId\n| extend KeyId = tolower(ServicePrincipalCredentialKeyId)\n| summarize SignIns = count(), FirstSeen = min(TimeGenerated), IPs = make_set(IPAddress, 20),\n            ASNs = make_set(AutonomousSystemNumber, 10), CredentialType = make_set(ClientCredentialType, 5)\n    by ServicePrincipalName, AppId, KeyId\n| join kind=leftouter addedKeys on KeyId\n| project FirstSeen, ServicePrincipalName, AppId, KeyId, AddedAt, AddedBy, AddedTo, SignIns, IPs, ASNs, CredentialType\n| order by FirstSeen desc\n"
+     "query": "// New credential used to sign in as an application - and who added it (Microsoft Sentinel)\n// No vendor IP ranges needed. Every application sign-in records the ID of the credential it used: a secret or certificate\n// (ServicePrincipalCredentialKeyId) or a federated credential (FederatedCredentialId). An ID the application has not used in\n// the baseline period is a new way in. This is how Microsoft tied the Storm-3429 sign-ins to the secrets the attacker created.\n// The second part looks the ID up in the audit log: who added it, when, and whether it sits on the service principal\n// (OnServicePrincipal = true: not shown on the app registration page).\n// A legitimate rotation shows up too. Empty AddedBy = added before the baseline period, or the log is missing.\nlet baseline = 30d;      // what counts as \"known\" (a Sentinel analytics rule reads at most 14 days: use 14d there)\nlet recent = 1d;         // the window you check\nlet signIns = AADServicePrincipalSignInLogs\n    | where TimeGenerated > ago(baseline) and ResultType == \"0\"\n    | extend CredId = tolower(iff(isnotempty(ServicePrincipalCredentialKeyId), ServicePrincipalCredentialKeyId, FederatedCredentialId))\n    | where isnotempty(CredId);\nlet known = signIns | where TimeGenerated <= ago(recent) | distinct AppId, CredId;\nlet changes = AuditLogs\n    | where TimeGenerated > ago(baseline) and Result =~ \"success\"\n    | where OperationName has \"service principal credentials\" or OperationName has \"Certificates and secrets management\"\n        or OperationName in (\"Add service principal\", \"Update service principal\", \"Update application\")\n    | mv-expand tr = TargetResources\n    | mv-expand mp = tr.modifiedProperties\n    | where tostring(mp.displayName) in (\"KeyDescription\", \"FederatedIdentityCredentials\")\n    | extend OldValue = tostring(mp.oldValue), NewValue = replace_string(tostring(mp.newValue), \"\\\\\", \"\")\n    | mv-expand Id = extract_all(@'(?:KeyIdentifier=|\"Id\":\\s*\")([0-9a-fA-F-]{36})', NewValue)\n    | extend CredId = tolower(tostring(Id))\n    | where not(OldValue contains CredId)                  // the record lists every credential - keep only the added one\n    | extend Actor = coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName))\n    | summarize AddedAt = min(TimeGenerated), AddedBy = make_set(Actor, 5), AddedTo = make_set(tostring(tr.displayName), 5),\n                OnServicePrincipal = countif(tostring(tr.type) =~ \"ServicePrincipal\") > 0 by CredId;\nsignIns\n| where TimeGenerated > ago(recent)\n| join kind=leftanti known on AppId, CredId\n| summarize SignIns = count(), TimeGenerated = min(TimeGenerated), IP = take_any(IPAddress), IPs = make_set(IPAddress, 20),\n            ASNs = make_set(AutonomousSystemNumber, 10), CredentialType = make_set(ClientCredentialType, 5)\n    by ServicePrincipalName, AppId, CredId\n| join kind=leftouter changes on CredId\n| project TimeGenerated, ServicePrincipalName, AppId, CredId, OnServicePrincipal, AddedAt, AddedBy, AddedTo, SignIns, IP, IPs, ASNs, CredentialType\n| order by TimeGenerated desc\n",
+     "rule": {
+      "sentinel": "every 1 day, look back 14 days; set baseline to 14d",
+      "defender": "every 24 hours, lookback 30 days on Sentinel data",
+      "severity": "High",
+      "entities": "Cloud application (Name): ServicePrincipalName; IP: IP"
+     }
     },
     {
      "id": "new-asn",
@@ -134,7 +152,33 @@
      ],
      "fill": [],
      "placeholders": 0,
-     "query": "// Application sign-ins from a network (ASN) the application has not used before (Microsoft Sentinel)\n// No vendor IP ranges needed. A vendor's integration usually runs from a few fixed networks; a new ASN\n// (for example a hosting provider instead of the vendor's cloud) says more than a new IP address.\nlet baseline = 30d;\nlet recent = 1d;\nlet known = AADServicePrincipalSignInLogs\n    | where TimeGenerated between (ago(baseline) .. ago(recent)) and ResultType == \"0\"\n    | summarize KnownASN = make_set(AutonomousSystemNumber, 200) by AppId;\nAADServicePrincipalSignInLogs\n| where TimeGenerated > ago(recent) and ResultType == \"0\"\n| join kind=inner known on AppId          // applications with no history at all are covered by the new-key query\n| where not(set_has_element(KnownASN, AutonomousSystemNumber))\n| extend Country = tostring(parse_json(LocationDetails).countryOrRegion)\n| summarize SignIns = count(), First = min(TimeGenerated), NewIPs = make_set(IPAddress, 20),\n            NewASN = make_set(AutonomousSystemNumber, 10), Countries = make_set(Country, 10),\n            Resources = make_set(ResourceDisplayName, 10)\n    by ServicePrincipalName, AppId, AppOwnerTenantId\n| order by SignIns desc\n"
+     "query": "// Application sign-ins from a network (ASN) the application has not used before (Microsoft Sentinel)\n// No vendor IP ranges needed. A vendor's integration usually runs from a few fixed networks; a new ASN\n// (for example a hosting provider instead of the vendor's cloud) says more than a new IP address.\nlet baseline = 30d;      // a Sentinel analytics rule reads at most 14 days: use 14d there\nlet recent = 1d;\nlet known = AADServicePrincipalSignInLogs\n    | where TimeGenerated between (ago(baseline) .. ago(recent)) and ResultType == \"0\"\n    | summarize KnownASN = make_set(AutonomousSystemNumber, 200) by AppId;\nAADServicePrincipalSignInLogs\n| where TimeGenerated > ago(recent) and ResultType == \"0\"\n| join kind=inner known on AppId          // applications with no history at all are covered by the new-key query\n| where not(set_has_element(KnownASN, AutonomousSystemNumber))\n| extend Country = tostring(parse_json(LocationDetails).countryOrRegion)\n| summarize SignIns = count(), TimeGenerated = min(TimeGenerated), IP = take_any(IPAddress), NewIPs = make_set(IPAddress, 20),\n            NewASN = make_set(AutonomousSystemNumber, 10), Countries = make_set(Country, 10),\n            Resources = make_set(ResourceDisplayName, 10)\n    by ServicePrincipalName, AppId, AppOwnerTenantId\n| order by SignIns desc\n",
+     "rule": {
+      "sentinel": "every 1 day, look back 14 days; set baseline to 14d",
+      "defender": "every 24 hours, lookback 30 days on Sentinel data",
+      "severity": "Medium",
+      "entities": "Cloud application (Name): ServicePrincipalName; IP: IP"
+     }
+    },
+    {
+     "id": "xdr-country",
+     "group": "signin",
+     "title": "Application sign-ins from a new country – Defender XDR, no Sentinel needed",
+     "purpose": "The same idea on Defender's own sign-in table, ready as a custom detection.",
+     "author": "GuardZilla (Threat Research)",
+     "needs": "Entra ID P2",
+     "tables": [
+      "EntraIdSpnSignInEvents"
+     ],
+     "fill": [],
+     "placeholders": 0,
+     "query": "// Application sign-ins from a country the application has not used before (Microsoft Defender XDR advanced hunting)\n// Runs on Defender's own table - no Microsoft Sentinel needed (Entra ID P2). Ready as a custom detection: it returns\n// Timestamp and ReportId of the same event. Run it every 24 hours: Defender then looks back 30 days, which the baseline needs.\n// This table has no credential ID; to find a new secret or certificate you need the Sentinel sign-in table.\nlet recent = 1d;\nlet known = EntraIdSpnSignInEvents\n    | where Timestamp <= ago(recent) and ErrorCode == 0 and IsManagedIdentity == false\n    | summarize KnownCountries = make_set(Country, 100) by ApplicationId;\nEntraIdSpnSignInEvents\n| where Timestamp > ago(recent) and ErrorCode == 0 and IsManagedIdentity == false and isnotempty(Country)\n| join kind=inner known on ApplicationId\n| where not(set_has_element(KnownCountries, Country))\n| summarize (Timestamp, ReportId) = arg_max(Timestamp, ReportId), SignIns = count(), IPAddress = take_any(IPAddress), IPs = make_set(IPAddress, 20), Resources = make_set(ResourceDisplayName, 10)\n    by ServicePrincipalName, ServicePrincipalId, ApplicationId, Country\n",
+     "rule": {
+      "sentinel": "",
+      "defender": "every 24 hours (lookback is then 30 days)",
+      "severity": "Medium",
+      "entities": "IP: IPAddress"
+     }
     },
     {
      "id": "failed",
@@ -162,13 +206,19 @@
      ],
      "fill": [],
      "placeholders": 0,
-     "query": "// Workload identity risk from Microsoft Entra ID Protection (Microsoft Sentinel)\n// Needs Workload Identities Premium and the Entra diagnostic categories ServicePrincipalRiskEvents and\n// RiskyServicePrincipals. Detections include leaked credentials, suspicious sign-ins and anomalous activity;\n// KeyIds names the credential involved - compare it with the new-key query.\nAADServicePrincipalRiskEvents\n| where TimeGenerated > ago(30d)\n| extend Country = tostring(Location.countryOrRegion)\n| project TimeGenerated, ServicePrincipalDisplayName, AppId, ServicePrincipalId, RiskEventType, RiskLevel, RiskState,\n          RiskDetail, IpAddress, Country, KeyIds, DetectionTimingType, AdditionalInfo\n| order by TimeGenerated desc\n"
+     "query": "// Workload identity risk from Microsoft Entra ID Protection (Microsoft Sentinel)\n// Needs Workload Identities Premium and the Entra diagnostic categories ServicePrincipalRiskEvents and\n// RiskyServicePrincipals. Detections include leaked credentials, suspicious sign-ins and anomalous activity;\n// KeyIds names the credential involved - compare it with the new-key query.\nAADServicePrincipalRiskEvents\n| where TimeGenerated > ago(30d)\n| extend Country = tostring(Location.countryOrRegion)\n| project TimeGenerated, ServicePrincipalDisplayName, AppId, ServicePrincipalId, RiskEventType, RiskLevel, RiskState,\n          RiskDetail, IpAddress, Country, KeyIds, DetectionTimingType, AdditionalInfo\n| order by TimeGenerated desc\n",
+     "rule": {
+      "sentinel": "every 1 hour, look back 1 hour; set ago in the query to 1h",
+      "defender": "every hour on Sentinel data",
+      "severity": "High",
+      "entities": "IP: IpAddress; Cloud application (Name): ServicePrincipalDisplayName"
+     }
     },
     {
      "id": "cred-added",
      "group": "creds",
-     "title": "Secrets and certificates added to applications – added by an application first",
-     "purpose": "In Ivanti and ConnectWise the attacker, signed in as one application, added his own secrets to other applications.",
+     "title": "Secrets and certificates added to applications and service principals – hidden ones first",
+     "purpose": "Only keys that are really new. OnServicePrincipal marks a credential placed directly on the service principal: it is not shown on the app registration page and survives a rotation done there. ByApp marks an application adding it.",
      "author": "GuardZilla (Threat Research)",
      "needs": "",
      "tables": [
@@ -176,7 +226,33 @@
      ],
      "fill": [],
      "placeholders": 0,
-     "query": "// Secrets and certificates added to applications and service principals - added BY AN APPLICATION first (Microsoft Sentinel)\n// In Ivanti (Storm-3429) and ConnectWise (Storm-0940) the attacker, signed in as one application, added his own\n// secrets to other applications. A credential added by an application rather than a person is the first thing to check.\nlet lookback = 30d;\nAuditLogs\n| where TimeGenerated > ago(lookback) and Result =~ \"success\"\n| where OperationName == \"Add service principal credentials\" or OperationName has \"Certificates and secrets management\"\n| extend ByApp = isnotempty(tostring(InitiatedBy.app.servicePrincipalId))\n| extend Actor = iff(ByApp, tostring(InitiatedBy.app.displayName), tostring(InitiatedBy.user.userPrincipalName)),\n         ActorIP = coalesce(tostring(InitiatedBy.user.ipAddress), tostring(InitiatedBy.app.ipAddress)),\n         Target = tostring(TargetResources[0].displayName), TargetType = tostring(TargetResources[0].type)\n| mv-apply mp = TargetResources[0].modifiedProperties on (\n    where tostring(mp.displayName) == \"KeyDescription\"\n    | summarize NewKeys = make_list(tostring(mp.newValue)))\n| project TimeGenerated, Actor, ByApp, ActorIP, Target, TargetType, OperationName, NewKeys, CorrelationId\n| order by ByApp desc, TimeGenerated desc\n"
+     "query": "// Secrets and certificates added to applications and service principals - hidden ones and those added BY AN APPLICATION first (Microsoft Sentinel)\n// A credential can sit in two places: on the application object (App registrations > Certificates & secrets) or directly on\n// the service principal. The second kind is NOT shown on the app registration page and survives a rotation done there.\n// OnServicePrincipal = true marks it. The audit record holds the whole list of keys before and after the change, and a\n// removal is logged under the same operation - so only keys that are new in the list are returned.\nlet lookback = 30d;\nAuditLogs\n| where TimeGenerated > ago(lookback) and Result =~ \"success\"\n| where OperationName has \"service principal credentials\" or OperationName has \"Certificates and secrets management\"\n    or OperationName in (\"Add service principal\", \"Update service principal\")   // a key given at creation or by a direct update\n| where OperationName !startswith \"Remove\"\n| extend ByApp = isnotempty(tostring(InitiatedBy.app.servicePrincipalId))\n| extend Actor = iff(ByApp, tostring(InitiatedBy.app.displayName), tostring(InitiatedBy.user.userPrincipalName)),\n         ActorIP = coalesce(tostring(InitiatedBy.user.ipAddress), tostring(InitiatedBy.app.ipAddress))\n| mv-expand tr = TargetResources\n| extend Target = tostring(tr.displayName), TargetId = tostring(tr.id), OnServicePrincipal = tostring(tr.type) =~ \"ServicePrincipal\"\n| mv-expand mp = tr.modifiedProperties\n| where tostring(mp.displayName) == \"KeyDescription\"\n| extend OldKeys = tostring(mp.oldValue)\n| mv-expand K = extract_all(@\"KeyIdentifier=([0-9a-fA-F-]{36}),KeyType=([^,\\]]*),KeyUsage=([^,\\]]*)(?:,DisplayName=([^\\]]*))?\", tostring(mp.newValue))\n| extend KeyId = tolower(tostring(K[0])), KeyType = tostring(K[1]), KeyUsage = tostring(K[2]), KeyName = tostring(K[3])\n| where not(OldKeys contains KeyId)                        // new in the list = really added\n| summarize TimeGenerated = min(TimeGenerated), Operations = make_set(OperationName, 5)\n    by KeyId, KeyType, KeyUsage, KeyName, Target, TargetId, OnServicePrincipal, Actor, ByApp, ActorIP, CorrelationId\n| project TimeGenerated, OnServicePrincipal, ByApp, Actor, ActorIP, Target, KeyType, KeyUsage, KeyName, KeyId, Operations, TargetId, CorrelationId\n| order by OnServicePrincipal desc, ByApp desc, TimeGenerated desc\n// KeyUsage \"Verify\" = used to sign in as the application. \"Sign\" = signs SAML tokens (normal for SAML single sign-on apps).\n",
+     "rule": {
+      "sentinel": "every 1 hour, look back 1 hour; set lookback (or ago) in the query to 1h",
+      "defender": "every hour on Sentinel data",
+      "severity": "High when OnServicePrincipal or ByApp is true, otherwise Low",
+      "entities": "Account: Actor; IP: ActorIP; Cloud application (Name): Target"
+     }
+    },
+    {
+     "id": "fic",
+     "group": "creds",
+     "title": "Federated credentials added or changed – a way in without any secret",
+     "purpose": "The application starts to trust tokens of an outside issuer, such as a GitHub repository. Logged only as “Update application”, so credential rules miss it.",
+     "author": "GuardZilla (Threat Research)",
+     "needs": "",
+     "tables": [
+      "AuditLogs"
+     ],
+     "fill": [],
+     "placeholders": 0,
+     "query": "// Federated credentials added or changed on applications - a way in without any secret (Microsoft Sentinel)\n// A federated credential makes the application trust tokens of an outside issuer (GitHub Actions, another identity provider).\n// Nothing is added under secrets or certificates, and the audit log records only \"Update application\" - so a rule that\n// watches credential operations does not see it. Check the issuer and the subject: do you own that repository or tenant?\nlet lookback = 30d;\nAuditLogs\n| where TimeGenerated > ago(lookback) and Result =~ \"success\"\n| where OperationName == \"Update application\"\n| extend ByApp = isnotempty(tostring(InitiatedBy.app.servicePrincipalId))\n| extend Actor = iff(ByApp, tostring(InitiatedBy.app.displayName), tostring(InitiatedBy.user.userPrincipalName)),\n         ActorIP = coalesce(tostring(InitiatedBy.user.ipAddress), tostring(InitiatedBy.app.ipAddress))\n| mv-expand tr = TargetResources\n| mv-expand mp = tr.modifiedProperties\n| where tostring(mp.displayName) == \"FederatedIdentityCredentials\"\n| extend OldValue = replace_string(tostring(mp.oldValue), \"\\\\\", \"\"), NewValue = replace_string(tostring(mp.newValue), \"\\\\\", \"\")\n| extend OldIds = extract_all(@'\"Id\":\\s*\"([^\"]+)\"', OldValue), NewIds = extract_all(@'\"Id\":\\s*\"([^\"]+)\"', NewValue)\n| extend AddedIds = set_difference(coalesce(NewIds, dynamic([])), coalesce(OldIds, dynamic([]))),\n         RemovedIds = set_difference(coalesce(OldIds, dynamic([])), coalesce(NewIds, dynamic([])))\n| extend Change = case(array_length(AddedIds) > 0, \"added\", array_length(RemovedIds) > 0, \"removed\", \"changed\"),\n         Issuers = extract_all(@'\"Issuer\":\\s*\"([^\"]+)\"', NewValue), Subjects = extract_all(@'\"Subject\":\\s*\"([^\"]+)\"', NewValue)\n| where Change != \"removed\"\n| project TimeGenerated, Change, ByApp, Actor, ActorIP, Application = tostring(tr.displayName), Issuers, Subjects, AddedIds, OldValue, NewValue, CorrelationId\n| order by ByApp desc, TimeGenerated desc\n",
+     "rule": {
+      "sentinel": "every 1 hour, look back 1 hour; set lookback (or ago) in the query to 1h",
+      "defender": "every hour on Sentinel data",
+      "severity": "High",
+      "entities": "Account: Actor; IP: ActorIP; Cloud application (Name): Application"
+     }
     },
     {
      "id": "priv-grants",
@@ -190,7 +266,13 @@
      ],
      "fill": [],
      "placeholders": 0,
-     "query": "// Privileged permissions and directory roles given to applications in the last 90 days (Microsoft Sentinel)\n// A secret works for one application only. To add secrets to OTHER applications, or to raise its own rights, an\n// application needs one of the permissions or roles below. Tier 1 lets it take over other applications or the tenant;\n// tier 2 is broad. ByApp = true means an application gave the right - that is the escalation itself.\n// The audit log only goes back as far as your retention. For the current state list, in Microsoft Graph PowerShell, the app role\n// assignments of the Microsoft Graph service principal (Get-MgServicePrincipalAppRoleAssignedTo) and the directory role\n// assignments whose principal is a service principal (Get-MgRoleManagementDirectoryRoleAssignment -ExpandProperty principal).\nlet lookback = 90d;\nlet Tier1Perms = dynamic([\"Application.ReadWrite.All\", \"AppRoleAssignment.ReadWrite.All\", \"RoleManagement.ReadWrite.Directory\"]);\nlet Tier2Perms = dynamic([\"Application.ReadWrite.OwnedBy\", \"Directory.ReadWrite.All\", \"Policy.ReadWrite.ConditionalAccess\",\n                          \"RoleAssignmentSchedule.ReadWrite.Directory\", \"PrivilegedAccess.ReadWrite.AzureADGroup\",\n                          \"Mail.ReadWrite\", \"full_access_as_app\"]);\nlet Tier1Roles = dynamic([\"Global Administrator\", \"Privileged Role Administrator\", \"Privileged Authentication Administrator\",\n                          \"Application Administrator\", \"Cloud Application Administrator\"]);\nlet Base = AuditLogs\n    | where TimeGenerated > ago(lookback) and Result =~ \"success\"\n    | extend Actor = coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName)),\n             ByApp = isnotempty(tostring(InitiatedBy.app.servicePrincipalId)),\n             ActorIP = coalesce(tostring(InitiatedBy.user.ipAddress), tostring(InitiatedBy.app.ipAddress));\nlet AppPerms = Base\n    | where OperationName == \"Add app role assignment to service principal\"\n    | mv-apply mp = TargetResources[0].modifiedProperties on (\n        summarize P = make_bag(bag_pack(tostring(mp.displayName), trim(@'\"', tostring(mp.newValue)))))\n    | extend Right = tostring(P[\"AppRole.Value\"]), Grantee = tostring(P[\"ServicePrincipal.DisplayName\"]),\n             GranteeAppId = tostring(P[\"ServicePrincipal.AppId\"]), Resource = tostring(TargetResources[0].displayName)\n    | where Right in (Tier1Perms) or Right in (Tier2Perms)\n    | extend Kind = \"Application permission\", Tier = iff(Right in (Tier1Perms), 1, 2);\nlet DirRoles = Base\n    | where OperationName has \"member to role\"            // Add member to role, Add eligible member to role, ... in PIM\n    | where OperationName startswith \"Add\"\n    | mv-expand tr = TargetResources\n    | extend TType = tostring(tr.type), TName = tostring(tr.displayName), TId = tostring(tr.id), TProps = tostring(tr.modifiedProperties)\n    | summarize Grantee = take_anyif(TName, TType =~ \"ServicePrincipal\"), GranteeId = take_anyif(TId, TType =~ \"ServicePrincipal\"),\n                RoleTarget = take_anyif(TName, TType =~ \"Role\"), Props = make_list(TProps)\n        by TimeGenerated, OperationName, CorrelationId, Actor, ByApp, ActorIP\n    | where isnotempty(Grantee)                            // only roles given to a service principal\n    | extend Right = coalesce(extract(@'Role\\.DisplayName[^}]*?newValue[^A-Za-z]*([A-Za-z][^\"\\\\]+)', 1, tostring(Props)), RoleTarget)\n    | extend Kind = \"Directory role\", Tier = iff(Right in (Tier1Roles), 1, 2), Resource = \"Microsoft Entra ID\", GranteeAppId = \"\";\nunion AppPerms, DirRoles\n| project TimeGenerated, Tier, Kind, Right, Grantee, GranteeAppId, Resource, Actor, ByApp, ActorIP, OperationName, CorrelationId\n| order by Tier asc, ByApp desc, TimeGenerated desc\n"
+     "query": "// Privileged permissions and directory roles given to applications in the last 90 days (Microsoft Sentinel)\n// A secret works for one application only. To add secrets to OTHER applications, or to raise its own rights, an\n// application needs one of the permissions or roles below. Tier 1 lets it take over other applications or the tenant;\n// tier 2 is broad. ByApp = true means an application gave the right - that is the escalation itself.\n// The audit log only goes back as far as your retention. For the current state list, in Microsoft Graph PowerShell, the app role\n// assignments of the Microsoft Graph service principal (Get-MgServicePrincipalAppRoleAssignedTo) and the directory role\n// assignments whose principal is a service principal (Get-MgRoleManagementDirectoryRoleAssignment -ExpandProperty principal).\nlet lookback = 90d;\nlet Tier1Perms = dynamic([\"Application.ReadWrite.All\", \"AppRoleAssignment.ReadWrite.All\", \"RoleManagement.ReadWrite.Directory\"]);\nlet Tier2Perms = dynamic([\"Application.ReadWrite.OwnedBy\", \"Directory.ReadWrite.All\", \"Policy.ReadWrite.ConditionalAccess\",\n                          \"RoleAssignmentSchedule.ReadWrite.Directory\", \"PrivilegedAccess.ReadWrite.AzureADGroup\",\n                          \"Mail.ReadWrite\", \"full_access_as_app\"]);\nlet Tier1Roles = dynamic([\"Global Administrator\", \"Privileged Role Administrator\", \"Privileged Authentication Administrator\",\n                          \"Application Administrator\", \"Cloud Application Administrator\"]);\nlet Base = AuditLogs\n    | where TimeGenerated > ago(lookback) and Result =~ \"success\"\n    | extend Actor = coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName)),\n             ByApp = isnotempty(tostring(InitiatedBy.app.servicePrincipalId)),\n             ActorIP = coalesce(tostring(InitiatedBy.user.ipAddress), tostring(InitiatedBy.app.ipAddress));\nlet AppPerms = Base\n    | where OperationName == \"Add app role assignment to service principal\"\n    | mv-apply mp = TargetResources[0].modifiedProperties on (\n        summarize P = make_bag(bag_pack(tostring(mp.displayName), trim(@'\"', tostring(mp.newValue)))))\n    | extend Right = tostring(P[\"AppRole.Value\"]), Grantee = tostring(P[\"ServicePrincipal.DisplayName\"]),\n             GranteeAppId = tostring(P[\"ServicePrincipal.AppId\"]), Resource = tostring(TargetResources[0].displayName)\n    | where Right in (Tier1Perms) or Right in (Tier2Perms)\n    | extend Kind = \"Application permission\", Tier = iff(Right in (Tier1Perms), 1, 2);\nlet DirRoles = Base\n    | where OperationName has \"member to role\"            // Add member to role, Add eligible member to role, ... in PIM\n    | where OperationName startswith \"Add\"\n    | mv-expand tr = TargetResources\n    | extend TType = tostring(tr.type), TName = tostring(tr.displayName), TId = tostring(tr.id), TProps = tostring(tr.modifiedProperties)\n    | summarize Grantee = take_anyif(TName, TType =~ \"ServicePrincipal\"), GranteeId = take_anyif(TId, TType =~ \"ServicePrincipal\"),\n                RoleTarget = take_anyif(TName, TType =~ \"Role\"), Props = make_list(TProps)\n        by TimeGenerated, OperationName, CorrelationId, Actor, ByApp, ActorIP\n    | where isnotempty(Grantee)                            // only roles given to a service principal\n    | extend Right = coalesce(extract(@'Role\\.DisplayName[^}]*?newValue[^A-Za-z]*([A-Za-z][^\"\\\\]+)', 1, tostring(Props)), RoleTarget)\n    | extend Kind = \"Directory role\", Tier = iff(Right in (Tier1Roles), 1, 2), Resource = \"Microsoft Entra ID\", GranteeAppId = \"\";\nunion AppPerms, DirRoles\n| project TimeGenerated, Tier, Kind, Right, Grantee, GranteeAppId, Resource, Actor, ByApp, ActorIP, OperationName, CorrelationId\n| order by Tier asc, ByApp desc, TimeGenerated desc\n",
+     "rule": {
+      "sentinel": "every 1 hour, look back 1 hour; set lookback (or ago) in the query to 1h",
+      "defender": "every hour on Sentinel data",
+      "severity": "High for Tier 1, Medium for Tier 2",
+      "entities": "Account: Actor; IP: ActorIP; Cloud application (Name): Grantee"
+     }
     },
     {
      "id": "owner",
@@ -204,7 +286,13 @@
      ],
      "fill": [],
      "placeholders": 0,
-     "query": "// Owners added to applications and service principals - an owner can add credentials later (Microsoft Sentinel)\nAuditLogs\n| where TimeGenerated > ago(30d) and Result =~ \"success\"\n| where OperationName in (\"Add owner to application\", \"Add owner to service principal\")\n| extend Actor = coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName)),\n         ActorIP = coalesce(tostring(InitiatedBy.user.ipAddress), tostring(InitiatedBy.app.ipAddress))\n| mv-apply tr = TargetResources on (\n    summarize NewOwner = take_anyif(tostring(tr.userPrincipalName), tostring(tr.type) == \"User\"),\n              OwnedObject = take_anyif(tostring(tr.displayName), tostring(tr.type) in (\"Application\", \"ServicePrincipal\")))\n| project TimeGenerated, OperationName, Actor, ActorIP, NewOwner, OwnedObject, CorrelationId\n| order by TimeGenerated desc\n"
+     "query": "// Owners added to applications and service principals - an owner can add credentials later (Microsoft Sentinel)\nAuditLogs\n| where TimeGenerated > ago(30d) and Result =~ \"success\"\n| where OperationName in (\"Add owner to application\", \"Add owner to service principal\")\n| extend Actor = coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName)),\n         ActorIP = coalesce(tostring(InitiatedBy.user.ipAddress), tostring(InitiatedBy.app.ipAddress))\n| mv-apply tr = TargetResources on (\n    summarize NewOwner = take_anyif(tostring(tr.userPrincipalName), tostring(tr.type) == \"User\"),\n              OwnedObject = take_anyif(tostring(tr.displayName), tostring(tr.type) in (\"Application\", \"ServicePrincipal\")))\n| project TimeGenerated, OperationName, Actor, ActorIP, NewOwner, OwnedObject, CorrelationId\n| order by TimeGenerated desc\n",
+     "rule": {
+      "sentinel": "every 1 hour, look back 1 hour; set lookback (or ago) in the query to 1h",
+      "defender": "every hour on Sentinel data",
+      "severity": "Medium",
+      "entities": "Account: Actor and NewOwner; IP: ActorIP"
+     }
     },
     {
      "id": "graph-perms",
@@ -274,7 +362,13 @@
      ],
      "fill": [],
      "placeholders": 0,
-     "query": "// Consent to an application - analytics rule (Microsoft Sentinel, scheduled: every 5 minutes, look back 5 minutes)\n// Author: Piotr Wiśniewski. As a rule, uncomment the TimeGenerated line; as a hunt, set your own window.\nAuditLogs\n//| where TimeGenerated > ago(5m)\n| where Category == \"ApplicationManagement\"\n| where OperationName has_any (\"Consent\", \"OAuth2PermissionGrant\")\n| where Result == \"success\"\n| extend User = tostring(InitiatedBy.user.userPrincipalName),\n         AppName = tostring(TargetResources[0].displayName),\n         AppId = tostring(TargetResources[0].id),\n         Permissions = tostring(TargetResources[0].modifiedProperties[0].newValue)\n| where isnotempty(User) and isnotempty(AppName)\n| project TimeGenerated, User, AppName, AppId, Permissions, OperationName\n| sort by TimeGenerated desc\n"
+     "query": "// Consent to an application - analytics rule (Microsoft Sentinel, scheduled: every 5 minutes, look back 5 minutes)\n// Author: Piotr Wiśniewski. As a rule, uncomment the TimeGenerated line; as a hunt, set your own window.\nAuditLogs\n//| where TimeGenerated > ago(5m)\n| where Category == \"ApplicationManagement\"\n| where OperationName has_any (\"Consent\", \"OAuth2PermissionGrant\")\n| where Result == \"success\"\n| extend User = tostring(InitiatedBy.user.userPrincipalName),\n         AppName = tostring(TargetResources[0].displayName),\n         AppId = tostring(TargetResources[0].id),\n         Permissions = tostring(TargetResources[0].modifiedProperties[0].newValue)\n| where isnotempty(User) and isnotempty(AppName)\n| project TimeGenerated, User, AppName, AppId, Permissions, OperationName\n| sort by TimeGenerated desc\n",
+     "rule": {
+      "sentinel": "every 5 minutes, look back 5 minutes",
+      "defender": "custom frequency on Sentinel data",
+      "severity": "Medium",
+      "entities": "Account: User; Cloud application (Name): AppName"
+     }
     },
     {
      "id": "ca-updated",
@@ -288,7 +382,30 @@
      ],
      "fill": [],
      "placeholders": 0,
-     "query": "// Conditional Access policy updated - who changed it, before and after (Microsoft Sentinel)\n// Author: Piotr Wiśniewski. After an application compromise, check that nobody excluded the application or a location.\nAuditLogs\n| where OperationName == \"Update conditional access policy\"\n| extend policy = tostring(TargetResources[0].displayName),\n         modifiedBy = tostring(InitiatedBy.user.userPrincipalName),\n         oldPolicy = tostring(TargetResources[0].modifiedProperties[0].oldValue),\n         newPolicy = tostring(TargetResources[0].modifiedProperties[0].newValue)\n| extend accountName = tostring(split(modifiedBy, \"@\")[0]), upnSuffix = tostring(split(modifiedBy, \"@\")[1])\n| project TimeGenerated, OperationName, policy, modifiedBy, accountName, upnSuffix, oldPolicy, newPolicy, Result\n"
+     "query": "// Conditional Access policy updated - who changed it, before and after (Microsoft Sentinel)\n// Author: Piotr Wiśniewski. After an application compromise, check that nobody excluded the application or a location.\nAuditLogs\n| where OperationName == \"Update conditional access policy\"\n| extend policy = tostring(TargetResources[0].displayName),\n         modifiedBy = tostring(InitiatedBy.user.userPrincipalName),\n         oldPolicy = tostring(TargetResources[0].modifiedProperties[0].oldValue),\n         newPolicy = tostring(TargetResources[0].modifiedProperties[0].newValue)\n| extend accountName = tostring(split(modifiedBy, \"@\")[0]), upnSuffix = tostring(split(modifiedBy, \"@\")[1])\n| project TimeGenerated, OperationName, policy, modifiedBy, accountName, upnSuffix, oldPolicy, newPolicy, Result\n",
+     "rule": {
+      "sentinel": "every 1 hour, look back 1 hour",
+      "defender": "every hour on Sentinel data",
+      "severity": "Medium",
+      "entities": "Account: modifiedBy"
+     }
+    },
+    {
+     "id": "key-graph",
+     "group": "after",
+     "title": "What one credential did in Microsoft Graph",
+     "purpose": "Follows a suspicious credential from its sign-ins to the Graph calls made with those tokens; changes first.",
+     "author": "GuardZilla (Threat Research)",
+     "needs": "Microsoft Graph activity logs",
+     "tables": [
+      "AADServicePrincipalSignInLogs",
+      "MicrosoftGraphActivityLogs"
+     ],
+     "fill": [
+      "the credential ID from one of the queries above"
+     ],
+     "placeholders": 1,
+     "query": "// What one credential did in Microsoft Graph (Microsoft Sentinel)\n// Needs Microsoft Graph activity logs. Paste the ID of a suspicious credential (from \"New credential used to sign in\" or\n// \"Secrets and certificates added\"): the query follows its sign-ins to the Graph calls made with those tokens.\n// Join as in Microsoft Learn: SignInActivityId (Graph) = UniqueTokenIdentifier (sign-in log).\nlet credentialId = \"<PASTE: credential ID (KeyId or federated credential ID)>\";\nlet lookback = 14d;\nlet signIns = AADServicePrincipalSignInLogs\n    | where TimeGenerated > ago(lookback)\n    | where ServicePrincipalCredentialKeyId =~ credentialId or FederatedCredentialId =~ credentialId\n    | where isnotempty(UniqueTokenIdentifier)\n    | project UniqueTokenIdentifier, ServicePrincipalName, SignInIP = IPAddress;\nMicrosoftGraphActivityLogs\n| where TimeGenerated > ago(lookback)\n| join kind=inner signIns on $left.SignInActivityId == $right.UniqueTokenIdentifier\n| extend Path = replace_regex(tolower(tostring(parse_url(RequestUri).Path)), @\"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\", \"{id}\")\n| summarize Calls = count(), Status = make_set(ResponseStatusCode, 10), CallIPs = make_set(IPAddress, 10), SignInIPs = make_set(SignInIP, 10),\n            First = min(TimeGenerated), Last = max(TimeGenerated)\n    by ServicePrincipalName, AppId, RequestMethod, Path\n| extend Changes = RequestMethod in (\"POST\", \"PATCH\", \"PUT\", \"DELETE\")\n| order by Changes desc, Calls desc\n"
     },
     {
      "id": "graph-new",
@@ -408,6 +525,101 @@
     [
      "AADServicePrincipalRiskEvents table",
      "https://learn.microsoft.com/azure/azure-monitor/reference/tables/aadserviceprincipalriskevents"
+    ],
+    [
+     "Restrictions on service principal credentials",
+     "https://learn.microsoft.com/entra/identity-platform/service-principal-credential-restrictions"
+    ],
+    [
+     "App instance property lock",
+     "https://learn.microsoft.com/entra/identity-platform/howto-configure-app-instance-property-locks"
+    ],
+    [
+     "Continuous access evaluation for workload identities",
+     "https://learn.microsoft.com/entra/identity/conditional-access/concept-continuous-access-evaluation-workload"
+    ],
+    [
+     "EntraIdSpnSignInEvents table",
+     "https://learn.microsoft.com/defender-xdr/advanced-hunting-entraidspnsigninevents-table"
+    ]
+   ],
+   "reading": [
+    [
+     "Ugur Koc: Respond to a compromised Entra service principal",
+     "https://ugurkoc.de/responding-to-compromised-entra-spns"
+    ]
+   ]
+  },
+  {
+   "id": "detection-rules",
+   "title": "From a query to a detection rule",
+   "sub": "how to turn any KQL on this portal into an analytics rule in Microsoft Sentinel or a custom detection in Microsoft Defender XDR",
+   "updated": "2026-12-24",
+   "areas": [],
+   "stories": [],
+   "groups": [],
+   "queries": [],
+   "explain": [
+    {
+     "h": "Which queries make a good rule",
+     "kind": "info",
+     "p": [
+      "A rule runs by itself and raises an alert for every result. Use queries whose results are rare and always worth a look, such as a credential added directly to a service principal. Queries marked “rule” on this page fit and carry suggested settings.",
+      "Broad hunting queries, lists and queries that need a value from an investigation stay manual: as rules they only make noise.",
+      "Before you create the rule: run the query on your own data, replace every <PASTE: …> or <placeholder>, and exclude your known automation."
+     ]
+    },
+    {
+     "h": "Sentinel or Defender XDR?",
+     "kind": "info",
+     "p": [
+      "Microsoft now recommends custom detections in the Defender portal as the way to create new rules, for Sentinel data too. From 31 March 2027 Sentinel is available only in the Defender portal.",
+      "A custom detection can read Defender tables (EntraIdSpnSignInEvents, CloudAppEvents, Device…, Email…) without Sentinel. Tables such as AuditLogs, AADServicePrincipalSignInLogs or MicrosoftGraphActivityLogs live in the Sentinel workspace, which must be connected to the Defender portal.",
+      "An analytics rule reads only Sentinel data. Choose it when the workspace is not in the Defender portal yet or when you rely on Sentinel automation rules."
+     ]
+    },
+    {
+     "h": "Microsoft Sentinel: scheduled analytics rule",
+     "kind": "steps",
+     "p": [
+      "Defender portal: Investigation & response › Detection › Analytics (Azure portal: Microsoft Sentinel › Analytics). Create › Scheduled query rule. Role: Microsoft Sentinel Contributor.",
+      "General: name, description, severity, MITRE ATT&CK tactic and technique.",
+      "Set rule logic: paste the query. The result must contain TimeGenerated.",
+      "Entity mapping: account, IP address, cloud application – the columns are given with each query marked “rule”.",
+      "Query scheduling: how often it runs and how far back it reads, 5 minutes to 14 days. Make the time filter in the query match. A 30-day baseline does not fit – use 14 days.",
+      "Alert threshold: greater than 0. Event grouping: one alert for each event if every result needs its own decision.",
+      "Test with current data: the chart shows how many alerts you would have had. Tune the query, then Incident settings and Create."
+     ]
+    },
+    {
+     "h": "Microsoft Defender XDR: custom detection rule",
+     "kind": "steps",
+     "p": [
+      "Defender portal: Advanced hunting. Paste and run the query, then Create detection rule (with Sentinel data: Manage rules › Create custom detection). Role: Security Administrator or Security settings (manage); for Sentinel tables also Microsoft Sentinel Contributor.",
+      "Result columns: Timestamp or TimeGenerated. For Defender tables also ReportId from the same event, and DeviceId for Device tables.",
+      "Frequency: every 24, 12, 3 or 1 hours, or Continuous. On Defender tables the lookback is fixed: 24 h → 30 days, 12 h → 48 h, 3 h → 12 h, 1 h → 4 h. On Sentinel data only you can set it, up to 30 days for a daily rule.",
+      "Continuous works only for a query on one supported table, without joins, unions and comments.",
+      "Map the entities, choose the severity and the technique. Actions on users and devices: leave them off until the rule has proved itself.",
+      "Create. The rule first checks the past 30 days, so expect alerts at once. One run raises at most 150 alerts."
+     ]
+    }
+   ],
+   "sources": [
+    [
+     "Create a scheduled analytics rule",
+     "https://learn.microsoft.com/azure/sentinel/create-analytics-rules"
+    ],
+    [
+     "Create custom detection rules",
+     "https://learn.microsoft.com/defender-xdr/custom-detection-rules"
+    ],
+    [
+     "Analytics rules and custom detections compared",
+     "https://learn.microsoft.com/azure/sentinel/compare-analytics-rules-custom-detections"
+    ],
+    [
+     "Rules from advanced hunting with Sentinel data",
+     "https://learn.microsoft.com/defender-xdr/advanced-hunting-defender-use-custom-rules"
     ]
    ]
   }

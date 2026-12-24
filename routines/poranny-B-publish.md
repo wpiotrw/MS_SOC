@@ -120,6 +120,18 @@ say so in the reply and stop the step; the page stays published.
    outside; it works with no IOC at all. Not `ipv4_lookup` - it does not run in Sentinel / Log
    Analytics. A note written before a later article printed the addresses is updated the day that article arrives:
    for every note whose story got a new article since the note's `updated`, read that article for new IOCs.
+   **Detection rule (§5iq, owner 24 XII 2026: "how to make an analytics rule in Sentinel or a rule in Defender XDR from these
+   KQL ... with which KQL to put it in the future"):** add `rule` to an own `kql` entry ONLY when an automatic alert makes
+   sense: every result is rare and needs a look, it needs no value found during an investigation, and it returns
+   `TimeGenerated` or `Timestamp`. Not for broad hunts, lists, allowlists before they are filled in, or IOC queries of a
+   finished campaign. Shape: `"rule": {"sentinel": "every ..., look back ...; what to change in the query", "defender":
+   "...", "severity": "...", "entities": "Account: <column>; IP: <column>; Cloud application (Name): <column>"}`. Limits
+   (Learn): Sentinel look back at most 14 days; Defender tables have a fixed look back (24 h run = 30 days, 12 h = 48 h,
+   3 h = 12 h, 1 h = 4 h) and need `ReportId` of the same event; tables that exist only in the Sentinel workspace are
+   written "on Sentinel data". An entity column holds one value, not a list. The page shows it under the query and links
+   to the steps (Hunting & actions > From a query to a detection rule) - never repeat the steps in a note.
+   **Credentials in AuditLogs (§5iq):** `KeyDescription` lists ALL keys before and after, and a removal is logged under the
+   same operation - return only keys absent from `oldValue`; look at every application, not only the vendor's.
    Only when no tenant telemetry can show it write `kqlNone` with the reason instead. `threat_todo.py check` fails a
    new note without either, and `todo` lists older notes without them as `enrich` with `kql` in `missing`,** `portal` (`label`, `kind`
    `permission`/`role`) only for Graph permissions and Entra roles the portal catalogs, `microsoft` (`what`, `title`,

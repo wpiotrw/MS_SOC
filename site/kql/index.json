@@ -1,5 +1,85 @@
 [
  {
+  "file": "packs/2026-12-24-what-one-credential-did-in-microsoft-graph.kql",
+  "title": "What one credential did in Microsoft Graph",
+  "date": "2026-12-24",
+  "product": "Entra",
+  "tables": [
+   "AADServicePrincipalSignInLogs",
+   "MicrosoftGraphActivityLogs"
+  ],
+  "purpose": "Hunting pack Workload identities: Follows a suspicious credential from its sign-ins to the Graph calls made with those tokens; changes first.",
+  "source": null,
+  "kind": "pack",
+  "author": "GuardZilla (Threat Research)"
+ },
+ {
+  "file": "packs/2026-12-24-secrets-and-certificates-added-to-applications-and-service.kql",
+  "title": "Secrets and certificates added to applications and service principals – hidden ones first",
+  "date": "2026-12-24",
+  "product": "Entra",
+  "tables": [
+   "AuditLogs"
+  ],
+  "purpose": "Hunting pack Workload identities: Only keys that are really new. OnServicePrincipal marks a credential placed directly on the service principal: it is not shown on the app registration page and survives a rotation done there. ByApp marks an application adding it.",
+  "source": null,
+  "kind": "pack",
+  "author": "GuardZilla (Threat Research)"
+ },
+ {
+  "file": "packs/2026-12-24-new-credential-used-to-sign-in-as-an.kql",
+  "title": "New credential used to sign in as an application – and who added it",
+  "date": "2026-12-24",
+  "product": "Entra",
+  "tables": [
+   "AADServicePrincipalSignInLogs",
+   "AuditLogs"
+  ],
+  "purpose": "Hunting pack Workload identities: A credential the application has not used in 30 days – secret, certificate or federated credential – is a new way in. This is how Microsoft tied the Storm-3429 sign-ins to secrets the attacker created. No vendor ranges needed.",
+  "source": null,
+  "kind": "pack",
+  "author": "GuardZilla (Threat Research)"
+ },
+ {
+  "file": "packs/2026-12-24-federated-credentials-added-or-changed-a-way-in.kql",
+  "title": "Federated credentials added or changed – a way in without any secret",
+  "date": "2026-12-24",
+  "product": "Entra",
+  "tables": [
+   "AuditLogs"
+  ],
+  "purpose": "Hunting pack Workload identities: The application starts to trust tokens of an outside issuer, such as a GitHub repository. Logged only as “Update application”, so credential rules miss it.",
+  "source": null,
+  "kind": "pack",
+  "author": "GuardZilla (Threat Research)"
+ },
+ {
+  "file": "packs/2026-12-24-application-sign-ins-from-a-new-country-defender.kql",
+  "title": "Application sign-ins from a new country – Defender XDR, no Sentinel needed",
+  "date": "2026-12-24",
+  "product": "Entra",
+  "tables": [
+   "EntraIdSpnSignInEvents"
+  ],
+  "purpose": "Hunting pack Workload identities: The same idea on Defender's own sign-in table, ready as a custom detection.",
+  "source": null,
+  "kind": "pack",
+  "author": "GuardZilla (Threat Research)"
+ },
+ {
+  "file": "packs/2026-12-24-application-sign-ins-from-a-network-asn-the.kql",
+  "title": "Application sign-ins from a network (ASN) the application has not used before",
+  "date": "2026-12-24",
+  "product": "Entra",
+  "tables": [
+   "AADServicePrincipalSignInLogs"
+  ],
+  "purpose": "Hunting pack Workload identities: A vendor integration runs from a few fixed networks; a new ASN says more than a new IP address. No vendor ranges needed.",
+  "source": null,
+  "kind": "pack",
+  "author": "GuardZilla (Threat Research)"
+ },
+ {
   "file": "incidents/2026-12-24-web-worker-process-starting-shells-or-a-burst.kql",
   "title": "Web worker process starting shells or a burst of PowerShell",
   "date": "2026-12-24",
@@ -54,6 +134,20 @@
   "kind": "incident-note",
   "author": "Threat Research analysis (the morning analysis)",
   "incident": "auto-part-4-see-investigate-and-measure-email-2026-10-27"
+ },
+ {
+  "file": "incidents/2026-12-24-credentials-added-to-any-application-or-service-principal.kql",
+  "title": "Credentials added to any application or service principal since 18 Dec (Sentinel)",
+  "date": "2026-12-24",
+  "product": "Entra",
+  "tables": [
+   "AuditLogs"
+  ],
+  "purpose": "Threat Research: Storm-3429: AI-assisted abuse of Ivanti application credentials in Entra ID tenants after the Ivanti cloud ITSM incident",
+  "source": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "storm-3429-ivanti-itsm-app-credentials-2026-12"
  },
  {
   "file": "2026-12-24-windows-devices-where-the-smb-signing-and-encryption.kql",
@@ -117,19 +211,6 @@
   "author": "GuardZilla (Threat Research)"
  },
  {
-  "file": "packs/2026-12-23-secrets-and-certificates-added-to-applications-added-by.kql",
-  "title": "Secrets and certificates added to applications – added by an application first",
-  "date": "2026-12-23",
-  "product": "Entra",
-  "tables": [
-   "AuditLogs"
-  ],
-  "purpose": "Hunting pack Workload identities: In Ivanti and ConnectWise the attacker, signed in as one application, added his own secrets to other applications.",
-  "source": null,
-  "kind": "pack",
-  "author": "GuardZilla (Threat Research)"
- },
- {
   "file": "packs/2026-12-23-privileged-permissions-and-directory-roles-given-to-applicat.kql",
   "title": "Privileged permissions and directory roles given to applications – the rights that let an app take over other apps",
   "date": "2026-12-23",
@@ -164,20 +245,6 @@
    "MicrosoftGraphActivityLogs"
   ],
   "purpose": "Hunting pack Workload identities: An application that suddenly lists the directory or reads mailboxes it never read.",
-  "source": null,
-  "kind": "pack",
-  "author": "GuardZilla (Threat Research)"
- },
- {
-  "file": "packs/2026-12-23-new-credential-used-to-sign-in-as-an.kql",
-  "title": "New credential used to sign in as an application – and who added it",
-  "date": "2026-12-23",
-  "product": "Entra",
-  "tables": [
-   "AADServicePrincipalSignInLogs",
-   "AuditLogs"
-  ],
-  "purpose": "Hunting pack Workload identities: A key the application has not used in 30 days is a new secret or certificate. This is how Microsoft tied the Storm-3429 sign-ins to secrets the attacker created. No vendor ranges needed.",
   "source": null,
   "kind": "pack",
   "author": "GuardZilla (Threat Research)"
@@ -283,19 +350,6 @@
    "AADTenantId"
   ],
   "purpose": "Hunting pack Workload identities: For each application, where it is supposed to sign in from; shows only sign-ins from outside.",
-  "source": null,
-  "kind": "pack",
-  "author": "GuardZilla (Threat Research)"
- },
- {
-  "file": "packs/2026-12-23-application-sign-ins-from-a-network-asn-the.kql",
-  "title": "Application sign-ins from a network (ASN) the application has not used before",
-  "date": "2026-12-23",
-  "product": "Entra",
-  "tables": [
-   "AADServicePrincipalSignInLogs"
-  ],
-  "purpose": "Hunting pack Workload identities: A vendor integration runs from a few fixed networks; a new ASN says more than a new IP address. No vendor ranges needed.",
   "source": null,
   "kind": "pack",
   "author": "GuardZilla (Threat Research)"
@@ -830,20 +884,6 @@
   "product": "Entra",
   "tables": [
    "AADServicePrincipalSignInLogs"
-  ],
-  "purpose": "Threat Research: Storm-3429: AI-assisted abuse of Ivanti application credentials in Entra ID tenants after the Ivanti cloud ITSM incident",
-  "source": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html",
-  "kind": "incident-note",
-  "author": "Threat Research analysis (the morning analysis)",
-  "incident": "storm-3429-ivanti-itsm-app-credentials-2026-12"
- },
- {
-  "file": "incidents/2026-12-22-credentials-added-to-applications-and-service-principals-sin.kql",
-  "title": "Credentials added to applications and service principals since 19 Dec (Sentinel)",
-  "date": "2026-12-22",
-  "product": "Entra",
-  "tables": [
-   "AuditLogs"
   ],
   "purpose": "Threat Research: Storm-3429: AI-assisted abuse of Ivanti application credentials in Entra ID tenants after the Ivanti cloud ITSM incident",
   "source": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html",
