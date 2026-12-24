@@ -1,0 +1,27 @@
+// title: Detection 2: Storm-3429: Microsoft Graph Mailbox Search by Ivanti-Linked Service Principal
+// date: 2026-12-24
+// product: Entra
+// tables: AADServicePrincipalSignInLogs, OfficeActivity
+// purpose: From the article: Detection Engineering Brief - Thursday, December 24, 2026
+// source: https://devsecopsdadattack.com/2026-12-24-detection-engineering-brief-thursday-december-24-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let IvantiAppIds = AADServicePrincipalSignInLogs
+| where TimeGenerated > ago(7d)
+| where ServicePrincipalName has_any ("Ivanti", "ivanti")
+| summarize by AppId, ServicePrincipalName;
+OfficeActivity
+| where TimeGenerated > ago(1d)
+| where OfficeWorkload == "Exchange"
+| where Operation in ("MailItemsAccessed", "SearchQueryInitiated", "MessageBind")
+| where isnotempty(ClientAppId)
+| join kind=inner IvantiAppIds on $left.ClientAppId == $right.AppId
+| summarize
+    DistinctMailboxes = dcount(UserId),
+    OperationCount = count(),
+    Operations = make_set(Operation),
+    AffectedMailboxes = make_set(UserId, 20)
+    by ClientAppId, ServicePrincipalName, bin(TimeGenerated, 1h)
+| where DistinctMailboxes > 5 or OperationCount > 50
+| order by TimeGenerated desc

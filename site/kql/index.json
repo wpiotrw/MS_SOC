@@ -176,6 +176,67 @@
   "incident": "storm-3429-ivanti-itsm-app-credentials-2026-12"
  },
  {
+  "file": "articles/2026-12-24-detection-4-cve-2026-113806-113807-scanworkx-service.kql",
+  "title": "Detection 4: CVE-2026-113806/113807: ScanWorkX Service Writing Files to Sensitive Directories",
+  "date": "2026-12-24",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Thursday, December 24, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-24-detection-engineering-brief-thursday-december-24-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-24-detection-engineering-brief-thursday-december-24-2026/"
+ },
+ {
+  "file": "articles/2026-12-24-detection-3-cve-2026-113805-113806-suspicious-child.kql",
+  "title": "Detection 3: CVE-2026-113805/113806: Suspicious Child Process Spawned by ScanWorkX Service on Port 20001",
+  "date": "2026-12-24",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Thursday, December 24, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-24-detection-engineering-brief-thursday-december-24-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-24-detection-engineering-brief-thursday-december-24-2026/"
+ },
+ {
+  "file": "articles/2026-12-24-detection-2-storm-3429-microsoft-graph-mailbox-search.kql",
+  "title": "Detection 2: Storm-3429: Microsoft Graph Mailbox Search by Ivanti-Linked Service Principal",
+  "date": "2026-12-24",
+  "product": "Entra",
+  "tables": [
+   "AADServicePrincipalSignInLogs",
+   "OfficeActivity"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Thursday, December 24, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-24-detection-engineering-brief-thursday-december-24-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-24-detection-engineering-brief-thursday-december-24-2026/",
+  "incident": "storm-3429-ivanti-itsm-app-credentials-2026-12"
+ },
+ {
+  "file": "articles/2026-12-24-detection-1-storm-3429-ivanti-service-principal-sign.kql",
+  "title": "Detection 1: Storm-3429: Ivanti Service Principal Sign-In Followed by Mailbox Access via Microsoft Graph",
+  "date": "2026-12-24",
+  "product": "Entra",
+  "tables": [
+   "AADServicePrincipalSignInLogs",
+   "OfficeActivity"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Thursday, December 24, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-24-detection-engineering-brief-thursday-december-24-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-24-detection-engineering-brief-thursday-december-24-2026/",
+  "incident": "storm-3429-ivanti-itsm-app-credentials-2026-12"
+ },
+ {
   "file": "2026-12-24-windows-devices-where-the-smb-signing-and-encryption.kql",
   "title": "Windows devices where the SMB signing and encryption mitigations for ADV260003 were set or changed: EncryptData, RequireEncryption, SigningAlgorithmOrder and Di",
   "date": "2026-12-24",
