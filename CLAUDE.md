@@ -26667,6 +26667,9 @@ zapytaniu (pakiet i `kql` notatki) -> pigulka "rule" i ramka (`window.__socRuleB
 a detection rule". Kiedy dawac `rule`: `routines/poranny-B-publish.md` STEP -1b. Encja Cloud application: Name, nie AppId (AppId = numer z
 listy Microsoft). Regula Sentinel: najwyzej 14 dni wstecz. (5) Poza repo: skrypt Piotra Get-ServicePrincipalCredentials.ps1 i pliki KQL w
 OneDrive. UWAGA: `tools/threats.py` nie ma --help - kazde uruchomienie przebudowuje dane.
+(5iq-b, 24 XII, Piotr: "warto sledzic kazda akcje na credentialach, tez usuwanie"; "przy innych incydentach osobno czy odnosniki?")
+22. zapytanie `cred-changes` (added / removed / changed, sekrety, certyfikaty, sfederowane; bez `rule`, bo rotacja daje szum). Zasada
+w STEP -1b: notatka incydentu ma tylko zapytania specyficzne, reszta przez link do pakietu.
 
 **§5ip (23 XII 2026)** — WORKLOAD IDENTITIES: OSOBNY BLOK W HUNTING + STALY ZESTAW KQL. Piotr: "dodajmy co piszesz i radzisz
 wraz z moimi KQL-ami, usunmy identyfikatory i wstawmy informacje, co trzeba wstawic"; "KQL do sledzenia dodawania credentiali

@@ -130,6 +130,13 @@ say so in the reply and stop the step; the page stays published.
    3 h = 12 h, 1 h = 4 h) and need `ReportId` of the same event; tables that exist only in the Sentinel workspace are
    written "on Sentinel data". An entity column holds one value, not a list. The page shows it under the query and links
    to the steps (Hunting & actions > From a query to a detection rule) - never repeat the steps in a note.
+   **Do not repeat the standing pack (§5iq-b, owner 24 XII 2026: "with other incidents of this type, will we do everything
+   separately or link to the previous ones?"):** before writing queries for a story about applications, secrets, consents or
+   service principals read the titles in `site/data/hunting-packs.json` (pack `workload-identity`). The incident card links to
+   that pack by itself when the story's area is `Apps & OAuth` (or its id is in the pack's `stories`), so in `kql` write only
+   what is specific to THIS incident: its IOC, the vendor's app IDs, its dates, its operations. Similar earlier incidents go
+   into the note's related incidents, not copied text. A general query the pack lacks belongs in the pack: open an issue
+   with the label `straznik` naming it.
    **Credentials in AuditLogs (§5iq):** `KeyDescription` lists ALL keys before and after, and a removal is logged under the
    same operation - return only keys absent from `oldValue`; look at every application, not only the vendor's.
    Only when no tenant telemetry can show it write `kqlNone` with the reason instead. `threat_todo.py check` fails a

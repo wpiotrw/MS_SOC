@@ -235,6 +235,20 @@
      }
     },
     {
+     "id": "cred-changes",
+     "group": "creds",
+     "title": "Every credential change: added, removed, changed",
+     "purpose": "Timeline of secrets, certificates and federated credentials, removals included. For an investigation or a regular review: rotation, clean-up, or an attacker removing your credential or his traces.",
+     "author": "GuardZilla (Threat Research)",
+     "needs": "",
+     "tables": [
+      "AuditLogs"
+     ],
+     "fill": [],
+     "placeholders": 0,
+     "query": "// Every credential change on applications and service principals: added, removed, changed (Microsoft Sentinel)\n// Timeline of secrets, certificates and federated credentials. Use it in an investigation and for a regular review:\n// a removal can be a normal rotation, a clean-up after an attacker - or the attacker removing your credential or his traces.\n// Same key added and removed soon after, or a removal nobody planned, is worth a question. For alerts on new credentials use\n// \"Secrets and certificates added\" and \"Federated credentials added or changed\".\nlet lookback = 30d;\nlet rx = @'(?:KeyIdentifier=|\"Id\":\\s*\")([0-9a-fA-F-]{36})\"?,?([^\\]}]*)';\nAuditLogs\n| where TimeGenerated > ago(lookback) and Result =~ \"success\"\n| where OperationName has \"service principal credentials\" or OperationName has \"Certificates and secrets management\"\n    or OperationName in (\"Add service principal\", \"Update service principal\", \"Update application\")\n| extend ByApp = isnotempty(tostring(InitiatedBy.app.servicePrincipalId))\n| extend Actor = iff(ByApp, tostring(InitiatedBy.app.displayName), tostring(InitiatedBy.user.userPrincipalName)),\n         ActorIP = coalesce(tostring(InitiatedBy.user.ipAddress), tostring(InitiatedBy.app.ipAddress))\n| mv-expand tr = TargetResources\n| extend Target = tostring(tr.displayName), TargetId = tostring(tr.id), OnServicePrincipal = tostring(tr.type) =~ \"ServicePrincipal\"\n| mv-expand mp = tr.modifiedProperties\n| extend Property = tostring(mp.displayName)\n| where Property in (\"KeyDescription\", \"FederatedIdentityCredentials\")\n| extend OldValue = replace_string(tostring(mp.oldValue), \"\\\\\", \"\"), NewValue = replace_string(tostring(mp.newValue), \"\\\\\", \"\")\n| mv-expand K = array_concat(coalesce(extract_all(rx, OldValue), dynamic([])), coalesce(extract_all(rx, NewValue), dynamic([])))\n| extend CredentialId = tolower(tostring(K[0])), Details = tostring(K[1])\n| extend InOld = OldValue contains CredentialId, InNew = NewValue contains CredentialId\n| extend Change = case(InNew and not(InOld), \"added\", InOld and not(InNew), \"removed\", not(OldValue contains Details), \"changed\", \"\")\n| where isnotempty(Change)\n| summarize TimeGenerated = min(TimeGenerated), Operations = make_set(OperationName, 5)\n    by Change, CredentialId, Kind = iff(Property == \"KeyDescription\", \"secret or certificate\", \"federated credential\"), Details,\n       Target, TargetId, OnServicePrincipal, Actor, ByApp, ActorIP, CorrelationId\n| project TimeGenerated, Change, Kind, Target, OnServicePrincipal, Actor, ByApp, ActorIP, Details, CredentialId, Operations, TargetId, CorrelationId\n| order by TimeGenerated desc\n"
+    },
+    {
      "id": "fic",
      "group": "creds",
      "title": "Federated credentials added or changed – a way in without any secret",

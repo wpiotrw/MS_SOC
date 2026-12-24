@@ -54,6 +54,19 @@
   "author": "GuardZilla (Threat Research)"
  },
  {
+  "file": "packs/2026-12-24-every-credential-change-added-removed-changed.kql",
+  "title": "Every credential change: added, removed, changed",
+  "date": "2026-12-24",
+  "product": "Entra",
+  "tables": [
+   "AuditLogs"
+  ],
+  "purpose": "Hunting pack Workload identities: Timeline of secrets, certificates and federated credentials, removals included. For an investigation or a regular review: rotation, clean-up, or an attacker removing your credential or his traces.",
+  "source": null,
+  "kind": "pack",
+  "author": "GuardZilla (Threat Research)"
+ },
+ {
   "file": "packs/2026-12-24-application-sign-ins-from-a-new-country-defender.kql",
   "title": "Application sign-ins from a new country – Defender XDR, no Sentinel needed",
   "date": "2026-12-24",

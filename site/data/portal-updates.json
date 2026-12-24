@@ -2,6 +2,14 @@
  "about": "What changed in the Guardzilla portal itself - written for its readers, newest first. CLAUDE.md 5hz: every change of the portal that a reader can see adds one entry here (id = the section, date = the day it went live).",
  "updates": [
   {
+   "id": "5iq-c",
+   "date": "2026-12-24",
+   "type": "new",
+   "title": "Workload identities: every credential change, removals included",
+   "text": "A new query shows the timeline of secrets, certificates and federated credentials on applications and service principals: added, removed and changed, by whom and from where. The alerting queries still return only additions.",
+   "open": "hunting"
+  },
+  {
    "id": "5iq",
    "date": "2026-12-24",
    "type": "new",
