@@ -1,5 +1,109 @@
 [
  {
+  "file": "incidents/2026-12-24-web-worker-process-starting-shells-or-a-burst.kql",
+  "title": "Web worker process starting shells or a burst of PowerShell",
+  "date": "2026-12-24",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "Threat Research: AI-enabled intrusions turned into hunts: Cairn agents, an AI-assisted IIS toolkit, PHP2Shell and a PyPI startup-hook stealer mapped to ATT&CK and ATLAS (Detect FYI)",
+  "source": "https://detect.fyi/when-ai-joins-the-intrusion-chain-from-real-world-threat-intelligence-to-threat-informed-eb7b6823aebf",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-when-ai-joins-the-intrusion-chain-from-r-2026-12-22"
+ },
+ {
+  "file": "incidents/2026-12-24-new-sitecustomize-py-or-pth-files-written-outside.kql",
+  "title": "New sitecustomize.py or .pth files written outside a package install",
+  "date": "2026-12-24",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceFileEvents"
+  ],
+  "purpose": "Threat Research: AI-enabled intrusions turned into hunts: Cairn agents, an AI-assisted IIS toolkit, PHP2Shell and a PyPI startup-hook stealer mapped to ATT&CK and ATLAS (Detect FYI)",
+  "source": "https://detect.fyi/when-ai-joins-the-intrusion-chain-from-real-world-threat-intelligence-to-threat-informed-eb7b6823aebf",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-when-ai-joins-the-intrusion-chain-from-r-2026-12-22"
+ },
+ {
+  "file": "incidents/2026-12-24-new-external-teams-senders-not-seen-in-the.kql",
+  "title": "New external Teams senders not seen in the previous 30 days",
+  "date": "2026-12-24",
+  "product": "Defender XDR",
+  "tables": [
+   "MessageEvents"
+  ],
+  "purpose": "Threat Research: Defender 'Detections and Insights' v4: Teams & Collaboration view, impersonation/BEC tab and 125 new or improved hunting queries for email and Teams",
+  "source": "https://techcommunity.microsoft.com/t5/microsoft-defender-blog/part-4-see-investigate-and-measure-email-and-collaboration/ba-p/4562274",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-part-4-see-investigate-and-measure-email-2026-10-27"
+ },
+ {
+  "file": "incidents/2026-12-24-external-teams-senders-with-help-desk-style-display.kql",
+  "title": "External Teams senders with help-desk style display names",
+  "date": "2026-12-24",
+  "product": "Defender XDR",
+  "tables": [
+   "MessageEvents"
+  ],
+  "purpose": "Threat Research: Defender 'Detections and Insights' v4: Teams & Collaboration view, impersonation/BEC tab and 125 new or improved hunting queries for email and Teams",
+  "source": "https://techcommunity.microsoft.com/t5/microsoft-defender-blog/part-4-see-investigate-and-measure-email-and-collaboration/ba-p/4562274",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-part-4-see-investigate-and-measure-email-2026-10-27"
+ },
+ {
+  "file": "2026-12-24-windows-devices-where-the-smb-signing-and-encryption.kql",
+  "title": "Windows devices where the SMB signing and encryption mitigations for ADV260003 were set or changed: EncryptData, RequireEncryption, SigningAlgorithmOrder and Di",
+  "date": "2026-12-24",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceRegistryEvents"
+  ],
+  "purpose": "One row per device and value with the latest data and the account and process that set it. AES_GMAC still present in SigningAlgorithmOrder, or no row at all, means the device is not mitigated by option 2. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceregistryevents-table",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-24-iis-worker-processes-w3wp-exe-starting-a-shell.kql",
+  "title": "IIS worker processes (w3wp.exe) starting a shell, script host or download tool in the last 14 days, the post-exploitation pattern of a .NET Framework remote cod",
+  "date": "2026-12-24",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "One row per server, child process and command line, with first and last seen. Expect noise from legitimate application pools that call PowerShell; review by command line. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-24-devices-that-defender-vulnerability-management-still-reports.kql",
+  "title": "Devices that Defender Vulnerability Management still reports exposed to the exploited .NET Framework CVE-2026-142748, with the recommended update, after Microso",
+  "date": "2026-12-24",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceTvmSoftwareVulnerabilities"
+  ],
+  "purpose": "One row per exposed device with the software, version and the update Microsoft recommends. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwarevulnerabilities-table",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-24-applications-whose-microsoft-graph-response-volume-in-one.kql",
+  "title": "Applications whose Microsoft Graph response volume in one hour is far above their own 14-day baseline: the bulk-export signature Microsoft describes for agentic",
+  "date": "2026-12-24",
+  "product": "Entra",
+  "tables": [
+   "MicrosoftGraphActivityLogs"
+  ],
+  "purpose": "One row per application and hour where response bytes exceed ten times the application's own hourly 95th percentile over the previous 14 days. Thresholds are a starting point. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs",
+  "kind": "brief"
+ },
+ {
   "file": "packs/2026-12-23-workload-identity-risk-from-microsoft-entra-id-protection.kql",
   "title": "Workload identity risk from Microsoft Entra ID Protection",
   "date": "2026-12-23",
@@ -626,7 +730,10 @@
   ],
   "purpose": "One row per service principal and IP: sign-ins, failures, first and last seen, resources. IpInRange uses ipv4_is_in_any_range, so single addresses and CIDR ranges can sit in one list. Microsoft notes that an IP match alone does not confirm compromise. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-24"
+  ]
  },
  {
   "file": "2026-12-23-one-ip-address-failing-app-only-sign-in.kql",
@@ -638,7 +745,10 @@
   ],
   "purpose": "One row per IP and hour with three or more distinct applications failing. Works with no IOC at all, so it still fires after the actor changes addresses. A misconfigured integration produces the same errors: check the application owner before you act. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-24"
+  ]
  },
  {
   "file": "2026-12-23-devices-with-node-js-26-below-26-15.kql",
@@ -650,7 +760,10 @@
   ],
   "purpose": "One row per device and Node.js version from the Defender Vulnerability Management inventory, internet-facing state not included. Version strings are compared with parse_version. It shows installed software, not which runtime a running application uses, and it misses container images. Defender XDR ad",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwareinventory-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-24"
+  ]
  },
  {
   "file": "2026-12-23-accounts-and-apps-that-still-submit-mail-with.kql",
@@ -663,7 +776,10 @@
   ],
   "purpose": "One row per account and client: sign-ins, failures, source addresses and the last time it was used. ClientAppUsed carries the legacy protocol name. A row here is a sender that stops working when the change reaches the tenant, unless it moves to OAuth or is exempted. Not run against a tenant in this ",
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-24"
+  ]
  },
  {
   "file": "incidents/2026-12-22-service-principal-sign-ins-outside-the-expected-ranges.kql",
@@ -1275,7 +1391,8 @@
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs",
   "kind": "brief",
   "reused": [
-   "2026-12-23"
+   "2026-12-23",
+   "2026-12-24"
   ]
  },
  {
@@ -1290,7 +1407,8 @@
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs",
   "kind": "brief",
   "reused": [
-   "2026-12-23"
+   "2026-12-23",
+   "2026-12-24"
   ]
  },
  {
@@ -1306,7 +1424,8 @@
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
   "kind": "brief",
   "reused": [
-   "2026-12-23"
+   "2026-12-23",
+   "2026-12-24"
   ]
  },
  {
@@ -1700,7 +1819,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-22",
-   "2026-12-23"
+   "2026-12-23",
+   "2026-12-24"
   ]
  },
  {
@@ -1714,7 +1834,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-22",
-   "2026-12-23"
+   "2026-12-23",
+   "2026-12-24"
   ]
  },
  {
@@ -1728,7 +1849,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-22",
-   "2026-12-23"
+   "2026-12-23",
+   "2026-12-24"
   ]
  },
  {
@@ -1863,7 +1985,8 @@
   "reused": [
    "2026-12-21",
    "2026-12-22",
-   "2026-12-23"
+   "2026-12-23",
+   "2026-12-24"
   ]
  },
  {
@@ -1897,7 +2020,8 @@
   "reused": [
    "2026-12-21",
    "2026-12-22",
-   "2026-12-23"
+   "2026-12-23",
+   "2026-12-24"
   ]
  },
  {

@@ -1,0 +1,18 @@
+// title: New sitecustomize.py or .pth files written outside a package install
+// date: 2026-12-24
+// product: Defender for Endpoint
+// tables: DeviceFileEvents
+// purpose: Threat Research: AI-enabled intrusions turned into hunts: Cairn agents, an AI-assisted IIS toolkit, PHP2Shell and a PyPI startup-hook stealer mapped to ATT&CK and ATLAS (Detect FYI)
+// source: https://detect.fyi/when-ai-joins-the-intrusion-chain-from-real-world-threat-intelligence-to-threat-informed-eb7b6823aebf
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// When AI Joins the Intrusion Chain (Detect FYI, 22 Dec 2026) - Python startup-hook persistence (Cairn, malicious PyPI releases)
+// Defender XDR advanced hunting - DeviceFileEvents (Microsoft Defender for Endpoint Plan 2)
+DeviceFileEvents
+| where Timestamp > ago(30d)
+| where ActionType in ("FileCreated", "FileModified")
+| where FileName =~ "sitecustomize.py" or FileName endswith ".pth"
+| where not(InitiatingProcessCommandLine has_any ("pip install", "pip3 install", "conda install", "uv pip", "poetry install"))
+| project Timestamp, DeviceName, FolderPath, FileName, InitiatingProcessFileName, InitiatingProcessCommandLine, InitiatingProcessAccountName
+| order by Timestamp desc

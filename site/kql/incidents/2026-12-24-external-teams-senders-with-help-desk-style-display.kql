@@ -1,0 +1,18 @@
+// title: External Teams senders with help-desk style display names
+// date: 2026-12-24
+// product: Defender XDR
+// tables: MessageEvents
+// purpose: Threat Research: Defender 'Detections and Insights' v4: Teams & Collaboration view, impersonation/BEC tab and 125 new or improved hunting queries for email and Teams
+// source: https://techcommunity.microsoft.com/t5/microsoft-defender-blog/part-4-see-investigate-and-measure-email-and-collaboration/ba-p/4562274
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Defender Detections and Insights v4 - Teams 'IT support' impersonation (Microsoft Defender XDR Blog, 27 Oct 2026)
+// Defender XDR advanced hunting - MessageEvents (Microsoft Defender for Office 365 Plan 2 / Teams protection)
+MessageEvents
+| where Timestamp > ago(30d)
+| where IsExternalThread == true
+| where SenderDisplayName matches regex @"(?i)(help\s*desk|it\s*support|service\s*desk|tech\s*support|it\s*team|admin)"
+| summarize Messages = count(), FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Threats = make_set(ThreatTypes, 5), Delivery = make_set(DeliveryAction, 5)
+    by SenderEmailAddress, SenderDisplayName, SenderType
+| order by FirstSeen desc

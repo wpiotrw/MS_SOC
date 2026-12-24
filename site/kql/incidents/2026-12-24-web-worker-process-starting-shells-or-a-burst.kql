@@ -1,0 +1,19 @@
+// title: Web worker process starting shells or a burst of PowerShell
+// date: 2026-12-24
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: Threat Research: AI-enabled intrusions turned into hunts: Cairn agents, an AI-assisted IIS toolkit, PHP2Shell and a PyPI startup-hook stealer mapped to ATT&CK and ATLAS (Detect FYI)
+// source: https://detect.fyi/when-ai-joins-the-intrusion-chain-from-real-world-threat-intelligence-to-threat-informed-eb7b6823aebf
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// When AI Joins the Intrusion Chain (Detect FYI, 22 Dec 2026) - web exploitation followed by code execution
+// Defender XDR advanced hunting - DeviceProcessEvents (Microsoft Defender for Endpoint Plan 2)
+DeviceProcessEvents
+| where Timestamp > ago(14d)
+| where InitiatingProcessFileName in~ ("w3wp.exe", "php-cgi.exe", "php.exe", "httpd.exe", "nginx.exe", "tomcat9.exe", "java.exe", "python.exe", "node.exe")
+| where FileName in~ ("cmd.exe", "powershell.exe", "pwsh.exe", "sh", "bash", "certutil.exe", "curl.exe")
+| summarize Children = count(), Commands = make_set(ProcessCommandLine, 20), First = min(Timestamp), Last = max(Timestamp)
+    by DeviceName, InitiatingProcessFileName, bin(Timestamp, 5m)
+| where Children >= 5
+| order by First desc

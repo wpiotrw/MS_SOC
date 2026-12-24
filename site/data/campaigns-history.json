@@ -2944,6 +2944,14 @@
 "date":"2026-12-21",
 "group":"community",
 "found":"2026-12-23"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748":{
+"title":"CVE-2026-142748 .NET Framework Remote Code Execution Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-23",
+"group":"microsoft",
+"found":"2026-12-24"
 }
 },
 "final":"2026-11-30",
@@ -5373,14 +5381,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-21",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-22",
 "text":"August 1, 2026."
 },
@@ -5494,6 +5494,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-23",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-24",
 "text":"August 1, 2026."
 },
 {
@@ -6192,22 +6200,6 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-22",
-"text":"early February 2026."
-},
-{
-"src":"MC1182696",
-"key":"#0",
-"was":"Jul 2027",
-"now":"Feb 2027",
-"seen":"2026-12-22",
-"text":"February 2027."
-},
-{
-"src":"MC1182696",
-"key":"early#0",
-"was":"early Dec 2026",
-"now":"early Feb 2026",
 "seen":"2026-12-23",
 "text":"early February 2026."
 },
@@ -6313,6 +6305,22 @@
 "was":"Jul 2027",
 "now":"Feb 2027",
 "seen":"2026-12-23",
+"text":"February 2027."
+},
+{
+"src":"MC1182696",
+"key":"early#0",
+"was":"early Dec 2026",
+"now":"early Feb 2026",
+"seen":"2026-12-24",
+"text":"early February 2026."
+},
+{
+"src":"MC1182696",
+"key":"#0",
+"was":"Jul 2027",
+"now":"Feb 2027",
+"seen":"2026-12-24",
 "text":"February 2027."
 },
 {
@@ -7351,62 +7359,6 @@
 "type":"Retirement",
 "tech":"Defender",
 "posts":[]
-},
-"c-item-mc1474111":{
-"firstSeen":"2026-10-09",
-"lastSeen":"2026-12-24",
-"name":"Retirement of Microsoft 365 Companion apps",
-"status":"Recently closed",
-"members":[
-"MC1474111",
-"item:MC1474111"
-],
-"log":[],
-"milestones":{
-"MC1474111|posted":{
-"date":"2026-09-18",
-"label":"18 Sep 2026",
-"text":"Posted: Retirement of Microsoft 365 Companion apps"
-},
-"MC1474111|#0":{
-"date":"2026-12-15",
-"label":"Dec 2026",
-"text":"December 2026."
-},
-"MC1474111|microsoft companion apps will reach end of life on#0":{
-"date":"2026-12-16",
-"label":"16 Dec 2026",
-"text":"Microsoft 365 companion apps will reach end of life on December 16, 2026."
-}
-},
-"moves":[],
-"materials":{
-"https://deltapulse.app/item/MC1474111":{
-"title":"Retirement of Microsoft 365 Companion apps",
-"link":"https://deltapulse.app/item/MC1474111",
-"source":"Main list source",
-"id":"MC1474111",
-"date":"2026-09-18",
-"group":"microsoft",
-"found":"2026-10-09"
-},
-"https://mc.merill.net/message/MC1474111":{
-"title":"Retirement of Microsoft 365 Companion apps",
-"link":"https://mc.merill.net/message/MC1474111",
-"source":"Message Center",
-"id":"MC1474111",
-"date":"2026-09-18",
-"updated":"2026-09-18",
-"group":"microsoft",
-"found":"2026-10-09"
-}
-},
-"final":"2026-12-16",
-"type":"Retirement",
-"tech":"Microsoft 365",
-"posts":[
-"MC1474111"
-]
 },
 "c-item-mc1387814":{
 "firstSeen":"2026-10-09",
@@ -8844,6 +8796,15 @@
 "item:MC1550537"
 ],
 "log":[
+{
+"date":"2026-12-24",
+"id":"MC1519855",
+"what":"Microsoft revised the post",
+"before":"2026-11-23",
+"after":"2026-10-21",
+"title":"Bring Your Own Telephony (BYOT) is now generally available beside CYOT; Microsoft-provided SMS and voice still start retiring on 1 February 2027",
+"link":"https://deltapulse.app/item/MC1519855"
+},
 {
 "date":"2026-12-23",
 "id":"MC1536049",
@@ -10672,6 +10633,14 @@
 "date":"2026-12-23",
 "group":"community",
 "found":"2026-12-23"
+},
+"https://daily.entra.news/day/2026-12-24/":{
+"title":"Entra’s SMS and voice retirement guidance sets migration path before 2027 rollout — 24 December 2026",
+"link":"https://daily.entra.news/day/2026-12-24/",
+"source":"Daily Entra News",
+"date":"2026-12-24",
+"group":"community",
+"found":"2026-12-24"
 }
 },
 "final":"2027-07-01",
@@ -11520,22 +11489,6 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-22",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#1",
-"was":"late Jun 2026",
-"now":"late Mar 2026",
-"seen":"2026-12-22",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#0",
-"was":"early May 2026",
-"now":"early Mar 2026",
 "seen":"2026-12-23",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
@@ -11641,6 +11594,22 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "seen":"2026-12-23",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#0",
+"was":"early May 2026",
+"now":"early Mar 2026",
+"seen":"2026-12-24",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#1",
+"was":"late Jun 2026",
+"now":"late Mar 2026",
+"seen":"2026-12-24",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -24921,6 +24890,56 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"day":"2026-12-24",
+"cid":"c-mc1552387",
+"type":"material",
+"name":"Microsoft Defender for Identity classic alerts (Remote code execution attempt and pass-the-hash)",
+"group":"microsoft",
+"title":"CVE-2026-142748 .NET Framework Remote Code Execution Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+},
+{
+"day":"2026-12-24",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-142748 .NET Framework Remote Code Execution Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+},
+{
+"day":"2026-12-24",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"ADV260003 SMB AES-GMAC Signing Nonce Reuse (CVE-2026-126983)",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/ADV260003"
+},
+{
+"day":"2026-12-24",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"community",
+"title":"Unbound cache trust after CVE-2026-44690: what the bailiwick check fixes",
+"source":"NeonTiger12",
+"link":"https://dev.to/zachariahwhitfield/unbound-cache-trust-after-cve-2026-44690-what-the-bailiwick-check-fixes-2c45"
+},
+{
+"day":"2026-12-24",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"Entra’s SMS and voice retirement guidance sets migration path before 2027 rollout — 24 December 2026",
+"source":"Daily Entra News",
+"link":"https://daily.entra.news/day/2026-12-24/"
 }
 ],
 "archive":{
@@ -34032,6 +34051,30 @@
 "date":"2026-12-23",
 "group":"community",
 "found":"2026-12-23"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748":{
+"title":"CVE-2026-142748 .NET Framework Remote Code Execution Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-23",
+"group":"microsoft",
+"found":"2026-12-24"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/ADV260003":{
+"title":"ADV260003 SMB AES-GMAC Signing Nonce Reuse (CVE-2026-126983)",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/ADV260003",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-23",
+"group":"microsoft",
+"found":"2026-12-24"
+},
+"https://dev.to/zachariahwhitfield/unbound-cache-trust-after-cve-2026-44690-what-the-bailiwick-check-fixes-2c45":{
+"title":"Unbound cache trust after CVE-2026-44690: what the bailiwick check fixes",
+"link":"https://dev.to/zachariahwhitfield/unbound-cache-trust-after-cve-2026-44690-what-the-bailiwick-check-fixes-2c45",
+"source":"NeonTiger12",
+"date":"2026-12-24",
+"group":"community",
+"found":"2026-12-24"
 }
 },
 "final":"2026-10-13",
@@ -34336,6 +34379,62 @@
 "MC1478463"
 ],
 "archivedOn":"2026-12-24"
+},
+"c-item-mc1474111":{
+"firstSeen":"2026-10-09",
+"lastSeen":"2026-12-24",
+"name":"Retirement of Microsoft 365 Companion apps",
+"status":"Archive",
+"members":[
+"MC1474111",
+"item:MC1474111"
+],
+"log":[],
+"milestones":{
+"MC1474111|posted":{
+"date":"2026-09-18",
+"label":"18 Sep 2026",
+"text":"Posted: Retirement of Microsoft 365 Companion apps"
+},
+"MC1474111|#0":{
+"date":"2026-12-15",
+"label":"Dec 2026",
+"text":"December 2026."
+},
+"MC1474111|microsoft companion apps will reach end of life on#0":{
+"date":"2026-12-16",
+"label":"16 Dec 2026",
+"text":"Microsoft 365 companion apps will reach end of life on December 16, 2026."
+}
+},
+"moves":[],
+"materials":{
+"https://deltapulse.app/item/MC1474111":{
+"title":"Retirement of Microsoft 365 Companion apps",
+"link":"https://deltapulse.app/item/MC1474111",
+"source":"Main list source",
+"id":"MC1474111",
+"date":"2026-09-18",
+"group":"microsoft",
+"found":"2026-10-09"
+},
+"https://mc.merill.net/message/MC1474111":{
+"title":"Retirement of Microsoft 365 Companion apps",
+"link":"https://mc.merill.net/message/MC1474111",
+"source":"Message Center",
+"id":"MC1474111",
+"date":"2026-09-18",
+"updated":"2026-09-18",
+"group":"microsoft",
+"found":"2026-10-09"
+}
+},
+"final":"2026-12-16",
+"type":"Retirement",
+"tech":"Microsoft 365",
+"posts":[
+"MC1474111"
+]
 }
 }
 }

@@ -1,0 +1,22 @@
+// title: New external Teams senders not seen in the previous 30 days
+// date: 2026-12-24
+// product: Defender XDR
+// tables: MessageEvents
+// purpose: Threat Research: Defender 'Detections and Insights' v4: Teams & Collaboration view, impersonation/BEC tab and 125 new or improved hunting queries for email and Teams
+// source: https://techcommunity.microsoft.com/t5/microsoft-defender-blog/part-4-see-investigate-and-measure-email-and-collaboration/ba-p/4562274
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Defender Detections and Insights v4 - new external senders in Teams (Microsoft Defender XDR Blog, 27 Oct 2026)
+// Defender XDR advanced hunting - MessageEvents (Microsoft Defender for Office 365 Plan 2 / Teams protection)
+let baseline = MessageEvents
+    | where Timestamp between (ago(37d) .. ago(7d))
+    | where IsExternalThread == true
+    | distinct SenderEmailAddress;
+MessageEvents
+| where Timestamp > ago(7d)
+| where IsExternalThread == true
+| where SenderEmailAddress !in (baseline)
+| summarize Messages = count(), FirstSeen = min(Timestamp), DisplayNames = make_set(SenderDisplayName, 5), Threats = make_set(ThreatTypes, 5)
+    by SenderEmailAddress
+| order by FirstSeen desc

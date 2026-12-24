@@ -1,0 +1,20 @@
+// title: Windows devices where the SMB signing and encryption mitigations for ADV260003 were set or changed: EncryptData, RequireEncryption, SigningAlgorithmOrder and Di
+// date: 2026-12-24
+// product: Defender for Endpoint
+// tables: DeviceRegistryEvents
+// purpose: One row per device and value with the latest data and the account and process that set it. AES_GMAC still present in SigningAlgorithmOrder, or no row at all, means the device is not mitigated by option 2. Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceregistryevents-table
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 24 Dec 2026 - ADV260003 (CVE-2026-126983, SMB AES-GMAC signing nonce reuse): mitigation settings by device
+// DeviceRegistryEvents (Defender for Endpoint). Table: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceregistryevents-table
+// Mitigations: https://msrc.microsoft.com/update-guide/vulnerability/ADV260003
+// Not run against a tenant in this pass.
+DeviceRegistryEvents
+| where Timestamp > ago(30d)
+| where ActionType in ("RegistryValueSet", "RegistryKeyCreated")
+| where RegistryKey has_any (@"\Services\LanmanServer\Parameters", @"\Services\LanmanWorkstation\Parameters", @"\Policies\Microsoft\Windows\LanmanServer", @"\Policies\Microsoft\Windows\LanmanWorkstation")
+| where RegistryValueName in~ ("EncryptData", "RequireEncryption", "SigningAlgorithmOrder", "DisableMultiChannel")
+| extend Side = iff(RegistryKey has "LanmanServer", "SMB server", "SMB client")
+| extend GmacStillOffered = RegistryValueName =~ "SigningAlgorithmOrder" and RegistryValueData has "AES_GMAC"
+| summarize arg_max(Timestamp, RegistryValueData, GmacStillOffered, InitiatingProcessAccountName, InitiatingProcessFileName) by DeviceName, Side, RegistryValueName
+| order by DeviceName asc, Side asc

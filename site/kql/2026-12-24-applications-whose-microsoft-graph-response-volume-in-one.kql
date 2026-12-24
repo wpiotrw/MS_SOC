@@ -1,0 +1,21 @@
+// title: Applications whose Microsoft Graph response volume in one hour is far above their own 14-day baseline: the bulk-export signature Microsoft describes for agentic
+// date: 2026-12-24
+// product: Entra
+// tables: MicrosoftGraphActivityLogs
+// purpose: One row per application and hour where response bytes exceed ten times the application's own hourly 95th percentile over the previous 14 days. Thresholds are a starting point. Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 24 Dec 2026 - Agentic attackers (Microsoft Security Blog, 23 Dec 2026): Graph bulk retrieval per application
+// MicrosoftGraphActivityLogs (Graph activity logs diagnostic setting). Table: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs
+// Not run against a tenant in this pass.
+let baseline = MicrosoftGraphActivityLogs
+    | where TimeGenerated between (ago(15d) .. ago(1d))
+    | summarize Bytes = sum(ResponseSizeBytes) by AppId, bin(TimeGenerated, 1h)
+    | summarize P95 = percentile(Bytes, 95) by AppId;
+MicrosoftGraphActivityLogs
+| where TimeGenerated > ago(1d)
+| summarize Bytes = sum(ResponseSizeBytes), Calls = count(), Uris = dcount(RequestUri), IPs = make_set(IPAddress, 5) by AppId, ServicePrincipalId, Hour = bin(TimeGenerated, 1h)
+| join kind=leftouter baseline on AppId
+| where Bytes > 10 * coalesce(P95, 0) and Bytes > 50000000
+| project Hour, AppId, ServicePrincipalId, Calls, Uris, MB = round(Bytes / 1048576.0, 1), BaselineP95MB = round(coalesce(P95, 0) / 1048576.0, 1), IPs
+| order by MB desc
