@@ -1,7 +1,7 @@
 {
- "read": "2026-12-23",
+ "read": "2026-12-24",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 693,
+ "count": 695,
  "note": null,
  "messages": [
   {
@@ -14982,31 +14982,6 @@
    "rm": []
   },
   {
-   "id": "MC1552365",
-   "title": "Dynamics 365 Field Service - Preserve actual booking End Time when completion is recorded later",
-   "services": [
-    "Dynamics 365 Apps"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-11-13",
-   "end": "2026-12-23",
-   "modified": "2026-11-14",
-   "tags": [
-    "New feature"
-   ],
-   "summary": "We are announcing the ability to Preserve actual booking End Time when completion is recorded later in Dynamics 365 Field Service. This feature will reach public preview on November 22, 2026. How does this affect me? This feature allows Field Service administrators to choose whether completion by the booked resource automatically changes the booking End Time. Admins complete bookings later can pre…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "This feature will reach public preview on November 22, 2026."
-   ],
-   "bodyHash": "94e66896fb1e823c",
-   "rm": []
-  },
-  {
    "id": "MC1552387",
    "title": "Retired: Microsoft Defender for Identity classic alerts (Remote code execution attempt and pass-the-hash)",
    "services": [
@@ -19401,6 +19376,75 @@
    "rm": []
   },
   {
+   "id": "MC1604646",
+   "title": "Updates available for Microsoft 365 Apps for Monthly Enterprise Channel",
+   "services": [
+    "Microsoft 365 apps"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-23",
+   "end": "2027-01-06",
+   "modified": "2026-12-23",
+   "tags": [
+    "Feature update"
+   ],
+   "summary": "We've released updates to the following update channel for Microsoft 365 Apps: Monthly Enterprise Channel [When this will happen:] We'll be gradually rolling out this update of Microsoft 365 Apps to users on that update channel starting December 23rd, 2026 (PST). [How this will affect your organization:] If your Microsoft 365 Apps clients are configured to automatically update from the Office Cont…",
+   "when": "We'll be gradually rolling out this update of Microsoft 365 Apps to users on that update channel starting December 23rd, 2026 (PST).",
+   "prepare": "To get more details about this update view the following release notes: Monthly Enterprise Channel.",
+   "dates": [],
+   "bodyHash": "4755d25d32f931da",
+   "rm": []
+  },
+  {
+   "id": "MC1604647",
+   "title": "Updates available for Microsoft 365 Apps for Semi-Annual Enterprise Channel",
+   "services": [
+    "Microsoft 365 apps"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-23",
+   "end": "2027-01-06",
+   "modified": "2026-12-23",
+   "tags": [
+    "Feature update"
+   ],
+   "summary": "We've released updates to the following update channel for Microsoft 365 Apps: Semi-Annual Enterprise Channel [When this will happen:] We'll be gradually rolling out this update of Microsoft 365 Apps to users on that update channel starting December 23rd, 2026 (PST). [How this will affect your organization:] If your Microsoft 365 Apps clients are configured to automatically update from the Office …",
+   "when": "We'll be gradually rolling out this update of Microsoft 365 Apps to users on that update channel starting December 23rd, 2026 (PST).",
+   "prepare": "To get more details about this update view the following release notes: Semi-Annual Enterprise Channel.",
+   "dates": [],
+   "bodyHash": "3c221131a9e32ec1",
+   "rm": []
+  },
+  {
+   "id": "MC1604776",
+   "title": "Updates available for Microsoft 365 Apps for Current Channel",
+   "services": [
+    "Microsoft 365 apps"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-24",
+   "end": "2027-01-07",
+   "modified": "2026-12-24",
+   "tags": [
+    "Feature update"
+   ],
+   "summary": "We've released updates to the following update channel for Microsoft 365 Apps: Current Channel [When this will happen:] We'll be gradually rolling out this update of Microsoft 365 Apps to users on that update channel starting December 23rd, 2026 (PST). [How this will affect your organization:] If your Microsoft 365 Apps clients are configured to automatically update from the Office Content Deliver…",
+   "when": "We'll be gradually rolling out this update of Microsoft 365 Apps to users on that update channel starting December 23rd, 2026 (PST).",
+   "prepare": "To get more details about this update view the following release notes: Current Channel.",
+   "dates": [],
+   "bodyHash": "309fccb91a468c7d",
+   "rm": []
+  },
+  {
    "id": "MC676299",
    "title": "(Updated) Retirement of Exchange Web Services in Exchange Online",
    "services": [
@@ -19681,148 +19725,6 @@
   }
  ],
  "changes": [
-  {
-   "date": "2026-11-23",
-   "id": "MC1521616",
-   "type": "removed",
-   "title": "Microsoft Graph APIs for Copilot cost management",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-23",
-   "id": "MC1411432",
-   "type": "removed",
-   "title": "(Updated) Viva Engage: New post creation experience",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-23",
-   "id": "MC1457839",
-   "type": "removed",
-   "title": "Viva Connections multi-home site management moving to SharePoint admin center",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-23",
-   "id": "MC1461528",
-   "type": "removed",
-   "title": "Microsoft 365 Roadmap is becoming the AI at Work Roadmap",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-23",
-   "id": "MC1462467",
-   "type": "removed",
-   "title": "Badges on profile cards in Teams",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-23",
-   "id": "MC1462923",
-   "type": "removed",
-   "title": "Outlook for iOS: Minimum system requirements updated to iOS 26 and above",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-23",
-   "id": "MC1463510",
-   "type": "removed",
-   "title": "External messaging limits for onmicrosoft.com-only organizations in Microsoft Teams",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-23",
-   "id": "MC1472591",
-   "type": "removed",
-   "title": "(Updated) Enhanced security and access controls for Outlook attachments",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-23",
-   "id": "MC1477184",
-   "type": "removed",
-   "title": "(Updated) Microsoft 365 admin center: Agent Registry consolidates duplicate agent entries and adds version history",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-23",
-   "id": "MC1484010",
-   "type": "removed",
-   "title": "Microsoft Teams: Hide organizer names in calendar view on Teams Panels",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-23",
-   "id": "MC1492276",
-   "type": "removed",
-   "title": "Dynamics 365 Contact Center - Improved feature discoverability within Contact Center Admin Center",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-23",
-   "id": "MC1093912",
-   "type": "changed",
-   "title": "(Updated) Microsoft Outlook for iOS/Android: Improved Contacts with profile enrichment and duplicate management",
-   "fields": {
-    "end": [
-     "2026-12-21",
-     "2027-05-03"
-    ],
-    "bodyHash": [
-     "82781181f2fb9dc6",
-     "acd84d4844083b4f"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-23",
-   "id": "MC1446796",
-   "type": "changed",
-   "title": "(Updated) Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
-   "fields": {
-    "end": [
-     "2026-12-28",
-     "2027-01-11"
-    ],
-    "bodyHash": [
-     "88eea29a45ce0d28",
-     "ecc8367bf164563c"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-23",
-   "id": "MC1557760",
-   "type": "changed",
-   "title": "(Updated) Microsoft Teams: Registration capacity for town halls and webinars increases to 20,000",
-   "fields": {
-    "title": [
-     "Microsoft Teams: Registration capacity for town halls and webinars increases to 20,000",
-     "(Updated) Microsoft Teams: Registration capacity for town halls and webinars increases to 20,000"
-    ],
-    "end": [
-     "2027-01-31",
-     "2027-03-01"
-    ],
-    "tags": [
-     [
-      "Admin impact",
-      "Feature update",
-      "User impact"
-     ],
-     [
-      "Admin impact",
-      "Feature update",
-      "Updated message",
-      "User impact"
-     ]
-    ],
-    "bodyHash": [
-     "f5cf42e066979bec",
-     "63b8e84d4316d2af"
-    ]
-   }
-  },
   {
    "date": "2026-11-24",
    "id": "MC1261587",
@@ -23921,6 +23823,34 @@
    "id": "MC1509799",
    "type": "new",
    "title": "(Updated) Microsoft 365 Copilot: Legal plugins in Word and Cowork",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-24",
+   "id": "MC1604646",
+   "type": "new",
+   "title": "Updates available for Microsoft 365 Apps for Monthly Enterprise Channel",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-24",
+   "id": "MC1604647",
+   "type": "new",
+   "title": "Updates available for Microsoft 365 Apps for Semi-Annual Enterprise Channel",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-24",
+   "id": "MC1604776",
+   "type": "new",
+   "title": "Updates available for Microsoft 365 Apps for Current Channel",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-24",
+   "id": "MC1552365",
+   "type": "removed",
+   "title": "Dynamics 365 Field Service - Preserve actual booking End Time when completion is recorded later",
    "fields": {}
   }
  ]
