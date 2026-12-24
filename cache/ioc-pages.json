@@ -3751,5 +3751,9 @@
 ]
 ],
 "read": "2026-12-23"
+},
+"https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/": {
+"iocs": [],
+"read": "2026-12-24"
 }
 }
