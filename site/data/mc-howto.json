@@ -2506,6 +2506,79 @@
      "says": "The Learn page the MC links for the new report in the Microsoft 365 admin center."
     }
    ]
+  },
+  {
+   "key": "learning-agent-enhanced-personalization",
+   "ids": [
+    "MC1556094"
+   ],
+   "title": "Microsoft 365 Copilot Learning Agent: personalized learning needs the Enhanced personalization setting (preview from mid-November 2026, GA mid-January 2027)",
+   "scriptable": true,
+   "checked": "2026-12-24",
+   "sdk": "Microsoft Graph PowerShell SDK (Microsoft.Graph.Authentication: Connect-MgGraph, Invoke-MgGraphRequest) - the setting is Microsoft Graph beta only",
+   "dates": "23/12/2026 update: general availability moved from mid-December 2026 to mid-January 2027 (start and end); the public preview stays mid- to late November 2026 (MC1556094).",
+   "blocks": [
+    {
+     "t": "Check whether Enhanced personalization is on and for whom it is off",
+     "kind": "read",
+     "scopes": "PeopleSettings.Read.All",
+     "code": "# Read only. Shows whether Enhanced personalization (needed for Learning Agent's personalized learning) is on for the tenant\n# and which group, if any, it is turned off for. Microsoft Graph beta.\nConnect-MgGraph -Scopes 'PeopleSettings.Read.All' -NoWelcome\n$s = Invoke-MgGraphRequest -Method GET -Uri 'https://graph.microsoft.com/beta/copilot/settings/people/enhancedpersonalization'\n[pscustomobject]@{\n    IsEnabledInOrganization = $s.isEnabledInOrganization\n    DisabledForGroup        = $s.disabledForGroup\n}",
+     "src": [
+      "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-get?view=graph-rest-beta",
+      "https://learn.microsoft.com/graph/api/resources/enhancedpersonalizationsetting?view=graph-rest-beta"
+     ]
+    },
+    {
+     "t": "Turn Enhanced personalization on for the organization (optionally off for one group)",
+     "kind": "write",
+     "scopes": "PeopleSettings.ReadWrite.All",
+     "warn": "Turning it on lets Microsoft 365 Copilot features, including Learning Agent, use work context such as Teams chats, emails and meeting transcripts - review the compliance note in the post first. Beta API: it may change.",
+     "code": "# Turns Enhanced personalization on for the organization and, optionally, off for one Entra group.\n# Microsoft Graph beta. Needs the People Administrator role (least privileged) for delegated access.\nfunction Set-EnhancedPersonalization {\n    [CmdletBinding(SupportsShouldProcess)]\n    param([string]$DisabledForGroup)\n    $body = @{ isEnabledInOrganization = $true }\n    if ($DisabledForGroup) { $body.disabledForGroup = $DisabledForGroup }\n    $json = $body | ConvertTo-Json\n    if ($PSCmdlet.ShouldProcess('copilot/settings/people/enhancedpersonalization', \"PATCH $json\")) {\n        Invoke-MgGraphRequest -Method PATCH -Uri 'https://graph.microsoft.com/beta/copilot/settings/people/enhancedpersonalization' -Body $json -ContentType 'application/json'\n    }\n}\nConnect-MgGraph -Scopes 'PeopleSettings.ReadWrite.All' -NoWelcome\n# Dry run first; remove -WhatIf only after you reviewed the change. Leave out -DisabledForGroup to keep it on for everyone.\nSet-EnhancedPersonalization -DisabledForGroup '<group-object-id>' -WhatIf",
+     "src": [
+      "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
+      "https://learn.microsoft.com/graph/api/resources/enhancedpersonalizationsetting?view=graph-rest-beta"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "t": "Message Center MC1556094",
+     "u": "https://deltapulse.app/item/MC1556094",
+     "says": "Learning Agent gives personalized learning based on Teams chats, emails and meeting transcripts; admins must keep Enhanced personalization on and users the Chat history and Work Insights toggle; GA moved to mid-January 2027."
+    },
+    {
+     "t": "Microsoft Learn: enhancedPersonalizationSetting resource type (beta)",
+     "u": "https://learn.microsoft.com/graph/api/resources/enhancedpersonalizationsetting?view=graph-rest-beta",
+     "says": "The setting has isEnabledInOrganization (Boolean) and disabledForGroup (an Entra group ID for which the control is turned off)."
+    },
+    {
+     "t": "Microsoft Learn: Update enhancedPersonalizationSetting (beta)",
+     "u": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
+     "says": "PATCH /beta/copilot/settings/people/enhancedpersonalization needs PeopleSettings.ReadWrite.All; People Administrator is the least privileged role for delegated access."
+    }
+   ]
+  },
+  {
+   "key": "learning-agent-teams-notifications",
+   "ids": [
+    "MC1556093"
+   ],
+   "title": "Microsoft 365 Copilot Learning Agent: personalized upskilling notifications in Teams (preview from mid-November 2026, GA mid-January 2027)",
+   "scriptable": false,
+   "checked": "2026-12-24",
+   "why": "The notifications follow the Copilot Academy notification setting under Viva Learning Admin > Notification Settings; this routine found no Microsoft Graph API or PowerShell cmdlet for that setting, so no script is offered.",
+   "sources": [
+    {
+     "t": "Message Center MC1556093",
+     "u": "https://deltapulse.app/item/MC1556093",
+     "says": "Learning Agent sends personalized Copilot upskilling notifications in Teams; they respect the Copilot Academy notification setting in Viva Learning, which admins clear to turn them off; GA moved to mid-January 2027."
+    },
+    {
+     "t": "Microsoft Learn: Microsoft Copilot Academy - notifications",
+     "u": "https://learn.microsoft.com/viva/learning/academy-copilot#notifications",
+     "says": "The Learn page the post links for managing Copilot Academy notifications in Viva Learning."
+    }
+   ]
   }
  ]
 }
