@@ -235,6 +235,24 @@
      }
     },
     {
+     "id": "xdr-cred-added",
+     "group": "creds",
+     "title": "Credentials added to applications – Defender XDR, no Sentinel needed",
+     "purpose": "Secrets, certificates and federated credentials from CloudAppEvents, ready as a custom detection. Needs the Microsoft 365 connector in Defender for Cloud Apps. The table has no IP address for these events.",
+     "author": "GuardZilla (Threat Research)",
+     "needs": "Defender for Cloud Apps",
+     "tables": [],
+     "fill": [],
+     "placeholders": 0,
+     "query": "// Secrets, certificates and federated credentials added to applications and service principals (Microsoft Defender XDR, no Sentinel needed)\n// Needs Microsoft Defender for Cloud Apps with the Microsoft 365 connector (all components selected). Data: up to 30 days.\n// CloudAppEvents leaves the IP address empty for these events: take the actor's address from the Entra sign-in or audit log.\n// OnServicePrincipal = true: the credential is not shown on the App registrations page.\nCloudAppEvents\n| where Timestamp > ago(30d)\n| where ActionType has \"service principal credentials\" or ActionType has \"Certificates and secrets management\"\n    or ActionType in (\"Update application.\", \"Update service principal.\", \"Add service principal.\")\n| extend Raw = RawEventData\n| mv-expand mp = Raw.ModifiedProperties\n| extend Property = tostring(mp.Name)\n| where Property in (\"KeyDescription\", \"FederatedIdentityCredentials\")\n| extend OldValue = replace_string(tostring(mp.OldValue), \"\\\\\", \"\"), NewValue = replace_string(tostring(mp.NewValue), \"\\\\\", \"\")\n| mv-expand K = extract_all(@'(?:KeyIdentifier=|\"Id\":\\s*\")([0-9a-fA-F-]{36})\"?,?([^\\]}]*)', NewValue)\n| extend CredentialId = tolower(tostring(K[0])), Details = tostring(K[1])\n| where isnotempty(CredentialId) and not(OldValue contains CredentialId)\n| extend Target = coalesce(extract(@'\"ID\":\"([^\"]*)\",\"Type\":1\\b', 1, tostring(Raw.Target)), extract(@'\"Type\":1,\"ID\":\"([^\"]*)\"', 1, tostring(Raw.Target)))\n| project Timestamp, ReportId, ActionType, Actor = AccountDisplayName, ActorUpn = iff(AccountType == \"Application\", \"\", tostring(Raw.UserId)),\n          ByApp = AccountType == \"Application\", AccountObjectId, Target,\n          OnServicePrincipal = tostring(Raw.Target) contains \"ServicePrincipal_\", Kind = iff(Property == \"KeyDescription\", \"secret or certificate\", \"federated credential\"),\n          Details, CredentialId\n| order by OnServicePrincipal desc, ByApp desc, Timestamp desc\n",
+     "rule": {
+      "sentinel": "",
+      "defender": "every hour (lookback is then 4 hours)",
+      "severity": "High when OnServicePrincipal or ByApp is true, otherwise Low",
+      "entities": "User (ObjectId): AccountObjectId; Cloud application (Name): Target"
+     }
+    },
+    {
      "id": "cred-changes",
      "group": "creds",
      "title": "Every credential change: added, removed, changed",

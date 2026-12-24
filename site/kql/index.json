@@ -67,6 +67,19 @@
   "author": "GuardZilla (Threat Research)"
  },
  {
+  "file": "packs/2026-12-24-credentials-added-to-applications-defender-xdr-no-sentinel.kql",
+  "title": "Credentials added to applications – Defender XDR, no Sentinel needed",
+  "date": "2026-12-24",
+  "product": "Defender for Cloud Apps",
+  "tables": [
+   "CloudAppEvents"
+  ],
+  "purpose": "Hunting pack Workload identities: Secrets, certificates and federated credentials from CloudAppEvents, ready as a custom detection. Needs the Microsoft 365 connector in Defender for Cloud Apps. The table has no IP address for these events.",
+  "source": null,
+  "kind": "pack",
+  "author": "GuardZilla (Threat Research)"
+ },
+ {
   "file": "packs/2026-12-24-application-sign-ins-from-a-new-country-defender.kql",
   "title": "Application sign-ins from a new country – Defender XDR, no Sentinel needed",
   "date": "2026-12-24",
