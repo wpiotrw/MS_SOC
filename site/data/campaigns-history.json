@@ -5305,14 +5305,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-22",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-23",
 "text":"August 1, 2026."
 },
@@ -5418,6 +5410,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-24",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-25",
 "text":"August 1, 2026."
 },
 {
@@ -6124,22 +6124,6 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-23",
-"text":"early February 2026."
-},
-{
-"src":"MC1182696",
-"key":"#0",
-"was":"Jul 2027",
-"now":"Feb 2027",
-"seen":"2026-12-23",
-"text":"February 2027."
-},
-{
-"src":"MC1182696",
-"key":"early#0",
-"was":"early Dec 2026",
-"now":"early Feb 2026",
 "seen":"2026-12-24",
 "text":"early February 2026."
 },
@@ -6245,6 +6229,22 @@
 "was":"Jul 2027",
 "now":"Feb 2027",
 "seen":"2026-12-24",
+"text":"February 2027."
+},
+{
+"src":"MC1182696",
+"key":"early#0",
+"was":"early Dec 2026",
+"now":"early Feb 2026",
+"seen":"2026-12-25",
+"text":"early February 2026."
+},
+{
+"src":"MC1182696",
+"key":"#0",
+"was":"Jul 2027",
+"now":"Feb 2027",
+"seen":"2026-12-25",
 "text":"February 2027."
 },
 {
@@ -6802,6 +6802,52 @@
 "tech":"Windows",
 "posts":[
 "MC1172447"
+]
+},
+"c-mc1605702":{
+"firstSeen":"2026-12-25",
+"lastSeen":"2026-12-25",
+"name":"Upcoming changes to classic pages in the Tenant Admin (TA) site collection of SharePoint admin center (SPAC)",
+"status":"Active",
+"members":[
+"MC1605702"
+],
+"log":[],
+"milestones":{
+"MC1605702|posted":{
+"date":"2026-12-24",
+"label":"24 Dec 2026",
+"text":"Posted: Upcoming changes to classic pages in the Tenant Admin (TA) site collection of SharePoint admin center (SPAC)"
+},
+"MC1605702|general availability worldwide gcc gcc high dod we will begi#0":{
+"date":"2026-12-25",
+"label":"late Dec 2026",
+"text":"We will begin rolling out on late December 2026 and expect to complete by late February 2027."
+},
+"MC1605702|general availability worldwide gcc gcc high dod we will begi#1":{
+"date":"2027-02-25",
+"label":"late Feb 2027",
+"text":"We will begin rolling out on late December 2026 and expect to complete by late February 2027."
+}
+},
+"moves":[],
+"materials":{
+"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1605702":{
+"title":"Upcoming changes to classic pages in the Tenant Admin (TA) site collection of SharePoint admin center (SPAC)",
+"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1605702",
+"source":"Message Center",
+"id":"MC1605702",
+"date":"2026-12-24",
+"updated":"2026-12-24",
+"group":"microsoft",
+"found":"2026-12-25"
+}
+},
+"final":"2027-02-25",
+"type":"Retirement",
+"tech":"SharePoint",
+"posts":[
+"MC1605702"
 ]
 },
 "c-item-mc1596381":{
@@ -11421,22 +11467,6 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-23",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#1",
-"was":"late Jun 2026",
-"now":"late Mar 2026",
-"seen":"2026-12-23",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#0",
-"was":"early May 2026",
-"now":"early Mar 2026",
 "seen":"2026-12-24",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
@@ -11542,6 +11572,22 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "seen":"2026-12-24",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#0",
+"was":"early May 2026",
+"now":"early Mar 2026",
+"seen":"2026-12-25",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#1",
+"was":"late Jun 2026",
+"now":"late Mar 2026",
+"seen":"2026-12-25",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -24884,6 +24930,16 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"day":"2026-12-25",
+"cid":"c-mc1605702",
+"type":"new",
+"name":"Upcoming changes to classic pages in the Tenant Admin (TA) site collection of SharePoint admin center (SPAC)",
+"ctype":"Retirement",
+"tech":"SharePoint",
+"next":"late Dec 2026",
+"text":"As part of this effort of modernizing administration experiences in SharePoint admin center (SPAC), the classic pages in the tenant admin site will no longer support edits."
 }
 ],
 "archive":{
