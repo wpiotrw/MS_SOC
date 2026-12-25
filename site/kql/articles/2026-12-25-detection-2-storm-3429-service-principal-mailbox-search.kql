@@ -1,0 +1,46 @@
+// title: Detection 2: Storm-3429 - Service Principal Mailbox Search Operations in Microsoft 365
+// date: 2026-12-25
+// product: Entra
+// tables: AADServicePrincipalSignInLogs, OfficeActivity
+// purpose: From the article: Detection Engineering Brief - Friday, December 25, 2026
+// source: https://devsecopsdadattack.com/2026-12-25-detection-engineering-brief-friday-december-25-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let LookbackPeriod = 1d;
+let IvantiSPs =
+    AADServicePrincipalSignInLogs
+    | where TimeGenerated > ago(LookbackPeriod)
+    | where tolower(ServicePrincipalName) has "ivanti"
+    | where ResultType == 0
+    | summarize
+        SignInIPs = make_set(IPAddress, 50),
+        LastSignIn = max(TimeGenerated)
+        by AppId, ServicePrincipalName;
+OfficeActivity
+| where TimeGenerated > ago(LookbackPeriod)
+| where RecordType in ("ExchangeItem", "ExchangeItemGroup")
+| where Operation in ("SearchQueryInitiated", "MailItemsAccessed", "Search", "MessageBind")
+| where isnotempty(ClientAppId)
+| join kind=inner IvantiSPs on $left.ClientAppId == $right.AppId
+| summarize
+    OperationCount = count(),
+    MailboxesAccessed = make_set(MailboxOwnerUPN, 100),
+    Operations = make_set(Operation, 20),
+    SignInIPs = any(SignInIPs),
+    ServicePrincipalName = any(ServicePrincipalName),
+    LastSignIn = any(LastSignIn),
+    ClientIPs = make_set(ClientIP, 20),
+    ResultStatuses = make_set(ResultStatus, 10)
+    by ClientAppId, bin(TimeGenerated, 1h)
+| project
+    TimeGenerated,
+    ClientAppId,
+    ServicePrincipalName,
+    OperationCount,
+    MailboxesAccessed,
+    Operations,
+    ClientIPs,
+    SignInIPs,
+    LastSignIn,
+    ResultStatuses

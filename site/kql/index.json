@@ -1,5 +1,37 @@
 [
  {
+  "file": "articles/2026-12-25-detection-2-storm-3429-service-principal-mailbox-search.kql",
+  "title": "Detection 2: Storm-3429 - Service Principal Mailbox Search Operations in Microsoft 365",
+  "date": "2026-12-25",
+  "product": "Entra",
+  "tables": [
+   "AADServicePrincipalSignInLogs",
+   "OfficeActivity"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Friday, December 25, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-25-detection-engineering-brief-friday-december-25-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-25-detection-engineering-brief-friday-december-25-2026/",
+  "incident": "storm-3429-ivanti-itsm-app-credentials-2026-12"
+ },
+ {
+  "file": "articles/2026-12-25-detection-1-storm-3429-ivanti-service-principal-sign.kql",
+  "title": "Detection 1: Storm-3429 - Ivanti Service Principal Sign-In Followed by Graph Directory Enumeration",
+  "date": "2026-12-25",
+  "product": "Entra",
+  "tables": [
+   "AADServicePrincipalSignInLogs",
+   "AuditLogs"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Friday, December 25, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-25-detection-engineering-brief-friday-december-25-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-25-detection-engineering-brief-friday-december-25-2026/",
+  "incident": "storm-3429-ivanti-itsm-app-credentials-2026-12"
+ },
+ {
   "file": "packs/2026-12-24-what-one-credential-did-in-microsoft-graph.kql",
   "title": "What one credential did in Microsoft Graph",
   "date": "2026-12-24",

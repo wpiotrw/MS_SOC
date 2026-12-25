@@ -1,0 +1,59 @@
+// title: Detection 1: Storm-3429 - Ivanti Service Principal Sign-In Followed by Graph Directory Enumeration
+// date: 2026-12-25
+// product: Entra
+// tables: AADServicePrincipalSignInLogs, AuditLogs
+// purpose: From the article: Detection Engineering Brief - Friday, December 25, 2026
+// source: https://devsecopsdadattack.com/2026-12-25-detection-engineering-brief-friday-december-25-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let ReconWindowMinutes = 30;
+let LookbackPeriod = 1d;
+let IvantiSPSignIns =
+    AADServicePrincipalSignInLogs
+    | where TimeGenerated > ago(LookbackPeriod)
+    | where tolower(ServicePrincipalName) has "ivanti"
+    | where ResultType == 0
+    | where ResourceDisplayName == "Microsoft Graph"
+    | summarize
+        SignInTime = min(TimeGenerated),
+        IPAddresses = make_set(IPAddress, 50)
+        by AppId, ServicePrincipalName, ResourceDisplayName;
+let GraphRecon =
+    AuditLogs
+    | where TimeGenerated > ago(LookbackPeriod)
+    | where OperationName in (
+        "Get members",
+        "List users",
+        "Get group",
+        "List groups",
+        "List servicePrincipals",
+        "List applications",
+        "Get user"
+    )
+    | extend InitiatorAppId = tostring(InitiatedBy.app.appId)
+    | extend InitiatorSPN = tostring(InitiatedBy.app.servicePrincipalName)
+    | where isnotempty(InitiatorAppId)
+    | extend FirstTargetResource = tostring(parse_json(tostring(TargetResources))[0].displayName)
+    | project
+        ReconTime = TimeGenerated,
+        OperationName,
+        InitiatorAppId,
+        InitiatorSPN,
+        FirstTargetResource,
+        ReconCorrelationId = CorrelationId;
+IvantiSPSignIns
+| join kind=inner GraphRecon on $left.AppId == $right.InitiatorAppId
+| where ReconTime between (SignInTime .. (SignInTime + totimespan(strcat(tostring(ReconWindowMinutes), 'm'))))
+| extend TimeDeltaMinutes = datetime_diff('minute', ReconTime, SignInTime)
+| project
+    SignInTime,
+    ReconTime,
+    TimeDeltaMinutes,
+    ServicePrincipalName,
+    AppId,
+    IPAddresses,
+    ResourceDisplayName,
+    OperationName,
+    FirstTargetResource,
+    SignInCorrelationId = ReconCorrelationId
