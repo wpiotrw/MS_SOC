@@ -26676,6 +26676,9 @@ Nowa karta: wpis w TABCHG (python) i w FULL albo OWN + NOUN (js). Licznik w nagl
 (2) M365 endpoints: `m365-endpoints.json` zmienia sie tylko z nowa wersja, wiec D.day to dzien OSTATNIEJ zmiany, nie dzis.
 (3) `#exec` od 3 do 24 XII mial te same 53 punkty (routine kopiowala strone); pisze go teraz `tools/exec_summary.py` w `publish.yml` ze
 stanu dnia. Watchlist, strategic i coverageByArea tez staly od 3 XII: zasada "nic nie jest kopiowane" w `routines/poranny-A-build.md` STEP 2.
+(5js-d, 25 XII) Poranna routine wypycha prosto na main i omija `publish.yml`, wiec 25 XII `#exec` zostal ze stanu 24 XII: krok
+exec_summary jest teraz tez w `code-refresh.yml`. Karta Learn pokazala "+304 new", w tym wpisy z marca - ponowny odczyt stron what's
+new; `reread_whatsnew()` w `changes_page.py` odrzuca wpisy starsze niz poprzedni miesiac i juz widziane (takze w /diff/ i /week/).
 (5jr, 24 XII, Piotr o CredentialProvenance.ReadWrite.All: "czy w zdaniach per dzien opisujacych technologie tez?" -> "Robic")
 (1) FAM w SCRIPT 17 nie znal rodzin CredentialProvenance, IdentityVerification i kilkunastu innych, wiec techOfPerm dawal "" i zdania
 je pomijaly bez sladu; pool() pomijal tez nazwy pokazane juz w ramce Identity surface - uprawnienie "Coming" ma teraz wlasne zdanie.

@@ -54,11 +54,36 @@ def clip(s, n):
     return s if len(s) <= n else s[: n - 1] + "…"
 
 
+MON = {m: n for n, m in enumerate("january february march april may june july august september october november december".split(), 1)}
+
+
+def reread_whatsnew(entries):
+    """CLAUDE.md 5js-d (25 XII 2026): positions of "what's new" records that are not new. A re-read of Microsoft's what's-new
+    pages registers old entries again (25 XII: 304 "added", among them March 2026). Dropped: an entry whose month is older
+    than the month before the day we saw it, and one whose opening words the register already holds for that product."""
+    bad, seen = set(), set()
+    for n, e in sorted(enumerate(entries), key=lambda x: x[1].get("seen", "")):
+        if e.get("field") != "what's new" or e.get("kind") != "added":
+            continue
+        m = re.match(r"(\w+) (\d{4})", str(e.get("after") or ""))
+        d = str(e.get("seen") or "")
+        old = bool(m and m[1].lower() in MON and len(d) >= 7 and int(m[2]) * 12 + MON[m[1].lower()] < int(d[:4]) * 12 + int(d[5:7]) - 1)
+        k = (e.get("product"), e.get("after"), re.sub(r"\W+", " ", str(e.get("title") or "").lower()).strip()[:28])
+        if old or k in seen:
+            bad.add(n)
+        seen.add(k)
+    return bad
+
+
 def merge_register(entries, lo):
     """one record per (day, tab, kind, id); bookkeeping fields dropped; a change left with no field is dropped"""
     out, idx, dropped = [], {}, 0
-    for e in entries:
+    bad = reread_whatsnew(entries)
+    for n, e in enumerate(entries):
         if e.get("seen", "") < lo:
+            continue
+        if n in bad:
+            dropped += 1
             continue
         f = e.get("field")
         if f in DROP_FIELDS or (e.get("kind"), f) in DROP_KIND_FIELD:

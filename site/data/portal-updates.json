@@ -2,6 +2,14 @@
  "about": "What changed in the Guardzilla portal itself - written for its readers, newest first. CLAUDE.md 5hz: every change of the portal that a reader can see adds one entry here (id = the section, date = the day it went live).",
  "updates": [
   {
+   "id": "5js-d",
+   "date": "2026-12-25",
+   "type": "fixed",
+   "title": "Microsoft Learn: old what's-new entries no longer count as new",
+   "text": "The change list counted entries from earlier months again after a re-read of Microsoft's pages. It now shows only entries of the current and the previous month that we have not listed before.",
+   "open": "learn"
+  },
+  {
    "id": "5js",
    "date": "2026-12-24",
    "type": "new",

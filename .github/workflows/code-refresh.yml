@@ -13,6 +13,7 @@ on:
       - 'tools/code_refresh.py'
       - 'tools/feed_refresh.py'
       - 'tools/changes_page.py'
+      - 'tools/exec_summary.py'
       - 'tools/changes_app.html'
       - 'tools/msrc_cves.py'
       - 'tools/site_retention.py'
@@ -59,6 +60,15 @@ jobs:
           set -euo pipefail
           python3 tools/code_refresh.py CLAUDE.md site/index.html .refresh | tee refresh.log
           if grep -q '^refreshed:' refresh.log; then echo "changed=1" >> "$GITHUB_OUTPUT"; else echo "changed=0" >> "$GITHUB_OUTPUT"; fi
+
+      # CLAUDE.md 5js-d (25 XII 2026): "Executive summary by product" is written from the newest daily state. It runs here,
+      # because the morning routine pushes straight to main and never passes publish.yml. Never fails the job.
+      - name: Executive summary by product
+        id: exec
+        run: |
+          set -uo pipefail
+          python3 tools/exec_summary.py site | tee exec.log || true
+          if grep -q '^exec_summary: wrote' exec.log; then echo "changed=1" >> "$GITHUB_OUTPUT"; else echo "changed=0" >> "$GITHUB_OUTPUT"; fi
 
       # CLAUDE.md 5dz (16 X 2026): the RSS feeds (feed.xml + one per technology) rebuilt from the newest daily state
       # after every published run - this workflow follows "Campaign tracking", which follows each "Publish routine
@@ -127,6 +137,7 @@ jobs:
           if [ "$rc" -ne 0 ] && grep -qE '^PRZEBIEG NIEUDANY — 1 pozycji: 104$' gate.log; then
             echo "::notice title=Code swap postponed::The page still carries yesterday's brief (gate item 104); the next brief publishes the new page code."
             git checkout -- site/index.html
+            python3 tools/exec_summary.py site || true
             python3 tools/feed_refresh.py CLAUDE.md site .refresh > /dev/null || true
             echo "code swap postponed until the next brief (gate 104)" > refresh.log
             echo "postponed=1" >> "$GITHUB_OUTPUT"; exit 0
@@ -134,7 +145,7 @@ jobs:
           exit "$rc"
 
       - name: Commit the refreshed page
-        if: (steps.swap.outputs.changed == '1' && steps.gate.outputs.postponed != '1') || steps.ret.outputs.changed == '1' || steps.feeds.outputs.changed == '1' || steps.msrc.outputs.changed == '1' || steps.changes.outputs.changed == '1' || steps.anchors.outputs.changed == '1' || steps.confirm.outputs.changed == '1'
+        if: (steps.swap.outputs.changed == '1' && steps.gate.outputs.postponed != '1') || steps.ret.outputs.changed == '1' || steps.exec.outputs.changed == '1' || steps.feeds.outputs.changed == '1' || steps.msrc.outputs.changed == '1' || steps.changes.outputs.changed == '1' || steps.anchors.outputs.changed == '1' || steps.confirm.outputs.changed == '1'
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
