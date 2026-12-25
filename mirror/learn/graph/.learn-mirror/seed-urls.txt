@@ -66,6 +66,7 @@ https://learn.microsoft.com/en-us/graph/api/resources/authenticationfe
 https://learn.microsoft.com/en-us/graph/api/resources/authenticationfeaturetogglepolicy
 https://learn.microsoft.com/en-us/graph/api/resources/authenticationinfo
 https://learn.microsoft.com/en-us/graph/api/resources/authenticationmethod
+https://learn.microsoft.com/en-us/graph/api/resources/authent…
 https://learn.microsoft.com/en-us/graph/api/resources/chunkoffsets
 https://learn.microsoft.com/en-us/graph/api/resources/classificationgradingcontentlocation
 https://learn.microsoft.com/en-us/graph/api/resources/classificationgradingjobresponse
@@ -100,6 +101,7 @@ https://learn.microsoft.com/en-us/graph/api/resources/federatedtokenvalidationpo
 https://learn.microsoft.com/en-us/graph/api/resources/fido2authenticationmethod
 https://learn.microsoft.com/en-us/graph/api/resources/filestoragecontainercustompropertyvalue
 https://learn.microsoft.com/en-us/graph/api/resources/granularrestoreartifactbase
+https://learn.microsoft.com/en-us/graph/api/resources/granularrest…
 https://learn.microsoft.com/en-us/graph/api/resources/group
 https://learn.microsoft.com/en-us/graph/api/resources/groupresource
 https://learn.microsoft.com/en-us/graph/api/resources/healthmonitoring-alert
@@ -126,6 +128,7 @@ https://learn.microsoft.com/en-us/graph/api/resources/onpasswordupdatelistener
 https://learn.microsoft.com/en-us/graph/api/resources/onpremisespublishing
 https://learn.microsoft.com/en-us/graph/api/resources/organization
 https://learn.microsoft.com/en-us/graph/api/resources/passwordauthenticationmethodconfiguration
+https://learn.microsoft.com/en-us/graph/api/resources/passwordauthenticationmethodconfiguratio…
 https://learn.microsoft.com/en-us/graph/api/resources/place
 https://learn.microsoft.com/en-us/graph/api/resources/planner
 https://learn.microsoft.com/en-us/graph/api/resources/policyscopebase
@@ -159,6 +162,7 @@ https://learn.microsoft.com/en-us/graph/api/resources/security-contentmanagement
 https://learn.microsoft.com/en-us/graph/api/resources/security-contentmanagement-contentmanagementrepository
 https://learn.microsoft.com/en-us/graph/api/resources/security-contentmanagement-contentpackage
 https://learn.microsoft.com/en-us/graph/api/resources/security-contentmanagement-contentpackagebase
+https://learn.microsoft.com/en-us/graph/api/resources/security-contentmanagement-contentpackageb…
 https://learn.microsoft.com/en-us/graph/api/resources/security-detectionaction
 https://learn.microsoft.com/en-us/graph/api/resources/security-detectionrule
 https://learn.microsoft.com/en-us/graph/api/resources/security-ediscoveryHoldPolicy
@@ -184,6 +188,7 @@ https://learn.microsoft.com/en-us/graph/api/resources/teamworkcustomemoji
 https://learn.microsoft.com/en-us/graph/api/resources/telecomprovidersettings
 https://learn.microsoft.com/en-us/graph/api/resources/tenantgovernanceservices-actionstep
 https://learn.microsoft.com/en-us/graph/api/resources/tenantgovernanceservices-tenantgovernancepolicytemplate
+https://learn.microsoft.com/en-us/graph/api/resources/t…
 https://learn.microsoft.com/en-us/graph/api/resources/unifiedroledefinition
 https://learn.microsoft.com/en-us/graph/api/resources/unifiedroot
 https://learn.microsoft.com/en-us/graph/api/resources/user
@@ -216,6 +221,7 @@ https://learn.microsoft.com/en-us/graph/api/userdatasecurityandgovernance-proces
 https://learn.microsoft.com/en-us/graph/api/userprotectionscopecontainer-compute
 https://learn.microsoft.com/en-us/graph/api…
 https://learn.microsoft.com/en-us/graph/applications-authenticationbehaviors
+https://learn.microsoft.com/en-us/graph/ap…
 https://learn.microsoft.com/en-us/graph/archive-mailbox-mail-api
 https://learn.microsoft.com/en-us/graph/best-practices-concept
 https://learn.microsoft.com/en-us/graph/changenotifications-for-onlinemeeting

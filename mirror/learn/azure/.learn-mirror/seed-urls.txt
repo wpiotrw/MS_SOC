@@ -619,6 +619,7 @@ https://learn.microsoft.com/en-us/azure/sentinel/enable-entity-behavior-analytic
 https://learn.microsoft.com/en-us/azure/sentinel/entity-behaviors-layer
 https://learn.microsoft.com/en-us/azure/sentinel/feature-availability
 https://learn.microsoft.com/en-us/azure/sentinel/geographical-availability-data-residency
+https://learn.microsoft.com/en-us/azure/sentinel/health-audit
 https://learn.microsoft.com/en-us/azure/sentinel/identify-threats-with-entity-behavior-analytics
 https://learn.microsoft.com/en-us/azure/sentinel/isv/azure-government-publishing-guidelines
 https://learn.microsoft.com/en-us/azure/sentinel/isv/create-custom-connector-builder-agent
@@ -631,6 +632,7 @@ https://learn.microsoft.com/en-us/azure/sentinel/map-data-fields-to-entities
 https://learn.microsoft.com/en-us/azure/sentinel/microsoft-sentinel-defender-portal
 https://learn.microsoft.com/en-us/azure/sentinel/microsoft-sentinel-onboard
 https://learn.microsoft.com/en-us/azure/sentinel/mitre-coverage
+https://learn.microsoft.com/en-us/azure/sentinel/monitor-automation-health
 https://learn.microsoft.com/en-us/azure/sentinel/monitor-data-connector-health
 https://learn.microsoft.com/en-us/azure/sentinel/monitor-sap-system-health
 https://learn.microsoft.com/en-us/azure/sentinel/monitor-your-data

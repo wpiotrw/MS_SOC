@@ -55,6 +55,7 @@ https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-query-results
 https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-schema-changes
 https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-schema-tables
 https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-security-copilot-threat-hunting-assistant
+https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-sochealth-table
 https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-synthetic-media-detection-events
 https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-take-action
 https://learn.microsoft.com/en-us/defender-xdr/alert-tuning
@@ -141,6 +142,8 @@ https://learn.microsoft.com/en-us/defender-xdr/siem-defender-case-management
 https://learn.microsoft.com/en-us/defender-xdr/siem-defender-configure-integration-profiles
 https://learn.microsoft.com/en-us/defender-xdr/siem-defender-create-automation-rules
 https://learn.microsoft.com/en-us/defender-xdr/siem-defender-workbooks
+https://learn.microsoft.com/en-us/defender-xdr/sochealth-monitor-automation
+https://learn.microsoft.com/en-us/defender-xdr/sochealth-overview
 https://learn.microsoft.com/en-us/defender-xdr/split-incidents-into-tasks
 https://learn.microsoft.com/en-us/defender-xdr/threat-analytics
 https://learn.microsoft.com/en-us/defender-xdr/threat-analytics-indicators
