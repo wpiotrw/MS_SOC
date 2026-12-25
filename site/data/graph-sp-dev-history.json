@@ -1,17 +1,116 @@
 {
- "updated": "2026-12-25T01:19Z",
+ "updated": "2026-12-25T18:44Z",
  "baseline": "2026-10-18T20:23Z",
- "lastRead": "2026-12-25T01:19Z",
+ "lastRead": "2026-12-25T18:44Z",
  "rolesNote": null,
  "keepDays": 90,
  "counts": {
-  "names": 1127,
+  "names": 1118,
   "application": 810,
   "delegated": 898,
   "rsc": 60,
   "roles": 150
  },
  "events": [
+  {
+   "seen": "2026-12-25T18:44Z",
+   "day": "2026-12-25",
+   "surface": "permission",
+   "name": "AiTeammate.ManageSelected",
+   "change": "removed",
+   "type": "Delegated",
+   "before": "Delegated",
+   "after": null,
+   "text": ""
+  },
+  {
+   "seen": "2026-12-25T18:44Z",
+   "day": "2026-12-25",
+   "surface": "permission",
+   "name": "CredentialProvenance.ReadWrite.All",
+   "change": "removed",
+   "type": "Application+Delegated",
+   "before": "Application, Delegated",
+   "after": null,
+   "text": ""
+  },
+  {
+   "seen": "2026-12-25T18:44Z",
+   "day": "2026-12-25",
+   "surface": "permission",
+   "name": "File.ReadSelected.User",
+   "change": "removed",
+   "type": "RSC",
+   "before": "RSC",
+   "after": null,
+   "text": ""
+  },
+  {
+   "seen": "2026-12-25T18:44Z",
+   "day": "2026-12-25",
+   "surface": "permission",
+   "name": "File.ReadWriteSelected.User",
+   "change": "removed",
+   "type": "RSC",
+   "before": "RSC",
+   "after": null,
+   "text": ""
+  },
+  {
+   "seen": "2026-12-25T18:44Z",
+   "day": "2026-12-25",
+   "surface": "permission",
+   "name": "IdentityVerification.Read",
+   "change": "removed",
+   "type": "Delegated",
+   "before": "Delegated",
+   "after": null,
+   "text": ""
+  },
+  {
+   "seen": "2026-12-25T18:44Z",
+   "day": "2026-12-25",
+   "surface": "permission",
+   "name": "IdentityVerification.Read.All",
+   "change": "removed",
+   "type": "Application+Delegated",
+   "before": "Application, Delegated",
+   "after": null,
+   "text": ""
+  },
+  {
+   "seen": "2026-12-25T18:44Z",
+   "day": "2026-12-25",
+   "surface": "permission",
+   "name": "IdentityVerification.ReadWrite.All",
+   "change": "removed",
+   "type": "Application+Delegated",
+   "before": "Application, Delegated",
+   "after": null,
+   "text": ""
+  },
+  {
+   "seen": "2026-12-25T18:44Z",
+   "day": "2026-12-25",
+   "surface": "permission",
+   "name": "Policy.Read.PasswordManagement",
+   "change": "removed",
+   "type": "Application+Delegated",
+   "before": "Application, Delegated",
+   "after": null,
+   "text": ""
+  },
+  {
+   "seen": "2026-12-25T18:44Z",
+   "day": "2026-12-25",
+   "surface": "permission",
+   "name": "Policy.ReadWrite.PasswordManagement",
+   "change": "removed",
+   "type": "Application+Delegated",
+   "before": "Application, Delegated",
+   "after": null,
+   "text": ""
+  },
   {
    "seen": "2026-12-22T16:44Z",
    "day": "2026-12-22",
