@@ -2579,6 +2579,50 @@
      "says": "The Learn page the post links for managing Copilot Academy notifications in Viva Learning."
     }
    ]
+  },
+  {
+   "key": "spac-classic-tenant-admin-pages",
+   "ids": [
+    "MC1605702"
+   ],
+   "title": "SharePoint admin center: classic pages in the tenant admin site become read-only or retired (late December 2026 - late February 2027)",
+   "scriptable": false,
+   "checked": "2026-12-25",
+   "why": "The change is to classic admin pages (read-only or retired, shown by an in-app banner on each page); Microsoft names no cmdlet or API that reports a page's outcome, so the per-page check stays in the admin center and no script is offered.",
+   "sources": [
+    {
+     "t": "Message Center MC1605702",
+     "u": "https://deltapulse.app/item/MC1605702",
+     "says": "Classic pages in the SharePoint admin center tenant admin site stop supporting edits from late December 2026 to late February 2027; the banner on each page says read-only or retired."
+    },
+    {
+     "t": "Microsoft Learn: Prepare for transitioning classic pages in SharePoint admin center",
+     "u": "https://learn.microsoft.com/sharepoint/spo-tenant-admin-readonly",
+     "says": "Lists examples of affected pages (such as adminrecyclebin.aspx, appprincipals.aspx, termstoremanager.aspx) and says editing tasks must move to the modern admin experiences; it names no PowerShell replacement."
+    }
+   ]
+  },
+  {
+   "key": "copilot-legal-plugins-word-cowork",
+   "ids": [
+    "MC1509799"
+   ],
+   "title": "Microsoft 365 Copilot: legal plugins in Word and Cowork (GA mid-October 2026 to mid-January 2027; the Legal Agent is retired)",
+   "scriptable": false,
+   "checked": "2026-12-25",
+   "why": "The Word plugin is turned off with the Cloud Policy setting 'Legal Skills in M365 Copilot in Word' in the Microsoft 365 Apps admin center and the Cowork plugin on the Agent Tools page of the Microsoft 365 admin center; Microsoft documents no PowerShell cmdlet or Graph call for either, so no script is offered.",
+   "sources": [
+    {
+     "t": "Message Center MC1509799",
+     "u": "https://deltapulse.app/item/MC1509799",
+     "says": "Legal plugins are on by default in Word desktop and must be added by users in Cowork; GA completion moved to mid-January 2027 and the Legal Agent is being retired."
+    },
+    {
+     "t": "Microsoft Learn: Manage Copilot for legal",
+     "u": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-copilot-for-legal",
+     "says": "The Word plugin is governed by the policy 'Legal Skills in M365 Copilot in Word' in the Microsoft 365 Apps admin center Policy Management tool; the Cowork plugin 'Legal for Cowork' on the Agent Tools page."
+    }
+   ]
   }
  ]
 }
