@@ -1,7 +1,7 @@
 {
  "read": "2026-12-25",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 698,
+ "count": 695,
  "note": null,
  "messages": [
   {
@@ -9531,36 +9531,6 @@
    "rm": []
   },
   {
-   "id": "MC1481318",
-   "title": "Microsoft Defender XDR: Detection source support in alert tuning rules",
-   "services": [
-    "Microsoft Defender XDR"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-09-28",
-   "end": "2026-12-25",
-   "modified": "2026-09-28",
-   "tags": [
-    "Admin impact",
-    "Feature update",
-    "New feature"
-   ],
-   "summary": "[What and why] We are introducing detection source selection for alert tuning rules in Microsoft Defender XDR. This update enables alert tuning rules to be scoped to specific detection sources, providing more granular control over how alert tuning rules are applied. As part of this update, alert tuning rules will apply to the detection sources selected for each rule. Existing rules that are not up…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Public Preview (Worldwide): Rollout begins in mid-October 2026 and is expected to complete in early November 2026.",
-    "Note: Detection source selection will become available in mid-October 2026, and configured detection source selections will take effect in early November 2026.",
-    "General Availability (Worldwide): Rollout begins in mid-November 2026 and is expected to complete in early December 2026.",
-    "Note: Detection source selection will become available in mid-November 2026, and configured detection source selections will take effect in early December 2026."
-   ],
-   "bodyHash": "df349907f4da0ad2",
-   "rm": []
-  },
-  {
    "id": "MC1482225",
    "title": "How to get the Windows 11 2026 Update",
    "services": [
@@ -9871,37 +9841,6 @@
    ],
    "bodyHash": "50cdd0e18fb5530c",
    "rm": []
-  },
-  {
-   "id": "MC1485120",
-   "title": "(Updated) Outlook (new): Right-click to customize the classic ribbon",
-   "services": [
-    "Exchange Online"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-10-01",
-   "end": "2026-12-25",
-   "modified": "2026-10-05",
-   "tags": [
-    "Feature update",
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated October 5, 2026: We have updated the content. Thank you for your patience. [What and why] We are updating the classic ribbon customization experience in New Outlook for Windows and Outlook on the Web. Users can now customize the classic ribbon by right-clicking the ribbon on the Home or View tab and selecting the Customize button. Users can then choose which commands and groups appear on t…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated October 5, 2026: We have updated the content.",
-    "General Availability (Worldwide): Rollout began in late September 2026 and is expected to complete by mid-November 2026."
-   ],
-   "bodyHash": "5007881e27e50f53",
-   "rm": [
-    "570664"
-   ]
   },
   {
    "id": "MC1486289",
@@ -11823,37 +11762,6 @@
    "bodyHash": "971c58b39a470053",
    "rm": [
     "568931"
-   ]
-  },
-  {
-   "id": "MC1518032",
-   "title": "Microsoft 365 apps: Introducing Update Repair in Inventory",
-   "services": [
-    "Microsoft 365 apps",
-    "Microsoft 365 suite"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-10-20",
-   "end": "2026-12-25",
-   "modified": "2026-10-20",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "User impact"
-   ],
-   "summary": "[What and why] We are introducing Update Repair in Inventory to help admins identify and remediate Windows devices with Microsoft 365 apps that are out of date or experiencing update issues. In the Microsoft 365 apps admin center, admins can review device status and recommended actions, remotely start Online Repair for eligible devices, and follow manual remediation guidance for devices that need …",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Public Preview (Worldwide): Rollout began in mid-October 2026 and is expected to complete by late October 2026.",
-    "General Availability (Worldwide): Rollout will begin in mid-November 2026 and is expected to complete by late November 2026."
-   ],
-   "bodyHash": "940ef05dd3d9ab5e",
-   "rm": [
-    "576286"
    ]
   },
   {
@@ -23586,6 +23494,27 @@
    "id": "MC1567320",
    "type": "removed",
    "title": "Power Apps - Information about SharePoint thumbnails not rendering",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-25",
+   "id": "MC1481318",
+   "type": "removed",
+   "title": "Microsoft Defender XDR: Detection source support in alert tuning rules",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-25",
+   "id": "MC1485120",
+   "type": "removed",
+   "title": "(Updated) Outlook (new): Right-click to customize the classic ribbon",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-25",
+   "id": "MC1518032",
+   "type": "removed",
+   "title": "Microsoft 365 apps: Introducing Update Repair in Inventory",
    "fields": {}
   }
  ]

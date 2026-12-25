@@ -1,17 +1,116 @@
 {
- "updated": "2026-12-25T01:19Z",
+ "updated": "2026-12-25T09:56Z",
  "baseline": "2026-10-10T08:35Z",
- "lastRead": "2026-12-25T01:19Z",
+ "lastRead": "2026-12-25T09:56Z",
  "rolesNote": null,
  "keepDays": 90,
  "counts": {
-  "names": 1118,
-  "application": 810,
-  "delegated": 898,
-  "rsc": 60,
+  "names": 1127,
+  "application": 815,
+  "delegated": 905,
+  "rsc": 62,
   "roles": 150
  },
  "events": [
+  {
+   "seen": "2026-12-25T09:56Z",
+   "day": "2026-12-25",
+   "surface": "permission",
+   "name": "AiTeammate.ManageSelected",
+   "change": "added",
+   "type": "Delegated",
+   "before": null,
+   "after": "Delegated (consent: Admin)",
+   "text": "Allows the app to create AI teammates and read lifecycle operation status for selected AI teammates the signed-in user can access, on behalf of the signed-in user."
+  },
+  {
+   "seen": "2026-12-25T09:56Z",
+   "day": "2026-12-25",
+   "surface": "permission",
+   "name": "CredentialProvenance.ReadWrite.All",
+   "change": "added",
+   "type": "Application+Delegated",
+   "before": null,
+   "after": "Application, Delegated (consent: Admin)",
+   "text": "Allows the app to read and write identity-verification provenance (Chain of Trust) on user credentials without a signed-in user."
+  },
+  {
+   "seen": "2026-12-25T09:56Z",
+   "day": "2026-12-25",
+   "surface": "permission",
+   "name": "File.ReadSelected.User",
+   "change": "added",
+   "type": "RSC",
+   "before": null,
+   "after": "RSC",
+   "text": "Allows the app to read the content of files explicitly shared with it by the user."
+  },
+  {
+   "seen": "2026-12-25T09:56Z",
+   "day": "2026-12-25",
+   "surface": "permission",
+   "name": "File.ReadWriteSelected.User",
+   "change": "added",
+   "type": "RSC",
+   "before": null,
+   "after": "RSC",
+   "text": "Allows the app to read and write the content of files explicitly shared with it by the user."
+  },
+  {
+   "seen": "2026-12-25T09:56Z",
+   "day": "2026-12-25",
+   "surface": "permission",
+   "name": "IdentityVerification.Read",
+   "change": "added",
+   "type": "Delegated",
+   "before": null,
+   "after": "Delegated (consent: User)",
+   "text": "Allows the app to read the signed-in user's identity verification status on their behalf."
+  },
+  {
+   "seen": "2026-12-25T09:56Z",
+   "day": "2026-12-25",
+   "surface": "permission",
+   "name": "IdentityVerification.Read.All",
+   "change": "added",
+   "type": "Application+Delegated",
+   "before": null,
+   "after": "Application, Delegated (consent: Admin)",
+   "text": "Allows the app to read identity verification status and verification events for all users in your organization without a signed-in user."
+  },
+  {
+   "seen": "2026-12-25T09:56Z",
+   "day": "2026-12-25",
+   "surface": "permission",
+   "name": "IdentityVerification.ReadWrite.All",
+   "change": "added",
+   "type": "Application+Delegated",
+   "before": null,
+   "after": "Application, Delegated (consent: Admin)",
+   "text": "Allows the app to read and update identity verification status and verification events for all users in your organization without a signed-in user."
+  },
+  {
+   "seen": "2026-12-25T09:56Z",
+   "day": "2026-12-25",
+   "surface": "permission",
+   "name": "Policy.Read.PasswordManagement",
+   "change": "added",
+   "type": "Application+Delegated",
+   "before": null,
+   "after": "Application, Delegated (consent: Admin)",
+   "text": "Allows the application to read the organization's password management policy without a signed-in user."
+  },
+  {
+   "seen": "2026-12-25T09:56Z",
+   "day": "2026-12-25",
+   "surface": "permission",
+   "name": "Policy.ReadWrite.PasswordManagement",
+   "change": "added",
+   "type": "Application+Delegated",
+   "before": null,
+   "after": "Application, Delegated (consent: Admin)",
+   "text": "Allows the application to read and update the organization's password management policy without a signed-in user."
+  },
   {
    "seen": "2026-12-18T17:44Z",
    "day": "2026-12-18",
