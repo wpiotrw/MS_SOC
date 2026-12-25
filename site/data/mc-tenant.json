@@ -1,7 +1,7 @@
 {
- "read": "2026-12-24",
+ "read": "2026-12-25",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 696,
+ "count": 698,
  "note": null,
  "messages": [
   {
@@ -16416,30 +16416,6 @@
    "rm": []
   },
   {
-   "id": "MC1567320",
-   "title": "Power Apps - Information about SharePoint thumbnails not rendering",
-   "services": [
-    "Power Apps"
-   ],
-   "category": "preventOrFixIssue",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-11-25",
-   "end": "2026-12-25",
-   "modified": "2026-11-25",
-   "tags": [
-    "Admin impact",
-    "User impact"
-   ],
-   "summary": "We identified that changes made in relation to the retirement of SharePoint temporary authentication URLs communicated under [MC1551122] may prevent thumbnails for SharePoint items from rendering in Power Apps. How does this affect me? SharePoint thumbnails displayed in your apps may not render. Other app functionality is not as affected. What action do I need to take? To restore missing SharePoin…",
-   "when": null,
-   "prepare": null,
-   "dates": [],
-   "bodyHash": "b290036e1595218b",
-   "rm": []
-  },
-  {
    "id": "MC1568439",
    "title": "Out-of-band hotpatch update addresses stop error 0x139 on Windows Server 2025",
    "services": [
@@ -19310,15 +19286,15 @@
    "actionBy": "2027-03-31",
    "start": "2026-12-23",
    "end": "2027-05-30",
-   "modified": "2026-12-23",
+   "modified": "2026-12-24",
    "tags": [
     "User impact"
    ],
-   "summary": "[Introduction] On iOS 27, websites blocked by Microsoft Defender for Endpoint Web Protection may still open in the browser. This behavior is associated with Apple's new Connectivity Assist feature, which can switch website requests from Wi-Fi to cellular data, and open a website blocked by Web Protection. [When this will happen:] This is an ongoing issue affecting devices running iOS 27 with Conne…",
-   "when": "This is an ongoing issue affecting devices running iOS 27 with Connectivity Assist enabled. Apple has confirmed they are working on a fix, but no fix timeline has been established yet. This advisory will remain active while the issue is ongoing. .",
-   "prepare": "Keep Defender Web Protection enabled and ask end users to turn off Connectivity Assist by following these steps: . Open Settings on their devices. Tap Wi-Fi. Turn off Connectivity Assist for the device-level setting on this page. Then tap the ⓘ next to each connected Wi-Fi network. Turn off Connectivity Assist for each Wi-Fi network. . This is a device-level setting that end users will need to change on their own devices; admins should communicat…",
+   "summary": "[What and Why:] On iOS 27, websites blocked by Microsoft Defender for Endpoint Web Protection may still open in the browser. This behavior is associated with Apple's new Connectivity Assist feature, which can switch website requests from Wi-Fi to cellular data, and open a website blocked by Web Protection. [Rollout Schedule:] This is an ongoing issue affecting devices running iOS 27 with Connectiv…",
+   "when": null,
+   "prepare": null,
    "dates": [],
-   "bodyHash": "bfd8e374b0679eaa",
+   "bodyHash": "74918218229437a1",
    "rm": []
   },
   {
@@ -19465,6 +19441,82 @@
    "prepare": "To get more details about this update view the following release notes: Current Channel.",
    "dates": [],
    "bodyHash": "309fccb91a468c7d",
+   "rm": []
+  },
+  {
+   "id": "MC1605702",
+   "title": "Upcoming changes to classic pages in the Tenant Admin (TA) site collection of SharePoint admin center (SPAC)",
+   "services": [
+    "SharePoint Online"
+   ],
+   "category": "planForChange",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-24",
+   "end": "2027-06-30",
+   "modified": "2026-12-24",
+   "tags": [
+    "Retirement"
+   ],
+   "summary": "[What and why] As part of this effort of modernizing administration experiences in SharePoint admin center (SPAC), the classic pages in the tenant admin site will no longer support edits. Depending on the page, the page will either move to read-only mode or be retired. [Rollout schedule] General Availability (Worldwide, GCC, GCC High, DoD): We will begin rolling out on late December 2026 and expec…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "General Availability (Worldwide, GCC, GCC High, DoD): We will begin rolling out on late December 2026 and expect to complete by late February 2027."
+   ],
+   "bodyHash": "e8c3777ccfe4487e",
+   "rm": []
+  },
+  {
+   "id": "MC1605704",
+   "title": "Microsoft Teams: Event Highlights",
+   "services": [
+    "Microsoft Teams"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-24",
+   "end": "2027-03-28",
+   "modified": "2026-12-24",
+   "tags": [
+    "New feature"
+   ],
+   "summary": "[What and Why:] Microsoft Teams events for customers with Microsoft 365 Copilot will offer AI-generated Event Highlights for events optimized for scale, previously called town halls. After an event, organizers or co-organizers can generate and publish highlights from the event transcript in the Events app. [Rollout Schedule:] General Availability (Worldwide): We will begin rolling out in late Janu…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "General Availability (Worldwide): We will begin rolling out in late January 2027 and expect to complete by late January 2027."
+   ],
+   "bodyHash": "e27c729baab19725",
+   "rm": []
+  },
+  {
+   "id": "MC1605705",
+   "title": "Create videos from PowerPoint with Copilot",
+   "services": [
+    "Microsoft Clipchamp "
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-24",
+   "end": "2027-03-29",
+   "modified": "2026-12-24",
+   "tags": [
+    "New feature",
+    "User impact"
+   ],
+   "summary": "[What and Why:] We're introducing a new way to transform PowerPoint presentations into engaging, narrated videos using Copilot and Clipchamp, directly within PowerPoint windows desktop and mac app. With the new Export to Video, Enhanced with Copilot experience, users can turn existing presentations into polished, shareable videos without needing video creation expertise. Copilot uses the presentat…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "General Availability (Worldwide): We will begin rolling out on late December 2026 and expect to complete by mid January 2027."
+   ],
+   "bodyHash": "a2b2a76e1dceaa96",
    "rm": []
   },
   {
@@ -19748,393 +19800,6 @@
   }
  ],
  "changes": [
-  {
-   "date": "2026-11-24",
-   "id": "MC1261587",
-   "type": "changed",
-   "title": "Microsoft Purview | Data Lifecycle Management - Hard delete OneDrive and SharePoint files with priority cleanup workflow",
-   "fields": {
-    "end": [
-     "2027-02-08",
-     "2027-02-22"
-    ],
-    "bodyHash": [
-     "08d6c0021bdc4813",
-     "a5c07b2324ab681d"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-24",
-   "id": "MC1325441",
-   "type": "changed",
-   "title": "(Updated) Microsoft Purview | Data Lifecycle Management - Archive SharePoint files under retention",
-   "fields": {
-    "end": [
-     "2027-01-11",
-     "2027-02-15"
-    ],
-    "bodyHash": [
-     "6cb6847eb874bcfe",
-     "0c102f84a7060174"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-24",
-   "id": "MC1472601",
-   "type": "changed",
-   "title": "(Updated) Microsoft Purview: Archive SharePoint files under retention policies",
-   "fields": {
-    "end": [
-     "2027-02-15",
-     "2027-03-29"
-    ],
-    "bodyHash": [
-     "43ac4c558a20f121",
-     "a95ac062d17e08e6"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-24",
-   "id": "MC1519855",
-   "type": "changed",
-   "title": "(Updated) Microsoft Entra: Choose your own telephony provider now generally available",
-   "fields": {
-    "bodyHash": [
-     "91c0737b7e84ccf3",
-     "191c7461349d5a86"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-24",
-   "id": "MC1530595",
-   "type": "changed",
-   "title": "(Updated) Microsoft Copilot Feedback UX update",
-   "fields": {
-    "end": [
-     "2026-12-28",
-     "2027-01-11"
-    ],
-    "bodyHash": [
-     "177b5b936c37a9e0",
-     "a11304843b0f34e5"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-24",
-   "id": "MC1550542",
-   "type": "changed",
-   "title": "(Updated) Microsoft Teams: Updated recording and transcript access setting behavior for town halls and webinars",
-   "fields": {
-    "title": [
-     "Microsoft Teams: Updated recording and transcript access setting behavior for town halls and webinars",
-     "(Updated) Microsoft Teams: Updated recording and transcript access setting behavior for town halls and webinars"
-    ],
-    "end": [
-     "2026-12-16",
-     "2027-03-01"
-    ],
-    "tags": [
-     [
-      "Admin impact",
-      "User impact"
-     ],
-     [
-      "Admin impact",
-      "Updated message",
-      "User impact"
-     ]
-    ],
-    "bodyHash": [
-     "913e76323ae105b5",
-     "b28e6466ae61b989"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-24",
-   "id": "MC1552394",
-   "type": "changed",
-   "title": "(Updated) Microsoft Viva Engage: Retiring the legacy live event creation option in Engage",
-   "fields": {
-    "title": [
-     "Microsoft Viva Engage: Retirement of Teams town hall event creation",
-     "(Updated) Microsoft Viva Engage: Retiring the legacy live event creation option in Engage"
-    ],
-    "tags": [
-     [
-      "Admin impact",
-      "Retirement",
-      "User impact"
-     ],
-     [
-      "Admin impact",
-      "Retirement",
-      "Updated message",
-      "User impact"
-     ]
-    ],
-    "bodyHash": [
-     "cad177d2867fd3cd",
-     "400d60b95228d053"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-24",
-   "id": "MC1565960",
-   "type": "new",
-   "title": "Plan for Change: Updates to policy-related reporting in Microsoft Intune Data Warehouse",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-24",
-   "id": "MC1565964",
-   "type": "new",
-   "title": "Microsoft SharePoint Online: Classic publishing restrictions begin March 1, 2027",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-24",
-   "id": "MC1566260",
-   "type": "new",
-   "title": "Video creation from a prompt in Microsoft Clipchamp: now in Video Hub, with an upgraded experience coming",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-24",
-   "id": "MC1469962",
-   "type": "removed",
-   "title": "Change in sender email address for Copilot emails",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-24",
-   "id": "MC1473163",
-   "type": "removed",
-   "title": "Brand Skill support now available in PPT Copilot [Mac]",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-24",
-   "id": "MC1470424",
-   "type": "changed",
-   "title": "(Updated) Microsoft Viva Engage: New left navigation controls for collapsing, resizing, and managing favorites",
-   "fields": {
-    "end": [
-     "2026-11-30",
-     "2027-02-15"
-    ],
-    "bodyHash": [
-     "82456ad2d1fa0318",
-     "e04b0696c43a2b8f"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-24",
-   "id": "MC1478957",
-   "type": "changed",
-   "title": "(Updated) Microsoft 365 profile card: View dotted-line managers in the organization panel",
-   "fields": {
-    "title": [
-     "Microsoft 365 profile card: View dotted-line managers in the organization panel",
-     "(Updated) Microsoft 365 profile card: View dotted-line managers in the organization panel"
-    ],
-    "tags": [
-     [
-      "Feature update",
-      "New feature",
-      "User impact"
-     ],
-     [
-      "Feature update",
-      "New feature",
-      "Updated message",
-      "User impact"
-     ]
-    ],
-    "bodyHash": [
-     "ce09a372fe9f2bbc",
-     "6461fa40c47a48b5"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-24",
-   "id": "MC1521613",
-   "type": "changed",
-   "title": "(Updated) Microsoft Teams: Streaming switchboard for NDI sources in meetings and events",
-   "fields": {
-    "end": [
-     "2026-12-25",
-     "2027-01-25"
-    ],
-    "bodyHash": [
-     "c3e45fabc8e1deb8",
-     "9b91494354d6326f"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-24",
-   "id": "MC1523085",
-   "type": "changed",
-   "title": "Viva Insights: GitHub Copilot metrics will be on by default, and the public preview opt-in setting is being retired",
-   "fields": {
-    "end": [
-     "2027-01-14",
-     "2027-02-22"
-    ],
-    "tags": [
-     [
-      "Admin impact",
-      "Retirement",
-      "User impact"
-     ],
-     [
-      "Admin impact",
-      "Retirement",
-      "Updated message",
-      "User impact"
-     ]
-    ],
-    "bodyHash": [
-     "8515aa211371444b",
-     "a543c5f106bdc95c"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-24",
-   "id": "MC1530948",
-   "type": "changed",
-   "title": "(Updated) Microsoft Purview | Information Protection: Auto-labeling support for legacy Microsoft Office file formats",
-   "fields": {
-    "title": [
-     "Microsoft Purview | Information Protection: Auto-labeling support for legacy Microsoft Office file formats",
-     "(Updated) Microsoft Purview | Information Protection: Auto-labeling support for legacy Microsoft Office file formats"
-    ],
-    "end": [
-     "2026-12-27",
-     "2027-02-01"
-    ],
-    "tags": [
-     [
-      "Admin impact",
-      "New feature",
-      "User impact"
-     ],
-     [
-      "Admin impact",
-      "New feature",
-      "Updated message",
-      "User impact"
-     ]
-    ],
-    "bodyHash": [
-     "88b01b8139e734d5",
-     "bbb3c4ce9a77acbd"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-24",
-   "id": "MC1532242",
-   "type": "changed",
-   "title": "(Updated) Microsoft Teams: Pinch to zoom in on shared screens",
-   "fields": {
-    "title": [
-     "Microsoft Teams: Pinch to zoom in on shared screens",
-     "(Updated) Microsoft Teams: Pinch to zoom in on shared screens"
-    ],
-    "end": [
-     "2026-12-23",
-     "2027-02-01"
-    ],
-    "bodyHash": [
-     "db8a2cbf3cef4eeb",
-     "c8990f08c7c1b065"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-24",
-   "id": "MC1549242",
-   "type": "changed",
-   "title": "(Updated) NTLM signing security improvements in Windows",
-   "fields": {
-    "title": [
-     "NTLM signing security improvements in Windows",
-     "(Updated) NTLM signing security improvements in Windows"
-    ],
-    "start": [
-     "2026-11-11",
-     "2026-11-24"
-    ],
-    "end": [
-     "2027-11-11",
-     "2027-11-24"
-    ],
-    "bodyHash": [
-     "9d4ecefe303d9f37",
-     "9265ff56a4ce629c"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-24",
-   "id": "MC1567225",
-   "type": "new",
-   "title": "Updates available for Microsoft 365 Apps for Current Channel",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-24",
-   "id": "MC1567251",
-   "type": "new",
-   "title": "Windows Server 2028 is now available in public preview",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-24",
-   "id": "MC1567253",
-   "type": "new",
-   "title": "Microsoft Viva Engage: Minimum operating system requirements changing for iOS and iPadOS",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-24",
-   "id": "MC1567258",
-   "type": "new",
-   "title": "Microsoft Teams for Android and iOS: Update to the latest app version to maintain file access",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-24",
-   "id": "MC1567261",
-   "type": "new",
-   "title": "OneDrive for Business:  Bug fixes to ensure proper storage quota aligns with license limits",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-24",
-   "id": "MC1567262",
-   "type": "new",
-   "title": "Microsoft 365 Backup: Up to 10-year recovery windows for SharePoint and OneDrive",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-24",
-   "id": "MC1567263",
-   "type": "new",
-   "title": "Microsoft 365 Copilot: New notification option when pinning Copilot to the Windows taskbar",
-   "fields": {}
-  },
   {
    "date": "2026-11-25",
    "id": "MC1567320",
@@ -23881,6 +23546,46 @@
    "id": "MC1604874",
    "type": "new",
    "title": "Updates available for Microsoft 365 Apps for Current Channel",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-25",
+   "id": "MC1603750",
+   "type": "changed",
+   "title": "iOS 27: Blocked websites may remain accessible in Microsoft Defender for Endpoint",
+   "fields": {
+    "bodyHash": [
+     "bfd8e374b0679eaa",
+     "74918218229437a1"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "id": "MC1605702",
+   "type": "new",
+   "title": "Upcoming changes to classic pages in the Tenant Admin (TA) site collection of SharePoint admin center (SPAC)",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-25",
+   "id": "MC1605704",
+   "type": "new",
+   "title": "Microsoft Teams: Event Highlights",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-25",
+   "id": "MC1605705",
+   "type": "new",
+   "title": "Create videos from PowerPoint with Copilot",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-25",
+   "id": "MC1567320",
+   "type": "removed",
+   "title": "Power Apps - Information about SharePoint thumbnails not rendering",
    "fields": {}
   }
  ]
