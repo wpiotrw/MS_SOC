@@ -1,8 +1,8 @@
 {
  "key": "publish",
- "at": "2026-12-24T21:39Z",
+ "at": "2026-12-25T21:33Z",
  "workflow": "Publish routine output",
- "run": "51671392488",
- "sha": "bbf6c1c",
- "note": "claude/zen-euler-huj31b"
+ "run": "51851087144",
+ "sha": "c907243",
+ "note": "claude/zen-euler-bcurcl"
 }
