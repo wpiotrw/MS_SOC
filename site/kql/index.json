@@ -246,7 +246,10 @@
   ],
   "purpose": "One row per device and value with the latest data and the account and process that set it. AES_GMAC still present in SigningAlgorithmOrder, or no row at all, means the device is not mitigated by option 2. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceregistryevents-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-25"
+  ]
  },
  {
   "file": "2026-12-24-iis-worker-processes-w3wp-exe-starting-a-shell.kql",
@@ -258,7 +261,10 @@
   ],
   "purpose": "One row per server, child process and command line, with first and last seen. Expect noise from legitimate application pools that call PowerShell; review by command line. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-25"
+  ]
  },
  {
   "file": "2026-12-24-devices-that-defender-vulnerability-management-still-reports.kql",
@@ -270,7 +276,10 @@
   ],
   "purpose": "One row per exposed device with the software, version and the update Microsoft recommends. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwarevulnerabilities-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-25"
+  ]
  },
  {
   "file": "2026-12-24-applications-whose-microsoft-graph-response-volume-in-one.kql",
@@ -282,7 +291,10 @@
   ],
   "purpose": "One row per application and hour where response bytes exceed ten times the application's own hourly 95th percentile over the previous 14 days. Thresholds are a starting point. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-25"
+  ]
  },
  {
   "file": "packs/2026-12-23-workload-identity-risk-from-microsoft-entra-id-protection.kql",
@@ -873,7 +885,8 @@
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs",
   "kind": "brief",
   "reused": [
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ]
  },
  {
@@ -888,7 +901,8 @@
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs",
   "kind": "brief",
   "reused": [
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ]
  },
  {
@@ -903,7 +917,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwareinventory-table",
   "kind": "brief",
   "reused": [
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ]
  },
  {
@@ -919,7 +934,8 @@
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs",
   "kind": "brief",
   "reused": [
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ]
  },
  {
@@ -1519,7 +1535,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ]
  },
  {
@@ -1535,7 +1552,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ]
  },
  {
@@ -1552,7 +1570,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ]
  },
  {
@@ -1962,7 +1981,8 @@
   "reused": [
    "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ]
  },
  {
