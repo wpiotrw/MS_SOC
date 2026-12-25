@@ -1615,6 +1615,14 @@
 "date":"2026-12-24",
 "group":"community",
 "found":"2026-12-24"
+},
+"https://dev.to/danielfullsite/i-upgraded-six-rag-libraries-by-two-years-and-asked-the-same-questions-again-2oj1":{
+"title":"I upgraded six RAG libraries by two years and asked the same questions again",
+"link":"https://dev.to/danielfullsite/i-upgraded-six-rag-libraries-by-two-years-and-asked-the-same-questions-again-2oj1",
+"source":"NeonTiger12",
+"date":"2026-12-25",
+"group":"community",
+"found":"2026-12-25"
 }
 },
 "final":null,
@@ -5189,6 +5197,14 @@
 "date":"2026-12-23",
 "group":"community",
 "found":"2026-12-23"
+},
+"https://mc.merill.net/message/MC1606436":{
+"title":"MC1606436: Microsoft Purview | Data Loss Prevention- Protect sensitive files in Cowork prompts and web search",
+"link":"https://mc.merill.net/message/MC1606436",
+"source":"MC - Merill",
+"date":"2026-12-25",
+"group":"community",
+"found":"2026-12-25"
 }
 },
 "final":"2027-01-15",
@@ -5413,14 +5429,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-23",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-24",
 "text":"August 1, 2026."
 },
@@ -5470,6 +5478,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-24",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-25",
 "text":"August 1, 2026."
 },
 {
@@ -6248,7 +6264,7 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-24",
+"seen":"2026-12-25",
 "text":"early February 2026."
 },
 {
@@ -6256,7 +6272,7 @@
 "key":"#0",
 "was":"Jul 2027",
 "now":"Feb 2027",
-"seen":"2026-12-24",
+"seen":"2026-12-25",
 "text":"February 2027."
 },
 {
@@ -10649,6 +10665,22 @@
 "date":"2026-12-24",
 "group":"community",
 "found":"2026-12-24"
+},
+"https://dev.to/creasework/zero-llm-invoice-ocr-to-18-column-french-dgfip-fec-deterministic-tesseract-vs-ai-apis-28ji":{
+"title":"Zero-LLM Invoice OCR to 18-Column French DGFiP FEC: Deterministic Tesseract vs AI APIs",
+"link":"https://dev.to/creasework/zero-llm-invoice-ocr-to-18-column-french-dgfip-fec-deterministic-tesseract-vs-ai-apis-28ji",
+"source":"NeonTiger12",
+"date":"2026-12-25",
+"group":"community",
+"found":"2026-12-25"
+},
+"https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html":{
+"title":"iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap",
+"link":"https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html",
+"source":"Hacker News",
+"date":"2026-12-25",
+"group":"community",
+"found":"2026-12-25"
 }
 },
 "final":"2027-07-01",
@@ -11545,7 +11577,7 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-24",
+"seen":"2026-12-25",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -11553,7 +11585,7 @@
 "key":"rollout begins in early and is expected to complete by late#1",
 "was":"late Jun 2026",
 "now":"late Mar 2026",
-"seen":"2026-12-24",
+"seen":"2026-12-25",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -25006,6 +25038,56 @@
 "title":"Investment Scam Spreads Android Rooting and iOS Malware Targeting 150+ Crypto Wallet Apps",
 "source":"Hacker News",
 "link":"https://thehackernews.com/2026/12/investment-scam-spreads-android-rooting.html"
+},
+{
+"day":"2026-12-25",
+"cid":"c-mc1588533",
+"type":"material",
+"name":"Frequently asked questions",
+"group":"community",
+"title":"I upgraded six RAG libraries by two years and asked the same questions again",
+"source":"NeonTiger12",
+"link":"https://dev.to/danielfullsite/i-upgraded-six-rag-libraries-by-two-years-and-asked-the-same-questions-again-2oj1"
+},
+{
+"day":"2026-12-25",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"community",
+"title":"Monitoring facileManager server rows for activation bypasses tied to CVE-2026-159443",
+"source":"NeonTiger12",
+"link":"https://dev.to/johnettwawers/monitoring-facilemanager-server-rows-for-activation-bypasses-tied-to-cve-2026-159443-24cf"
+},
+{
+"day":"2026-12-25",
+"cid":"c-mc1429010",
+"type":"material",
+"name":"Instances policy location in Microsoft Purview Data Loss Prevention",
+"group":"community",
+"title":"MC1606436: Microsoft Purview | Data Loss Prevention- Protect sensitive files in Cowork prompts and web search",
+"source":"MC - Merill",
+"link":"https://mc.merill.net/message/MC1606436"
+},
+{
+"day":"2026-12-25",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"Zero-LLM Invoice OCR to 18-Column French DGFiP FEC: Deterministic Tesseract vs AI APIs",
+"source":"NeonTiger12",
+"link":"https://dev.to/creasework/zero-llm-invoice-ocr-to-18-column-french-dgfip-fec-deterministic-tesseract-vs-ai-apis-28ji"
+},
+{
+"day":"2026-12-25",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap",
+"source":"Hacker News",
+"link":"https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html"
 }
 ],
 "archive":{
@@ -34141,6 +34223,14 @@
 "date":"2026-12-24",
 "group":"community",
 "found":"2026-12-24"
+},
+"https://dev.to/johnettwawers/monitoring-facilemanager-server-rows-for-activation-bypasses-tied-to-cve-2026-159443-24cf":{
+"title":"Monitoring facileManager server rows for activation bypasses tied to CVE-2026-159443",
+"link":"https://dev.to/johnettwawers/monitoring-facilemanager-server-rows-for-activation-bypasses-tied-to-cve-2026-159443-24cf",
+"source":"NeonTiger12",
+"date":"2026-12-25",
+"group":"community",
+"found":"2026-12-25"
 }
 },
 "final":"2026-10-13",
