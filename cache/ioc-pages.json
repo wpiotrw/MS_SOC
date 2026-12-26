@@ -137,7 +137,7 @@
 "In the text: Indicators of Compromise (IOCs) Used almost exclusively for service principal sign-ins with stolen secrets (November 8 to 21): 113.120.71[.]142 , 113.120.72[.]185 , 113.120.73[.]59"
 ]
 ],
-"read": "2026-12-18"
+"read": "2026-12-26"
 },
 "https://cert.europa.eu/publications/security-advisories/2026-023/": {
 "iocs": [],
@@ -265,11 +265,11 @@
 },
 "https://thehackernews.com/2026/11/microsoft-fixes-azure-api-management.html": {
 "iocs": [],
-"read": "2026-12-18"
+"read": "2026-12-26"
 },
 "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html": {
 "iocs": [],
-"read": "2026-12-18"
+"read": "2026-12-26"
 },
 "https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html": {
 "iocs": [],
@@ -431,19 +431,19 @@
 },
 "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html": {
 "iocs": [],
-"read": "2026-12-18"
+"read": "2026-12-26"
 },
 "https://www.bleepingcomputer.com/news/security/cisa-warns-of-actively-exploited-microsoft-azure-vulnerability/": {
 "iocs": [],
-"read": "2026-12-18"
+"read": "2026-12-26"
 },
 "https://www.bleepingcomputer.com/news/security/cisa-warns-of-microsoft-azure-vulnerability-exploited-in-attacks/": {
 "iocs": [],
-"read": "2026-12-18"
+"read": "2026-12-26"
 },
 "https://www.bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants/": {
 "iocs": [],
-"read": "2026-12-18"
+"read": "2026-12-26"
 },
 "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-365-tenants-via-connectwise-supply-chain-attack/": {
 "iocs": [
@@ -461,11 +461,11 @@
 },
 "https://www.bleepingcomputer.com/news/security/microsoft-azure-flaw-exploited-to-steal-customers-api-credentials/": {
 "iocs": [],
-"read": "2026-12-18"
+"read": "2026-12-26"
 },
 "https://www.bleepingcomputer.com/news/security/microsoft-entra-connect-health-flaw-exploited-to-steal-tenant-data/": {
 "iocs": [],
-"read": "2026-12-18"
+"read": "2026-12-26"
 },
 "https://www.huntress.com/blog/conditional-access-misconfigurations": {
 "iocs": [],
@@ -2196,7 +2196,7 @@
 },
 "https://www.ic3.gov/CSA/2026/261215.pdf": {
 "iocs": [],
-"read": "2026-12-18"
+"read": "2026-12-26"
 },
 "https://www.ic3.gov/PSA/2026/PSA260901": {
 "iocs": [],
@@ -2723,7 +2723,7 @@
 "In the text: IP Addresses 103.158.45[.]246 185.152.181[.]15 193.86.97[.]83 220.134.98[.]202 80.78.226[.]43 109.120.37[.]30 185.160.21[.]61 193.86.97[.]86 220.174.100[.]46 81.177.186[.]247 109.2"
 ]
 ],
-"read": "2026-12-18"
+"read": "2026-12-26"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/09/09/passkey-themed-social-engineering-leads-identity-cloud-compromise/": {
 "iocs": [
@@ -3130,7 +3130,7 @@
 "IOC table: These IPs were seen accessing the Graph API via the compromised apps. However, since they are VPN IPs, it is transient and relevant for investigation on October"
 ]
 ],
-"read": "2026-12-18"
+"read": "2026-12-26"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/10/23/inside-the-litellm-1-107-0-supply-chain-compromise-credential-theft-through-python-startup-hooks/": {
 "iocs": [
@@ -3279,7 +3279,7 @@
 "IOC table: ARTEX server \u00b7 2026-10-28 \u00b7 Active as of 2026-11-06"
 ]
 ],
-"read": "2026-12-18"
+"read": "2026-12-26"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/11/11/global-socket-how-threat-actors-weaponizing-gsocket-stealthy-c2/": {
 "iocs": [
@@ -3428,7 +3428,7 @@
 },
 "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/": {
 "iocs": [],
-"read": "2026-12-18"
+"read": "2026-12-26"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/": {
 "iocs": [
@@ -3453,7 +3453,7 @@
 "In the text: DeviceProcessEvents | where InitiatingProcessFileName startswith \"php\" or InitiatingProcessFileName in~ (\"java\", \"node\", \"sh\", \"bash\") | where ProcessCommandLine has_any (\".env\", \""
 ]
 ],
-"read": "2026-12-18"
+"read": "2026-12-26"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/": {
 "iocs": [
@@ -3513,7 +3513,7 @@
 "IOC table: Other associated servers"
 ]
 ],
-"read": "2026-12-18"
+"read": "2026-12-26"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/": {
 "iocs": [
@@ -3543,11 +3543,11 @@
 "In the text: As a backup, it can reconnect through pt[.]macbookboost[.]pro and pt [.]macosboost[.]pro and receive replacement node configuration."
 ]
 ],
-"read": "2026-12-18"
+"read": "2026-12-26"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/": {
 "iocs": [],
-"read": "2026-12-18"
+"read": "2026-12-26"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/": {
 "iocs": [
@@ -3587,7 +3587,7 @@
 "IOC table: Observed reporting IP for site.jiancai008[.]com and x.trustx[.]cc"
 ]
 ],
-"read": "2026-12-18"
+"read": "2026-12-26"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/": {
 "iocs": [
@@ -3617,7 +3617,7 @@
 "In the text: The official installer for the application has been seen originating from hxxxps://serdia.deutz[.]com/fileadmin/contents/serdia/Setup_DeutzUpdateTool_1.0.11.11.exe, but the officia"
 ]
 ],
-"read": "2026-12-18"
+"read": "2026-12-26"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/": {
 "iocs": [],
