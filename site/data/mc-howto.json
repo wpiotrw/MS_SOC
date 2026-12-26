@@ -2623,6 +2623,106 @@
      "says": "The Word plugin is governed by the policy 'Legal Skills in M365 Copilot in Word' in the Microsoft 365 Apps admin center Policy Management tool; the Cowork plugin 'Legal for Cowork' on the Agent Tools page."
     }
    ]
+  },
+  {
+   "key": "copilot-cowork-dlp-files-in-prompts",
+   "ids": [
+    "MC1606436"
+   ],
+   "title": "Purview DLP for Copilot Cowork: check files in prompts and files sent to web search (preview mid-January 2027, GA early March 2027)",
+   "scriptable": true,
+   "checked": "2026-12-26",
+   "sdk": "Security & Compliance PowerShell (ExchangeOnlineManagement module, Connect-IPPSSession)",
+   "blocks": [
+    {
+     "t": "Find the DLP rules that already restrict Copilot and Cowork",
+     "kind": "read",
+     "scopes": "Purview role group with DLP read rights, e.g. Purview Data Security AI Admins or Compliance Administrator (Security & Compliance PowerShell)",
+     "code": "# Read only. Rules created with -RestrictAccess are the ones that act on Copilot, Copilot Chat and Cowork\n# (for example ExcludeContentProcessing = Block). These are the rules the new file conditions will extend.\nConnect-IPPSSession\nGet-DlpComplianceRule | Where-Object { $_.RestrictAccess -or $_.RestrictWebGrounding } |\n    Select-Object Name, ParentPolicyName, Disabled, RestrictWebGrounding, @{n='RestrictAccess';e={$_.RestrictAccess | Out-String}} |\n    Format-Table -AutoSize -Wrap",
+     "src": [
+      "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
+      "https://learn.microsoft.com/powershell/module/exchangepowershell/get-dlpcompliancerule?view=exchange-ps",
+      "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancerule?view=exchange-ps"
+     ]
+    },
+    {
+     "t": "Check the mode of those policies (simulation or enforced)",
+     "kind": "read",
+     "scopes": "Purview role group with DLP read rights, e.g. Purview Data Security AI Admins or Compliance Administrator (Security & Compliance PowerShell)",
+     "code": "# Read only. A policy left in simulation (TestWithNotifications / TestWithoutNotifications) only logs;\n# the default 'Protect sensitive M365 Copilot interactions' policy starts in simulation.\nConnect-IPPSSession\n$policies = Get-DlpComplianceRule | Where-Object { $_.RestrictAccess -or $_.RestrictWebGrounding } |\n    Select-Object -ExpandProperty ParentPolicyName -Unique\nforeach ($p in $policies) {\n    Get-DlpCompliancePolicy -Identity $p | Select-Object Name, Mode, Enabled, WhenChanged\n}",
+     "src": [
+      "https://learn.microsoft.com/powershell/module/exchangepowershell/get-dlpcompliancepolicy?view=exchange-ps",
+      "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-default-policy"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "t": "Message Center MC1606436",
+     "u": "https://mc.merill.net/message/MC1606436",
+     "says": "DLP rules for the Processing prompts activity in Copilot Cowork will also evaluate files uploaded, referenced or attached in a prompt, including files sent to web search, with the conditions 'Content contains sensitive information types' and 'Content is not labeled'; each rule chooses Block or Block web search only. Preview mid-January to early February 2027, GA early March 2027."
+    },
+    {
+     "t": "Microsoft Learn: DLP for Microsoft 365 Copilot, Copilot Chat and Cowork",
+     "u": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+     "says": "Today DLP checks only the text typed into a prompt and cannot scan files uploaded into it; sensitivity-label and web-search controls need an E5 licence; the location is only in the Custom template."
+    },
+    {
+     "t": "Microsoft Learn: New-DlpCompliancePolicy (Example 4)",
+     "u": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
+     "says": "Shows a Copilot DLP policy created in Security & Compliance PowerShell with -EnforcementPlanes CopilotExperiences and a rule with -RestrictAccess ExcludeContentProcessing = Block; the new file conditions of MC1606436 are not yet documented for PowerShell, so no write block is offered."
+    }
+   ]
+  },
+  {
+   "key": "ediscovery-direct-export-14-day-expiry",
+   "ids": [
+    "MC1601732",
+    "MC1217141"
+   ],
+   "title": "eDiscovery direct exports expire 14 days after creation, also those created before 16 February 2026",
+   "scriptable": true,
+   "checked": "2026-12-26",
+   "sdk": "Microsoft Graph PowerShell SDK (Microsoft.Graph.Authentication, Microsoft.Graph.Security)",
+   "dates": "MC1217141 (13/01/2026) said direct exports created before 16/02/2026 were not affected by the 14-day expiration; MC1601732 (21/12/2026) withdraws that: the expiration applies to all direct exports and older ones can no longer be downloaded. Learn states the 14-day limit for search exports only, not for review set exports.",
+   "blocks": [
+    {
+     "t": "List direct exports per case with their expiry date",
+     "kind": "read",
+     "scopes": "eDiscovery.Read.All",
+     "code": "# Read only. Direct exports from a search are operations with action exportResult; review set exports are contentExport.\n# The Prefer header is needed, otherwise exportResult comes back as unknownFutureValue.\nConnect-MgGraph -Scopes 'eDiscovery.Read.All' -NoWelcome\n$h = @{ Prefer = 'include-unknown-enum-members' }\nfunction Get-All([string]$uri) {\n    while ($uri) {\n        $r = Invoke-MgGraphRequest -Method GET -Uri $uri -Headers $h -OutputType PSObject\n        $r.value\n        $uri = $r.'@odata.nextLink'\n    }\n}\n$rows = foreach ($c in Get-All 'https://graph.microsoft.com/v1.0/security/cases/ediscoveryCases') {\n    Get-All \"https://graph.microsoft.com/v1.0/security/cases/ediscoveryCases/$($c.id)/operations\" |\n        Where-Object { $_.action -in 'exportResult', 'contentExport' } |\n        ForEach-Object {\n            $created = [datetime]$_.createdDateTime\n            [pscustomobject]@{\n                Case = $c.displayName; OperationId = $_.id; Action = $_.action; Status = $_.status\n                CreatedUtc = $created; ExpiresUtc = if ($_.action -eq 'exportResult') { $created.AddDays(14) } else { $null }\n                Expired = ($_.action -eq 'exportResult') -and ($created.AddDays(14) -lt (Get-Date).ToUniversalTime())\n                CreatedBy = $_.createdBy.user.displayName\n            }\n        }\n}\n$rows | Sort-Object CreatedUtc -Descending | Format-Table -AutoSize",
+     "src": [
+      "https://learn.microsoft.com/purview/edisc-ref-api-guide",
+      "https://learn.microsoft.com/graph/api/security-ediscoverycase-list-operations?view=graph-rest-1.0"
+     ]
+    },
+    {
+     "t": "Get the download links of an export before it expires",
+     "kind": "read",
+     "scopes": "eDiscovery.Read.All",
+     "code": "# Read only. Lists the packages of one export (file name, size, download URL) so they can be downloaded within 14 days.\nConnect-MgGraph -Scopes 'eDiscovery.Read.All' -NoWelcome\n$operation = Get-MgSecurityCaseEdiscoveryCaseOperation -EdiscoveryCaseId '<case id>' -CaseOperationId '<operation id>'\n$operation.AdditionalProperties.exportFileMetadata",
+     "src": [
+      "https://learn.microsoft.com/purview/edisc-ref-api-guide#microsoft-purview-ediscovery-api"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "t": "Message Center MC1601732",
+     "u": "https://mc.merill.net/message/MC1601732",
+     "says": "The 14-day expiration of eDiscovery direct exports applies to all direct exports, including those created before 16 February 2026, which are no longer available for download; this supersedes MC1217141."
+    },
+    {
+     "t": "Microsoft Learn: Export search results in eDiscovery",
+     "u": "https://learn.microsoft.com/purview/edisc-search-export",
+     "says": "Search export packages can be downloaded for 14 days from creation and are then deleted and cannot be recovered; the expiry does not apply to review set exports."
+    },
+    {
+     "t": "Microsoft Learn: Use Microsoft Purview APIs for eDiscovery",
+     "u": "https://learn.microsoft.com/purview/edisc-ref-api-guide",
+     "says": "Direct exports from a search are logged as action exportResult and review set exports as ContentExport; exportFileMetadata of an operation holds the download URL, file name and size of each package."
+    }
+   ]
   }
  ]
 }
