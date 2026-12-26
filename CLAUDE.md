@@ -26667,6 +26667,8 @@ zapytaniu (pakiet i `kql` notatki) -> pigulka "rule" i ramka (`window.__socRuleB
 a detection rule". Kiedy dawac `rule`: `routines/poranny-B-publish.md` STEP -1b. Encja Cloud application: Name, nie AppId (AppId = numer z
 listy Microsoft). Regula Sentinel: najwyzej 14 dni wstecz. (5) Poza repo: skrypt Piotra Get-ServicePrincipalCredentials.ps1 i pliki KQL w
 OneDrive. UWAGA: `tools/threats.py` nie ma --help - kazde uruchomienie przebudowuje dane.
+(5jt-b, 26 XII, Piotr: "nie wiem, o czym piszesz") Polska nazwa zasobu albo ustawienia Azure / GitHub / Entra ZAWSZE z nazwa angielska w nawiasie,
+np. grupa zmiennych (variable group) - w docs/, README i odpowiedziach.
 (5jt, 26 XII, Piotr: "czy instrukcje pozwola przeniesc narzedzie na inny tenant, z GitHub na Azure i z powrotem?") Nie pozwalaly: README
 par. 11 to byla tabela bez polecen, a drogi GitHub -> Azure nie bylo. `docs/PRZENOSZENIE.md` = JEDYNE zrodlo instrukcji (scenariusze A-E,
 polecenia w blokach); HTML dla Piotra budowany z niego skillem apn-md-html-docs. `tools/run_workflow.py` uruchamia pliki z .github/workflows

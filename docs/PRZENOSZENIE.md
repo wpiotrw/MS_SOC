@@ -2,9 +2,10 @@
 
 | | |
 |---|---|
-| Dokument | procedura przeniesienia, wersja 1.0.0 |
+| Dokument | procedura przeniesienia, wersja 1.0.1 |
 | Data instrukcji | 26-12-2026 |
 | Dla kogo | właściciel portalu, który wykonuje przeniesienie samodzielnie |
+| Zmiana w tej wersji | angielskie nazwy zasobów i ustawień w nawiasach |
 | Narzędzia | PowerShell 7, Git, GitHub CLI (`gh`), Node.js, Python |
 
 ## Szybki start
@@ -59,11 +60,11 @@ flowchart LR
 | Dane z dzierżawy (tenant) | aplikacja Entra, tylko odczyt | A |
 | Zadania Claude | konto Claude, zapis do repozytorium | C, D (rozdział 9) |
 
-Strona już działa w Azure. Przejście „z GitHub na Azure” oznacza więc przeniesienie repozytorium i automatów do Azure DevOps.
+Strona już działa w Azure jako zasób „statyczna aplikacja internetowa” (Static Web App). Przejście „z GitHub na Azure” oznacza więc przeniesienie repozytorium (repository) i automatów (workflows) do Azure DevOps.
 
 Automatów się nie przepisuje. Pliki z `.github/workflows` zostają jedynym opisem zadań, a w Azure uruchamia je program `tools/run_workflow.py`. Dlatego powrót na GitHub nie wymaga zmian w kodzie.
 
-> **Uwaga:** strony nie przenosi się na GitHub Pages. Nie ma tam API portalu (`/api/ms-status`, `/api/lookup`) ani własnych nagłówków bezpieczeństwa z `staticwebapp.config.json`.
+> **Uwaga:** strony nie przenosi się na GitHub Pages. Nie ma tam API portalu (`/api/ms-status`, `/api/lookup`) ani własnych nagłówków bezpieczeństwa (security headers) z `staticwebapp.config.json`.
 
 > **Ważne:** gdy GitHub zablokuje repozytorium za naruszenie warunków, nie zakładaj kopii na drugim koncie GitHub. Wyślij wniosek o przywrócenie i użyj scenariusza C albo E.
 
@@ -73,12 +74,12 @@ Automatów się nie przepisuje. Pliki z `.github/workflows` zostają jedynym opi
 |---|---|---|
 | Praca z repozytorium | Git i GitHub CLI zalogowane kontem właściciela | wszystkie |
 | Aplikacja Entra | rola Cloud Application Administrator oraz Privileged Role Administrator (wystarczy Global Administrator) | A, C, D |
-| Zasoby Azure | rola Contributor w grupie zasobów | B |
-| Azure DevOps | organizacja połączona z subskrypcją Azure i prawo do tworzenia projektu | C |
-| Domena | dostęp do strefy DNS domeny (dziś OVH) | B |
+| Zasoby Azure | rola Contributor w grupie zasobów (resource group) | B |
+| Azure DevOps | organizacja (organization) połączona z subskrypcją (subscription) i prawo do tworzenia projektu (project) | C |
+| Domena | dostęp do strefy DNS (DNS zone) domeny (dziś OVH) | B |
 | Klucze API | VirusTotal, abuse.ch, GreyNoise – wartości z tych serwisów | C, D |
 
-Wartości sekretów nie da się odczytać z GitHub ani z Azure DevOps. Klucze przygotuj z serwisów, które je wydały. Token wdrożeniowy strony odczytasz z Azure.
+Wartości sekretów (secrets) nie da się odczytać z GitHub ani z Azure DevOps. Klucze przygotuj z serwisów, które je wydały. Token wdrożeniowy (deployment token) strony odczytasz z Azure.
 
 ### Krok 2.1 – sprawdź narzędzia
 
@@ -142,7 +143,7 @@ git bundle verify (Get-ChildItem "$Work\*.bundle" | Sort-Object LastWriteTime | 
 
 **Wynik oczekiwany:** ostatnie polecenie kończy się informacją, że plik `.bundle` jest poprawny (`is okay`).
 
-### Krok 3.2 – zapisz nazwy sekretów i zmiennych
+### Krok 3.2 – zapisz nazwy sekretów (secrets) i zmiennych (variables)
 
 **Cel:** wiedzieć, co trzeba odtworzyć w nowym miejscu.
 
@@ -167,7 +168,7 @@ gh workflow list --repo $Repo --all | Tee-Object "$Work\workflow.txt"
 
 **Cel:** mieć pliki, na których pracują dalsze kroki.
 
-**Polecenie:** pobiera tylko gałąź `main`.
+**Polecenie:** pobiera tylko gałąź (branch) `main`.
 
 ```powershell
 git clone --branch main --single-branch "https://github.com/$Repo.git" "$Work\repo"
@@ -183,7 +184,7 @@ Zmienia się tylko miejsce, z którego portal czyta uprawnienia Graph, role Entr
 
 ### Krok 4.1 – odczytaj podmiot tokenu GitHub
 
-**Cel:** aplikacja Entra ma ufać tylko temu repozytorium i gałęzi `main`. Podmiot (subject) wskazuje je jednoznacznie.
+**Cel:** aplikacja Entra ma ufać tylko temu repozytorium (repository) i gałęzi (branch) `main`. Podmiot (subject) wskazuje je jednoznacznie.
 
 **Polecenie:** składa wartość z identyfikatorów repozytorium.
 
@@ -195,7 +196,7 @@ $Subject
 
 **Wynik oczekiwany:** tekst w układzie `repo:<właściciel>@<numer>/<repozytorium>@<numer>:ref:refs/heads/main`.
 
-### Krok 4.2 – utwórz aplikację w nowej dzierżawie
+### Krok 4.2 – utwórz aplikację (app registration) w nowej dzierżawie
 
 **Cel:** dać portalowi odczyt danych bez hasła aplikacji (client secret).
 
@@ -210,7 +211,7 @@ pwsh -NoProfile -File .\tools\New-FpaReaderApp.ps1 -TenantId $NewTenant -Subject
 
 Skrypt wypisze kod i adres strony logowania. Zaloguj się kontem administratora nowej dzierżawy (tenant).
 
-**Wynik oczekiwany:** przy czterech uprawnieniach `nadane` albo `juz nadane`, a na końcu `AZURE_TENANT_ID` i `AZURE_CLIENT_ID`.
+**Wynik oczekiwany:** przy czterech uprawnieniach aplikacji (application permissions) `nadane` albo `juz nadane`, a na końcu `AZURE_TENANT_ID` i `AZURE_CLIENT_ID`.
 
 **Gdy wynik jest inny:** `BLAD` przy uprawnieniu oznacza brak roli Privileged Role Administrator. Nadaj rolę i uruchom to samo polecenie ponownie, skrypt niczego nie zdubluje.
 
@@ -259,11 +260,11 @@ Po sprawdzeniu portalu usuń starą aplikację **MS-SOC First-party apps reader*
 
 Powstaje druga strona. Stara działa do chwili zmiany rekordu DNS, więc zawsze można wrócić.
 
-### Krok 5.1 – utwórz nową stronę
+### Krok 5.1 – utwórz nową stronę (Static Web App)
 
 **Cel:** przygotować miejsce publikacji w nowej subskrypcji.
 
-**Wymagana rola:** Contributor w subskrypcji albo w grupie zasobów.
+**Wymagana rola:** Contributor w subskrypcji (subscription) albo w grupie zasobów (resource group).
 
 **Polecenie:** wpisz identyfikator dzierżawy (tenant) i subskrypcji. Logowanie odbywa się kodem na stronie Microsoft.
 
@@ -283,9 +284,9 @@ $h
 
 **Wynik oczekiwany:** ostatni wiersz to adres w układzie `<nazwa>.<numer>.azurestaticapps.net`. Zapisz go.
 
-> **Ważne:** plan musi być **Standard**. Portal zajmuje około 240 MB, a plan Free mieści 250 MB, więc nie zostaje zapas.
+> **Ważne:** plan (hosting plan) musi być **Standard**. Portal zajmuje około 240 MB, a plan Free mieści 250 MB, więc nie zostaje zapas.
 
-### Krok 5.2 – przekaż token wdrożeniowy do GitHub
+### Krok 5.2 – przekaż token wdrożeniowy (deployment token) do GitHub
 
 **Cel:** automaty mają publikować na nowej stronie. Nazwa sekretu zostaje ta sama, więc plików workflow się nie zmienia.
 
@@ -319,7 +320,7 @@ gh workflow run azure-static-web-apps-orange-ground-019f30603.yml --repo $Repo -
 
 ### Krok 5.4 – sprawdź numer w adresie i przenieś domenę
 
-**Cel:** przełączyć adres portalu na nową stronę. Kolejność zależy od numeru w adresie strony.
+**Cel:** przełączyć domenę własną (custom domain) na nową stronę. Kolejność zależy od numeru w adresie strony.
 
 Obecny adres kończy się na `.7.azurestaticapps.net`. Porównaj numer z adresem z kroku 5.1.
 
@@ -356,7 +357,7 @@ Resolve-DnsName guardzilla.azureme.pl -Type CNAME -Server 1.1.1.1 | Select-Objec
 
 ## 6. Scenariusz C – z GitHub na Azure
 
-Repozytorium przechodzi do Azure Repos, a automaty do Azure Pipelines. Strona i domena zostają bez zmian.
+Repozytorium przechodzi do Azure Repos, a automaty (workflows) do Azure Pipelines. Strona i domena zostają bez zmian.
 
 <!-- diagram: azure -->
 
@@ -370,9 +371,9 @@ flowchart LR
   P -->|5. publikacja| S[Static Web Apps]
 ```
 
-> **Ważne:** bezpłatny agent Microsoft daje 1800 minut na miesiąc, a jedno zadanie może trwać 60 minut. Automaty portalu zużyły w GitHub około 1770 minut w ciągu 7 dni (19–26 grudnia, bez odczytu Service health). Bezpłatna pula nie wystarczy. Wybierz własnego agenta (krok 6.6) albo płatne zadanie równoległe.
+> **Ważne:** bezpłatny agent Microsoft (Microsoft-hosted agent) daje 1800 minut na miesiąc, a jedno zadanie (job) może trwać 60 minut. Automaty portalu zużyły w GitHub około 1770 minut w ciągu 7 dni (19–26 grudnia, bez odczytu Service health). Bezpłatna pula nie wystarczy. Wybierz własnego agenta (self-hosted agent, krok 6.6) albo płatne zadanie równoległe (parallel job).
 
-### Krok 6.1 – utwórz organizację i projekt
+### Krok 6.1 – utwórz organizację (organization) i projekt (project)
 
 **Cel:** przygotować miejsce na kod i automaty.
 
@@ -418,7 +419,7 @@ git --git-dir "$Work\kopia.git" push $AzRepo main
 
 **Gdy wynik jest inny:** gdy GitHub jest zablokowany, pomiń wiersz z `fetch` i wyślij ostatnią kopię.
 
-### Krok 6.4 – utwórz grupę zmiennych
+### Krok 6.4 – utwórz grupę zmiennych (variable group)
 
 **Cel:** przekazać automatom te same wartości, które miały w GitHub.
 
@@ -439,7 +440,7 @@ git --git-dir "$Work\kopia.git" push $AzRepo main
 
 **Wymagana rola:** Cloud Application Administrator oraz Privileged Role Administrator albo Global Administrator.
 
-**Polecenie:** najpierw utwórz połączenie i zapisz je jako wersję roboczą.
+**Polecenie:** najpierw utwórz połączenie usługi (service connection) i zapisz je jako wersję roboczą (draft).
 
 1. **Project settings** → **Service connections** → **New service connection** → **Azure Resource Manager**.
 2. Typ tożsamości: **App registration or Managed identity (manual)**, poświadczenie: **Workload identity federation**.
@@ -448,7 +449,7 @@ git --git-dir "$Work\kopia.git" push $AzRepo main
 5. **Application (client) ID**: wartość `AZURE_CLIENT_ID`.
 6. Skopiuj **Issuer** i **Subject identifier**, a potem wybierz **Keep as draft**.
 
-Teraz dopisz zaufanie do aplikacji. Wklej skopiowane wartości.
+Teraz dopisz do aplikacji poświadczenie federacyjne (federated credential). Wklej skopiowane wartości.
 
 ```powershell
 $Tenant  = 'wartość AZURE_TENANT_ID'
@@ -467,14 +468,14 @@ Dla drugiej dzierżawy (tenant) powtórz krok z nazwą `sc-mssoc-dev`. Do polece
 
 > **Uwaga:** parametr `-Permissions` ustawia całą listę uprawnień aplikacji. Podaj wszystkie obecne, nie tylko nowe. Obecną listę widać w **App registrations** → aplikacja → **API permissions**.
 
-### Krok 6.6 – przygotuj agenta
+### Krok 6.6 – przygotuj agenta (agent)
 
 **Cel:** mieć komputer, który wykona automaty bez limitu minut.
 
 | Wariant | Kiedy wybrać | Co zrobić |
 |---|---|---|
-| Własny agent (zalecany) | masz maszynę z systemem Linux włączoną stale | zainstaluj agenta i zmień wiersz `pool` |
-| Płatny agent Microsoft | nie chcesz utrzymywać maszyny | **Organization settings** → **Parallel jobs** → kup 1 zadanie |
+| Własny agent (self-hosted agent, zalecany) | masz maszynę z systemem Linux włączoną stale | zainstaluj agenta i zmień wiersz `pool` |
+| Płatny agent Microsoft (Microsoft-hosted agent) | nie chcesz utrzymywać maszyny | **Organization settings** → **Parallel jobs** → kup 1 zadanie |
 
 Dla własnego agenta: **Organization settings** → **Agent pools** → **Default** → **New agent** → **Linux**. Wykonaj na maszynie polecenia, które pokaże strona, a potem doinstaluj narzędzia.
 
@@ -497,9 +498,9 @@ git commit -am 'pipelines: wlasny agent'
 git push azure main
 ```
 
-**Wynik oczekiwany:** agent w puli **Default** ma stan **Online**, a zmiana jest w Azure Repos.
+**Wynik oczekiwany:** agent w puli (agent pool) **Default** ma stan **Online**, a zmiana jest w Azure Repos.
 
-### Krok 6.7 – nadaj automatom prawo zapisu i utwórz potok
+### Krok 6.7 – nadaj automatom prawo zapisu i utwórz potok (pipeline)
 
 **Cel:** automaty zapisują dane w repozytorium. Domyślnie mogą je tylko czytać.
 
@@ -509,7 +510,7 @@ git push azure main
 2. Wybierz użytkownika **GuardZilla Build Service** i ustaw **Contribute** oraz **Read** na **Allow**.
 3. **Pipelines** → **New pipeline** → **Azure Repos Git** → `GuardZilla` → **Existing Azure Pipelines YAML file** → `/azure-pipelines.yml`.
 4. Wybierz **Run**, zostaw `code-refresh.yml` i uruchom.
-5. Przy pierwszym uruchomieniu wybierz **Permit** dla grupy `mssoc` i połączenia `sc-mssoc-main`.
+5. Przy pierwszym uruchomieniu wybierz **Permit** dla grupy zmiennych (variable group) `mssoc` i połączenia usługi (service connection) `sc-mssoc-main`.
 
 **Wynik oczekiwany:** krok **Run the workflows** kończy się wierszem `DONE: code-refresh.yml`, a **Deploy to Azure Static Web Apps** jest zielony.
 
@@ -519,11 +520,11 @@ git push azure main
 
 **Polecenie:** **Run pipeline**, w polu workflow wpisz `fpa-tenant.yml`.
 
-**Wynik oczekiwany:** w dzienniku jest `OK site/data/fpa-tenant.json`, a w **Repos** → **Commits** nowa zmiana `data: tenant snapshot …`.
+**Wynik oczekiwany:** w dzienniku uruchomienia (run log) jest `OK site/data/fpa-tenant.json`, a w **Repos** → **Commits** nowa zmiana `data: tenant snapshot …`.
 
 **Gdy wynik jest inny:** `AADSTS700213` oznacza niezgodny podmiot. Porównaj wiersz `OIDC claims` z dziennika z wartościami z kroku 6.5.
 
-Od tej chwili harmonogramy z `azure-pipelines.yml` działają same. Wykonaj jeszcze rozdział 9 i rozdział 10.
+Od tej chwili harmonogramy (schedules) z `azure-pipelines.yml` działają same. Wykonaj jeszcze rozdział 9 i rozdział 10.
 
 ## 7. Scenariusz D – z Azure na GitHub albo do nowego repozytorium
 
@@ -533,7 +534,7 @@ Ten sam scenariusz służy do powrotu z Azure DevOps i do założenia nowego rep
 
 **Cel:** uniknąć publikowania z dwóch miejsc.
 
-**Polecenie:** w Azure DevOps: **Pipelines** → potok → menu z trzema kropkami → **Settings** → **Disabled** → **Save**. Pomiń, gdy nie używasz Azure DevOps.
+**Polecenie:** w Azure DevOps: **Pipelines** → potok (pipeline) → menu z trzema kropkami → **Settings** → **Disabled** → **Save**. Pomiń, gdy nie używasz Azure DevOps.
 
 **Wynik oczekiwany:** potok ma oznaczenie **Disabled**.
 
@@ -571,7 +572,7 @@ git --git-dir "$Work\zrodlowe.git" push "https://github.com/$NewRepo.git" main
 
 **Gdy wynik jest inny:** `non-fast-forward` oznacza, że w starym repozytorium są nowsze zmiany. Nie wymuszaj zapisu. Porównaj je poleceniem `git log` i połącz ręcznie.
 
-### Krok 7.4 – odtwórz sekrety i zmienne
+### Krok 7.4 – odtwórz sekrety (secrets) i zmienne (variables)
 
 **Cel:** automaty w nowym repozytorium muszą mieć te same wartości.
 
@@ -619,7 +620,7 @@ git push origin main
 
 **Cel:** aplikacja Entra ufa tylko wskazanemu repozytorium. Pomiń przy powrocie do `wpiotrw/MS_SOC`, jeśli stare poświadczenie nadal istnieje.
 
-**Polecenie:** skrypt dopisze nowe poświadczenie i zostawi poprzednie.
+**Polecenie:** skrypt dopisze nowe poświadczenie federacyjne (federated credential) i zostawi poprzednie.
 
 ```powershell
 $r = gh api "repos/$NewRepo" | ConvertFrom-Json
@@ -659,7 +660,7 @@ Publikuje ostatnią kopię strony bez GitHub i bez Azure DevOps. Danych nie odś
 
 **Cel:** przywrócić działającą stronę w kilka minut.
 
-**Polecenie:** gdy GitHub nie działa, folder `repo` utwórz z kopii poleceniem z pierwszego wiersza. Token wdrożeniowy weź z portalu Azure: strona → **Overview** → **Manage deployment token**.
+**Polecenie:** gdy GitHub nie działa, folder `repo` utwórz z kopii poleceniem z pierwszego wiersza. Token wdrożeniowy (deployment token) weź z portalu Azure: strona → **Overview** → **Manage deployment token**.
 
 ```powershell
 if (-not (Test-Path "$Work\repo")) { git clone --branch main "$Work\kopia.git" "$Work\repo" }
@@ -686,7 +687,7 @@ Remove-Item Env:\SWA_CLI_DEPLOYMENT_TOKEN
 
 ## 9. Zadania Claude po przeniesieniu
 
-Pięć zadań pisze treść portalu i go pilnuje. Są zapisane na koncie Claude, nie w repozytorium.
+Pięć zadań zaplanowanych (scheduled tasks) pisze treść portalu i go pilnuje. Są zapisane na koncie Claude, nie w repozytorium.
 
 | Zadanie | Harmonogram (Warszawa) | Treść polecenia w repozytorium |
 |---|---|---|
@@ -774,8 +775,8 @@ Wycofaj zmianę, gdy strona nie działa dłużej niż godzinę albo dane nie od�
 | Scenariusz | Jak wrócić |
 |---|---|
 | A | ustaw poprzednie `AZURE_TENANT_ID` i `AZURE_CLIENT_ID` z pliku `zmienne.txt`, uruchom `fpa-tenant.yml` |
-| B | przywróć poprzedni rekord CNAME i poprzedni token w sekrecie; w wariancie 2 dodaj też domenę ponownie na starej stronie |
-| C | wyłącz potok w Azure DevOps, wykonaj scenariusz D z `$NewRepo = 'wpiotrw/MS_SOC'` |
+| B | przywróć poprzedni rekord CNAME i poprzedni token wdrożeniowy (deployment token) w sekrecie; w wariancie 2 dodaj też domenę ponownie na starej stronie |
+| C | wyłącz potok (pipeline) w Azure DevOps, wykonaj scenariusz D z `$NewRepo = 'wpiotrw/MS_SOC'` |
 | D | wyłącz automaty w nowym repozytorium, włącz je w poprzednim miejscu |
 
 > **Uwaga:** przed powrotem zawsze zatrzymaj automaty w miejscu, które opuszczasz. Dane zapisane tam po przeniesieniu przenieś krokiem 7.3.
@@ -784,8 +785,8 @@ Wycofaj zmianę, gdy strona nie działa dłużej niż godzinę albo dane nie od�
 
 | Objaw | Przyczyna | Co zrobić |
 |---|---|---|
-| `AADSTS700213` w odczycie z dzierżawy (tenant) | podmiot tokenu nie pasuje do poświadczenia aplikacji | porównaj wiersz `OIDC claims` z wartością w **Certificates & secrets** → **Federated credentials** |
-| `AADSTS700238` | nowa dzierżawa (tenant) nie dopuszcza wystawcy Azure DevOps | administrator musi dopuścić federację dla tej organizacji |
+| `AADSTS700213` w odczycie z dzierżawy (tenant) | podmiot (subject) tokenu nie pasuje do poświadczenia federacyjnego (federated credential) aplikacji | porównaj wiersz `OIDC claims` z wartością w **Certificates & secrets** → **Federated credentials** |
+| `AADSTS700238` | nowa dzierżawa (tenant) nie dopuszcza wystawcy (issuer) Azure DevOps | administrator musi dopuścić federację dla tej organizacji |
 | `No hosted parallelism has been purchased` | organizacja nie ma bezpłatnej puli | połącz ją z subskrypcją (krok 6.1) albo użyj własnego agenta |
 | `TF401027 … GenericContribute` | automaty nie mają prawa zapisu | krok 6.7, punkt 2 |
 | Potok kończy się po 60 minutach | limit bezpłatnego agenta | własny albo płatny agent (krok 6.6) |
@@ -815,19 +816,27 @@ Pierwsze przeniesienie wykonaj jako próbę: w scenariuszu B na adresie `azurest
 
 | Termin lub skrót | Znaczenie |
 |---|---|
+| Agent (agent) | komputer, który wykonuje potok; własny (self-hosted) albo Microsoft (Microsoft-hosted) |
 | API | interfejs programistyczny; tu: adresy `/api/…` portalu |
 | CAA | rekord DNS wskazujący, kto może wystawić certyfikat |
 | CNAME, TXT | rekordy DNS: alias adresu i tekst, np. kod potwierdzenia domeny |
 | DNS | system nazw domenowych |
+| Domena własna (custom domain) | własny adres strony zamiast `azurestaticapps.net` |
 | Dzierżawa (tenant) | wydzielone środowisko organizacji w Microsoft Entra ID |
 | GB, MB | gigabajt i megabajt, jednostki rozmiaru |
+| Grupa zasobów (resource group) | folder, w którym leżą zasoby Azure |
+| Grupa zmiennych (variable group) | zestaw wartości i sekretów dla potoku w Azure DevOps |
 | IOC | wskaźnik ataku, np. adres IP albo domena (indicator of compromise) |
 | M365 | Microsoft 365 |
 | MS SOC BRIEF | nazwa zadań Claude: przegląd zmian Microsoft dla zespołu bezpieczeństwa (Security Operations Center) |
 | OVH | dostawca domeny i strefy DNS |
+| Połączenie usługi (service connection) | wpis w Azure DevOps, przez który potok loguje się do Entra ID |
 | Podmiot (subject) | wartość w tokenie, która wskazuje, kto się loguje |
 | Poświadczenie federacyjne (federated credential) | zaufanie aplikacji do tokenów innego systemu, bez hasła |
 | Potok (pipeline) | zestaw automatycznych zadań w Azure DevOps |
+| Rejestracja aplikacji (app registration) | tożsamość aplikacji w Entra ID, tu: tylko odczyt danych |
+| Statyczna aplikacja internetowa (Static Web App) | zasób Azure, w którym działa strona portalu |
+| Subskrypcja (subscription) | umowa rozliczeniowa, w której powstają zasoby Azure |
 | Token wdrożeniowy (deployment token) | klucz, który pozwala publikować stronę |
 | Workflow | opis automatycznego zadania w GitHub Actions |
 | YAML | format plików, w których zapisane są workflow i potoki |
