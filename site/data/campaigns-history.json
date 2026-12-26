@@ -5299,14 +5299,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-24",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-25",
 "text":"August 1, 2026."
 },
@@ -5356,6 +5348,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-25",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-26",
 "text":"August 1, 2026."
 },
 {
@@ -6134,7 +6134,7 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-25",
+"seen":"2026-12-26",
 "text":"early February 2026."
 },
 {
@@ -6142,7 +6142,7 @@
 "key":"#0",
 "was":"Jul 2027",
 "now":"Feb 2027",
-"seen":"2026-12-25",
+"seen":"2026-12-26",
 "text":"February 2027."
 },
 {
@@ -10559,6 +10559,14 @@
 "date":"2026-12-25",
 "group":"community",
 "found":"2026-12-25"
+},
+"https://dev.to/anas_90/building-low-latency-voice-chat-spaces-why-real-time-communication-apps-still-fail-at-scale-163n":{
+"title":"Building Low-Latency Voice & Chat Spaces: Why Real-Time Communication Apps Still Fail at Scale",
+"link":"https://dev.to/anas_90/building-low-latency-voice-chat-spaces-why-real-time-communication-apps-still-fail-at-scale-163n",
+"source":"NeonTiger12",
+"date":"2026-12-26",
+"group":"community",
+"found":"2026-12-26"
 }
 },
 "final":"2027-07-01",
@@ -11455,7 +11463,7 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-25",
+"seen":"2026-12-26",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -11463,7 +11471,7 @@
 "key":"rollout begins in early and is expected to complete by late#1",
 "was":"late Jun 2026",
 "now":"late Mar 2026",
-"seen":"2026-12-25",
+"seen":"2026-12-26",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -24757,6 +24765,16 @@
 "title":"One manifest, one stdio process, one view: what the host expects from a Minotauris extension",
 "source":"NeonTiger12",
 "link":"https://dev.to/ricky_ff_16878ab8c0b0d4d8/one-manifest-one-stdio-process-one-view-what-the-host-expects-from-a-minotauris-extension-16m7"
+},
+{
+"day":"2026-12-26",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"Building Low-Latency Voice & Chat Spaces: Why Real-Time Communication Apps Still Fail at Scale",
+"source":"NeonTiger12",
+"link":"https://dev.to/anas_90/building-low-latency-voice-chat-spaces-why-real-time-communication-apps-still-fail-at-scale-163n"
 }
 ],
 "archive":{
