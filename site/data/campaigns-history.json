@@ -12,6 +12,24 @@
 ],
 "log":[
 {
+"date":"2026-12-26",
+"id":"MC1605702",
+"what":"Act-by date",
+"before":"",
+"after":"2027-02-28",
+"title":"SharePoint admin center classic pages in the tenant admin site turn read-only or are retired from late December 2026 to late February 2027",
+"link":"https://deltapulse.app/item/MC1605702"
+},
+{
+"date":"2026-12-26",
+"id":"MC1605702",
+"what":"Microsoft edited the post text",
+"before":"",
+"after":"see the post",
+"title":"SharePoint admin center classic pages in the tenant admin site turn read-only or are retired from late December 2026 to late February 2027",
+"link":"https://deltapulse.app/item/MC1605702"
+},
+{
 "date":"2026-12-25",
 "id":"MC1605702",
 "what":"Entered the brief (New)",
@@ -36,6 +54,11 @@
 "date":"2027-02-25",
 "label":"late Feb 2027",
 "text":"We will begin rolling out on late December 2026 and expect to complete by late February 2027."
+},
+"MC1605702|actionBy":{
+"date":"2027-02-28",
+"label":"28 Feb 2027",
+"text":"Act by this date (Message Center)"
 }
 },
 "moves":[],
@@ -70,7 +93,7 @@
 "found":"2026-12-25"
 }
 },
-"final":"2027-02-25",
+"final":"2027-02-28",
 "type":"Retirement",
 "tech":"SharePoint",
 "posts":[
@@ -5237,14 +5260,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-23",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-24",
 "text":"August 1, 2026."
 },
@@ -5350,6 +5365,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-25",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-26",
 "text":"August 1, 2026."
 },
 {
@@ -6048,22 +6071,6 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-24",
-"text":"early February 2026."
-},
-{
-"src":"MC1182696",
-"key":"#0",
-"was":"Jul 2027",
-"now":"Feb 2027",
-"seen":"2026-12-24",
-"text":"February 2027."
-},
-{
-"src":"MC1182696",
-"key":"early#0",
-"was":"early Dec 2026",
-"now":"early Feb 2026",
 "seen":"2026-12-25",
 "text":"early February 2026."
 },
@@ -6169,6 +6176,22 @@
 "was":"Jul 2027",
 "now":"Feb 2027",
 "seen":"2026-12-25",
+"text":"February 2027."
+},
+{
+"src":"MC1182696",
+"key":"early#0",
+"was":"early Dec 2026",
+"now":"early Feb 2026",
+"seen":"2026-12-26",
+"text":"early February 2026."
+},
+{
+"src":"MC1182696",
+"key":"#0",
+"was":"Jul 2027",
+"now":"Feb 2027",
+"seen":"2026-12-26",
 "text":"February 2027."
 },
 {
@@ -11361,22 +11384,6 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-24",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#1",
-"was":"late Jun 2026",
-"now":"late Mar 2026",
-"seen":"2026-12-24",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#0",
-"was":"early May 2026",
-"now":"early Mar 2026",
 "seen":"2026-12-25",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
@@ -11482,6 +11489,22 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "seen":"2026-12-25",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#0",
+"was":"early May 2026",
+"now":"early Mar 2026",
+"seen":"2026-12-26",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#1",
+"was":"late Jun 2026",
+"now":"late Mar 2026",
+"seen":"2026-12-26",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -24692,6 +24715,15 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"day":"2026-12-26",
+"cid":"c-mc1605702",
+"type":"milestone",
+"name":"Upcoming changes to classic pages in the Tenant Admin (TA) site collection of SharePoint admin center (SPAC)",
+"src":"MC1605702",
+"now":"28 Feb 2027",
+"text":"Act by this date (Message Center)"
 }
 ],
 "archive":{
