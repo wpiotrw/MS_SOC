@@ -1,6 +1,6 @@
 {
  "about": "Detections (KQL) found on detections.ai for the portal: titles, authors, short descriptions and links only - the query text stays on detections.ai (its licence is not known). Written by the scheduled task \"MS SOC BRIEF - analizy po porannym\" (routines/po-porannym.md, 5ig) through the Detections_AI MCP server (routines/detectionsai.md). CLAUDE.md 5ic, 5id: also cves (KQL by CVE id), iocs (how many of an incident's indicators other intel names - report titles only, intel pages need sign-in), leads (reports about Microsoft not yet in Threat Research), popular (most copied).",
- "read": "2026-12-25T08:45Z",
+ "read": "2026-12-26T08:43Z",
  "by": "morning routine",
  "source": "https://detections.ai",
  "stories": {
@@ -1782,6 +1782,34 @@
     ],
     "desc": "Detects Storm-3429-associated activity by correlating service principal authentication, Microsoft Graph reconnaissance, application credential modifications,...",
     "url": "https://detections.ai/detections/01a2a472-a724-7446-8f82-ea13b2101f08"
+   },
+   {
+    "id": "01a2acc3-59ac-70bd-800a-e896f328e5cf",
+    "title": "Storm-3429 and Ivanti ITSM: Sign-ins and Graph Activity From Listed IPs",
+    "author": "Göksel ATAKAN",
+    "ws": "Community",
+    "created": "2026-12-25",
+    "copies": 2,
+    "platforms": [
+     "azure",
+     "office_365"
+    ],
+    "desc": "Finds service principal sign-ins and Microsoft Graph requests from 26 IPs listed by Ivanti or Microsoft for the Ivanti ITSM incident (Storm-3429), from 17…",
+    "url": "https://detections.ai/detections/01a2acc3-59ac-70bd-800a-e896f328e5cf"
+   },
+   {
+    "id": "01a2ac6b-46f5-7350-9018-6bd6ee985828",
+    "title": "Entra: New App Credential Used From an IP With No Baseline Sign-in",
+    "author": "Göksel ATAKAN",
+    "ws": "Community",
+    "created": "2026-12-25",
+    "copies": 3,
+    "platforms": [
+     "azure",
+     "office_365"
+    ],
+    "desc": "Finds a credential added to an app registration or service principal where the same key ID later signs in from an IP with no successful sign-in in the 30…",
+    "url": "https://detections.ai/detections/01a2ac6b-46f5-7350-9018-6bd6ee985828"
    }
   ],
   "auto-when-ai-joins-the-intrusion-chain-from-r-2026-12-22": [
@@ -1803,6 +1831,34 @@
   ]
  },
  "daily": [
+  {
+   "id": "01a2acc3-59ac-70bd-800a-e896f328e5cf",
+   "title": "Storm-3429 and Ivanti ITSM: Sign-ins and Graph Activity From Listed IPs",
+   "author": "Göksel ATAKAN",
+   "ws": "Community",
+   "created": "2026-12-25",
+   "copies": 2,
+   "platforms": [
+    "azure",
+    "office_365"
+   ],
+   "desc": "Finds service principal sign-ins and Microsoft Graph requests from 26 IPs listed by Ivanti or Microsoft for the Ivanti ITSM incident (Storm-3429), from 17…",
+   "url": "https://detections.ai/detections/01a2acc3-59ac-70bd-800a-e896f328e5cf"
+  },
+  {
+   "id": "01a2ac6b-46f5-7350-9018-6bd6ee985828",
+   "title": "Entra: New App Credential Used From an IP With No Baseline Sign-in",
+   "author": "Göksel ATAKAN",
+   "ws": "Community",
+   "created": "2026-12-25",
+   "copies": 3,
+   "platforms": [
+    "azure",
+    "office_365"
+   ],
+   "desc": "Finds a credential added to an app registration or service principal where the same key ID later signs in from an IP with no successful sign-in in the 30…",
+   "url": "https://detections.ai/detections/01a2ac6b-46f5-7350-9018-6bd6ee985828"
+  },
   {
    "id": "3849b5a2-6d4a-501e-8fbc-3c1ef7472a38",
    "title": "Suspicious DNS Queries to Known Threat Domains",
@@ -1844,7 +1900,7 @@
     "windows",
     "office_365"
    ],
-   "desc": "Detects known Indicators of Compromise (IOCs) associated with the Demon Cookies Microsoft 365 AiTM (Adversary-in-the-Middle) campaign, including specific URL...",
+   "desc": "Detects known Indicators of Compromise (IOCs) associated with the Demon Cookies Microsoft 365 AiTM (Adversary-in-the-Middle) campaign, including specific…",
    "url": "https://detections.ai/detections/01a2a0d1-3f3c-76bd-a855-44a9ef19895f"
   },
   {
@@ -1853,26 +1909,12 @@
    "author": "Nicholas Yovanovich",
    "ws": "Community",
    "created": "2026-12-23",
-   "copies": 15,
+   "copies": 18,
    "platforms": [
     "azure"
    ],
-   "desc": "Detects Storm-3429-associated activity by correlating service principal authentication, Microsoft Graph reconnaissance, application credential modifications,...",
+   "desc": "Detects Storm-3429-associated activity by correlating service principal authentication, Microsoft Graph reconnaissance, application credential…",
    "url": "https://detections.ai/detections/01a2a472-a724-7446-8f82-ea13b2101f08"
-  },
-  {
-   "id": "01a2a0d0-5214-71e8-bf38-50708d6a0bcd",
-   "title": "Microsoft 365 credentials accepted from Demon Cookies IP 94.154.32.198",
-   "author": "Arnold Chan",
-   "ws": "Community",
-   "created": "2026-12-23",
-   "copies": 11,
-   "platforms": [
-    "office_365",
-    "azure"
-   ],
-   "desc": "Detects Microsoft 365 sign-ins from a known Demon Cookies adversary-in-the-middle (AiTM) phishing panel IP address, correlating successful authentications or...",
-   "url": "https://detections.ai/detections/01a2a0d0-5214-71e8-bf38-50708d6a0bcd"
   },
   {
    "id": "1d1123d6-e509-51ad-89fa-ba7632e32363",
@@ -1885,30 +1927,30 @@
     "azure",
     "office_365"
    ],
-   "desc": "Detects sign-ins and cloud activity originating from known source IPs associated with The Com and BlackFile threat actors over a 30-day lookback window acros...",
+   "desc": "Detects sign-ins and cloud activity originating from known source IPs associated with The Com and BlackFile threat actors over a 30-day lookback window…",
    "url": "https://detections.ai/detections/1d1123d6-e509-51ad-89fa-ba7632e32363"
   },
   {
-   "id": "c58e6fb9-59e4-54ff-a667-af0b5a1fa82c",
-   "title": "Microsoft 365 IOC Sweep for Known Attacker IPs",
-   "author": "detections.ai",
-   "ws": "Hunt Packages",
-   "created": "2026-12-22",
-   "copies": 0,
+   "id": "01a2a0d0-5214-71e8-bf38-50708d6a0bcd",
+   "title": "Microsoft 365 credentials accepted from Demon Cookies IP 94.154.32.198",
+   "author": "Arnold Chan",
+   "ws": "Community",
+   "created": "2026-12-23",
+   "copies": 11,
    "platforms": [
     "office_365",
     "azure"
    ],
-   "desc": "Detects activity in Microsoft 365 unified audit logs (OfficeActivity) matching a list of known malicious IP addresses.",
-   "url": "https://detections.ai/detections/c58e6fb9-59e4-54ff-a667-af0b5a1fa82c"
+   "desc": "Detects Microsoft 365 sign-ins from a known Demon Cookies adversary-in-the-middle (AiTM) phishing panel IP address, correlating successful authentications…",
+   "url": "https://detections.ai/detections/01a2a0d0-5214-71e8-bf38-50708d6a0bcd"
   }
  ],
  "counts": {
   "stories": 40,
-  "storyDetections": 129,
-  "daily": 7,
+  "storyDetections": 131,
+  "daily": 8,
   "cves": 6,
-  "iocStories": 27,
+  "iocStories": 28,
   "leads": 5,
   "popular": 6,
   "intel": 59
@@ -1925,7 +1967,7 @@
     "azure",
     "saas_application"
    ],
-   "desc": "This rule assists investigators and hunters during token theft investigations by identifying unique token IDs associated with multiple user accounts or activ...",
+   "desc": "This rule assists investigators and hunters during token theft investigations by identifying unique token IDs associated with multiple user accounts or…",
    "url": "https://detections.ai/detections/01a29670-f43d-77f9-9923-461132d8c418"
   },
   {
@@ -1952,7 +1994,7 @@
     "windows",
     "office_365"
    ],
-   "desc": "Detects the execution of Microsoft Quick Assist on an endpoint shortly after an external Microsoft Teams chat or call from a sender using a helpdesk-style di...",
+   "desc": "Detects the execution of Microsoft Quick Assist on an endpoint shortly after an external Microsoft Teams chat or call from a sender using a helpdesk-style…",
    "url": "https://detections.ai/detections/01a29727-842b-772b-87c2-5b085fc75610"
   },
   {
@@ -1965,8 +2007,21 @@
    "platforms": [
     "office_365"
    ],
-   "desc": "Detects outbound communications (chats or calls) to external addresses or phone numbers that have not communicated with the organization within a recent base...",
+   "desc": "Detects outbound communications (chats or calls) to external addresses or phone numbers that have not communicated with the organization within a recent…",
    "url": "https://detections.ai/detections/01a29731-72d7-763e-ba18-4a351d2bc6db"
+  },
+  {
+   "id": "01a2a472-a724-7446-8f82-ea13b2101f08",
+   "title": "Storm-3429 Malicious Activity Lineage Detection: Service Principal Reconnaissance, Credential Persistence, and Reuse",
+   "author": "Nicholas Yovanovich",
+   "ws": "Community",
+   "created": "2026-12-23",
+   "copies": 18,
+   "platforms": [
+    "azure"
+   ],
+   "desc": "Detects Storm-3429-associated activity by correlating service principal authentication, Microsoft Graph reconnaissance, application credential…",
+   "url": "https://detections.ai/detections/01a2a472-a724-7446-8f82-ea13b2101f08"
   },
   {
    "id": "01a2a0d1-3f3c-76bd-a855-44a9ef19895f",
@@ -1980,23 +2035,8 @@
     "windows",
     "office_365"
    ],
-   "desc": "Detects known Indicators of Compromise (IOCs) associated with the Demon Cookies Microsoft 365 AiTM (Adversary-in-the-Middle) campaign, including specific URL...",
+   "desc": "Detects known Indicators of Compromise (IOCs) associated with the Demon Cookies Microsoft 365 AiTM (Adversary-in-the-Middle) campaign, including specific…",
    "url": "https://detections.ai/detections/01a2a0d1-3f3c-76bd-a855-44a9ef19895f"
-  },
-  {
-   "id": "01a288ed-465f-737c-bc89-7b09e903dba3",
-   "title": "EtherSnake NemesIIS Campaign Broad IOC Sweep query in all relevant tables",
-   "author": "",
-   "ws": "Community",
-   "created": "2026-12-18",
-   "copies": 15,
-   "platforms": [
-    "windows",
-    "azure",
-    "office_365"
-   ],
-   "desc": "Performs a broad IOC sweep across Microsoft Defender XDR advanced hunting tables for the EtherSnake and NemesIIS campaigns, searching for specific file hashe...",
-   "url": "https://detections.ai/detections/01a288ed-465f-737c-bc89-7b09e903dba3"
   }
  ],
  "cves": {
@@ -2505,6 +2545,11 @@
      "url": "https://detections.ai/intel-exchange/01a2a110-841f-711b-8ebc-d454e7f16aab"
     }
    ]
+  },
+  "auto-when-ai-joins-the-intrusion-chain-from-r-2026-12-22": {
+   "checked": 4,
+   "found": 0,
+   "reports": []
   }
  },
  "leads": [
@@ -2594,10 +2639,10 @@
   }
  ],
  "coverage": {
-  "stories": 33,
-  "withQueries": 30,
-  "cves": 150,
-  "cvesWithQueries": 5
+  "stories": 32,
+  "withQueries": 29,
+  "cves": 90,
+  "cvesWithQueries": 6
  },
  "intel": {
   "storm-0940-artex-connectwise-2026-10": [
