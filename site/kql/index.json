@@ -280,7 +280,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceregistryevents-table",
   "kind": "brief",
   "reused": [
-   "2026-12-25"
+   "2026-12-25",
+   "2026-12-26"
   ]
  },
  {
@@ -295,7 +296,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table",
   "kind": "brief",
   "reused": [
-   "2026-12-25"
+   "2026-12-25",
+   "2026-12-26"
   ]
  },
  {
@@ -310,7 +312,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwarevulnerabilities-table",
   "kind": "brief",
   "reused": [
-   "2026-12-25"
+   "2026-12-25",
+   "2026-12-26"
   ]
  },
  {
@@ -325,7 +328,8 @@
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs",
   "kind": "brief",
   "reused": [
-   "2026-12-25"
+   "2026-12-25",
+   "2026-12-26"
   ]
  },
  {
@@ -918,7 +922,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-24",
-   "2026-12-25"
+   "2026-12-25",
+   "2026-12-26"
   ]
  },
  {
@@ -934,7 +939,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-24",
-   "2026-12-25"
+   "2026-12-25",
+   "2026-12-26"
   ]
  },
  {
@@ -950,7 +956,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-24",
-   "2026-12-25"
+   "2026-12-25",
+   "2026-12-26"
   ]
  },
  {
@@ -967,7 +974,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-24",
-   "2026-12-25"
+   "2026-12-25",
+   "2026-12-26"
   ]
  },
  {
@@ -1568,7 +1576,8 @@
   "reused": [
    "2026-12-23",
    "2026-12-24",
-   "2026-12-25"
+   "2026-12-25",
+   "2026-12-26"
   ]
  },
  {
@@ -1585,7 +1594,8 @@
   "reused": [
    "2026-12-23",
    "2026-12-24",
-   "2026-12-25"
+   "2026-12-25",
+   "2026-12-26"
   ]
  },
  {
@@ -1603,7 +1613,8 @@
   "reused": [
    "2026-12-23",
    "2026-12-24",
-   "2026-12-25"
+   "2026-12-25",
+   "2026-12-26"
   ]
  },
  {
@@ -2014,7 +2025,8 @@
    "2026-12-22",
    "2026-12-23",
    "2026-12-24",
-   "2026-12-25"
+   "2026-12-25",
+   "2026-12-26"
   ]
  },
  {

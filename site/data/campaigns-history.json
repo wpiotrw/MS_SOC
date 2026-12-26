@@ -14,6 +14,15 @@
 {
 "date":"2026-12-26",
 "id":"MC1605702",
+"what":"Microsoft revised the post",
+"before":"2026-12-25",
+"after":"2026-12-24",
+"title":"SharePoint admin center classic pages in the tenant admin site turn read-only or are retired from late December 2026 to late February 2027",
+"link":"https://deltapulse.app/item/MC1605702"
+},
+{
+"date":"2026-12-26",
+"id":"MC1605702",
 "what":"Act-by date",
 "before":"",
 "after":"2027-02-28",
@@ -35,6 +44,15 @@
 "what":"Entered the brief (New)",
 "before":"",
 "after":"SharePoint admin center classic pages in the tenant admin site turn read-only or are retired from late December 2026 to late February 2027",
+"title":"SharePoint admin center classic pages in the tenant admin site turn read-only or are retired from late December 2026 to late February 2027",
+"link":"https://deltapulse.app/item/MC1605702"
+},
+{
+"date":"2026-12-25",
+"id":"MC1605702",
+"what":"Microsoft revised the post",
+"before":"2026-12-24",
+"after":"2026-12-25",
 "title":"SharePoint admin center classic pages in the tenant admin site turn read-only or are retired from late December 2026 to late February 2027",
 "link":"https://deltapulse.app/item/MC1605702"
 }
@@ -1582,8 +1600,7 @@
 "name":"Frequently asked questions",
 "status":"No date",
 "members":[
-"MC1588533",
-"item:MC1588533"
+"MC1588533"
 ],
 "log":[
 {
@@ -1865,8 +1882,7 @@
 "members":[
 "MC1506290",
 "MC1550797",
-"MC1588459",
-"item:MC1588459"
+"MC1588459"
 ],
 "log":[
 {
@@ -2081,8 +2097,7 @@
 "name":"SaaS Security Posture recommendations enabled by default for supported app connectors",
 "status":"Active",
 "members":[
-"MC1578588",
-"item:MC1578588"
+"MC1578588"
 ],
 "log":[
 {
@@ -5252,14 +5267,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-23",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-24",
 "text":"August 1, 2026."
 },
@@ -5365,6 +5372,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-25",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-26",
 "text":"August 1, 2026."
 },
 {
@@ -6167,7 +6182,7 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-25",
+"seen":"2026-12-26",
 "text":"early February 2026."
 },
 {
@@ -6175,7 +6190,7 @@
 "key":"#0",
 "was":"Jul 2027",
 "now":"Feb 2027",
-"seen":"2026-12-25",
+"seen":"2026-12-26",
 "text":"February 2027."
 },
 {
@@ -8253,6 +8268,14 @@
 "updated":"2026-12-09",
 "group":"microsoft",
 "found":"2026-12-10"
+},
+"https://dev.to/ricky_ff_16878ab8c0b0d4d8/one-manifest-one-stdio-process-one-view-what-the-host-expects-from-a-minotauris-extension-16m7":{
+"title":"One manifest, one stdio process, one view: what the host expects from a Minotauris extension",
+"link":"https://dev.to/ricky_ff_16878ab8c0b0d4d8/one-manifest-one-stdio-process-one-view-what-the-host-expects-from-a-minotauris-extension-16m7",
+"source":"NeonTiger12",
+"date":"2026-12-26",
+"group":"community",
+"found":"2026-12-26"
 }
 },
 "final":"2027-04-30",
@@ -11480,7 +11503,7 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-25",
+"seen":"2026-12-26",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -11488,7 +11511,7 @@
 "key":"rollout begins in early and is expected to complete by late#1",
 "was":"late Jun 2026",
 "now":"late Mar 2026",
-"seen":"2026-12-25",
+"seen":"2026-12-26",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -24724,6 +24747,16 @@
 "src":"MC1605702",
 "now":"28 Feb 2027",
 "text":"Act by this date (Message Center)"
+},
+{
+"day":"2026-12-26",
+"cid":"c-item-mc1585913",
+"type":"material",
+"name":"Deprecation for Manifest V2 (MV2) browser extensions support in Microsoft Edge",
+"group":"community",
+"title":"One manifest, one stdio process, one view: what the host expects from a Minotauris extension",
+"source":"NeonTiger12",
+"link":"https://dev.to/ricky_ff_16878ab8c0b0d4d8/one-manifest-one-stdio-process-one-view-what-the-host-expects-from-a-minotauris-extension-16m7"
 }
 ],
 "archive":{
