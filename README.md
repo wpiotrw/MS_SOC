@@ -1048,6 +1048,9 @@ Publiczne identyfikatory, które mogą zostać: ID repozytorium i właściciela 
 
 ## 11. Postawienie od zera (nowe repozytorium, inny tenant)
 
+> [!IMPORTANT]
+> **Instrukcja krok po kroku z poleceniami: [`docs/PRZENOSZENIE.md`](docs/PRZENOSZENIE.md)** (26 XII 2026, §5jt) — inny tenant, inna subskrypcja Azure, GitHub → Azure DevOps, powrót na GitHub, publikacja awaryjna z komputera. Tabela niżej to skrót; gdy się różnią, obowiązuje instrukcja.
+
 Lista kroków, gdy cały portal ma powstać od nowa — np. w innym (także darmowym) tenancie Microsoft 365, w innej subskrypcji Azure albo w innym repozytorium. Kolejność ma znaczenie. Nic z tego nie wymaga sekretu Entra.
 
 | # | Krok | Gdzie | Szczegóły |
@@ -1780,6 +1783,7 @@ Wygląd i czytelność (§5dx, §5fg, §5fh, §5fm–§5fr, §5fx, §5gg) opisuj
 | 2026-12-20 | §5ik — naprawiacz (#4): `tools/threats.py` w `fpa-tenant.yml` zapisuje tekst artykułów z kanałów do `cache/articles/<id>.txt` (tylko przy zmianie, poza `site/`); `threat_todo.py todo` podaje plik jako `text`, a STEP -1b czyta go, gdy źródło (detect.fyi) odmawia routine w chmurze. |
 | 2026-12-20 | §5ik — naprawiacz (#3): `code-refresh.yml` uruchamia się także po wypchnięciu nowego stanu `site/data/<data>.json`, więc retencja pakuje trzeci najnowszy stan od razu i `site/` nie stoi rano na 98 % limitu SWA |
 | 2026-12-19 | §5ik — strażnik: świeżość odczytu dzierżawy deweloperskiej mierzona stemplem `fresh/graphsp-dev.json` (8 h) zapisywanym po każdym udanym odczycie, zamiast pola `read` pliku zapisywanego tylko przy zmianie (zgłoszenie #2) |
+| 2026-12-26 | §5jt — Instrukcja przeniesienia portalu `docs/PRZENOSZENIE.md`; `tools/run_workflow.py` i `azure-pipelines.yml` (te same workflow poza GitHubem); `New-FpaReaderApp.ps1 -Issuer`; treści poleceń trzech zadań Claude w `routines/*.prompt.md` |
 | 2026-12-25 | §5js-d — podsumowanie produktów odświeżane także po porannym briefie (`code-refresh.yml`); lista zmian Microsoft Learn bez starych wpisów „what's new” czytanych ponownie |
 | 2026-12-24 | §5js — Każda karta ma na górze listę ostatnich zmian i ten sam przełącznik okresu (od ostatniego briefu, 3, 7, 14 dni); poprawione „today” w Microsoft 365 endpoints; podsumowanie produktów pisze `tools/exec_summary.py` z danych dnia |
 | 2026-12-24 | §5jr — Codzienne zdania pokazują uprawnienia Graph, które dopiero nadchodzą; poprawione opisy i etykieta największej nowości |

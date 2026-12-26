@@ -1,0 +1,91 @@
+# GuardZilla in Azure Pipelines (CLAUDE.md 5jt, 26 XII 2026). On GitHub this file does nothing.
+# The jobs are described only in .github/workflows; tools/run_workflow.py runs those files here. Set-up, step by step:
+# docs/PRZENOSZENIE.md, scenario C. The display name of a schedule lists the workflow files it runs. Times are UTC.
+parameters:
+  - name: workflow
+    displayName: 'Manual run: workflow file(s) from .github/workflows'
+    type: string
+    default: code-refresh.yml
+
+variables:
+  - group: mssoc                 # Library: secrets and identifiers (scenario C, step C4)
+  - name: mainConnection         # service connection of "MS-SOC First-party apps reader"; '' = no tenant data
+    value: sc-mssoc-main
+  - name: devConnection          # service connection of "MS-SOC Dev tenant reader"; '' = no second tenant
+    value: ''
+
+trigger:
+  batch: true
+  branches: { include: [main] }
+  paths: { include: [CLAUDE.md, tools, api, site] }
+pr: none
+
+schedules:
+  - { cron: '37 1,7,13,19 * * *', displayName: 'learn-mirror.yml', always: true, branches: { include: [main] } }
+  - { cron: '15 */3 * * *', displayName: 'fpa-tenant.yml campaigns.yml', always: true, branches: { include: [main] } }
+  - { cron: '40 3,15 * * *', displayName: 'roadmap.yml m365-endpoints.yml baselines.yml', always: true, branches: { include: [main] } }
+  - { cron: '50 4,16 * * *', displayName: 'graph-radar.yml', always: true, branches: { include: [main] } }
+  - { cron: '25 6,18 * * *', displayName: 'ioc-watch.yml', always: true, branches: { include: [main] } }
+
+pool:
+  vmImage: ubuntu-latest         # own machine: replace this line with "name: <pool>" (step C6)
+
+jobs:
+  - job: run
+    timeoutInMinutes: 180        # free Microsoft-hosted agents stop at 60
+    steps:
+      - checkout: self
+        fetchDepth: 0
+        persistCredentials: true
+      - bash: |
+          git config user.name "GuardZilla pipeline"; git config user.email "pipeline@localhost"
+          git checkout -q -B main origin/main
+          python3 -c 'import yaml' 2>/dev/null || python3 -m pip install --quiet --break-system-packages pyyaml
+        displayName: Prepare
+      - ${{ if ne(variables.mainConnection, '') }}:
+        - task: AzureCLI@3
+          displayName: Tenant sign-in (main)
+          inputs:
+            azureSubscription: ${{ variables.mainConnection }}
+            allowNoSubscriptions: true
+            scriptType: bash
+            scriptLocation: inlineScript
+            inlineScript: echo "##vso[task.setvariable variable=OIDC_SC_MAIN]$AZURESUBSCRIPTION_SERVICE_CONNECTION_ID"
+      - ${{ if ne(variables.devConnection, '') }}:
+        - task: AzureCLI@3
+          displayName: Tenant sign-in (second tenant)
+          inputs:
+            azureSubscription: ${{ variables.devConnection }}
+            allowNoSubscriptions: true
+            scriptType: bash
+            scriptLocation: inlineScript
+            inlineScript: echo "##vso[task.setvariable variable=OIDC_SC_DEV]$AZURESUBSCRIPTION_SERVICE_CONNECTION_ID"
+      - bash: |
+          case "$BUILD_REASON" in
+            Schedule) python3 tools/run_workflow.py --event schedule --list "$BUILD_CRONSCHEDULE_DISPLAYNAME" ;;
+            Manual)   python3 tools/run_workflow.py --event workflow_dispatch --list "$REQUESTED" ;;
+            *)        python3 tools/run_workflow.py --event push code-refresh.yml ;;
+          esac
+        displayName: Run the workflows
+        env:
+          REQUESTED: ${{ parameters.workflow }}
+          SYSTEM_ACCESSTOKEN: $(System.AccessToken)
+          OIDC_SC_MAIN: $(OIDC_SC_MAIN)
+          OIDC_SC_DEV: $(OIDC_SC_DEV)
+          AZURE_TENANT_ID: $(AZURE_TENANT_ID)
+          AZURE_CLIENT_ID: $(AZURE_CLIENT_ID)
+          DEV_TENANT_ID: $(DEV_TENANT_ID)
+          DEV_CLIENT_ID: $(DEV_CLIENT_ID)
+          VT_API_KEY: $(VT_API_KEY)
+          ABUSECH_AUTH_KEY: $(ABUSECH_AUTH_KEY)
+          GN_API_KEY: $(GN_API_KEY)
+          GITHUB_TOKEN: $(GITHUB_TOKEN)
+      - task: AzureStaticWebApp@0
+        displayName: Deploy to Azure Static Web Apps
+        condition: and(not(canceled()), eq(variables['DEPLOY'], 'yes'))
+        inputs:
+          app_location: '/_deploy'
+          api_location: 'api'
+          output_location: ''
+          skip_app_build: true
+          azure_static_web_apps_api_token: $(AZURE_STATIC_WEB_APPS_API_TOKEN)

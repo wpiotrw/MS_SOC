@@ -26667,6 +26667,13 @@ zapytaniu (pakiet i `kql` notatki) -> pigulka "rule" i ramka (`window.__socRuleB
 a detection rule". Kiedy dawac `rule`: `routines/poranny-B-publish.md` STEP -1b. Encja Cloud application: Name, nie AppId (AppId = numer z
 listy Microsoft). Regula Sentinel: najwyzej 14 dni wstecz. (5) Poza repo: skrypt Piotra Get-ServicePrincipalCredentials.ps1 i pliki KQL w
 OneDrive. UWAGA: `tools/threats.py` nie ma --help - kazde uruchomienie przebudowuje dane.
+(5jt, 26 XII, Piotr: "czy instrukcje pozwola przeniesc narzedzie na inny tenant, z GitHub na Azure i z powrotem?") Nie pozwalaly: README
+par. 11 to byla tabela bez polecen, a drogi GitHub -> Azure nie bylo. `docs/PRZENOSZENIE.md` = JEDYNE zrodlo instrukcji (scenariusze A-E,
+polecenia w blokach); HTML dla Piotra budowany z niego skillem apn-md-html-docs. `tools/run_workflow.py` uruchamia pliki z .github/workflows
+poza GitHubem (Azure Pipelines przez `azure-pipelines.yml`), wiec workflow sie NIE przepisuje. ZASADA: nowy workflow = sprawdz
+`python3 tools/run_workflow.py --dry-run <plik>` (nieobslugiwana akcja `uses` albo wyrazenie konczy sie bledem) i dopisz go do schedules w
+`azure-pipelines.yml`; nowy sekret/zmienna = tabela w kroku 3.2 i 6.4. Zmiana promptu zadania = plik `routines/<zadanie>.prompt.md`.
+Azure DevOps nie testowany na zywo (rozdzial 13 instrukcji).
 (5js, 24 XII, Piotr: "Graph API ma na gorze sekcje z najnowszymi, czy inne zakladki tez?" -> "Robimy wszystko. Po kolei.")
 (1) `tools/changes_page.py` tab_changes() pisze `site/data/tabchg/<karta>.json` i `index.json` (14 dni, najwyzej 80 wierszy na dzien) z tych
 samych rekordow co /diff/. Blok 5js na koncu SCRIPT 17: panel `section.s5js` i JEDEN przelacznik (since the last brief, 3, 7, 14 dni;

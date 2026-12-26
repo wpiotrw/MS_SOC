@@ -45,12 +45,16 @@ param(
   # Pelny subject OIDC, gdy GitHub wystawia format niezmienny (repo:<owner>@<owner_id>/<repo>@<repo_id>:ref:...),
   # domyslny dla repozytoriow utworzonych po 15 VII 2026. Pusty = stary format nazwowy repo:<Repo>:ref:refs/heads/<Branch>.
   [string] $Subject = '',
+  # wystawca tokenu; domyslnie GitHub. Azure DevOps (docs/PRZENOSZENIE.md, scenariusz C): wartosc "Issuer" z polaczenia uslugi, razem z -Subject
+  [string] $Issuer  = 'https://token.actions.githubusercontent.com',
   # uprawnienia aplikacyjne Graph (rola aplikacji = admin consent w kroku 4); domyslnie zestaw tenanta glownego
   [string[]] $Permissions = @('Application.Read.All', 'DelegatedPermissionGrant.Read.All', 'ServiceMessage.Read.All', 'RoleManagement.Read.Directory'),
   [string] $OutFile = (Join-Path ([IO.Path]::GetTempPath()) 'ms-soc-fpa-app.json')
 )
 $ErrorActionPreference = 'Stop'
 $Immutable = [bool]$Subject
+$IsGitHub  = $Issuer -eq 'https://token.actions.githubusercontent.com'
+if (-not $IsGitHub -and -not $Subject) { throw 'Podaj takze -Subject: wartosc "Subject identifier" z polaczenia uslugi Azure DevOps' }
 if (-not $Subject) { $Subject = "repo:${Repo}:ref:refs/heads/$Branch" }
 $Client  = '14d82eec-204b-4c2f-b7e8-296a70dab67e'
 $Scope   = 'https://graph.microsoft.com/Application.ReadWrite.All https://graph.microsoft.com/AppRoleAssignment.ReadWrite.All openid profile offline_access'
@@ -100,9 +104,10 @@ if (-not $sp) { throw 'Nie udalo sie utworzyc service principala' }
 
 # --- 3. poswiadczenie federacyjne GitHub OIDC ---
 $fics = (Gr GET "/applications/$($app.id)/federatedIdentityCredentials").value
-if (-not ($fics | Where-Object { $_.subject -eq $Subject })) {
+$FicName = if ($IsGitHub) { "github-$($Repo.Split('/')[1].ToLower() -replace '_','-')-$Branch$(if ($Immutable) { '-immutable' })" } else { "azure-devops-$(Get-Date -Format yyyyMMdd)" }
+if (-not ($fics | Where-Object { $_.subject -eq $Subject -and $_.issuer -eq $Issuer })) {
   Gr POST "/applications/$($app.id)/federatedIdentityCredentials" @{
-    name = "github-$($Repo.Split('/')[1].ToLower() -replace '_','-')-$Branch$(if ($Immutable) { '-immutable' })"; issuer = 'https://token.actions.githubusercontent.com'
+    name = $FicName; issuer = $Issuer
     subject = $Subject; audiences = @('api://AzureADTokenExchange') } | Out-Null
 }
 
