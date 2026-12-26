@@ -1,7 +1,7 @@
 {
- "read": "2026-12-25",
+ "read": "2026-12-26",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 695,
+ "count": 696,
  "note": null,
  "messages": [
   {
@@ -19360,20 +19360,22 @@
    "category": "planForChange",
    "severity": "normal",
    "major": false,
-   "actionBy": null,
+   "actionBy": "2027-02-28",
    "start": "2026-12-24",
    "end": "2027-06-30",
-   "modified": "2026-12-24",
+   "modified": "2026-12-25",
    "tags": [
+    "Admin impact",
+    "New feature",
     "Retirement"
    ],
-   "summary": "[What and why] As part of this effort of modernizing administration experiences in SharePoint admin center (SPAC), the classic pages in the tenant admin site will no longer support edits. Depending on the page, the page will either move to read-only mode or be retired. [Rollout schedule] General Availability (Worldwide, GCC, GCC High, DoD): We will begin rolling out on late December 2026 and expec…",
+   "summary": "[What and Why:] As part of this effort of modernizing administration experiences in SharePoint admin center (SPAC), the classic pages in the tenant admin site will no longer support edits. Depending on the page, the page will either move to read-only mode or be retired. [Rollout Schedule:] General Availability (Worldwide, GCC, GCC High, DoD): We will begin rolling out on late December 2026 and exp…",
    "when": null,
    "prepare": null,
    "dates": [
     "General Availability (Worldwide, GCC, GCC High, DoD): We will begin rolling out on late December 2026 and expect to complete by late February 2027."
    ],
-   "bodyHash": "e8c3777ccfe4487e",
+   "bodyHash": "00e9d4afb0d6681f",
    "rm": []
   },
   {
@@ -19426,6 +19428,34 @@
    ],
    "bodyHash": "a2b2a76e1dceaa96",
    "rm": []
+  },
+  {
+   "id": "MC1606436",
+   "title": "Microsoft Purview | Data Loss Prevention- Protect sensitive files in Cowork prompts and web search",
+   "services": [
+    "Microsoft Purview"
+   ],
+   "category": "stayInformed",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-25",
+   "end": "2027-05-08",
+   "modified": "2026-12-25",
+   "tags": [
+    "Admin impact"
+   ],
+   "summary": "[What and why] Microsoft Purview Data Loss Prevention (DLP) policies for Microsoft Copilot Cowork can now protect files that users upload, reference or attach in prompts, including files sent to web search. Admins can block files that contain sensitive information types (SITs), files with specific sensitivity labels, and files that aren't labeled. This update also changes how existing sensitivity …",
+   "when": "Public Preview: We will begin rolling out mid-January 2027 and expect to complete by early February 2027. General Availability (Worldwide): We will begin rolling out on early March 2027 and expect to complete by early March 2027.",
+   "prepare": null,
+   "dates": [
+    "Public Preview: We will begin rolling out mid-January 2027 and expect to complete by early February 2027.",
+    "General Availability (Worldwide): We will begin rolling out on early March 2027 and expect to complete by early March 2027."
+   ],
+   "bodyHash": "67436f55ecfd1d29",
+   "rm": [
+    "580459"
+   ]
   },
   {
    "id": "MC676299",
@@ -19708,108 +19738,6 @@
   }
  ],
  "changes": [
-  {
-   "date": "2026-11-25",
-   "id": "MC1567320",
-   "type": "new",
-   "title": "Power Apps - Information about SharePoint thumbnails not rendering",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-25",
-   "id": "MC1191924",
-   "type": "removed",
-   "title": "Microsoft Entra ID: Enhance protection of the authentication experience by blocking external script injection",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-25",
-   "id": "MC1548054",
-   "type": "removed",
-   "title": "Updates available for Microsoft 365 Apps for all channels",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-25",
-   "id": "MC1481313",
-   "type": "changed",
-   "title": "(Updated) Microsoft Purview | DLM: Legacy Teams retention policies that cover Copilot will be treated as Teams-only",
-   "fields": {
-    "bodyHash": [
-     "c756cc8cda2a3565",
-     "4c59617ee89949a5"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-25",
-   "id": "MC1562278",
-   "type": "changed",
-   "title": "(Updated) Microsoft Teams: Expanded Markdown support in the compose box",
-   "fields": {
-    "title": [
-     "Microsoft Teams: Expanded Markdown support in the compose box",
-     "(Updated) Microsoft Teams: Expanded Markdown support in the compose box"
-    ],
-    "end": [
-     "2027-01-15",
-     "2027-03-29"
-    ],
-    "tags": [
-     [
-      "Admin impact",
-      "Feature update",
-      "User impact"
-     ],
-     [
-      "Admin impact",
-      "Feature update",
-      "Updated message",
-      "User impact"
-     ]
-    ],
-    "bodyHash": [
-     "5a9195db7b4360c6",
-     "131b776a498ced34"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-25",
-   "id": "MC1566260",
-   "type": "changed",
-   "title": "(Updated) Video creation from a prompt in Microsoft Clipchamp: now in Video Hub, with an upgraded experience coming",
-   "fields": {
-    "title": [
-     "Video creation from a prompt in Microsoft Clipchamp: now in Video Hub, with an upgraded experience coming",
-     "(Updated) Video creation from a prompt in Microsoft Clipchamp: now in Video Hub, with an upgraded experience coming"
-    ],
-    "tags": [
-     [
-      "Admin impact",
-      "Retirement",
-      "User impact"
-     ],
-     [
-      "Admin impact",
-      "Retirement",
-      "Updated message",
-      "User impact"
-     ]
-    ],
-    "bodyHash": [
-     "459dc11aa5992b04",
-     "0c9db3a3d539beb7"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-25",
-   "id": "MC1568439",
-   "type": "new",
-   "title": "Out-of-band hotpatch update addresses stop error 0x139 on Windows Server 2025",
-   "fields": {}
-  },
   {
    "date": "2026-11-26",
    "id": "MC1568568",
@@ -23515,6 +23443,39 @@
    "id": "MC1518032",
    "type": "removed",
    "title": "Microsoft 365 apps: Introducing Update Repair in Inventory",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-26",
+   "id": "MC1605702",
+   "type": "changed",
+   "title": "Upcoming changes to classic pages in the Tenant Admin (TA) site collection of SharePoint admin center (SPAC)",
+   "fields": {
+    "actionBy": [
+     null,
+     "2027-02-28"
+    ],
+    "tags": [
+     [
+      "Retirement"
+     ],
+     [
+      "Admin impact",
+      "New feature",
+      "Retirement"
+     ]
+    ],
+    "bodyHash": [
+     "e8c3777ccfe4487e",
+     "00e9d4afb0d6681f"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "id": "MC1606436",
+   "type": "new",
+   "title": "Microsoft Purview | Data Loss Prevention- Protect sensitive files in Cowork prompts and web search",
    "fields": {}
   }
  ]
