@@ -1,7 +1,7 @@
 {
  "read": "2026-12-27",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 696,
+ "count": 695,
  "note": null,
  "messages": [
   {
@@ -12698,33 +12698,6 @@
    ]
   },
   {
-   "id": "MC1528013",
-   "title": "Microsoft SharePoint: SharePoint Server access through the mobile apps will be retired",
-   "services": [
-    "SharePoint Online"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": true,
-   "actionBy": null,
-   "start": "2026-10-27",
-   "end": "2026-12-27",
-   "modified": "2026-10-27",
-   "tags": [
-    "Admin impact",
-    "Retirement",
-    "User impact"
-   ],
-   "summary": "[What and why] Microsoft is retiring SharePoint Server access through the standalone SharePoint mobile apps for iOS and Android. After this change, these apps will support SharePoint Online only. [Rollout schedule] Retirement (Worldwide, GCC, GCC High, DoD): Beginning November 27, 2026 [Impact on your organization] Who is affected Organizations with users who access SharePoint Server through the S…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Retirement (Worldwide, GCC, GCC High, DoD): Beginning November 27, 2026."
-   ],
-   "bodyHash": "5654319aeb89f8fa",
-   "rm": []
-  },
-  {
    "id": "MC1528014",
    "title": "(Updated) Microsoft Teams: Two presenters can share their screens or windows simultaneously in meetings",
    "services": [
@@ -23439,6 +23412,13 @@
    "id": "MC1606436",
    "type": "new",
    "title": "Microsoft Purview | Data Loss Prevention- Protect sensitive files in Cowork prompts and web search",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-27",
+   "id": "MC1528013",
+   "type": "removed",
+   "title": "Microsoft SharePoint: SharePoint Server access through the mobile apps will be retired",
    "fields": {}
   }
  ]
