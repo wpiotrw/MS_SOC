@@ -3469,7 +3469,7 @@
 "firstSeen":"2026-10-28",
 "lastSeen":"2026-12-27",
 "name":"SharePoint Server access through the mobile apps will be retired",
-"status":"Recently closed",
+"status":"No date",
 "members":[
 "MC1528013"
 ],
@@ -3489,11 +3489,6 @@
 "date":"2026-10-27",
 "label":"27 Oct 2026",
 "text":"Posted: Microsoft SharePoint: SharePoint Server access through the mobile apps will be retired"
-},
-"MC1528013|beginning#0":{
-"date":"2026-11-27",
-"label":"27 Nov 2026",
-"text":"Beginning November 27, 2026."
 }
 },
 "moves":[],
@@ -3519,7 +3514,7 @@
 "found":"2026-10-28"
 }
 },
-"final":"2026-11-27",
+"final":null,
 "type":"Retirement",
 "tech":"SharePoint",
 "posts":[
@@ -5299,14 +5294,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-25",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-26",
 "text":"August 1, 2026."
 },
@@ -5372,6 +5359,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-26",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-27",
 "text":"August 1, 2026."
 },
 {
@@ -6166,7 +6161,7 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-26",
+"seen":"2026-12-27",
 "text":"early February 2026."
 },
 {
@@ -6174,7 +6169,7 @@
 "key":"#0",
 "was":"Jul 2027",
 "now":"Feb 2027",
-"seen":"2026-12-26",
+"seen":"2026-12-27",
 "text":"February 2027."
 },
 {
@@ -11495,7 +11490,7 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-26",
+"seen":"2026-12-27",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -11503,7 +11498,7 @@
 "key":"rollout begins in early and is expected to complete by late#1",
 "was":"late Jun 2026",
 "now":"late Mar 2026",
-"seen":"2026-12-26",
+"seen":"2026-12-27",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
