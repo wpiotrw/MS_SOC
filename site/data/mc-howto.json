@@ -2723,6 +2723,87 @@
      "says": "Direct exports from a search are logged as action exportResult and review set exports as ContentExport; exportFileMetadata of an operation holds the download URL, file name and size of each package."
     }
    ]
+  },
+  {
+   "key": "copilot-onedrive-web-file-capabilities",
+   "ids": [
+    "MC1459130"
+   ],
+   "title": "Copilot in OneDrive Web: extended file capabilities (shared controls with Copilot in SharePoint)",
+   "scriptable": true,
+   "checked": "2026-12-27",
+   "sdk": "SharePoint Online Management Shell (Microsoft.Online.SharePoint.PowerShell) 16.0.26615.12013 or later",
+   "dates": "MC1459130 (updated 21/12/2026): public preview completed late September 2026, general availability completed late October 2026. Microsoft Learn: the preview PowerShell controls (KnowledgeAgentScope and related parameters) were honoured only until 01/11/2026; after that availability is managed with Site AI settings and Restricted Content Discovery. The post still points to the preview opt-out cmdlets.",
+   "blocks": [
+    {
+     "t": "Read the old preview setting (KnowledgeAgentScope) still stored in the tenant",
+     "kind": "read",
+     "scopes": "SharePoint Administrator role",
+     "code": "# Read only. Shows the preview opt-in/opt-out value that controlled Copilot in SharePoint and OneDrive.\n# Microsoft Learn: this setting was honoured only until 1 November 2026 - a value of NoSites no longer turns Copilot off.\nConnect-SPOService -Url 'https://<tenant>-admin.sharepoint.com'\nGet-SPOTenant | Select-Object KnowledgeAgentScope, KnowledgeAgentSelectedSitesList",
+     "src": [
+      "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started#manage-availability-of-copilot-in-sharepoint"
+     ]
+    },
+    {
+     "t": "List the sites hidden from Copilot by Restricted Content Discovery",
+     "kind": "read",
+     "scopes": "SharePoint Administrator role",
+     "code": "# Read only. Restricted Content Discovery now replaces the preview controls (it applies to SharePoint sites, not OneDrive).\nConnect-SPOService -Url 'https://<tenant>-admin.sharepoint.com'\nStart-SPORestrictedContentDiscoverabilityReport\n# Run later, when the report status is Completed:\nGet-SPORestrictedContentDiscoverabilityReport\n# Get-SPORestrictedContentDiscoverabilityReport -Action Download -ReportId <report-id>\n# One site:\nGet-SPOSite -Identity 'https://<tenant>.sharepoint.com/sites/<site>' | Select-Object Url, RestrictContentOrgWideSearch",
+     "src": [
+      "https://learn.microsoft.com/sharepoint/restricted-content-discovery"
+     ]
+    },
+    {
+     "t": "Hide one sensitive site from Copilot and organization-wide search",
+     "kind": "write",
+     "scopes": "SharePoint Administrator role",
+     "warn": "Changes what Copilot and organization-wide search can find on the site; permissions stay unchanged. Microsoft says to use it selectively and as a temporary control. Remove -WhatIf to apply; set $false to undo.",
+     "code": "# Write. Restricted Content Discovery on one SharePoint site (not supported for OneDrive sites).\nConnect-SPOService -Url 'https://<tenant>-admin.sharepoint.com'\nSet-SPOSite -Identity 'https://<tenant>.sharepoint.com/sites/<site>' -RestrictContentOrgWideSearch $true -WhatIf",
+     "src": [
+      "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite?view=sharepoint-ps"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "t": "Message Center MC1459130",
+     "u": "https://deltapulse.app/item/MC1459130",
+     "says": "Copilot in OneDrive Web can find, summarise, analyse and create content from files without opening them, for users with a Microsoft 365 Copilot license; it shares the tenant-level preview controls with Copilot in SharePoint and respects existing permissions."
+    },
+    {
+     "t": "Microsoft Learn: Get started with Copilot in SharePoint",
+     "u": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started#manage-availability-of-copilot-in-sharepoint",
+     "says": "The preview PowerShell controls (KnowledgeAgentScope, KnowledgeAgentSelectedSitesList, KnowledgeAgentSelectedSitesListOperation) are retiring; existing settings are honoured until 1 November 2026, then availability is managed with Site AI settings and Restricted Content Discovery."
+    },
+    {
+     "t": "Microsoft Learn: Restrict discovery of SharePoint sites and content",
+     "u": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+     "says": "Restricted Content Discovery keeps a site's content out of organization-wide search and Copilot answers and removes the Copilot entry points on that site; set with Set-SPOSite -RestrictContentOrgWideSearch, reported with Start-/Get-SPORestrictedContentDiscoverabilityReport; not supported for OneDrive."
+    },
+    {
+     "t": "Microsoft Learn: Set-SPOSite",
+     "u": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite?view=sharepoint-ps",
+     "says": "Documents the RestrictContentOrgWideSearch Boolean parameter and the WhatIf and Confirm switches of Set-SPOSite."
+    }
+   ]
+  },
+  {
+   "key": "copilot-voice-language-preference",
+   "ids": [
+    "MC1575962"
+   ],
+   "title": "Microsoft 365 Copilot: language preference setting for Voice conversations",
+   "scriptable": false,
+   "checked": "2026-12-27",
+   "why": "A setting each user picks in Copilot Voice; the post says no admin action is required and names no admin control, so there is no PowerShell to offer.",
+   "sources": [
+    {
+     "t": "Message Center MC1575962",
+     "u": "https://deltapulse.app/item/MC1575962",
+     "says": "Users can select their preferred spoken language for Copilot Voice; rollout from mid-December 2026 to mid-January 2027; no admin action required."
+    }
+   ]
   }
  ]
 }
