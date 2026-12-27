@@ -1,10 +1,10 @@
 {
- "sha256": "5850b896b511f0686cf2a74b599e4ec0cfcc0bcc4f717e5f680f68966ceefc9c",
- "bytes": 707628,
- "capturedOn": "2026-12-26",
- "capturedAt": "2026-12-26T06:46",
- "source": "artifact_nold.html",
- "styles": 3,
+ "sha256": "7220e3d9606bb63730dfa5a6aab53b9a72641dcf83e87470f31ee4eef210edea",
+ "bytes": 707918,
+ "capturedOn": "2026-12-27",
+ "capturedAt": "2026-12-27T06:43",
+ "source": "mirror_input.html",
+ "styles": 4,
  "behaviourScripts": 16,
  "shellScripts": 3,
  "contract": true
