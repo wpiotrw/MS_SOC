@@ -26848,6 +26848,10 @@ artykulu, STEP -1b pkt 2: gdy link odmawia - czytaj plik, cytuj link.
 23 XII 2026, #6 - naprawiacz: api-surfaces.json ("read" 81 h przy limicie 80 h) zapisywany tylko przy zmianie, wiec
 falszywy alarm; fpa-tenant.yml po udanym api_surfaces.py robi `stamp.py apisurfaces`, guard_runs.py czyta
 fresh/apisurfaces.json "at" (8 h) zamiast api-surfaces.json "read" (80 h) - surowiej, awaria odczytu nadal widoczna.
+27 XII 2026, #7 - naprawiacz: kql-found.json ("generated" 30 h przy limicie 30 h) i threats.json zapisywane przez
+threats.py tylko przy zmianie, wiec falszywy alarm; fpa-tenant.yml po udanym threats.py robi `stamp.py threats`, threats.py
+konczy sie kodem 1 po wyjatku (bez stempla), guard_runs.py czyta fresh/threats.json "at" (8 h) zamiast kql-found.json
+"generated" (30 h) - surowiej, awaria threats.py nadal widoczna.
 
 **§5ij (17 XII 2026)** — "GRAPH PERMISSIONS · LAST 7 DAYS" NA GORZE ZAKLADKI GRAPH API. Piotr: "sekcja z uprawnieniami
 nowymi / zaktualizowanymi / usunietymi z ostatnich 7 dni"; po czterech makietach: "duze zielone napisy psuja widok",

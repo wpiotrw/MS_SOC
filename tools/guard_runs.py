@@ -141,10 +141,12 @@ def main(a):
     # 5ik 19 XII: graph-sp.json is written only on change; fresh/graphsp.json is stamped after every good graph_sp read
     # 5ik 19 XII (#2): the same for graph-sp-dev.json - fresh/graphsp-dev.json is stamped after every good developer-tenant read
     # 5ik 23 XII (#6): the same for api-surfaces.json (was "read" 80 h) - fresh/apisurfaces.json after every good api_surfaces read
+    # 5ik 27 XII (#7): the same for kql-found.json (was "generated" 30 h while threats.py ran fine) - fresh/threats.json
+    #   after every good threats.py run (threats.py now exits 1 on an exception, so a failed run leaves no stamp)
     FRESH = [("fresh/tenant.json", "at", 8), ("fresh/graphsp.json", "at", 8), ("fresh/graphsp-dev.json", "at", 8),
-             ("fresh/apisurfaces.json", "at", 8),
+             ("fresh/apisurfaces.json", "at", 8), ("fresh/threats.json", "at", 8),
              ("roadmap.json", "read", 14), ("indev.json", "read", 14), ("msrc.json", "read", 14), ("msrc-cves.json", "generated", 30),
-             ("threats.json", "generated", 30), ("kql-found.json", "generated", 30), ("campaigns.json", "generated", 30),
+             ("threats.json", "generated", 30), ("campaigns.json", "generated", 30),
              ("baselines.json", "generated", 30), ("graph-radar.json", "generated", 30), ("changes-7d.json", "generated", 30),
              ("mc-coverage.json", "generated", 30), ("doc-ga.json", "generated", 30), ("ioc-watch.json", "generated", 30),
              ("m365-endpoints.json", "generated", 24 * 45)]

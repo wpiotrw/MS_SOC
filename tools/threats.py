@@ -903,3 +903,4 @@ if __name__ == "__main__":
         sys.exit(main(*(pos[:2]), notes_path=notes))
     except Exception as e:
         print("threats: skipped - %s" % e)
+        sys.exit(1)   # 5ik #7: no stamp after a failed run (the workflow keeps `|| true`)
