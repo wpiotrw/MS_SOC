@@ -1,5 +1,5 @@
 {
- "read": "2026-12-26",
+ "read": "2026-12-27",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
  "count": 696,
  "note": null,
@@ -19738,43 +19738,6 @@
   }
  ],
  "changes": [
-  {
-   "date": "2026-11-26",
-   "id": "MC1568568",
-   "type": "new",
-   "title": "Configure security key sign-in experience for display-based NFC readers",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-26",
-   "id": "MC1568697",
-   "type": "new",
-   "title": "Microsoft Purview: Insider Risk Management-Introducing IRM Alert classification",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-26",
-   "id": "MC1568699",
-   "type": "new",
-   "title": "Campaigns in SharePoint",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-26",
-   "id": "MC920304",
-   "type": "changed",
-   "title": "(Updated) Microsoft Purview | Communication Compliance: Policy alerts improvements",
-   "fields": {
-    "end": [
-     "2027-02-26",
-     "2027-09-20"
-    ],
-    "bodyHash": [
-     "c54d7c507b52463f",
-     "914f372a71b66cad"
-    ]
-   }
-  },
   {
    "date": "2026-11-27",
    "id": "MC1190119",
