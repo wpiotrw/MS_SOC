@@ -1,6 +1,6 @@
 {
  "about": "Detections (KQL) found on detections.ai for the portal: titles, authors, short descriptions and links only - the query text stays on detections.ai (its licence is not known). Written by the scheduled task \"MS SOC BRIEF - analizy po porannym\" (routines/po-porannym.md, 5ig) through the Detections_AI MCP server (routines/detectionsai.md). CLAUDE.md 5ic, 5id: also cves (KQL by CVE id), iocs (how many of an incident's indicators other intel names - report titles only, intel pages need sign-in), leads (reports about Microsoft not yet in Threat Research), popular (most copied).",
- "read": "2026-12-26T08:43Z",
+ "read": "2026-12-27T08:43Z",
  "by": "morning routine",
  "source": "https://detections.ai",
  "stories": {
@@ -1745,7 +1745,7 @@
     "author": "Arnold Chan",
     "ws": "Community",
     "created": "2026-12-23",
-    "copies": 15,
+    "copies": 16,
     "platforms": [
      "azure",
      "windows",
@@ -1776,7 +1776,7 @@
     "author": "Nicholas Yovanovich",
     "ws": "Community",
     "created": "2026-12-23",
-    "copies": 15,
+    "copies": 20,
     "platforms": [
      "azure"
     ],
@@ -1789,7 +1789,7 @@
     "author": "Göksel ATAKAN",
     "ws": "Community",
     "created": "2026-12-25",
-    "copies": 2,
+    "copies": 4,
     "platforms": [
      "azure",
      "office_365"
@@ -1827,6 +1827,36 @@
     ],
     "desc": "Detects network activity, IIS requests, common security logs, sign-ins, syslog messages, and device network events involving known attacker IP addresses asso...",
     "url": "https://detections.ai/detections/8e761c4f-5ba7-5d6c-a731-cb61b9af2658"
+   },
+   {
+    "id": "032324ab-c248-5ba6-9edc-c6e83232aa14",
+    "title": "Cairn AI Agent / MONAI Label Campaign IOC Sweep",
+    "author": "detections.ai",
+    "ws": "Hunt Packages",
+    "created": "2026-11-22",
+    "copies": 2,
+    "platforms": [
+     "windows",
+     "linux",
+     "azure",
+     "network_generic"
+    ],
+    "desc": "Detects network activity associated with known attacker IP addresses linked to the Cairn AI agent / MONAI Label campaign across multiple telemetry sources.",
+    "url": "https://detections.ai/detections/032324ab-c248-5ba6-9edc-c6e83232aa14"
+   },
+   {
+    "id": "ed45eb21-6880-54ba-a141-752954fb2508",
+    "title": "Cairn AI / MONAI Label Campaign Attacker IP Connection Sweep",
+    "author": "detections.ai",
+    "ws": "Hunt Packages",
+    "created": "2026-11-22",
+    "copies": 0,
+    "platforms": [
+     "windows",
+     "linux"
+    ],
+    "desc": "Detects endpoint network connections to known attacker IP addresses associated with the Cairn AI agent / MONAI Label campaign exploiting CVE-2026-133968.",
+    "url": "https://detections.ai/detections/ed45eb21-6880-54ba-a141-752954fb2508"
    }
   ]
  },
@@ -1837,7 +1867,7 @@
    "author": "Göksel ATAKAN",
    "ws": "Community",
    "created": "2026-12-25",
-   "copies": 2,
+   "copies": 4,
    "platforms": [
     "azure",
     "office_365"
@@ -1902,53 +1932,12 @@
    ],
    "desc": "Detects known Indicators of Compromise (IOCs) associated with the Demon Cookies Microsoft 365 AiTM (Adversary-in-the-Middle) campaign, including specific…",
    "url": "https://detections.ai/detections/01a2a0d1-3f3c-76bd-a855-44a9ef19895f"
-  },
-  {
-   "id": "01a2a472-a724-7446-8f82-ea13b2101f08",
-   "title": "Storm-3429 Malicious Activity Lineage Detection: Service Principal Reconnaissance, Credential Persistence, and Reuse",
-   "author": "Nicholas Yovanovich",
-   "ws": "Community",
-   "created": "2026-12-23",
-   "copies": 18,
-   "platforms": [
-    "azure"
-   ],
-   "desc": "Detects Storm-3429-associated activity by correlating service principal authentication, Microsoft Graph reconnaissance, application credential…",
-   "url": "https://detections.ai/detections/01a2a472-a724-7446-8f82-ea13b2101f08"
-  },
-  {
-   "id": "1d1123d6-e509-51ad-89fa-ba7632e32363",
-   "title": "BlackFile and The Com IOC Hunt: Known Attacker IP Sign-ins",
-   "author": "detections.ai",
-   "ws": "Hunt Packages",
-   "created": "2026-12-23",
-   "copies": 0,
-   "platforms": [
-    "azure",
-    "office_365"
-   ],
-   "desc": "Detects sign-ins and cloud activity originating from known source IPs associated with The Com and BlackFile threat actors over a 30-day lookback window…",
-   "url": "https://detections.ai/detections/1d1123d6-e509-51ad-89fa-ba7632e32363"
-  },
-  {
-   "id": "01a2a0d0-5214-71e8-bf38-50708d6a0bcd",
-   "title": "Microsoft 365 credentials accepted from Demon Cookies IP 94.154.32.198",
-   "author": "Arnold Chan",
-   "ws": "Community",
-   "created": "2026-12-23",
-   "copies": 11,
-   "platforms": [
-    "office_365",
-    "azure"
-   ],
-   "desc": "Detects Microsoft 365 sign-ins from a known Demon Cookies adversary-in-the-middle (AiTM) phishing panel IP address, correlating successful authentications…",
-   "url": "https://detections.ai/detections/01a2a0d0-5214-71e8-bf38-50708d6a0bcd"
   }
  ],
  "counts": {
   "stories": 40,
-  "storyDetections": 131,
-  "daily": 8,
+  "storyDetections": 133,
+  "daily": 5,
   "cves": 6,
   "iocStories": 28,
   "leads": 5,
@@ -1998,6 +1987,19 @@
    "url": "https://detections.ai/detections/01a29727-842b-772b-87c2-5b085fc75610"
   },
   {
+   "id": "01a2a472-a724-7446-8f82-ea13b2101f08",
+   "title": "Storm-3429 Malicious Activity Lineage Detection: Service Principal Reconnaissance, Credential Persistence, and Reuse",
+   "author": "Nicholas Yovanovich",
+   "ws": "Community",
+   "created": "2026-12-23",
+   "copies": 20,
+   "platforms": [
+    "azure"
+   ],
+   "desc": "Detects Storm-3429-associated activity by correlating service principal authentication, Microsoft Graph reconnaissance, application credential…",
+   "url": "https://detections.ai/detections/01a2a472-a724-7446-8f82-ea13b2101f08"
+  },
+  {
    "id": "01a29731-72d7-763e-ba18-4a351d2bc6db",
    "title": "New External Contact in Teams",
    "author": "Dylan Evans",
@@ -2009,19 +2011,6 @@
    ],
    "desc": "Detects outbound communications (chats or calls) to external addresses or phone numbers that have not communicated with the organization within a recent…",
    "url": "https://detections.ai/detections/01a29731-72d7-763e-ba18-4a351d2bc6db"
-  },
-  {
-   "id": "01a2a472-a724-7446-8f82-ea13b2101f08",
-   "title": "Storm-3429 Malicious Activity Lineage Detection: Service Principal Reconnaissance, Credential Persistence, and Reuse",
-   "author": "Nicholas Yovanovich",
-   "ws": "Community",
-   "created": "2026-12-23",
-   "copies": 18,
-   "platforms": [
-    "azure"
-   ],
-   "desc": "Detects Storm-3429-associated activity by correlating service principal authentication, Microsoft Graph reconnaissance, application credential…",
-   "url": "https://detections.ai/detections/01a2a472-a724-7446-8f82-ea13b2101f08"
   },
   {
    "id": "01a2a0d1-3f3c-76bd-a855-44a9ef19895f",
@@ -2641,8 +2630,8 @@
  "coverage": {
   "stories": 32,
   "withQueries": 29,
-  "cves": 90,
-  "cvesWithQueries": 6
+  "cves": 150,
+  "cvesWithQueries": 5
  },
  "intel": {
   "storm-0940-artex-connectwise-2026-10": [
