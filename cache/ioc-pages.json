@@ -643,11 +643,11 @@
 "IOC table: Resource Development \u00b7 Stage Capabilities: Link Target ( T1608.005 )"
 ]
 ],
-"read": "2026-12-19"
+"read": "2026-12-27"
 },
 "https://www.huntress.com/blog/stealing-oauth-tokens-through-microsofts-front-door": {
 "iocs": [],
-"read": "2026-12-19"
+"read": "2026-12-27"
 },
 "https://www.huntress.com/blog/token-replay-spray": {
 "iocs": [
@@ -757,11 +757,11 @@
 },
 "https://www.ic3.gov/CSA/2026/260915-2.pdf": {
 "iocs": [],
-"read": "2026-12-19"
+"read": "2026-12-27"
 },
 "https://www.ic3.gov/CSA/2026/260915.pdf": {
 "iocs": [],
-"read": "2026-12-19"
+"read": "2026-12-27"
 },
 "https://www.ic3.gov/CSA/2026/260918.pdf": {
 "iocs": [],
@@ -2200,7 +2200,7 @@
 },
 "https://www.ic3.gov/PSA/2026/PSA260901": {
 "iocs": [],
-"read": "2026-12-19"
+"read": "2026-12-27"
 },
 "https://www.ic3.gov/PSA/2026/PSA261013": {
 "iocs": [],
@@ -2803,7 +2803,7 @@
 "IOC table: Setup and verification"
 ]
 ],
-"read": "2026-12-19"
+"read": "2026-12-27"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/09/22/unmasking-eviltokens-getting-to-the-root-of-device-code-phishing/": {
 "iocs": [],
@@ -2811,7 +2811,7 @@
 },
 "https://www.microsoft.com/en-us/security/blog/2026/09/24/beyond-ransomware-tracking-storm-2570-consistent-tradecraft-across-deployments/": {
 "iocs": [],
-"read": "2026-12-19"
+"read": "2026-12-27"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/09/25/storm-3168-agentic-driven-cloud-attacks-using-compromised-service-principals/": {
 "iocs": [
@@ -2831,7 +2831,7 @@
 "IOC table: App Service probing"
 ]
 ],
-"read": "2026-12-19"
+"read": "2026-12-27"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/09/28/needymantis-unpacking-a-post-compromise-malware-family-used-in-targeted-operations/": {
 "iocs": [
@@ -2841,7 +2841,7 @@
 "IOC table: Host name \u00b7 C2 host name"
 ]
 ],
-"read": "2026-12-19"
+"read": "2026-12-27"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/09/29/beyond-source-code-a-path-to-the-keys-to-the-kingdom/": {
 "iocs": [],
@@ -3005,7 +3005,7 @@
 "In the text: Star Blizzard also continues using email from free providers such as Proton @proton[.]me , particularly in Evilginx spear-phishing operations observed throughout 2026."
 ]
 ],
-"read": "2026-12-19"
+"read": "2026-12-27"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/09/30/unauthenticated-command-injection-on-internet-facing-mail-servers-tracking-cve-2026-73570/": {
 "iocs": [
