@@ -206,7 +206,7 @@
 "In the text: These domains masquerade as IT infrastructure, opting for a help desk- or support-themed word as the tenant name to increase their credibility -  helpdeskteam365.onmicrosoft[.]com "
 ]
 ],
-"read": "2026-12-18"
+"read": "2026-12-27"
 },
 "https://thehackernews.com/2026/10/connectwise-suspends-cloud-backup-after.html": {
 "iocs": [
@@ -712,7 +712,7 @@
 "In the text: Rather than guessing passwords, the attacker replayed sign-in tokens stolen from victims, and we&#x27;ve traced more than 200,000 failed login attempts from the campaign window bac"
 ]
 ],
-"read": "2026-12-19"
+"read": "2026-12-27"
 },
 "https://www.huntress.com/blog/vendor-credential-enables-unauthorized-access": {
 "iocs": [
@@ -765,11 +765,11 @@
 },
 "https://www.ic3.gov/CSA/2026/260918.pdf": {
 "iocs": [],
-"read": "2026-12-19"
+"read": "2026-12-27"
 },
 "https://www.ic3.gov/CSA/2026/261006.pdf": {
 "iocs": [],
-"read": "2026-12-19"
+"read": "2026-12-27"
 },
 "https://www.ic3.gov/CSA/2026/261008.json": {
 "iocs": [
@@ -2029,11 +2029,11 @@
 },
 "https://www.ic3.gov/CSA/2026/261008.pdf": {
 "iocs": [],
-"read": "2026-12-19"
+"read": "2026-12-27"
 },
 "https://www.ic3.gov/CSA/2026/261020.pdf": {
 "iocs": [],
-"read": "2026-12-19"
+"read": "2026-12-27"
 },
 "https://www.ic3.gov/CSA/2026/261113.csv": {
 "iocs": [
@@ -2204,11 +2204,11 @@
 },
 "https://www.ic3.gov/PSA/2026/PSA261013": {
 "iocs": [],
-"read": "2026-12-19"
+"read": "2026-12-27"
 },
 "https://www.ic3.gov/PSA/2026/PSA261023": {
 "iocs": [],
-"read": "2026-12-19"
+"read": "2026-12-27"
 },
 "https://www.ic3.gov/PSA/2026/PSA261205": {
 "iocs": [
@@ -2845,7 +2845,7 @@
 },
 "https://www.microsoft.com/en-us/security/blog/2026/09/29/beyond-source-code-a-path-to-the-keys-to-the-kingdom/": {
 "iocs": [],
-"read": "2026-12-19"
+"read": "2026-12-27"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/09/29/phishing-abuses-rmm-tools-persistent-access/": {
 "iocs": [
@@ -2885,7 +2885,7 @@
 "IOC table: Domains contacted by ScreenConnect clients in observed malicious sessions."
 ]
 ],
-"read": "2026-12-19"
+"read": "2026-12-27"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/09/29/star-blizzard-refines-phishing-and-malware-delivery-with-the-redflick-technique/": {
 "iocs": [
@@ -3085,7 +3085,7 @@
 "In the text: The actor then downloaded AzCopy from hxxps://aka[.]ms/downloadazcopy-v10-linux and invoked it with an operator-supplied Azure Blob SAS URL targeting wsweb03[.]blob[.]core[.]window"
 ]
 ],
-"read": "2026-12-19"
+"read": "2026-12-27"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/10/14/the-hidden-network-inside-the-phishing-infrastructure-ecosystem-powering-global-cybercrime/": {
 "iocs": [
@@ -3095,7 +3095,7 @@
 "In the text: In one case, the actor created an environment, likely using AI, named \u201cJewish Choice\u201d under the guise of a nonprofit organization and associated it with jewishchoice[.]org , a doma"
 ]
 ],
-"read": "2026-12-19"
+"read": "2026-12-27"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/": {
 "iocs": [
@@ -3145,11 +3145,11 @@
 "IOC table: C2 dead-drop URL"
 ]
 ],
-"read": "2026-12-18"
+"read": "2026-12-27"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/10/30/help-desk-impersonation-ad-cs-abuse-investigating-esc1-esc8-intrusion-paths/": {
 "iocs": [],
-"read": "2026-12-18"
+"read": "2026-12-27"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/10/30/inside-malicious-claude-code-branded-cursor-extension-persistent-ssh-backdoor/": {
 "iocs": [
@@ -3159,7 +3159,7 @@
 "IOC table: Reconnaissance endpoint; correlate with the configured address"
 ]
 ],
-"read": "2026-12-18"
+"read": "2026-12-27"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/11/03/fake-download-campaign-uses-trojanized-installers-deliver-monetization-payloads/": {
 "iocs": [
@@ -3189,7 +3189,7 @@
 "IOC table: Offer-execution callback infrastructure."
 ]
 ],
-"read": "2026-12-18"
+"read": "2026-12-27"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/11/05/email-threat-landscape-q3-2026-trends-and-insights/": {
 "iocs": [
