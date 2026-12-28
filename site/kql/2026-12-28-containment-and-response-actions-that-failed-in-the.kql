@@ -1,0 +1,21 @@
+// title: Containment and response actions that failed in the last 7 days, by action, reason and what started them: user, automation rule, agent, attack disruption or Def
+// date: 2026-12-28
+// product: Microsoft 365
+// tables: 
+// purpose: One row per action, reason and caller type with the number of distinct failed runs, the objects they ran on and the last failure. Counts distinct OperationId because a record can be delivered twice. Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-sochealth-table
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 28 Dec 2026 - SOCHealth (Defender XDR advanced hunting, preview)
+// Table: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-sochealth-table
+// Preview table: columns and values may change before general availability. Not run against a tenant in this pass.
+SOCHealth
+| where TimeGenerated > ago(7d)
+| where ResourceType == "DefenderAction" and Status == "Failure"
+| extend CallerType = tostring(AdditionalFields.Caller.Type),
+         CallerName = tostring(AdditionalFields.Caller.Name),
+         InputType = tostring(AdditionalFields.InputContext.ResourceType),
+         InputId = tostring(AdditionalFields.InputContext.ResourceId)
+| summarize FailedRuns = dcount(OperationId), Objects = make_set(strcat(InputType, ":", InputId), 20),
+            LastFailure = max(TimeGenerated), SampleDescription = take_any(Description)
+    by ResourceKind, ResourceName, Reason, CallerType, CallerName
+| order by FailedRuns desc, LastFailure desc

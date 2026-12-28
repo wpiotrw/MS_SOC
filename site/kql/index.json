@@ -1,5 +1,35 @@
 [
  {
+  "file": "2026-12-28-defender-actions-still-waiting-for-approval-after-more.kql",
+  "title": "Defender actions still waiting for approval after more than 4 hours, including actions requested by an agent, with what they would run on",
+  "date": "2026-12-28",
+  "product": "Microsoft 365",
+  "tables": [],
+  "purpose": "One row per run whose latest record is Pending and older than 4 hours, with the caller (Agent, AutomationRule, User) and the alert, incident or case it targets. An agent request stays Pending even after the agent session stops. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-sochealth-table",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-28-containment-and-response-actions-that-failed-in-the.kql",
+  "title": "Containment and response actions that failed in the last 7 days, by action, reason and what started them: user, automation rule, agent, attack disruption or Def",
+  "date": "2026-12-28",
+  "product": "Microsoft 365",
+  "tables": [],
+  "purpose": "One row per action, reason and caller type with the number of distinct failed runs, the objects they ran on and the last failure. Counts distinct OperationId because a record can be delivered twice. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-sochealth-table",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-28-automation-that-is-failing-on-its-own-identity.kql",
+  "title": "Automation that is failing on its own identity or connection: AuthenticationError and Integration* failures by action provider and integration, with first and l",
+  "date": "2026-12-28",
+  "product": "Microsoft 365",
+  "tables": [],
+  "purpose": "One row per provider, integration and reason with distinct failed runs, first and last seen and the HTTP status for Generic API Call actions. A run of these usually means an expired secret, a removed permission or a deleted integration profile. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-sochealth-table",
+  "kind": "brief"
+ },
+ {
   "file": "articles/2026-12-25-detection-2-storm-3429-service-principal-mailbox-search.kql",
   "title": "Detection 2: Storm-3429 - Service Principal Mailbox Search Operations in Microsoft 365",
   "date": "2026-12-25",
@@ -282,7 +312,8 @@
   "reused": [
    "2026-12-25",
    "2026-12-26",
-   "2026-12-27"
+   "2026-12-27",
+   "2026-12-28"
   ]
  },
  {
@@ -299,7 +330,8 @@
   "reused": [
    "2026-12-25",
    "2026-12-26",
-   "2026-12-27"
+   "2026-12-27",
+   "2026-12-28"
   ]
  },
  {
@@ -316,7 +348,8 @@
   "reused": [
    "2026-12-25",
    "2026-12-26",
-   "2026-12-27"
+   "2026-12-27",
+   "2026-12-28"
   ]
  },
  {
@@ -333,7 +366,8 @@
   "reused": [
    "2026-12-25",
    "2026-12-26",
-   "2026-12-27"
+   "2026-12-27",
+   "2026-12-28"
   ]
  },
  {
@@ -928,7 +962,8 @@
    "2026-12-24",
    "2026-12-25",
    "2026-12-26",
-   "2026-12-27"
+   "2026-12-27",
+   "2026-12-28"
   ]
  },
  {
@@ -946,7 +981,8 @@
    "2026-12-24",
    "2026-12-25",
    "2026-12-26",
-   "2026-12-27"
+   "2026-12-27",
+   "2026-12-28"
   ]
  },
  {
@@ -964,7 +1000,8 @@
    "2026-12-24",
    "2026-12-25",
    "2026-12-26",
-   "2026-12-27"
+   "2026-12-27",
+   "2026-12-28"
   ]
  },
  {
@@ -983,7 +1020,8 @@
    "2026-12-24",
    "2026-12-25",
    "2026-12-26",
-   "2026-12-27"
+   "2026-12-27",
+   "2026-12-28"
   ]
  },
  {
@@ -1586,7 +1624,8 @@
    "2026-12-24",
    "2026-12-25",
    "2026-12-26",
-   "2026-12-27"
+   "2026-12-27",
+   "2026-12-28"
   ]
  },
  {
@@ -1605,7 +1644,8 @@
    "2026-12-24",
    "2026-12-25",
    "2026-12-26",
-   "2026-12-27"
+   "2026-12-27",
+   "2026-12-28"
   ]
  },
  {
@@ -1625,7 +1665,8 @@
    "2026-12-24",
    "2026-12-25",
    "2026-12-26",
-   "2026-12-27"
+   "2026-12-27",
+   "2026-12-28"
   ]
  },
  {
@@ -2038,7 +2079,8 @@
    "2026-12-24",
    "2026-12-25",
    "2026-12-26",
-   "2026-12-27"
+   "2026-12-27",
+   "2026-12-28"
   ]
  },
  {

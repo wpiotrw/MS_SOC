@@ -1,0 +1,21 @@
+// title: Automation that is failing on its own identity or connection: AuthenticationError and Integration* failures by action provider and integration, with first and l
+// date: 2026-12-28
+// product: Microsoft 365
+// tables: 
+// purpose: One row per provider, integration and reason with distinct failed runs, first and last seen and the HTTP status for Generic API Call actions. A run of these usually means an expired secret, a removed permission or a deleted integration profile. Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-sochealth-table
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 28 Dec 2026 - SOCHealth (Defender XDR advanced hunting, preview)
+// Table: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-sochealth-table
+// Preview table: columns and values may change before general availability. Not run against a tenant in this pass.
+SOCHealth
+| where TimeGenerated > ago(14d)
+| where ResourceType == "DefenderAction" and Status == "Failure"
+| where Reason in ("AuthenticationError", "IntegrationNotFound", "IntegrationUnauthorized", "IntegrationForbidden")
+| extend Provider = tostring(AdditionalFields.CustomData.Provider),
+         IntegrationId = tostring(AdditionalFields.CustomData.IntegrationId),
+         HttpStatus = toint(AdditionalFields.CustomData.StatusCode)
+| summarize FailedRuns = dcount(OperationId), FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated),
+            Actions = make_set(ResourceName, 10), HttpStatuses = make_set(HttpStatus)
+    by ResourceKind, Provider, IntegrationId, Reason
+| order by LastSeen desc

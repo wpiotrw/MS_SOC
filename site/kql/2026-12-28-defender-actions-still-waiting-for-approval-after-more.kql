@@ -1,0 +1,22 @@
+// title: Defender actions still waiting for approval after more than 4 hours, including actions requested by an agent, with what they would run on
+// date: 2026-12-28
+// product: Microsoft 365
+// tables: 
+// purpose: One row per run whose latest record is Pending and older than 4 hours, with the caller (Agent, AutomationRule, User) and the alert, incident or case it targets. An agent request stays Pending even after the agent session stops. Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-sochealth-table
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 28 Dec 2026 - SOCHealth (Defender XDR advanced hunting, preview)
+// Table: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-sochealth-table
+// Preview table: columns and values may change before general availability. Not run against a tenant in this pass.
+SOCHealth
+| where TimeGenerated > ago(30d)
+| where ResourceType == "DefenderAction"
+| summarize arg_max(TimeGenerated, Reason, ResourceName, ResourceKind, AdditionalFields) by OperationId
+| where Reason == "Pending" and TimeGenerated < ago(4h)
+| extend WaitingHours = datetime_diff("hour", now(), TimeGenerated),
+         CallerType = tostring(AdditionalFields.Caller.Type),
+         CallerName = tostring(AdditionalFields.Caller.Name),
+         InputType = tostring(AdditionalFields.InputContext.ResourceType),
+         InputId = tostring(AdditionalFields.InputContext.ResourceId)
+| project TimeGenerated, WaitingHours, ResourceKind, ResourceName, CallerType, CallerName, InputType, InputId, OperationId
+| order by WaitingHours desc
