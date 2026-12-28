@@ -362,6 +362,7 @@ https://learn.microsoft.com/en-us/azure/defender-for-cloud/github-advanced-secur
 https://learn.microsoft.com/en-us/azure/defender-for-cloud/github-advanced-security-overview
 https://learn.microsoft.com/en-us/azure/defender-for-cloud/identify-sql-servers-protected-by-monitor-agent
 https://learn.microsoft.com/en-us/azure/defender-for-cloud/integration-defender-for-endpoint
+https://learn.microsoft.com/en-us/azure/defender-for-cloud/introduction-malware-scanning
 https://learn.microsoft.com/en-us/azure/defender-for-cloud/just-in-time-access-overview
 https://learn.microsoft.com/en-us/azure/defender-for-cloud/kubernetes-misconfiguration-enforcement
 https://learn.microsoft.com/en-us/azure/defender-for-cloud/kubernetes-nodes-malware
