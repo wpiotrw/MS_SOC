@@ -1,5 +1,5 @@
 {
- "read": "2026-12-27",
+ "read": "2026-12-28",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
  "count": 695,
  "note": null,
@@ -19711,48 +19711,6 @@
   }
  ],
  "changes": [
-  {
-   "date": "2026-11-27",
-   "id": "MC1190119",
-   "type": "removed",
-   "title": "Ask the Windows experts at Tech Community Live",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-27",
-   "id": "MC1526652",
-   "type": "removed",
-   "title": "AI Builder credits retirement: Prepare to use Copilot Credits",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-27",
-   "id": "MC1526661",
-   "type": "removed",
-   "title": "Microsoft 365 Apps: Cloud Update - Export Improvements",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-27",
-   "id": "MC1526668",
-   "type": "removed",
-   "title": "Change Optics Report",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-27",
-   "id": "MC1526697",
-   "type": "removed",
-   "title": "Dynamics 365 apps and Dataverse – Information about the 2026 time zone changes in Canada",
-   "fields": {}
-  },
-  {
-   "date": "2026-11-27",
-   "id": "MC1492954",
-   "type": "removed",
-   "title": "Microsoft Outlook: Themes by Copilot retirement",
-   "fields": {}
-  },
   {
    "date": "2026-11-28",
    "id": "MC1528003",
