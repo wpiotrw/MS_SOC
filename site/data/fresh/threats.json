@@ -1,8 +1,8 @@
 {
  "key": "threats",
- "at": "2026-12-28T09:58Z",
+ "at": "2026-12-28T11:24Z",
  "workflow": "First-party apps tenant snapshot",
- "run": "52270176243",
- "sha": "9a49e6e",
+ "run": "52283466244",
+ "sha": "7ff33b2",
  "note": ""
 }
