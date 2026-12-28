@@ -1,7 +1,7 @@
 {
  "read": "2026-12-28",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 695,
+ "count": 675,
  "note": null,
  "messages": [
   {
@@ -5625,35 +5625,6 @@
    ]
   },
   {
-   "id": "MC1440701",
-   "title": "MDO Encrypted email attachment protection",
-   "services": [
-    "Microsoft Defender XDR"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-07-27",
-   "end": "2026-12-28",
-   "modified": "2026-07-27",
-   "tags": [
-    "Admin impact",
-    "New feature"
-   ],
-   "summary": "What and Why: Organizations commonly use encrypted or password-protected attachments to securely share sensitive information through email. However, when Microsoft Defender for Office 365 cannot obtain the attachment password during scanning or detonation, the content cannot be fully analyzed for threats. To help organizations reduce risk from unscanned content, Microsoft is introducing a new opt-…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Rollout Schedule: Worldwide: Early August 2026 through Late August 2026.",
-    "GCC: Late August 2026 through Late September 2026.",
-    "GCC High: Late August 2026 through Late October 2026.",
-    "DoD: Late August 2026 through Late October 2026."
-   ],
-   "bodyHash": "756d6ac1d30841b1",
-   "rm": []
-  },
-  {
    "id": "MC1441670",
    "title": "The July 2026 Windows non-security preview update is now available",
    "services": [
@@ -6909,36 +6880,6 @@
    "rm": []
   },
   {
-   "id": "MC1461154",
-   "title": "Microsoft Purview | Information Protection – Auto-labeling scale increase for SharePoint and OneDrive",
-   "services": [
-    "Microsoft 365 suite",
-    "Microsoft Purview"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-08-24",
-   "end": "2026-12-28",
-   "modified": "2026-08-24",
-   "tags": [
-    "Admin impact",
-    "Feature update"
-   ],
-   "summary": "[What and Why:] Microsoft Purview auto-labeling policies help organizations automatically apply sensitivity labels to files stored in SharePoint and OneDrive based on administrator-defined conditions. With this update, the daily processing capacity for existing content increases from 100,000 files to as many as 500,000 files per tenant per day, allowing organizations to label and protect large vol…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Public Preview: Rollout begins in early September 2026 and is expected to complete by late September 2026.",
-    "General Availability (Worldwide): Rollout begins in early October 2026 and is expected to complete by late October 2026."
-   ],
-   "bodyHash": "5384964ff3086170",
-   "rm": [
-    "567890"
-   ]
-  },
-  {
    "id": "MC1461157",
    "title": "(Updated) Microsoft Teams: Proximity join support for attendees in Teams events from Teams Rooms on Windows and Android",
    "services": [
@@ -6997,37 +6938,6 @@
    ],
    "bodyHash": "c467bd48e2ef40b1",
    "rm": []
-  },
-  {
-   "id": "MC1461164",
-   "title": "(Updated) Microsoft Teams Rooms on Android: room users can change the app language",
-   "services": [
-    "Microsoft Teams"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-08-24",
-   "end": "2026-12-28",
-   "modified": "2026-09-09",
-   "tags": [
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated September 9, 2026: We have updated the timeline. Thank you for your patience. [What and why:] Teams Rooms on Android users will soon be able to temporarily change the display language of the Teams app directly from the room console, without requiring administrator involvement. This update brings Teams Rooms on Android in line with the existing Teams Rooms on Windows experience and supports…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated September 9, 2026: We have updated the timeline.",
-    "Targeted Release (Worldwide): Rollout begins in late June 2026 and is expected to complete by late September 2026.",
-    "General Availability (Worldwide): Rollout begins in late September 2026 (previously early September) and is expected to complete by late October 2026."
-   ],
-   "bodyHash": "15df7bcb35d310b7",
-   "rm": [
-    "565425"
-   ]
   },
   {
    "id": "MC1461165",
@@ -7149,35 +7059,6 @@
    ],
    "bodyHash": "225e717dae1c7119",
    "rm": []
-  },
-  {
-   "id": "MC1462463",
-   "title": "Teams Admin Center - Single pane for monitoring",
-   "services": [
-    "Microsoft Teams"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-08-26",
-   "end": "2026-12-28",
-   "modified": "2026-08-26",
-   "tags": [
-    "Admin impact",
-    "New feature"
-   ],
-   "summary": "[What and Why:] We're excited to introduce an org-wide single pane for monitoring and troubleshooting meetings and calls in the Teams admin center. IT administrators will be able to find all the meetings and calls in one place, get quick insights, and get started with troubleshooting right away. The new experience helps administrators: View in-progress and completed meetings across the organizatio…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "General Availability (Worldwide): Rollout will begin in late September 2026 and is expected to complete by mid October 2026.",
-    "General Availability (GCC): Rollout will begin in late September 2026 and is expected to complete by mid October 2026."
-   ],
-   "bodyHash": "d5fa46f009305a53",
-   "rm": [
-    "568782"
-   ]
   },
   {
    "id": "MC1462473",
@@ -7432,36 +7313,6 @@
    ]
   },
   {
-   "id": "MC1465779",
-   "title": "(Updated) Outlook for Mac: Sensitivity label recommendations and auto-labeling from attachments",
-   "services": [
-    "Exchange Online",
-    "Microsoft Purview"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-09-01",
-   "end": "2026-12-28",
-   "modified": "2026-10-06",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated October 6, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] We're introducing support in Outlook for Mac that can automatically apply or recommend Microsoft Purview sensitivity labels based on the sensitivity labels assigned to attached files. This enhancement helps organizations apply more consistent information protection by aligning email sensitivity labe…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated October 6, 2026: We have updated the timeline.",
-    "General Availability (Worldwide, GCC, GCC High, DoD): Rollout will begin in mid-November 2026 (previously late September) and is expected to complete in mid-November 2026 (previously late September)."
-   ],
-   "bodyHash": "7440f1100864f2a1",
-   "rm": []
-  },
-  {
    "id": "MC1466307",
    "title": "(Updated) Microsoft Teams: Centralized notification settings for channels",
    "services": [
@@ -7551,66 +7402,6 @@
    ],
    "bodyHash": "86c225fff0e28677",
    "rm": []
-  },
-  {
-   "id": "MC1466757",
-   "title": "Microsoft Teams: Collect information with List Form in Workflows",
-   "services": [
-    "Microsoft Teams"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-09-03",
-   "end": "2026-12-28",
-   "modified": "2026-09-03",
-   "tags": [
-    "New feature",
-    "User impact"
-   ],
-   "summary": "[What and Why:] We are introducing a new trigger in the Microsoft Teams Workflows app: A form is submitted . This trigger enables organizations to automate actions when users submit responses to forms built on SharePoint lists. Individual form responses can be used as workflow variables, enabling creators to post selected responses to a Teams channel and include additional details as threaded repl…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Targeted Release (Worldwide): Rollout begins in early September 2026 and is expected to complete by late September 2026.",
-    "General Availability (Worldwide): Rollout begins in late September 2026 and is expected to complete by late October 2026."
-   ],
-   "bodyHash": "770cbb45d1843665",
-   "rm": [
-    "568932"
-   ]
-  },
-  {
-   "id": "MC1466762",
-   "title": "(Updated) Cross-post SharePoint News to Engage",
-   "services": [
-    "Microsoft Viva",
-    "SharePoint Online"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-09-03",
-   "end": "2026-12-28",
-   "modified": "2026-09-08",
-   "tags": [
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated September 8, 2026: We have updated the content. Thank you for your patience. [What and why:] This feature allows SharePoint authors to distribute news posts to an Engage community or storyline with full fidelity rendering and a unified conversation experience. SharePoint News post will appear in full fidelity in Engage across feeds, digests, Outlook, Teams, desktop, web and mobile apps. Wh…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated September 8, 2026: We have updated the content.",
-    "General Availability (Worldwide): We will begin rolling out on late September 2026 and expect to complete by late October 2026."
-   ],
-   "bodyHash": "ee3db6f856a0cd0f",
-   "rm": [
-    "568074"
-   ]
   },
   {
    "id": "MC1467355",
@@ -7834,37 +7625,6 @@
    "rm": []
   },
   {
-   "id": "MC1469557",
-   "title": "[Whiteboard] Standalone app deprecation (Windows, Mobile)",
-   "services": [
-    "Microsoft 365 apps",
-    "Microsoft OneDrive",
-    "Microsoft Teams"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": true,
-   "actionBy": null,
-   "start": "2026-09-09",
-   "end": "2026-12-28",
-   "modified": "2026-09-09",
-   "tags": [
-    "Admin impact",
-    "Retirement",
-    "User impact"
-   ],
-   "summary": "[What and why:] Microsoft Whiteboard is retiring the standalone Whiteboard applications for Windows, iOS, and Android. Beginning October 16, 2026, the standalone Microsoft Whiteboard apps will no longer be supported for work or school accounts and personal Microsoft accounts. Users should access Whiteboard through Microsoft Teams and supported web experiences going forward. After the retirement da…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Beginning October 16, 2026, the standalone Microsoft Whiteboard apps will no longer be supported for work or school accounts and personal Microsoft accounts.",
-    "Worldwide, GCC, GCC High, DoD: We will begin rolling out on mid-October 2026 and expect to complete by mid-October 2026.",
-    "Admins should prepare their organizations for the retirement of the standalone Whiteboard apps by: Communicating the retirement date (October 16, 2026) to affected users."
-   ],
-   "bodyHash": "455f41fc38476987",
-   "rm": []
-  },
-  {
    "id": "MC1469564",
    "title": "Microsoft Publisher: Reminder that support ends in October 2026",
    "services": [
@@ -7919,72 +7679,6 @@
    "dates": [],
    "bodyHash": "93064fd7c1375ca2",
    "rm": []
-  },
-  {
-   "id": "MC1469957",
-   "title": "[Whiteboard] Legacy Whiteboard migration to OneDrive",
-   "services": [
-    "Microsoft 365 apps",
-    "Microsoft OneDrive",
-    "Microsoft Teams"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-09-09",
-   "end": "2026-12-28",
-   "modified": "2026-09-15",
-   "tags": [
-    "Admin impact",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated September 15, 2026: This message does not apply to Government customers. We apologize for the confusion, and you can safely disregard this message. [What and why:] Microsoft Whiteboard is completing its transition from legacy Azure-backed storage to OneDrive-backed Whiteboards. Organizations that still have legacy Azure-based Whiteboards must migrate them to OneDrive-backed storage before …",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated September 15, 2026: This message does not apply to Government customers.",
-    "Organizations that still have legacy Azure-based Whiteboards must migrate them to OneDrive-backed storage before migration tooling is retired - September 25, 2026 .",
-    "After September 25, 2026, remaining legacy Azure-based Whiteboards become read-only and can no longer be migrated and can be only exported until October 16, 2026.",
-    "After October 16, 2026 , any remaining legacy Azure-based Whiteboards will be permanently deleted and cannot be recovered.",
-    "Before September 25, 2026: Users can still trigger migration, retry failed migrations, and export important content.",
-    "September 25, 2026: Migration tooling is retired."
-   ],
-   "bodyHash": "2d3e38360687cf5b",
-   "rm": []
-  },
-  {
-   "id": "MC1469958",
-   "title": "(Updated) Microsoft Purview: Auto-labeling scalability, policy management, and reporting enhancements",
-   "services": [
-    "Microsoft 365 suite",
-    "Microsoft Purview"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-09-09",
-   "end": "2026-12-28",
-   "modified": "2026-11-03",
-   "tags": [
-    "Admin impact",
-    "Feature update",
-    "Updated message"
-   ],
-   "summary": "Updated November 3, 2026: We have updated the timeline. Thank you for your patience. [What and why:] Microsoft Purview Information Protection is enhancing auto-labeling policy management to help administrators deploy, validate, and monitor labeling policies across larger data estates. These updates increase policy scale limits, improve SharePoint targeting capabilities, and provide enhanced report…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated November 3, 2026: We have updated the timeline.",
-    "Public Preview: Available beginning early September 2026 and expected to complete by mid-September 2026.",
-    "General Availability (Worldwide): Rollout will begin in mid-November 2026 (previously late October) and is expected to complete by mid-November 2026 (previously late October)."
-   ],
-   "bodyHash": "d3d16c7f90c9187e",
-   "rm": [
-    "570445"
-   ]
   },
   {
    "id": "MC1469960",
@@ -8390,122 +8084,6 @@
    "rm": []
   },
   {
-   "id": "MC1472019",
-   "title": "(Updated) [Outlook Mac] Purview DLP Wait-on-Send Support",
-   "services": [
-    "Exchange Online",
-    "Microsoft Purview"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-09-14",
-   "end": "2026-12-28",
-   "modified": "2026-10-06",
-   "tags": [
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated October 6, 2026: We have updated the timeline. Thank you for your patience. [What and why:] Outlook for Mac will support Microsoft Purview Data Loss Prevention \\(DLP\\) wait\\-on\\-send policies. Organizations can require a DLP evaluation before an email is sent and configure how long users must wait for policy evaluation to complete. This helps ensure sensitive information is inspected again…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated October 6, 2026: We have updated the timeline.",
-    "General Availability (Worldwide, GCC, GCC High, DoD): We will begin rolling out mid-November 2026 (previously late September) and expect to complete by mid-November 2026 (previously late September)."
-   ],
-   "bodyHash": "8fd258eeeb8095a2",
-   "rm": []
-  },
-  {
-   "id": "MC1472021",
-   "title": "(Updated) [Outlook Mobile] Purview DLP Wait-on-Send Support",
-   "services": [
-    "Exchange Online",
-    "Microsoft Purview"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-09-14",
-   "end": "2026-12-28",
-   "modified": "2026-10-06",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "Updated message"
-   ],
-   "summary": "Updated October 6, 2026: We have updated the timeline. Thank you for your patience. [What and why:] Outlook for iOS and Android will support Microsoft Purview Data Loss Prevention \\(DLP\\) wait\\-on\\-send policies. Organizations can require a DLP evaluation before an email is sent and configure how long users must wait for policy evaluation to complete. This helps ensure sensitive information is ins…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated October 6, 2026: We have updated the timeline.",
-    "General Availability (Worldwide, GCC, GCC High, DoD): We will begin rolling out in mid-November 2026 (previously late September) and expect to complete by mid-November 2026 (previously late September)."
-   ],
-   "bodyHash": "3c1e58873145839f",
-   "rm": []
-  },
-  {
-   "id": "MC1472022",
-   "title": "(Updated) [Outlook Mac] Purview Data Loss Prevention support for Calendar Events",
-   "services": [
-    "Exchange Online",
-    "Microsoft Purview"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-09-14",
-   "end": "2026-12-28",
-   "modified": "2026-10-06",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "Updated message"
-   ],
-   "summary": "Updated October 6, 2026: We have updated the timeline. Thank you for your patience. [What and why:] Outlook for Mac will support Microsoft Purview Data Loss Prevention \\(DLP\\) policies for calendar events. Organizations can detect and help prevent the sharing of sensitive information in meeting subjects, descriptions, and invite content through policy tips, user remediation, and policy enforcement…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated October 6, 2026: We have updated the timeline.",
-    "General Availability (Worldwide, GCC, GCC High, DoD): We will begin rolling out mid-November 2026 (previously late September) and expect to complete by mid-November 2026 (previously late September)."
-   ],
-   "bodyHash": "61a46732d41070ba",
-   "rm": []
-  },
-  {
-   "id": "MC1472023",
-   "title": "(Updated) [Outlook Mobile] Purview Data Loss Prevention support for Calendar Events",
-   "services": [
-    "Exchange Online",
-    "Microsoft Purview"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-09-14",
-   "end": "2026-12-28",
-   "modified": "2026-10-06",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "Updated message"
-   ],
-   "summary": "Updated October 6, 2026: We have updated the timeline. Thank you for your patience. [What and why:] Outlook for iOS and Android will support Microsoft Purview Data Loss Prevention \\(DLP\\) policies for calendar events. Organizations can detect and help prevent the sharing of sensitive information in meeting subjects, descriptions, and invite content through policy tips, user remediation, and policy…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated October 6, 2026: We have updated the timeline.",
-    "General Availability (Worldwide, GCC, GCC High, DoD): We will begin rolling out mid-November 2026 (previously late September) and expect to complete by mid-November 2026 (previously late September)."
-   ],
-   "bodyHash": "9a719e850eff7d6f",
-   "rm": []
-  },
-  {
    "id": "MC1472025",
    "title": "Microsoft SharePoint: PowerShell support for brand fonts deletion",
    "services": [
@@ -8620,34 +8198,6 @@
    "rm": [
     "562345"
    ]
-  },
-  {
-   "id": "MC1473149",
-   "title": "Loading Power Query data to Python in Excel Web: Retirement",
-   "services": [
-    "Microsoft 365 apps"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": true,
-   "actionBy": null,
-   "start": "2026-09-16",
-   "end": "2026-12-28",
-   "modified": "2026-09-16",
-   "tags": [
-    "Admin impact",
-    "Retirement",
-    "User impact"
-   ],
-   "summary": "[What and why:] Microsoft is retiring support for loading Power Query data into the Python runtime in Excel for the web. After this change, users will no longer be able to use Power Query as a data source for Python in Excel when working in Excel for the web. This retirement aligns investments in Python in Excel with supported experiences and does not affect Excel for Windows desktop. [Rollout Sch…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Retirement date: October 16, 2026.",
-    "What will happen: Beginning October 16, 2026, users will no longer be able to load Power Query data into the Python runtime in Excel for the web."
-   ],
-   "bodyHash": "b6f983cda074c026",
-   "rm": []
   },
   {
    "id": "MC1473151",
@@ -8782,35 +8332,6 @@
     "Users who currently rely on SMS first-factor authentication must use another registered authentication method after February 1, 2027."
    ],
    "bodyHash": "cd3c4fdfd66fdd3a",
-   "rm": []
-  },
-  {
-   "id": "MC1474106",
-   "title": "(Updated) Microsoft Defender for Office 365: New MessageContents table in Advanced Hunting for Microsoft Teams messages",
-   "services": [
-    "Microsoft Defender XDR"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-09-18",
-   "end": "2026-12-28",
-   "modified": "2026-11-16",
-   "tags": [
-    "Admin impact",
-    "Feature update",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated November 16, 2026: We have updated the timeline. Thank you for your patience. [What and why] We're introducing a new MessageContents table in Advanced Hunting for Microsoft Teams messages. This new table helps security operations teams investigate threats in Teams by providing access to Teams message snippets and associated message metadata during threat investigations. This capability enh…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated November 16, 2026: We have updated the timeline.",
-    "General Availability (Worldwide): Beginning in late September 2026 and expected to complete by late November 2026 (previously mid-November)."
-   ],
-   "bodyHash": "380d410705d0ed01",
    "rm": []
   },
   {
@@ -9067,35 +8588,6 @@
    "rm": []
   },
   {
-   "id": "MC1478955",
-   "title": "Final reminder: Microsoft Project Online retires on September 30, 2026",
-   "services": [
-    "Project for the web"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-09-24",
-   "end": "2026-12-28",
-   "modified": "2026-09-24",
-   "tags": [
-    "Admin impact",
-    "Retirement",
-    "User impact"
-   ],
-   "summary": "[What and why:] Microsoft Project Online will retire on September 30, 2026. If users are still using Project Online, they will see an in-app banner announcing the retirement. If your organization will not be fully migrated by September 30, 2026, we highly recommend you contact a Microsoft partner immediately to make a migration plan and let your Microsoft account team know your plans. At Microsoft…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Microsoft Project Online will retire on September 30, 2026.",
-    "If your organization will not be fully migrated by September 30, 2026, we highly recommend you contact a Microsoft partner immediately to make a migration plan and let your Microsoft account team know your plans.",
-    "Worldwide, GCC, GCC High, DoD: September 30, 2026."
-   ],
-   "bodyHash": "f4c91dcffc21f731",
-   "rm": []
-  },
-  {
    "id": "MC1478966",
    "title": "SharePoint: Improved site metadata size reporting",
    "services": [
@@ -9118,33 +8610,6 @@
     "General Availability, Worldwide: We will begin rolling out on October 20, 2026."
    ],
    "bodyHash": "615c388ee04eb401",
-   "rm": []
-  },
-  {
-   "id": "MC1478969",
-   "title": "Deprecation of Citrix mVPN Support in Microsoft Edge for Android",
-   "services": [
-    "Microsoft 365 suite"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-09-24",
-   "end": "2026-12-28",
-   "modified": "2026-09-24",
-   "tags": [
-    "Admin impact",
-    "Retirement",
-    "User impact"
-   ],
-   "summary": "If your organization does not use Citrix Mobile VPN (mVPN) integration support in Microsoft Edge for Android, you can safely disregard this message. [What and Why:] Microsoft is retiring Citrix Mobile VPN (mVPN) integration support in Microsoft Edge for Android, beginning with Edge version 153. Citrix mVPN integration in Edge for Android depends on legacy third-party components that present ongoin…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Retirement begins in mid-September 2026."
-   ],
-   "bodyHash": "c88c0d4005bab7f3",
    "rm": []
   },
   {
@@ -13474,36 +12939,6 @@
    "rm": [
     "571879"
    ]
-  },
-  {
-   "id": "MC1532259",
-   "title": "Microsoft Teams: Retirement of Translate slides in PowerPoint Live",
-   "services": [
-    "Microsoft 365 apps"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-10-30",
-   "end": "2026-12-28",
-   "modified": "2026-11-19",
-   "tags": [
-    "Admin impact",
-    "Retirement",
-    "User impact"
-   ],
-   "summary": "[What and why] Starting November 30, 2026, attendees in Microsoft Teams meetings will no longer be able to translate slides into another language in PowerPoint Live by using Change view > Translate slides . Other PowerPoint Live features for presenters and attendees are not affected. [Rollout schedule] Retirement (Worldwide): Beginning and completing in late November 2026 Translate slides will be …",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Starting November 30, 2026, attendees in Microsoft Teams meetings will no longer be able to translate slides into another language in PowerPoint Live by using Change view > Translate slides .",
-    "Retirement (Worldwide): Beginning and completing in late November 2026.",
-    "Translate slides will be removed for all attendees on November 30, 2026.",
-    "Translate slides will be removed automatically for all attendees on November 30, 2026."
-   ],
-   "bodyHash": "db044871b108670d",
-   "rm": []
   },
   {
    "id": "MC1532421",
@@ -19561,38 +18996,6 @@
    ]
   },
   {
-   "id": "MC937920",
-   "title": "Microsoft Purview | Data Loss Prevention: Restrict Access action for semantic models in Microsoft Fabric (preview)",
-   "services": [
-    "Microsoft Purview"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2024-11-19",
-   "end": "2026-12-28",
-   "modified": "2026-03-26",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "Updated message"
-   ],
-   "summary": "Updated March 26, 2026: We have updated the timeline below. Thank you for your patience. Your organization can already apply Microsoft Purview Data Loss Prevention (DLP) policies to Microsoft Fabric, but soon you will also be able to restrict access to Fabric sematic models and lakehouses by applying DLP policies. After this rollout, admins will be able to configure DLP policies that automatically…",
-   "when": "Public Preview: DLP restrict access for sematic models is already available in Public Preview as of November 2024. For Fabric lakehouse, public preview of restrict access will begin rollout mid-April 2025 and is expected to complete by late April 2025. . General Availability: We will begin rolling out late October 2026 (previously June) and expect to complete by late November 2026 (previously end of June).",
-   "prepare": "This rollout will happen automatically by the specified date with no admin action required before the rollout. If your organization does not wish to start using the Restrict access action for Fabric, no additional action is required. If you would like to start restricting access to internal users or data owners, your security or compliance admin will need to update or create new DLP policies for Fabric to include the new Restrict access action. R…",
-   "dates": [
-    "Updated March 26, 2026: We have updated the timeline below.",
-    "Public Preview: DLP restrict access for sematic models is already available in Public Preview as of November 2024.",
-    "For Fabric lakehouse, public preview of restrict access will begin rollout mid-April 2025 and is expected to complete by late April 2025.",
-    "General Availability: We will begin rolling out late October 2026 (previously June) and expect to complete by late November 2026 (previously end of June)."
-   ],
-   "bodyHash": "7d6490a825b06e50",
-   "rm": [
-    "422501"
-   ]
-  },
-  {
    "id": "MC949965",
    "title": "(Updated) Toggle to new Outlook",
    "services": [
@@ -23377,6 +22780,146 @@
    "id": "MC1528013",
    "type": "removed",
    "title": "Microsoft SharePoint: SharePoint Server access through the mobile apps will be retired",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-28",
+   "id": "MC1440701",
+   "type": "removed",
+   "title": "MDO Encrypted email attachment protection",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-28",
+   "id": "MC1461154",
+   "type": "removed",
+   "title": "Microsoft Purview | Information Protection – Auto-labeling scale increase for SharePoint and OneDrive",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-28",
+   "id": "MC1461164",
+   "type": "removed",
+   "title": "(Updated) Microsoft Teams Rooms on Android: room users can change the app language",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-28",
+   "id": "MC1462463",
+   "type": "removed",
+   "title": "Teams Admin Center - Single pane for monitoring",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-28",
+   "id": "MC1465779",
+   "type": "removed",
+   "title": "(Updated) Outlook for Mac: Sensitivity label recommendations and auto-labeling from attachments",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-28",
+   "id": "MC1466757",
+   "type": "removed",
+   "title": "Microsoft Teams: Collect information with List Form in Workflows",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-28",
+   "id": "MC1466762",
+   "type": "removed",
+   "title": "(Updated) Cross-post SharePoint News to Engage",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-28",
+   "id": "MC1469557",
+   "type": "removed",
+   "title": "[Whiteboard] Standalone app deprecation (Windows, Mobile)",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-28",
+   "id": "MC1469957",
+   "type": "removed",
+   "title": "[Whiteboard] Legacy Whiteboard migration to OneDrive",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-28",
+   "id": "MC1469958",
+   "type": "removed",
+   "title": "(Updated) Microsoft Purview: Auto-labeling scalability, policy management, and reporting enhancements",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-28",
+   "id": "MC1472019",
+   "type": "removed",
+   "title": "(Updated) [Outlook Mac] Purview DLP Wait-on-Send Support",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-28",
+   "id": "MC1472021",
+   "type": "removed",
+   "title": "(Updated) [Outlook Mobile] Purview DLP Wait-on-Send Support",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-28",
+   "id": "MC1472022",
+   "type": "removed",
+   "title": "(Updated) [Outlook Mac] Purview Data Loss Prevention support for Calendar Events",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-28",
+   "id": "MC1472023",
+   "type": "removed",
+   "title": "(Updated) [Outlook Mobile] Purview Data Loss Prevention support for Calendar Events",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-28",
+   "id": "MC1473149",
+   "type": "removed",
+   "title": "Loading Power Query data to Python in Excel Web: Retirement",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-28",
+   "id": "MC1474106",
+   "type": "removed",
+   "title": "(Updated) Microsoft Defender for Office 365: New MessageContents table in Advanced Hunting for Microsoft Teams messages",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-28",
+   "id": "MC1478955",
+   "type": "removed",
+   "title": "Final reminder: Microsoft Project Online retires on September 30, 2026",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-28",
+   "id": "MC1478969",
+   "type": "removed",
+   "title": "Deprecation of Citrix mVPN Support in Microsoft Edge for Android",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-28",
+   "id": "MC1532259",
+   "type": "removed",
+   "title": "Microsoft Teams: Retirement of Translate slides in PowerPoint Live",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-28",
+   "id": "MC937920",
+   "type": "removed",
+   "title": "Microsoft Purview | Data Loss Prevention: Restrict Access action for semantic models in Microsoft Fabric (preview)",
    "fields": {}
   }
  ]
