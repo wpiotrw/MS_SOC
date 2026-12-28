@@ -226,6 +226,14 @@
 "date":"2026-12-02",
 "group":"microsoft",
 "found":"2026-12-25"
+},
+"https://www.bleepingcomputer.com/news/microsoft/microsoft-will-disable-exchange-online-basic-auth-in-january/":{
+"title":"Microsoft to disable Exchange Online basic auth by default in January",
+"link":"https://www.bleepingcomputer.com/news/microsoft/microsoft-will-disable-exchange-online-basic-auth-in-january/",
+"source":"BleepingComputer",
+"date":"2026-12-28",
+"group":"community",
+"found":"2026-12-28"
 }
 },
 "final":"2027-03-31",
@@ -5302,14 +5310,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-26",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-27",
 "text":"August 1, 2026."
 },
@@ -5359,6 +5359,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-27",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-28",
 "text":"August 1, 2026."
 },
 {
@@ -6145,7 +6153,7 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-27",
+"seen":"2026-12-28",
 "text":"early February 2026."
 },
 {
@@ -6153,7 +6161,7 @@
 "key":"#0",
 "was":"Jul 2027",
 "now":"Feb 2027",
-"seen":"2026-12-27",
+"seen":"2026-12-28",
 "text":"February 2027."
 },
 {
@@ -10570,6 +10578,14 @@
 "date":"2026-12-26",
 "group":"community",
 "found":"2026-12-26"
+},
+"https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html":{
+"title":"⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More",
+"link":"https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html",
+"source":"Hacker News",
+"date":"2026-12-28",
+"group":"community",
+"found":"2026-12-28"
 }
 },
 "final":"2027-07-01",
@@ -11482,7 +11498,7 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-27",
+"seen":"2026-12-28",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -11490,7 +11506,7 @@
 "key":"rollout begins in early and is expected to complete by late#1",
 "was":"late Jun 2026",
 "now":"late Mar 2026",
-"seen":"2026-12-27",
+"seen":"2026-12-28",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -24086,6 +24102,36 @@
 "title":"CVE-2026-160415 Patch Analysis: From Shell Strings to Argument Arrays",
 "source":"NeonTiger12",
 "link":"https://dev.to/alexanderhollingsworth/cve-2026-160415-patch-analysis-from-shell-strings-to-argument-arrays-1olc"
+},
+{
+"day":"2026-12-28",
+"cid":"c-mc1603745",
+"type":"material",
+"name":"SMTP AUTH Basic authentication will be disabled by default starting late January 2027",
+"group":"community",
+"title":"Microsoft to disable Exchange Online basic auth by default in January",
+"source":"BleepingComputer",
+"link":"https://www.bleepingcomputer.com/news/microsoft/microsoft-will-disable-exchange-online-basic-auth-in-january/"
+},
+{
+"day":"2026-12-28",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"community",
+"title":"Recovering internet-facing Movable Type after a suspected CVE-2026-139968 compromise",
+"source":"NeonTiger12",
+"link":"https://dev.to/zachariahwhitfield/recovering-internet-facing-movable-type-after-a-suspected-cve-2026-139968-compromise-12m8"
+},
+{
+"day":"2026-12-28",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More",
+"source":"Hacker News",
+"link":"https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html"
 }
 ],
 "archive":{
@@ -33233,6 +33279,14 @@
 "https://dev.to/alexanderhollingsworth/cve-2026-160415-patch-analysis-from-shell-strings-to-argument-arrays-1olc":{
 "title":"CVE-2026-160415 Patch Analysis: From Shell Strings to Argument Arrays",
 "link":"https://dev.to/alexanderhollingsworth/cve-2026-160415-patch-analysis-from-shell-strings-to-argument-arrays-1olc",
+"source":"NeonTiger12",
+"date":"2026-12-28",
+"group":"community",
+"found":"2026-12-28"
+},
+"https://dev.to/zachariahwhitfield/recovering-internet-facing-movable-type-after-a-suspected-cve-2026-139968-compromise-12m8":{
+"title":"Recovering internet-facing Movable Type after a suspected CVE-2026-139968 compromise",
+"link":"https://dev.to/zachariahwhitfield/recovering-internet-facing-movable-type-after-a-suspected-cve-2026-139968-compromise-12m8",
 "source":"NeonTiger12",
 "date":"2026-12-28",
 "group":"community",
