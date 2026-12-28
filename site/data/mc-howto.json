@@ -2804,6 +2804,56 @@
      "says": "Users can select their preferred spoken language for Copilot Voice; rollout from mid-December 2026 to mid-January 2027; no admin action required."
     }
    ]
+  },
+  {
+   "key": "clipchamp-ai-video-creation-policy",
+   "ids": [
+    "MC1518034"
+   ],
+   "title": "Clipchamp: admin policy for AI video project creation ('Create a video' / 'Generate a video')",
+   "scriptable": false,
+   "checked": "2026-12-28",
+   "why": "The control is the policy 'Turn off Clipchamp AI video project creation' in Microsoft 365 admin center policy management (Cloud Policy); the post and the Microsoft support article name no PowerShell or Graph surface, so there is nothing to script.",
+   "sources": [
+    {
+     "t": "Message Center MC1518034",
+     "u": "https://deltapulse.app/item/MC1518034",
+     "says": "A new policy controls who can use Clipchamp AI video creation; it rolls out with access turned off (late November to early December 2026), and admins who want the feature disable the policy 'Turn off Clipchamp AI video project creation'. Since 19 Nov 2026 the feature is only in Clipchamp Home."
+    },
+    {
+     "t": "How to enable or disable features in Clipchamp for users in your organization",
+     "u": "https://support.microsoft.com/clipchamp/how-to-enable-or-disable-features-in-clipchamp-for-users-in-your-organization",
+     "says": "The support article the post links for the steps to enable or disable Clipchamp features for users.",
+     "unread": true
+    }
+   ]
+  },
+  {
+   "key": "copilot-workspaces-skills-plugins",
+   "ids": [
+    "MC1596389"
+   ],
+   "title": "Microsoft 365 Copilot Workspaces: skills and plugins",
+   "scriptable": false,
+   "checked": "2026-12-28",
+   "why": "Plugins in Copilot Workspaces follow the plugin and skill settings in the Microsoft 365 admin center (Agents > Tools, Agents > Settings); Microsoft Learn documents these controls only in the admin center and the post names no PowerShell, so there is nothing to script.",
+   "sources": [
+    {
+     "t": "Message Center MC1596389",
+     "u": "https://deltapulse.app/item/MC1596389",
+     "says": "Users with Microsoft 365 Copilot can run and create skills and turn on allowed plugins in workspace chats (Frontier by late December 2026, worldwide from mid-January 2027); no admin action is required and existing plugin and skill settings apply."
+    },
+    {
+     "t": "Manage plugins, skills, and MCP servers",
+     "u": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+     "says": "Plugins, skills and MCP servers are uploaded, installed, scoped to users and blocked in the Microsoft 365 admin center under Agents > Tools."
+    },
+    {
+     "t": "Administer Microsoft 365 Copilot plugins",
+     "u": "https://learn.microsoft.com/plugins/administrator-guide#govern-skills-at-the-package-boundary",
+     "says": "A skill bundled in a plugin is governed by the plugin's controls; an individual skill inside a package cannot be blocked, and skills used in Word, Excel and PowerPoint are stored in OneDrive."
+    }
+   ]
   }
  ]
 }
