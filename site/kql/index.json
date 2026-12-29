@@ -1,5 +1,42 @@
 [
  {
+  "file": "2026-12-29-users-and-devices-excluded-from-automated-actions-that.kql",
+  "title": "Users and devices excluded from automated actions that attack disruption tried to contain in the last 30 days",
+  "date": "2026-12-29",
+  "product": "Defender XDR",
+  "tables": [
+   "DisruptionAndResponseEvents"
+  ],
+  "purpose": "Lists every target whose request was failed or skipped with UserIsExcludedFromAutomatedActions or DeviceIsExcludedFromAutomatedActions, how often and on which alerts, so the exclusion list can be reviewed against real attacks rather than kept by habit. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-disruptionandresponseevents-table",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-29-failed-attack-disruption-requests-joined-to-the-alert.kql",
+  "title": "Failed attack disruption requests joined to the alert that triggered them: title, severity, service and the user or device that stayed uncontained",
+  "date": "2026-12-29",
+  "product": "Defender XDR",
+  "tables": [
+   "AlertInfo",
+   "DisruptionAndResponseEvents"
+  ],
+  "purpose": "Joins action request events to AlertInfo on AlertId (the join Microsoft documents) so each failed contain or disable request shows the alert title, severity and detection source next to the account or device that was not contained. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-disruptionandresponseevents-table",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-29-automatic-attack-disruption-actions-that-failed-or-were.kql",
+  "title": "Automatic attack disruption actions that failed or were skipped in the last 30 days, by action and failure reason, with the alerts that asked for them",
+  "date": "2026-12-29",
+  "product": "Defender XDR",
+  "tables": [
+   "DisruptionAndResponseEvents"
+  ],
+  "purpose": "One row per action type, outcome and FailureReason with the number of requests, distinct alerts and targets and the last occurrence. MDIIsNotEnabledOrConfigured, TenantIsNotLicensed and IntegrationNotFound are configuration gaps to fix; the *AlreadyContained values are benign. Not run against a tena",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-disruptionandresponseevents-table",
+  "kind": "brief"
+ },
+ {
   "file": "2026-12-28-defender-actions-still-waiting-for-approval-after-more.kql",
   "title": "Defender actions still waiting for approval after more than 4 hours, including actions requested by an agent, with what they would run on",
   "date": "2026-12-28",
@@ -7,7 +44,10 @@
   "tables": [],
   "purpose": "One row per run whose latest record is Pending and older than 4 hours, with the caller (Agent, AutomationRule, User) and the alert, incident or case it targets. An agent request stays Pending even after the agent session stops. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-sochealth-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-29"
+  ]
  },
  {
   "file": "2026-12-28-containment-and-response-actions-that-failed-in-the.kql",
@@ -17,7 +57,10 @@
   "tables": [],
   "purpose": "One row per action, reason and caller type with the number of distinct failed runs, the objects they ran on and the last failure. Counts distinct OperationId because a record can be delivered twice. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-sochealth-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-29"
+  ]
  },
  {
   "file": "2026-12-28-automation-that-is-failing-on-its-own-identity.kql",
@@ -27,7 +70,10 @@
   "tables": [],
   "purpose": "One row per provider, integration and reason with distinct failed runs, first and last seen and the HTTP status for Generic API Call actions. A run of these usually means an expired secret, a removed permission or a deleted integration profile. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-sochealth-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-29"
+  ]
  },
  {
   "file": "articles/2026-12-25-detection-2-storm-3429-service-principal-mailbox-search.kql",
@@ -313,7 +359,8 @@
    "2026-12-25",
    "2026-12-26",
    "2026-12-27",
-   "2026-12-28"
+   "2026-12-28",
+   "2026-12-29"
   ]
  },
  {
@@ -331,7 +378,8 @@
    "2026-12-25",
    "2026-12-26",
    "2026-12-27",
-   "2026-12-28"
+   "2026-12-28",
+   "2026-12-29"
   ]
  },
  {
@@ -349,7 +397,8 @@
    "2026-12-25",
    "2026-12-26",
    "2026-12-27",
-   "2026-12-28"
+   "2026-12-28",
+   "2026-12-29"
   ]
  },
  {
@@ -367,7 +416,8 @@
    "2026-12-25",
    "2026-12-26",
    "2026-12-27",
-   "2026-12-28"
+   "2026-12-28",
+   "2026-12-29"
   ]
  },
  {
@@ -963,7 +1013,8 @@
    "2026-12-25",
    "2026-12-26",
    "2026-12-27",
-   "2026-12-28"
+   "2026-12-28",
+   "2026-12-29"
   ]
  },
  {
@@ -982,7 +1033,8 @@
    "2026-12-25",
    "2026-12-26",
    "2026-12-27",
-   "2026-12-28"
+   "2026-12-28",
+   "2026-12-29"
   ]
  },
  {
@@ -1001,7 +1053,8 @@
    "2026-12-25",
    "2026-12-26",
    "2026-12-27",
-   "2026-12-28"
+   "2026-12-28",
+   "2026-12-29"
   ]
  },
  {
@@ -1021,7 +1074,8 @@
    "2026-12-25",
    "2026-12-26",
    "2026-12-27",
-   "2026-12-28"
+   "2026-12-28",
+   "2026-12-29"
   ]
  },
  {
@@ -1625,7 +1679,8 @@
    "2026-12-25",
    "2026-12-26",
    "2026-12-27",
-   "2026-12-28"
+   "2026-12-28",
+   "2026-12-29"
   ]
  },
  {

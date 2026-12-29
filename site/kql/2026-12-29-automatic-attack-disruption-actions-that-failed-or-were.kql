@@ -1,0 +1,19 @@
+// title: Automatic attack disruption actions that failed or were skipped in the last 30 days, by action and failure reason, with the alerts that asked for them
+// date: 2026-12-29
+// product: Defender XDR
+// tables: DisruptionAndResponseEvents
+// purpose: One row per action type, outcome and FailureReason with the number of requests, distinct alerts and targets and the last occurrence. MDIIsNotEnabledOrConfigured, TenantIsNotLicensed and IntegrationNotFound are configuration gaps to fix; the *AlreadyContained values are benign. Not run against a tena
+// source: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-disruptionandresponseevents-table
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 29 Dec 2026 - DisruptionAndResponseEvents action request events (Defender XDR advanced hunting, preview)
+// Table: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-disruptionandresponseevents-table
+// Preview columns (ReportType ActionRequest*, AlertId, ActionReason, FailureReason): may change before general availability. Not run against a tenant in this pass.
+DisruptionAndResponseEvents
+| where Timestamp > ago(30d)
+| where ReportType in ("ActionRequestFailed", "ActionRequestSkipped")
+| extend Target = coalesce(AccountObjectId, DeviceId, ServicePrincipalObjectId, ApplicationId)
+| summarize Requests = count(), Alerts = dcount(AlertId), Targets = dcount(Target), LastSeen = max(Timestamp),
+            SampleAlerts = make_set(AlertId, 10)
+    by ActionType, ReportType, FailureReason
+| extend Benign = FailureReason in ("UserAlreadyContained", "DeviceAlreadyContained", "IPAlreadyContained", "IsolateDeviceAlreadyApplied", "PolicyExtended")
+| order by Benign asc, Requests desc

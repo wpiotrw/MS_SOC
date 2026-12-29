@@ -1,0 +1,22 @@
+// title: Failed attack disruption requests joined to the alert that triggered them: title, severity, service and the user or device that stayed uncontained
+// date: 2026-12-29
+// product: Defender XDR
+// tables: AlertInfo, DisruptionAndResponseEvents
+// purpose: Joins action request events to AlertInfo on AlertId (the join Microsoft documents) so each failed contain or disable request shows the alert title, severity and detection source next to the account or device that was not contained. Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-disruptionandresponseevents-table
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 29 Dec 2026 - DisruptionAndResponseEvents action request events (Defender XDR advanced hunting, preview)
+// Table: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-disruptionandresponseevents-table
+// Preview columns (ReportType ActionRequest*, AlertId, ActionReason, FailureReason): may change before general availability. Not run against a tenant in this pass.
+DisruptionAndResponseEvents
+| where Timestamp > ago(7d)
+| where ReportType == "ActionRequestFailed" and isnotempty(AlertId)
+| project Timestamp, ActionType, FailureReason, ActionReason, AlertId, AccountObjectId, DeviceId, DeviceName, ServicePrincipalObjectId, ApplicationId
+| join kind=leftouter (
+    AlertInfo
+    | where Timestamp > ago(8d)
+    | summarize arg_max(Timestamp, Title, Severity, ServiceSource, DetectionSource) by AlertId
+    | project AlertId, Title, Severity, ServiceSource, DetectionSource
+  ) on AlertId
+| project Timestamp, ActionType, FailureReason, Title, Severity, ServiceSource, DetectionSource, AccountObjectId, DeviceName, DeviceId, ServicePrincipalObjectId, ApplicationId, AlertId
+| order by Timestamp desc

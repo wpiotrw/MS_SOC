@@ -523,6 +523,14 @@
 "date":"2026-11-16",
 "group":"microsoft",
 "found":"2026-11-23"
+},
+"https://learn.microsoft.com/en-us/defender-for-identity/whats-new":{
+"title":"Continued rollout of new health alert: Sensor v3.x RPC audit misconfigured",
+"link":"https://learn.microsoft.com/en-us/defender-for-identity/whats-new",
+"source":"Microsoft Learn · What's new · Defender for Identity",
+"date":"2026-11-19T00:00:00Z",
+"group":"microsoft",
+"found":"2026-12-29"
 }
 },
 "final":null,
@@ -3106,6 +3114,14 @@
 "date":"2026-12-23",
 "group":"microsoft",
 "found":"2026-12-24"
+},
+"https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html":{
+"title":"PaperCut Ships Urgent Patches After Attackers Chain Up to 4 Flaws for Remote Code Execution",
+"link":"https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html",
+"source":"Hacker News",
+"date":"2026-12-29",
+"group":"community",
+"found":"2026-12-29"
 }
 },
 "final":"2026-11-30",
@@ -5286,14 +5302,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-26",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-27",
 "text":"August 1, 2026."
 },
@@ -5399,6 +5407,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-28",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-29",
 "text":"August 1, 2026."
 },
 {
@@ -6105,22 +6121,6 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-27",
-"text":"early February 2026."
-},
-{
-"src":"MC1182696",
-"key":"#0",
-"was":"Jul 2027",
-"now":"Feb 2027",
-"seen":"2026-12-27",
-"text":"February 2027."
-},
-{
-"src":"MC1182696",
-"key":"early#0",
-"was":"early Dec 2026",
-"now":"early Feb 2026",
 "seen":"2026-12-28",
 "text":"early February 2026."
 },
@@ -6226,6 +6226,22 @@
 "was":"Jul 2027",
 "now":"Feb 2027",
 "seen":"2026-12-28",
+"text":"February 2027."
+},
+{
+"src":"MC1182696",
+"key":"early#0",
+"was":"early Dec 2026",
+"now":"early Feb 2026",
+"seen":"2026-12-29",
+"text":"early February 2026."
+},
+{
+"src":"MC1182696",
+"key":"#0",
+"was":"Jul 2027",
+"now":"Feb 2027",
+"seen":"2026-12-29",
 "text":"February 2027."
 },
 {
@@ -10113,6 +10129,14 @@
 "date":"2026-12-28",
 "group":"community",
 "found":"2026-12-28"
+},
+"https://www.microsoft.com/microsoft-365/roadmap?id=582577":{
+"title":"Dynamics 365 Project Operations: Enable Scheduled Vendor Invoices Auto-Matching and Confirmation",
+"link":"https://www.microsoft.com/microsoft-365/roadmap?id=582577",
+"source":"Microsoft 365 Roadmap",
+"date":"2026-12-29",
+"group":"community",
+"found":"2026-12-29"
 }
 },
 "final":"2027-07-01",
@@ -10977,22 +11001,6 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-27",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#1",
-"was":"late Jun 2026",
-"now":"late Mar 2026",
-"seen":"2026-12-27",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#0",
-"was":"early May 2026",
-"now":"early Mar 2026",
 "seen":"2026-12-28",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
@@ -11098,6 +11106,22 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "seen":"2026-12-28",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#0",
+"was":"early May 2026",
+"now":"early Mar 2026",
+"seen":"2026-12-29",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#1",
+"was":"late Jun 2026",
+"now":"late Mar 2026",
+"seen":"2026-12-29",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -23633,6 +23657,156 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"day":"2026-12-29",
+"cid":"c-mc1552387",
+"type":"material",
+"name":"Microsoft Defender for Identity classic alerts (Remote code execution attempt and pass-the-hash)",
+"group":"community",
+"title":"PaperCut Ships Urgent Patches After Attackers Chain Up to 4 Flaws for Remote Code Execution",
+"source":"Hacker News",
+"link":"https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html"
+},
+{
+"day":"2026-12-29",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-122920 Windows Kernel Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122920"
+},
+{
+"day":"2026-12-29",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-69918 Windows Core Messaging Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69918"
+},
+{
+"day":"2026-12-29",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-70127 Windows  Domain Name Service Remote Code Execution Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70127"
+},
+{
+"day":"2026-12-29",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-70252 Virtual Hard Disk (VHD) Miniport Driver Elevation of Privilege Vulernability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70252"
+},
+{
+"day":"2026-12-29",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-72934 Windows Program Compatibility Assistant Service Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-72934"
+},
+{
+"day":"2026-12-29",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-83650 Windows Media Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-83650"
+},
+{
+"day":"2026-12-29",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-84018 Windows Print Spooler Components Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-84018"
+},
+{
+"day":"2026-12-29",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-85318 Servicing Stack Updates Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85318"
+},
+{
+"day":"2026-12-29",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-85365 Servicing Stack Updates Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85365"
+},
+{
+"day":"2026-12-29",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-85809 Windows Routing and Remote Access Service (RRAS) Remote Code Execution Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85809"
+},
+{
+"day":"2026-12-29",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-85814 Microsoft Windows Media Foundation Remote Code Execution Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85814"
+},
+{
+"day":"2026-12-29",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-85829 Windows Wired AutoConfig Service Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85829"
+},
+{
+"day":"2026-12-29",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-85834 Windows TCP/IP Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85834"
+},
+{
+"day":"2026-12-29",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"Dynamics 365 Project Operations: Enable Scheduled Vendor Invoices Auto-Matching and Confirmation",
+"source":"Microsoft 365 Roadmap",
+"link":"https://www.microsoft.com/microsoft-365/roadmap?id=582577"
 }
 ],
 "archive":{
@@ -32792,6 +32966,110 @@
 "date":"2026-12-28",
 "group":"community",
 "found":"2026-12-28"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122920":{
+"title":"CVE-2026-122920 Windows Kernel Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122920",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-28",
+"group":"microsoft",
+"found":"2026-12-29"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69918":{
+"title":"CVE-2026-69918 Windows Core Messaging Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69918",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-28",
+"group":"microsoft",
+"found":"2026-12-29"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70127":{
+"title":"CVE-2026-70127 Windows  Domain Name Service Remote Code Execution Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70127",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-28",
+"group":"microsoft",
+"found":"2026-12-29"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70252":{
+"title":"CVE-2026-70252 Virtual Hard Disk (VHD) Miniport Driver Elevation of Privilege Vulernability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70252",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-28",
+"group":"microsoft",
+"found":"2026-12-29"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-72934":{
+"title":"CVE-2026-72934 Windows Program Compatibility Assistant Service Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-72934",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-28",
+"group":"microsoft",
+"found":"2026-12-29"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-83650":{
+"title":"CVE-2026-83650 Windows Media Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-83650",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-28",
+"group":"microsoft",
+"found":"2026-12-29"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-84018":{
+"title":"CVE-2026-84018 Windows Print Spooler Components Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-84018",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-28",
+"group":"microsoft",
+"found":"2026-12-29"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85318":{
+"title":"CVE-2026-85318 Servicing Stack Updates Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85318",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-28",
+"group":"microsoft",
+"found":"2026-12-29"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85365":{
+"title":"CVE-2026-85365 Servicing Stack Updates Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85365",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-28",
+"group":"microsoft",
+"found":"2026-12-29"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85809":{
+"title":"CVE-2026-85809 Windows Routing and Remote Access Service (RRAS) Remote Code Execution Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85809",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-28",
+"group":"microsoft",
+"found":"2026-12-29"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85814":{
+"title":"CVE-2026-85814 Microsoft Windows Media Foundation Remote Code Execution Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85814",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-28",
+"group":"microsoft",
+"found":"2026-12-29"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85829":{
+"title":"CVE-2026-85829 Windows Wired AutoConfig Service Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85829",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-28",
+"group":"microsoft",
+"found":"2026-12-29"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85834":{
+"title":"CVE-2026-85834 Windows TCP/IP Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85834",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-28",
+"group":"microsoft",
+"found":"2026-12-29"
 }
 },
 "final":"2026-10-13",

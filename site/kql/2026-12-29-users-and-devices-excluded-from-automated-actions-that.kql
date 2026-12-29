@@ -1,0 +1,17 @@
+// title: Users and devices excluded from automated actions that attack disruption tried to contain in the last 30 days
+// date: 2026-12-29
+// product: Defender XDR
+// tables: DisruptionAndResponseEvents
+// purpose: Lists every target whose request was failed or skipped with UserIsExcludedFromAutomatedActions or DeviceIsExcludedFromAutomatedActions, how often and on which alerts, so the exclusion list can be reviewed against real attacks rather than kept by habit. Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-disruptionandresponseevents-table
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 29 Dec 2026 - DisruptionAndResponseEvents action request events (Defender XDR advanced hunting, preview)
+// Table: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-disruptionandresponseevents-table
+// Preview columns (ReportType ActionRequest*, AlertId, ActionReason, FailureReason): may change before general availability. Not run against a tenant in this pass.
+DisruptionAndResponseEvents
+| where Timestamp > ago(30d)
+| where FailureReason in ("UserIsExcludedFromAutomatedActions", "DeviceIsExcludedFromAutomatedActions")
+| extend Target = iff(FailureReason startswith "User", coalesce(AccountObjectId, SourceUserName), coalesce(DeviceName, DeviceId))
+| summarize Requests = count(), Actions = make_set(ActionType, 10), Alerts = make_set(AlertId, 20), FirstSeen = min(Timestamp), LastSeen = max(Timestamp)
+    by FailureReason, Target
+| order by Requests desc, LastSeen desc
