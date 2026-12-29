@@ -11,6 +11,11 @@
    "id": "MC1598968",
    "why": "Retires the Insert Online Video dialog in Word 2016 and PowerPoint 2016 only (Office 2016 out of support since 14 October 2025); Microsoft 365 Apps are not affected and nothing changes for identity, detection or data access.",
    "day": "2026-12-19"
+  },
+  {
+   "id": "MC1609347",
+   "why": "Microsoft 365 Education licensing retirements (Office 365 A1, Student Use Benefit, free Exchange Online for Alumni; end of sale 1 May 2027 and 1 January 2028): mc.merill.net has seen this post only in EDU tenants, it carries no security, identity or audit change, and nothing in it concerns this brief's commercial tenants.",
+   "day": "2026-12-29"
   }
  ]
 }
