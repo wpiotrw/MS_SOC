@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T03:12:25Z",
+ "generated": "2026-12-29T06:44:06Z",
  "day": "2026-12-29",
  "spec": "5gi",
  "window": {
@@ -12,12 +12,30 @@
    "2026-12-25",
    "2026-12-26",
    "2026-12-27",
-   "2026-12-28"
+   "2026-12-28",
+   "2026-12-29"
   ]
  },
- "mustCover": 3,
+ "mustCover": 4,
  "uncovered": [],
- "skipped": [],
+ "skipped": [
+  {
+   "id": "MC1609347",
+   "title": "Microsoft 365 Education portfolio update: select offerings retirement and transition guidance",
+   "why": [
+    "major",
+    "retirement"
+   ],
+   "action": null,
+   "tech": [
+    "Microsoft 365 suite"
+   ],
+   "first": "2026-12-29",
+   "summary": "",
+   "link": "https://mc.merill.net/message/MC1609347",
+   "skip": "Microsoft 365 Education licensing retirements (Office 365 A1, Student Use Benefit, free Exchange Online for Alumni; end of sale 1 May 2027 and 1 January 2028): mc.merill.net has seen this post only in EDU tenants, it carries no security, identity or audit change, and nothing in it concerns this brief's commercial tenants."
+  }
+ ],
  "viaCampaign": [],
  "rule": "new in the window and major, or with an act-by date, or a retirement, or a plan for change with Admin impact"
 }
