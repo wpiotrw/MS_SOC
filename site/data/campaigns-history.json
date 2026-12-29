@@ -2804,6 +2804,14 @@
 "date":"2026-12-21",
 "group":"community",
 "found":"2026-12-25"
+},
+"https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html":{
+"title":"Anthropic Removes Hidden Claude Desktop Fingerprinting Module, Disables Similar Android and iOS Code",
+"link":"https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html",
+"source":"Hacker News",
+"date":"2026-12-29",
+"group":"community",
+"found":"2026-12-29"
 }
 },
 "final":"2027-04-05",
@@ -5270,14 +5278,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-26",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-27",
 "text":"August 1, 2026."
 },
@@ -5383,6 +5383,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-28",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-29",
 "text":"August 1, 2026."
 },
 {
@@ -6169,7 +6177,7 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-28",
+"seen":"2026-12-29",
 "text":"early February 2026."
 },
 {
@@ -6177,7 +6185,7 @@
 "key":"#0",
 "was":"Jul 2027",
 "now":"Feb 2027",
-"seen":"2026-12-28",
+"seen":"2026-12-29",
 "text":"February 2027."
 },
 {
@@ -8104,6 +8112,14 @@
 "date":"2026-12-02",
 "group":"microsoft",
 "found":"2026-12-19"
+},
+"https://daily.entra.news/day/2026-12-29/":{
+"title":"Global Secure Access macOS release adds Cloud Firewall source IP support — 29 December 2026",
+"link":"https://daily.entra.news/day/2026-12-29/",
+"source":"Daily Entra News",
+"date":"2026-12-29",
+"group":"community",
+"found":"2026-12-29"
 }
 },
 "final":null,
@@ -8216,6 +8232,63 @@
 "posts":[
 "MC1602018",
 "MC1602078"
+]
+},
+"c-item-mc1609347":{
+"firstSeen":"2026-12-29",
+"lastSeen":"2026-12-29",
+"name":"Select offerings retirement and transition guidance",
+"status":"Active",
+"members":[
+"MC1609347",
+"item:MC1609347"
+],
+"log":[
+{
+"date":"2026-12-29",
+"id":"MC1609347",
+"what":"Entered the brief (Message Center)",
+"before":"",
+"after":"Microsoft 365 Education portfolio update: select offerings retirement and transition guidance",
+"title":"Office 365 A1, Student Use Benefit and free Exchange Online for alumni retire: A1 end of sale 1 May 2027, all affected Education offerings 1 January 2028",
+"link":"https://mc.merill.net/message/MC1609347"
+}
+],
+"milestones":{
+"MC1609347|posted":{
+"date":"2026-12-29",
+"label":"29 Dec 2026",
+"text":"Posted: Microsoft 365 Education portfolio update: select offerings retirement and transition guidance"
+},
+"MC1609347|no act by date stated by microsoft office a end of sale all #0":{
+"date":"2027-05-01",
+"label":"1 May 2027",
+"text":"Office 365 A1 end of sale 1 May 2027, all affected offerings end of sale and retirement 1 January 2028"
+},
+"MC1609347|no act by date stated by microsoft office a end of sale all #1":{
+"date":"2028-01-01",
+"label":"1 Jan 2028",
+"text":"Office 365 A1 end of sale 1 May 2027, all affected offerings end of sale and retirement 1 January 2028"
+}
+},
+"moves":[],
+"materials":{
+"https://mc.merill.net/message/MC1609347":{
+"title":"Microsoft 365 Education portfolio update: select offerings retirement and transition guidance",
+"link":"https://mc.merill.net/message/MC1609347",
+"source":"Message Center",
+"id":"MC1609347",
+"date":"2026-12-29",
+"updated":"2026-12-29",
+"group":"microsoft",
+"found":"2026-12-29"
+}
+},
+"final":"2028-01-01",
+"type":"Retirement",
+"tech":"Microsoft 365",
+"posts":[
+"MC1609347"
 ]
 },
 "c-sms-voice-retirement":{
@@ -10137,6 +10210,14 @@
 "date":"2026-12-29",
 "group":"community",
 "found":"2026-12-29"
+},
+"https://www.bleepingcomputer.com/news/microsoft/microsoft-defender-fails-to-block-malicious-sites-on-iphones/":{
+"title":"Microsoft Defender fails to block malicious sites on iPhones",
+"link":"https://www.bleepingcomputer.com/news/microsoft/microsoft-defender-fails-to-block-malicious-sites-on-iphones/",
+"source":"BleepingComputer",
+"date":"2026-12-29",
+"group":"community",
+"found":"2026-12-29"
 }
 },
 "final":"2027-07-01",
@@ -11049,7 +11130,7 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-28",
+"seen":"2026-12-29",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -11057,7 +11138,7 @@
 "key":"rollout begins in early and is expected to complete by late#1",
 "was":"late Jun 2026",
 "now":"late Mar 2026",
-"seen":"2026-12-28",
+"seen":"2026-12-29",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -23807,6 +23888,46 @@
 "title":"Dynamics 365 Project Operations: Enable Scheduled Vendor Invoices Auto-Matching and Confirmation",
 "source":"Microsoft 365 Roadmap",
 "link":"https://www.microsoft.com/microsoft-365/roadmap?id=582577"
+},
+{
+"day":"2026-12-29",
+"cid":"c-mc1567258",
+"type":"material",
+"name":"Update to the latest app version to maintain file access",
+"group":"community",
+"title":"Anthropic Removes Hidden Claude Desktop Fingerprinting Module, Disables Similar Android and iOS Code",
+"source":"Hacker News",
+"link":"https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html"
+},
+{
+"day":"2026-12-29",
+"cid":"c-item-entra-gsa-cloud-firewall-clients-ga-2026-12-18",
+"type":"material",
+"name":"Global Secure Access cloud firewall is generally available for Windows, iOS and Android clients (macOS still…",
+"group":"community",
+"title":"Global Secure Access macOS release adds Cloud Firewall source IP support — 29 December 2026",
+"source":"Daily Entra News",
+"link":"https://daily.entra.news/day/2026-12-29/"
+},
+{
+"day":"2026-12-29",
+"cid":"c-item-mc1609347",
+"type":"new",
+"name":"Select offerings retirement and transition guidance",
+"ctype":"Retirement",
+"tech":"Microsoft 365",
+"next":"1 May 2027",
+"text":"Office 365 A1, Student Use Benefit and free Exchange Online for alumni retire: A1 end of sale 1 May 2027, all affected Education offerings 1 January 2028"
+},
+{
+"day":"2026-12-29",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"Microsoft Defender fails to block malicious sites on iPhones",
+"source":"BleepingComputer",
+"link":"https://www.bleepingcomputer.com/news/microsoft/microsoft-defender-fails-to-block-malicious-sites-on-iphones/"
 }
 ],
 "archive":{
