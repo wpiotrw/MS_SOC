@@ -26855,6 +26855,9 @@ konczy sie kodem 1 po wyjatku (bez stempla), guard_runs.py czyta fresh/threats.j
 29 XII 2026, #9 - naprawiacz: piec stempli fresh/*.json 9 h przy limicie 8 h, bo GitHub uruchomil tylko 23 z ~64
 zaplanowanych przebiegow fpa-tenant.yml (21-28 XII, luki do 11 h); dodany drugi cron "47 1-22/3 * * *" (co 1,5 h), limit 8 h
 bez zmian. Tego dnia #8 (site/ 96 %) ustapilo samo po spakowaniu stanu (239,2 MB, 91 %).
+Drugi przebieg naprawiacza tego dnia dolozyl droge poza harmonogramem: code-refresh.yml (biegnie po wiekszosci nocnych
+workflow) ma krok "Watchdog" - stempel tenant > 5 h, brak przebiegu fpa-tenant od 4 h i zaden nie czeka -> workflow_dispatch
+fpa-tenant.yml (permissions actions: write); bez petli przy nieudanym odczycie (warunek 4 h).
 
 **§5ij (17 XII 2026)** — "GRAPH PERMISSIONS · LAST 7 DAYS" NA GORZE ZAKLADKI GRAPH API. Piotr: "sekcja z uprawnieniami
 nowymi / zaktualizowanymi / usunietymi z ostatnich 7 dni"; po czterech makietach: "duze zielone napisy psuja widok",

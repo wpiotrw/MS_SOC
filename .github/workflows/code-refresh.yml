@@ -30,6 +30,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # §5ik #9: the watchdog step below may start the tenant snapshot (workflow_dispatch)
 
 concurrency:
   group: swa-deploy
@@ -43,6 +44,38 @@ jobs:
         with:
           ref: main
           fetch-depth: 1
+
+      # §5ik #9 (29 XII 2026): GitHub drops scheduled runs of fpa-tenant.yml at night (28/29 XII: 00:15 and 03:15 never
+      # started, 22:21 -> 06:58 = 8.6 h, the guard's 8 h freshness limit for site/data/fresh/*.json tripped). This job runs
+      # after most night workflows, so it restarts the snapshot when the tenant stamp is older than 5 h AND no fpa-tenant
+      # run was created in the last 4 h AND none is queued or running - a missed schedule, never a loop on a failing read.
+      - name: Watchdog - restart a missed tenant snapshot (§5ik #9)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' > watchdog.env
+          import datetime as dt, json
+          now = dt.datetime.now(dt.timezone.utc)
+          try:
+              at = json.load(open("site/data/fresh/tenant.json", encoding="utf-8")).get("at") or ""
+              age = (now - dt.datetime.fromisoformat(at.replace("Z", "+00:00"))).total_seconds() / 3600
+          except Exception:
+              age = 99.0
+          print("age=%.1f" % age)
+          PY
+          . ./watchdog.env
+          runs=$(gh api "repos/${{ github.repository }}/actions/workflows/fpa-tenant.yml/runs?per_page=5")
+          busy=$(echo "$runs" | jq '[.workflow_runs[] | select(.status != "completed")] | length')
+          last=$(echo "$runs" | jq -r '.workflow_runs[0].created_at // "1970-01-01T00:00:00Z"')
+          since=$(( ( $(date -u +%s) - $(date -u -d "$last" +%s) ) / 3600 ))
+          echo "tenant stamp ${age} h old; newest fpa-tenant run created ${since} h ago; ${busy} queued or running"
+          if awk "BEGIN{exit !($age > 5)}" && [ "$since" -ge 4 ] && [ "$busy" = 0 ]; then
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/fpa-tenant.yml/dispatches" -f ref=main
+            echo "dispatched fpa-tenant.yml"
+          fi
+          rm -f watchdog.env
 
       # §0h (30 IX 2026): pack site/history and old data states, drop what is older than 30 days by
       # the DATE IN THE FILE NAME (the old `find -mtime +30` never matched on a fresh clone). The
