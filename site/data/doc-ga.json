@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T01:08:14Z",
+ "generated": "2026-12-29T07:03:42Z",
  "source": "tools/doc_ga.py (CLAUDE.md 5eo)",
  "sources": [
   {
@@ -13,9 +13,9 @@
    "name": "Microsoft Entra documentation",
    "url": "https://github.com/MicrosoftDocs/entra-docs",
    "state": "ok",
-   "commits": 96,
-   "events": 13,
-   "since": "2026-10-29"
+   "commits": 85,
+   "events": 11,
+   "since": "2026-10-30"
   }
  ],
  "events": [
