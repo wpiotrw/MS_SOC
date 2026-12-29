@@ -26852,6 +26852,9 @@ fresh/apisurfaces.json "at" (8 h) zamiast api-surfaces.json "read" (80 h) - suro
 threats.py tylko przy zmianie, wiec falszywy alarm; fpa-tenant.yml po udanym threats.py robi `stamp.py threats`, threats.py
 konczy sie kodem 1 po wyjatku (bez stempla), guard_runs.py czyta fresh/threats.json "at" (8 h) zamiast kql-found.json
 "generated" (30 h) - surowiej, awaria threats.py nadal widoczna.
+29 XII 2026, #9 - naprawiacz: piec stempli fresh/*.json 9 h przy limicie 8 h, bo GitHub uruchomil tylko 23 z ~64
+zaplanowanych przebiegow fpa-tenant.yml (21-28 XII, luki do 11 h); dodany drugi cron "47 1-22/3 * * *" (co 1,5 h), limit 8 h
+bez zmian. Tego dnia #8 (site/ 96 %) ustapilo samo po spakowaniu stanu (239,2 MB, 91 %).
 
 **§5ij (17 XII 2026)** — "GRAPH PERMISSIONS · LAST 7 DAYS" NA GORZE ZAKLADKI GRAPH API. Piotr: "sekcja z uprawnieniami
 nowymi / zaktualizowanymi / usunietymi z ostatnich 7 dni"; po czterech makietach: "duze zielone napisy psuja widok",
