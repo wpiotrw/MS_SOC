@@ -2854,6 +2854,56 @@
      "says": "A skill bundled in a plugin is governed by the plugin's controls; an individual skill inside a package cannot be blocked, and skills used in Word, Excel and PowerPoint are stored in OneDrive."
     }
    ]
+  },
+  {
+   "key": "copilot-spacexsi-grok-subprocessor",
+   "ids": [
+    "MC1595002"
+   ],
+   "title": "Grok models in Copilot through SpaceXSI as a Microsoft subprocessor (on by default from 21 January 2027)",
+   "scriptable": false,
+   "checked": "2026-12-29",
+   "why": "The control is the SpaceXSI entry on the 'AI providers operating as Microsoft subprocessors' page in the Microsoft 365 admin center (Copilot > Settings), set by an AI Administrator or Global Administrator; Microsoft Learn documents no Graph, Exchange Online or Teams PowerShell surface for it, so no script is offered.",
+   "sources": [
+    {
+     "t": "Message Center MC1595002",
+     "u": "https://deltapulse.app/item/MC1595002",
+     "says": "The SpaceXSI subprocessor setting rolls out from 15 December 2026 with no option selected and is switched to 'All users' on 21 January 2027 for tenants that did not configure it; select 'No users' before then to keep it off. Grok also needs usage-based billing, stays off by default in the EU/EFTA and is not offered in US Gov Cloud."
+    },
+    {
+     "t": "SpaceXSI as a subprocessor in Microsoft Online Services",
+     "u": "https://learn.microsoft.com/copilot/implement/spacexsi-subprocessor",
+     "says": "The setting is changed in the Microsoft 365 admin center under Copilot > Settings > AI providers operating as Microsoft subprocessors > SpaceXSI, for all users or chosen users and groups; Grok in Copilot Cowork also needs usage-based billing."
+    },
+    {
+     "t": "Assign AI provider access to users and groups",
+     "u": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
+     "says": "Provider access can be limited to users or Microsoft Entra ID security groups; the assignment applies at the provider level across Copilot experiences.",
+     "unread": true
+    }
+   ]
+  },
+  {
+   "key": "copilot-cowork-mistral-large",
+   "ids": [
+    "MC1595000"
+   ],
+   "title": "Mistral Large 4 in Copilot Cowork (Frontier), off by default",
+   "scriptable": false,
+   "checked": "2026-12-29",
+   "why": "Mistral AI is turned on in the Microsoft 365 admin center under Copilot > Settings > AI providers operating as independent processors, with acceptance of Mistral's terms; Microsoft Learn documents no PowerShell or Graph surface for it, so there is nothing to script.",
+   "sources": [
+    {
+     "t": "Message Center MC1595000",
+     "u": "https://deltapulse.app/item/MC1595000",
+     "says": "Mistral Large 4 rolls out to Frontier customers through Copilot Cowork by late December 2026, disabled by default; an administrator enables it, accepts Mistral's terms (Mistral is an independent processor, Microsoft's DPA does not apply), and users also need usage-based billing for Cowork."
+    },
+    {
+     "t": "Use the Mistral AI Large model in Microsoft Online Services (Copilot Cowork)",
+     "u": "https://learn.microsoft.com/copilot/implement/mistral-ai-large",
+     "says": "An AI Administrator or Global Administrator selects Mistral AI under AI providers operating as independent processors, agrees to the legal terms and chooses all users or specific users and groups."
+    }
+   ]
   }
  ]
 }
