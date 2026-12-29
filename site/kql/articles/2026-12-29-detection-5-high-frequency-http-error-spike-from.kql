@@ -1,0 +1,32 @@
+// title: Detection 5: High-Frequency HTTP Error Spike from Single Source IP Against Web Application Paths
+// date: 2026-12-29
+// product: Sentinel
+// tables: CommonSecurityLog
+// purpose: From the article: Detection Engineering Brief - Tuesday, December 29, 2026
+// source: https://devsecopsdadattack.com/2026-12-29-detection-engineering-brief-tuesday-december-29-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+CommonSecurityLog
+| where TimeGenerated > ago(1d)
+| where toint(ResponseCode) between (400 .. 599)
+| where isnotempty(RequestURL)
+| summarize
+    RequestCount = count(),
+    DistinctPaths = dcount(RequestURL),
+    SamplePaths = make_set(RequestURL, 5),
+    Ports = make_set(DestinationPort, 10),
+    DeviceVendors = make_set(DeviceVendor, 5),
+    DeviceProducts = make_set(DeviceProduct, 5)
+    by SourceIP, bin(TimeGenerated, 10m)
+| where RequestCount >= 20 and DistinctPaths >= 5
+| project
+    TimeGenerated,
+    SourceIP,
+    RequestCount,
+    DistinctPaths,
+    SamplePaths,
+    Ports,
+    DeviceVendors,
+    DeviceProducts
+| order by RequestCount desc

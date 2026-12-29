@@ -1,0 +1,51 @@
+// title: Detection 4: Non-Browser Process Making Repeated Outbound Connections to Same External IP at Regular Intervals
+// date: 2026-12-29
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents
+// purpose: From the article: Detection Engineering Brief - Tuesday, December 29, 2026
+// source: https://devsecopsdadattack.com/2026-12-29-detection-engineering-brief-tuesday-december-29-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+DeviceNetworkEvents
+| where Timestamp > ago(1d)
+| where ActionType == "ConnectionSuccess"
+| where RemoteIPType == "Public"
+| where InitiatingProcessFileName !in~ (
+    "chrome.exe", "msedge.exe", "firefox.exe", "iexplore.exe",
+    "MsMpEng.exe", "svchost.exe", "OneDrive.exe", "Teams.exe",
+    "SearchApp.exe", "backgroundTaskHost.exe", "WaAppAgent.exe",
+    "WindowsAzureGuestAgent.exe", "MicrosoftEdgeUpdate.exe",
+    "GoogleUpdate.exe", "OfficeClickToRun.exe", "SpeechRuntime.exe",
+    "Widgets.exe", "msedgewebview2.exe"
+  )
+| summarize
+    ConnectionCount = count(),
+    FirstSeen = min(Timestamp),
+    LastSeen = max(Timestamp),
+    Ports = make_set(RemotePort, 20),
+    SampleUrls = make_set(RemoteUrl, 5)
+    by DeviceName, DeviceId, InitiatingProcessFileName, InitiatingProcessFolderPath,
+       InitiatingProcessCommandLine, InitiatingProcessAccountName,
+       InitiatingProcessAccountDomain, RemoteIP
+| where ConnectionCount >= 20
+| extend DurationMinutes = datetime_diff('minute', LastSeen, FirstSeen)
+| where DurationMinutes >= 30
+| extend AvgIntervalMinutes = round(toreal(DurationMinutes) / toreal(ConnectionCount), 2)
+| project
+    DeviceName,
+    DeviceId,
+    InitiatingProcessFileName,
+    InitiatingProcessFolderPath,
+    InitiatingProcessCommandLine,
+    InitiatingProcessAccountName,
+    InitiatingProcessAccountDomain,
+    RemoteIP,
+    ConnectionCount,
+    DurationMinutes,
+    AvgIntervalMinutes,
+    FirstSeen,
+    LastSeen,
+    Ports,
+    SampleUrls
+| order by ConnectionCount desc

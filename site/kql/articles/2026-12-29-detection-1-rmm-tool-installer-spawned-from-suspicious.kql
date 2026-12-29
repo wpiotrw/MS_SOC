@@ -1,0 +1,31 @@
+// title: Detection 1: RMM Tool Installer Spawned from Suspicious Parent Process
+// date: 2026-12-29
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: From the article: Detection Engineering Brief - Tuesday, December 29, 2026
+// source: https://devsecopsdadattack.com/2026-12-29-detection-engineering-brief-tuesday-december-29-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where tolower(FileName) has_any ("screenconnect", "anydesk", "connectwisecontrol")
+    and FileName endswith ".exe"
+| where InitiatingProcessFileName in~ (
+    "chrome.exe", "msedge.exe", "firefox.exe", "iexplore.exe",
+    "outlook.exe", "thunderbird.exe", "winword.exe", "excel.exe",
+    "powerpnt.exe", "mshta.exe", "wscript.exe", "cscript.exe"
+  )
+| project
+    Timestamp,
+    DeviceName,
+    DeviceId,
+    AccountName,
+    AccountDomain,
+    FileName,
+    FolderPath,
+    ProcessCommandLine,
+    InitiatingProcessFileName,
+    InitiatingProcessFolderPath,
+    InitiatingProcessCommandLine
+| order by Timestamp desc

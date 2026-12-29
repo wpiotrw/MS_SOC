@@ -1,0 +1,38 @@
+// title: Detection 3: RMM Session Activity Correlated with Non-Admin Account Logon Outside Business Hours
+// date: 2026-12-29
+// product: Defender for Endpoint
+// tables: DeviceLogonEvents, DeviceProcessEvents
+// purpose: From the article: Detection Engineering Brief - Tuesday, December 29, 2026
+// source: https://devsecopsdadattack.com/2026-12-29-detection-engineering-brief-tuesday-december-29-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let RMMActivity = DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where InitiatingProcessFileName in~ (
+    "ScreenConnect.ClientService.exe",
+    "ScreenConnect.WindowsClient.exe",
+    "AnyDesk.exe"
+  )
+    or tolower(FileName) has_any ("screenconnect", "anydesk")
+| project DeviceName, RMMTime = Timestamp, AccountName, AccountDomain, RMMFileName = FileName;
+let OffHoursLogons = DeviceLogonEvents
+| where Timestamp > ago(7d)
+| where hourofday(Timestamp) < 6 or hourofday(Timestamp) >= 20
+| where LogonType in~ ("Interactive", "RemoteInteractive", "Network")
+| project DeviceName, LogonTime = Timestamp, AccountName, AccountDomain, LogonType, RemoteIP;
+RMMActivity
+| join kind=inner OffHoursLogons on DeviceName, AccountName, AccountDomain
+| extend TimeDeltaMinutes = datetime_diff('minute', RMMTime, LogonTime)
+| where TimeDeltaMinutes between (-10 .. 10)
+| project
+    RMMTime,
+    LogonTime,
+    TimeDeltaMinutes,
+    DeviceName,
+    AccountName,
+    AccountDomain,
+    RMMFileName,
+    LogonType,
+    RemoteIP
+| order by RMMTime desc
