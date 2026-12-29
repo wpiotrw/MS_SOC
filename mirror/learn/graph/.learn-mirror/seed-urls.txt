@@ -151,6 +151,8 @@ https://learn.microsoft.com/en-us/graph/api/resources/security-alerttemplate
 https://learn.microsoft.com/en-us/graph/api/resources/security-auditdata-derived-types
 https://learn.microsoft.com/en-us/graph/api/resources/security-auditlogquery
 https://learn.microsoft.com/en-us/graph/api/resources/security-auditlogrecordtype
+https://learn.microsoft.com/en-us/graph/api/resources/security-automation-integrations-overview
+https://learn.microsoft.com/en-us/graph/api/resources/security-automation-playbooks-overview
 https://learn.microsoft.com/en-us/graph/api/resources/security-automation-rules-overview
 https://learn.microsoft.com/en-us/graph/api/resources/security-casemanagement-case
 https://learn.microsoft.com/en-us/graph/api/resources/security-casemanagement-caseslapolicyentry
