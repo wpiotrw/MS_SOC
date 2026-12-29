@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T17:22:05Z",
+ "generated": "2026-12-29T21:32:57Z",
  "day": "2026-12-29",
  "spec": "5gi",
  "window": {
@@ -17,23 +17,7 @@
   ]
  },
  "mustCover": 4,
- "uncovered": [
-  {
-   "id": "MC1609347",
-   "title": "Microsoft 365 Education portfolio update: select offerings retirement and transition guidance",
-   "why": [
-    "major",
-    "retirement"
-   ],
-   "action": null,
-   "tech": [
-    "Microsoft 365 suite"
-   ],
-   "first": "2026-12-29",
-   "summary": "",
-   "link": "https://mc.merill.net/message/MC1609347"
-  }
- ],
+ "uncovered": [],
  "skipped": [],
  "viaCampaign": [],
  "rule": "new in the window and major, or with an act-by date, or a retirement, or a plan for change with Admin impact"
