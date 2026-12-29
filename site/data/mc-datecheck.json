@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-28T22:32:22Z",
- "day": "2026-12-28",
+ "generated": "2026-12-29T03:12:22Z",
+ "day": "2026-12-29",
  "spec": "5gf",
- "source": "site/data/campaigns.json (2026-12-28)",
- "count": 49,
+ "source": "site/data/campaigns.json (2026-12-29)",
+ "count": 48,
  "byMc": {
   "MC1426371": {
    "says": [
@@ -2161,26 +2161,6 @@
     }
    ],
    "verdict": "differs"
-  },
-  "MC1458474": {
-   "says": [],
-   "others": [],
-   "moved": [],
-   "newer": [
-    {
-     "id": "MC1435782",
-     "date": "2026-09-29",
-     "title": "Microsoft Entra ID: Retirement of custom CSS positioning properties in custom branding"
-    }
-   ],
-   "why": [],
-   "campaigns": [
-    {
-     "id": "c-mc1435782",
-     "name": "Custom CSS layout properties in company branding retiring"
-    }
-   ],
-   "verdict": "newer"
   },
   "MC1448373": {
    "says": [],
