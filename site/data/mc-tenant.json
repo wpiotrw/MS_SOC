@@ -8771,21 +8771,22 @@
    "major": false,
    "actionBy": null,
    "start": "2026-09-28",
-   "end": "2026-12-31",
-   "modified": "2026-10-22",
+   "end": "2027-03-01",
+   "modified": "2026-12-30",
    "tags": [
     "New feature",
     "Updated message",
     "User impact"
    ],
-   "summary": "Updated October 22, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] The SharePoint mobile app for iOS and Android is redesigned around the personalized SharePoint Discover experience, bringing your most relevant files, sites, people, and news together in one place, with improved site browsing, in-app file previews, refreshed news and search, dark mode, and better p…",
+   "summary": "Updated December 30, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] The SharePoint mobile app for iOS and Android is redesigned around the personalized SharePoint Discover experience, bringing your most relevant files, sites, people, and news together in one place, with improved site browsing, in-app file previews, refreshed news and search, dark mode, and better …",
    "when": null,
    "prepare": null,
    "dates": [
-    "Updated October 22, 2026: We have updated the timeline.",
-    "General Availability (Worldwide, GCC, GCC High, DoD): We will begin rolling out late October 2026 (previously mid-October) and expect to complete by end of November 2026 (previously mid-October)."
+    "Updated December 30, 2026: We have updated the timeline.",
+    "General Availability (Worldwide, GCC, GCC High, DoD): iOS experience began rolling out late October 2026 and is now available.",
+    "Android is expected to complete by end of January 2027 (previously end of November 2026)."
    ],
-   "bodyHash": "10f16c703aad9628",
+   "bodyHash": "3617d490d08a362a",
    "rm": []
   },
   {
@@ -22609,6 +22610,22 @@
    "type": "removed",
    "title": "Microsoft Entra: Strengthening Seamless SSO security with Kerberos channel binding",
    "fields": {}
+  },
+  {
+   "date": "2026-12-30",
+   "id": "MC1480870",
+   "type": "changed",
+   "title": "(Updated) New SharePoint Mobile Experience on iOS and Android",
+   "fields": {
+    "end": [
+     "2026-12-31",
+     "2027-03-01"
+    ],
+    "bodyHash": [
+     "10f16c703aad9628",
+     "3617d490d08a362a"
+    ]
+   }
   }
  ]
 }

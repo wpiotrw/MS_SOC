@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-30T14:42:07Z",
+ "generated": "2026-12-30T23:03:32Z",
  "source": "tools/doc_ga.py (CLAUDE.md 5eo)",
  "sources": [
   {
    "name": "Our Learn copy (mirror/learn)",
    "state": "ok",
-   "pages": 7895,
+   "pages": 7885,
    "events": 0,
    "note": ""
   },

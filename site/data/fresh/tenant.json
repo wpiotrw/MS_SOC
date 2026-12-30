@@ -1,8 +1,8 @@
 {
  "key": "tenant",
- "at": "2026-12-30T14:42Z",
+ "at": "2026-12-30T23:03Z",
  "workflow": "First-party apps tenant snapshot",
- "run": "52771695021",
- "sha": "d28ee6f",
+ "run": "52833513978",
+ "sha": "88b657d",
  "note": ""
 }
