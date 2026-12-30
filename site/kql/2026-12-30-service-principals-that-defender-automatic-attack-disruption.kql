@@ -1,0 +1,20 @@
+// title: Service principals that Defender automatic attack disruption disabled or tried to disable in the last 30 days, with the alert that asked for it and the app's ow
+// date: 2026-12-30
+// product: Defender XDR
+// tables: AlertInfo, DisruptionAndResponseEvents
+// purpose: Every disruption action request that names a ServicePrincipalObjectId or ApplicationId, with its outcome, the triggering alert's title and severity, and the last time it happened. A succeeded request means the disable was initiated; check AuditLogs for the actual 'Disable service principal' change. 
+// source: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-disruptionandresponseevents-table
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 30 Dec 2026 - attack disruption actions on application identities (Defender XDR advanced hunting, preview)
+// Table: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-disruptionandresponseevents-table
+// Preview: the service principal disable action and its ActionType values may change before general availability. Not run against a tenant in this pass.
+DisruptionAndResponseEvents
+| where Timestamp > ago(30d)
+| where isnotempty(ServicePrincipalObjectId) or isnotempty(ApplicationId)
+| summarize Requests = count(), LastSeen = max(Timestamp), Outcomes = make_set(ReportType, 5), Reasons = make_set(FailureReason, 5), AlertIds = make_set(AlertId, 10)
+    by ServicePrincipalObjectId, ApplicationId, ActionType
+| mv-expand AlertId = AlertIds to typeof(string)
+| join kind=leftouter (AlertInfo | where Timestamp > ago(30d) | summarize arg_max(Timestamp, Title, Severity, ServiceSource) by AlertId) on AlertId
+| summarize Requests = max(Requests), LastSeen = max(LastSeen), Outcomes = make_set(Outcomes), Reasons = make_set(Reasons), Alerts = make_set(Title, 5), MaxSeverity = max(Severity)
+    by ServicePrincipalObjectId, ApplicationId, ActionType
+| order by LastSeen desc

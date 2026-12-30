@@ -745,10 +745,8 @@
 "members":[
 "MC1227454",
 "MC1446796",
-"item:MC1446796",
 "MC1447678",
 "MC1469960",
-"item:exchange-crosstenant-freebusy-to-cta",
 "MC1477180",
 "MC1485116",
 "MC1486282",
@@ -762,8 +760,8 @@
 "what":"Message Center end date",
 "before":"2027-01-11",
 "after":"2027-02-15",
-"title":"EWS cross-tenant Free/Busy, MailTips and Calendar Sharing migration to Cross-Tenant Access Policy: GCC High and DoD rollout resumed, completion mid-January 2027",
-"link":"https://deltapulse.app/item/MC1446796"
+"title":"Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
+"link":"https://mc.merill.net/message/MC1446796"
 },
 {
 "date":"2026-12-16",
@@ -789,8 +787,8 @@
 "what":"Date moved",
 "before":"23 Nov 2026",
 "after":"4 Dec 2026",
-"title":"EWS cross-tenant Free/Busy, MailTips and Calendar Sharing migration to Cross-Tenant Access Policy: GCC High and DoD rollout resumed, completion mid-January 2027",
-"link":"https://deltapulse.app/item/MC1446796"
+"title":"Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
+"link":"https://mc.merill.net/message/MC1446796"
 },
 {
 "date":"2026-11-23",
@@ -798,8 +796,8 @@
 "what":"Date moved",
 "before":"late Nov 2026",
 "after":"early Dec 2026",
-"title":"EWS cross-tenant Free/Busy, MailTips and Calendar Sharing migration to Cross-Tenant Access Policy: GCC High and DoD rollout resumed, completion mid-January 2027",
-"link":"https://deltapulse.app/item/MC1446796"
+"title":"Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
+"link":"https://mc.merill.net/message/MC1446796"
 },
 {
 "date":"2026-11-23",
@@ -825,8 +823,8 @@
 "what":"Date moved",
 "before":"6 Nov 2026",
 "after":"23 Nov 2026",
-"title":"EWS cross-tenant Free/Busy, MailTips and Calendar Sharing migration to Cross-Tenant Access Policy: GCC High and DoD rollout resumed, completion mid-January 2027",
-"link":"https://deltapulse.app/item/MC1446796"
+"title":"Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
+"link":"https://mc.merill.net/message/MC1446796"
 },
 {
 "date":"2026-11-09",
@@ -834,8 +832,8 @@
 "what":"Date moved",
 "before":"early Nov 2026",
 "after":"late Nov 2026",
-"title":"EWS cross-tenant Free/Busy, MailTips and Calendar Sharing migration to Cross-Tenant Access Policy: GCC High and DoD rollout resumed, completion mid-January 2027",
-"link":"https://deltapulse.app/item/MC1446796"
+"title":"Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
+"link":"https://mc.merill.net/message/MC1446796"
 },
 {
 "date":"2026-11-09",
@@ -861,8 +859,8 @@
 "what":"Date moved",
 "before":"20 Oct 2026",
 "after":"30 Oct 2026",
-"title":"EWS cross-tenant Free/Busy, MailTips and Calendar Sharing migration to Cross-Tenant Access Policy: GCC High and DoD rollout resumed, completion mid-January 2027",
-"link":"https://deltapulse.app/item/MC1446796"
+"title":"Migrate Free/Busy, MailTips, and Calendar Sharing before EWS deprecation",
+"link":"https://mc.merill.net/message/MC1446796"
 },
 {
 "date":"2026-10-30",
@@ -3130,6 +3128,14 @@
 "date":"2026-12-29",
 "group":"community",
 "found":"2026-12-29"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2018-8256":{
+"title":"CVE-2018-8256 Microsoft PowerShell Remote Code Execution Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2018-8256",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-29",
+"group":"microsoft",
+"found":"2026-12-30"
 }
 },
 "final":"2026-11-30",
@@ -5294,14 +5300,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-27",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-28",
 "text":"August 1, 2026."
 },
@@ -5407,6 +5405,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-29",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-30",
 "text":"August 1, 2026."
 },
 {
@@ -6209,7 +6215,7 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-29",
+"seen":"2026-12-30",
 "text":"early February 2026."
 },
 {
@@ -6217,7 +6223,7 @@
 "key":"#0",
 "was":"Jul 2027",
 "now":"Feb 2027",
-"seen":"2026-12-29",
+"seen":"2026-12-30",
 "text":"February 2027."
 },
 {
@@ -8291,6 +8297,73 @@
 "MC1609347"
 ]
 },
+"c-item-mc1610553":{
+"firstSeen":"2026-12-30",
+"lastSeen":"2026-12-30",
+"name":"Microsoft AutoUpdate 4.87 is available for Mac: update by January 31",
+"status":"Active",
+"members":[
+"MC1610553",
+"item:MC1610553"
+],
+"log":[
+{
+"date":"2026-12-30",
+"id":"MC1610553",
+"what":"Entered the brief (Deadlines)",
+"before":"",
+"after":"Microsoft AutoUpdate 4.87 or later must be on every Mac by 31 January 2027: older MAU rejects all Office updates, security fixes included, after Apple retires the signing authority on 1 February",
+"title":"Microsoft AutoUpdate 4.87 or later must be on every Mac by 31 January 2027: older MAU rejects all Office updates, security fixes included, after Apple retires the signing authority on 1 February",
+"link":"https://mc.merill.net/message/MC1610553"
+}
+],
+"milestones":{
+"MC1610553|general availability worldwide gcc gcc high dod we will begi#0":{
+"date":"2026-12-15",
+"label":"mid Dec 2026",
+"text":"We will begin rolling out on mid-December 2026 and expect to complete by early February 2027."
+},
+"MC1610553|posted":{
+"date":"2026-12-30",
+"label":"30 Dec 2026",
+"text":"Posted: Microsoft AutoUpdate 4.87 is available for Mac: update by January 31"
+},
+"MC1610553|install microsoft autoupdate mau or later by to ensure micro#0":{
+"date":"2027-01-31",
+"label":"31 Jan 2027",
+"text":"Install Microsoft AutoUpdate (MAU) 4.87 or later by January 31, 2027 to ensure Microsoft apps can continue to receive updates ."
+},
+"MC1610553|microsoft is replacing its installer certificate because app#0":{
+"date":"2027-02-01",
+"label":"1 Feb 2027",
+"text":"Microsoft is replacing its installer certificate because Apple is retiring the authority that issued it on February 1, 2027."
+},
+"MC1610553|general availability worldwide gcc gcc high dod we will begi#1":{
+"date":"2027-02-05",
+"label":"early Feb 2027",
+"text":"We will begin rolling out on mid-December 2026 and expect to complete by early February 2027."
+}
+},
+"moves":[],
+"materials":{
+"https://mc.merill.net/message/MC1610553":{
+"title":"Microsoft AutoUpdate 4.87 is available for Mac: update by January 31",
+"link":"https://mc.merill.net/message/MC1610553",
+"source":"Message Center",
+"id":"MC1610553",
+"date":"2026-12-30",
+"updated":"2026-12-30",
+"group":"microsoft",
+"found":"2026-12-30"
+}
+},
+"final":"2027-02-05",
+"type":"Retirement",
+"tech":"Microsoft 365",
+"posts":[
+"MC1610553"
+]
+},
 "c-sms-voice-retirement":{
 "firstSeen":"2026-10-09",
 "lastSeen":"2026-12-30",
@@ -10218,6 +10291,14 @@
 "date":"2026-12-29",
 "group":"community",
 "found":"2026-12-29"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-62701":{
+"title":"CVE-2026-62701 Windows Telephony Service Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-62701",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-29",
+"group":"microsoft",
+"found":"2026-12-30"
 }
 },
 "final":"2027-07-01",
@@ -11162,7 +11243,7 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-29",
+"seen":"2026-12-30",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -11170,7 +11251,7 @@
 "key":"rollout begins in early and is expected to complete by late#1",
 "was":"late Jun 2026",
 "now":"late Mar 2026",
-"seen":"2026-12-29",
+"seen":"2026-12-30",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -12035,8 +12116,8 @@
 "members":[
 "MC1325414",
 "MC1325414-enforcement",
-"item:MC1325414",
-"MC1400824"
+"MC1400824",
+"item:entra-telephony-risk-captcha-2026-10-14"
 ],
 "log":[
 {
@@ -12054,8 +12135,8 @@
 "what":"Message Center end date",
 "before":"2026-12-21",
 "after":"2027-05-03",
-"title":"Entra SSPR stops accepting directory contact details for verification: enforcement moves from November 2026 to March 2027",
-"link":"https://deltapulse.app/item/MC1325414"
+"title":"Microsoft Entra ID SSPR will require registered authentication methods starting November 9, 2026",
+"link":"https://mc.merill.net/message/MC1325414"
 },
 {
 "date":"2026-12-09",
@@ -12063,8 +12144,8 @@
 "what":"Microsoft edited the post text",
 "before":"",
 "after":"see the post",
-"title":"Entra SSPR stops accepting directory contact details for verification: enforcement moves from November 2026 to March 2027",
-"link":"https://deltapulse.app/item/MC1325414"
+"title":"Microsoft Entra ID SSPR will require registered authentication methods starting November 9, 2026",
+"link":"https://mc.merill.net/message/MC1325414"
 },
 {
 "date":"2026-12-08",
@@ -12072,8 +12153,8 @@
 "what":"Microsoft's update note",
 "before":"",
 "after":"We have updated the timeline and content.",
-"title":"Entra SSPR stops accepting directory contact details for verification: enforcement moves from November 2026 to March 2027",
-"link":"https://deltapulse.app/item/MC1325414"
+"title":"Microsoft Entra ID SSPR will require registered authentication methods starting November 9, 2026",
+"link":"https://mc.merill.net/message/MC1325414"
 },
 {
 "date":"2026-12-08",
@@ -12081,8 +12162,8 @@
 "what":"Microsoft moved the date",
 "before":"mid Nov 2026",
 "after":"Mar 2027",
-"title":"Entra SSPR stops accepting directory contact details for verification: enforcement moves from November 2026 to March 2027",
-"link":"https://deltapulse.app/item/MC1325414"
+"title":"Microsoft Entra ID SSPR will require registered authentication methods starting November 9, 2026",
+"link":"https://mc.merill.net/message/MC1325414"
 },
 {
 "date":"2026-12-08",
@@ -12244,11 +12325,6 @@
 "date":"2026-11-06",
 "label":"6 Nov 2026",
 "text":"Act by this date (Message Center)"
-},
-"MC1325414|enforcement no day stated by microsoft previously act by#0":{
-"date":"2026-11-09",
-"label":"9 Nov 2026",
-"text":"Enforcement March 2027, no day stated by Microsoft (previously November 2026, act by 9 November 2026)"
 },
 "MC1325414|previously early through mid#0":{
 "date":"2026-11-15",
@@ -23601,6 +23677,166 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"day":"2026-12-30",
+"cid":"c-mc1552387",
+"type":"material",
+"name":"Microsoft Defender for Identity classic alerts (Remote code execution attempt and pass-the-hash)",
+"group":"microsoft",
+"title":"CVE-2018-8256 Microsoft PowerShell Remote Code Execution Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2018-8256"
+},
+{
+"day":"2026-12-30",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-122505 Windows EAP-TTLS Remote Code Execution Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122505"
+},
+{
+"day":"2026-12-30",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-122560 Windows Host Guardian Service Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122560"
+},
+{
+"day":"2026-12-30",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-119856 Win32k Information Disclosure Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119856"
+},
+{
+"day":"2026-12-30",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-119872 Windows USB Driver Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119872"
+},
+{
+"day":"2026-12-30",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-69898 Windows Kernel Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69898"
+},
+{
+"day":"2026-12-30",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-83830 Windows COM+ Event System Service Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-83830"
+},
+{
+"day":"2026-12-30",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-87709 Windows Host Guardian Service Tampering Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87709"
+},
+{
+"day":"2026-12-30",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-69386 Microsoft Windows Media Foundation Remote Code Execution Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69386"
+},
+{
+"day":"2026-12-30",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-69617 Windows Resilient File System (ReFS) Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69617"
+},
+{
+"day":"2026-12-30",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-69720 Windows MIDI Service Module Elevation of Privileges Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69720"
+},
+{
+"day":"2026-12-30",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-62703 Windows DWM Core Library Information Disclosure Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-62703"
+},
+{
+"day":"2026-12-30",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2026-62701 Windows Telephony Service Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-62701"
+},
+{
+"day":"2026-12-30",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"microsoft",
+"title":"CVE-2018-8256 Microsoft PowerShell Remote Code Execution Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2018-8256"
+},
+{
+"day":"2026-12-30",
+"cid":"c-item-mc1610553",
+"type":"new",
+"name":"Microsoft AutoUpdate 4.87 is available for Mac: update by January 31",
+"ctype":"Retirement",
+"tech":"Microsoft 365",
+"next":"31 Jan 2027",
+"text":"Microsoft AutoUpdate (MAU) 4.87 is now available on Current Channel."
+},
+{
+"day":"2026-12-30",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"microsoft",
+"title":"CVE-2026-62701 Windows Telephony Service Elevation of Privilege Vulnerability",
+"source":"MSRC Security Update Guide",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-62701"
 }
 ],
 "archive":{
@@ -32864,6 +33100,110 @@
 "date":"2026-12-28",
 "group":"microsoft",
 "found":"2026-12-29"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122505":{
+"title":"CVE-2026-122505 Windows EAP-TTLS Remote Code Execution Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122505",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-29",
+"group":"microsoft",
+"found":"2026-12-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122560":{
+"title":"CVE-2026-122560 Windows Host Guardian Service Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122560",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-29",
+"group":"microsoft",
+"found":"2026-12-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119856":{
+"title":"CVE-2026-119856 Win32k Information Disclosure Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119856",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-29",
+"group":"microsoft",
+"found":"2026-12-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119872":{
+"title":"CVE-2026-119872 Windows USB Driver Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119872",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-29",
+"group":"microsoft",
+"found":"2026-12-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69898":{
+"title":"CVE-2026-69898 Windows Kernel Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69898",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-29",
+"group":"microsoft",
+"found":"2026-12-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-83830":{
+"title":"CVE-2026-83830 Windows COM+ Event System Service Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-83830",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-29",
+"group":"microsoft",
+"found":"2026-12-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87709":{
+"title":"CVE-2026-87709 Windows Host Guardian Service Tampering Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87709",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-29",
+"group":"microsoft",
+"found":"2026-12-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69386":{
+"title":"CVE-2026-69386 Microsoft Windows Media Foundation Remote Code Execution Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69386",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-29",
+"group":"microsoft",
+"found":"2026-12-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69617":{
+"title":"CVE-2026-69617 Windows Resilient File System (ReFS) Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69617",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-29",
+"group":"microsoft",
+"found":"2026-12-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69720":{
+"title":"CVE-2026-69720 Windows MIDI Service Module Elevation of Privileges Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69720",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-29",
+"group":"microsoft",
+"found":"2026-12-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-62703":{
+"title":"CVE-2026-62703 Windows DWM Core Library Information Disclosure Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-62703",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-29",
+"group":"microsoft",
+"found":"2026-12-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-62701":{
+"title":"CVE-2026-62701 Windows Telephony Service Elevation of Privilege Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-62701",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-29",
+"group":"microsoft",
+"found":"2026-12-30"
+},
+"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2018-8256":{
+"title":"CVE-2018-8256 Microsoft PowerShell Remote Code Execution Vulnerability",
+"link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2018-8256",
+"source":"MSRC Security Update Guide",
+"date":"2026-12-29",
+"group":"microsoft",
+"found":"2026-12-30"
 }
 },
 "final":"2026-10-13",

@@ -1,0 +1,17 @@
+// title: Macs whose Microsoft AutoUpdate is older than 4.87 and will stop installing Office updates, security fixes included, after 1 February 2027
+// date: 2026-12-30
+// product: Defender for Endpoint
+// tables: DeviceTvmSoftwareInventory
+// purpose: Every macOS device whose inventory lists a Microsoft AutoUpdate version below 4.87, with the version found. The software name in the inventory is matched loosely ('autoupdate'), so confirm the name your tenant reports. Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwareinventory-table
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 30 Dec 2026 - Microsoft AutoUpdate below 4.87 on macOS (MC1610553, act by 31 January 2027)
+// Table: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwareinventory-table
+// The inventory name for MAU is matched loosely; confirm it in your tenant. Not run against a tenant in this pass.
+DeviceTvmSoftwareInventory
+| where OSPlatform =~ "macOS"
+| where SoftwareVendor has "microsoft" and SoftwareName has "autoupdate"
+| extend Ver = parse_version(SoftwareVersion)
+| where Ver < parse_version("4.87")
+| summarize Versions = make_set(SoftwareVersion, 5) by DeviceId, DeviceName
+| order by DeviceName asc

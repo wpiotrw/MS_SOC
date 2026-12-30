@@ -1,5 +1,43 @@
 [
  {
+  "file": "2026-12-30-service-principals-that-defender-automatic-attack-disruption.kql",
+  "title": "Service principals that Defender automatic attack disruption disabled or tried to disable in the last 30 days, with the alert that asked for it and the app's ow",
+  "date": "2026-12-30",
+  "product": "Defender XDR",
+  "tables": [
+   "AlertInfo",
+   "DisruptionAndResponseEvents"
+  ],
+  "purpose": "Every disruption action request that names a ServicePrincipalObjectId or ApplicationId, with its outcome, the triggering alert's title and severity, and the last time it happened. A succeeded request means the disable was initiated; check AuditLogs for the actual 'Disable service principal' change. ",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-disruptionandresponseevents-table",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-30-servers-that-defender-automatic-attack-disruption-isolated-o.kql",
+  "title": "Servers that Defender automatic attack disruption isolated or tried to isolate in the last 30 days, domain controllers and other server roles first",
+  "date": "2026-12-30",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceInfo",
+   "DisruptionAndResponseEvents"
+  ],
+  "purpose": "Disruption action requests on devices joined to the latest DeviceInfo row, kept where the operating system is a Windows Server or Linux server platform, with outcome, failure reason and alert. Review every row for domain controllers, Entra Connect and CA servers. Not run against a tenant in this pas",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-disruptionandresponseevents-table",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-30-macs-whose-microsoft-autoupdate-is-older-than-4.kql",
+  "title": "Macs whose Microsoft AutoUpdate is older than 4.87 and will stop installing Office updates, security fixes included, after 1 February 2027",
+  "date": "2026-12-30",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceTvmSoftwareInventory"
+  ],
+  "purpose": "Every macOS device whose inventory lists a Microsoft AutoUpdate version below 4.87, with the version found. The software name in the inventory is matched loosely ('autoupdate'), so confirm the name your tenant reports. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwareinventory-table",
+  "kind": "brief"
+ },
+ {
   "file": "articles/2026-12-29-detection-5-high-frequency-http-error-spike-from.kql",
   "title": "Detection 5: High-Frequency HTTP Error Spike from Single Source IP Against Web Application Paths",
   "date": "2026-12-29",
@@ -80,7 +118,10 @@
   ],
   "purpose": "Lists every target whose request was failed or skipped with UserIsExcludedFromAutomatedActions or DeviceIsExcludedFromAutomatedActions, how often and on which alerts, so the exclusion list can be reviewed against real attacks rather than kept by habit. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-disruptionandresponseevents-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-30"
+  ]
  },
  {
   "file": "2026-12-29-failed-attack-disruption-requests-joined-to-the-alert.kql",
@@ -93,7 +134,10 @@
   ],
   "purpose": "Joins action request events to AlertInfo on AlertId (the join Microsoft documents) so each failed contain or disable request shows the alert title, severity and detection source next to the account or device that was not contained. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-disruptionandresponseevents-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-30"
+  ]
  },
  {
   "file": "2026-12-29-automatic-attack-disruption-actions-that-failed-or-were.kql",
@@ -105,7 +149,10 @@
   ],
   "purpose": "One row per action type, outcome and FailureReason with the number of requests, distinct alerts and targets and the last occurrence. MDIIsNotEnabledOrConfigured, TenantIsNotLicensed and IntegrationNotFound are configuration gaps to fix; the *AlreadyContained values are benign. Not run against a tena",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-disruptionandresponseevents-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-30"
+  ]
  },
  {
   "file": "2026-12-28-defender-actions-still-waiting-for-approval-after-more.kql",
@@ -117,7 +164,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-sochealth-table",
   "kind": "brief",
   "reused": [
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ]
  },
  {
@@ -130,7 +178,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-sochealth-table",
   "kind": "brief",
   "reused": [
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ]
  },
  {
@@ -143,7 +192,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-sochealth-table",
   "kind": "brief",
   "reused": [
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ]
  },
  {
@@ -431,7 +481,8 @@
    "2026-12-26",
    "2026-12-27",
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ]
  },
  {
@@ -450,7 +501,8 @@
    "2026-12-26",
    "2026-12-27",
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ]
  },
  {
@@ -469,7 +521,8 @@
    "2026-12-26",
    "2026-12-27",
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ]
  },
  {
@@ -488,7 +541,8 @@
    "2026-12-26",
    "2026-12-27",
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ]
  },
  {
@@ -1085,7 +1139,8 @@
    "2026-12-26",
    "2026-12-27",
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ]
  },
  {
@@ -1105,7 +1160,8 @@
    "2026-12-26",
    "2026-12-27",
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ]
  },
  {

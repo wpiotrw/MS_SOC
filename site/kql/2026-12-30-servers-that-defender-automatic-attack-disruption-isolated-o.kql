@@ -1,0 +1,21 @@
+// title: Servers that Defender automatic attack disruption isolated or tried to isolate in the last 30 days, domain controllers and other server roles first
+// date: 2026-12-30
+// product: Defender for Endpoint
+// tables: DeviceInfo, DisruptionAndResponseEvents
+// purpose: Disruption action requests on devices joined to the latest DeviceInfo row, kept where the operating system is a Windows Server or Linux server platform, with outcome, failure reason and alert. Review every row for domain controllers, Entra Connect and CA servers. Not run against a tenant in this pas
+// source: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-disruptionandresponseevents-table
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 30 Dec 2026 - attack disruption actions on servers (Defender XDR advanced hunting, preview)
+// Tables: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-disruptionandresponseevents-table and https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceinfo-table
+// Preview: server isolation during AOF attacks is in preview. Not run against a tenant in this pass.
+let Servers = DeviceInfo
+    | where Timestamp > ago(7d)
+    | summarize arg_max(Timestamp, DeviceName, OSPlatform, DeviceType) by DeviceId
+    | where OSPlatform startswith "WindowsServer" or DeviceType =~ "Server";
+DisruptionAndResponseEvents
+| where Timestamp > ago(30d)
+| where isnotempty(DeviceId)
+| join kind=inner Servers on DeviceId
+| summarize Requests = count(), LastSeen = max(Timestamp), Outcomes = make_set(ReportType, 5), Reasons = make_set(FailureReason, 5), AlertIds = make_set(AlertId, 10)
+    by DeviceId, DeviceName, OSPlatform, ActionType
+| order by LastSeen desc
