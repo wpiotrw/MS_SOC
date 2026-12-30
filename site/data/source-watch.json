@@ -1,17 +1,6 @@
 {
  "note": "CLAUDE.md 5jv: sources that gave nothing in their last reading, and since when",
- "silent": [
-  {
-   "source": "threats: Huntress",
-   "since": "2026-12-30T14:28Z",
-   "why": "HTTP Error 403: Forbidden"
-  },
-  {
-   "source": "threats: Invictus IR",
-   "since": "2026-12-30T14:28Z",
-   "why": "HTTP Error 404: Not Found"
-  }
- ],
+ "silent": [],
  "best": {
   "what's new: Azure Arc": 195,
   "what's new: Azure Virtual Desktop": 49,
