@@ -14,7 +14,8 @@
 .PARAMETER Cel
     Folder kopii. Domyślnie: OneDrive\AI\Automation\MS SOC PORTAL\kopie
 .PARAMETER Zostaw
-    Ile najnowszych kopii zostawić (domyślnie 3). Starsze foldery kopii trafiają do Kosza (Recycle Bin).
+    Ile najnowszych kopii zostawić (domyślnie 2). Starsze foldery kopii trafiają do Kosza (Recycle Bin),
+    dopiero gdy nowa kopia przejdzie próbę odtworzenia.
 .PARAMETER BezTestu
     Pomija próbę odtworzenia w folderze tymczasowym.
 .EXAMPLE
@@ -23,22 +24,51 @@
     .\Kopia-GuardZilla.ps1 -Zostaw 5 -BezTestu
 .NOTES
     Autor:   Piotr Wiśniewski
-    Wersja:  1.0.0 (30-12-2026) - pierwsza wersja (CLAUDE.md 5jw)
+    Wersja:  1.1.0 (30-12-2026)
+    Historia:
+      1.1.0  zostają 2 kopie zamiast 3; usuwanie sprawdza wynik; nieudana, niepełna kopia też trafia do Kosza;
+             dziennik kopia.log i osobno kopia-bledy.log obok skryptu; stan w ostatnia-kopia.json (CLAUDE.md 5jx)
+      1.0.0  pierwsza wersja (CLAUDE.md 5jw)
     Wymaga:  git; GitHub CLI (gh) po zalogowaniu - tylko do nazw sekretów i zmiennych
 #>
 [CmdletBinding()]
 param(
     [string]$Cel = (Join-Path $env:USERPROFILE 'OneDrive - APN PROMISE S.A\AI\Automation\MS SOC PORTAL\kopie'),
     [string]$Repo = 'wpiotrw/MS_SOC',
-    [ValidateRange(1, 50)][int]$Zostaw = 3,
+    [ValidateRange(1, 50)][int]$Zostaw = 2,
     [switch]$BezTestu
 )
 $ErrorActionPreference = 'Continue'      # git pisze postęp na strumień błędów; o wyniku decyduje kod wyjścia
 $lustro = Join-Path $env:LOCALAPPDATA 'GuardZilla-kopia\lustro.git'
 
-function Krok($t) { Write-Host "`n== $t" -ForegroundColor Cyan }
-function Uwaga($t) { Write-Host "   UWAGA: $t" -ForegroundColor Yellow; $script:uwagi += $t }
-function Stop-Kopia($t) { Write-Host "   BŁĄD: $t" -ForegroundColor Red; exit 1 }
+$folder = $null; $tmp = $null; $uwagi = @(); $start = Get-Date
+$wzorNazwy = '^\d{4}-\d{2}-\d{2}_\d{4}$'
+
+function Write-Dziennik($stan, $t) {
+    $w = "{0}`t{1}`t{2}`r`n" -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), $stan, $t
+    $enc = New-Object Text.UTF8Encoding $true
+    [IO.File]::AppendAllText((Join-Path $PSScriptRoot 'kopia.log'), $w, $enc)
+    if ($stan -in 'BŁĄD', 'UWAGA') { [IO.File]::AppendAllText((Join-Path $PSScriptRoot 'kopia-bledy.log'), $w, $enc) }
+}
+function Krok($t) { Write-Host "`
+== $t" -ForegroundColor Cyan }
+function Uwaga($t) { Write-Host "   UWAGA: $t" -ForegroundColor Yellow; $script:uwagi += $t; Write-Dziennik 'UWAGA' $t }
+function Move-DoKosza($sciezka) {
+    # tylko folder kopii wprost w folderze docelowym; do Kosza, nigdy trwale
+    if ((Split-Path $sciezka) -ne $Cel.TrimEnd('\') -or (Split-Path $sciezka -Leaf) -notmatch $wzorNazwy) { Uwaga "pominięto usuwanie: $sciezka"; return }
+    Add-Type -AssemblyName Microsoft.VisualBasic
+    try { [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteDirectory($sciezka, 'OnlyErrorDialogs', 'SendToRecycleBin') } catch { $blad = $_.Exception.Message }
+    if (Test-Path $sciezka) { Uwaga "nie udało się usunąć $(Split-Path $sciezka -Leaf): $blad" }
+    else { Write-Host "   do Kosza: $(Split-Path $sciezka -Leaf)"; Write-Dziennik 'OK' "do Kosza: $sciezka" }
+}
+function Stop-Kopia($t) {
+    Write-Host "   BŁĄD: $t" -ForegroundColor Red
+    Write-Dziennik 'BŁĄD' $t
+    if ($tmp -and (Test-Path $tmp)) { Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue }
+    if ($folder -and (Test-Path $folder)) { Move-DoKosza $folder }
+    Write-Host '   Poprzednie kopie zostały bez zmian.'
+    exit 1
+}
 function Invoke-Git {
     $w = & git @args 2>&1 | ForEach-Object { "$_" }
     if ($LASTEXITCODE -ne 0) { Stop-Kopia ("git {0}: {1}" -f $args[0], ($w | Select-Object -Last 3 | Out-String).Trim()) }
@@ -46,7 +76,6 @@ function Invoke-Git {
 }
 function Save-Tekst($sciezka, $tekst) { [IO.File]::WriteAllText($sciezka, ($tekst -join "`r`n") + "`r`n", (New-Object Text.UTF8Encoding $true)) }
 
-$uwagi = @()
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) { Stop-Kopia 'brak programu git' }
 
 Krok '1/6 Pobieranie różnic z GitHub do lokalnego lustra'
@@ -122,12 +151,12 @@ $m = [ordered]@{ kopia = $nazwa; repozytorium = $Repo; commit = $sha; dataZmiany
     commitow = [int]"$(Invoke-Git -C $lustro rev-list --count main)"; bundle = (Split-Path $plik -Leaf); bajtow = (Get-Item $plik).Length
     sha256 = (Get-FileHash $plik -Algorithm SHA256).Hash; testOdtworzenia = $test; uwagi = $uwagi }
 Save-Tekst "$folder\manifest.json" ($m | ConvertTo-Json)
-# usuwane są tylko foldery o nazwie kopii, które mają manifest, i tylko do Kosza
-$stare = Get-ChildItem $Cel -Directory | Where-Object { $_.Name -match '^\d{4}-\d{2}-\d{2}_\d{4}$' -and (Test-Path "$($_.FullName)\manifest.json") } |
-    Sort-Object Name -Descending | Select-Object -Skip $Zostaw
-if ($stare) {
-    Add-Type -AssemblyName Microsoft.VisualBasic
-    foreach ($s in $stare) { [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteDirectory($s.FullName, 'OnlyErrorDialogs', 'SendToRecycleBin'); Write-Host "   do Kosza: $($s.Name)" }
-}
+# starsze kopie: tylko foldery o nazwie kopii, które mają manifest
+$kopie = Get-ChildItem $Cel -Directory | Where-Object { $_.Name -match $wzorNazwy -and (Test-Path "$($_.FullName)\manifest.json") } | Sort-Object Name -Descending
+foreach ($s in ($kopie | Select-Object -Skip $Zostaw)) { Move-DoKosza $s.FullName }
+$zostaly = @($kopie | Select-Object -First $Zostaw | ForEach-Object { $_.Name })
+Save-Tekst (Join-Path $PSScriptRoot 'ostatnia-kopia.json') ([ordered]@{ kopia = $nazwa; commit = $sha; test = $test; kopieNaOneDrive = $zostaly; uwagi = $uwagi } | ConvertTo-Json)
+Write-Dziennik 'OK' ("kopia {0}, {1:N0} MB, test: {2}, czas {3:N1} min" -f $nazwa, ((Get-Item $plik).Length / 1MB), $test, ((Get-Date) - $start).TotalMinutes)
 Write-Host "`nGOTOWE: $folder" -ForegroundColor Green
+Write-Host "Na OneDrive są kopie: $($zostaly -join ', ')"
 if ($uwagi) { Write-Host "Uwagi: $($uwagi.Count) - zobacz wyżej" -ForegroundColor Yellow }

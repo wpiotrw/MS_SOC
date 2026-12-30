@@ -133,7 +133,7 @@ Te kroki wykonaj przed każdym scenariuszem. Niczego nie zmieniają w działają
 
 **Cel:** mieć kod, dane i historię poza GitHub.
 
-> **Wskazówka:** kopię na co dzień robi skrypt `tools/Kopia-GuardZilla.ps1`. Zapisuje repozytorium z historią, nazwy sekretów (secrets), zmienne (variables), zadania Claude i tę instrukcję w folderze narzędzia na OneDrive, a na końcu próbuje kopię odtworzyć. Poniższe polecenia robią to samo ręcznie, tylko dla repozytorium.
+> **Wskazówka:** kopię na co dzień robi skrypt `tools/Kopia-GuardZilla.ps1`. Zapisuje repozytorium z historią, nazwy sekretów (secrets), zmienne (variables), zadania Claude i tę instrukcję w folderze narzędzia na OneDrive, a na końcu próbuje kopię odtworzyć. Zostawia dwie ostatnie kopie, starsze przenosi do Kosza (Recycle Bin). Poniższe polecenia robią to samo ręcznie, tylko dla repozytorium.
 
 **Polecenie:** kopia zajmuje ponad 1 GB.
 

@@ -26711,6 +26711,8 @@ OneDrive. UWAGA: `tools/threats.py` nie ma --help - kazde uruchomienie przebudow
 lustro poza OneDrive (z GitHub ida tylko roznice), jeden plik bundle z cala historia, nazwy sekretow i zmienne, zadania Claude, instrukcja, proba
 odtworzenia, manifest; zostaja 3 kopie, starsze do Kosza. Kopii i pliku ze zmiennymi NIGDY nie dodawac do repozytorium (publiczne). Proba odtworzenia znalazla 10 par plikow kopii Learn rozniacych sie tylko
 wielkoscia liter (Windows je nadpisuje) - learn-mirror porownuje sciezki bez wielkosci liter.
+(5jx, 30 XII, Piotr: "moze nawet czesciej, ale na OneDrive tylko dwie ostatnie kopie") Skrypt kopii 1.1.0: zostaja 2 kopie, starsza idzie do Kosza dopiero
+po udanej probie odtworzenia nowej, niepelna kopia tez do Kosza, dziennik obok skryptu. Uruchamia go zadanie Claude na komputerze wlasciciela.
 (5jv, 30 XII, Piotr: "a czemu nie wykryl? Straznik takie sytuacje teraz wychwyci?" oraz "2. Tak dodac") (1) Ciche awarie: kazdy kolektor przezywa
 nieudane zrodlo i job jest zielony, a straznik patrzyl tylko na nieudane przebiegi i wiek plikow. Teraz `tools/source_watch.py` (code-refresh) pamieta w
 `site/data/source-watch.json`, OD KIEDY zrodlo milczy (failed; what's new ponizej polowy swojego maksimum; grupa kopii Learn z bledami > 1/5 stron),
