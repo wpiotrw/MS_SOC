@@ -5,8 +5,8 @@
    "id": "5jv-c",
    "date": "2026-12-30",
    "type": "fixed",
-   "title": "Status window: no more old incident numbers",
-   "text": "The window under the logo still listed incident numbers read on 21 December as open. Numbers older than 24 hours are no longer shown; the status of Microsoft 365 and Azure itself was live all the time.",
+   "title": "Status window: only the live public status",
+   "text": "The window under the logo listed incident numbers read on 21 December as open. That section is removed: the window now shows only the live status of Microsoft 365 and Azure from Microsoft's public status pages.",
    "open": "about"
   },
   {

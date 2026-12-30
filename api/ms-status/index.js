@@ -71,12 +71,9 @@ async function read(f) {
   return out;
 }
 
-/* 5gr-e (13 XI 2026): incident numbers and their history. The public feed names none; Service health of our developer
-   tenant does. .github/workflows/ms-health.yml (federated credential, no secret) writes it every 2 hours (since 21 XII 2026) to the
-   branch status-data, keeping only issues Microsoft publishes to every tenant (origin "microsoft"). Also the consumer
-   services and Power Platform from status.cloud.microsoft (the same JSON the status page itself reads). Each part
-   fails on its own: the badges never wait for, or break on, these extras. */
-const HEALTH = process.env.MS_HEALTH_URL || "https://raw.githubusercontent.com/wpiotrw/MS_SOC/status-data/ms-health.json";
+/* 5jy (30 XII 2026, owner): only Microsoft's PUBLIC status pages. The incident numbers of a tenant's Service health
+   (5gr-e) are gone together with their job. Consumer services and Power Platform come from status.cloud.microsoft, the
+   same JSON the status page itself reads; the badges never wait for, or break on, these extras. */
 const POSTS = "https://status.cloud.microsoft/api/posts/";
 async function getJson(url) {
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), T_OUT);
@@ -89,13 +86,7 @@ async function getJson(url) {
 function plain(s) { return lines(String(s || "").replace(/\n/g, "<br>")); }
 const IDRE = /\b(?:[A-Z]{2}\d{6,8})\b/g;
 function norm(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
-async function health() {
-  try {
-    const h = await getJson(HEALTH + "?t=" + Math.floor(Date.now() / 60000));
-    return { ok: !!h.ok, generated: h.generated || null, error: h.error || null, keepDays: h.keepDays || 3,
-      issues: (h.issues || []).slice(0, 40) };
-  } catch (e) { return { ok: false, error: "the Service health data could not be read (" + String(e.message || e).slice(0, 80) + ")", issues: [] }; }
-}
+async function health() { return { ok: false, off: true, issues: [] }; }
 async function extras() {
   const out = [];
   const [cons, ppac, mac] = await Promise.all(["m365Consumer", "ppac", "mac"].map((k) => getJson(POSTS + k).catch(() => null)));

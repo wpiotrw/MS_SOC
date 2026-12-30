@@ -650,7 +650,7 @@ Start-Sleep -Seconds 20
 gh run list --repo $NewRepo --limit 5
 ```
 
-**Wynik oczekiwany:** dwa nowe uruchomienia, po kilku minutach `completed success`. Automat `ms-health.yml` nie ma harmonogramu i tak ma zostać (decyzja właściciela z 21-12-2026).
+**Wynik oczekiwany:** dwa nowe uruchomienia, po kilku minutach `completed success`.
 
 Wykonaj jeszcze rozdział 9 i rozdział 10.
 

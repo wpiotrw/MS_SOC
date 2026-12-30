@@ -21,7 +21,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 WF = os.path.join(ROOT, ".github", "workflows")
 SKIP = ("actions/checkout", "actions/setup-node", "actions/setup-python", "actions/upload-artifact")
 DEPLOY = "Azure/static-web-apps-deploy"
-NOT_HERE = {"ms-health.yml", "publish.yml", "collector-check.yml"}   # need a branch push or a loop of their own on GitHub
+NOT_HERE = {"publish.yml", "collector-check.yml"}   # need a branch push or a loop of their own on GitHub
 
 
 def val(name):

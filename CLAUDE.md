@@ -26711,6 +26711,10 @@ OneDrive. UWAGA: `tools/threats.py` nie ma --help - kazde uruchomienie przebudow
 lustro poza OneDrive (z GitHub ida tylko roznice), jeden plik bundle z cala historia, nazwy sekretow i zmienne, zadania Claude, instrukcja, proba
 odtworzenia, manifest; zostaja 3 kopie, starsze do Kosza. Kopii i pliku ze zmiennymi NIGDY nie dodawac do repozytorium (publiczne). Proba odtworzenia znalazla 10 par plikow kopii Learn rozniacych sie tylko
 wielkoscia liter (Windows je nadpisuje) - learn-mirror porownuje sciezki bez wielkosci liter.
+(5jy, 30 XII, Piotr: "guardzilla jest do innych celow (...) nam wystarczy odczyt ze stron o health Azure i M365") Okno statusu czyta TYLKO publiczne
+strony Microsoft. Usuniete: sekcja "Service health - incident numbers", `ms-health.yml`, `tools/ms_health.py`, odczyt galezi `status-data` w
+api/ms-status (health = {off:true}). NIE przywracac numerow incydentow z dzierzawy ani w innym automacie. Galaz `status-data` zostaje bez zmian, bo
+obejmuje ja skrypt kopii.
 (5jx, 30 XII, Piotr: "moze nawet czesciej, ale na OneDrive tylko dwie ostatnie kopie") Skrypt kopii 1.1.0: zostaja 2 kopie, starsza idzie do Kosza dopiero
 po udanej probie odtworzenia nowej, niepelna kopia tez do Kosza, dziennik obok skryptu. Uruchamia go zadanie Claude na komputerze wlasciciela.
 (5jv, 30 XII, Piotr: "a czemu nie wykryl? Straznik takie sytuacje teraz wychwyci?" oraz "2. Tak dodac") (1) Ciche awarie: kazdy kolektor przezywa
@@ -42814,7 +42818,7 @@ odtad CZTERNASCIE (4-17).**
     row("Infrastructure watch (incidents' domains and IPs)", F.iocwatch && F.iocwatch.at, "twice a day (VirusTotal, URLhaus, ThreatFox, GreyNoise)");
     row("Security baselines", F.baselines && F.baselines.at, "twice a day");
     var stTr = el("tr"); stTr.appendChild(el("td", null, "Microsoft 365 and Azure status (under the logo)")); stTr.appendChild(el("td", null, "live"));
-    stTr.appendChild(el("td", null, "read when the page opens and on Refresh, by our Azure function; incident numbers from Service health only when they are under 24 h old")); tbody.appendChild(stTr);
+    stTr.appendChild(el("td", null, "read when the page opens and on Refresh, by our Azure function, from Microsoft's public status pages")); tbody.appendChild(stTr);
     tb.appendChild(tbody); c3.appendChild(tb);
     c3.appendChild(el("p", "s5cz-note", "Times are Warsaw time. The switch in the frame at the top changes 24 h / AM/PM everywhere on the page."));
     g.appendChild(c3);
@@ -50865,16 +50869,6 @@ odtad CZTERNASCIE (4-17).**
     sec.appendChild(bar); sec.appendChild(list); sec.appendChild(empty); apply();
     return sec;
   }
-  function healthSec() {
-    var H = data && data.health, sec = el("div", "s5ms-sec s5ms-hs");
-    sec.appendChild(el("h4", "s5ms-sh", "Service health · incident numbers"));
-    if (H && H.ok && hOld(H)) {
-      sec.appendChild(el("p", "s5ms-intro", "Incident numbers (MO…, EX…) are not read at the moment" + (H.generated ? " - the last reading is from " + String(H.generated).slice(8, 10) + "/" + String(H.generated).slice(5, 7) + "/" + String(H.generated).slice(0, 4) + ", too old to show" : "") + ". The status above is live from Microsoft's status page; for incident numbers open Service health in the admin center below."));
-      return sec;
-    }
-    sec.appendChild(el("p", "s5ms-intro", "Service health could not be read" + (H && H.error ? " (" + H.error + ")" : "") + ". Open Service health in the admin center below."));
-    return sec;
-  }
   function fillWin(k) {
     var d = ov.querySelector(".s5ms-dlg"); d.textContent = "";
     var x = el("button", "s5ms-x", "Close ✕"); x.type = "button"; x.addEventListener("click", closeWin); d.appendChild(x);
@@ -50969,7 +50963,6 @@ odtad CZTERNASCIE (4-17).**
         var first = c.querySelector(":scope > .s5ms-it, :scope > .s5ms-p:not(.s5ms-split)");   /* §5gr-m: the page-vs-tenant box stays above the list */
         if (S) { c.insertBefore(listSec(S, rssFor), first);
           if (c.querySelector(":scope > .s5ms-it")) c.insertBefore(el("h4", "s5ms-sh s5ms-feedh", "Also on Microsoft's status page (no number found)"), c.querySelector(":scope > .s5ms-it")); }
-        else c.appendChild(healthSec());
       }
       var L = el("div", "s5ms-links");
       L.appendChild(link(s.page, s.key === "azure" ? "Azure status page" : "Microsoft status page"));
