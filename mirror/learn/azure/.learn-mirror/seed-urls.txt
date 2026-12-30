@@ -142,6 +142,7 @@ https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/private/github-lo
 https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/private/github-local/github-local-overview…
 https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/pri…
 https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/…
+https://learn.microsoft.com/en-us/azure/azure-sql/database/service-tier-hypers
 https://learn.microsoft.com/en-us/azure/azure-sql/database/service-tier-hyperscale
 https://learn.microsoft.com/en-us/azure/azure-sql/database/service-tier-hypers…
 https://learn.microsoft.com/en-us/azure/azure-sql/database/service-tier-hyper…
@@ -625,7 +626,10 @@ https://learn.microsoft.com/en-us/azure/sentinel/health-audit
 https://learn.microsoft.com/en-us/azure/sentinel/identify-threats-with-entity-behavior-analytics
 https://learn.microsoft.com/en-us/azure/sentinel/isv/azure-government-publishing-guidelines
 https://learn.microsoft.com/en-us/azure/sentinel/isv/create-custom-connector-builder-agent
+https://learn.microsoft.com/en-us/azure/sentinel/isv/develop-siem-solutions-overview
+https://learn.microsoft.com/en-us/azure/sentinel/isv/package-siem-solutions-overview
 https://learn.microsoft.com/en-us/azure/sentinel/isv/publish-sentinel-solutions
+https://learn.microsoft.com/en-us/azure/sentinel/isv/sentinel-custom-detections-create
 https://learn.microsoft.com/en-us/azure/sentinel/isv/sentinel-integration-guide
 https://learn.microsoft.com/en-us/azure/sentinel/manage-data-overview
 https://learn.microsoft.com/en-us/azure/sentinel/manage-table-tiers-retention
