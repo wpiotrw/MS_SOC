@@ -369,7 +369,7 @@ async function fetchPage(url, previous, root, config, full, known = {}) {
       sourcePath = derivedPathFor(canonical || url, known.folders || neighbourFolders({}));
       derived = true;
       const owner = known.owners?.get(mirrorPathFor(sourcePath));
-      if (owner && owner !== url) return { url, kind: 'error', error: `derived path ${sourcePath} already belongs to ${owner}` };
+      if (owner && owner.toLowerCase() !== url.toLowerCase()) return { url, kind: 'error', error: `derived path ${sourcePath} already belongs to ${owner}` };
     }
   }
   const entry = {
@@ -457,21 +457,29 @@ function reconcile(previousPages, pageUrls, results) {
   // say). The first in sorted order owns the file; the others are recorded as
   // aliases so they are neither written twice nor deleted from under the owner.
   const owners = new Map();
-  for (const url of Object.keys(pages).sort()) {
+  // MS_SOC (5jw, 30 XII 2026): compared without letter case, and a page with a path Microsoft gave goes before a derived
+  // one - Learn lists some pages under two spellings, and two files that differ only in case overwrite each other on
+  // Windows (found by the restore test of the backup: 10 pairs).
+  const keptPaths = new Set();
+  const ordered = Object.keys(pages).sort();
+  for (const url of [...ordered.filter(u => !pages[u].derived), ...ordered.filter(u => pages[u].derived)]) {
     const entry = pages[url];
     if (!entry.path) continue;
-    if (owners.has(entry.path)) pages[url] = { ...entry, path: undefined, aliasOf: owners.get(entry.path) };
-    else owners.set(entry.path, url);
+    const key = entry.path.toLowerCase();
+    if (owners.has(key)) pages[url] = { ...entry, path: undefined, aliasOf: owners.get(key) };
+    else {
+      owners.set(key, url);
+      keptPaths.add(entry.path);
+    }
   }
 
   const writes = [];
   for (const result of results) {
-    if (result.kind === 'fetched' && result.content !== undefined && owners.get(result.entry.path) === result.url) {
+    if (result.kind === 'fetched' && result.content !== undefined && owners.get(result.entry.path.toLowerCase()) === result.url) {
       writes.push({ path: result.entry.path, content: result.content, entry: result.entry });
     }
   }
 
-  const keptPaths = new Set(owners.keys());
   const deletes = [...new Set(Object.values(previousPages).map(entry => entry.path).filter(Boolean))]
     .filter(file => !keptPaths.has(file))
     .sort();

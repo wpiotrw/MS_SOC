@@ -10,7 +10,8 @@
 **Zmiany własne (§5ju, 30 XII 2026)** — przy aktualizacji trzeba je przenieść albo sprawdzić, czy autor ma już odpowiednik:
 Learn od ok. 5 XII 2026 nie podaje `source_path`, więc ścieżka pochodzi z rejestru `state.json`, a dla nowych stron
 z folderu sąsiednich adresów (`neighbourFolders`, `derivedPathFor`); strona nieopublikowana ponownie albo o tej samej
-treści (`sameBody`) zachowuje swój plik mimo nowego formatu nagłówka.
+treści (`sameBody`) zachowuje swój plik mimo nowego formatu nagłówka;
+dwa adresy tej samej strony różniące się wielkością liter dają jeden plik (§5jw).
 
 Plik `learn-mirror.js` jest poza tym kopią oryginału, żeby portal nie zależał od dostępności cudzego
 repozytorium ani akcji `merill/learn-mirror@v1`. Aktualizacja: pobrać nowszy `learn-mirror.js`,
