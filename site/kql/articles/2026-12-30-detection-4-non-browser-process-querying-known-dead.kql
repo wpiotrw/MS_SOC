@@ -1,0 +1,42 @@
+// title: Detection 4: Non-Browser Process Querying Known Dead Drop Platforms for C2 Address Retrieval
+// date: 2026-12-30
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents
+// purpose: From the article: Detection Engineering Brief - Wednesday, December 30, 2026
+// source: https://devsecopsdadattack.com/2026-12-30-detection-engineering-brief-wednesday-december-30-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let deadDropDomains = dynamic([
+    "pastebin.com",
+    "gist.github.com",
+    "paste.ee",
+    "ghostbin.com",
+    "hastebin.com",
+    "t.me",
+    "api.telegram.org"
+]);
+let browserProcesses = dynamic([
+    "msedge.exe", "chrome.exe", "firefox.exe",
+    "iexplore.exe", "opera.exe", "brave.exe"
+]);
+let developerTools = dynamic([
+    "git.exe", "gh.exe", "curl.exe", "wget.exe"
+]);
+DeviceNetworkEvents
+| where Timestamp > ago(7d)
+| where isnotempty(RemoteUrl)
+| where RemoteUrl has_any (deadDropDomains)
+| where InitiatingProcessFileName !in~ (browserProcesses)
+| where InitiatingProcessFileName !in~ (developerTools)
+| project
+    Timestamp,
+    DeviceName,
+    InitiatingProcessFileName,
+    InitiatingProcessFolderPath,
+    InitiatingProcessAccountName,
+    InitiatingProcessCommandLine,
+    RemoteUrl,
+    RemoteIP,
+    RemotePort
+| order by Timestamp desc

@@ -1,5 +1,75 @@
 [
  {
+  "file": "articles/2026-12-30-detection-5-high-frequency-http-error-responses-from.kql",
+  "title": "Detection 5: High-Frequency HTTP Error Responses from Single Source IP Against Internet-Facing Endpoints",
+  "date": "2026-12-30",
+  "product": "Sentinel",
+  "tables": [
+   "CommonSecurityLog"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Wednesday, December 30, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-30-detection-engineering-brief-wednesday-december-30-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-30-detection-engineering-brief-wednesday-december-30-2026/"
+ },
+ {
+  "file": "articles/2026-12-30-detection-4-non-browser-process-querying-known-dead.kql",
+  "title": "Detection 4: Non-Browser Process Querying Known Dead Drop Platforms for C2 Address Retrieval",
+  "date": "2026-12-30",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Wednesday, December 30, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-30-detection-engineering-brief-wednesday-december-30-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-30-detection-engineering-brief-wednesday-december-30-2026/"
+ },
+ {
+  "file": "articles/2026-12-30-detection-3-process-beaconing-pattern-repeated-periodic-outb.kql",
+  "title": "Detection 3: Process Beaconing Pattern: Repeated Periodic Outbound Connections to Single Remote IP",
+  "date": "2026-12-30",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Wednesday, December 30, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-30-detection-engineering-brief-wednesday-december-30-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-30-detection-engineering-brief-wednesday-december-30-2026/"
+ },
+ {
+  "file": "articles/2026-12-30-detection-2-rmm-tool-execution-on-endpoints-without.kql",
+  "title": "Detection 2: RMM Tool Execution on Endpoints Without Authorized Deployment",
+  "date": "2026-12-30",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Wednesday, December 30, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-30-detection-engineering-brief-wednesday-december-30-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-30-detection-engineering-brief-wednesday-december-30-2026/"
+ },
+ {
+  "file": "articles/2026-12-30-detection-1-rmm-tool-spawning-shell-or-scripting.kql",
+  "title": "Detection 1: RMM Tool Spawning Shell or Scripting Engine",
+  "date": "2026-12-30",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Wednesday, December 30, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-30-detection-engineering-brief-wednesday-december-30-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-30-detection-engineering-brief-wednesday-december-30-2026/"
+ },
+ {
   "file": "2026-12-30-service-principals-that-defender-automatic-attack-disruption.kql",
   "title": "Service principals that Defender automatic attack disruption disabled or tried to disable in the last 30 days, with the alert that asked for it and the app's ow",
   "date": "2026-12-30",

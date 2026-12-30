@@ -1,0 +1,52 @@
+// title: Detection 3: Process Beaconing Pattern: Repeated Periodic Outbound Connections to Single Remote IP
+// date: 2026-12-30
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents
+// purpose: From the article: Detection Engineering Brief - Wednesday, December 30, 2026
+// source: https://devsecopsdadattack.com/2026-12-30-detection-engineering-brief-wednesday-december-30-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let lookback = 24h;
+let minConnections = 20;
+let excludedProcesses = dynamic([
+    "svchost.exe", "MsMpEng.exe", "OneDrive.exe", "Teams.exe",
+    "msedge.exe", "chrome.exe", "firefox.exe", "SearchIndexer.exe",
+    "WaAppAgent.exe", "MonAgentCore.exe", "AzureAttestService.exe"
+]);
+DeviceNetworkEvents
+| where Timestamp > ago(lookback)
+| where ActionType == "ConnectionSuccess"
+| where isnotempty(InitiatingProcessFileName)
+| where InitiatingProcessFileName !in~ (excludedProcesses)
+| where not(ipv4_is_private(RemoteIP))
+| summarize
+    ConnectionCount = count(),
+    FirstConnection = min(Timestamp),
+    LastConnection = max(Timestamp),
+    DistinctPorts = dcount(RemotePort),
+    InitiatingProcessFolderPath = take_any(InitiatingProcessFolderPath),
+    InitiatingProcessAccountName = take_any(InitiatingProcessAccountName)
+    by DeviceName, InitiatingProcessFileName, RemoteIP, RemotePort
+| where ConnectionCount >= minConnections
+| extend
+    ObservationWindowMinutes = datetime_diff('minute', LastConnection, FirstConnection),
+    AvgIntervalSeconds = iff(
+        ConnectionCount > 1,
+        toreal(datetime_diff('second', LastConnection, FirstConnection)) / toreal(ConnectionCount - 1),
+        real(null)
+    )
+| where ObservationWindowMinutes > 0
+| project
+    DeviceName,
+    InitiatingProcessFileName,
+    InitiatingProcessFolderPath,
+    InitiatingProcessAccountName,
+    RemoteIP,
+    RemotePort,
+    ConnectionCount,
+    ObservationWindowMinutes,
+    AvgIntervalSeconds,
+    FirstConnection,
+    LastConnection
+| order by ConnectionCount desc

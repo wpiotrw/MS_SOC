@@ -2945,7 +2945,7 @@
 "firstSeen":"2026-11-14",
 "lastSeen":"2026-12-30",
 "name":"Microsoft Defender for Identity classic alerts (Remote code execution attempt and pass-the-hash)",
-"status":"Recently closed",
+"status":"No date",
 "members":[
 "MC1552387"
 ],
@@ -2974,16 +2974,6 @@
 "date":"2026-11-13",
 "label":"13 Nov 2026",
 "text":"Posted: Retired: Microsoft Defender for Identity classic alerts (Remote code execution attempt and pass-the-hash)"
-},
-"MC1552387|general availability worldwide gcc gcc high dod we will begi#0":{
-"date":"2026-11-25",
-"label":"late Nov 2026",
-"text":"We will begin rolling out in late November 2026 and expect to complete by late November 2026."
-},
-"MC1552387|microsoft defender for identity mdi is retiring two classic #0":{
-"date":"2026-11-30",
-"label":"end of Nov 2026",
-"text":"Microsoft Defender for Identity (MDI) is retiring two classic alerts at the end of November 2026: Remote code execution attempt (RCE) and Suspected identity the"
 }
 },
 "moves":[],
@@ -3138,7 +3128,7 @@
 "found":"2026-12-30"
 }
 },
-"final":"2026-11-30",
+"final":null,
 "type":"Retirement",
 "tech":"Defender",
 "posts":[
@@ -4121,6 +4111,154 @@
 "tech":"Entra",
 "posts":[
 "MC1507808"
+]
+},
+"c-mc1506733":{
+"firstSeen":"2026-10-13",
+"lastSeen":"2026-12-30",
+"name":"Review who can create agents in Microsoft Entra",
+"status":"No date",
+"members":[
+"MC1506733"
+],
+"log":[
+{
+"date":"2026-10-14",
+"id":"MC1506733",
+"what":"Entered the brief (Deadlines)",
+"before":"",
+"after":"From 4 November every default user can create agent blueprints unless 'Users can create agent blueprints' is set to No",
+"title":"From 4 November every default user can create agent blueprints unless 'Users can create agent blueprints' is set to No",
+"link":"https://mc.merill.net/message/MC1506733"
+}
+],
+"milestones":{
+"MC1506733|posted":{
+"date":"2026-10-13",
+"label":"13 Oct 2026",
+"text":"Posted: Action may be required: Review who can create agents in Microsoft Entra"
+}
+},
+"moves":[],
+"materials":{
+"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1506733":{
+"title":"Action may be required: Review who can create agents in Microsoft Entra",
+"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1506733",
+"source":"Message Center",
+"id":"MC1506733",
+"date":"2026-10-13",
+"updated":"2026-10-13",
+"group":"microsoft",
+"found":"2026-10-13"
+},
+"https://mc.merill.net/message/MC1506733":{
+"title":"Action may be required: Review who can create agents in Microsoft Entra",
+"link":"https://mc.merill.net/message/MC1506733",
+"source":"Message Center",
+"id":"MC1506733",
+"date":"2026-10-13",
+"updated":"2026-10-13",
+"group":"microsoft",
+"found":"2026-10-14"
+}
+},
+"final":null,
+"type":"Enforcement",
+"tech":"Entra",
+"posts":[
+"MC1506733"
+]
+},
+"c-mc1506728":{
+"firstSeen":"2026-10-13",
+"lastSeen":"2026-12-30",
+"name":"Changes to AgentIdentity.CreateAsManager permission for agent identities",
+"status":"No date",
+"members":[
+"item:graph-agentidentity-rw-patch-any-sp",
+"item:graph-ep-agentidentity-readwrite-all-2026-09-25",
+"MC1506728"
+],
+"log":[
+{
+"date":"2026-10-14",
+"id":"MC1506728",
+"what":"Entered the brief (Deadlines)",
+"before":"",
+"after":"Entra stops auto-granting AgentIdentity.CreateAsManager to agent blueprints from 4 November; app-only agents that create their own identities need explicit admin consent or get 403",
+"title":"Entra stops auto-granting AgentIdentity.CreateAsManager to agent blueprints from 4 November; app-only agents that create their own identities need explicit admin consent or get 403",
+"link":"https://mc.merill.net/message/MC1506728"
+}
+],
+"milestones":{
+"MC1506728|posted":{
+"date":"2026-10-13",
+"label":"13 Oct 2026",
+"text":"Posted: Microsoft Entra: Changes to AgentIdentity.CreateAsManager permission for agent identities"
+}
+},
+"moves":[],
+"materials":{
+"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1506728":{
+"title":"Microsoft Entra: Changes to AgentIdentity.CreateAsManager permission for agent identities",
+"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1506728",
+"source":"Message Center",
+"id":"MC1506728",
+"date":"2026-10-13",
+"updated":"2026-10-13",
+"group":"microsoft",
+"found":"2026-10-13"
+},
+"https://learn.microsoft.com/en-us/graph/permissions-reference":{
+"title":"Read and write all agent identities",
+"link":"https://learn.microsoft.com/en-us/graph/permissions-reference",
+"source":"Main list source",
+"id":"graph-agentidentity-rw-patch-any-sp",
+"date":"2026-09-14",
+"group":"microsoft",
+"found":"2026-10-13"
+},
+"https://github.com/microsoftgraph/microsoft-graph-devx-content/blob/main/permissions/new/permissions.json":{
+"title":"AgentIdentity.ReadWrite.All",
+"link":"https://github.com/microsoftgraph/microsoft-graph-devx-content/blob/main/permissions/new/permissions.json",
+"source":"Main list source",
+"id":"graph-ep-agentidentity-readwrite-all-2026-09-25",
+"date":"2026-09-25",
+"group":"microsoft",
+"found":"2026-10-13"
+},
+"https://mc.merill.net/message/MC1506728":{
+"title":"Microsoft Entra: Changes to AgentIdentity.CreateAsManager permission for agent identities",
+"link":"https://mc.merill.net/message/MC1506728",
+"source":"Message Center",
+"id":"MC1506728",
+"date":"2026-10-13",
+"updated":"2026-10-13",
+"group":"microsoft",
+"found":"2026-10-14"
+},
+"https://thehackernews.com/2026/11/xen-hypervisor-flaws-let-one-malicious.html":{
+"title":"Xen Hypervisor Flaws Let One Malicious VM Read and Write Any Other VM's Memory",
+"link":"https://thehackernews.com/2026/11/xen-hypervisor-flaws-let-one-malicious.html",
+"source":"Hacker News",
+"date":"2026-11-04",
+"group":"community",
+"found":"2026-11-04"
+},
+"https://entra.news/p/microsofts-mcp-server-for-it-admins":{
+"title":"Microsoft’s MCP Server for IT Admins: Write Actions, CIMD and Dynamic Permissions, with Luca Spolidoro",
+"link":"https://entra.news/p/microsofts-mcp-server-for-it-admins",
+"source":"Entra.news",
+"date":"2026-12-09",
+"group":"community",
+"found":"2026-12-09"
+}
+},
+"final":null,
+"type":"Retirement",
+"tech":"Graph",
+"posts":[
+"MC1506728"
 ]
 },
 "c-mc1505599":{
@@ -5292,14 +5430,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-27",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-28",
 "text":"August 1, 2026."
 },
@@ -5405,6 +5535,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-29",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-30",
 "text":"August 1, 2026."
 },
 {
@@ -6199,7 +6337,7 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-29",
+"seen":"2026-12-30",
 "text":"early February 2026."
 },
 {
@@ -6207,7 +6345,7 @@
 "key":"#0",
 "was":"Jul 2027",
 "now":"Feb 2027",
-"seen":"2026-12-29",
+"seen":"2026-12-30",
 "text":"February 2027."
 },
 {
@@ -11227,7 +11365,7 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-29",
+"seen":"2026-12-30",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -11235,7 +11373,7 @@
 "key":"rollout begins in early and is expected to complete by late#1",
 "was":"late Jun 2026",
 "now":"late Mar 2026",
-"seen":"2026-12-29",
+"seen":"2026-12-30",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -33665,176 +33803,6 @@
 "MC1479516"
 ],
 "archivedOn":"2026-12-25"
-},
-"c-mc1506733":{
-"firstSeen":"2026-10-13",
-"lastSeen":"2026-12-30",
-"name":"Review who can create agents in Microsoft Entra",
-"status":"Archive",
-"members":[
-"MC1506733"
-],
-"log":[
-{
-"date":"2026-10-14",
-"id":"MC1506733",
-"what":"Entered the brief (Deadlines)",
-"before":"",
-"after":"From 4 November every default user can create agent blueprints unless 'Users can create agent blueprints' is set to No",
-"title":"From 4 November every default user can create agent blueprints unless 'Users can create agent blueprints' is set to No",
-"link":"https://mc.merill.net/message/MC1506733"
-}
-],
-"milestones":{
-"MC1506733|posted":{
-"date":"2026-10-13",
-"label":"13 Oct 2026",
-"text":"Posted: Action may be required: Review who can create agents in Microsoft Entra"
-},
-"MC1506733|beginning in early and expected to complete by late#0":{
-"date":"2026-11-05",
-"label":"early Nov 2026",
-"text":"Beginning in early November 2026 and expected to complete by late November 2026."
-},
-"MC1506733|beginning in early and expected to complete by late#1":{
-"date":"2026-11-25",
-"label":"late Nov 2026",
-"text":"Beginning in early November 2026 and expected to complete by late November 2026."
-}
-},
-"moves":[],
-"materials":{
-"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1506733":{
-"title":"Action may be required: Review who can create agents in Microsoft Entra",
-"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1506733",
-"source":"Message Center",
-"id":"MC1506733",
-"date":"2026-10-13",
-"updated":"2026-10-13",
-"group":"microsoft",
-"found":"2026-10-13"
-},
-"https://mc.merill.net/message/MC1506733":{
-"title":"Action may be required: Review who can create agents in Microsoft Entra",
-"link":"https://mc.merill.net/message/MC1506733",
-"source":"Message Center",
-"id":"MC1506733",
-"date":"2026-10-13",
-"updated":"2026-10-13",
-"group":"microsoft",
-"found":"2026-10-14"
-}
-},
-"final":"2026-11-25",
-"type":"Enforcement",
-"tech":"Entra",
-"posts":[
-"MC1506733"
-],
-"archivedOn":"2026-12-26"
-},
-"c-mc1506728":{
-"firstSeen":"2026-10-13",
-"lastSeen":"2026-12-30",
-"name":"Changes to AgentIdentity.CreateAsManager permission for agent identities",
-"status":"Archive",
-"members":[
-"item:graph-agentidentity-rw-patch-any-sp",
-"item:graph-ep-agentidentity-readwrite-all-2026-09-25",
-"MC1506728"
-],
-"log":[
-{
-"date":"2026-10-14",
-"id":"MC1506728",
-"what":"Entered the brief (Deadlines)",
-"before":"",
-"after":"Entra stops auto-granting AgentIdentity.CreateAsManager to agent blueprints from 4 November; app-only agents that create their own identities need explicit admin consent or get 403",
-"title":"Entra stops auto-granting AgentIdentity.CreateAsManager to agent blueprints from 4 November; app-only agents that create their own identities need explicit admin consent or get 403",
-"link":"https://mc.merill.net/message/MC1506728"
-}
-],
-"milestones":{
-"MC1506728|posted":{
-"date":"2026-10-13",
-"label":"13 Oct 2026",
-"text":"Posted: Microsoft Entra: Changes to AgentIdentity.CreateAsManager permission for agent identities"
-},
-"MC1506728|beginning in early and expected to complete by late#0":{
-"date":"2026-11-05",
-"label":"early Nov 2026",
-"text":"Beginning in early November 2026 and expected to complete by late November 2026."
-},
-"MC1506728|beginning in early and expected to complete by late#1":{
-"date":"2026-11-25",
-"label":"late Nov 2026",
-"text":"Beginning in early November 2026 and expected to complete by late November 2026."
-}
-},
-"moves":[],
-"materials":{
-"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1506728":{
-"title":"Microsoft Entra: Changes to AgentIdentity.CreateAsManager permission for agent identities",
-"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1506728",
-"source":"Message Center",
-"id":"MC1506728",
-"date":"2026-10-13",
-"updated":"2026-10-13",
-"group":"microsoft",
-"found":"2026-10-13"
-},
-"https://learn.microsoft.com/en-us/graph/permissions-reference":{
-"title":"Read and write all agent identities",
-"link":"https://learn.microsoft.com/en-us/graph/permissions-reference",
-"source":"Main list source",
-"id":"graph-agentidentity-rw-patch-any-sp",
-"date":"2026-09-14",
-"group":"microsoft",
-"found":"2026-10-13"
-},
-"https://github.com/microsoftgraph/microsoft-graph-devx-content/blob/main/permissions/new/permissions.json":{
-"title":"AgentIdentity.ReadWrite.All",
-"link":"https://github.com/microsoftgraph/microsoft-graph-devx-content/blob/main/permissions/new/permissions.json",
-"source":"Main list source",
-"id":"graph-ep-agentidentity-readwrite-all-2026-09-25",
-"date":"2026-09-25",
-"group":"microsoft",
-"found":"2026-10-13"
-},
-"https://mc.merill.net/message/MC1506728":{
-"title":"Microsoft Entra: Changes to AgentIdentity.CreateAsManager permission for agent identities",
-"link":"https://mc.merill.net/message/MC1506728",
-"source":"Message Center",
-"id":"MC1506728",
-"date":"2026-10-13",
-"updated":"2026-10-13",
-"group":"microsoft",
-"found":"2026-10-14"
-},
-"https://thehackernews.com/2026/11/xen-hypervisor-flaws-let-one-malicious.html":{
-"title":"Xen Hypervisor Flaws Let One Malicious VM Read and Write Any Other VM's Memory",
-"link":"https://thehackernews.com/2026/11/xen-hypervisor-flaws-let-one-malicious.html",
-"source":"Hacker News",
-"date":"2026-11-04",
-"group":"community",
-"found":"2026-11-04"
-},
-"https://entra.news/p/microsofts-mcp-server-for-it-admins":{
-"title":"Microsoft’s MCP Server for IT Admins: Write Actions, CIMD and Dynamic Permissions, with Luca Spolidoro",
-"link":"https://entra.news/p/microsofts-mcp-server-for-it-admins",
-"source":"Entra.news",
-"date":"2026-12-09",
-"group":"community",
-"found":"2026-12-09"
-}
-},
-"final":"2026-11-25",
-"type":"Retirement",
-"tech":"Graph",
-"posts":[
-"MC1506728"
-],
-"archivedOn":"2026-12-26"
 },
 "c-mc1462922":{
 "firstSeen":"2026-10-09",
