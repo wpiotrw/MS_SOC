@@ -31,6 +31,7 @@ import ic3           # CLAUDE.md 5gz: FBI IC3 advisories
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36"
       " MS_SOC-portal (github.com/wpiotrw/MS_SOC)")
+UA_PLAIN = "MS_SOC threat feeds (+https://github.com/wpiotrw/MS_SOC)"
 KEEP_DAYS, TREND_DAYS, STORY_GAP = 120, 30, 14
 MCIDX = "https://mc.merill.net/messages-index.json"
 
@@ -212,8 +213,27 @@ def get(url, timeout=60):
         raise TimeoutError("run time budget used (%d s)" % TOTAL_SECONDS)
     timeout = min(timeout, left)
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/rss+xml, application/xml, application/json, text/xml, */*"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.read()
+    except urllib.error.HTTPError as e:
+        if e.code != 403:
+            raise
+        # 5jv (30 XII 2026): Huntress refused the browser-like name for weeks (403) and answers our plain one (200) - a site
+        # that dislikes a disguised reader gets one request under our own name; a second 403 is its decision and stands
+        req = urllib.request.Request(url, headers={"User-Agent": UA_PLAIN, "Accept": "application/rss+xml, application/xml, */*"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.read()
+
+
+CARD = re.compile(r'<a\s[^>]*href="(?P<u>/[^"#?]+)"[^>]*>(?:(?!</a>).)*?<h[23][^>]*>(?P<t>.*?)</h[23]>(?P<b>(?:(?!</a>).)*?)<time[^>]*datetime="(?P<d>\d{4}-\d{2}-\d{2})', re.S)
+
+
+def listing(raw, base):
+    """5jv: Kind "listing" - a blog without a feed; its list page has one <a> card per post: heading, text, <time datetime>"""
+    h = raw.decode("utf-8", "replace")
+    return [{"title": strip(m["t"]), "link": urllib.parse.urljoin(base, m["u"]), "published": m["d"],
+             "summary": strip(m["b"])[:1500], "html": "", "author": ""} for m in CARD.finditer(h)]
 
 
 def strip(h):
@@ -418,6 +438,16 @@ def main(src_path="threat_sources.json", out_path="site/data/threats.json", note
                 items = [{"title": x.get("title") or "", "link": "https://www.microsoft.com/en-us/msrc" + (x.get("permalink") or x.get("readMoreLink") or ""),
                           "published": (x.get("publishedDate") or "")[:10], "summary": strip(x.get("blurb") or "")[:1500], "html": "", "author": "MSRC"}
                          for x in j.get("results") or [] if x.get("title")]
+            elif s.get("Kind") == "listing":
+                items = listing(raw, s["SourceURL"])
+                if not items:
+                    raise ValueError("the list page has no post cards any more")
+                for it in [x for x in items if x["published"] >= cut][:6]:    # the card is one sentence: the relevance test needs the text
+                    try:
+                        body = re.search(r"<(article|main)\b.*?</\1>", get(it["link"], 30).decode("utf-8", "replace"), re.S)
+                        it["html"] = body[0] if body else ""
+                    except Exception:
+                        pass
             elif s.get("Kind") in ("ic3-csa", "ic3-psa"):
                 # CLAUDE.md 5gz (17 XI 2026): FBI IC3 - the list page of technical alerts (CSA, FLASH, joint advisories)
                 # or of public service announcements; a new advisory's text is read once (tools/ic3.py)

@@ -29050,11 +29050,11 @@ AADServicePrincipalSignInLogs
     row("Tenant snapshot (apps, Message Center, Graph permissions, roles)", F.tenant && F.tenant.at, "automated tenant read, every 3 h");
     row("Graph permissions and roles last read", F.graphsp && F.graphsp.at, "the same tenant read (written once a day or on a change)");
     row("Campaigns and KQL archive", (F.campgen || F.campaigns || {}).at, "twice a day and after each brief");
-    row("Our copy of the Learn pages", F.learn && F.learn.at, "4 times a day (last change)");
+    row("Our copy of the Learn pages", F.learn && F.learn.at, "twice a day (last change)");
     row("Infrastructure watch (incidents' domains and IPs)", F.iocwatch && F.iocwatch.at, "twice a day (VirusTotal, URLhaus, ThreatFox, GreyNoise)");
     row("Security baselines", F.baselines && F.baselines.at, "twice a day");
     var stTr = el("tr"); stTr.appendChild(el("td", null, "Microsoft 365 and Azure status (under the logo)")); stTr.appendChild(el("td", null, "live"));
-    stTr.appendChild(el("td", null, "read when the page opens and on Refresh; incident numbers from Service health about every 5 minutes")); tbody.appendChild(stTr);
+    stTr.appendChild(el("td", null, "read when the page opens and on Refresh, by our Azure function; incident numbers from Service health only when they are under 24 h old")); tbody.appendChild(stTr);
     tb.appendChild(tbody); c3.appendChild(tb);
     c3.appendChild(el("p", "s5cz-note", "Times are Warsaw time. The switch in the frame at the top changes 24 h / AM/PM everywhere on the page."));
     g.appendChild(c3);
@@ -29080,8 +29080,8 @@ AADServicePrincipalSignInLogs
     c4.appendChild(ul(["07:15 Warsaw — the morning routine reads every source, builds the brief and publishes it on this site (ready about 08:30).",
       "22:15 Warsaw — the evening routine re-reads the sources and computes the “what changed” page (/diff/).",
       "Every 3 h — an automated job reads our tenant, read-only: Microsoft's apps and their consents, Message Center, Graph permissions and Entra role definitions; the same job reads the Threat Research sources.",
-      "About every 5 minutes — Microsoft Service health (incident numbers); the status badges under the logo are read when the page opens and on Refresh.",
-      "Twice a day — campaigns, related Message Center posts and the KQL archive; the incidents' domains and IPs; Graph API Radar; M365 endpoints; security baselines. 4 times a day — our copy of the Learn pages. After every change of the specification — the page code."]));
+      "The status badges under the logo — read when the page opens and on Refresh, straight from Microsoft's public status pages by our Azure function.",
+      "Twice a day — campaigns, related Message Center posts and the KQL archive; the incidents' domains and IPs; Graph API Radar; M365 endpoints; security baselines; our copy of the Learn pages. After every change of the specification — the page code."]));
     g.appendChild(c4);
     var c5 = card("Tabs", "s5cz-wide"), tl = el("div", "s5cz-tabs");
     ABOUT_TABS.forEach(function (t) {
@@ -36862,8 +36862,11 @@ AADServicePrincipalSignInLogs
      named in the window: "recent" = updated in the last 7 days (counted, as on pulse), "older" = still open but no update
      for 7+ days (kept, folded, not counted). */
   var FRESH = 7 * 864e5;
+  /* §5jv (30 XII 2026): the incident numbers have not been read since 21 XII (the job is paused, §5ik), but the window kept
+     showing that day's 14 issues as open under "read every ~5 minutes". Older than 24 h = not shown, and said so. */
+  function hOld(H) { var t = Date.parse(H && H.generated || ""); return isNaN(t) || Date.now() - t > 864e5; }
   function sorts() {
-    var H = data && data.health; if (!H || !H.ok) return null;
+    var H = data && data.health; if (!H || !H.ok || hOld(H)) return null;
     var o = (H.issues || []).filter(function (i) { return !i.isResolved; }), now = Date.now();
     var inc = o.filter(function (i) { return i.classification === "incident"; }), adv = o.filter(function (i) { return i.classification !== "incident"; });
     function fresh(i) { var t = Date.parse(i.modified || i.start || ""); return isNaN(t) || now - t <= FRESH; }
@@ -37079,7 +37082,7 @@ AADServicePrincipalSignInLogs
   function listSec(S, rssFor) {
     var H = data.health, sec = el("div", "s5ms-ls");
     var age = H.generated ? Math.round((Date.now() - new Date(H.generated)) / 6e4) : null;
-    sec.appendChild(el("p", "s5ms-intro", "From Service health of the Microsoft 365 admin center (issues Microsoft publishes to every tenant), read every ~5 minutes" + (H.generated ? " · last read " + hm(H.generated) + " Warsaw" + (age != null ? " (" + age + " min ago)" : "") : "") + "."));
+    sec.appendChild(el("p", "s5ms-intro", "From Service health of the Microsoft 365 admin center (issues Microsoft publishes to every tenant), read a few times a day" + (H.generated ? " · last read " + hm(H.generated) + " Warsaw" + (age != null ? " (" + age + " min ago)" : "") : "") + "."));
     var G = [["open", "Open now", S.inc.length + S.adv.length], ["inc", "Incidents", S.inc.length], ["adv", "Advisories", S.adv.length],
       ["old", "Older advisories", S.old.length], ["done", "Resolved · " + (H.keepDays || 3) + " days", S.done.length]];
     var bar = el("div", "s5ms-fb"), list = el("div", "s5ms-lst"), empty = el("p", "s5ms-intro", "Nothing in this group now.");
@@ -37105,6 +37108,10 @@ AADServicePrincipalSignInLogs
   function healthSec() {
     var H = data && data.health, sec = el("div", "s5ms-sec s5ms-hs");
     sec.appendChild(el("h4", "s5ms-sh", "Service health · incident numbers"));
+    if (H && H.ok && hOld(H)) {
+      sec.appendChild(el("p", "s5ms-intro", "Incident numbers (MO…, EX…) are not read at the moment" + (H.generated ? " - the last reading is from " + String(H.generated).slice(8, 10) + "/" + String(H.generated).slice(5, 7) + "/" + String(H.generated).slice(0, 4) + ", too old to show" : "") + ". The status above is live from Microsoft's status page; for incident numbers open Service health in the admin center below."));
+      return sec;
+    }
     sec.appendChild(el("p", "s5ms-intro", "Service health could not be read" + (H && H.error ? " (" + H.error + ")" : "") + ". Open Service health in the admin center below."));
     return sec;
   }

@@ -22421,6 +22421,11 @@ WN_HTML={
  "Microsoft Learn - Azure Arc":[("https://learn.microsoft.com/en-us/azure/azure-arc/servers/agent-release-notes",None)],
  "Microsoft Learn - Azure AI Foundry":[("https://learn.microsoft.com/en-us/azure/foundry/whats-new-foundry",None)],
  "Microsoft Learn - FSLogix":[("https://learn.microsoft.com/en-us/fslogix/overview-release-notes",None)],
+ "Microsoft Learn - Copilot Studio":[("https://learn.microsoft.com/en-us/microsoft-copilot-studio/whats-new",None)],   # §5jv
+}
+# §5jv (30 XII 2026): a SECOND page of an area, always added to what the first one gave (the plan above keeps the best page)
+WN_ALSO={
+ "Microsoft Learn - Defender Vulnerability Management":["https://learn.microsoft.com/en-us/defender-vulnerability-management/fixed-reported-inaccuracies"],
 }
 WN_KEYWORDS=re.compile(r"whats-new|what-s-new|whatsnew|release-notes|releasenotes|agent-release-notes",re.I)
 WN_TEXT=re.compile(r"what'?s new|what’s new|release notes",re.I)
@@ -22650,6 +22655,13 @@ def parse_whatsnew(md,area,url,repo_path):
                 mm,dd,yy=m.group(1).split("/"); msdate="%s-%s-%s"%(yy,mm.zfill(2),dd.zfill(2))
             except Exception: msdate=m.group(1)
     out=[];cur=None;intbl=False
+    # §5jv (30 XII 2026): two more shapes. Copilot Studio nests its months one level down (`## Notable changes` ->
+    # `### November 2026`) with plain bullets that carry no bold title; read only when the page has no `## Month Year`.
+    nested=not re.search(r"(?m)^##\s+[A-Z][a-z]+\s+20\d\d\s*$",md) and bool(re.search(r"(?m)^###\s+[A-Z][a-z]+\s+20\d\d\s*$",md))
+    if nested: md=re.sub(r"(?m)^###(\s+[A-Z][a-z]+\s+20\d\d\s*)$",r"##\1",md)
+    # The vulnerability assessment corrections are a table `|ID|Description|Fix date|` of 15-60 rows a month: ONE entry a
+    # month, newest correction first, so a page of small fixes never buries the month's real news.
+    fixt=re.search(r"(?mi)^\|\s*Inaccuracy report ID\s*\|",md) is not None
     def head2(line):
         t=line.strip()
         m=re.match(r"^##\s+([A-Z][a-z]+)\s+(20\d\d)\s*$",t)
@@ -22675,6 +22687,14 @@ def parse_whatsnew(md,area,url,repo_path):
     for line in md.split("\n"):
         h=head2(line)
         if h: cur=h; intbl=False; ctbl=False; listmode=False; continue
+        if fixt:
+            c3=[c.strip() for c in line.strip().strip("|").split("|")]
+            if cur and line.startswith("|") and len(c3)==3 and not re.match(r"^inaccuracy",c3[0],re.I) and not set(line)<=set("|-: "):
+                if not out or out[-1]["monthLabel"]!=cur[2]:
+                    put("Vulnerability assessment corrections in Defender Vulnerability Management - "+cur[2],""); out[-1]["fix"]=[]
+                out[-1]["fix"].append((c3[1],c3[2]))
+            elif line.startswith("## "): cur=None
+            continue
         if line.startswith("## "):
             # §5cc: a page of one month's new articles (Foundry) — the month is ms.date's
             # (only NEW articles: "Updated articles" are edits, and 19 of them would bury the month)
@@ -22706,6 +22726,14 @@ def parse_whatsnew(md,area,url,repo_path):
                     put(ttl,cells[-1]); continue
             continue
         intbl=False
+        if nested:
+            m=re.match(r"^[-*]\s+(?:\((General availability|Preview|GA)\)\s*)?(.{25,})$",line)
+            if m:
+                plain=re.sub(r"[*_`]","",LINK.sub(lambda x:x.group(1),m.group(2))).strip()
+                ttl=re.split(r"(?<=[a-z0-9)])\. ",plain)[0].rstrip(".")
+                if len(ttl)>150: ttl=ttl[:150].rsplit(" ",1)[0]+"\u2026"
+                put(ttl,(m.group(1)+": " if m.group(1) else "")+m.group(2))
+            continue
         m=re.match(r"^###\s+(.+?)\s*$",line)
         if m and not re.match(r"^###\s+(Advanced capabilities|App management|Device |Intune apps|Monitor|Role-based|Scripts|Tenant)",line):
             put(m.group(1),""); continue
@@ -22720,6 +22748,13 @@ def parse_whatsnew(md,area,url,repo_path):
             if len(out[-1]["lines"])<8: out[-1]["lines"].append(line.rstrip())
     ent=[]
     for o in out:
+        if o.get("fix"):
+            fx=[f for f in o["fix"]]
+            def _d(x):
+                m=re.match(r"(\d{1,2})-([A-Za-z]+)-(\d{2,4})$",x[1])
+                return ("%s-%02d-%02d"%(m.group(3)[-2:],MON.get(m.group(2).lower(),0),int(m.group(1)))) if m else ""
+            fx.sort(key=_d,reverse=True)
+            o["lines"]=["%d corrections. "%len(fx)+"; ".join("%s (%s)"%f for f in fx)]
         raw=" ".join(o["lines"]).strip()
         body=(o["title"]+" "+raw) if len(raw)<25 else raw
         links=[{"text":m.group(1),"url":abs_url(m.group(2),url,repo_path)} for m in LINK.finditer(o["title"]+" "+raw)]
@@ -22731,7 +22766,7 @@ def parse_whatsnew(md,area,url,repo_path):
         # §5fi: a dated heading ("Week of October 19, 2026") is the entry's Microsoft date; ms.date stays as pageDate
         edate="%04d-%02d-%02d"%(o["year"],o["month"],o["day"]) if o.get("day") else msdate
         ent.append({"area":area,"year":o["year"],"month":o["month"],"monthLabel":o["monthLabel"],
-                    "title":title,"text":text[:900],"links":links[:4],"msDate":edate,"pageDate":msdate,"url":url,
+                    "title":title,"text":text[:3000 if o.get("fix") else 900],"links":links[:4],"msDate":edate,"pageDate":msdate,"url":url,
                     "weight":w,"tier0":t0,"criteria":crit,"tags":tags,"why":". ".join(why)+"." if why else "",
                     "blogs":[],"hasBlog":False})
     return ent,msdate
@@ -22887,6 +22922,11 @@ def main():
                     for x in e: x["shared"]=True   # listed under this area too, not only the page's own
                 if e and (newest(e),len(e))>(newest(best[0]),len(best[0])): best=(e,hdate,u,how)
             ent,hdate,u,how=best
+            for u2 in WN_ALSO.get(key,[]):
+                m2,d2=learn_md(u2); e2=parse_whatsnew(m2,short,u2,"x/y.md")[0] if m2 else []
+                if e2:
+                    ent=ent+e2
+                    if not u: hdate,u,how=d2,u2,"named page"
             if ent:
                 wnmeta.append({"area":key,"repo":a.get("repo"),"page":None,"status":"ok","entries":len(ent),
                     "msDate":hdate,"headDate":None,"url":u,"via":"learn.microsoft.com ("+how+")",
@@ -26667,6 +26707,14 @@ zapytaniu (pakiet i `kql` notatki) -> pigulka "rule" i ramka (`window.__socRuleB
 a detection rule". Kiedy dawac `rule`: `routines/poranny-B-publish.md` STEP -1b. Encja Cloud application: Name, nie AppId (AppId = numer z
 listy Microsoft). Regula Sentinel: najwyzej 14 dni wstecz. (5) Poza repo: skrypt Piotra Get-ServicePrincipalCredentials.ps1 i pliki KQL w
 OneDrive. UWAGA: `tools/threats.py` nie ma --help - kazde uruchomienie przebudowuje dane.
+(5jv, 30 XII, Piotr: "a czemu nie wykryl? Straznik takie sytuacje teraz wychwyci?" oraz "2. Tak dodac") (1) Ciche awarie: kazdy kolektor przezywa
+nieudane zrodlo i job jest zielony, a straznik patrzyl tylko na nieudane przebiegi i wiek plikow. Teraz `tools/source_watch.py` (code-refresh) pamieta w
+`site/data/source-watch.json`, OD KIEDY zrodlo milczy (failed; what's new ponizej polowy swojego maksimum; grupa kopii Learn z bledami > 1/5 stron),
+a straznik zglasza milczenie dluzsze niz 2 dni. Od razu znalazl Huntress (403 na przebrana nazwe przegladarki; nasza zwykla nazwa dziala) i Invictus IR
+(404, blog bez RSS -> Kind "listing"). ZASADA: nowy kolektor zapisuje `sources[]` ze `state`, a jego plik trafia na liste w source_watch.py.
+(2) Obszar "Copilot Studio" (miesiace na poziomie ###, punkty bez pogrubienia - `nested` w parse_whatsnew) i druga strona obszaru Defender Vulnerability
+Management (`WN_ALSO`, tabela poprawek -> JEDEN wpis na miesiac). 20 dotychczasowych stron: wynik identyczny przed i po. (3) Okno statusu pokazywalo
+14 incydentow z 21 XII jako otwarte, bo `ms-health.yml` jest wstrzymany; dane starsze niz 24 h nie sa pokazywane i okno mowi o tym wprost.
 (5ju, 30 XII, Piotr: "musimy bardzo uwazac, jak korzystamy z GitHub" i "czy straznik moze sprawdzac, czy nie naruszamy policy, zwlaszcza minuty i
 obciazenie") Zmierzone 22-30 XII: ok. 60 przebiegow i 300 min na dobe, 1988 min w 7 dni. Trzy zrodla pustej pracy: (1) kopia Learn - od ok. 5 XII Learn
 nie podaje `source_path`, 18 z 54 grup odrzucalo wszystko i pobieralo tysiace stron od nowa 4x dziennie, a job byl zielony; (2) Code refresh wdrazal
@@ -42756,11 +42804,11 @@ odtad CZTERNASCIE (4-17).**
     row("Tenant snapshot (apps, Message Center, Graph permissions, roles)", F.tenant && F.tenant.at, "automated tenant read, every 3 h");
     row("Graph permissions and roles last read", F.graphsp && F.graphsp.at, "the same tenant read (written once a day or on a change)");
     row("Campaigns and KQL archive", (F.campgen || F.campaigns || {}).at, "twice a day and after each brief");
-    row("Our copy of the Learn pages", F.learn && F.learn.at, "4 times a day (last change)");
+    row("Our copy of the Learn pages", F.learn && F.learn.at, "twice a day (last change)");
     row("Infrastructure watch (incidents' domains and IPs)", F.iocwatch && F.iocwatch.at, "twice a day (VirusTotal, URLhaus, ThreatFox, GreyNoise)");
     row("Security baselines", F.baselines && F.baselines.at, "twice a day");
     var stTr = el("tr"); stTr.appendChild(el("td", null, "Microsoft 365 and Azure status (under the logo)")); stTr.appendChild(el("td", null, "live"));
-    stTr.appendChild(el("td", null, "read when the page opens and on Refresh; incident numbers from Service health about every 5 minutes")); tbody.appendChild(stTr);
+    stTr.appendChild(el("td", null, "read when the page opens and on Refresh, by our Azure function; incident numbers from Service health only when they are under 24 h old")); tbody.appendChild(stTr);
     tb.appendChild(tbody); c3.appendChild(tb);
     c3.appendChild(el("p", "s5cz-note", "Times are Warsaw time. The switch in the frame at the top changes 24 h / AM/PM everywhere on the page."));
     g.appendChild(c3);
@@ -42786,8 +42834,8 @@ odtad CZTERNASCIE (4-17).**
     c4.appendChild(ul(["07:15 Warsaw — the morning routine reads every source, builds the brief and publishes it on this site (ready about 08:30).",
       "22:15 Warsaw — the evening routine re-reads the sources and computes the “what changed” page (/diff/).",
       "Every 3 h — an automated job reads our tenant, read-only: Microsoft's apps and their consents, Message Center, Graph permissions and Entra role definitions; the same job reads the Threat Research sources.",
-      "About every 5 minutes — Microsoft Service health (incident numbers); the status badges under the logo are read when the page opens and on Refresh.",
-      "Twice a day — campaigns, related Message Center posts and the KQL archive; the incidents' domains and IPs; Graph API Radar; M365 endpoints; security baselines. 4 times a day — our copy of the Learn pages. After every change of the specification — the page code."]));
+      "The status badges under the logo — read when the page opens and on Refresh, straight from Microsoft's public status pages by our Azure function.",
+      "Twice a day — campaigns, related Message Center posts and the KQL archive; the incidents' domains and IPs; Graph API Radar; M365 endpoints; security baselines; our copy of the Learn pages. After every change of the specification — the page code."]));
     g.appendChild(c4);
     var c5 = card("Tabs", "s5cz-wide"), tl = el("div", "s5cz-tabs");
     ABOUT_TABS.forEach(function (t) {
@@ -50568,8 +50616,11 @@ odtad CZTERNASCIE (4-17).**
      named in the window: "recent" = updated in the last 7 days (counted, as on pulse), "older" = still open but no update
      for 7+ days (kept, folded, not counted). */
   var FRESH = 7 * 864e5;
+  /* §5jv (30 XII 2026): the incident numbers have not been read since 21 XII (the job is paused, §5ik), but the window kept
+     showing that day's 14 issues as open under "read every ~5 minutes". Older than 24 h = not shown, and said so. */
+  function hOld(H) { var t = Date.parse(H && H.generated || ""); return isNaN(t) || Date.now() - t > 864e5; }
   function sorts() {
-    var H = data && data.health; if (!H || !H.ok) return null;
+    var H = data && data.health; if (!H || !H.ok || hOld(H)) return null;
     var o = (H.issues || []).filter(function (i) { return !i.isResolved; }), now = Date.now();
     var inc = o.filter(function (i) { return i.classification === "incident"; }), adv = o.filter(function (i) { return i.classification !== "incident"; });
     function fresh(i) { var t = Date.parse(i.modified || i.start || ""); return isNaN(t) || now - t <= FRESH; }
@@ -50785,7 +50836,7 @@ odtad CZTERNASCIE (4-17).**
   function listSec(S, rssFor) {
     var H = data.health, sec = el("div", "s5ms-ls");
     var age = H.generated ? Math.round((Date.now() - new Date(H.generated)) / 6e4) : null;
-    sec.appendChild(el("p", "s5ms-intro", "From Service health of the Microsoft 365 admin center (issues Microsoft publishes to every tenant), read every ~5 minutes" + (H.generated ? " · last read " + hm(H.generated) + " Warsaw" + (age != null ? " (" + age + " min ago)" : "") : "") + "."));
+    sec.appendChild(el("p", "s5ms-intro", "From Service health of the Microsoft 365 admin center (issues Microsoft publishes to every tenant), read a few times a day" + (H.generated ? " · last read " + hm(H.generated) + " Warsaw" + (age != null ? " (" + age + " min ago)" : "") : "") + "."));
     var G = [["open", "Open now", S.inc.length + S.adv.length], ["inc", "Incidents", S.inc.length], ["adv", "Advisories", S.adv.length],
       ["old", "Older advisories", S.old.length], ["done", "Resolved · " + (H.keepDays || 3) + " days", S.done.length]];
     var bar = el("div", "s5ms-fb"), list = el("div", "s5ms-lst"), empty = el("p", "s5ms-intro", "Nothing in this group now.");
@@ -50811,6 +50862,10 @@ odtad CZTERNASCIE (4-17).**
   function healthSec() {
     var H = data && data.health, sec = el("div", "s5ms-sec s5ms-hs");
     sec.appendChild(el("h4", "s5ms-sh", "Service health · incident numbers"));
+    if (H && H.ok && hOld(H)) {
+      sec.appendChild(el("p", "s5ms-intro", "Incident numbers (MO…, EX…) are not read at the moment" + (H.generated ? " - the last reading is from " + String(H.generated).slice(8, 10) + "/" + String(H.generated).slice(5, 7) + "/" + String(H.generated).slice(0, 4) + ", too old to show" : "") + ". The status above is live from Microsoft's status page; for incident numbers open Service health in the admin center below."));
+      return sec;
+    }
     sec.appendChild(el("p", "s5ms-intro", "Service health could not be read" + (H && H.error ? " (" + H.error + ")" : "") + ". Open Service health in the admin center below."));
     return sec;
   }

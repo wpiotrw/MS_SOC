@@ -76,10 +76,10 @@
   },
   {
     "SourceName": "Invictus IR",
-    "SourceURL": "https://www.invictus-ir.com/news/rss.xml",
-    "Site": "https://www.invictus-ir.com/news",
+    "SourceURL": "https://www.invictus-ir.com/blog",
+    "Site": "https://www.invictus-ir.com/blog",
     "Tier": "core",
-    "Kind": "rss"
+    "Kind": "listing"
   },
   {
     "SourceName": "SpecterOps",

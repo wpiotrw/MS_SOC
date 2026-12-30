@@ -171,5 +171,10 @@
     "SourceURL": "https://learn.microsoft.com/en-us/windows-365/",
     "RequiredFrom": "2026-10-10",
     "Toc": "https://learn.microsoft.com/en-us/windows-365/toc.json"
+  },
+  {
+    "SourceName": "Microsoft Learn - Copilot Studio",
+    "SourceURL": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/",
+    "RequiredFrom": "2026-12-31"
   }
 ]

@@ -1,0 +1,37 @@
+{
+ "note": "CLAUDE.md 5jv: sources that gave nothing in their last reading, and since when",
+ "silent": [
+  {
+   "source": "threats: Huntress",
+   "since": "2026-12-30T14:28Z",
+   "why": "HTTP Error 403: Forbidden"
+  },
+  {
+   "source": "threats: Invictus IR",
+   "since": "2026-12-30T14:28Z",
+   "why": "HTTP Error 404: Not Found"
+  }
+ ],
+ "best": {
+  "what's new: Azure Arc": 195,
+  "what's new: Azure Virtual Desktop": 49,
+  "what's new: Defender Vulnerability Management": 14,
+  "what's new: Defender XDR": 39,
+  "what's new: Defender for Cloud": 124,
+  "what's new: Defender for Cloud Apps": 14,
+  "what's new: Defender for Endpoint": 93,
+  "what's new: Defender for Identity": 69,
+  "what's new: Defender for Office 365": 20,
+  "what's new: Entra": 179,
+  "what's new: FSLogix": 8,
+  "what's new: Microsoft 365": 2,
+  "what's new: Microsoft Graph Security": 23,
+  "what's new: Microsoft Intune": 237,
+  "what's new: Microsoft Purview": 51,
+  "what's new: Microsoft Sentinel": 53,
+  "what's new: Security Exposure Management": 20,
+  "what's new: Unified Security Operations": 11,
+  "what's new: Windows 365": 104,
+  "what's new: Windows Security": 2
+ }
+}

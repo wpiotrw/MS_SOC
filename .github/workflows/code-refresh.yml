@@ -149,7 +149,8 @@ jobs:
         run: |
           set -uo pipefail
           python3 tools/confirm_index.py site | tee confirm.log || true
-          if [ -n "$(git status --porcelain -- site/data/confirm.json)" ]; then echo "changed=1" >> "$GITHUB_OUTPUT"; else echo "changed=0" >> "$GITHUB_OUTPUT"; fi
+          python3 tools/source_watch.py site || true   # CLAUDE.md 5jv: sources silent since when, read by the guard
+          if [ -n "$(git status --porcelain -- site/data/confirm.json site/data/source-watch.json)" ]; then echo "changed=1" >> "$GITHUB_OUTPUT"; else echo "changed=0" >> "$GITHUB_OUTPUT"; fi
 
       # CLAUDE.md 5gr-p (15 XI 2026): between 00:00 UTC and the morning brief the page still carries yesterday's brief, so
       # gate item 104 (class A) stops any new page code - right, the page must not look like today's. But it failed the

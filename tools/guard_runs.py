@@ -170,6 +170,14 @@ def main(a):
         except Exception as ex:
             stale.append("%s unreadable: %s" % (f, str(ex)[:80]))
     site("data files fresh (%d checked)" % len(FRESH), not stale, "; ".join(stale) or "all within limits")
+    # --- a source that is silent for over two days although every job is green (5jv, tools/source_watch.py) ---
+    try:
+        W = json.load(open(os.path.join(root, "site", "data", "source-watch.json"), encoding="utf-8"))
+        old = [x for x in W.get("silent") or [] if (now - iso(x["since"])).total_seconds() > 48 * 3600]
+        site("no source silent for over 2 days", not old, "; ".join("%s since %s (%s)" % (x["source"], x["since"][:10], x["why"]) for x in old[:6]) or
+             "%d silent for a shorter time" % len(W.get("silent") or []))
+    except Exception as ex:
+        site("no source silent for over 2 days", False, "source-watch.json: %s" % str(ex)[:120])
     # --- size against the Azure Static Web Apps Free limit (262 144 000 B, gate 103) ---
     tot = 0
     if sh(["git", "-C", root, "config", "core.sparseCheckout"])[1].strip() == "true":

@@ -2,6 +2,30 @@
  "about": "What changed in the Guardzilla portal itself - written for its readers, newest first. CLAUDE.md 5hz: every change of the portal that a reader can see adds one entry here (id = the section, date = the day it went live).",
  "updates": [
   {
+   "id": "5jv-c",
+   "date": "2026-12-30",
+   "type": "fixed",
+   "title": "Status window: no more old incident numbers",
+   "text": "The window under the logo still listed incident numbers read on 21 December as open. Numbers older than 24 hours are no longer shown; the status of Microsoft 365 and Azure itself was live all the time.",
+   "open": "about"
+  },
+  {
+   "id": "5jv-b",
+   "date": "2026-12-30",
+   "type": "fixed",
+   "title": "Threat Research: Huntress and Invictus IR read again",
+   "text": "Two research sources had returned an error for weeks. Both are read again, and a source that stays silent for more than two days is now reported automatically.",
+   "open": "threats"
+  },
+  {
+   "id": "5jv",
+   "date": "2026-12-30",
+   "type": "new",
+   "title": "Microsoft Learn: Copilot Studio and vulnerability assessment corrections",
+   "text": "What's new in Copilot Studio is a new area, and the corrections Microsoft makes to vulnerability detections in Defender Vulnerability Management are listed as one entry per month. Both appear with the next morning brief.",
+   "open": "learn"
+  },
+  {
    "id": "5ju",
    "date": "2026-12-30",
    "type": "fixed",

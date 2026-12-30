@@ -10,7 +10,7 @@
   "bot_commits_24h": 70,
   "planned_runs_day": 45,
   "min_gap_minutes": 60,
-  "learn_groups_failed": 5,
+  "learn_groups_failed": 2,
   "repo_gb": 5
  },
  "github": {

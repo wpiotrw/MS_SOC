@@ -45,6 +45,7 @@ never recreate or copy the repository elsewhere on GitHub (a second violation); 
 | `OPEN … gate -> fix` | Read the BRAK items. Data problem → fix the data producer as above. Page code (CLAUDE.md SCRIPT) problem → do NOT edit CLAUDE.md here: issue for the fixer with the item numbers. |
 | `OPEN … unknown` | Read the log; if the cause is clear and inside the table's allowed files, treat it as `code`; otherwise issue for the fixer. |
 | `SITE data files fresh` | Find the workflow that writes the file (`grep -l <file> .github/workflows/*.yml`), read its last run's log: a step that "succeeded" but wrote nothing (`timeout … || true`, `No change.` after a silent kill) is a `code` finding — fix the tool (e.g. a time budget, fewer pages per run) and dispatch the workflow. |
+| `SITE no source silent for over 2 days` (§5jv) | Every job is green, but a source has given nothing since the date in the line. Issue for the fixer with the line as printed; never drop the source from its list. |
 | `SITE page loads without JavaScript errors`, `Loading`, sideways scrolling | Reproduce in Playwright, find the IIFE (`grep -n` the message in CLAUDE.md). Issue for the fixer with the exact error, the § and the line - page code is changed by the fixer, not here. |
 | `SITE live page as new as the last deploy` | The deploy did not land: rerun the newest `Code refresh` once. |
 | `SITE site/ under 95 %` | Issue for the fixer (it asks the owner: retention is his decision). |

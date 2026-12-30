@@ -53,6 +53,11 @@ run, a rerun, Microsoft fixed it), comment "ustąpiło samo: <evidence>" and clo
    adds one short line to the §5ik note in CLAUDE.md (date, issue, cause, fix) and a README history row when the page
    or a workflow changed.
 
+**An issue `[straznik] no source silent …` (§5jv).** Open the source yourself, as our tool does and in a browser-like way:
+the address moved -> correct it in the source list; the format changed -> teach the parser the new shape and prove the other
+sources still read the same; it refuses us (403) under a disguised name -> try our plain name once; it refuses that too or
+the site is gone -> say so in the issue and propose a replacement (`zgoda-piotra`). Never bypass a CAPTCHA or a login.
+
 **An issue `[straznik] GitHub: …` (§5ju, 30 XII 2026).** Another repository of the owner was disabled by GitHub, so load is a
 fault to repair, not a number to accept. Read `python3 tools/github_usage.py` and find WHAT grew (which workflow, more runs
 or longer ones). Repair in this order: a loop or a restart that feeds itself -> remove it; a job that fails or fetches the
