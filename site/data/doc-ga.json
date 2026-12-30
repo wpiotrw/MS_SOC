@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-30T03:09:55Z",
+ "generated": "2026-12-30T14:17:32Z",
  "source": "tools/doc_ga.py (CLAUDE.md 5eo)",
  "sources": [
   {
    "name": "Our Learn copy (mirror/learn)",
    "state": "ok",
-   "pages": 7706,
-   "events": 0,
+   "pages": 7895,
+   "events": 5,
    "note": ""
   },
   {
@@ -19,6 +19,28 @@
   }
  ],
  "events": [
+  {
+   "url": "https://learn.microsoft.com/en-us/fabric/mirroring/catalog-mirroring/azure-monitor-tutorial",
+   "title": "Tutorial: Configure the Mirror Azure Monitor Solution in Fabric - Microsoft Fabric",
+   "before": "Tutorial: Configure the Mirror Azure Monitor Solution in Fabric (Preview) - Microsoft Fabric",
+   "date": "2026-12-30",
+   "how": [
+    "mirror"
+   ],
+   "evidence": "title in our Learn copy lost its preview label between 2026-10-21 and 2026-12-30",
+   "announced": false
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/custom-rules-geo-based-ipv6",
+   "title": "IPv6 Geo-Based Custom Rules - Azure Web Application Firewall",
+   "before": "IPv6 Geo-Based Custom Rules (Preview) - Azure Web Application Firewall",
+   "date": "2026-12-30",
+   "how": [
+    "mirror"
+   ],
+   "evidence": "title in our Learn copy lost its preview label between 2026-10-21 and 2026-12-30",
+   "announced": false
+  },
   {
    "url": "https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-configure-home-network-support",
    "title": "Configure home network support for Microsoft Entra Private Access",
@@ -39,6 +61,7 @@
    "before": "Configure cloud firewall for Global Secure Access clients (preview)",
    "date": "2026-12-18",
    "how": [
+    "mirror",
     "repo"
    ],
    "repo": "Microsoft Entra documentation",
@@ -53,6 +76,7 @@
    "before": "Preserve a group's organizational unit (Preview)",
    "date": "2026-12-17",
    "how": [
+    "mirror",
     "repo"
    ],
    "repo": "Microsoft Entra documentation",
@@ -67,6 +91,7 @@
    "before": "Microsoft Entra SAP Access Control integration (Preview)",
    "date": "2026-12-16",
    "how": [
+    "mirror",
     "repo"
    ],
    "repo": "Microsoft Entra documentation",
