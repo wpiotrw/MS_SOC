@@ -50,8 +50,7 @@ function Write-Dziennik($stan, $t) {
     [IO.File]::AppendAllText((Join-Path $PSScriptRoot 'kopia.log'), $w, $enc)
     if ($stan -in 'BŁĄD', 'UWAGA') { [IO.File]::AppendAllText((Join-Path $PSScriptRoot 'kopia-bledy.log'), $w, $enc) }
 }
-function Krok($t) { Write-Host "`
-== $t" -ForegroundColor Cyan }
+function Krok($t) { Write-Host "`n== $t" -ForegroundColor Cyan }
 function Uwaga($t) { Write-Host "   UWAGA: $t" -ForegroundColor Yellow; $script:uwagi += $t; Write-Dziennik 'UWAGA' $t }
 function Move-DoKosza($sciezka) {
     # tylko folder kopii wprost w folderze docelowym; do Kosza, nigdy trwale
