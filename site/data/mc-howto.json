@@ -2904,6 +2904,42 @@
      "says": "An AI Administrator or Global Administrator selects Mistral AI under AI providers operating as independent processors, agrees to the legal terms and chooses all users or specific users and groups."
     }
    ]
+  },
+  {
+   "key": "sharepoint-knowledge-base-frontier",
+   "ids": [
+    "MC1610559"
+   ],
+   "title": "SharePoint Knowledge Base (Frontier preview): AI-enhanced topic pages in SharePoint",
+   "scriptable": false,
+   "checked": "2026-12-30",
+   "why": "The post adds a SharePoint and Copilot user feature turned on through Frontier, licences and Copilot settings; it names no SharePoint Online, PnP or Microsoft Graph PowerShell setting for Knowledge Base, and this routine found none documented, so no script is offered.",
+   "dates": "MC1610559 (30/12/2026): public preview rolls out February - March 2027, general availability May 2027.",
+   "sources": [
+    {
+     "t": "Message Center MC1610559",
+     "u": "https://deltapulse.app/item/MC1610559",
+     "says": "Knowledge Base turns scattered documents into topic pages; manual create and edit need no Copilot licence, Q&A needs a Copilot licence, agent updates need a licence and Copilot Credits; preview from February 2027, GA May 2027; new file type objects appear in SharePoint Advanced Management Data Access Governance reports."
+    }
+   ]
+  },
+  {
+   "key": "viva-insights-copilot-analytics-gm-onboarding-email",
+   "ids": [
+    "MC1400831"
+   ],
+   "title": "Viva Insights: one-time onboarding email for group managers given Copilot Analytics access",
+   "scriptable": false,
+   "checked": "2026-12-30",
+   "why": "The email is on by default and the post says it can be turned off only by a support ticket titled \"Request to disable GM notifications\"; there is no admin setting or PowerShell for it, so no script is offered.",
+   "dates": "MC1400831 updated 29/12/2026: rollout starts end of January 2027 (previously end of December 2026) and completes early February 2027 (previously early January 2027).",
+   "sources": [
+    {
+     "t": "Message Center MC1400831",
+     "u": "https://deltapulse.app/item/MC1400831",
+     "says": "Group managers granted team-level Copilot Analytics access get a one-time onboarding email; enabled by default; existing configuration is unchanged; disable through a support ticket."
+    }
+   ]
   }
  ]
 }
