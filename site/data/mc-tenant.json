@@ -1,7 +1,7 @@
 {
  "read": "2026-12-30",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 675,
+ "count": 659,
  "note": null,
  "messages": [
   {
@@ -7458,38 +7458,6 @@
    "rm": []
   },
   {
-   "id": "MC1467357",
-   "title": "(Updated) Microsoft Teams: Updated header and dashboard for chats and channels on mobile",
-   "services": [
-    "Microsoft Teams"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-09-04",
-   "end": "2026-12-30",
-   "modified": "2026-11-03",
-   "tags": [
-    "Admin impact",
-    "Feature update",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated November 3, 2026: We have updated the timeline. Thank you for your patience. [What and why] We're updating the Microsoft Teams mobile experience with a redesigned header and lightweight dashboard for chats and channels. This update brings key channel details, people, and pinned content into a single, intuitive experience, helping users find information and take action more quickly. The upd…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated November 3, 2026: We have updated the timeline.",
-    "Targeted Release: Beginning in late September 2026.",
-    "General Availability (Worldwide, GCC, GCC High, DoD): Beginning in early October 2026 and expected to complete by end of November 2026."
-   ],
-   "bodyHash": "08f19d5d0ece6bbf",
-   "rm": [
-    "567461"
-   ]
-  },
-  {
    "id": "MC1469327",
    "title": "The September 2026 Windows security update is now available",
    "services": [
@@ -8534,35 +8502,6 @@
    "rm": []
   },
   {
-   "id": "MC1478003",
-   "title": "Microsoft Teams: Admins can control profanity filtering in meeting transcripts",
-   "services": [
-    "Microsoft Teams"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-09-23",
-   "end": "2026-12-30",
-   "modified": "2026-09-23",
-   "tags": [
-    "Admin impact",
-    "New feature"
-   ],
-   "summary": "[What and why:] Microsoft Teams is adding a meeting policy that lets administrators control whether profane words are masked in live transcription and saved meeting transcripts. This gives organizations a policy-controlled option for workflows in which words that are currently masked need to remain visible in the transcript. Filtering remains on by default. If an administrator turns filtering off …",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Targeted Release (Worldwide): We will begin rolling out on early October 2026 and expect to complete by mid-October 2026.",
-    "General Availability (Worldwide, GCC): We will begin rolling out on mid-October 2026 and expect to complete by late October 2026."
-   ],
-   "bodyHash": "d0eea6e5956ed559",
-   "rm": [
-    "570467"
-   ]
-  },
-  {
    "id": "MC1478819",
    "title": "Windows Deployment Services (WDS) deprecation in the next Windows Server release",
    "services": [
@@ -8610,32 +8549,6 @@
     "General Availability, Worldwide: We will begin rolling out on October 20, 2026."
    ],
    "bodyHash": "615c388ee04eb401",
-   "rm": []
-  },
-  {
-   "id": "MC1478970",
-   "title": "Microsoft Purview | DLP-Create Purview network data security policies without pay-as-you-go configuration",
-   "services": [
-    "Microsoft Purview"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-09-24",
-   "end": "2026-12-30",
-   "modified": "2026-09-25",
-   "tags": [
-    "Admin impact",
-    "New feature"
-   ],
-   "summary": "[What and Why:] Based on customer feedback, Microsoft Purview network data security policies can be created and managed without configuring pay-as-you-go, regardless of the integration partners. These collection and DLP policies help discover and protect sensitive data shared with unmanaged cloud apps and websites (including AI) through browsers, applications, add-ins, APIs, and other channels. Mi…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Global: We will begin rolling out on late September 2026 and expect to complete by late October 2026."
-   ],
-   "bodyHash": "0e1eb08b9985f5b1",
    "rm": []
   },
   {
@@ -9016,35 +8929,6 @@
    "prepare": null,
    "dates": [],
    "bodyHash": "81a36d6ea2db5a3b",
-   "rm": []
-  },
-  {
-   "id": "MC1482800",
-   "title": "(Updated) Teams Phone Agent is rolling out to general availability on Sept 30, 2026",
-   "services": [
-    "Microsoft Teams"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-09-29",
-   "end": "2026-12-30",
-   "modified": "2026-10-23",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated October 23, 2026: We have updated the content. Thank you for your patience. [What and why] Microsoft Teams Phone Agent is planned to begin rolling out to general availability (GA) on Sept 30, 2026. [Rollout schedule] General Availability (Worldwide): Beginning in late September 2026 [Impact on your organization] Who is affected Participants interested in using Teams Phone Agent Platforms a…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated October 23, 2026: We have updated the content.",
-    "General Availability (Worldwide): Beginning in late September 2026."
-   ],
-   "bodyHash": "1eece5a676822457",
    "rm": []
   },
   {
@@ -9701,35 +9585,6 @@
    "rm": []
   },
   {
-   "id": "MC1490912",
-   "title": "Microsoft Teams: Call quality feedback surveys for Teams Rooms on Android",
-   "services": [
-    "Microsoft Teams"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-10-07",
-   "end": "2026-12-30",
-   "modified": "2026-10-07",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "User impact"
-   ],
-   "summary": "[What and why] To help improve meeting experiences and provide organizations with insights into call quality, Microsoft Teams is introducing call quality feedback (CQF) surveys for Microsoft Teams Rooms on Android. These surveys allow users to rate the quality of calls and meetings and provide feedback about audio, video, and screen-sharing experiences. Customer feedback collected through these su…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "General Availability (Worldwide): Beginning in November 2026."
-   ],
-   "bodyHash": "578446bb43e9c904",
-   "rm": [
-    "543713"
-   ]
-  },
-  {
    "id": "MC1491762",
    "title": "Windows Office Hours: October 15, 2026",
    "services": [
@@ -10287,118 +10142,6 @@
     "Starting with the October 2026 Windows security update, it’s enabled by default within the Windows 11 security baselines."
    ],
    "bodyHash": "ade0a37c01444440",
-   "rm": []
-  },
-  {
-   "id": "MC1506727",
-   "title": "Microsoft Agent 365: Expanded access to Microsoft agent usage and activity insights in Microsoft 365 admin center",
-   "services": [
-    "Microsoft 365 suite"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-10-13",
-   "end": "2026-12-30",
-   "modified": "2026-10-19",
-   "tags": [
-    "Admin impact",
-    "Feature update",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated October 19, 2026: We have updated the content. Thank you for your patience. [What and why] Starting in late October 2026, Microsoft is expanding access to Agent 365 usage and activity insights in the Microsoft Admin Center for Microsoft pre-built agents and agents built on Microsoft platforms. This change expands access to the agent overview, active users, advanced usage (activity, session…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated October 19, 2026: We have updated the content.",
-    "Starting in late October 2026, Microsoft is expanding access to Agent 365 usage and activity insights in the Microsoft Admin Center for Microsoft pre-built agents and agents built on Microsoft platforms.",
-    "General Availability (Worldwide): Beginning in late October 2026 and expected to complete by late November 2026."
-   ],
-   "bodyHash": "a8e3ae62aea9b89a",
-   "rm": []
-  },
-  {
-   "id": "MC1506728",
-   "title": "Microsoft Entra: Changes to AgentIdentity.CreateAsManager permission for agent identities",
-   "services": [
-    "Microsoft Entra"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-10-13",
-   "end": "2026-12-30",
-   "modified": "2026-10-13",
-   "tags": [
-    "Admin impact",
-    "Retirement",
-    "User impact"
-   ],
-   "summary": "[What and why] Microsoft Entra Agent ID is enforcing tighter restrictions for autonomous creation of an agent’s own identities. Currently, all agents are granted AgentIdentity.CreateAsManager upon creation without administrator approval. Starting November 4 , Microsoft Entra will no longer automatically grant AgentIdentity.CreateAsManager to agent blueprint principals, and creation of identities w…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "General Availability (Worldwide): Beginning in early November 2026 and expected to complete by late November 2026."
-   ],
-   "bodyHash": "5a113d8082147f47",
-   "rm": []
-  },
-  {
-   "id": "MC1506730",
-   "title": "(Updated) Classic Outlook for Windows: Upcoming visual improvements and a more consistent Outlook experience",
-   "services": [
-    "Exchange Online"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-10-13",
-   "end": "2026-12-30",
-   "modified": "2026-11-09",
-   "tags": [
-    "Admin impact",
-    "Feature update",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated November 9, 2026: We’ve heard your feedback that you’d like more information about what’s changing in classic Outlook. To help end-users understand recent changes, we’re bringing back the What’s New in-app dialog. The dialog is designed to be nonintrusive and will appear automatically at most once per month in Production on Current Channel. Users can dismiss it at any time and reopen it la…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated November 9, 2026: We’ve heard your feedback that you’d like more information about what’s changing in classic Outlook.",
-    "General Availability (Worldwide): Beginning in mid-November 2026 (previously early November) and expected to complete by late November 2026."
-   ],
-   "bodyHash": "228c882e04599021",
-   "rm": []
-  },
-  {
-   "id": "MC1506733",
-   "title": "Action may be required: Review who can create agents in Microsoft Entra",
-   "services": [
-    "Microsoft Entra"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-10-13",
-   "end": "2026-12-30",
-   "modified": "2026-10-13",
-   "tags": [
-    "Admin impact",
-    "User impact"
-   ],
-   "summary": "[What and why] Microsoft Entra is changing who can create agent blueprints by default. Starting November 4 , default users will be able to create new agent blueprints unless an administrator turns off Users can create agent blueprints . This means that users without built-in or custom Entra roles will be able to create new agent blueprints in their organization. From now until rollout begins, you …",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Worldwide: Beginning in early November 2026 and expected to complete by late November 2026."
-   ],
-   "bodyHash": "8fc33ad16ace2176",
    "rm": []
   },
   {
@@ -11113,32 +10856,6 @@
    "rm": []
   },
   {
-   "id": "MC1515932",
-   "title": "External Recipients Banner on Outlook Mobile",
-   "services": [
-    "Exchange Online"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-10-19",
-   "end": "2026-12-30",
-   "modified": "2026-10-19",
-   "tags": [
-    "New feature",
-    "User impact"
-   ],
-   "summary": "[What and Why:] When you add an attendee outside your organization to a meeting, Outlook will display a banner warning you that external recipients are included. [Rollout Schedule:] General Availability (Worldwide): We will begin rolling out on late October 2026 and expect to complete by late November 2026. [Impact on Your Organization:] Helps users avoid accidentally inviting external attendees t…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "General Availability (Worldwide): We will begin rolling out on late October 2026 and expect to complete by late November 2026."
-   ],
-   "bodyHash": "41372eae8a5d63eb",
-   "rm": []
-  },
-  {
    "id": "MC1515937",
    "title": "(Updated) Microsoft Purview | eDiscovery: In-product diagnostics to troubleshoot common challenges",
    "services": [
@@ -11466,38 +11183,6 @@
     "Updated November 30, 2026: We have updated the content."
    ],
    "bodyHash": "5c936204df46dfc1",
-   "rm": []
-  },
-  {
-   "id": "MC1521604",
-   "title": "(Updated) Microsoft Authenticator: Usability improvements for iOS and Android",
-   "services": [
-    "Microsoft Entra"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-10-22",
-   "end": "2026-12-30",
-   "modified": "2026-10-29",
-   "tags": [
-    "Admin impact",
-    "Feature update",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated October 29, 2026: We have updated the timeline. Thank you for your patience. [What and why] We’re updating Microsoft Authenticator with several usability improvements across iOS and Android. These updates include a refreshed home experience, clearer guidance for accounts that need to be restored, improvements to restoration and sign-in flows, and additional prompts designed to help keep Au…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated October 29, 2026: We have updated the timeline.",
-    "General Availability (Worldwide, GCC, GCC High, and DoD): Beginning in early November 2026 (previously October) and expected to complete in late November 2026.",
-    "The improved restoration experience for push notifications and passwordless sign-in will be available on iOS first, with Android planned to follow in January 2027.",
-    "On Android, this update will be available in November 2026.",
-    "This improvement will be available on iOS first, with Android planned for January 2027."
-   ],
-   "bodyHash": "43ebc8f24bc2bb7c",
    "rm": []
   },
   {
@@ -13156,35 +12841,6 @@
    "rm": []
   },
   {
-   "id": "MC1536059",
-   "title": "Microsoft 365 Copilot: Conversation orchestration expands routing and overflow capabilities",
-   "services": [
-    "Dynamics 365 Apps"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-11-03",
-   "end": "2026-12-30",
-   "modified": "2026-11-03",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "User impact"
-   ],
-   "summary": "[What and why] Conversation orchestration in Microsoft Dynamics 365 Contact center actively manages conversations throughout their lifecycle, from initiation through resolution. As conditions change, such as increasing wait times, queues filling quickly, or representatives going offline, conversation orchestration can automatically take actions defined in natural-language playbooks configured by a…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "General Availability (Worldwide): Beginning in late October 2026 and expected to complete by late November 2026."
-   ],
-   "bodyHash": "55ee607abeef92ff",
-   "rm": [
-    "577788"
-   ]
-  },
-  {
    "id": "MC1536163",
    "title": "Limits in Copilot Chat",
    "services": [
@@ -13484,36 +13140,6 @@
    "dates": [],
    "bodyHash": "97e4b37f985e8137",
    "rm": []
-  },
-  {
-   "id": "MC1540339",
-   "title": "Microsoft Planner: Planner capabilities in Copilot Cowork through the Planner Plugin",
-   "services": [
-    "Planner"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-11-05",
-   "end": "2026-12-30",
-   "modified": "2026-11-05",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "User impact"
-   ],
-   "summary": "[What and why] The Planner Plugin connects Microsoft Planner to Copilot Cowork, helping users understand their priorities, get help completing tasks, and keep their plans current. Cowork can use Planner task notes, checklists, and attachments to research, draft, analyze, and create deliverables. It can also turn existing content into plans, generate visual status reports, and use Planner context f…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "General Availability (Worldwide): We began rolling out in late October 2026 and expect to complete by late November 2026 .",
-    "The experience is available now in Frontier, with general availability targeted for November 2026."
-   ],
-   "bodyHash": "68fcf7a79cbe0ea6",
-   "rm": [
-    "567315"
-   ]
   },
   {
    "id": "MC1540342",
@@ -14191,33 +13817,6 @@
    "rm": []
   },
   {
-   "id": "MC1551151",
-   "title": "(Updated) Microsoft Entra ID: Risk-based anti-bot verification (CAPTCHA) for SMS and voice multi-factor authentication",
-   "services": [
-    "Microsoft Entra"
-   ],
-   "category": "preventOrFixIssue",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-11-13",
-   "end": "2026-12-30",
-   "modified": "2026-11-19",
-   "tags": [
-    "Admin impact",
-    "User impact"
-   ],
-   "summary": "Updated November 19, 2026: We have updated the content. Thank you for your patience. [What and why] Microsoft Entra ID is adding safeguards to protect telephony-based multifactor authentication (MFA) from automated fraudulent activity. Some users who use SMS or voice for MFA may be asked to complete a risk-based anti-bot verification step (CAPTCHA) before Microsoft sends an SMS verification code o…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated November 19, 2026: We have updated the content.",
-    "Worldwide: Beginning in mid-November 2026."
-   ],
-   "bodyHash": "484973428bf4c6e9",
-   "rm": []
-  },
-  {
    "id": "MC1551896",
    "title": "60-Day Reminder: Windows Server 2016 reaches the end of extended support on January 13, 2027",
    "services": [
@@ -14295,33 +13894,6 @@
     "This cumulative update includes the improvements from the November 2026 Windows security update."
    ],
    "bodyHash": "011fe7d4476644f3",
-   "rm": []
-  },
-  {
-   "id": "MC1552387",
-   "title": "Retired: Microsoft Defender for Identity classic alerts (Remote code execution attempt and pass-the-hash)",
-   "services": [
-    "Microsoft Defender XDR"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": false,
-   "actionBy": "2026-11-30",
-   "start": "2026-11-13",
-   "end": "2026-12-30",
-   "modified": "2026-11-13",
-   "tags": [
-    "Retirement"
-   ],
-   "summary": "[What and Why:] Microsoft Defender for Identity (MDI) is retiring two classic alerts at the end of November 2026: Remote code execution attempt (RCE) and Suspected identity theft (pass-the-hash) . This update aligns detection workflows with current Microsoft Defender XDR and endpoint monitoring capabilities. [Rollout Schedule:] General Availability (Worldwide, GCC, GCC High, DoD): We will begin ro…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Microsoft Defender for Identity (MDI) is retiring two classic alerts at the end of November 2026: Remote code execution attempt (RCE) and Suspected identity theft (pass-the-hash) .",
-    "General Availability (Worldwide, GCC, GCC High, DoD): We will begin rolling out in late November 2026 and expect to complete by late November 2026.",
-    "Before the end of November 2026: - Create an Advanced Hunting custom detection rule for RCE scenarios using the published query."
-   ],
-   "bodyHash": "400ebf912a0a2416",
    "rm": []
   },
   {
@@ -15925,35 +15497,6 @@
     "General Availability (DoD): We will begin rolling out early December 2026 and expect to complete by end of December 2026 (previously early December)."
    ],
    "bodyHash": "0ed79cfe9a1b40ab",
-   "rm": []
-  },
-  {
-   "id": "MC1574657",
-   "title": "Microsoft Entra: Strengthening Seamless SSO security with Kerberos channel binding",
-   "services": [
-    "Microsoft Entra"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-12-01",
-   "end": "2026-12-30",
-   "modified": "2026-12-01",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "User impact"
-   ],
-   "summary": "[What and why] Microsoft is strengthening Microsoft Entra Seamless Single Sign-On (SSO) security by introducing Kerberos channel-binding validation . This enhancement helps protect against attacks in which Kerberos authentication exchanges are intercepted and relayed to the Seamless SSO endpoint. Channel binding uses information derived from the HTTPS server certificate to validate that Kerberos a…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "General Availability (Worldwide): Rollout begins in late November 2026 and is expected to complete by late November 2026 .",
-    "By December 1, 2027: The Enable channel binding for Kerberos sign-in policy will be available , allowing organizations to evaluate compatibility and enable enforcement when ready.",
-    "After December 1, 2027 : Channel-binding protection will be enabled by default for newly created tenants ."
-   ],
-   "bodyHash": "1d618a8a4d0719c4",
    "rm": []
   },
   {
@@ -22953,6 +22496,118 @@
    "id": "MC1595013",
    "type": "removed",
    "title": "Updates available for Microsoft 365 Apps for Monthly Enterprise Channel",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-30",
+   "id": "MC1467357",
+   "type": "removed",
+   "title": "(Updated) Microsoft Teams: Updated header and dashboard for chats and channels on mobile",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-30",
+   "id": "MC1478003",
+   "type": "removed",
+   "title": "Microsoft Teams: Admins can control profanity filtering in meeting transcripts",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-30",
+   "id": "MC1478970",
+   "type": "removed",
+   "title": "Microsoft Purview | DLP-Create Purview network data security policies without pay-as-you-go configuration",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-30",
+   "id": "MC1482800",
+   "type": "removed",
+   "title": "(Updated) Teams Phone Agent is rolling out to general availability on Sept 30, 2026",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-30",
+   "id": "MC1490912",
+   "type": "removed",
+   "title": "Microsoft Teams: Call quality feedback surveys for Teams Rooms on Android",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-30",
+   "id": "MC1506727",
+   "type": "removed",
+   "title": "Microsoft Agent 365: Expanded access to Microsoft agent usage and activity insights in Microsoft 365 admin center",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-30",
+   "id": "MC1506728",
+   "type": "removed",
+   "title": "Microsoft Entra: Changes to AgentIdentity.CreateAsManager permission for agent identities",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-30",
+   "id": "MC1506730",
+   "type": "removed",
+   "title": "(Updated) Classic Outlook for Windows: Upcoming visual improvements and a more consistent Outlook experience",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-30",
+   "id": "MC1506733",
+   "type": "removed",
+   "title": "Action may be required: Review who can create agents in Microsoft Entra",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-30",
+   "id": "MC1515932",
+   "type": "removed",
+   "title": "External Recipients Banner on Outlook Mobile",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-30",
+   "id": "MC1521604",
+   "type": "removed",
+   "title": "(Updated) Microsoft Authenticator: Usability improvements for iOS and Android",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-30",
+   "id": "MC1536059",
+   "type": "removed",
+   "title": "Microsoft 365 Copilot: Conversation orchestration expands routing and overflow capabilities",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-30",
+   "id": "MC1540339",
+   "type": "removed",
+   "title": "Microsoft Planner: Planner capabilities in Copilot Cowork through the Planner Plugin",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-30",
+   "id": "MC1551151",
+   "type": "removed",
+   "title": "(Updated) Microsoft Entra ID: Risk-based anti-bot verification (CAPTCHA) for SMS and voice multi-factor authentication",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-30",
+   "id": "MC1552387",
+   "type": "removed",
+   "title": "Retired: Microsoft Defender for Identity classic alerts (Remote code execution attempt and pass-the-hash)",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-30",
+   "id": "MC1574657",
+   "type": "removed",
+   "title": "Microsoft Entra: Strengthening Seamless SSO security with Kerberos channel binding",
    "fields": {}
   }
  ]
