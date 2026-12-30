@@ -34,8 +34,15 @@ jobs:
       - name: Prepare the deploy copy - data blocks as files (CLAUDE.md 5dl)
         run: python3 tools/deploy_prep.py site _deploy
 
+      # CLAUDE.md 5ju (30 XII 2026): the live site carries the fingerprint of its content (/deployed.json); the same
+      # content is not uploaded again - less load on GitHub's runners and on Azure
+      - name: Is there anything new to deploy?
+        id: need
+        run: python3 tools/deploy_needed.py site _deploy api
+
       - name: Build And Deploy
         id: builddeploy
+        if: steps.need.outputs.deploy != 'no'
         timeout-minutes: 6
         continue-on-error: true
         uses: Azure/static-web-apps-deploy@v1
@@ -48,7 +55,7 @@ jobs:
           output_location: ""
           skip_app_build: true
       - name: Build And Deploy (second attempt)
-        if: steps.builddeploy.outcome != 'success'
+        if: steps.need.outputs.deploy != 'no' && steps.builddeploy.outcome != 'success'
         timeout-minutes: 8
         uses: Azure/static-web-apps-deploy@v1
         with:

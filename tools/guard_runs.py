@@ -63,6 +63,11 @@ def iso(s):
     return dt.datetime.fromisoformat(str(s).replace("Z", "+00:00"))
 
 
+def on_main(root, path):
+    """the file is in the commit - also true in a partial clone, where it is not on the disk"""
+    return os.path.exists(os.path.join(root, path)) or bool(sh(["git", "-C", root, "ls-tree", "--name-only", "HEAD", path])[1].strip())
+
+
 def main(a):
     hours = 3
     repo = "wpiotrw/MS_SOC"
@@ -106,12 +111,16 @@ def main(a):
         with urllib.request.urlopen(req, timeout=30) as resp:
             lm = resp.headers.get("Last-Modified") or ""
         site("live page answers", True, "Last-Modified " + lm)
-        okdep = [x for x in R if x["workflowName"].startswith("Azure Static Web Apps") and x.get("conclusion") == "success"]
-        if lm and okdep:
-            lmd = dt.datetime.strptime(lm, "%a, %d %b %Y %H:%M:%S GMT").replace(tzinfo=dt.timezone.utc)
-            last = max(iso(x["updatedAt"]) for x in okdep)
-            site("live page as new as the last deploy", lmd >= last - dt.timedelta(hours=2),
-                 "page %s, last successful deploy %s" % (lmd.strftime("%d %b %H:%M"), last.strftime("%d %b %H:%M")))
+        # 5ju (30 XII 2026): a deploy job may now skip the upload (same content), so its success says nothing. The live
+        # fingerprint file says when the site was last uploaded; every commit to site/ older than 2 h must be in it.
+        # "mirror:" commits are left out - they only stamp site/data/fresh and wait for the next deploy by design.
+        with urllib.request.urlopen(urllib.request.Request("https://guardzilla.azureme.pl/deployed.json",
+                                    headers={"User-Agent": "MS_SOC guard", "Cache-Control": "no-cache"}), timeout=30) as resp:
+            dep = iso(json.loads(resp.read().decode("utf-8"))["at"])
+        C = [c for c in gh_json(["api", "repos/%s/commits?path=site&per_page=20" % repo]) if not c["commit"]["message"].startswith("mirror:")]
+        late = [c for c in C if dep < iso(c["commit"]["committer"]["date"]) <= now - dt.timedelta(hours=2)]
+        site("live page as new as the last deploy", not late,
+             "last upload %s; %d commit(s) to site/ older than 2 h not live" % (dep.strftime("%d %b %H:%M"), len(late)))
     except Exception as ex:
         site("live page answers", False, str(ex)[:200])
     try:
@@ -122,7 +131,7 @@ def main(a):
     day = waw.strftime("%Y-%m-%d")
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     if waw.hour >= 9:
-        site("today's brief on main", os.path.exists(os.path.join(root, "site", "data", day + ".json")), "site/data/%s.json (after git pull)" % day)
+        site("today's brief on main", on_main(root, "site/data/%s.json" % day), "site/data/%s.json (after git pull)" % day)
     try:
         da = json.load(open(os.path.join(root, "site", "data", "detectionsai.json"), encoding="utf-8"))
         age = (now - iso(str(da.get("read")).replace("Z", "+00:00") if str(da.get("read")).endswith("Z") else da.get("read"))).total_seconds() / 3600
@@ -163,11 +172,28 @@ def main(a):
     site("data files fresh (%d checked)" % len(FRESH), not stale, "; ".join(stale) or "all within limits")
     # --- size against the Azure Static Web Apps Free limit (262 144 000 B, gate 103) ---
     tot = 0
-    for dp, dn, fn in os.walk(os.path.join(root, "site")):
-        for x in fn:
-            try: tot += os.path.getsize(os.path.join(dp, x))
-            except OSError: pass
+    if sh(["git", "-C", root, "config", "core.sparseCheckout"])[1].strip() == "true":
+        # 5ju: the guard's own clone is partial (8 MB instead of 174 MB every hour) - sizes come from GitHub's tree API
+        try:
+            T = gh_json(["api", "repos/%s/git/trees/main?recursive=1" % repo])
+            tot = sum(x.get("size", 0) for x in T["tree"] if x["path"].startswith("site/")) if not T.get("truncated") else 0
+        except Exception as ex:
+            rep["errors"].append("tree sizes: %s" % str(ex)[:120])
+        if not tot: rep["errors"].append("size of site/ not measured")
+    else:
+        for dp, dn, fn in os.walk(os.path.join(root, "site")):
+            for x in fn:
+                try: tot += os.path.getsize(os.path.join(dp, x))
+                except OSError: pass
     site("site/ under 95 % of the SWA limit", tot <= 0.95 * 262144000, "%.1f MB of 262.1 MB (%.0f %%)" % (tot / 1e6, 100.0 * tot / 262144000))
+    # --- GitHub: load, limits and terms (5ju) - twice a day, or with --github ---
+    if waw.hour in (8, 20) or "--github" in a:
+        try:
+            import github_usage
+            checks, rep["github"] = github_usage.check(repo, now)
+            rep["site"] += checks
+        except Exception as ex:
+            site("GitHub: usage check", False, str(ex)[:200])
     # --- the page as a reader sees it (only where Playwright and Chrome exist) ---
     if "--no-browser" not in a:
         try:

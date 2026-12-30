@@ -21,7 +21,7 @@ trigger:
 pr: none
 
 schedules:
-  - { cron: '37 1,7,13,19 * * *', displayName: 'learn-mirror.yml', always: true, branches: { include: [main] } }
+  - { cron: '37 1,13 * * *', displayName: 'learn-mirror.yml', always: true, branches: { include: [main] } }
   - { cron: '15 */3 * * *', displayName: 'fpa-tenant.yml campaigns.yml', always: true, branches: { include: [main] } }
   - { cron: '40 3,15 * * *', displayName: 'roadmap.yml m365-endpoints.yml baselines.yml', always: true, branches: { include: [main] } }
   - { cron: '50 4,16 * * *', displayName: 'graph-radar.yml', always: true, branches: { include: [main] } }

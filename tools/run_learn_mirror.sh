@@ -13,7 +13,7 @@ TOOL="$REPO/tools/learn-mirror/learn-mirror.js"
 python3 "$REPO/tools/mirror_scope.py" "$REPO" || exit 1
 
 : > "$MSG.body"
-ok=0; failed=0; changed=0
+ok=0; failed=0; changed=0; bad=""
 for d in "$REPO"/mirror/learn/*/; do
   g="$(basename "$d")"
   [ -f "$d/learn-mirror.config.json" ] || continue
@@ -26,7 +26,7 @@ for d in "$REPO"/mirror/learn/*/; do
     fi
     echo "OK   $g: $(grep -E '^📥|No content changes' "$m.log" | tr '\n' ' ')"
   else
-    failed=$((failed+1))
+    failed=$((failed+1)); bad="$bad $g"
     echo "FAIL $g: $(tail -3 "$m.log" | tr '\n' ' ')"
   fi
   rm -f "$m" "$m.log"
@@ -36,6 +36,13 @@ done
   cat "$MSG.body"; } > "$MSG"
 rm -f "$MSG.body"
 echo "groups ok=$ok failed=$failed changed=$changed"
+# 5ju (30 XII 2026): 18 of 54 groups failed in every run from about 5 XII and nobody saw it, because the job stays green.
+# The guard reads this file (tools/github_usage.py).
+python3 - "$REPO" "$ok" "$changed" $bad <<'PY'
+import datetime, json, sys
+json.dump({"at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "ok": int(sys.argv[2]),
+           "changed": int(sys.argv[3]), "failed": sys.argv[4:]}, open(sys.argv[1] + "/mirror/status.json", "w"), indent=1)
+PY
 
 python3 "$REPO/tools/mirror_scope.py" "$REPO" --check || exit 3
 [ "$ok" -gt 0 ] || exit 2

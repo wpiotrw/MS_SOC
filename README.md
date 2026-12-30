@@ -239,6 +239,8 @@ Zasady, które trzymają całość w ryzach (szczegóły w `CLAUDE.md`):
 | `tools/fpa_sources.py` | kopia ostatniej dobrej wersji źródeł First-party apps w `cache/fpa/` i lista aplikacji z pliku Microsoftu `known-guids.json` → `site/data/fpa-docs.json`; uruchamia go `fpa-tenant.yml` |
 | `tools/api_surfaces.py` | każde API Microsoftu, któremu aplikacja może nadać uprawnienia, z liczbą uprawnień aplikacyjnych, delegowanych (w tym wymagających zgody administratora), wspólnych i RSC oraz ich nazwami — z service principali Microsoftu w naszym tenancie co 3 h; zmiany 90 dni → `site/data/api-surfaces.json` (§5dr) |
 | `tools/graph_sp.py` | uprawnienia Microsoft Graph (role aplikacyjne, zakresy delegowane, RSC) i definicje ról wbudowanych Entra odczytane z naszego tenanta co 3 h; historia zmian → `site/data/graph-sp.json`, `site/data/graph-sp-history.json` (§5cy, pkt 5.2) |
+| `tools/github_usage.py`, `tools/github_limits.json` | §5ju: czy portal jest lekkim użytkownikiem GitHuba — nasze progi (nie liczby GitHuba) i skrót treści warunków Actions; uruchamia strażnik |
+| `tools/deploy_needed.py` | §5ju: odcisk treści `site/` i `api/` porównany z `/deployed.json` na żywej stronie; bez różnicy wdrożenie jest pomijane |
 | `tools/stamp.py` | znacznik świeżości `site/data/fresh/<klucz>.json` (kiedy, który workflow, przebieg, commit); wołają go `code-refresh.yml`, `fpa-tenant.yml`, `campaigns.yml`, `learn-mirror.yml`, `publish.yml` przed commitem (§5cz, pkt 13.5) |
 | `tools/fpa_compare.py` | porównanie aplikacji Microsoftu w tenancie z listą Merilla — same liczby (workflow ręczny `fpa-compare.yml`) |
 | `tools/New-FpaReaderApp.ps1` | zakłada aplikację Entra dla migawki tenanta (pkt 5.3, pkt 11) |
@@ -386,7 +388,7 @@ sequenceDiagram
 | Workflow SWA | push na `main` w `site/**` → wdrożenie | sekret `AZURE_STATIC_WEB_APPS_API_TOKEN_ORANGE_GROUND_019F30603` |
 | `fpa-tenant.yml` („First-party apps tenant snapshot”) | co 3 godziny (minuta 15 UTC) i ręcznie: migawka aplikacji tenanta (`fpa-tenant.json`), Message Center tenanta (`mc-tenant.json`), uprawnienia Graph i role Entra z tenanta (`graph-sp.json`, `graph-sp-history.json`), kopie źródeł First-party apps (`cache/fpa/`, `fpa-docs.json`); wdraża stronę sam, gdy przybyła zmiana uprawnień lub ról | `GITHUB_TOKEN` (`contents: write`, `id-token: write`) + zmienne repozytorium `AZURE_TENANT_ID`, `AZURE_CLIENT_ID` + sekret `AZURE_STATIC_WEB_APPS_API_TOKEN_…` (tylko do wdrożenia); **bez sekretu Entra** |
 | `code-refresh.yml` | push zmieniający `CLAUDE.md` (i po migawce tenanta) → `code_refresh.py`, bramka w trybie `--mirror`, commit `site/index.html`, wdrożenie | `GITHUB_TOKEN` (`contents: write`) + sekret SWA |
-| `learn-mirror.yml` | 4 razy na dobę (01:37, 07:37, 13:37, 19:37 UTC) odświeża `mirror/learn/`; commituje tylko `mirror/`, więc nie wdraża strony | `GITHUB_TOKEN` (`contents: write`) |
+| `learn-mirror.yml` | 2 razy na dobę (01:37, 13:37 UTC; do 30 XII 2026 cztery razy) odświeża `mirror/learn/` i zapisuje wynik w `mirror/status.json`; commituje tylko `mirror/`, więc nie wdraża strony | `GITHUB_TOKEN` (`contents: write`) |
 | `campaigns.yml` („Campaign tracking”) | 05:40 i 20:40 UTC, po „Publish routine output” i po migawce tenanta, po zmianie `tools/campaigns.py`, `campaigns.json`, `youtube_sources.json`, `tools/kql_archive.py`; liczy kampanie (`tools/campaigns.py`) i archiwum KQL (`tools/kql_archive.py`), commituje tylko gdy coś się zmieniło; wdraża je `code-refresh.yml` (uruchamiany po nim) | `GITHUB_TOKEN` (`contents: write`) |
 | `collector-check.yml` („Collector check”, ręczny) | wycina kolektory z `CLAUDE.md` i uruchamia te, które czytają nowe lub zmienione źródła (blogi, społeczność, strony z kopii Learn, mapa Graph, what's new); wynik w adnotacjach przebiegu i jako artefakt na 7 dni; niczego nie zapisuje w repozytorium | `GITHUB_TOKEN` (`contents: read`) |
 | `fpa-compare.yml` („First-party apps — tenant vs Merill”, ręczny) | porównanie aplikacji Microsoftu w tenancie z listą Merilla i plikiem Microsoftu `known-guids.json`; w logu i adnotacjach **tylko liczby** (log publicznego repozytorium jest publiczny) | `id-token: write` + zmienne `AZURE_TENANT_ID`, `AZURE_CLIENT_ID` (ten sam login co migawka) |
@@ -846,7 +848,7 @@ Microsoft zapowiedział 23 IX 2026, że do końca grudnia 2026 zamyka publiczne 
 |---|---|
 | Zakres | tylko strony, które portal cytuje, plus strony z `microsoftlearn_sources.json`, plus każda strona spisu treści wpisu z polem `Toc` (§5eg: Microsoft 365 admin, 286 stron); liczy go `tools/mirror_scope.py` przy każdym przebiegu (pierwszy przebieg 29 IX 2026: 41 obszarów, 676 stron) |
 | Układ | `mirror/learn/<obszar>/<ścieżka>.md` — osobny podkatalog na obszar, bo ścieżki z różnych repozytoriów Microsoftu się pokrywają |
-| Harmonogram | `learn-mirror.yml`, 4 razy na dobę; commit tylko przy realnej zmianie strony (porównanie ETag i treści) |
+| Harmonogram | `learn-mirror.yml`, 2 razy na dobę; commit tylko przy realnej zmianie strony (porównanie ETag i treści) |
 | Kolejność odczytu w kolektorach | repozytorium Microsoftu → mirror Merilla (Intune, Defender, Entra) → nasza kopia; dla obszarów bez mirrora Merilla nasza kopia jest źródłem podstawowym (7 z 9 zamkniętych obszarów) |
 | Historia strony | `git log -p -- mirror/learn/<obszar>/<ścieżka>.md` |
 | Licencja | treść © Microsoft, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); atrybucja w `mirror/README.md` |
@@ -1191,7 +1193,7 @@ Stan na 17 XI 2026 (§5gy). Od 26 X 2026 dawne scheduled tasks „Morning” i �
 | 2× dziennie (04:50 i 16:50 UTC, plus 07:40) | Graph API Radar: nowe typy, właściwości i endpointy w metadanych Microsoft Graph | workflow `graph-radar.yml` |
 | 2× dziennie (05:25 i 15:25 UTC) | M365 endpoints: adresy URL i zakresy IP Microsoft 365 z web service Microsoftu | workflow `m365-endpoints.yml` |
 | 2× dziennie (05:15 i 15:15 UTC) | security baselines (ScubaGear, Maester, Tenable, Zero Trust Assessment, Intune, CIPP, DISA STIG) | workflow `baselines.yml` |
-| 4× dziennie | nasza kopia stron Learn | workflow `learn-mirror.yml` |
+| 2× dziennie | nasza kopia stron Learn | workflow `learn-mirror.yml` |
 | po każdej zmianie `CLAUDE.md` | kod strony | workflow `code-refresh.yml` |
 
 ### 13.4 Zakładki — co robią i skąd świeżość
@@ -1208,7 +1210,7 @@ Stan na 17 XI 2026 (§5gy). Od 26 X 2026 dawne scheduled tasks „Morning” i �
 | First-party apps | aplikacje Microsoftu w Entra i uprawnienia, które dostają bez zgody | GitHub Actions co 3 h (migawka tenanta) + poranny brief (listy publiczne) |
 | Component versions | 13 komponentów (Entra Connect, Cloud Sync, klient GSA, MDE, MDI, Authenticator, platformy Apple …) z historią wersji | poranny brief |
 | Campaigns | wycofania, wymuszenia, koniec wsparcia i zmiany domyślne — daty, wszystkie wpisy MC kampanii (zbierane naszym kodem, §5gs), co zrobić | GitHub Actions 2× dziennie i po każdym briefie |
-| Microsoft Learn | co się zmieniło na obserwowanych stronach Learn i listach „what's new” | poranny brief; kopia stron Learn — GitHub Actions 4× dziennie |
+| Microsoft Learn | co się zmieniło na obserwowanych stronach Learn i listach „what's new” | poranny brief; kopia stron Learn — GitHub Actions 2× dziennie |
 | Microsoft Blogs | blogi i kanały Microsoftu (Security, Tech Community, Azure updates, Graph changelog, MSRC) | poranny brief |
 | Community Articles | źródła społeczności z `community_sources.json` | poranny brief |
 | Sources | każde źródło briefu, kiedy przeczytane i czy link działa | poranny brief |
@@ -1785,6 +1787,7 @@ Wygląd i czytelność (§5dx, §5fg, §5fh, §5fm–§5fr, §5fx, §5gg) opisuj
 | 2026-12-20 | §5ik — naprawiacz (#4): `tools/threats.py` w `fpa-tenant.yml` zapisuje tekst artykułów z kanałów do `cache/articles/<id>.txt` (tylko przy zmianie, poza `site/`); `threat_todo.py todo` podaje plik jako `text`, a STEP -1b czyta go, gdy źródło (detect.fyi) odmawia routine w chmurze. |
 | 2026-12-20 | §5ik — naprawiacz (#3): `code-refresh.yml` uruchamia się także po wypchnięciu nowego stanu `site/data/<data>.json`, więc retencja pakuje trzeci najnowszy stan od razu i `site/` nie stoi rano na 98 % limitu SWA |
 | 2026-12-19 | §5ik — strażnik: świeżość odczytu dzierżawy deweloperskiej mierzona stemplem `fresh/graphsp-dev.json` (8 h) zapisywanym po każdym udanym odczycie, zamiast pola `read` pliku zapisywanego tylko przy zmianie (zgłoszenie #2) |
+| 2026-12-30 | §5ju — Lżejsze korzystanie z GitHuba i kontrola jego zasad: `tools/github_usage.py` + `tools/github_limits.json` (przebiegi, minuty, pętle, commity, harmonogramy, rozmiar, treść warunków Actions) uruchamiane przez strażnika o 08 i 20; `tools/deploy_needed.py` i `/deployed.json` — ta sama treść nie jest wdrażana drugi raz; klon strażnika 8 MB zamiast 174 MB; kopia Learn naprawiona (od ok. 5 XII 18 z 54 grup nie odświeżało się, bo Learn przestał podawać `source_path`) i uruchamiana 2 razy na dobę zamiast 4 |
 | 2026-12-26 | §5jt — Instrukcja przeniesienia portalu `docs/PRZENOSZENIE.md`; `tools/run_workflow.py` i `azure-pipelines.yml` (te same workflow poza GitHubem); `New-FpaReaderApp.ps1 -Issuer`; treści poleceń trzech zadań Claude w `routines/*.prompt.md` |
 | 2026-12-25 | §5js-d — podsumowanie produktów odświeżane także po porannym briefie (`code-refresh.yml`); lista zmian Microsoft Learn bez starych wpisów „what's new” czytanych ponownie |
 | 2026-12-24 | §5js — Każda karta ma na górze listę ostatnich zmian i ten sam przełącznik okresu (od ostatniego briefu, 3, 7, 14 dni); poprawione „today” w Microsoft 365 endpoints; podsumowanie produktów pisze `tools/exec_summary.py` z danych dnia |

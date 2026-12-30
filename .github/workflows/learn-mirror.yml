@@ -7,7 +7,9 @@ name: Learn mirror (own copy of the Learn pages the portal uses)
 # site deployment starts; a push made with GITHUB_TOKEN starts no other workflow either.
 on:
   schedule:
-    - cron: "37 1,7,13,19 * * *"
+    # 5ju (30 XII 2026): twice a day instead of four times and 2 min per group - unchanged pages answer 304, a group
+    # that does not finish goes on in the next run; Microsoft's what's-new pages are read first in every run
+    - cron: "37 1,13 * * *"
   workflow_dispatch:
 
 permissions:
@@ -23,7 +25,7 @@ jobs:
     # 10 X 2026: 07:42 UTC run hit 40 min (46 groups; runs took 10-24 min) and lost its work.
     # 30 X 2026 (CLAUDE.md 5fs): twelve areas copy their whole table of contents (~5 900 pages) - 5 min per group,
     # a group that does not finish goes on in the next run (learn-mirror keeps its queue), job limit 100 min
-    timeout-minutes: 100
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,7 +38,7 @@ jobs:
       - name: Mirror Learn pages
         id: mirror
         run: |
-          tools/run_learn_mirror.sh 5 "$RUNNER_TEMP/mirror-message.txt" | tee "$RUNNER_TEMP/mirror.log"
+          tools/run_learn_mirror.sh 2 "$RUNNER_TEMP/mirror-message.txt" | tee "$RUNNER_TEMP/mirror.log"
           { echo '```'; cat "$RUNNER_TEMP/mirror.log"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       # CLAUDE.md 5gc (1 XI 2026): Purview's SIT pages carry sample credentials ("Credential example"); GitHub push

@@ -10,8 +10,11 @@ lets you as an agent catch and auto-repair them … not only GitHub but anomalie
 ## 1. Look
 
 ```
-git clone --depth 50 https://github.com/wpiotrw/MS_SOC /tmp/g 2>/dev/null || (cd /tmp/g && git pull -q origin main)
-cd /tmp/g && pip install -q --break-system-packages playwright >/dev/null 2>&1
+# §5ju: a PARTIAL clone (8 MB instead of 174 MB every hour - load on GitHub counts here too). A file you need that is not
+# on the disk: `git show HEAD:<path>` fetches just that one (CLAUDE.md: `git show HEAD:CLAUDE.md > /tmp/CLAUDE.md`, then grep).
+git clone -q --depth 50 --filter=blob:none --sparse https://github.com/wpiotrw/MS_SOC /tmp/g 2>/dev/null || (cd /tmp/g && git pull -q origin main)
+cd /tmp/g && git sparse-checkout set --no-cone '/tools/' '/routines/' '/.github/' '/site/data/*.json' '!/site/data/2*.json' '!/site/data/changelog*.json' '/site/data/fresh/' '/site/diff/full.html' '/mirror/status.json'
+pip install -q --break-system-packages playwright >/dev/null 2>&1
 python3 tools/guard_runs.py --hours 3            # add --json for the excerpts
 ```
 
@@ -25,6 +28,11 @@ gh api "repos/wpiotrw/MS_SOC/issues?labels=straznik&state=open" -q '.[]|select(.
 Each issue listed (nobody has worked on it yet) and older than 5 minutes → `fire_trigger` `trig_01VWoqJRwSjAvRo1NbXhJciT`
 with `text` `Zgłoszenie #<n>: <title>`, then comment on it `przekazane naprawiaczowi <time>` (so the next run does not
 start it again). Put `PRZEKAZANO #n` in the reply.
+
+**When `gh` itself is refused** (`403`/`451`, "repository access blocked", "disabled", "account suspended" - not a network
+error; repeat once after a minute): GitHub may have blocked the repository. Issues and the fixer do not work then, so this
+is the one case you tell the owner directly: FIRST line `GITHUB ZABLOKOWANY`, the exact message, the time. Change nothing,
+never recreate or copy the repository elsewhere on GitHub (a second violation); the way out is `docs/PRZENOSZENIE.md`.
 
 `OK` and nothing handed over → reply `OK <time> - nothing to do` and stop.
 
@@ -40,6 +48,7 @@ start it again). Put `PRZEKAZANO #n` in the reply.
 | `SITE page loads without JavaScript errors`, `Loading`, sideways scrolling | Reproduce in Playwright, find the IIFE (`grep -n` the message in CLAUDE.md). Issue for the fixer with the exact error, the § and the line - page code is changed by the fixer, not here. |
 | `SITE live page as new as the last deploy` | The deploy did not land: rerun the newest `Code refresh` once. |
 | `SITE site/ under 95 %` | Issue for the fixer (it asks the owner: retention is his decision). |
+| `SITE GitHub: …` (08 and 20 Warsaw, `tools/github_usage.py`, §5ju) | Our load on GitHub and its terms. Never raise a limit in `tools/github_limits.json` and never rerun anything because of it. `no workflow in a loop`: cancel the queued runs of that workflow (`gh run cancel <id>`), then an issue. Every other one: issue for the fixer with the line as printed. |
 | `INFO …` | Never acted on; listed once a day (first run after 08:00 Warsaw) in the reply. |
 
 **Caution rule (owner, 18 XII 2026 - the routine runs on Sonnet):** you change code yourself ONLY when both hold:

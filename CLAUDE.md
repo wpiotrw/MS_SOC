@@ -26667,6 +26667,14 @@ zapytaniu (pakiet i `kql` notatki) -> pigulka "rule" i ramka (`window.__socRuleB
 a detection rule". Kiedy dawac `rule`: `routines/poranny-B-publish.md` STEP -1b. Encja Cloud application: Name, nie AppId (AppId = numer z
 listy Microsoft). Regula Sentinel: najwyzej 14 dni wstecz. (5) Poza repo: skrypt Piotra Get-ServicePrincipalCredentials.ps1 i pliki KQL w
 OneDrive. UWAGA: `tools/threats.py` nie ma --help - kazde uruchomienie przebudowuje dane.
+(5ju, 30 XII, Piotr: "musimy bardzo uwazac, jak korzystamy z GitHub" i "czy straznik moze sprawdzac, czy nie naruszamy policy, zwlaszcza minuty i
+obciazenie") Zmierzone 22-30 XII: ok. 60 przebiegow i 300 min na dobe, 1988 min w 7 dni. Trzy zrodla pustej pracy: (1) kopia Learn - od ok. 5 XII Learn
+nie podaje `source_path`, 18 z 54 grup odrzucalo wszystko i pobieralo tysiace stron od nowa 4x dziennie, a job byl zielony; (2) Code refresh wdrazal
+243 MB takze bez zmian; (3) straznik klonowal 174 MB co godzine. ZASADY: a) nowy workflow albo harmonogram = najpierw `python3 tools/github_usage.py`,
+odstep co najmniej 60 min, zadnego samowznawiania; b) GitHub nie podaje liczby dla "burden disproportionate to the benefits" - progi w
+`tools/github_limits.json` sa NASZE, przejscie ich niczego nie gwarantuje; c) petla po grupach, ktora konczy sie kodem 0 mimo bledow, MUSI zapisac
+liczbe bledow w pliku, ktory czyta straznik (`mirror/status.json`); d) kazde wdrozenie przechodzi przez `tools/deploy_needed.py`, a kazde miejsce z
+`deploy_prep.py` musi miec oba kroki; e) zablokowane repo: powiedziec Piotrowi wprost, nie tworzyc kopii na GitHubie, droga = docs/PRZENOSZENIE.md.
 (5jt-b, 26 XII, Piotr: "nie wiem, o czym piszesz") Polska nazwa zasobu albo ustawienia Azure / GitHub / Entra ZAWSZE z nazwa angielska w nawiasie,
 np. grupa zmiennych (variable group) - w docs/, README i odpowiedziach.
 (5jt, 26 XII, Piotr: "czy instrukcje pozwola przeniesc narzedzie na inny tenant, z GitHub na Azure i z powrotem?") Nie pozwalaly: README

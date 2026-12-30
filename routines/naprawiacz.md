@@ -53,6 +53,16 @@ run, a rerun, Microsoft fixed it), comment "ustąpiło samo: <evidence>" and clo
    adds one short line to the §5ik note in CLAUDE.md (date, issue, cause, fix) and a README history row when the page
    or a workflow changed.
 
+**An issue `[straznik] GitHub: …` (§5ju, 30 XII 2026).** Another repository of the owner was disabled by GitHub, so load is a
+fault to repair, not a number to accept. Read `python3 tools/github_usage.py` and find WHAT grew (which workflow, more runs
+or longer ones). Repair in this order: a loop or a restart that feeds itself -> remove it; a job that fails or fetches the
+same again every time -> fix the job; work done for nothing (deploy, commit, download without a change) -> skip it; then
+fewer starts a day, as long as the freshness limits in `guard_runs.py` still hold. Never add a schedule or a restart to
+repair this, never move the work to another GitHub account or repository. Raising a limit in `tools/github_limits.json` or
+making data noticeably older = owner's consent. `Actions terms unchanged`: read the section "Actions" at the URL in
+`github_limits.json`, compare with what we do; nothing new for us -> `python3 tools/github_usage.py --accept-policy`, commit,
+close with one sentence on what changed; something concerns us -> `zgoda-piotra` with the concrete proposal.
+
 ## 3. Only these need the owner's consent
 
 Label the issue `zgoda-piotra`, comment the exact question with the options and your recommendation, and make the

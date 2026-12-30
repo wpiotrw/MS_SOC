@@ -1,0 +1,27 @@
+{
+ "note": "CLAUDE.md 5ju (30 XII 2026). GitHub publishes no number for 'a burden disproportionate to the benefits', so the values under 'ours' are OUR ceilings, not GitHub's: passing them is no guarantee, crossing them means we grew and must look. 'github' holds the numbers GitHub does publish.",
+ "ours": {
+  "runs_24h": 90,
+  "minutes_24h": 330,
+  "minutes_7d": 2000,
+  "one_run_minutes": 60,
+  "same_workflow_3h": 12,
+  "cancelled_24h": 15,
+  "bot_commits_24h": 70,
+  "planned_runs_day": 45,
+  "min_gap_minutes": 60,
+  "learn_groups_failed": 5,
+  "repo_gb": 5
+ },
+ "github": {
+  "repo_gb": 10,
+  "directory_entries": 3000,
+  "file_mb": 100
+ },
+ "policy": {
+  "url": "https://raw.githubusercontent.com/github/docs/main/content/site-policy/github-terms/github-terms-for-additional-products-and-features.md",
+  "section": "## Actions",
+  "sha256": "cf44f021beaf325bef346cadd32a906994cc5efb8fbd044abf676c5576f39f0a",
+  "read": "2026-12-30"
+ }
+}

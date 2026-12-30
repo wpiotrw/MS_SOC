@@ -2,6 +2,14 @@
  "about": "What changed in the Guardzilla portal itself - written for its readers, newest first. CLAUDE.md 5hz: every change of the portal that a reader can see adds one entry here (id = the section, date = the day it went live).",
  "updates": [
   {
+   "id": "5ju",
+   "date": "2026-12-30",
+   "type": "fixed",
+   "title": "Our copy of Microsoft Learn is current again",
+   "text": "Microsoft changed the format of its documentation pages in early December, and our copy of the Entra, Intune, Defender and Purview pages stopped updating. It is repaired and caught up; links from items to sections of those pages use the current text.",
+   "open": "learn"
+  },
+  {
    "id": "5js-d",
    "date": "2026-12-25",
    "type": "fixed",

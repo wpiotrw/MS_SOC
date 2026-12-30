@@ -167,6 +167,57 @@ function mirrorPathFor(sourcePath) {
   return normalized.replace(/\.(md|ya?ml)$/i, '') + '.md';
 }
 
+// MS_SOC change (CLAUDE.md 5ju, 30 XII 2026): since about 5 XII 2026 Learn's Markdown no longer carries `source_path`
+// (nor the repository or the commit), so every changed page was an error and whole groups were refused. Where the page
+// lives now comes from, in this order: the entry of the page it redirects to, its own entry from earlier runs, the
+// folder its neighbours (pages of the same or the nearest parent Learn path) live in, the Learn path itself.
+function urlParts(url) {
+  const parts = new URL(url).pathname.replace(/\/+$/, '').split('/').filter(Boolean);
+  if (/^[a-z]{2}-[a-z]{2}$/i.test(parts[0] || '')) parts.shift();
+  return parts;
+}
+
+// The same page apart from the front matter and the site name at the end of the H1 (both rewritten by Learn in Dec 2026).
+function sameBody(a, b) {
+  const norm = text => splitFrontMatter(text).body.replace(/^(\s*# .*?) - [^\n]*$/m, '$1').replace(/\s+$/, '');
+  return norm(a) === norm(b);
+}
+
+// exact: Learn folder -> repository folder. roots: what is left when the equal tail of both is cut off
+// (azure/azure-arc/servers -> articles/azure-arc/servers gives azure -> articles), for a folder with no known page.
+function neighbourFolders(previousPages) {
+  const exact = new Map(), roots = new Map();
+  const vote = (map, key, value) => {
+    if (!map.has(key)) map.set(key, new Map());
+    map.get(key).set(value, (map.get(key).get(value) || 0) + 1);
+  };
+  for (const [url, entry] of Object.entries(previousPages)) {
+    if (!entry.path || entry.aliasOf || entry.derived) continue;
+    const dir = urlParts(url).slice(0, -1);
+    const folder = path.posix.dirname(entry.path).split('/').filter(part => part !== '.');
+    vote(exact, dir.join('/').toLowerCase(), folder.join('/'));
+    while (dir.length > 1 && folder.length && dir[dir.length - 1].toLowerCase() === folder[folder.length - 1].toLowerCase()) {
+      dir.pop();
+      folder.pop();
+      vote(roots, dir.join('/').toLowerCase(), folder.join('/'));
+    }
+  }
+  const best = map => new Map([...map].map(([key, m]) => [key, [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0]]));
+  return { exact: best(exact), roots: best(roots) };
+}
+
+function derivedPathFor(url, folders) {
+  const parts = urlParts(url);
+  const name = parts.pop() || 'index';
+  const same = folders.exact.get(parts.join('/').toLowerCase());
+  if (same !== undefined) return path.posix.join(same, name);
+  for (let i = parts.length; i > 0; i--) {
+    const root = folders.roots.get(parts.slice(0, i).join('/').toLowerCase());
+    if (root !== undefined) return path.posix.join(root, ...parts.slice(i), name);
+  }
+  return path.posix.join(...parts.slice(1), name);
+}
+
 function readState(file) {
   try {
     const state = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -281,7 +332,7 @@ async function discoverPages(config) {
 
 // Revalidates one page. Never throws: a failure is a result, and the page keeps
 // what the previous run recorded for it.
-async function fetchPage(url, previous, root, config, full) {
+async function fetchPage(url, previous, root, config, full, known = {}) {
   const headers = { Accept: 'text/markdown', 'User-Agent': config.userAgent };
   // An ETag is only worth sending when the file it vouches for is still there.
   const haveFile = previous?.path
@@ -308,10 +359,23 @@ async function fetchPage(url, previous, root, config, full) {
 
   const text = await response.text();
   const { frontMatter } = splitFrontMatter(text);
-  const sourcePath = frontMatterValue(frontMatter, 'source_path');
+  let sourcePath = frontMatterValue(frontMatter, 'source_path');
+  let derived = false;
+  if (!sourcePath && frontMatter) {
+    const canonical = frontMatterValue(frontMatter, 'canonicalUrl');
+    const target = canonical && canonical !== url ? known.pages?.[canonical]?.path : null;
+    sourcePath = target || previous?.path || null;
+    if (!sourcePath) {
+      sourcePath = derivedPathFor(canonical || url, known.folders || neighbourFolders({}));
+      derived = true;
+      const owner = known.owners?.get(mirrorPathFor(sourcePath));
+      if (owner && owner !== url) return { url, kind: 'error', error: `derived path ${sourcePath} already belongs to ${owner}` };
+    }
+  }
   const entry = {
     etag: response.headers.get('etag') || undefined,
     sourcePath: sourcePath || undefined,
+    derived: derived || undefined,
     updatedAt: frontMatterValue(frontMatter, 'updated_at') || undefined,
     gitCommitId: frontMatterValue(frontMatter, 'git_commit_id') || undefined,
     redirectedTo: response.url !== url ? response.url : undefined
@@ -329,6 +393,11 @@ async function fetchPage(url, previous, root, config, full) {
     mirrorPath = mirrorPathFor(sourcePath);
   } catch (error) {
     return { url, kind: 'error', error: error.message };
+  }
+  // The new format also changed the site name in every H1: a page Learn has not republished since our copy was made keeps
+  // its file (only the state gets the new ETag), so the change of format is not 6 000 modified files.
+  if (previous?.path === mirrorPath && haveFile && previous.updatedAt && previous.updatedAt === entry.updatedAt && !full) {
+    return { url, kind: 'fetched', entry: { ...entry, path: mirrorPath } };
   }
   const content = stripFrontMatterKeys(text, config.stripFrontMatter);
   return { url, kind: 'fetched', entry: { ...entry, path: mirrorPath }, content };
@@ -480,8 +549,13 @@ async function main() {
   console.log(`🗺️  ${sitemapUrls.length} sitemap(s): ${discovered.length} page(s) listed, ${allUrls.length - discovered.length} more already known${seeded.length ? ' or seeded' : ''}; ${priorityCount} priority${args.limit ? `; limited to ${pageUrls.length}` : ''}${args.maxMinutes ? `; ${args.maxMinutes} minute budget` : ''}`);
 
   const deadline = args.maxMinutes > 0 ? started + args.maxMinutes * 60000 : Infinity;
+  const knownPages = {
+    pages: previous.pages,
+    folders: neighbourFolders(previous.pages),
+    owners: new Map(Object.entries(previous.pages).filter(([, e]) => e.path && !e.aliasOf).map(([u, e]) => [e.path, u]))
+  };
   const settled = await pool(pageUrls, config.concurrency, url =>
-    fetchPage(url, previous.pages[url], root, config, args.full), deadline
+    fetchPage(url, previous.pages[url], root, config, args.full, knownPages), deadline
   );
   const results = settled.filter(Boolean);
   const unreached = pageUrls.length - results.length;
@@ -508,7 +582,7 @@ async function main() {
     const file = path.join(root, write.path);
     let existing = null;
     try { existing = fs.readFileSync(file, 'utf8'); } catch (error) { if (error.code !== 'ENOENT') throw error; }
-    if (existing === write.content) continue;
+    if (existing === write.content || (existing !== null && sameBody(existing, write.content))) continue;
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, write.content);
     (existing === null ? changes.added : changes.modified).push(write);
@@ -553,6 +627,8 @@ module.exports = {
   frontMatterValue,
   stripFrontMatterKeys,
   mirrorPathFor,
+  neighbourFolders,
+  derivedPathFor,
   runOrder,
   serializeState,
   reconcile,

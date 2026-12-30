@@ -38,6 +38,8 @@ PATTERNS = [
     r"\bSG\.[A-Za-z0-9_\-]{16,}\.[A-Za-z0-9_\-]{16,}\b",
     r"\bnpm_[A-Za-z0-9]{36}\b",
     r"\bpypi-AgEIcHlwaS5vcmc[A-Za-z0-9_\-]{50,}",
+    # 5ju (30 XII 2026): signed tokens (JWT) - the samples of the Entra "access tokens" article blocked a push
+    r"\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}",
     r"-----BEGIN (?:RSA |EC |DSA |OPENSSH |ENCRYPTED )?PRIVATE KEY-----[\s\S]*?-----END (?:RSA |EC |DSA |OPENSSH |ENCRYPTED )?PRIVATE KEY-----",
 ]
 RX = [re.compile(p) for p in PATTERNS]
