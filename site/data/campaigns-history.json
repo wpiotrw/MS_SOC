@@ -5454,14 +5454,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-28",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-29",
 "text":"August 1, 2026."
 },
@@ -5511,6 +5503,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-29",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-30",
 "text":"August 1, 2026."
 },
 {
@@ -6273,7 +6273,7 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-29",
+"seen":"2026-12-30",
 "text":"early February 2026."
 },
 {
@@ -6281,7 +6281,7 @@
 "key":"#0",
 "was":"Jul 2027",
 "now":"Feb 2027",
-"seen":"2026-12-29",
+"seen":"2026-12-30",
 "text":"February 2027."
 },
 {
@@ -7147,6 +7147,14 @@
 "date":"2026-11-16T00:00:00.0000000Z",
 "group":"microsoft",
 "found":"2026-11-22"
+},
+"https://daily.entra.news/day/2026-12-30/":{
+"title":"PIM for Groups guidance now documents automatic, irreversible group enablement — 30 December 2026",
+"link":"https://daily.entra.news/day/2026-12-30/",
+"source":"Daily Entra News",
+"date":"2026-12-30",
+"group":"community",
+"found":"2026-12-30"
 }
 },
 "final":null,
@@ -10437,6 +10445,22 @@
 "date":"2026-12-29",
 "group":"microsoft",
 "found":"2026-12-30"
+},
+"https://dev.to/jpres_tes/fitoscanai-diagnosing-plant-diseases-on-a-phone-with-no-internet-f1n":{
+"title":"FitoScanAI: diagnosing plant diseases on a phone, with no internet",
+"link":"https://dev.to/jpres_tes/fitoscanai-diagnosing-plant-diseases-on-a-phone-with-no-internet-f1n",
+"source":"NeonTiger12",
+"date":"2026-12-30",
+"group":"community",
+"found":"2026-12-30"
+},
+"https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html":{
+"title":"Thousands of iPhones Infected With Malware That Reads C2 Addresses Hidden in Brand Logos",
+"link":"https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html",
+"source":"Hacker News",
+"date":"2026-12-30",
+"group":"community",
+"found":"2026-12-30"
 }
 },
 "final":"2027-07-01",
@@ -11301,7 +11325,7 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-29",
+"seen":"2026-12-30",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -11309,7 +11333,7 @@
 "key":"rollout begins in early and is expected to complete by late#1",
 "was":"late Jun 2026",
 "now":"late Mar 2026",
-"seen":"2026-12-29",
+"seen":"2026-12-30",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -23975,6 +23999,36 @@
 "title":"CVE-2026-62701 Windows Telephony Service Elevation of Privilege Vulnerability",
 "source":"MSRC Security Update Guide",
 "link":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-62701"
+},
+{
+"day":"2026-12-30",
+"cid":"c-item-mdi-auto-sensor-v3-windows-auditing-default",
+"type":"material",
+"name":"Microsoft Defender for Identity auto-activation and auto-auditing automatic enablement",
+"group":"community",
+"title":"PIM for Groups guidance now documents automatic, irreversible group enablement — 30 December 2026",
+"source":"Daily Entra News",
+"link":"https://daily.entra.news/day/2026-12-30/"
+},
+{
+"day":"2026-12-30",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"FitoScanAI: diagnosing plant diseases on a phone, with no internet",
+"source":"NeonTiger12",
+"link":"https://dev.to/jpres_tes/fitoscanai-diagnosing-plant-diseases-on-a-phone-with-no-internet-f1n"
+},
+{
+"day":"2026-12-30",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"Thousands of iPhones Infected With Malware That Reads C2 Addresses Hidden in Brand Logos",
+"source":"Hacker News",
+"link":"https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html"
 }
 ],
 "archive":{
