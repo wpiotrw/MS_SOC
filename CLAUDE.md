@@ -26707,6 +26707,9 @@ zapytaniu (pakiet i `kql` notatki) -> pigulka "rule" i ramka (`window.__socRuleB
 a detection rule". Kiedy dawac `rule`: `routines/poranny-B-publish.md` STEP -1b. Encja Cloud application: Name, nie AppId (AppId = numer z
 listy Microsoft). Regula Sentinel: najwyzej 14 dni wstecz. (5) Poza repo: skrypt Piotra Get-ServicePrincipalCredentials.ps1 i pliki KQL w
 OneDrive. UWAGA: `tools/threats.py` nie ma --help - kazde uruchomienie przebudowuje dane.
+(5jw, 30 XII, Piotr: "jak robimy backup naszego rozwiazania?") Do 30 XII kopia byla reczna (ostatnia 21 XII). Teraz `tools/Kopia-GuardZilla.ps1`:
+lustro poza OneDrive (z GitHub ida tylko roznice), jeden plik bundle z cala historia, nazwy sekretow i zmienne, zadania Claude, instrukcja, proba
+odtworzenia, manifest; zostaja 3 kopie, starsze do Kosza. Kopii i pliku ze zmiennymi NIGDY nie dodawac do repozytorium (publiczne).
 (5jv, 30 XII, Piotr: "a czemu nie wykryl? Straznik takie sytuacje teraz wychwyci?" oraz "2. Tak dodac") (1) Ciche awarie: kazdy kolektor przezywa
 nieudane zrodlo i job jest zielony, a straznik patrzyl tylko na nieudane przebiegi i wiek plikow. Teraz `tools/source_watch.py` (code-refresh) pamieta w
 `site/data/source-watch.json`, OD KIEDY zrodlo milczy (failed; what's new ponizej polowy swojego maksimum; grupa kopii Learn z bledami > 1/5 stron),
