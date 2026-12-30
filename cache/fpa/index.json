@@ -1,10 +1,10 @@
 {
  "merill": {
-  "sha256": "85ea9a81015d368d47e61c27f82a762b5ebfd061a49a63e325850ed4ebf0665b",
-  "bytes": 844564,
-  "changed": "2026-12-28T09:58Z",
+  "sha256": "ace0d1d6c1c9a2c3e4e21c66a98c3bd23125ce97da76c377bc2ce18dd6fe8c78",
+  "bytes": 844957,
+  "changed": "2026-12-30T06:15Z",
   "url": "https://raw.githubusercontent.com/merill/microsoft-info/main/_info/MicrosoftApps.json",
-  "fetched": "2026-12-30T03:10Z",
+  "fetched": "2026-12-30T06:15Z",
   "ok": true,
   "note": ""
  },
@@ -13,7 +13,7 @@
   "bytes": 2850287,
   "changed": "2026-10-09T16:00Z",
   "url": "https://raw.githubusercontent.com/dirkjanm/ROADtools/master/roadtx/roadtools/roadtx/firstpartyscopes.json",
-  "fetched": "2026-12-30T03:10Z",
+  "fetched": "2026-12-30T06:15Z",
   "ok": true,
   "note": ""
  },
@@ -22,7 +22,7 @@
   "bytes": 662548,
   "changed": "2026-11-21T19:20Z",
   "url": "https://raw.githubusercontent.com/zh54321/GraphPreConsentExplorer/main/lists/GraphPreConsent.json",
-  "fetched": "2026-12-30T03:10Z",
+  "fetched": "2026-12-30T06:15Z",
   "ok": true,
   "note": ""
  },
@@ -31,7 +31,7 @@
   "bytes": 337291,
   "changed": "2026-12-08T04:25Z",
   "url": "https://raw.githubusercontent.com/MicrosoftDocs/entra-docs/main/.docutune/dictionaries/known-guids.json",
-  "fetched": "2026-12-30T03:10Z",
+  "fetched": "2026-12-30T06:15Z",
   "ok": true,
   "note": ""
  }
