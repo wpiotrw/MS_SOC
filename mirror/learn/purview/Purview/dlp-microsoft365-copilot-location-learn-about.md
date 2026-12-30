@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Purview DLP for Microsoft 365 Copilot and Cowork | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-microsoft365-copilot-location-learn-about
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: nadiaw
-author: Nfortini
-manager: laurawi
-ms.date: 2026-11-09T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1032
-ms.update-cycle: 180-days
-audience: ITPro
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- purview-compliance
-- m365solution-mip
-- m365initiative-compliance
-- highpri
-- msec-ai-copilot
-search.appverid:
-- MET150
 description: Learn how Microsoft Purview DLP protects Microsoft 365 Copilot, Copilot Chat, and Cowork by blocking sensitive prompts, web search, and labeled content.
-locale: en-us
-document_id: 5cbec236-bc0a-5145-ede6-91c929379ea8
-document_version_independent_id: 5cbec236-bc0a-5145-ede6-91c929379ea8
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-microsoft365-copilot-location-learn-about.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-microsoft365-copilot-location-learn-about
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-microsoft365-copilot-location-learn-about.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-microsoft365-copilot-location-learn-about
 platformId: f01964fa-3fed-e996-89bb-a6c29cdc5ab1
 ---
 
-# Microsoft Purview DLP for Microsoft 365 Copilot and Cowork | Microsoft Learn
+# Microsoft Purview DLP for Microsoft 365 Copilot and Cowork
 
 Microsoft Purview Data Loss Prevention (DLP) can help you protect interactions with Microsoft 365 Copilot, Copilot Chat, and Cowork in the following ways:
 
@@ -64,6 +19,15 @@ Important
 You can't use both content contains sensitive info types and content contains sensitivity labels conditions in the same rule. You can create a rule for each condition in the same policy, but not in the same rule.
 
 ## Licensing
+
+Your tenant must have an E5 license to configure the following DLP controls for the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** policy location:
+
+- **Content contains** &gt; **Sensitivity labels**, to prevent files and emails with selected sensitivity labels from being processed.
+- **Content contains** &gt; **Sensitive information types** with the **Prevent Copilot from processing content** &gt; **Performing Web Searches** action, to prevent sensitive information in prompts from being sent to external web search providers.
+
+Important
+
+If you can't select sensitivity labels in a rule or can't save a rule with the **Performing Web Searches** action, verify that your tenant has the required E5 license.
 
 For information on licensing, see
 

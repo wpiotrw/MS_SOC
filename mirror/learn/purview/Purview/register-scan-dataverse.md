@@ -1,50 +1,11 @@
 ---
-layout: Conceptual
 title: Connect to and manage Microsoft Dataverse in Microsoft Purview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-dataverse
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: This article outlines the process to register a Microsoft Dataverse environment in Microsoft Purview including instructions to authenticate and interact with the Microsoft Dataverse source.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: shjia
-ms.service: purview
-ms.subservice: purview-data-map
-ms.topic: how-to
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom:
-- template-how-to
-- sfi-image-nochange
-- msecd-doc-authoring-1030
-locale: en-us
-document_id: 18844b16-53d5-6335-4305-9eca0b195cd6
-document_version_independent_id: 18844b16-53d5-6335-4305-9eca0b195cd6
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/register-scan-dataverse.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: register-scan-dataverse
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/register-scan-dataverse.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/0ceb3227-2ff7-4d97-8e75-3d7b9ccc937a
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/4d680e1a-c470-4772-a236-5c714bd09be0
+canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-dataverse
 platformId: 12d3d168-665d-3f79-b116-cf0b2251d4af
 ---
 
-# Connect to and manage Microsoft Dataverse in Microsoft Purview | Microsoft Learn
+# Connect to and manage Microsoft Dataverse in Microsoft Purview
 
 Important
 

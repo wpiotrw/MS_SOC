@@ -1,48 +1,11 @@
 ---
-layout: Conceptual
 title: Sample prompts for Microsoft MCP Server for IT Admins - Microsoft Graph | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/graph/mcp-server/mcp-server-sample-prompts
-feedback_system: Standard
-feedback_product_url: https://developer.microsoft.com/graph/support
-breadcrumb_path: /graph/concepts/breadcrumb/toc.json
-author: Licantrop0
-ms.author: lucaspol
-uhfHeaderId: MSDocsHeader-MSGraph
-ms.suite: microsoft-graph
-ms.subservice: ent-mcp-server
-toc_preview: true
-recommendations: false
-ms.service: microsoft-graph
-ms.topic: how-to
 description: Explore example natural language prompts that query and manage Microsoft Entra data with Microsoft MCP Server for IT Admins.
-ms.date: 2026-11-17T00:00:00.0000000Z
-locale: en-us
-document_id: e648ba19-a497-b56f-7f7c-7f2edff14765
-document_version_independent_id: e648ba19-a497-b56f-7f7c-7f2edff14765
-original_content_git_url: https://github.com/microsoftgraph/microsoft-graph-docs/blob/live/concepts/mcp-server/mcp-server-sample-prompts.md
-site_name: Docs
-depot_name: MSDN.microsoft-graph-docs
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: mcp-server/mcp-server-sample-prompts
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: concepts/mcp-server/mcp-server-sample-prompts.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5fc61396-d075-4560-aece-fdbda73d243f
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57eae307-c3a1-4cac-b645-1a899934bac8
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ad9437c1-8cda-4537-ad69-b4b263652e13
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ee561821-1ac7-45a8-9409-6ba5eb7a5b97
+canonicalUrl: https://learn.microsoft.com/en-us/graph/mcp-server/mcp-server-sample-prompts
 platformId: 45c3e8ee-00e7-04e4-47f0-0eeb61078b14
 ---
 
-# Sample prompts for Microsoft MCP Server for IT Admins - Microsoft Graph | Microsoft Learn
+# Sample prompts for Microsoft MCP Server for IT Admins - Microsoft Graph
 
 Microsoft MCP Server for IT Admins translates natural language questions and requests into Microsoft Graph API calls against your Microsoft Entra tenant. This article lists sample prompts by scenario. The prompts in Write actions change data in your tenant.
 
@@ -53,7 +16,7 @@ The MCP-enabled AI agent shows you the Microsoft Graph API calls it runs for eac
 ## Prerequisites
 
 - Complete the setup in [Get started with Microsoft MCP Server for IT Admins](get-started).
-- Your MCP client's app registration needs the three [required permissions](get-started#required-permissions), plus the Microsoft Graph delegated permissions that each prompt lists, with admin consent.
+- Your MCP client needs the two [required permissions](get-started#required-permissions), plus the Microsoft Graph delegated permissions that each prompt lists, with admin consent.
 - The signed-in user needs the Microsoft Entra roles for each operation. The MCP server runs every request with that user's permissions.
 - To show user names and emails in results, such as group members, owners, or role assignees, the app also needs `User.ReadBasic.All` or `User.Read.All`. Without it, Microsoft Graph returns only the object IDs of users.
 

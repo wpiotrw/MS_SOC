@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Automatically retain or delete content by using retention policies | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/create-retention-policies
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.date: 2026-06-09T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-lifecycle-management
-ms.collection:
-- purview-compliance
-- m365copilot
-- SPO_Content
-ms.custom: admindeeplinkCOMPLIANCE
-search.appverid:
-- MOE150
-- MET150
 description: Use a retention policy to efficiently keep control of the content that users generate with email, documents, conversations, and call logs. Keep what you want and get rid of what you don't.
-locale: en-us
-document_id: 6fa39581-99b9-edb4-54e3-169016724c1a
-document_version_independent_id: 6fa39581-99b9-edb4-54e3-169016724c1a
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/create-retention-policies.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: create-retention-policies
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/create-retention-policies.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
+canonicalUrl: https://learn.microsoft.com/en-us/purview/create-retention-policies
 platformId: bd8b4da3-9d50-5f62-1cde-b6a2069e2623
 ---
 
-# Automatically retain or delete content by using retention policies | Microsoft Learn
+# Automatically retain or delete content by using retention policies
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

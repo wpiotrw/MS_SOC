@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Refresh your exact data match sensitive information source table file | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-use-exact-data-refresh-data
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-sensitive-information-types
-ms.date: 2026-06-22T00:00:00.0000000Z
-ms.collection:
-- purview-compliance
-search.appverid:
-- MOE150
-- MET150
 description: Learn how to refresh your sensitive information source table file on a one time basis or set up automated recurring refresh cycles.
-ms.custom: msecd-doc-authoring-1014, seo-marvel-apr2020, sfi-ropc-nochange
-ai-usage: ai-assisted
-locale: en-us
-document_id: 6cd8e46d-d858-6fb4-2af7-485af80b6efb
-document_version_independent_id: 6cd8e46d-d858-6fb4-2af7-485af80b6efb
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-use-exact-data-refresh-data.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-use-exact-data-refresh-data
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-use-exact-data-refresh-data.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/60932d05-feee-4685-a73b-595e25dd9318
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/c43bb58b-1190-419b-8d18-e6052371b599
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-use-exact-data-refresh-data
 platformId: 2dd7de67-c46a-156d-262b-8f4aebff4f7b
 ---
 
-# Refresh your exact data match sensitive information source table file | Microsoft Learn
+# Refresh your exact data match sensitive information source table file
 
 ## Refresh an exact data match sensitive information database
 

@@ -1,58 +1,11 @@
 ---
-layout: FAQ
 title: Frequently Asked Questions About Microsoft Purview Data Governance Solutions | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-governance-faq
-summary: >
-  <div class="IMPORTANT">
-
-  <p>Important</p>
-
-  <p><strong>Retirement of Microsoft Purview data governance capabilities only</strong></p>
-
-  <p>Microsoft Purview Unified Catalog and classic Microsoft Purview data governance capabilities (formerly Azure Purview) are being retired. <strong>Microsoft Purview as a whole is not being retired. Microsoft Purview data security and compliance capabilities are not affected by this announcement, and Microsoft will continue investing in them.</strong></p>
-
-  <p>Microsoft is consolidating its <strong>data governance</strong> capabilities in Microsoft Fabric. New Microsoft Purview data governance accounts can no longer be created, and existing data governance capabilities will remain in maintenance mode through November 12, 2027.</p>
-
-  <p>For retirement timelines, transition guidance, and recommended next steps, see the <a href="https://aka.ms/DG-Deprecation">Microsoft Purview data governance retirement announcement</a>.</p>
-
-  </div>
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: This article answers frequently asked questions about Microsoft Purview data governance solutions.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.service: purview
-ms.subservice: purview-data-governance
-ms.topic: faq
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-locale: en-us
-document_id: 9bf3f0b7-61d0-f57b-c243-a9d65d941271
-document_version_independent_id: 9bf3f0b7-61d0-f57b-c243-a9d65d941271
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-governance-faq.yml
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: faq
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-governance-faq
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-governance-faq.yml
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-governance-faq
 platformId: 52ba990f-ec6e-9b4e-5909-3834d521383b
 ---
 
-# Frequently Asked Questions About Microsoft Purview Data Governance Solutions | Microsoft Learn
+# Frequently Asked Questions About Microsoft Purview Data Governance Solutions
 
 Important
 

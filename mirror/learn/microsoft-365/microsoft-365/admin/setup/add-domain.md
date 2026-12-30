@@ -1,82 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Add a Custom Domain to Microsoft 365 - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/setup/add-domain?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- NOCSH
-ms.author: frankroj
-author: frankroj
-manager: dansimp
-ms.date: 2026-05-08T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: m365-core
-ms.subservice: domains
-ms.localizationpriority: medium
-ms.collection:
-- Tier2
-- scotvorg
-- highpri
-- M365-subscription-management
-- Adm_O365_Setup
-- Adm_O365
-- Adm_TOC
-- operations-pod
-ms.custom:
-- VSBFY23
-- adminvideo
-- TopSMBIssues
-- SaRA
-- MSStore_Link
-- okr_smb
-- business_assist
-- AdminSurgePortfolio
-- AdminTemplateSet
-- domains
-search.appverid:
-- BCS160
-- MET150
-- MOE150
-ms.assetid: 6383f56d-3d09-4dcb-9b41-b5f5a5efd611
+title: Add a Custom Domain to Microsoft 365 | Microsoft Learn
 description: Learn how to add a custom domain to Microsoft 365 and configure DNS records using Domain Connect or manual setup. Personalize your organization's email today.
-locale: en-us
-document_id: a0012093-49ca-c2f6-a3f3-4e4252fca609
-document_version_independent_id: 22784dda-ff03-971b-4d6e-5b0152f62942
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/setup/add-domain.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/setup/add-domain
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/domains/add-domain?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/setup/add-domain.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-platformId: 4711dca5-73c1-a2ff-fd20-62983d4e2dba
+platformId: e8b7c664-e04a-183a-4483-755c9224e9ee
 ---
 
-# Add a Custom Domain to Microsoft 365 - Microsoft 365 admin | Microsoft Learn
+# Add a Custom Domain to Microsoft 365
 
 Microsoft recommends using a custom domain name for your organization. A custom domain improves brand recognition, email deliverability, and user trust. Many organizations also add multiple domains to support alternate company names or common variations.
 
@@ -91,7 +23,7 @@ When you add a custom domain, Microsoft 365 supports registrars that are [**Doma
 
 If a registrar doesn't support **Domain Connect**, you need to manually confirm domain ownership and add DNS records. Sign in to your registrar and manually add the appropriate DNS records.
 
-To find your registrar, see [Find your domain registrar](../get-help-with-domains/find-your-domain-registrar). Once you determine your registrar, consult with the registrar to see if they support **Domain Connect**.
+To find your registrar, see [Find your domain registrar](find-your-domain-registrar). Once you determine your registrar, consult with the registrar to see if they support **Domain Connect**.
 
 Microsoft 365 services start working after you complete these tasks. Examples of Microsoft 365 services include:
 

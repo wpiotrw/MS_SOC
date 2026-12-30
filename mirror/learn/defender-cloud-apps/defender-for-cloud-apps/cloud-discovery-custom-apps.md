@@ -1,61 +1,25 @@
 ---
-layout: Conceptual
 title: Add custom apps to cloud discovery - Microsoft Defender for Cloud Apps | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/cloud-discovery-custom-apps
-feedback_system: Standard
-feedback_product_url: https://docs.microsoft.com/cloud-app-security/support-and-ts
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
-breadcrumb_path: /defender-cloud-apps/breadcrumb/toc.json
-author: noa-cafri-microsoft
-ms.author: noacafri
-ms.collection: M365-security-compliance
-ms.service: defender-for-cloud-apps
-ms.suite: ems
 description: This topic provides information about how to add custom apps to cloud discovery in Defender for Cloud Apps to monitor Shadow IT.
-ms.date: 2026-07-03T00:00:00.0000000Z
-ms.topic: how-to
-ms.reviewer: Mravela
-ms.custom: sfi-image-nochange, msecd-doc-authoring-1016
-ai-usage: ai-assisted
-locale: en-us
-document_id: 79e8153e-9e16-28e4-3309-e00b6e1bcbe6
-document_version_independent_id: 79e8153e-9e16-28e4-3309-e00b6e1bcbe6
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-for-cloud-apps/cloud-discovery-custom-apps.md
-site_name: Docs
-depot_name: Learn.defender-cloud-apps
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: cloud-discovery-custom-apps
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-for-cloud-apps/cloud-discovery-custom-apps.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8e3fdb08-a059-4277-98f6-c0e21e940707
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c671beaa-a830-4c9f-aceb-97379ee031ca
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/88291526-9c74-4f87-878c-de0a82134421
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8921374c-4dbe-4ed0-b011-a39e18bfbd98
+canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/cloud-discovery-custom-apps
 platformId: c172a82f-7f8a-5463-c1a7-2478b8b1e4d3
 ---
 
-# Add custom apps to cloud discovery - Microsoft Defender for Cloud Apps | Microsoft Learn
+# Add custom apps to cloud discovery - Microsoft Defender for Cloud Apps
 
-Cloud discovery analyzes your traffic logs against the Defender for Cloud Apps catalog. Over 31,000 cloud apps are in the cloud app catalog. The catalog contains publicly available cloud apps only, for which Defender for Cloud Apps provides visibility and risk information.
+Cloud discovery, a SaaS security capability in Microsoft Defender, analyzes your traffic logs against the cloud app catalog. Over 31,000 cloud apps are in the cloud app catalog. The catalog contains publicly available cloud apps only, for which Defender provides visibility and risk information.
 
-To gain visibility into cloud apps that are excluded from the cloud app catalog, Defender for Cloud Apps enables you to discover use of custom cloud apps (LOB apps) that were developed or assigned specifically for your organization.
+To gain visibility into cloud apps that are excluded from the cloud app catalog, Defender enables you to discover use of custom cloud apps (LOB apps) that were developed or assigned specifically for your organization.
 
-By adding a new custom cloud app, Defender for Cloud Apps can match uploaded firewall and proxy traffic log messages to the app and then provide you with visibility into the use of this app across your organization in the cloud discovery pages, such as how many users use the app, how many unique source IP addresses use it, and how much traffic is transmitted to and from the app.
+By adding a new custom cloud app, Defender can match uploaded firewall and proxy traffic log messages to the app and then provide you with visibility into the use of this app across your organization in the cloud discovery pages, such as how many users use the app, how many unique source IP addresses use it, and how much traffic is transmitted to and from the app.
 
 ## Add a new custom cloud app
 
 To add a new custom cloud app, perform the following steps:
 
-1. In the Microsoft Defender Portal, under **Cloud Apps**, select **Cloud Discovery**. You should see the cloud discovery dashboard.
+1. In the Microsoft Defender portal, under **SaaS security**, select **SaaS discovery**. You should see the SaaS discovery dashboard.
 
-    ![Screenshot of the Cloud Discovery dashboard menu in the Microsoft Defender Portal.](media/cloud-discovery-dashboard-menu.png)
+    ![Screenshot of the SaaS discovery dashboard and navigation in the Microsoft Defender portal.](media/cloud-discovery-dashboard-menu.png)
 2. In the top right corner, select the **Action** menu and then select **Add new custom app**.
 
     ![Screenshot of the Action menu with the Add new custom app option selected.](media/add-custom-app-menu.png)

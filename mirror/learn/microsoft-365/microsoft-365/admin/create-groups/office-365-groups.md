@@ -1,77 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Microsoft 365 Groups overview for administrators - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/create-groups/office-365-groups?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-ms.reviewer: rahulnayak
-ms.date: 2026-03-16T00:00:00.0000000Z
-f1.keywords: NOCSH
-ms.author: heidip
-author: MicrosoftHeidi
-manager: dansimp
-audience: Admin
-ms.topic: concept-article
-ms.service: m365-core
-ms.subservice: identity
-ms.localizationpriority: medium
-ms.collection:
-- Tier2
-- scotvorg
-- M365-subscription-management
-- Adm_O365
-- Adm_TOC
-- trust-pod
-ms.custom:
-- AdminSurgePortfolio
-- okr_smb
-- AdminTemplateSet
-- admindeeplinkMAC
-- campaignIDs-batch1
-- m365-groups
-search.appverid:
-- BCS160
-- MET150
-- MOE150
+title: Microsoft 365 Groups overview for administrators | Microsoft Learn
 description: Learn how Microsoft 365 Groups provide shared collaboration resources across Microsoft 365. Discover how to create, manage, and govern groups as an admin. Get started today.
-locale: en-us
-document_id: 809bcea7-ebd6-58bc-9ff0-e764a459016d
-document_version_independent_id: f86ecf79-7095-772a-980e-356a995061c5
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/create-groups/office-365-groups.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/create-groups/office-365-groups
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/identity/office-365-groups?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/create-groups/office-365-groups.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-platformId: 661aee50-96f7-0696-b9f2-9c187b7454ca
+platformId: 8765b01b-b072-14a4-4049-c9e051f41848
 ---
 
-# Microsoft 365 Groups overview for administrators - Microsoft 365 admin | Microsoft Learn
+# Microsoft 365 Groups overview for administrators
 
 Microsoft 365 Groups is the foundational membership service that underpins collaboration across Microsoft 365. It simplifies access management by automatically granting users permissions to shared resources when you add them to a group.
 
@@ -139,7 +76,7 @@ You can automate group cleanup by using expiration policies. When a group reache
 
 For more information, see [Microsoft 365 group Expiration Policy](/en-us/previous-versions/microsoft-365/solutions/microsoft-365-groups-expiration-policy).
 
-You can administer your groups from the Microsoft 365 admin center or by using PowerShell. For more information, see [Manage Microsoft 365 Groups with PowerShell](../../enterprise/manage-microsoft-365-groups-with-powershell).
+You can administer your groups from the Microsoft 365 admin center or by using PowerShell. For more information, see [Manage Microsoft 365 Groups with PowerShell](/en-us/microsoft-365/enterprise/manage-microsoft-365-groups-with-powershell).
 
 If you have many users, such as in a large corporation or enterprise, you might have many users who create groups for various purposes. Review [Plan for governance in Microsoft 365 groups](/en-us/previous-versions/microsoft-365/solutions/collaboration-governance-overview) for best practices.
 
@@ -158,7 +95,7 @@ The following limits apply to Microsoft 365 Groups:
 | **File storage** | 1 TB + 10 GB per subscribed user, plus any additional storage purchased. You can purchase an unlimited amount of extra storage. |
 | **Group Mailbox size** | 50 GB |
 
-Managing your Microsoft 365 groups is more effective when you have actionable information about group usage. The Microsoft 365 admin center has a reporting tool that lets you see storage use, how many active groups you have, and how users are using the groups. For more information, see [Microsoft 365 Reports in the admin center](../activity-reports/office-365-groups).
+Managing your Microsoft 365 groups is more effective when you have actionable information about group usage. The Microsoft 365 admin center has a reporting tool that lets you see storage use, how many active groups you have, and how users are using the groups. For more information, see [Microsoft 365 Reports in the admin center](/en-us/microsoft-365/admin/activity-reports/office-365-groups-ww).
 
 ## Sensitivity labels for Microsoft 365 Groups
 
@@ -170,7 +107,7 @@ You can create sensitivity labels that the users in your organization can set wh
 
 For example, you can create a label called *Highly Confidential* and specify that any group created with this label is private and doesn't allow guests. When users in your organization select this label during group creation, the group is set to private and group members aren't allowed to add guests to the group.
 
-For information about creating, managing, and using sensitivity labels, see [Use sensitivity labels to protect content in Microsoft Teams, Microsoft 365 groups, and SharePoint sites](../../compliance/sensitivity-labels-teams-groups-sites).
+For information about creating, managing, and using sensitivity labels, see [Use sensitivity labels to protect content in Microsoft Teams, Microsoft 365 groups, and SharePoint sites](/en-us/purview/sensitivity-labels-teams-groups-sites).
 
 ## Microsoft 365 plans that include Microsoft 365 Groups
 

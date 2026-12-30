@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Permanently delete files with Microsoft Purview Priority Cleanup | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/priority-cleanup-permanent-deletion
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-author: prateekbhamri
-ms.author: pbhamri
-manager: laurawi
-ms.reviewer: vanilc
-ms.date: 2026-11-23T00:00:00.0000000Z
-ai-usage: ai-generated
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.collection:
-- purview-compliance
-search.appverid:
-- MOE150
-- MET150
 description: Permanently delete targeted SharePoint and OneDrive files with Microsoft Purview Priority Cleanup after required review and approval.
-ms.subservice: purview-data-lifecycle-management
-ms.custom: msecd-doc-authoring-1032
-locale: en-us
-document_id: 855e9999-aef8-3de2-a9a7-10f9abba1cc1
-document_version_independent_id: 855e9999-aef8-3de2-a9a7-10f9abba1cc1
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/priority-cleanup-permanent-deletion.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: priority-cleanup-permanent-deletion
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/priority-cleanup-permanent-deletion.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7428317a-e6c2-4461-ad3e-8a8ad3608734
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e4f59707-f107-48f2-8d75-0afd91868cd7
+canonicalUrl: https://learn.microsoft.com/en-us/purview/priority-cleanup-permanent-deletion
 platformId: d64c5ea3-b33f-ced5-68f3-1fffbaf6a34a
 ---
 
-# Permanently delete files with Microsoft Purview Priority Cleanup | Microsoft Learn
+# Permanently delete files with Microsoft Purview Priority Cleanup
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

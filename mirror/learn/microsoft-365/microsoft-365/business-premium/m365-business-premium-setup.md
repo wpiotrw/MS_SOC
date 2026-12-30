@@ -1,59 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
 title: Sign in and set up Microsoft 365 Business Premium - Microsoft 365 Business Premium | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/business-premium/m365-business-premium-setup?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: true
-uhfHeaderId: MSDocsHeader-M365-IT
 description: How to set up Microsoft 365 Business Premium or work with a solution provider to do so.
-ms.author: chrisda
-author: chrisda
-manager: deniseb
-ms.topic: overview
-ms.service: microsoft-365-admin
-ms.date: 2024-06-07T00:00:00.0000000Z
-ms.localizationpriority: medium
-ms.reviewer: nehabha
-ms.collection:
-- m365-security
-- tier2
-- trust-pod
-ms.custom: intro-get-started
-locale: en-us
-document_id: 40903b55-0619-b28e-1383-119085c5892b
-document_version_independent_id: 40903b55-0619-b28e-1383-119085c5892b
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/business-premium/m365-business-premium-setup.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: business-premium/m365-business-premium-setup
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/business-premium/m365-business-premium-setup?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/business-premium/m365-business-premium-setup.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/82f69bd7-5cb0-4163-9fd6-9103bb1a8352
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f003597a-dab2-429a-8639-1d2acd9c0371
 platformId: 5c619060-e564-4201-98c1-fb088d11c47b
 ---
 
-# Sign in and set up Microsoft 365 Business Premium - Microsoft 365 Business Premium | Microsoft Learn
+# Sign in and set up Microsoft 365 Business Premium - Microsoft 365 Business Premium
 
 This article describes how to get Microsoft 365 Business Premium, complete the basic setup process, and identify your next steps.
 
@@ -61,7 +16,7 @@ This article describes how to get Microsoft 365 Business Premium, complete the b
 
 Note
 
-If you have a Microsoft Customer Agreement (MCA) billing account type with Microsoft, you automatically receive a product called Microsoft Entra ID Free. This product improves your tenant management and security by tracking new tenants created with the same billing account. There's no charge for this product, and there's no other action you need to take. To learn more about this product, see [Microsoft Entra ID Free](/en-us/azure/cost-management-billing/manage/microsoft-entra-id-free). [Find out what type of billing account you have](../commerce/manage-billing-accounts#view-my-billing-accounts).
+If you have a Microsoft Customer Agreement (MCA) billing account type with Microsoft, you automatically receive a product called Microsoft Entra ID Free. This product improves your tenant management and security by tracking new tenants created with the same billing account. There's no charge for this product, and there's no other action you need to take. To learn more about this product, see [Microsoft Entra ID Free](/en-us/azure/cost-management-billing/manage/microsoft-entra-id-free). [Find out what type of billing account you have](/en-us/microsoft-365/commerce/manage-billing-accounts#view-my-billing-accounts).
 
 Tip
 
@@ -111,10 +66,10 @@ Microsoft 365 Business Premium includes a guided setup process, as shown in the 
 2. A Business Advisor screen opens where you can select your top goals for Microsoft 365. Select and save your goals, or select **Skip for now**.
 3. By default, you're in the simplified view. In the upper left corner, select **Simplified view** &gt; **Dashboard view**, and then select **Go to guided setup**.
 4. To install your Microsoft 365 Apps (Word, Excel, PowerPoint, OneNote, and Outlook), select the download button, and then follow the prompts. Or, skip this step for now and install your apps later. Select **Continue**.
-5. To add your organization's domain (*recommended*) or to use your default `.onmicrosoft.com` domain, select an option and then follow the prompts. Then select **Use this domain**. To get help with this task, see [Add a domain to Microsoft 365](../admin/setup/add-domain).
-6. To add a user, fill in the user's first name, last name, and username, and then select **Add users and assign licenses**. Or, select **View all users** to go to your active users page, where you can view, add, and manage users. To get help with this task, see [Add users and assign licenses at the same time](../admin/add-users/add-users). We recommend adding your administrators and members of your security team now.
+5. To add your organization's domain (*recommended*) or to use your default `.onmicrosoft.com` domain, select an option and then follow the prompts. Then select **Use this domain**. To get help with this task, see [Add a domain to Microsoft 365](/en-us/microsoft-365/domains/add-domain).
+6. To add a user, fill in the user's first name, last name, and username, and then select **Add users and assign licenses**. Or, select **View all users** to go to your active users page, where you can view, add, and manage users. To get help with this task, see [Add users and assign licenses at the same time](/en-us/microsoft-365/identity/add-users). We recommend adding your administrators and members of your security team now.
 7. If you added your domain in step 5, connect your domain to Microsoft 365. To get help with this task, see [Change nameservers to set up Microsoft 365 with any domain registrar](../admin/get-help-with-domains/change-nameservers-at-any-domain-registrar).
-8. When you see **Setup is complete**, it means you completed the basic setup process for your subscription. Use the feedback window to tell us how it went, and then visit your [Microsoft 365 admin center](../admin/admin-overview/admin-center-overview).
+8. When you see **Setup is complete**, it means you completed the basic setup process for your subscription. Use the feedback window to tell us how it went, and then visit your [Microsoft 365 admin center](/en-us/microsoft-365/admin-center/admin-center-overview).
 
 Important
 

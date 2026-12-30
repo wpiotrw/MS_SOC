@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Automate Insider Risk Management actions with Microsoft Power Automate flows | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-settings-power-automate
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to automate Microsoft Purview Insider Risk Management actions with Microsoft Power Automate flows.
-keywords: Microsoft 365, Microsoft Purview, insider risk, risk management, compliance
-ms.service: purview
-ms.subservice: purview-insider-risk-management
-ms.topic: how-to
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-22T00:00:00.0000000Z
-audience: itpro
-ms.collection:
-- highpri
-- purview-compliance
-- m365solution-insiderrisk
-- m365initiative-compliance
-- highpri
-ms.custom: admindeeplinkCOMPLIANCE, msecd-doc-authoring-1014
-ai-usage: ai-assisted
-locale: en-us
-document_id: 18421765-4bed-d9a8-9aee-fe23c131505f
-document_version_independent_id: 18421765-4bed-d9a8-9aee-fe23c131505f
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/insider-risk-management-settings-power-automate.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: insider-risk-management-settings-power-automate
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/insider-risk-management-settings-power-automate.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1ae5c491-970a-4062-8301-6336e69f9026
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f2c3e52e-3667-4e8a-bf11-20b9eaccdc8c
+canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-settings-power-automate
 platformId: b9d02ab3-e42a-2597-616e-320864ea254e
 ---
 
-# Automate Insider Risk Management actions with Microsoft Power Automate flows | Microsoft Learn
+# Automate Insider Risk Management actions with Microsoft Power Automate flows
 
 Important
 

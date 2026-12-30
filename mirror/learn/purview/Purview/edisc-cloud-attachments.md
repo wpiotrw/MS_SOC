@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Cloud attachments in eDiscovery | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-cloud-attachments
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Use eDiscovery to collect cloud attachments for review sets and to export from searches in a case.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-ms.date: 2026-02-27T00:00:00.0000000Z
-manager: laurawi
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-ai-usage: ai-assisted
-locale: en-us
-document_id: c165e363-f93e-1240-28da-4620fa90dfea
-document_version_independent_id: c165e363-f93e-1240-28da-4620fa90dfea
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/edisc-cloud-attachments.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: edisc-cloud-attachments
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/edisc-cloud-attachments.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7428317a-e6c2-4461-ad3e-8a8ad3608734
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e4f59707-f107-48f2-8d75-0afd91868cd7
+canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-cloud-attachments
 platformId: 963a519a-2fbe-1759-79bd-0b550b639e4c
 ---
 
-# Cloud attachments in eDiscovery | Microsoft Learn
+# Cloud attachments in eDiscovery
 
 This article explains how eDiscovery handles cloud (modern or linked) attachments versus traditional (classic) attachments. Cloud attachments are links to files stored in SharePoint or OneDrive rather than embedded copies. Because a cloud attachment points to a live file stored in Microsoft 365 services that you can modify after sharing, eDiscovery offers options to collect the live file, the version that you shared, or multiple versions to preserve context. You can collect cloud attachments as part of the export or add to review set workflow.
 

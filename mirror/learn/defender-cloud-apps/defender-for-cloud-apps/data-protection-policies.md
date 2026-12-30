@@ -1,63 +1,30 @@
 ---
-layout: Conceptual
 title: File policies in Microsoft Defender for Cloud Apps - Microsoft Defender for Cloud Apps | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/data-protection-policies
-feedback_system: Standard
-feedback_product_url: https://docs.microsoft.com/cloud-app-security/support-and-ts
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
-breadcrumb_path: /defender-cloud-apps/breadcrumb/toc.json
-author: noa-cafri-microsoft
-ms.author: noacafri
-ms.collection: M365-security-compliance
-ms.service: defender-for-cloud-apps
-ms.suite: ems
 description: Configure file policies in Microsoft Defender for Cloud Apps to monitor files across cloud apps and automate actions for compliance, DLP, and governance scenarios.
-ms.date: 2026-07-03T00:00:00.0000000Z
-ms.topic: how-to
-ms.reviewer: MayaAbelson
-ms.custom: sfi-ga-nochange, msecd-doc-authoring-1016
-ai-usage: ai-assisted
-locale: en-us
-document_id: 12656f38-0a51-a120-76c8-72c0b5a82899
-document_version_independent_id: 12656f38-0a51-a120-76c8-72c0b5a82899
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-for-cloud-apps/data-protection-policies.md
-site_name: Docs
-depot_name: Learn.defender-cloud-apps
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-protection-policies
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-for-cloud-apps/data-protection-policies.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8e3fdb08-a059-4277-98f6-c0e21e940707
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8b896464-3b7d-4e1f-84b0-9bb45aeb5f64
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://authoring-docs-microsoft.poolparty.biz/devrel/88291526-9c74-4f87-878c-de0a82134421
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b1d2d671-9549-46e8-918c-24349120dbf5
+canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/data-protection-policies
 platformId: d81ed5c2-3d62-9d5c-519b-e9c4c81b459f
 ---
 
-# File policies in Microsoft Defender for Cloud Apps - Microsoft Defender for Cloud Apps | Microsoft Learn
+# File policies in Microsoft Defender for Cloud Apps - Microsoft Defender for Cloud Apps
 
 Important
 
-File policies retire on January 6, 2027. To maintain file-based data protection, [migrate to Microsoft Purview DLP or auto-labeling policies](migrate-file-policies-to-purview).
+Data Loss Prevention (DLP) file policies in Microsoft Defender for Cloud Apps are being retired:
+
+- SharePoint and OneDrive workloads: January 6, 2027.
+- Non-Microsoft workloads: April 30, 2027.
+
+To maintain file-based data protection, [Migrate file policies to Microsoft Purview](migrate-file-policies-to-purview).
 
 File Policies allow you to enforce a wide range of automated processes using the cloud provider's APIs. Policies can be set to provide continuous compliance scans, legal eDiscovery tasks, DLP (Data loss prevention) for sensitive content shared publicly, and many more use cases. Defender for Cloud Apps can monitor any file type based on more than 20 metadata filters. For example, access level and file type.
 
 ## Supported file types
 
-Defender for Cloud Apps engines perform content inspection by extracting text from (100+) common file types including Office, Open Office, compressed files, various rich text formats, XML, HTML, and more.
+Microsoft Defender engines perform content inspection by extracting text from (100+) common file types including Office, Open Office, compressed files, various rich text formats, XML, HTML, and more.
 
 ## Policies
 
-The Defender for Cloud Apps content inspection engine combines three aspects under each policy:
+The Defender content inspection engine combines three aspects under each policy:
 
 - Content scan based on preset templates or custom expressions.
 - Context filters including user roles, file metadata, sharing level, organizational group integration, collaboration context, and additional customizable attributes.
@@ -116,7 +83,7 @@ To create a new file policy, follow this procedure:
 
     You can set the minimum number of content violations that you want to match before the file is considered a violation. For example, you can choose 10 if you want to be alerted on files with at least 10 credit card numbers found within its content.
 
-    When content is matched against the selected expression, the violation text is replaced with "X" characters. By default, violations are masked and shown in their context displaying 100 characters before and after the violation. Numbers in the context of the expression are replaced with "#" characters and are never stored within Defender for Cloud Apps. You can select the option to **Unmask the last four characters of a violation** to unmask the last four characters of the violation itself. It's necessary to set which data types the regular expression searches: content, metadata and/or file name. By default it searches the content and the metadata.
+    When content is matched against the selected expression, the violation text is replaced with "X" characters. By default, violations are masked and shown in their context displaying 100 characters before and after the violation. Numbers in the context of the expression are replaced with "#" characters and are never stored within Defender. You can select the option to **Unmask the last four characters of a violation** to unmask the last four characters of the violation itself. It's necessary to set which data types the regular expression searches: content, metadata and/or file name. By default it searches the content and the metadata.
 10. In the **Alerts** section, configure any of the following actions as needed:
 
     - **Create an alert for each matching event with the policy's severity**
@@ -131,12 +98,12 @@ To create a new file policy, follow this procedure:
 
 ## File policy limitations
 
-- You're limited to 50 file policies in Defender for Cloud Apps.
+- You're limited to 50 file policies in Defender.
 - When you create or edit a file policy, or use the "Edit and preview results" option, there's a query size limitation in place to maintain performance and prevent system overload. If you encounter a query size error, try removing one filter at a time to isolate the issue. Start with the "collaborators" filter, particularly if it includes broad groups like "everyone" or "everyone except external users", which are more likely to exceed the query limit.
 
 ## File policy best practices
 
-Use the following best practices when creating and managing file policies in Defender for Cloud Apps:
+Use the following best practices when creating and managing file policies in Defender:
 
 1. Avoid resetting the file policy using the **Reset results and apply actions again** checkbox in production environments unless it's necessary. Doing so initiates a full scan of all files covered by the policy, which can negatively affect performance.
 2. When applying labels to files in a specific parent folder **and** its subfolders, use the **Apply to** -&gt; **Selected folders** option. Then add each of the parent folders.
@@ -193,12 +160,12 @@ The following file filters can be applied to file policies:
 
 Note
 
-Files shared into your connected storage apps by external users are handled as follows by Defender for Cloud Apps:
+Files shared into your connected storage apps by external users are handled as follows by Defender:
 
-- **OneDrive:** OneDrive assigns an internal user as the owner of any file placed into your OneDrive by an external user. Because these files are then considered owned by your organization, Defender for Cloud Apps scans these files and applies policies as it does to any other file in your OneDrive.
-- **Google Drive:** Google Drive considers these files owned by the external user. Due to legal restrictions on files and data that your organization doesn't own, Defender for Cloud Apps doesn't have access to these files.
-- **Box:** Because Box considers externally owned files to be private information, Box Global Admins can't see the content of the files. For this reason, Defender for Cloud Apps doesn't have access to these files.
-- **Dropbox:** Because Dropbox considers externally owned files to be private information, Dropbox Global Admins can't see the content of the files. For this reason, Defender for Cloud Apps doesn't have access to these files.
+- **OneDrive:** OneDrive assigns an internal user as the owner of any file placed into your OneDrive by an external user. Because these files are then considered owned by your organization, Defender scans these files and applies policies as it does to any other file in your OneDrive.
+- **Google Drive:** Google Drive considers these files owned by the external user. Due to legal restrictions on files and data that your organization doesn't own, Defender doesn't have access to these files.
+- **Box:** Because Box considers externally owned files to be private information, Box Global Admins can't see the content of the files. For this reason, Defender doesn't have access to these files.
+- **Dropbox:** Because Dropbox considers externally owned files to be private information, Dropbox Global Admins can't see the content of the files. For this reason, Defender doesn't have access to these files.
 
 - **App** – Search only for files within these apps.
 - **Collaborators** – Include/exclude specific collaborators or groups.
@@ -224,7 +191,7 @@ Note
 - **Sensitivity label** - Search for files with specific labels set. If this filter is used in a file policy, the policy applies to Microsoft Office files only, and ignores other file types. Labels include:
 
     - **Microsoft Purview Information Protection** - Requires integration with Microsoft Purview Information Protection.
-    - **Defender for Cloud Apps**- Provides more insight into the files it scans. For each file scanned by Defender for Cloud Apps DLP, you can know if inspection was blocked because the file is encrypted or corrupted. For example, you can set up policies to alert and quarantine password-protected files that are shared externally.
+    - **Defender for Cloud Apps**- Provides more insight into the files it scans. For each file scanned by Defender DLP, you can know if inspection was blocked because the file is encrypted or corrupted. For example, you can set up policies to alert and quarantine password-protected files that are shared externally.
         - **Azure RMS encrypted** – Files whose content wasn't inspected because they have an Azure RMS encryption set.
         - **Password encrypted** – Files whose content wasn't inspected because they were password protected by the user.
         - **Corrupt file** – Files whose content wasn't inspected because their contents couldn't be read.
@@ -244,7 +211,7 @@ Note
 [![Screenshot showing multiple filter types for file policies](media/file-policies/screenshot-showing-multiple-file-filters.png)](media/file-policies/screenshot-showing-multiple-file-filters.png#lightbox)
 
 - **Last modified** – File modification time. The filter supports before and after dates, date range, and relative time expressions. For example, all files that weren't modified in the last six months.
-- **Matched policy** - Files that are matched by an active Defender for Cloud Apps policy.
+- **Matched policy** - Files that are matched by an active Defender policy.
 - **MIME type** – File Multipurpose Internet Mail Extensions (MIME) type check. It accepts free text.
 - **Owner** -Include/exclude specific file owners. For example, track all files shared by *rogue\_employee\_#100*.
 - **Owner OU** – Include or exclude file owners that belong to certain organizational units. For example, all public files except files shared by *EMEA\_marketing*. Applies only to files stored in Google Drive.
@@ -252,12 +219,12 @@ Note
 
     Note
 
-    Defender for Cloud Apps only detects new SharePoint and OneDrive folders after some file activity occurs in them.
+    Defender only detects new SharePoint and OneDrive folders after some file activity occurs in them.
 - **Quarantined** – If the file quarantined by the service. For example, show me all files that are quarantined.
 
 ## Authorizing files
 
-After Defender for Cloud Apps identifies files as posing a malware or DLP risk, we recommend you investigate the files. If you determine the files are safe, you can authorize them. Authorizing a file removes it from the malware detection report and suppresses future matches on this file.
+After Defender identifies files as posing a malware or DLP risk, we recommend you investigate the files. If you determine the files are safe, you can authorize them. Authorizing a file removes it from the malware detection report and suppresses future matches on this file.
 
 ### To authorize files
 

@@ -1,58 +1,21 @@
 ---
-layout: Conceptual
 title: Configure an Azure Front Door CORS proxy - Microsoft identity platform | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/identity-platform/how-to-native-authentication-cors-front-door
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: /entra/identity-platform/developer-support-help-options
-author: cilwerner
-ms.author: cwerner
-ms.service: identity-platform
 description: Adapt the Azure Front Door CORS proxy template for Embedded native authentication with a custom-domain authority, explicit browser policy, and uncached API routes.
-ms.topic: how-to
-ms.custom: msecd-doc-authoring-1030
-ms.date: 2026-11-13T00:00:00.0000000Z
-ai-usage: ai-generated
-locale: en-us
-document_id: 8c0872ea-c1b7-dc53-e02e-cf43accecfcf
-document_version_independent_id: 8c0872ea-c1b7-dc53-e02e-cf43accecfcf
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/identity-platform/how-to-native-authentication-cors-front-door.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: identity-platform/how-to-native-authentication-cors-front-door
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/identity-platform/how-to-native-authentication-cors-front-door.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b5e53e15-0a76-4936-b270-8b2badca62ac
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5287f575-02f0-405f-92b7-800456526b0c
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/6908a4c7-0b59-4f8b-a00e-59c83ae0a04a
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/06e86142-34c2-4b94-ab9c-9477c21f7152
+canonicalUrl: https://learn.microsoft.com/en-us/entra/identity-platform/how-to-native-authentication-cors-front-door
 platformId: 036a02e8-ec2c-901c-af7d-929539158667
 ---
 
-# Configure an Azure Front Door CORS proxy - Microsoft identity platform | Microsoft Learn
+# Configure an Azure Front Door CORS proxy - Microsoft identity platform
 
 Configure Cross-Origin Resource Sharing (CORS) on your tenant's verified custom authentication domain with Azure Front Door. Start with a configured app and tenant domain setup. The edge forwards preflight and credential requests to the service; it doesn't need a separate origin just to answer `OPTIONS`.
+
+Use this approach for production browser applications that need CORS policy at the custom-domain edge. Before production use, complete the deployment validation and operational review described in this guide.
 
 Use these CORS rules for single-page applications with Embedded native authentication and Bring Your Own UX (BYO UX) websites. Android and iOS apps using native HTTP transports don't require CORS configuration.
 
 **Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
 
 **Authentication approach:** Embedded native authentication.
-
-Important
-
-The Native Authentication API V2 is in preview. The [Native Authentication API V1](reference-native-authentication-api-v1) remains generally available. See the [Supplemental Terms of Use for Microsoft Azure Previews](https://azure.microsoft.com/support/legal/preview-supplemental-terms/) for legal terms that apply to preview features.
 
 ## Prerequisites
 
@@ -308,7 +271,7 @@ Supply the tenant and DNS values, then connect the verified custom domain to thi
 5. In the Azure portal, open the Front Door profile's **Domains** page. Confirm domain validation, endpoint and route association, and the managed certificate are ready before sending authentication traffic. Use the actual DNS zone's relative record name if your DNS provider expects it.
 6. Configure the application with the adapted `CORS_PROXY_ENDPOINT`, such as `https://login.contoso.com/<tenant-GUID>`. For this edge deployment, the service authority and browser transport prefix have the same value: use it for `auth.authority` and `customAuth.authApiProxyUrl`, and add the custom domain host to `auth.knownAuthorities`.
 
-Don't use `FRONTDOOR_ENDPOINT`, the managed service-origin host, or the old `onmicrosoft.com` path as the application's service authority. The JavaScript SDK retains absolute HAL URLs: valid links already use the custom domain and receive its CORS policy. `authApiProxyUrl` doesn't rewrite them.
+Don't use `FRONTDOOR_ENDPOINT`, the managed service-origin host, or the old `onmicrosoft.com` path as the application's service authority. Requests use the configured custom domain and receive its CORS policy.
 
 For a custom client, validate absolute and relative service-returned links against the custom domain and tenant-GUID prefix. Preserve the remaining path, query, method IDs, and current continuation token. For an SDK client, verify that its requests stay on this custom-domain route and check how it validates returned links.
 

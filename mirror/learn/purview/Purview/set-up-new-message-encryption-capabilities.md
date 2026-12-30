@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Set up Microsoft Purview Message Encryption | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/set-up-new-message-encryption-capabilities
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-04-22T00:00:00.0000000Z
-audience: Admin
-ms.topic: install-set-up-deploy
-ms.service: purview
-ms.subservice: purview-encryption
-search.appverid:
-- MET150
-ms.collection:
-- purview-compliance
 description: Learn about Microsoft Purview Message Encryption that enables protected email communication with people inside and outside your organization.
-ms.custom:
-- seo-marvel-apr2020
-- admindeeplinkMAC
-- admindeeplinkEXCHANGE
-- sfi-ga-nochange
-locale: en-us
-document_id: 5eaa1ea7-4b5d-638f-adba-c08d208133c2
-document_version_independent_id: 5eaa1ea7-4b5d-638f-adba-c08d208133c2
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/set-up-new-message-encryption-capabilities.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: set-up-new-message-encryption-capabilities
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/set-up-new-message-encryption-capabilities.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/set-up-new-message-encryption-capabilities
 platformId: 0d60a3a2-b210-6cbe-12da-a85bcfe510bb
 ---
 
-# Set up Microsoft Purview Message Encryption | Microsoft Learn
+# Set up Microsoft Purview Message Encryption
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

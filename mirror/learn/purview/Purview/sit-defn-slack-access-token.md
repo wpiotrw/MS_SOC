@@ -1,48 +1,11 @@
 ---
-layout: Conceptual
 title: Slack access token entity definition | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-slack-access-token
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-05-29T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sit-definitions
-ms.collection:
-- purview-compliance
-recommendations: false
 description: Slack access token sensitive information type entity definition.
-locale: en-us
-document_id: 25f34289-8148-a05c-1d59-84ff562eb069
-document_version_independent_id: 25f34289-8148-a05c-1d59-84ff562eb069
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-defn-slack-access-token.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-defn-slack-access-token
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-defn-slack-access-token.md
-cmProducts: []
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-slack-access-token
 platformId: 96a90eb0-fb92-dba3-292d-eb796a7f051f
 ---
 
-# Slack access token entity definition | Microsoft Learn
+# Slack access token entity definition
 
 This SIT is also included in the [All credentials](sit-defn-all-creds) bundled SIT.
 

@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
 title: Review and adjust the defaults for Copilot Managed Runtime governance | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/guidance/admin-playbook/review-defaults?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://support.microsoft.com/help/4021566/windows-10-send-feedback-to-microsoft-with-feedback-hub-app
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: true
-uhfHeaderId: MSDocsHeader-M365-IT
 description: Review the Copilot Managed Runtime governance defaults, learn when to change them, and find where to manage each one. For Microsoft 365 admins.
-ms.topic: concept-article
-ms.date: 2026-11-19T00:00:00.0000000Z
-ms.author: yapatel
-author: yashpatel22
-manager: mihaelab
-ms.service: microsoft-copilot
-ai-usage: ai-generated
-locale: en-us
-document_id: dda5f650-7d2a-9099-0649-b47c41a331e2
-document_version_independent_id: dda5f650-7d2a-9099-0649-b47c41a331e2
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/copilot-managed-runtime/guidance/admin-playbook/review-defaults.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: copilot-managed-runtime/guidance/admin-playbook/review-defaults
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
-monikers:
-- o365-21vianet
-- o365-worldwide
-item_type: Content
-source_path: microsoft-365/copilot-managed-runtime/guidance/admin-playbook/review-defaults.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f
+canonicalUrl: https://learn.microsoft.com/en-us/copilot/managed-runtime/guidance/admin-playbook/review-defaults
 platformId: 407bdfb8-c914-fac0-87c6-5d07b320a471
 ---
 
-# Review and adjust the defaults for Copilot Managed Runtime governance | Microsoft Learn
+# Review and adjust the defaults for Copilot Managed Runtime governance
 
 Copilot Managed Runtime applies a default governance policy from the moment a maker creates the first app. This article covers nine governance areas. For each one, it describes the default, why you might change it, where to manage it, and a recommended starting point. Use it when you decide how strict or relaxed your organization's rules should be.
 
@@ -94,7 +50,7 @@ Environment admins can create apps with the CLI even when this setting is off.
 
 **Recommendation:** Pilot first. Limit Copilot Studio creation to a pilot security group. Keep the CLI off until you have a developer group and an environment group for it. Treat Cowork and Copilot Code as gated by your organization's decision to allow access to those tools.
 
-For configuration instructions, see [App building options](../../../admin/manage/apps/#app-building-options) and [Control whether apps can be created using the CLI](../../../admin/manage/apps/governance#control-whether-apps-can-be-created-using-the-cli).
+For configuration instructions, see [App building options](../../admin/apps/#app-building-options) and [Control whether apps can be created using the CLI](../../admin/apps/governance#control-whether-apps-can-be-created-using-the-cli).
 
 ## Safe by default: where apps live
 
@@ -106,7 +62,7 @@ Every app lives in an environment. Each maker automatically gets a personal envi
 
 **Recommendation:** Keep personal builders in the default group. Like OneDrive, each maker gets a private space, and the group applies your rules to all of them. Don't remodel your Power Platform environment strategy on day 1. Create separate groups for team or organization-wide apps when you have real demand.
 
-For routing details, see [Routing](../../../admin/manage/apps/governance#routing). For environment cleanup and owner departures, see [Manage the lifecycle of personal environments](../../../admin/manage/apps/personal-environments-lifecycle-copilot-managed-runtime).
+For routing details, see [Routing](../../admin/apps/governance#routing). For environment cleanup and owner departures, see [Manage the lifecycle of personal environments](../../admin/apps/personal-environments-lifecycle-copilot-managed-runtime).
 
 ## Safe by default: connectors, actions, and MCP servers
 
@@ -118,7 +74,7 @@ Apps reach business data through connectors. Each connector exposes actions. MCP
 
 **Recommendation:** Stay on the Microsoft-curated policy. Handle exceptions case by case. Approve the narrowest set of actions for the one environment group that needs it, and record who asked and why. Avoid **Edit this policy (full control)**, because Microsoft's automatic updates then stop.
 
-For configuration instructions and the implications of changing the curated policy, see [Customize connectors and MCP servers](../../../admin/manage/apps/governance#connectors-and-mcp-servers-1).
+For configuration instructions and the implications of changing the curated policy, see [Customize connectors and MCP servers](../../admin/apps/governance#connectors-and-mcp-servers-1).
 
 ## Safe by default: content security policy
 
@@ -130,7 +86,7 @@ An app's code runs in an isolated environment. It has two ways to reach outside 
 
 **Recommendation:** Leave the default enforced. Allow only specific origins, never wildcards. In production, use report-only mode before you enforce a new rule.
 
-For default directives, see [Content security policy](../../../admin/manage/apps/governance#content-security-policy). For configuration instructions, see [Customize content security policy](../../../admin/manage/apps/governance#content-security-policy-1).
+For default directives, see [Content security policy](../../admin/apps/governance#content-security-policy). For configuration instructions, see [Customize content security policy](../../admin/apps/governance#content-security-policy-1).
 
 ## Safe by default: audit and sign-in
 
@@ -142,7 +98,7 @@ Microsoft Entra ID signs people in to every app, and your Conditional Access pol
 
 **Recommendation:** In your pilot, create, launch, and delete a test app. Then confirm you can find those events in Purview audit search.
 
-For sign-in protections, see [App access requires sign-in and permission](../../managed-runtime-security-governance#app-access-requires-sign-in-and-permission). For audit permissions, event names, and search instructions, see [Audit app activities with Microsoft Purview](../../../admin/manage/apps/security-compliance#audit-app-activities-with-microsoft-purview).
+For sign-in protections, see [App access requires sign-in and permission](../../managed-runtime-security-governance#app-access-requires-sign-in-and-permission). For audit permissions, event names, and search instructions, see [Audit app activities with Microsoft Purview](../../admin/apps/security-compliance#audit-app-activities-with-microsoft-purview).
 
 ## Govern at scale: sharing, access, and licensing
 
@@ -166,7 +122,7 @@ To run an app, a person must pass three separate gates. Passing one gate doesn't
 
 **Recommendation:** Start restrictive. Allow sharing with specific people and groups, treat guest access as an exception, and enable organization-wide sharing only when you're comfortable with how new apps are reviewed. Because "Anyone in the org" is the default, decide your position on day 1.
 
-For configuration instructions, see [Customize sharing settings](../../../admin/manage/apps/governance#sharing-1). For runtime access requirements, see [Enable users to run apps](../../../admin/manage/apps/licensing-credits#enable-users-to-run-apps).
+For configuration instructions, see [Customize sharing settings](../../admin/apps/governance#sharing-1). For runtime access requirements, see [Enable users to run apps](../../admin/apps/licensing-credits#enable-users-to-run-apps).
 
 ## Govern at scale: inventory and monitor
 
@@ -178,7 +134,7 @@ Every app appears in one tenant-wide list with its owner, status, region, and go
 
 **Recommendation:** Create monitoring rules for important or widely used apps. Task the app owners with acting on the alerts.
 
-For inventory details, see [View and oversee apps across your tenant](../../../admin/manage/apps/inventory). For health metrics and alert setup, see [Monitor the health of apps](../../../admin/manage/apps/visibility-monitoring) and [Create an alert for an app](../../../admin/manage/apps/alerts).
+For inventory details, see [View and oversee apps across your tenant](../../admin/apps/inventory). For health metrics and alert setup, see [Monitor the health of apps](../../admin/apps/visibility-monitoring) and [Create an alert for an app](../../admin/apps/alerts).
 
 ## Balance control and productivity: cost and spending policies
 
@@ -197,7 +153,7 @@ Microsoft bills separately for building an app and running an app. Running an ap
 
 **Recommendation:** Before pilot users run apps, create one spending policy that covers all users, includes Copilot Managed Runtime, and sets a modest per-user limit, such as 100 credits a month. Power Apps Premium users use their license first, so you don't need to exclude them. Policies are limits, not purchases. Review consumption weekly during the pilot.
 
-For setup instructions and policy examples, see [Manage licensing and Copilot Credits for apps on Copilot Managed Runtime](../../../admin/manage/apps/licensing-credits).
+For setup instructions and policy examples, see [Manage licensing and Copilot Credits for apps on Copilot Managed Runtime](../../admin/apps/licensing-credits).
 
 ## Balance control and productivity: code, build, and release
 
@@ -209,4 +165,4 @@ A Copilot Managed Runtime app is real source code. It's stored in a Git reposito
 
 **Recommendation:** Leave external artifacts off until a team shows a real need and your security team agrees how to validate them. If you turn them on, you own validating artifacts and securing the build pipeline.
 
-For admin configuration, see [Configure source and deployment controls](../../../admin/manage/apps/governance#configure-source-and-deployment-controls). For the developer workflow, see [Build, preview, and deploy Copilot Managed Runtime apps](../../developer/apps/dev-inner-loop).
+For admin configuration, see [Configure source and deployment controls](../../admin/apps/governance#configure-source-and-deployment-controls). For the developer workflow, see [Build, preview, and deploy Copilot Managed Runtime apps](../../developer/apps/dev-inner-loop).

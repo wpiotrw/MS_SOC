@@ -1,58 +1,18 @@
 ---
-layout: Conceptual
 title: Manage application authenticationBehaviors - Microsoft Graph | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/graph/applications-authenticationbehaviors
-feedback_system: Standard
-feedback_product_url: https://developer.microsoft.com/graph/support
-breadcrumb_path: /graph/concepts/breadcrumb/toc.json
-author: FaithOmbongi
-ms.author: ombongifaith
-uhfHeaderId: MSDocsHeader-MSGraph
-ms.suite: microsoft-graph
-ms.subservice: entra-applications
-toc_preview: true
-recommendations: false
-ms.service: microsoft-graph
-ms.topic: how-to
 description: Manage application authentication behaviors to adopt new breaking changes.
-ms.reviewer: medbhargava
-ms.localizationpriority: high
-ms.custom: scenarios:getting-started
-ms.date: 2025-08-29T00:00:00.0000000Z
-locale: en-us
-document_id: b022f494-e3a7-c99c-0c91-6de64870578d
-document_version_independent_id: b022f494-e3a7-c99c-0c91-6de64870578d
-original_content_git_url: https://github.com/microsoftgraph/microsoft-graph-docs/blob/live/concepts/applications-authenticationbehaviors.md
-site_name: Docs
-depot_name: MSDN.microsoft-graph-docs
-page_type: conceptual
-interactive_type: msgraph
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: applications-authenticationbehaviors
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: concepts/applications-authenticationbehaviors.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1433a524-c01f-4b87-beab-670c040dea4f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1ae5c491-970a-4062-8301-6336e69f9026
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/312f1f05-a431-4193-8a4d-e6245d5966de
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f2c3e52e-3667-4e8a-bf11-20b9eaccdc8c
+canonicalUrl: https://learn.microsoft.com/en-us/graph/applications-authenticationbehaviors
 platformId: d9860451-4908-f3ae-ae02-dd0d08516846
 ---
 
-# Manage application authenticationBehaviors - Microsoft Graph | Microsoft Learn
+# Manage application authenticationBehaviors - Microsoft Graph
 
 The [**authenticationBehaviors**](/en-us/graph/api/resources/authenticationbehaviors) property of the [application](/en-us/graph/api/resources/application) object lets you configure breaking change behaviors related to token issuance. Applications can adopt new breaking changes by enabling a behavior or continue using pre-existing behavior by disabling it.
 
 You can configure the following behaviors:
 
 - Control Cross-Origin-Opener-Policy (COOP) enforcement on browser-based authentication responses.
+- Control refresh token lifetime extension.
 - Allow or prevent the issuance of email claims with unverified domain owners.
 - Enable or disable extended Azure AD Graph access until August 31, 2025, when Azure AD Graph is fully retired.
 - Require multitenant applications to have a service principal in the resource tenant as part of authorization checks before they're granted access tokens.
@@ -208,6 +168,94 @@ If successful, these requests return a `204 No Content` response. To confirm the
 Note
 
 In the current beta, if **coopEnforcement** is already absent, another reset request might return `400 Request_BadRequest`. Read the application first and treat an omitted property as already reset.
+
+## Control refresh token lifetime extension
+
+The **extendRefreshTokenLifetime** property controls whether refresh token lifetimes can be extended through reissuance.
+
+The property supports the following values:
+
+- `true`: Allows refresh token lifetimes to be extended without an overall maximum lifetime. Each new refresh token issued from an existing refresh token receives a fresh 90-day lifetime.
+- `false`: Limits the maximum refresh token lifetime to 7 days from the issuance of the first refresh token. Reissued refresh tokens preserve the original request timestamp, so reissuance doesn't extend this 7-day limit.
+
+When the property isn't set, the default depends on the type:
+
+- For applications, refresh token lifetimes can be extended without an overall maximum lifetime.
+- For [agent identities](/en-us/entra/agent-id/what-are-agent-identities), the maximum refresh token lifetime is 7 days.
+
+Note
+
+An unlimited maximum lifetime doesn't mean that an individual refresh token never expires. When extension is enabled, each reissued refresh token receives a fresh 90-day lifetime.
+
+A shorter lifetime may still apply in specific scenarios. For example, the maximum lifetime for [single-page application refresh tokens](/en-us/entra/identity-platform/refresh-tokens#token-lifetime) is 1 day.
+
+### Enable refresh token lifetime extension
+
+The following examples enable refresh token lifetime extension for an application.
+
+#### Option 1
+
+This pattern for specifying the property in the request URL allows you to update *only* the specified property in the request.
+
+```http
+PATCH https://graph.microsoft.com/beta/applications/03ef14b0-ca33-4840-8f4f-d6e91916010e/authenticationBehaviors
+Content-Type: application/json
+
+{
+    "extendRefreshTokenLifetime": true
+}
+```
+
+#### Option 2
+
+This pattern for specifying the property in the request body lets you update other peer properties in the same request.
+
+```http
+PATCH https://graph.microsoft.com/beta/applications/03ef14b0-ca33-4840-8f4f-d6e91916010e
+Content-Type: application/json
+
+{
+    "authenticationBehaviors": {
+        "extendRefreshTokenLifetime": true
+    }
+}
+```
+
+If successful, these requests return a `204 No Content` response.
+
+### Limit refresh token lifetime to 7 days
+
+The following examples limit the maximum refresh token lifetime to 7 days from the issuance of the first refresh token.
+
+#### Option 1
+
+This pattern for specifying the property in the request URL allows you to update *only* the specified property in the request.
+
+```http
+PATCH https://graph.microsoft.com/beta/applications/03ef14b0-ca33-4840-8f4f-d6e91916010e/authenticationBehaviors
+Content-Type: application/json
+
+{
+    "extendRefreshTokenLifetime": false
+}
+```
+
+#### Option 2
+
+This pattern for specifying the property in the request body lets you update other peer properties in the same request.
+
+```http
+PATCH https://graph.microsoft.com/beta/applications/03ef14b0-ca33-4840-8f4f-d6e91916010e
+Content-Type: application/json
+
+{
+    "authenticationBehaviors": {
+        "extendRefreshTokenLifetime": false
+    }
+}
+```
+
+If successful, these requests return a `204 No Content` response.
 
 ## Prevent the issuance of email claims with unverified domain owners
 

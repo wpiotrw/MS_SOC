@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about Endpoint DLP just-in-time protection | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about-jit
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-22T00:00:00.0000000Z
-audience: ITPro
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- highpri
-- purview-compliance
-- SPO_Content
-search.appverid:
-- MET150
 description: Learn the concepts needed to understand Microsoft Purview just-in-time protection feature for Windows Endpoint devices.
-ai-usage: ai-assisted
-locale: en-us
-document_id: 997d605f-a49e-77e7-66f3-9d3866df019e
-document_version_independent_id: 997d605f-a49e-77e7-66f3-9d3866df019e
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/endpoint-dlp-learn-about-jit.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: endpoint-dlp-learn-about-jit
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/endpoint-dlp-learn-about-jit.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/e10a756b-c002-4cbb-8cf6-f0fab0633697
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a741da3-90b9-472d-8fd6-830aafecaac8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
+canonicalUrl: https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about-jit
 platformId: ebd1aec2-cfa2-9232-9aa1-a24a64bfb272
 ---
 
-# Learn about Endpoint DLP just-in-time protection | Microsoft Learn
+# Learn about Endpoint DLP just-in-time protection
 
 Use endpoint data loss prevention (DLP) [just-in-time (JIT)](endpoint-dlp-learn-about#just-in-time-protection) protection to detect and block egress activities on monitored files while policy evaluation completes.
 

@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Use network upload to import PST files | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/pst-import-network-upload
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: 'For administrators: Learn how to use network upload to bulk-import multiple PST files to user mailboxes in Microsoft 365.'
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-11T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-exchange-legacy
-ms.collection:
-- purview-compliance
-- import
-search.appverid:
-- MOE150
-- MED150
-- MET150
-ai-usage: ai-assisted
-locale: en-us
-document_id: d0dbb528-4c96-a757-bdd7-04a32b99cf89
-document_version_independent_id: d0dbb528-4c96-a757-bdd7-04a32b99cf89
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/pst-import-network-upload.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: pst-import-network-upload
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/pst-import-network-upload.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/de8ce683-cbe1-461b-bae7-77db0888ec6d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/766f70ec-319f-4c35-872d-89afd8c4d224
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/a06cf482-4ca9-4582-a142-bcf842258d42
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/66c6e6fb-a5a6-4608-a629-b6e94e89ef4d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/pst-import-network-upload
 platformId: 06cf3b74-bf0e-390d-24da-05c3f5a1c269
 ---
 
-# Use network upload to import PST files | Microsoft Learn
+# Use network upload to import PST files
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: Discovered app filters and queries - Microsoft Defender for Cloud Apps | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/discovered-app-queries
-feedback_system: Standard
-feedback_product_url: https://docs.microsoft.com/cloud-app-security/support-and-ts
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
-breadcrumb_path: /defender-cloud-apps/breadcrumb/toc.json
-author: noa-cafri-microsoft
-ms.author: noacafri
-ms.collection: M365-security-compliance
-ms.service: defender-for-cloud-apps
-ms.suite: ems
 description: This article provides a list of Defender for Cloud Apps discovered app filters and queries and explains how to work with them.
-ms.date: 2026-07-03T00:00:00.0000000Z
-ms.topic: how-to
-ms.reviewer: Mravela 
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1016
-locale: en-us
-document_id: bf71857a-9220-6f39-f279-7a1da0a513bd
-document_version_independent_id: bf71857a-9220-6f39-f279-7a1da0a513bd
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-for-cloud-apps/discovered-app-queries.md
-site_name: Docs
-depot_name: Learn.defender-cloud-apps
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: discovered-app-queries
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-for-cloud-apps/discovered-app-queries.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c671beaa-a830-4c9f-aceb-97379ee031ca
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8e3fdb08-a059-4277-98f6-c0e21e940707
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8921374c-4dbe-4ed0-b011-a39e18bfbd98
-- https://authoring-docs-microsoft.poolparty.biz/devrel/88291526-9c74-4f87-878c-de0a82134421
+canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/discovered-app-queries
 platformId: 57d243f3-8224-153b-7b51-2f6ef7e49530
 ---
 
-# Discovered app filters and queries - Microsoft Defender for Cloud Apps | Microsoft Learn
+# Discovered app filters and queries - Microsoft Defender for Cloud Apps
 
 When you have a large number of discovered apps, you'll find it useful to filter and query them. You can use basic and advanced filters on the **Discovered apps** page in the Microsoft Defender Portal to narrow results by risk score, app category, compliance, usage, and other criteria. You can also save custom queries or use suggested queries to quickly identify apps that need attention. This article describes what filters are available and how to query your discovered apps.
 
@@ -60,7 +22,7 @@ When you turn on **Advanced filters**, you'll see a list of possible filters, in
 - **Categories**: The categories filter, located on the left of the page, enables you to search for types of apps according to app categories. Example categories include social network apps, cloud storage apps, and hosting services. You can select multiple categories at a time, or a single category, then apply the basic and advanced filters on top.
 - **Compliance risk factor**: Lets you search for a specific standards, certification, and compliance that the app might comply with (HIPAA, ISO 27001, SOC 2, PCI-DSS, and more.).
 - **General risk factor**: Lets you search for general risk factors such as consumer popularity, data center locale, and more.
-- **Risk score**: Lets you filter apps by risk score so that you can focus on, for example, reviewing only highly risky apps. You can also override the risk score set by Defender for Cloud Apps. For more information, see [Working with the risk score](risk-score).
+- **Risk score**: Lets you filter apps by risk score so that you can focus on, for example, reviewing only highly risky apps. You can also override the risk score set by Microsoft Defender. For more information, see [Working with the risk score](risk-score).
 - **Security risk factor**: Enables you to filter based on specific security measures (such as Encryption at rest, multifactor authentication, etc.).
 - **Usage**: Lets you filter based on the usage statistics of this app. For example, you can find apps with less than or more than a specified number of **data uploads**, or apps with more than or less than a specified number of **Users**.
     - **Transaction**: One log line of usage between two devices.
@@ -95,7 +57,7 @@ To make investigating discovered apps even simpler, you can create custom querie
 
     ![Screenshot of the Saved queries list for selecting a previously saved discovered app query.](media/discovered-app-query.png)
 
-Defender for Cloud Apps also provides you with **Suggested queries** and enables you to save custom queries you frequently use. Suggested queries provide you with recommended avenues of investigation that filter your discovered apps by using the following optional suggested queries:
+Defender also provides you with **Suggested queries** and enables you to save custom queries you frequently use. Suggested queries provide you with recommended avenues of investigation that filter your discovered apps by using the following optional suggested queries:
 
 - **Cloud apps that allow anonymous use** - filters all your discovered apps to display only apps that are security risks because they don't require user authentication and allow users to upload data.
 - **Cloud apps that are CSA STAR certified** - filters all your discovered apps to display only apps that have CSA STAR certification either by self-assessment, certification, attestation, or continuous monitoring.

@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Onboard non-persistent virtual desktop infrastructure (VDI) devices | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/device-onboarding-vdi
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords: NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2023-09-18T00:00:00.0000000Z
-audience: ITPro
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-device-onboarding
-ms.collection:
-- purview-compliance
-search.appverid:
-- MET150
 description: Deploy the configuration package on virtual desktop infrastructure (VDI) device so that they're onboarded to the Endpoint data loss prevention service.
-locale: en-us
-document_id: 942bc8cf-d923-df66-c746-351d819d2c29
-document_version_independent_id: 942bc8cf-d923-df66-c746-351d819d2c29
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/device-onboarding-vdi.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: device-onboarding-vdi
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/device-onboarding-vdi.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7814ca69-56be-4667-8a46-86327796c328
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f15dfcd0-2664-48ba-bb88-f1f86eadbfd1
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
+canonicalUrl: https://learn.microsoft.com/en-us/purview/device-onboarding-vdi
 platformId: 6bbb1771-d343-9342-75d3-ef761089f1fb
 ---
 
-# Onboard non-persistent virtual desktop infrastructure (VDI) devices | Microsoft Learn
+# Onboard non-persistent virtual desktop infrastructure (VDI) devices
 
 **Applies to:**
 

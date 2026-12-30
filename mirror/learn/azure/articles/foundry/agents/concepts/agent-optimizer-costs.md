@@ -1,58 +1,11 @@
 ---
-layout: Conceptual
 title: Agent optimizer cost and token usage overview - Microsoft Foundry | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-optimizer-costs
-breadcrumb_path: ../../../breadcrumb/azure-ai/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/133/azure
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure-ai-foundry
-ms.suite: office
-author: sdgilley
-learn_banner_products:
-- azure
-manager: mcleans
-ms.author: sgilley
-ms.collection: ce-skilling-ai-copilot
-ms.update-cycle: 90-days
-ms.service: microsoft-foundry
 description: Understand how the agent optimizer estimates cost before a run and reports measured token usage after the run.
-ms.date: 2026-08-07T00:00:00.0000000Z
-ms.topic: concept-article
-ms.subservice: foundry-agent-service
-ms.custom: dev-focus, doc-kit-assisted
-ai-usage: ai-assisted
-locale: en-us
-document_id: 561eb05a-8f5a-b40a-a367-4d1d13162d56
-document_version_independent_id: 78876036-1723-a7ee-776c-5d21414434c4
-original_content_git_url: https://github.com/MicrosoftDocs/azure-ai-docs-pr/blob/live/articles/foundry/agents/concepts/agent-optimizer-costs.md
-site_name: Docs
-depot_name: Learn.azure-ai
-page_type: conceptual
-toc_rel: ../../toc.json
-asset_id: foundry/agents/concepts/agent-optimizer-costs
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/foundry/agents/concepts/agent-optimizer-costs.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/de19c5b8-e208-412e-9238-db3f631dea5b
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/fbc448d8-f51b-49e6-a28d-b0ed67a9b6ee
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ea7bf5d6-7154-4ba9-8ebc-59117ccacd49
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/a2d547e1-b5e2-4f22-ada5-397b95fd90be
+canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-optimizer-costs
 platformId: 3aef769f-805d-cbc2-c6a9-89be036542a8
 ---
 
-# Agent optimizer cost and token usage overview - Microsoft Foundry | Microsoft Learn
+# Agent optimizer cost and token usage overview - Microsoft Foundry
 
 The agent optimizer in Foundry Agent Service provides a modeled cost estimate before you submit an optimization job. After the job finishes, its result can include measured token usage. Use the estimate for planning and the measured usage to understand the model activity that occurred during the run.
 
@@ -154,7 +107,7 @@ The optimizer derives call counts from the job configuration:
 | --- | --- | --- |
 | Agent | (1 baseline + 2 candidates) × 20 rows | 60 |
 | Judge | (1 baseline + 2 candidates) × 20 rows × 2 evaluators | 120 |
-| Reflection | Determined by optimization algorithm for 2 candidates | 12 |
+| Reflection | Up to 10: 2 candidates × 5 (the default limit of consecutive rejected proposals). The estimate uses 30% of that maximum. | 3 |
 
 **Apply the formula to each layer:**
 
@@ -164,7 +117,7 @@ The optimizer looks up the dated reference input and output prices for each mode
 
 The same pattern applies to the judge and reflection layers, each using the token assumptions and reference prices for its respective model. The portal then sums all layers to produce the **Minimum**, **Estimated**, and **Maximum** values shown on the **Review** step.
 
-In a typical 2-candidate run, the reflection layer (optimization model) accounts for the largest share of the estimated cost because it uses a more capable model with higher per-token rates. The judge layer is usually the least expensive because it uses a smaller eval model with low token assumptions per call.
+The reflection layer makes the fewest calls, but each call uses the most tokens. The agent and judge layers grow with the number of dataset rows, and the judge layer also grows with the number of evaluators. Which layer costs the most depends on the reference prices of the models you choose.
 
 Note
 

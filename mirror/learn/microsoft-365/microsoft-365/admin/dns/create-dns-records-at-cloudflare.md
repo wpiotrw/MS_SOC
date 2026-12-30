@@ -1,76 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Connect your DNS records at Cloudflare to Microsoft 365 - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/dns/create-dns-records-at-cloudflare?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- CSH
-ms.author: frankroj
-author: frankroj
-manager: dansimp
-ms.date: 2026-06-16T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: m365-core
-ms.subservice: domains
-ms.localizationpriority: medium
-ms.collection:
-- Tier2
-- scotvorg
-- M365-subscription-management
-- Adm_O365
-- Adm_NonTOC
-- Adm_O365_Setup
-- must-keep
-- operations-pod
-ms.custom:
-- AdminSurgePortfolio
-- domains
-search.appverid:
-- BCS160
-- MET150
-- MOE150
-ms.assetid: 84acd4fc-6eec-4d00-8bed-568f036ae2af
+title: Connect your DNS records at Cloudflare to Microsoft 365 | Microsoft Learn
 description: Learn to verify your domain and set up DNS records for email, Microsoft Teams Online, and other services at Cloudflare.
-locale: en-us
-document_id: d6107c99-df0b-8a33-f291-086ea6fd5034
-document_version_independent_id: 0ba87689-7a57-c3f8-af4b-3267c81b933d
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/dns/create-dns-records-at-cloudflare.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/dns/create-dns-records-at-cloudflare
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/domains/create-dns-records-at-cloudflare?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/dns/create-dns-records-at-cloudflare.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
-platformId: 775f1dcc-4197-1c04-4a7e-5b0f33be40fc
+platformId: 17c469d9-5f58-cb58-8d30-9cdc58de64bd
 ---
 
-# Connect your DNS records at Cloudflare to Microsoft 365 - Microsoft 365 admin | Microsoft Learn
+# Connect your DNS records at Cloudflare to Microsoft 365
 
 If Cloudflare is your DNS hosting provider, follow the steps in this article to verify your domain and set up DNS records for email, Microsoft Teams Online, and so on.
 
@@ -104,7 +42,7 @@ After you add these records at Cloudflare, your domain will be set up to work wi
 
 Note
 
-When creating or updating DNS records, it typically takes about 15 minutes for DNS changes to take effect. However, it can occasionally take longer for a DNS record change to update across the Internet's DNS system. If you're having trouble with mail flow or other issues after adding DNS records, see [Find and fix issues after adding your domain or DNS records](../get-help-with-domains/find-and-fix-issues).
+When creating or updating DNS records, it typically takes about 15 minutes for DNS changes to take effect. However, it can occasionally take longer for a DNS record change to update across the Internet's DNS system. If you're having trouble with mail flow or other issues after adding DNS records, see [Find and fix issues after adding your domain or DNS records](find-and-fix-issues).
 
 ### Change your domain's nameserver (NS) records
 
@@ -143,18 +81,18 @@ This record is used only to verify that you own your domain; it doesn't affect a
 2. To get started, sign in to your domains page at Cloudflare by using [this link](https://www.cloudflare.com/a/login).
 3. On the Account Home page, find the domain that you want to update, select the three dots (**...**) at the right and select **Configure DNS** from the drop-down menu.
 
-    [![Screenshot of the domain you want to update.](../../media/dns-cloudflare/cloudflare-domains-1.png)](../../media/dns-cloudflare/cloudflare-domains-1.png#lightbox)
+    [![Screenshot of the domain you want to update.](media/create-dns-records-at-cloudflare/cloudflare-domains-1.png)](media/create-dns-records-at-cloudflare/cloudflare-domains-1.png#lightbox)
 4. On the DNS management page, select **+Add record**.
 
-    [![Screenshot of where you select Add record to add a domain verification TXT record.](../../media/dns-cloudflare/cloudflare-domains-add-record.png)](../../media/dns-cloudflare/cloudflare-domains-add-record.png#lightbox)
+    [![Screenshot of where you select Add record to add a domain verification TXT record.](media/create-dns-records-at-cloudflare/cloudflare-domains-add-record.png)](media/create-dns-records-at-cloudflare/cloudflare-domains-add-record.png#lightbox)
 5. Select the TXT type from the drop-down list, and type or copy and paste the values from this table. Use the TXT value (MS=ms*XXXXXXXX*) that you copied earlier.
 
     | Type | Name | TTL | Content |
     | --- | --- | --- | --- |
-    | TXT | @ | 30 minutes | MS=ms*XXXXXXXX***Note:** This text is an example. Use your specific **Destination or Points to Address** value here, from the table. For more information, see [Gather the information you need to create DNS records](../get-help-with-domains/information-for-dns-records). |
+    | TXT | @ | 30 minutes | MS=ms*XXXXXXXX***Note:** This text is an example. Use your specific **Destination or Points to Address** value here, from the table. For more information, see [Gather the information you need to create DNS records](information-for-dns-records). |
 6. Select **Save**.
 
-    [![Screenshot of where you select Save to add a domain verification TXT record.](../../media/dns-cloudflare/cloudflare-domains-txt-save.png)](../../media/dns-cloudflare/cloudflare-domains-txt-save.png#lightbox)
+    [![Screenshot of where you select Save to add a domain verification TXT record.](media/create-dns-records-at-cloudflare/cloudflare-domains-txt-save.png)](media/create-dns-records-at-cloudflare/cloudflare-domains-txt-save.png#lightbox)
 
     Wait a few minutes before you continue so that the record you created can update across the Internet.
 
@@ -169,28 +107,28 @@ To verify the record in Microsoft 365:
 
 Note
 
-When creating or updating DNS records, it typically takes about 15 minutes for DNS changes to take effect. However, it can occasionally take longer for a DNS record change to update across the Internet's DNS system. If you're having trouble with mail flow or other issues after adding DNS records, see [Find and fix issues after adding your domain or DNS records](../get-help-with-domains/find-and-fix-issues).
+When creating or updating DNS records, it typically takes about 15 minutes for DNS changes to take effect. However, it can occasionally take longer for a DNS record change to update across the Internet's DNS system. If you're having trouble with mail flow or other issues after adding DNS records, see [Find and fix issues after adding your domain or DNS records](find-and-fix-issues).
 
 ### Add an MX record so email for your domain comes to Microsoft
 
 1. To get started, sign in to your domains page at Cloudflare by using [this link](https://www.cloudflare.com/a/login).
 2. On the Account Home page, find the domain that you want to update, select the three dots (**...**) at the right and select **Configure DNS** from the drop-down menu.
 
-    [![Screenshot of the domain you want to update.](../../media/dns-cloudflare/cloudflare-domains-1.png)](../../media/dns-cloudflare/cloudflare-domains-1.png#lightbox)
+    [![Screenshot of the domain you want to update.](media/create-dns-records-at-cloudflare/cloudflare-domains-1.png)](media/create-dns-records-at-cloudflare/cloudflare-domains-1.png#lightbox)
 3. On the DNS management page, select **+Add record**.
 
-    [![Screenshot of where you select Add record to add an MX record.](../../media/dns-cloudflare/cloudflare-domains-add-record.png)](../../media/dns-cloudflare/cloudflare-domains-add-record.png#lightbox)
+    [![Screenshot of where you select Add record to add an MX record.](media/create-dns-records-at-cloudflare/cloudflare-domains-add-record.png)](media/create-dns-records-at-cloudflare/cloudflare-domains-add-record.png#lightbox)
 4. Select the MX type from the drop-down list, and type or copy and paste the values from this table.
 
     | Type | Name | Mail server | TTL | Priority |
     | --- | --- | --- | --- | --- |
-    | MX | @ | *&lt;domain-key&gt;*.mail.protection.outlook.com **Note:** Get your *&lt;domain-key&gt;* from your Microsoft 365 account. For more information, see [Gather the information you need to create DNS records](../get-help-with-domains/information-for-dns-records). | 30 minutes | 1  For more information about priority, see [What is MX priority?](../setup/domains-faq) |
+    | MX | @ | *&lt;domain-key&gt;*.mail.protection.outlook.com **Note:** Get your *&lt;domain-key&gt;* from your Microsoft 365 account. For more information, see [Gather the information you need to create DNS records](information-for-dns-records). | 30 minutes | 1  For more information about priority, see [What is MX priority?](domains-faq) |
 5. Select **Save**.
 
-    [![Screenshot of where you select Save record to add an MX record.](../../media/dns-cloudflare/cloudflare-domains-mx-save.png)](../../media/dns-cloudflare/cloudflare-domains-mx-save.png#lightbox)
+    [![Screenshot of where you select Save record to add an MX record.](media/create-dns-records-at-cloudflare/cloudflare-domains-mx-save.png)](media/create-dns-records-at-cloudflare/cloudflare-domains-mx-save.png#lightbox)
 6. If there are any other MX records listed in the **MX Records** section, delete them by selecting **Edit**, and then select **Delete**.
 
-    [![Screenshot of where you select Delete.](../../media/dns-cloudflare/cloudflare-domains-mx-delete.png)](../../media/dns-cloudflare/cloudflare-domains-mx-delete.png#lightbox)
+    [![Screenshot of where you select Delete.](media/create-dns-records-at-cloudflare/cloudflare-domains-mx-delete.png)](media/create-dns-records-at-cloudflare/cloudflare-domains-mx-delete.png#lightbox)
 7. In the confirmation dialog box, select **Delete** to confirm your changes.
 
 ### Add the CNAME record required for Microsoft
@@ -198,10 +136,10 @@ When creating or updating DNS records, it typically takes about 15 minutes for D
 1. To get started, sign in to your domains page at Cloudflare by using [this link](https://www.cloudflare.com/a/login).
 2. On the Account Home page, find the domain that you want to update, select the three dots (**...**) at the right and select **Configure DNS** from the drop-down menu.
 
-    [![Screenshot of the domain you want to update.](../../media/dns-cloudflare/cloudflare-domains-1.png)](../../media/dns-cloudflare/cloudflare-domains-1.png#lightbox)
+    [![Screenshot of the domain you want to update.](media/create-dns-records-at-cloudflare/cloudflare-domains-1.png)](media/create-dns-records-at-cloudflare/cloudflare-domains-1.png#lightbox)
 3. On the **DNS management** page, select **+Add record**
 
-    [![Screenshot of where you select Add record to add a CNAME record.](../../media/dns-cloudflare/cloudflare-domains-add-record.png)](../../media/dns-cloudflare/cloudflare-domains-add-record.png#lightbox)
+    [![Screenshot of where you select Add record to add a CNAME record.](media/create-dns-records-at-cloudflare/cloudflare-domains-add-record.png)](media/create-dns-records-at-cloudflare/cloudflare-domains-add-record.png#lightbox)
 4. Select the CNAME type from the drop-down list, and type or copy and paste the values from this table.
 
     | Type | Name | Target | TTL |
@@ -209,7 +147,7 @@ When creating or updating DNS records, it typically takes about 15 minutes for D
     | CNAME | autodiscover | autodiscover.outlook.com | Auto |
 5. Select **Save**.
 
-    [![Screenshot of where you select Save to add a CNAME record.](../../media/dns-cloudflare/cloudflare-domains-cname-save.png)](../../media/dns-cloudflare/cloudflare-domains-cname-save.png#lightbox)
+    [![Screenshot of where you select Save to add a CNAME record.](media/create-dns-records-at-cloudflare/cloudflare-domains-cname-save.png)](media/create-dns-records-at-cloudflare/cloudflare-domains-cname-save.png#lightbox)
 
 ### Add a TXT record for SPF to help prevent email spam
 
@@ -220,10 +158,10 @@ You can't have more than one TXT record for SPF for a domain. If your domain has
 1. To get started, sign in to your domains page at Cloudflare by using [this link](https://www.cloudflare.com/a/login).
 2. On the Account Home page, find the domain that you want to update, select the three dots (**...**) at the right and select **Configure DNS** from the drop-down menu.
 
-    [![Screenshot of the domain you want to update.](../../media/dns-cloudflare/cloudflare-domains-1.png)](../../media/dns-cloudflare/cloudflare-domains-1.png#lightbox)
+    [![Screenshot of the domain you want to update.](media/create-dns-records-at-cloudflare/cloudflare-domains-1.png)](media/create-dns-records-at-cloudflare/cloudflare-domains-1.png#lightbox)
 3. On the DNS management page, select **+Add record**.
 
-    [![Screenshot of where you select Add record to add an SPF TXT record.](../../media/dns-cloudflare/cloudflare-domains-add-record.png)](../../media/dns-cloudflare/cloudflare-domains-add-record.png#lightbox)
+    [![Screenshot of where you select Add record to add an SPF TXT record.](media/create-dns-records-at-cloudflare/cloudflare-domains-add-record.png)](media/create-dns-records-at-cloudflare/cloudflare-domains-add-record.png#lightbox)
 4. Select the TXT type from the drop-down list, and type or copy and paste the values from this table.
 
     | Type | Name | TTL | Content |
@@ -231,7 +169,7 @@ You can't have more than one TXT record for SPF for a domain. If your domain has
     | TXT | @ | 30 minutes | v=spf1 include:spf.protection.outlook.com -all **Note:** We recommend copying and pasting this entry, so that all of the spacing stays correct. |
 5. Select **Save**.
 
-    [![Screenshot of where you select Save to add an SPF TXT record.](../../media/dns-cloudflare/cloudflare-domains-txt-spf-protection.png)](../../media/dns-cloudflare/cloudflare-domains-txt-spf-protection.png#lightbox)
+    [![Screenshot of where you select Save to add an SPF TXT record.](media/create-dns-records-at-cloudflare/cloudflare-domains-txt-spf-protection.png)](media/create-dns-records-at-cloudflare/cloudflare-domains-txt-spf-protection.png#lightbox)
 
 ## Advanced option: Microsoft Teams
 
@@ -246,10 +184,10 @@ Keep in mind that Cloudflare is responsible for making this functionality availa
 1. To get started, sign in to your domains page at Cloudflare by using [this link](https://www.cloudflare.com/a/login).
 2. On the Account Home page, find the domain that you want to update, select the three dots (**...**) at the right and select **Configure DNS** from the drop-down menu.
 
-    [![Screenshot of the domain you want to update.](../../media/dns-cloudflare/cloudflare-domains-1.png)](../../media/dns-cloudflare/cloudflare-domains-1.png#lightbox)
+    [![Screenshot of the domain you want to update.](media/create-dns-records-at-cloudflare/cloudflare-domains-1.png)](media/create-dns-records-at-cloudflare/cloudflare-domains-1.png#lightbox)
 3. On the DNS management page, select **+Add record**
 
-    [![Screenshot of where you select Add record to add an SRV record.](../../media/dns-cloudflare/cloudflare-domains-add-record.png)](../../media/dns-cloudflare/cloudflare-domains-add-record.png#lightbox)
+    [![Screenshot of where you select Add record to add an SRV record.](media/create-dns-records-at-cloudflare/cloudflare-domains-add-record.png)](media/create-dns-records-at-cloudflare/cloudflare-domains-add-record.png#lightbox)
 4. Select the SRV type from the drop-down list, and type or copy and paste the values from this table.
 
     | Type | Name | Service | Protocol | TTL | Priority | Weight | Port | Target |
@@ -258,22 +196,22 @@ Keep in mind that Cloudflare is responsible for making this functionality availa
     | SRV | Use your *domain\_name*; for example, contoso.com | \_sipfederationtls | TCP | 30 minutes | 100 | 1 | 5061 | sipfed.online.lync.com |
 5. Select **Save**.
 
-    [![Screenshot of where you select Save to add an SRV record.](../../media/dns-cloudflare/cloudflare-domains-srv-save.png)](../../media/dns-cloudflare/cloudflare-domains-srv-save.png#lightbox)
+    [![Screenshot of where you select Save to add an SRV record.](media/create-dns-records-at-cloudflare/cloudflare-domains-srv-save.png)](media/create-dns-records-at-cloudflare/cloudflare-domains-srv-save.png#lightbox)
 6. Add the other SRV record by copying the values from the second row of the table.
 
 Note
 
-When creating or updating DNS records, it typically takes about 15 minutes for DNS changes to take effect. However, it can occasionally take longer for a DNS record change to update across the Internet's DNS system. If you're having trouble with mail flow or other issues after adding DNS records, see [Find and fix issues after adding your domain or DNS records](../get-help-with-domains/find-and-fix-issues).
+When creating or updating DNS records, it typically takes about 15 minutes for DNS changes to take effect. However, it can occasionally take longer for a DNS record change to update across the Internet's DNS system. If you're having trouble with mail flow or other issues after adding DNS records, see [Find and fix issues after adding your domain or DNS records](find-and-fix-issues).
 
 ### Add the two required CNAME records for Microsoft Teams
 
 1. To get started, sign in to your domains page at Cloudflare by using [this link](https://www.cloudflare.com/a/login).
 2. On the Account Home page, find the domain that you want to update, select the three dots (**...**) at the right and select **Configure DNS** from the drop-down menu.
 
-    [![Screenshot of the domain you want to update.](../../media/dns-cloudflare/cloudflare-domains-1.png)](../../media/dns-cloudflare/cloudflare-domains-1.png#lightbox)
+    [![Screenshot of the domain you want to update.](media/create-dns-records-at-cloudflare/cloudflare-domains-1.png)](media/create-dns-records-at-cloudflare/cloudflare-domains-1.png#lightbox)
 3. On the DNS management page, select **+Add record**
 
-    [![Screenshot of where you select Add record to add CNAME records for Microsoft Teams.](../../media/dns-cloudflare/cloudflare-domains-add-record.png)](../../media/dns-cloudflare/cloudflare-domains-add-record.png#lightbox)
+    [![Screenshot of where you select Add record to add CNAME records for Microsoft Teams.](media/create-dns-records-at-cloudflare/cloudflare-domains-add-record.png)](media/create-dns-records-at-cloudflare/cloudflare-domains-add-record.png#lightbox)
 4. Select the CNAME type from the drop-down list, and type or copy and paste the values from this table.
 
     | Type | Name | Target | TTL |
@@ -285,7 +223,7 @@ When creating or updating DNS records, it typically takes about 15 minutes for D
 
 Note
 
-When creating or updating DNS records, it typically takes about 15 minutes for DNS changes to take effect. However, it can occasionally take longer for a DNS record change to update across the Internet's DNS system. If you're having trouble with mail flow or other issues after adding DNS records, see [Find and fix issues after adding your domain or DNS records](../get-help-with-domains/find-and-fix-issues).
+When creating or updating DNS records, it typically takes about 15 minutes for DNS changes to take effect. However, it can occasionally take longer for a DNS record change to update across the Internet's DNS system. If you're having trouble with mail flow or other issues after adding DNS records, see [Find and fix issues after adding your domain or DNS records](find-and-fix-issues).
 
 ## Advanced option: Intune and Mobile Device Management for Microsoft 365
 
@@ -296,10 +234,10 @@ This service helps you secure and remotely manage mobile devices that connect to
 1. To get started, sign in to your domains page at Cloudflare by using [this link](https://www.cloudflare.com/a/login).
 2. On the Account Home page, find the domain that you want to update, select the three dots (**...**) at the right and select **Configure DNS** from the drop-down menu.
 
-    [![Screenshot of the domain you want to update.](../../media/dns-cloudflare/cloudflare-domains-1.png)](../../media/dns-cloudflare/cloudflare-domains-1.png#lightbox)
+    [![Screenshot of the domain you want to update.](media/create-dns-records-at-cloudflare/cloudflare-domains-1.png)](media/create-dns-records-at-cloudflare/cloudflare-domains-1.png#lightbox)
 3. On the DNS management page, select **+Add record**.
 
-    [![Screenshot of where you select Add record to add CNAME records for Mobile Device Management.](../../media/dns-cloudflare/cloudflare-domains-add-record.png)](../../media/dns-cloudflare/cloudflare-domains-add-record.png#lightbox)
+    [![Screenshot of where you select Add record to add CNAME records for Mobile Device Management.](media/create-dns-records-at-cloudflare/cloudflare-domains-add-record.png)](media/create-dns-records-at-cloudflare/cloudflare-domains-add-record.png#lightbox)
 4. Select the CNAME type from the drop-down list, and type or copy and paste the values from this table.
 
     | Type | Name | Target | TTL |
@@ -311,11 +249,11 @@ This service helps you secure and remotely manage mobile devices that connect to
 
 Note
 
-When creating or updating DNS records, it typically takes about 15 minutes for DNS changes to take effect. However, it can occasionally take longer for a DNS record change to update across the Internet's DNS system. If you're having trouble with mail flow or other issues after adding DNS records, see [Find and fix issues after adding your domain or DNS records](../get-help-with-domains/find-and-fix-issues).
+When creating or updating DNS records, it typically takes about 15 minutes for DNS changes to take effect. However, it can occasionally take longer for a DNS record change to update across the Internet's DNS system. If you're having trouble with mail flow or other issues after adding DNS records, see [Find and fix issues after adding your domain or DNS records](find-and-fix-issues).
 
 ## Support
 
-**[Check the Domains FAQ](../setup/domains-faq)** if you don't find what you're looking for.
+**[Check the Domains FAQ](domains-faq)** if you don't find what you're looking for.
 
 Tip
 

@@ -1,51 +1,11 @@
 ---
-layout: Conceptual
 title: Application card for Microsoft Purview Data Security Posture Management | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-posture-management-application-card
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.reviewer: soqureshi
-ms.service: purview
-ms.subservice: purview-data-security-posture-management
-ms.date: 2026-04-16T00:00:00.0000000Z
-audience: Admin
-ms.topic: concept-article
-ms.collection: msec-ai-copilot
-ms.custom: responsible-ai-transparency
-ai-usage: ai-assisted
 description: Application card for Microsoft Purview Data Security Posture Management that describes AI capabilities, intended uses, limitations, evaluations, safety components, and best practices.
-locale: en-us
-document_id: 43564125-15a2-90ae-d3db-f27a19fde434
-document_version_independent_id: 43564125-15a2-90ae-d3db-f27a19fde434
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-security-posture-management-application-card.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-security-posture-management-application-card
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-security-posture-management-application-card.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c6f99e62-1cf6-4b71-af9b-649b05f80cce
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3f56b378-07a9-4fa1-afe8-9889fdc77628
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-posture-management-application-card
 platformId: 8159c0ac-2151-bc99-e06e-cedd25360eeb
 ---
 
-# Application card for Microsoft Purview Data Security Posture Management | Microsoft Learn
+# Application card for Microsoft Purview Data Security Posture Management
 
 ## What is an Application or Platform Card?
 

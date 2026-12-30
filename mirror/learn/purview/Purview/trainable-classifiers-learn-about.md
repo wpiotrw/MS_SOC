@@ -1,58 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about trainable classifiers | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/trainable-classifiers-learn-about
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-01T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.collection:
-- highpri
-- purview-compliance
-- m365solution-mip
-- m365initiative-compliance
-- highpri
-ms.custom: admindeeplinkMAC
-search.appverid:
-- MOE150
-- MET150
 description: Trainable classifiers can recognize various types of content for labeling or policy application by giving it positive and negative samples to look at.
-locale: en-us
-document_id: bdf23431-8de2-deea-9fb4-16abecc7a08b
-document_version_independent_id: bdf23431-8de2-deea-9fb4-16abecc7a08b
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/trainable-classifiers-learn-about.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: trainable-classifiers-learn-about
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/trainable-classifiers-learn-about.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c6f99e62-1cf6-4b71-af9b-649b05f80cce
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3f56b378-07a9-4fa1-afe8-9889fdc77628
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
+canonicalUrl: https://learn.microsoft.com/en-us/purview/trainable-classifiers-learn-about
 platformId: 812c1cdb-9b73-4e7b-8c0f-943945f6849b
 ---
 
-# Learn about trainable classifiers | Microsoft Learn
+# Learn about trainable classifiers
 
 ## Trainable Classifiers
 

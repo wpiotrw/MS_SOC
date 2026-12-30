@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Plan for data governance with Microsoft Purview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-governance-plan
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: nidought
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-governance
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Learn about planning for data governance using Microsoft Purview solutions Unified Catalog and Data Map.
-locale: en-us
-document_id: 8ff6aa70-a04f-dacb-5c59-fcd36fccc899
-document_version_independent_id: 8ff6aa70-a04f-dacb-5c59-fcd36fccc899
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-governance-plan.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-governance-plan
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-governance-plan.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-governance-plan
 platformId: df980667-bec0-2b34-ed83-3488d2880a07
 ---
 
-# Plan for data governance with Microsoft Purview | Microsoft Learn
+# Plan for data governance with Microsoft Purview
 
 Important
 

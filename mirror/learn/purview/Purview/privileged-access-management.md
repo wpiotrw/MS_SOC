@@ -1,63 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about privileged access management | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/privileged-access-management
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: This article provides an overview about privileged access management in Microsoft Purview, including answers to frequently asked questions (FAQs).
-keywords: Microsoft 365, Microsoft Purview, compliance, privileged access management
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2025-01-01T00:00:00.0000000Z
-audience: Admin
-ms.topic: overview
-f1.keywords:
-- NOCSH
-ms.service: purview
-ms.subservice: purview-privileged-access-management
-search.appverid:
-- MET150
-ms.collection:
-- highpri
-- purview-compliance
-- m365solution-insiderrisk
-- m365initiative-compliance
-- highpri
-ms.custom:
-- Ent_Solutions
-- seo-marvel-apr2020
-- sfi-ga-nochange
-ai-usage: ai-assisted
-locale: en-us
-document_id: 17032c58-a57e-6440-07c7-ef47c77d8973
-document_version_independent_id: 17032c58-a57e-6440-07c7-ef47c77d8973
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/privileged-access-management.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: privileged-access-management
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/privileged-access-management.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57eae307-c3a1-4cac-b645-1a899934bac8
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ee561821-1ac7-45a8-9409-6ba5eb7a5b97
+canonicalUrl: https://learn.microsoft.com/en-us/purview/privileged-access-management
 platformId: ed471552-dd90-6037-21ac-91a90e5f3ea0
 ---
 
-# Learn about privileged access management | Microsoft Learn
+# Learn about privileged access management
 
 Microsoft Purview Privileged Access Management provides granular access control over privileged admin tasks in Microsoft 365. It helps protect your organization from breaches that use existing privileged admin accounts with standing access to sensitive data or access to critical configuration settings. Privileged access management requires users to request just-in-time access to complete elevated and privileged tasks through a highly scoped and time-bounded approval workflow. This configuration gives users just enough access to perform the task at hand, without risking exposure of sensitive data or critical configuration settings. When you enable privileged access management, your organization operates with zero standing privileges and provides a layer of defense against standing administrative access vulnerabilities.
 

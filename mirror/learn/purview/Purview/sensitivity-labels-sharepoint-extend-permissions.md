@@ -1,51 +1,11 @@
 ---
-layout: Conceptual
 title: Configure SharePoint with a sensitivity label to extend permissions to downloaded documents | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sensitivity-labels-sharepoint-extend-permissions
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.date: 2026-02-23T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-information-protection
-ms.collection:
-- purview-compliance
-- SPO_Content
-search.appverid:
-- MOE150
-- MET150
 description: Configure a SharePoint document library with a sensitivity label to extend existing permissions to documents that are downloaded, and protect files from being copied or moved.
-locale: en-us
-document_id: 7267b82b-0831-0980-7831-b32011310aa8
-document_version_independent_id: 7267b82b-0831-0980-7831-b32011310aa8
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sensitivity-labels-sharepoint-extend-permissions.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sensitivity-labels-sharepoint-extend-permissions
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sensitivity-labels-sharepoint-extend-permissions.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sensitivity-labels-sharepoint-extend-permissions
 platformId: 36fd6bb5-ab10-1957-19f0-1cf4714c7f23
 ---
 
-# Configure SharePoint with a sensitivity label to extend permissions to downloaded documents | Microsoft Learn
+# Configure SharePoint with a sensitivity label to extend permissions to downloaded documents
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

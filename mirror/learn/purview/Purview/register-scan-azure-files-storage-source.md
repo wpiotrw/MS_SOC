@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Connect to and manage Azure Files in Microsoft Purview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-azure-files-storage-source
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: chigupta
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-map
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Learn how to connect to Azure Files in Microsoft Purview, and use Microsoft Purview features to scan and manage your Azure Files source.
-locale: en-us
-document_id: f19296d3-c88a-0e01-f8f3-e59b8c7abd3c
-document_version_independent_id: f19296d3-c88a-0e01-f8f3-e59b8c7abd3c
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/register-scan-azure-files-storage-source.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: register-scan-azure-files-storage-source
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/register-scan-azure-files-storage-source.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/01a89bec-e73f-4ce0-a00a-ae34ad62e5fe
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/50038ab9-5431-4515-9dfc-c24291ef4fce
+canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-azure-files-storage-source
 platformId: c294f80b-0193-5345-8862-2e6dcf3845e3
 ---
 
-# Connect to and manage Azure Files in Microsoft Purview | Microsoft Learn
+# Connect to and manage Azure Files in Microsoft Purview
 
 Important
 

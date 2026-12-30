@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about retention for Viva Engage | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/retention-policies-viva-engage
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.date: 2024-09-15T00:00:00.0000000Z
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-lifecycle-management
-ms.collection:
-- purview-compliance
-- m365copilot
-- SPO_Content
-search.appverid:
-- MOE150
-- MET150
 description: Learn about Microsoft 365 retention policies that apply to Viva Engage so you can manage automatic retention or deletion of Viva Engage messages for your organization.
-locale: en-us
-document_id: ba15f67b-9028-f16f-11f7-039fb1fa04e6
-document_version_independent_id: ba15f67b-9028-f16f-11f7-039fb1fa04e6
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/retention-policies-viva-engage.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: retention-policies-viva-engage
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/retention-policies-viva-engage.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/e4f48d48-dfb7-4973-a019-e504674667cb
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/495840e0-c52f-49d2-a584-185aefeb98c7
+canonicalUrl: https://learn.microsoft.com/en-us/purview/retention-policies-viva-engage
 platformId: fbd8cd55-7666-8441-92bc-060c8936334d
 ---
 
-# Learn about retention for Viva Engage | Microsoft Learn
+# Learn about retention for Viva Engage
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

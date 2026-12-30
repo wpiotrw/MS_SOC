@@ -1,51 +1,11 @@
 ---
-layout: Conceptual
 title: Map tasks that you used to do in Microsoft Purview Data Security Posture Management (DSPM) for AI, or in Microsoft Purview Data Security Posture Management (DSPM), to the new version of DSPM | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dspm-task-mapping
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.reviewer: helenachen-microsoft
-ms.service: purview
-ms.subservice: purview-data-security-posture-management
-ms.update-cycle: 180-days
-ms.date: 2026-05-01T00:00:00.0000000Z
-audience: Admin
-ms.topic: concept-article
-ms.localizationpriority: high
-ms.collection:
-- highpri
-- tier1
-- m365copilot
-- msec-ai-copilot
 description: Use the mapping tables to find familiar tasks that you did in Microsoft Purview Data Security Posture Management (DSPM) for AI, or in  Microsoft Purview Data Security Posture Management (DSPM), and learn where they are in the new version of DSPM.
-locale: en-us
-document_id: 57365a4a-9d76-cb02-5998-040e6a335b7d
-document_version_independent_id: 57365a4a-9d76-cb02-5998-040e6a335b7d
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dspm-task-mapping.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dspm-task-mapping
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dspm-task-mapping.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dspm-task-mapping
 platformId: 86739c19-063b-f733-1fc9-299e4d4fb2de
 ---
 
-# Map tasks that you used to do in Microsoft Purview Data Security Posture Management (DSPM) for AI, or in Microsoft Purview Data Security Posture Management (DSPM), to the new version of DSPM | Microsoft Learn
+# Map tasks that you used to do in Microsoft Purview Data Security Posture Management (DSPM) for AI, or in Microsoft Purview Data Security Posture Management (DSPM), to the new version of DSPM
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

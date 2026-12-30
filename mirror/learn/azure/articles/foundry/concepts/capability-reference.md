@@ -1,59 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Foundry capability reference - Microsoft Foundry | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/concepts/capability-reference
-breadcrumb_path: ../../breadcrumb/azure-ai/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/133/azure
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure-ai-foundry
-ms.suite: office
-author: sdgilley
-learn_banner_products:
-- azure
-manager: mcleans
-ms.author: sgilley
-ms.collection: ce-skilling-ai-copilot
-ms.update-cycle: 90-days
-ms.service: microsoft-foundry
 description: Reference list of Microsoft Foundry capabilities by area, including models, agents, tools, knowledge, observability, evaluation, guardrails, and governance.
-ms.reviewer: sgilley
-ms.subservice: foundry-platform
-ms.topic: reference
-ms.date: 2026-11-10T00:00:00.0000000Z
-ms.custom: doc-kit-assisted
-ai-usage: ai-assisted
-locale: en-us
-document_id: 9e0ea685-389c-427d-8976-27d7d4aaa5be
-document_version_independent_id: 39a0f3ec-2448-312a-a461-2ddf4402745d
-original_content_git_url: https://github.com/MicrosoftDocs/azure-ai-docs-pr/blob/live/articles/foundry/concepts/capability-reference.md
-site_name: Docs
-depot_name: Learn.azure-ai
-page_type: conceptual
-toc_rel: ../toc.json
-asset_id: foundry/concepts/capability-reference
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/foundry/concepts/capability-reference.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/de19c5b8-e208-412e-9238-db3f631dea5b
-- https://authoring-docs-microsoft.poolparty.biz/devrel/64b65f6c-101f-411a-9b83-9f577fab52d0
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ea7bf5d6-7154-4ba9-8ebc-59117ccacd49
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1a667fd1-8145-4b11-af0f-9f5de205a6e5
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/concepts/capability-reference
 platformId: daaa5900-743c-54a6-602a-8b298a2a14b6
 ---
 
-# Microsoft Foundry capability reference - Microsoft Foundry | Microsoft Learn
+# Microsoft Foundry capability reference - Microsoft Foundry
 
 This article lists Microsoft Foundry capabilities by area and links each one to its canonical documentation. Use it when you know roughly what you need and want to find the right article.
 
@@ -72,7 +24,7 @@ Where you author, test, and ship Foundry work.
 | [Microsoft Foundry SDKs](../how-to/develop/sdk-overview) | Client libraries for Python, C#, JavaScript, and Java. |
 | [Azure Developer CLI (azd) extensions](../agents/concepts/cli-agent-development) | Scaffold, run, test, and deploy agent projects from the command line. |
 | [Visual Studio Code extension](../how-to/develop/get-started-projects-vs-code) | Work with Foundry projects, models, and agents inside VS Code. |
-| [Foundry Agent Canvas](../agents/concepts/foundry-agent-canvas) | Visual surface for composing and inspecting agents. |
+| [Microsoft Foundry Canvas](../agents/concepts/foundry-canvas) | Interactive panel in GitHub Copilot App and Visual Studio Code for creating, configuring, validating, testing, and deploying Foundry agents. |
 | [Coding agent integration](../agents/how-to/use-cli-with-coding-agents) | Build Foundry projects with AI coding agents such as GitHub Copilot, including Model Context Protocol access through the Foundry MCP Server. |
 | [Templates and samples](../how-to/develop/ai-template-get-started) | Start from prebuilt application templates and GitHub samples. |
 | [LangChain and LangGraph integration](../how-to/develop/langchain) | Use Foundry models, tools, memory, and tracing from LangChain and LangGraph apps. |
@@ -105,7 +57,7 @@ Foundry Agent Service and the agent development lifecycle.
 | --- | --- |
 | [Foundry Agent Service](../agents/overview) | Build, run, and operate agents as a managed service. |
 | [Prompt agents](../agents/quickstarts/prompt-agent) | Declarative agents defined by instructions, a model, and attached tools. |
-| [Hosted agents](../agents/concepts/hosted-agents) | Run your own agent code or framework in a Foundry-managed runtime. |
+| [Hosted agents](../agents/concepts/hosted-agents) | Run your own agent code or framework in a Foundry-managed runtime, or [on your own Azure Kubernetes Service (AKS) cluster](../agents/concepts/hosted-agent-own-aks) (preview). |
 | [Agent development lifecycle](../agents/concepts/development-lifecycle) | End-to-end build, test, deploy, and iterate workflow for agents. |
 | [Agent identity](../agents/concepts/agent-identity) | Give agents a Microsoft Entra identity for authenticated access to resources. |
 | [Workflows](../agents/concepts/workflow) | Coordinate multiple agents and steps into a single orchestrated process. |
@@ -128,8 +80,8 @@ Capabilities you attach to an agent so it can act.
 | [Code interpreter](../agents/how-to/tools/code-interpreter) | Run generated code in a sandbox to analyze data and produce files. |
 | [File search](../agents/how-to/tools/file-search) | Ground answers in uploaded files through managed vector stores. |
 | [Web search and Grounding with Bing](../agents/how-to/tools/web-overview) | Ground answers in current web results. |
-| [Browser automation](../agents/how-to/tools/browser-automation) (preview) | Let an agent navigate and act on websites. |
-| [Computer use](../agents/how-to/tools/computer-use) (preview) | Let an agent operate a virtual computer interface. |
+| [Browser automation](../agents/how-to/tools/browser-automation) | Let an agent navigate and act on websites. |
+| [Computer use](../agents/how-to/tools/computer-use) | Let an agent operate a virtual computer interface. |
 | [Image generation](../agents/how-to/tools/image-generation) (preview) | Generate images from an agent. |
 | [OpenAPI tool](../agents/how-to/tools/openapi) | Call any REST API described by an OpenAPI specification. |
 | [Model Context Protocol (MCP)](../agents/how-to/tools/model-context-protocol) | Connect agents to MCP servers, including managed servers and your own. |
@@ -182,7 +134,7 @@ Measure and improve quality, safety, and cost.
 | [Evaluation datasets](../observability/how-to/evaluation-dataset-synthetic) | Generate synthetic test data or build datasets from agent traces when you don't have labeled examples. |
 | [Human evaluation](../observability/how-to/human-evaluation) | Collect structured human judgments and annotate traces. |
 | [Prompt optimizer](../observability/how-to/prompt-optimizer) | Improve agent instructions automatically from evaluation results. |
-| [Agent optimizer](../agents/concepts/agent-optimizer-overview) (preview) | Tune hosted agent instructions and skills against a target dataset. |
+| [Agent optimizer](../agents/concepts/agent-optimizer-overview) | Improve prompt agents and hosted agents against a target dataset by tuning instructions, tool descriptions, and model selection, plus skills for hosted agents. Skill optimization (preview) learns reusable skills from recorded agent conversations. |
 | [AI red teaming](ai-red-teaming-agent) | Run automated adversarial scans locally or in the cloud. |
 | [Evaluations in CI/CD](../how-to/evaluation-github-action) | Gate releases with evaluations in GitHub Actions or Azure DevOps. |
 

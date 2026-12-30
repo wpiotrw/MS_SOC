@@ -1,59 +1,11 @@
 ---
-layout: Conceptual
 title: Add a human-in-the-loop approval step - Microsoft Foundry | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/add-human-in-the-loop
-breadcrumb_path: ../../../breadcrumb/azure-ai/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/133/azure
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure-ai-foundry
-ms.suite: office
-author: sdgilley
-learn_banner_products:
-- azure
-manager: mcleans
-ms.author: sgilley
-ms.collection: ce-skilling-ai-copilot
-ms.update-cycle: 90-days
-ms.service: microsoft-foundry
 description: Pause a long-running hosted agent indefinitely for human approval or input, then resume the conversation from where it left off.
-ms.manager: mcleans
-ms.date: 2026-10-14T00:00:00.0000000Z
-ms.topic: how-to
-ms.subservice: foundry-agent-service
-ms.custom: doc-kit-assisted
-ai-usage: ai-assisted
-locale: en-us
-document_id: 0e36173d-492b-a5a9-b278-851ec7175679
-document_version_independent_id: 2f6bbf81-e6cc-f2be-55b4-a5a20d6b814d
-original_content_git_url: https://github.com/MicrosoftDocs/azure-ai-docs-pr/blob/live/articles/foundry/agents/how-to/add-human-in-the-loop.md
-site_name: Docs
-depot_name: Learn.azure-ai
-page_type: conceptual
-toc_rel: ../../toc.json
-asset_id: foundry/agents/how-to/add-human-in-the-loop
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/foundry/agents/how-to/add-human-in-the-loop.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/de19c5b8-e208-412e-9238-db3f631dea5b
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/0850fefd-e402-4507-ae98-46cfdfc2e16c
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ea7bf5d6-7154-4ba9-8ebc-59117ccacd49
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/6ecf98a5-97c7-4249-b209-a9d9e42633a0
+canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/add-human-in-the-loop
 platformId: b084ab00-d3d0-3152-14df-ac9d9dab5d0f
 ---
 
-# Add a human-in-the-loop approval step - Microsoft Foundry | Microsoft Learn
+# Add a human-in-the-loop approval step - Microsoft Foundry
 
 Some agent workflows must stop and wait for a person - to approve an action, answer a question, or provide missing input - and then continue. A [long-running hosted agent](../concepts/long-running-agent-resilience) can pause indefinitely for that reply without holding a request open or losing its place, because a multi-turn chain persists between turns.
 
@@ -71,7 +23,9 @@ Because the chain is durable, the wait can be arbitrarily long - minutes, hours,
 ## Implement the approval turn
 
 ```python
-from azure.ai.agentserver.core.tasks import multi_turn_task, TaskContext
+from azure.ai.agentserver.core.tasks import multi_turn_task, set_resilient_tasks_enabled, TaskContext
+
+set_resilient_tasks_enabled(True)   # Invocations hosts: call at import time, before host startup
 
 @multi_turn_task(name="expense-approval")
 async def approve(ctx: TaskContext[dict]) -> dict:
@@ -79,15 +33,16 @@ async def approve(ctx: TaskContext[dict]) -> dict:
         # We're back with the human's decision.
         decision = ctx.input["decision"]
         if decision == "approved":
-            await submit_expense(ctx.metadata["expense_id"])
+            await submit_expense(ctx.input["expense_id"])
             return {"status": "submitted"}
         return {"status": "rejected"}
 
     # First turn: prepare the request and ask for a decision.
     expense = await build_expense(ctx.input)
-    ctx.metadata["expense_id"] = expense.id          # small watermark, survives the pause
-    return {"status": "awaiting_approval", "summary": expense.summary}
+    return {"status": "awaiting_approval", "expense_id": expense.id, "summary": expense.summary}
 ```
+
+A Responses host doesn't read this switch. Its task runtime is turned on by `resilient_background=True` on `ResponsesServerOptions`.
 
 Drive it from your application:
 
@@ -97,12 +52,12 @@ r1 = await approve.run(task_id="exp-42", input={"amount": 1200, "category": "tra
 # ... show r1["summary"] to a human and wait for their reply (could be much later) ...
 
 # Turn 2 - same task_id resumes the suspended chain.
-r2 = await approve.run(task_id="exp-42", input={"decision": "approved"})
+r2 = await approve.run(task_id="exp-42", input={"decision": "approved", "expense_id": r1["expense_id"]})
 ```
 
 Tip
 
-Keep only small references in `ctx.metadata` (an expense ID, a step number). Store the full request, history, or generated artifacts in your own storage or a framework checkpoint. See [Manage state for long-running agents](manage-task-state).
+`TaskContext` doesn't carry your own data between turns. Pass small references (an expense ID, a step number) in a turn's output and the next turn's input. Store the full request, history, or generated artifacts in your own storage or a framework checkpoint. See [Manage state for long-running agents](manage-task-state).
 
 ## Use a framework interrupt with Responses
 

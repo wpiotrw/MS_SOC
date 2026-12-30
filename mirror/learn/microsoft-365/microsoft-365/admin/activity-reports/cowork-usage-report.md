@@ -1,68 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
 title: Copilot Cowork usage - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/cowork-usage-report?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
 description: The Cowork usage helps admins measure usage, adoption, and retention.
-customer intent: As an IT administrator, I want to interpret the metrics so I can understand usage, adoption, and retention.
-ms.date: 2026-09-08T00:00:00.0000000Z
-ms.author: tiaraquan
-author: tiaraquan
-manager: dansimp
-ms.reviewer: tiaraquan
-audience: Admin
-ms.topic: concept-article
-ms.service: microsoft-copilot
-ms.subservice: cowork
-ms.update-cycle: 180-days
-ms.localizationpriority: medium
-ms.collection:
-- M365-subscription-management
-- Adm_O365
-- m365copilot
-- magic-ai-copilot
-ai-usage: ai-assisted
-locale: en-us
-document_id: f5ccb61b-4b3d-58f4-98ad-b9b2d6567213
-document_version_independent_id: f5ccb61b-4b3d-58f4-98ad-b9b2d6567213
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/activity-reports/cowork-usage-report.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/activity-reports/cowork-usage-report
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/cowork-usage-report?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/activity-reports/cowork-usage-report.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
 platformId: 053855c6-1ae4-501b-90ed-69a1d84d1f6a
 ---
 
-# Copilot Cowork usage - Microsoft 365 admin | Microsoft Learn
+# Copilot Cowork usage - Microsoft 365 admin
 
 The Cowork usage dashboard provides visibility into how users in your organization engage with Cowork. Use this dashboard to track usage, adoption trends, and monitor user retention. Use the dashboard to:
 
@@ -80,7 +26,7 @@ The details provided in the Cowork dashboard are calculated using a [methodology
 
 Important
 
-To view the reporting data in this dashboard, you need the appropriate permissions. For more information, see [Usage report permissions](/en-us/microsoft-365/admin/activity-reports/activity-reports#before-you-begin). For more information, see [About admin roles](/en-us/microsoft-365/admin/add-users/about-admin-roles), [Assign admin roles](/en-us/microsoft-365/admin/add-users/assign-admin-roles), and [Microsoft 365 usage reports overview](/en-us/microsoft-365/admin/activity-reports/activity-reports).
+To view the reporting data in this dashboard, you need the appropriate permissions. For more information, see [Usage report permissions](/en-us/microsoft-365/admin/activity-reports/activity-reports#before-you-begin). For more information, see [About admin roles](/en-us/microsoft-365/admin-center/about-admin-roles), [Assign admin roles](/en-us/microsoft-365/identity/assign-admin-roles), and [Microsoft 365 usage reports overview](/en-us/microsoft-365/admin/activity-reports/activity-reports).
 
 **To access the report:**
 

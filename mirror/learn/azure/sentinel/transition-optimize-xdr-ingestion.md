@@ -1,69 +1,19 @@
 ---
-layout: Conceptual
 title: Optimize Microsoft Defender XDR data ingestion | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/sentinel/transition-optimize-xdr-ingestion
-author: guywi-ms
-ms.author: guywild
-breadcrumb_path: breadcrumb/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/423/microsoft-sentinel/
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-learn_banner_products:
-- azure
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure
-ms.suite: office
-adobe-target: true
-ms.service: microsoft-defender
-ms.subservice: unified-security-operations
-search.appverid: met150
 description: Learn how to stop duplicate Microsoft Defender XDR data ingestion in Microsoft Sentinel after updating your security operations content to use Advanced Hunting data.
-ms.date: 2026-11-15T00:00:00.0000000Z
-ms.collection:
-- M365-security-compliance
-- tier1
-- usx-security
-ms.topic: how-to
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1032
-locale: en-us
-document_id: a19938b1-fce4-691f-4b56-8e1d6291a7c1
-document_version_independent_id: cfe9a0de-6e68-12b4-627f-d5299fad4a12
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/sentinel/transition-optimize-xdr-ingestion.md
-site_name: Docs
-depot_name: Azure.sentinel-azure
-page_type: conceptual
-toc_rel: toc.json
-asset_id: sentinel/transition-optimize-xdr-ingestion
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: sentinel/transition-optimize-xdr-ingestion.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8a94907f-2511-4271-b5ca-ec7f2e75067c
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1577a46d-8446-40bd-bfae-0578362f4d94
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c671beaa-a830-4c9f-aceb-97379ee031ca
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bffa8e88-f633-409d-a24d-083bdbc68872
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/cdf3f22d-5420-4d59-a2bf-66d6b3d9c828
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8921374c-4dbe-4ed0-b011-a39e18bfbd98
+canonicalUrl: https://learn.microsoft.com/en-us/azure/sentinel/transition-optimize-xdr-ingestion
 platformId: 7bc486fd-750a-cfad-9da1-8f0b611373ea
 ---
 
-# Optimize Microsoft Defender XDR data ingestion | Microsoft Learn
+# Optimize Microsoft Defender XDR data ingestion
 
 When Microsoft Defender XDR data is available directly in Advanced Hunting, you can update Microsoft Sentinel content to use the corresponding Advanced Hunting tables and then stop duplicate ingestion of that data into Microsoft Sentinel.
 
-Update your content one table at a time. When the content for all tables is updated and validated, stop ingestion for the supported Microsoft Defender XDR tables in the workspace at the same time.
+Update your content one table at a time. When the content for a table is updated and validated, stop ingestion for that table.
 
 Important
 
-You can't stop ingestion for a single table. **Configure workspace** stops ingesting data into Log Analytics for the supported Defender XDR tables in the workspace at the same time, except tables with analytics retention set to 180 days or more, which stay ingested. Don't select it until you've updated and validated all content that depends on any of these tables. Otherwise, detections, workbooks, queries, and automation can stop receiving the data they require.
+Stop ingestion for a table only after you've updated and validated all content that depends on it. **Configure workspace** stops ingestion for all supported Defender XDR tables in the workspace at the same time, except tables with analytics retention of more than 90 days. Use it only when the content for every table is ready. Otherwise, detections, workbooks, queries, and automation can stop receiving the data they require.
 
 ## Prerequisites
 
@@ -90,7 +40,7 @@ Use the following sequence:
 | Analytics rules | Recreate applicable Microsoft Sentinel analytics rules as Microsoft Defender custom detections. |
 | Workbooks | Update workbook queries to use the Advanced Hunting data source. |
 | Logic App playbooks | Replace Log Analytics query actions with queries to the Microsoft Graph Advanced Hunting API where applicable. |
-| Ingestion | Stop ingestion for the supported Defender XDR tables only after the content for all tables is updated and validated. |
+| Ingestion | Stop ingestion for each table only after its content is updated and validated. |
 
 For detailed migration guidance, see:
 
@@ -117,9 +67,11 @@ Validate dependencies before you stop ingestion. In particular, validate detecti
 
 ## Stop ingestion for the supported Defender XDR tables
 
-If you use data collection rules (DCRs) on these tables, check them first. To keep a DCR working on a table, set that table's retention to 180 days or more before you select **Configure workspace**. For more information, see [Check data collection rules and transformations before you stop ingestion](transition-soc-optimization-recommendations#dcr-xdr-tables).
+If you use data collection rules (DCRs) on these tables, check them first. To keep a DCR working on a table, don't stop streaming that table. If you use **Configure workspace** for the other tables, first set that table's analytics retention to 180 days or more. For more information, see [Check data collection rules and transformations before you stop ingestion](transition-soc-optimization-recommendations#dcr-xdr-tables).
 
-After you complete all **Lower Defender data costs** recommendations and validate all dependent content:
+**One table at a time:** After you validate the content for a table, stop streaming it to Log Analytics in its retention settings. See [Stop duplicate ingestion for one Defender XDR table](manage-table-tiers-retention-isoc#stop-streaming-for-a-table).
+
+**All tables at once:** After you complete all **Lower Defender data costs** recommendations and validate all dependent content:
 
 1. In the Microsoft Defender portal, go to **Setup & configuration** &gt; **Data management** &gt; **Data & connectors**.
 2. Select the **Tables** tab.
@@ -151,6 +103,5 @@ You don't need to update the content for every Microsoft Defender XDR table at t
 2. Update the dependent content to use Advanced Hunting.
 3. Validate queries, detections, workbooks, automation, and access.
 4. Set the recommendation status to **Completed**.
-5. Continue with the next table.
-
-After all tables are complete, stop ingestion for the supported Defender XDR tables.
+5. Stop ingestion for the table. See [Stop duplicate ingestion for one Defender XDR table](manage-table-tiers-retention-isoc#stop-streaming-for-a-table).
+6. Continue with the next table.

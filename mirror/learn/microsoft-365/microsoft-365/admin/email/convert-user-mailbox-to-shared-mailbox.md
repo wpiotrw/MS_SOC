@@ -1,71 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
 title: Convert a user mailbox to a shared mailbox - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/email/convert-user-mailbox-to-shared-mailbox?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- NOCSH
-ms.author: dansimp
-author: Dansimp
-manager: dansimp
-ms.date: 2026-02-02T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: microsoft-365-business
-ms.localizationpriority: medium
-ms.collection:
-- Tier2
-- scotvorg
-- M365-subscription-management
-- Adm_O365
-- Adm_TOC
-- operations-pod
-ms.custom:
-- AdminSurgePortfolio
-- AdminTemplateSet
-- admindeeplinkEXCHANGE
-- business_assist
-- user-accounts
 description: Learn to convert a user mailbox to a shared mailbox that can be accessed by several people instead of by just one person.
-locale: en-us
-document_id: 13b3fbbe-fde3-fd52-f9cd-d8fca56a1494
-document_version_independent_id: 73d71ee8-579d-78b5-a8cd-48d7ec51ebb8
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/email/convert-user-mailbox-to-shared-mailbox.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/email/convert-user-mailbox-to-shared-mailbox
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/email/convert-user-mailbox-to-shared-mailbox?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/email/convert-user-mailbox-to-shared-mailbox.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cf9b82c5-b6dc-45f3-b005-b1bc5fc03bea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0c85d34e-bfd2-4466-957c-f0b61e9692df
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
 platformId: 2d6d0694-8574-036a-6844-6f3df6e41c65
 ---
 
-# Convert a user mailbox to a shared mailbox - Microsoft 365 admin | Microsoft Learn
+# Convert a user mailbox to a shared mailbox - Microsoft 365 admin
 
 When you convert a user's mailbox to a shared mailbox, all of the existing email and calendar information is retained. Only now it's in a shared mailbox where several people will be able to access it instead of one person. At a later date, you can convert a shared mailbox back to a user (private) mailbox.
 
@@ -88,7 +31,7 @@ When you convert a user's mailbox to a shared mailbox, all of the existing email
 
 1. In the admin center, go to the **Users** &gt; [Active users](https://go.microsoft.com/fwlink/p/?linkid=834822) page.
 2. Select the user. On the **Mail** tab, select **Convert to shared mailbox** and select **Convert**.
-3. If the mailbox is smaller than 50 GB, you can [remove the license from the user](../manage/assign-licenses-to-users), and stop paying for it. Don't delete the user's account. The shared mailbox needs it there as an anchor. If you are converting the mailbox of an employee that is leaving your organization, you should take additional steps to make sure that they cannot log in anymore. Please see [Remove a former employee from Microsoft 365](../add-users/remove-former-employee).
+3. If the mailbox is smaller than 50 GB, you can [remove the license from the user](../manage/assign-licenses-to-users), and stop paying for it. Don't delete the user's account. The shared mailbox needs it there as an anchor. If you are converting the mailbox of an employee that is leaving your organization, you should take additional steps to make sure that they cannot log in anymore. Please see [Remove a former employee from Microsoft 365](/en-us/microsoft-365/identity/remove-former-employee).
 
 For everything else you need to know about shared mailboxes, see [About shared mailboxes](about-shared-mailboxes) and [Create a shared mailbox](create-a-shared-mailbox).
 
@@ -96,7 +39,7 @@ For everything else you need to know about shared mailboxes, see [About shared m
 
 After deleting a user account, follow these steps to convert their old mailbox to a share mailbox:
 
-1. [Restore the user's account](../add-users/restore-user).
+1. [Restore the user's account](/en-us/microsoft-365/identity/restore-user).
 2. Make sure a Microsoft 365 license is assigned to it.
 3. Reset the user's password.
 4. It can take up to 24 hours for their mailbox to be re-created.

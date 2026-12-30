@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about Insider Risk Management forensic evidence | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-forensic-evidence
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about Insider Risk Management forensic evidence in Microsoft Purview. Forensic evidence is an investigative tool for viewing captured user activity to help determine whether the user's actions pose a risk and might lead to a security incident.
-keywords: Microsoft 365, Microsoft Purview, insider risk, risk management, compliance
-ms.service: purview
-ms.subservice: purview-insider-risk-management
-ms.topic: article
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-11-03T00:00:00.0000000Z
-audience: itpro
-ms.collection: m365-security-compliance
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1032
-locale: en-us
-document_id: bc09d5ad-27ad-d245-5c00-12e12a2000b1
-document_version_independent_id: bc09d5ad-27ad-d245-5c00-12e12a2000b1
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/insider-risk-management-forensic-evidence.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: insider-risk-management-forensic-evidence
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/insider-risk-management-forensic-evidence.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
+canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-forensic-evidence
 platformId: b336c402-b98d-5bcd-2f53-5e8bad243c4c
 ---
 
-# Learn about Insider Risk Management forensic evidence | Microsoft Learn
+# Learn about Insider Risk Management forensic evidence
 
 Important
 

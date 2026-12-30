@@ -1,50 +1,11 @@
 ---
-layout: Conceptual
 title: Custom sensitive information type filters reference | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-custom-sit-filters
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2019-09-17T00:00:00.0000000Z
-audience: Admin
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sensitive-information-types
-ms.collection:
-- purview-compliance
-search.appverid:
-- MOE150
-- MET150
 description: This article presents a list of the filters that can be encoded into custom sensitive information types.
-locale: en-us
-document_id: 3a623c61-0d69-29ab-386b-0dcfb069830f
-document_version_independent_id: 3a623c61-0d69-29ab-386b-0dcfb069830f
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-custom-sit-filters.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-custom-sit-filters
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-custom-sit-filters.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-custom-sit-filters
 platformId: 8645e72c-1ab5-4252-dee2-92bf728c548b
 ---
 
-# Custom sensitive information type filters reference | Microsoft Learn
+# Custom sensitive information type filters reference
 
 In Microsoft Purview, you can define filters or other checks while creating a custom sensitive information type (SIT).
 

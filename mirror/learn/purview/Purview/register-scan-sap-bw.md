@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Connect to and manage an SAP Business Warehouse with Microsoft Purview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-sap-bw
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: pragyarathi
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-map
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Learn how to connect to SAP Business Warehouse in Microsoft Purview, and use Microsoft Purview's features to scan and manage your SAP BW source.
-locale: en-us
-document_id: 30532284-437f-d8a6-b231-d2f00767b361
-document_version_independent_id: 30532284-437f-d8a6-b231-d2f00767b361
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/register-scan-sap-bw.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: register-scan-sap-bw
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/register-scan-sap-bw.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-sap-bw
 platformId: aa1dd554-c186-d558-1810-0ce4f28324b5
 ---
 
-# Connect to and manage an SAP Business Warehouse with Microsoft Purview | Microsoft Learn
+# Connect to and manage an SAP Business Warehouse with Microsoft Purview
 
 Important
 

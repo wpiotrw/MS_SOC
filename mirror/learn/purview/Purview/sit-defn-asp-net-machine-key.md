@@ -1,50 +1,11 @@
 ---
-layout: Conceptual
 title: ASP.NET machine key entity definition | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-asp-net-machine-key
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-05-28T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sit-definitions
-ms.collection:
-- purview-compliance
-recommendations: false
 description: ASP.NET machine key sensitive information type entity definition.
-ms.custom: sfi-ropc-nochange
-locale: en-us
-document_id: bd3b94ff-6360-fec3-5a94-5856d03f56dc
-document_version_independent_id: bd3b94ff-6360-fec3-5a94-5856d03f56dc
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-defn-asp-net-machine-key.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-defn-asp-net-machine-key
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-defn-asp-net-machine-key.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/43ab1a66-ffe1-45dd-a4cb-6580218ef802
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bbc4fbf6-70c4-4d12-b47f-9360080c4977
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-asp-net-machine-key
 platformId: 98e4b292-5c26-7f27-34ed-64a1d6fdfb54
 ---
 
-# ASP.NET machine key entity definition | Microsoft Learn
+# ASP.NET machine key entity definition
 
 This sensitive information type (SIT) is also included in the [All credentials](sit-defn-all-creds) bundled SIT.
 

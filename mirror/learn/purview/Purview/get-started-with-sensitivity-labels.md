@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Get started with sensitivity labels | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/get-started-with-sensitivity-labels
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.date: 2026-04-16T00:00:00.0000000Z
-audience: Admin
-ms.topic: get-started
-ms.service: purview
-ms.subservice: purview-information-protection
-ms.collection:
-- purview-compliance
-- highpri
-- SPO_Content
-- m365solution-mip
-- m365initiative-compliance
-- highpri
-search.appverid:
-- MOE150
-- MET150
 description: Prescriptive steps for admins, licensing requirements, and common scenarios that use sensitivity labels to help protect your organization's data.
-locale: en-us
-document_id: 992f56b8-4ca9-57ed-e651-38ca779ce082
-document_version_independent_id: 992f56b8-4ca9-57ed-e651-38ca779ce082
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/get-started-with-sensitivity-labels.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: get-started-with-sensitivity-labels
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/get-started-with-sensitivity-labels.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/get-started-with-sensitivity-labels
 platformId: 6bd23cb0-e7f1-b57a-542a-ca7bd53e6ed1
 ---
 
-# Get started with sensitivity labels | Microsoft Learn
+# Get started with sensitivity labels
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

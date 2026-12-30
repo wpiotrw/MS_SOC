@@ -1,43 +1,13 @@
 ---
-layout: Conceptual
-title: Using groups managed by Privileged Identity Management with access packages - Microsoft Entra ID Governance | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-access-package-pim-reference
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-author: OWinfreyATL
-ms.author: owinfrey
-ms.service: entra-id-governance
-manager: dougeby
+title: Using groups enabled in Privileged Identity Management with access packages - Microsoft Entra ID Governance | Microsoft Learn
 description: This article serves as a reference for Microsoft Entra ID behavior when assignment periods of an access package and PIM policy don't align.
-ms.topic: concept-article
-ms.date: 2025-06-26T00:00:00.0000000Z
-locale: en-us
-document_id: 67ea7fe3-b0a1-a8fc-8e67-6d03c9973a52
-document_version_independent_id: 67ea7fe3-b0a1-a8fc-8e67-6d03c9973a52
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/id-governance/entitlement-management-access-package-pim-reference.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: id-governance/entitlement-management-access-package-pim-reference
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/id-governance/entitlement-management-access-package-pim-reference.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1433a524-c01f-4b87-beab-670c040dea4f
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/312f1f05-a431-4193-8a4d-e6245d5966de
+canonicalUrl: https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-access-package-pim-reference
 platformId: 71ef2ff7-7a81-6cbb-c814-f974e7b57c97
 ---
 
-# Using groups managed by Privileged Identity Management with access packages - Microsoft Entra ID Governance | Microsoft Learn
+# Using groups enabled in Privileged Identity Management with access packages - Microsoft Entra ID Governance
 
-This article contains information about Microsoft Entra ID behavior in scenarios where a group managed by PIM, and the access package expiration periods, differ. By assigning a group managed by PIM to an access package, you're able to assign eligible roles when an access package is requested. If you’re looking for a guide on setting up a group to assign eligible roles via access packages, see: [Assign eligible group membership and ownership in access packages via Privileged Identity Management for Groups (Preview)](entitlement-management-access-package-eligible).
+This article contains information about Microsoft Entra ID behavior in scenarios where a group enabled in Privileged Identity Management (PIM), and the access package expiration periods, differ. By assigning a group enabled in PIM to an access package, you're able to assign eligible roles when an access package is requested. If you’re looking for a guide on setting up a group to assign eligible roles via access packages, see: [Assign eligible group membership and ownership in access packages via Privileged Identity Management for Groups (Preview)](entitlement-management-access-package-eligible).
 
 ## Shorter access package expiration
 

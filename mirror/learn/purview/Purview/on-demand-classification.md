@@ -1,59 +1,11 @@
 ---
-layout: Conceptual
 title: On-demand classification | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/on-demand-classification
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-10-14T00:00:00.0000000Z
-audience: ITPro
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- highpri
-- tier1
-- M365-security-compliance
-- m365solution-mip
-- m365initiative-compliance
-ms.custom: admindeeplinkCOMPLIANCE, msecd-doc-authoring-1030
-search.appverid:
-- MET150
 description: Learn how to scan historical data using On-demand classification.
-ai-usage: ai-assisted
-locale: en-us
-document_id: fe715167-244a-4fc1-571a-66431f3c3fd7
-document_version_independent_id: fe715167-244a-4fc1-571a-66431f3c3fd7
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/on-demand-classification.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: on-demand-classification
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/on-demand-classification.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7428317a-e6c2-4461-ad3e-8a8ad3608734
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e4f59707-f107-48f2-8d75-0afd91868cd7
+canonicalUrl: https://learn.microsoft.com/en-us/purview/on-demand-classification
 platformId: fd7d6017-b6e6-c445-139d-d435aca2e305
 ---
 
-# On-demand classification | Microsoft Learn
+# On-demand classification
 
 Microsoft Purview on-demand classification identifies and classifies sensitive content in historical data stored in SharePoint, OneDrive, and endpoints. On-demand classification extends the classification capabilities to files that aren't classified or modified for a long time, files that are never classified, or files that need updated classification on previously classified files.
 

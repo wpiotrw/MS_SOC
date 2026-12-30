@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Estimate your OCR costs (preview) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ocr-cost-estimator
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.date: 2026-06-22T00:00:00.0000000Z
-ms.collection:
-- purview-compliance
-search.appverid:
-- MOE150
-- MET150
 description: Use the OCR Cost Estimator to project optical character recognition scanning costs before deployment.
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: fa0718be-5bb2-4a41-6ee7-8c3964d3da14
-document_version_independent_id: fa0718be-5bb2-4a41-6ee7-8c3964d3da14
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ocr-cost-estimator.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ocr-cost-estimator
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ocr-cost-estimator.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7428317a-e6c2-4461-ad3e-8a8ad3608734
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e4f59707-f107-48f2-8d75-0afd91868cd7
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ocr-cost-estimator
 platformId: cf1f5975-d994-0649-7bdd-c5d916a45cb3
 ---
 
-# Estimate your OCR costs (preview) | Microsoft Learn
+# Estimate your OCR costs (preview)
 
 You can use the OCR cost estimator tool (preview) to estimate your optical character recognition (OCR) scanning costs. The tool scans your selected locations—such as Exchange, SharePoint, OneDrive, Teams, and Endpoint—and projects how much OCR processing will cost before you enable it. Use this article to run an estimation, review the results, and download cost reports.
 

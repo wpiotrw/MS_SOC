@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Take mitigation actions in Data Security Investigations | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-investigations-mitigation-actions
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Discover how to resolve data security incidents effectively using the Mitigation Plan in Data Security Investigations. Track, prioritize, and act on risks.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-22T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-data-security-investigations
-ms.collection:
-- purview-compliance
-- data-security-investigations
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-locale: en-us
-document_id: 124e5380-8fda-e251-79a1-8fed7a2cfd3a
-document_version_independent_id: 124e5380-8fda-e251-79a1-8fed7a2cfd3a
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-security-investigations-mitigation-actions.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-security-investigations-mitigation-actions
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-security-investigations-mitigation-actions.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-investigations-mitigation-actions
 platformId: 2eed2d90-93e6-2af7-a321-bc6a93f6df19
 ---
 
-# Take mitigation actions in Data Security Investigations | Microsoft Learn
+# Take mitigation actions in Data Security Investigations
 
 Data Security Investigations provides several features to help you quickly mitigate the impact of data security incidents in your organization.
 

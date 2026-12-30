@@ -1,46 +1,11 @@
 ---
-layout: Conceptual
 title: Bring Your Own UX authentication overview - Microsoft Entra External ID | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/external-id/customers/concept-bring-your-own-ux
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://aka.ms/microsoftentraexternalid
-author: adamstoffel
-ms.author: adamstoffel
-ms.service: entra-external-id
-ms.subservice: external
-manager: dougeby
 description: Understand Bring Your Own UX authentication in Microsoft Entra External ID, including page ownership, policy boundaries, and developer responsibilities.
-ms.topic: overview
-ms.date: 2026-11-13T00:00:00.0000000Z
-ms.custom: msecd-doc-authoring-1030
-ai-usage: ai-generated
-locale: en-us
-document_id: e82ce3cd-2f2e-eadc-4853-82d06931954a
-document_version_independent_id: e82ce3cd-2f2e-eadc-4853-82d06931954a
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/external-id/customers/concept-bring-your-own-ux.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: external-id/customers/concept-bring-your-own-ux
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/external-id/customers/concept-bring-your-own-ux.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c77bc83e-f0b0-4b63-836e-6630e606bf7c
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1ae5c491-970a-4062-8301-6336e69f9026
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/b98eda1f-6af8-444f-bbfb-7f2366948cbc
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f2c3e52e-3667-4e8a-bf11-20b9eaccdc8c
+canonicalUrl: https://learn.microsoft.com/en-us/entra/external-id/customers/concept-bring-your-own-ux
 platformId: f90e8ee7-eab7-0945-e664-a30f7ebf1699
 ---
 
-# Bring Your Own UX authentication overview - Microsoft Entra External ID | Microsoft Learn
+# Bring Your Own UX authentication overview - Microsoft Entra External ID
 
 Bring Your Own UX (BYO UX) is an authentication approach in Microsoft Entra External ID that lets your team host and manage a browser-based authentication page. You control the page's presentation and application logic. Microsoft Entra External ID applies authentication policy and verifies credentials.
 
@@ -66,7 +31,9 @@ The relying application and self-hosted page have separate endpoints and respons
 
 The self-hosted page URL isn't the relying application's OAuth reply URL. Your team owns the page's hosting, maintenance, monitoring, and integration code.
 
-The relying application uses the same OAuth or Microsoft Authentication Library (MSAL) integration as a Microsoft-hosted flow. Use the maintained [authorization-code flow](../../identity-platform/v2-oauth2-auth-code-flow) and [MSAL guidance](../../identity-platform/msal-overview) for that application. BYO UX implementation focuses on the authentication website's handoff, API calls, and browser completion.
+The relying application uses the same OAuth or Microsoft Authentication Library (MSAL) integration as a Microsoft-hosted flow. See the [authorization-code flow](../../identity-platform/v2-oauth2-auth-code-flow) and [MSAL guidance](../../identity-platform/msal-overview) for that application.
+
+MSAL isn't supported on the custom authentication page you host. Use the Native Authentication API directly to handle the handoff, authentication steps, and browser completion.
 
 ### BYO UX and the other authentication choices
 

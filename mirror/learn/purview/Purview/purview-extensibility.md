@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Purview extensibility | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/purview-extensibility
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about extending Microsoft Purview solutions by using third-party data connectors and Microsoft Graph APIs.
-f1.keywords:
-- NOCSH
-ms.author: v-reezaali
-author: ReezaAli149
-manager: laurawi
-ms.date: 2026-02-20T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-data-connectors
-ms.collection:
-- purview-compliance
-- data-connectors
-search.appverid:
-- MOE150
-- MET150
-ms.custom:
-- seo-marvel-apr2020
-locale: en-us
-document_id: 43082dd6-bf35-36cb-64fa-e7bae33dae8b
-document_version_independent_id: 43082dd6-bf35-36cb-64fa-e7bae33dae8b
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/purview-extensibility.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: purview-extensibility
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/purview-extensibility.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5fc61396-d075-4560-aece-fdbda73d243f
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ad9437c1-8cda-4537-ad69-b4b263652e13
+canonicalUrl: https://learn.microsoft.com/en-us/purview/purview-extensibility
 platformId: dffac354-4ee8-4582-7f8f-2a2ec23dd12e
 ---
 
-# Microsoft Purview extensibility | Microsoft Learn
+# Microsoft Purview extensibility
 
 Microsoft Purview solutions help organizations intelligently assess their compliance risks, govern and protect sensitive data, and effectively respond to regulatory requirements. Microsoft Purview offers many extensibility scenarios and enables organizations to adapt, extend, integrate, accelerate, and support their compliance solutions.
 

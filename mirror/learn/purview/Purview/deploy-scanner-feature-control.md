@@ -1,50 +1,11 @@
 ---
-layout: Conceptual
 title: Configure Microsoft Purview Information Protection scanner features (preview) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/deploy-scanner-feature-control
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-26T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-information-protection
-ms.collection:
-- purview-compliance
-- purview-information-protection
-search.appverid:
-- MOE150
-- MET150
-ROBOTS: NOINDEX, NOFOLLOW
 description: Use admin-controlled feature configuration to enable or disable Microsoft Purview Information Protection scanner features at the cluster level.
-ms.custom: msecd-doc-authoring-1014
-ai-usage: ai-assisted
-locale: en-us
-document_id: 9ed88075-1403-c9ba-5459-6c6b1ffd871c
-document_version_independent_id: 9ed88075-1403-c9ba-5459-6c6b1ffd871c
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/deploy-scanner-feature-control.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: deploy-scanner-feature-control
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/deploy-scanner-feature-control.md
+canonicalUrl: https://learn.microsoft.com/en-us/purview/deploy-scanner-feature-control
 platformId: d4d2fbc1-9676-c6ad-fb39-10aa04dfa902
 ---
 
-# Configure Microsoft Purview Information Protection scanner features (preview) | Microsoft Learn
+# Configure Microsoft Purview Information Protection scanner features (preview)
 
 Scanner administrators can enable, disable, and configure Microsoft Purview Information Protection scanner features at the cluster level. Use PowerShell to manage feature settings across all nodes in a cluster.
 

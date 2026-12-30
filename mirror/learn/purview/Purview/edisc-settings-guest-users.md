@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Configure guest user settings in eDiscovery (preview) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-settings-guest-users
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Configure guest access for eDiscovery cases in Microsoft Purview using Azure B2B collaboration. Learn which external users can be added and the current role limitations for guest reviewers.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-09-18T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: b404f508-e950-f8ec-1fb5-9b6dfbcd34ae
-document_version_independent_id: b404f508-e950-f8ec-1fb5-9b6dfbcd34ae
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/edisc-settings-guest-users.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: edisc-settings-guest-users
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/edisc-settings-guest-users.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1433a524-c01f-4b87-beab-670c040dea4f
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/312f1f05-a431-4193-8a4d-e6245d5966de
+canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-settings-guest-users
 platformId: 81f60086-0023-ea76-8abe-f0cb0f810fa8
 ---
 
-# Configure guest user settings in eDiscovery (preview) | Microsoft Learn
+# Configure guest user settings in eDiscovery (preview)
 
 With guest access, you can provide access to eDiscovery cases to people outside your organization. You can invite guest users to eDiscovery cases just like you can invite guests into your Teams environment.
 

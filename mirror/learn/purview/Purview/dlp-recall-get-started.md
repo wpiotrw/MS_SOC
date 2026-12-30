@@ -1,58 +1,11 @@
 ---
-layout: Conceptual
 title: Get started with data loss prevention protections for Recall | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-recall-get-started
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-22T00:00:00.0000000Z
-audience: ITPro
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- purview-compliance
-- m365solution-mip
-- m365initiative-compliance
-- highpri
-ms.custom: admindeeplinkCOMPLIANCE, msecd-doc-authoring-1014
-search.appverid:
-- MET150
 description: This article describes the prerequisites and policy configuration to help protect against sensitive information being included in a Recall snapshot.
-ai-usage: ai-assisted
-locale: en-us
-document_id: ff3bf513-d73c-10fd-a2a6-45855473c464
-document_version_independent_id: ff3bf513-d73c-10fd-a2a6-45855473c464
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-recall-get-started.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-recall-get-started
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-recall-get-started.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-recall-get-started
 platformId: 7282f98e-ec1b-0916-2318-1e404fc417de
 ---
 
-# Get started with data loss prevention protections for Recall | Microsoft Learn
+# Get started with data loss prevention protections for Recall
 
 [Recall](/en-us/windows/client-management/manage-recall) is a [Copilot+ PC](https://www.microsoft.com/en-us/windows/learning-center/getting-started-copilot-plus-pc) feature that allows users to search locally saved and locally analyzed snapshots of their screen using natural language. To help protect against the inclusion of sensitive content in these snapshots, you can use DLP policies. The following sections walk you through the prerequisites and configuration steps you perform to start using DLP protections for Recall.
 

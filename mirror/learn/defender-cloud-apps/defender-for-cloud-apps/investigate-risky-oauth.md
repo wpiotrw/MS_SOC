@@ -1,47 +1,11 @@
 ---
-layout: Conceptual
 title: Investigate and remediate risky OAuth apps - Microsoft Defender for Cloud Apps | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/investigate-risky-oauth
-feedback_system: Standard
-feedback_product_url: https://docs.microsoft.com/cloud-app-security/support-and-ts
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
-breadcrumb_path: /defender-cloud-apps/breadcrumb/toc.json
-author: noa-cafri-microsoft
-ms.author: noacafri
-ms.collection: M365-security-compliance
-ms.service: defender-for-cloud-apps
-ms.suite: ems
 description: This tutorial provides information on how to investigate and remediate risky OAuth apps in Defender for Cloud Apps.
-ms.date: 2026-11-16T00:00:00.0000000Z
-ms.topic: tutorial
-ms.custom: sfi-image-nochange, msecd-doc-authoring-1030
-locale: en-us
-document_id: 56451486-dbd1-e486-e352-4ec1e8963e7c
-document_version_independent_id: 56451486-dbd1-e486-e352-4ec1e8963e7c
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-for-cloud-apps/investigate-risky-oauth.md
-site_name: Docs
-depot_name: Learn.defender-cloud-apps
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: investigate-risky-oauth
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-for-cloud-apps/investigate-risky-oauth.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c671beaa-a830-4c9f-aceb-97379ee031ca
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1e69816a-aaaa-474e-a36f-3ec7790fadc3
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8921374c-4dbe-4ed0-b011-a39e18bfbd98
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ae012320-d2b3-47d8-abdc-898a64d069a9
+canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/investigate-risky-oauth
 platformId: d0d13114-f519-0642-b017-8fca58a8ac23
 ---
 
-# Investigate and remediate risky OAuth apps - Microsoft Defender for Cloud Apps | Microsoft Learn
+# Investigate and remediate risky OAuth apps - Microsoft Defender for Cloud Apps
 
 OAuth is an open standard for token-based authentication and authorization. OAuth enables a user's account information to be used by third-party services, without exposing the user's password. OAuth acts as an intermediary on behalf of the user, providing the service with an access token that authorizes specific account information to be shared.
 
@@ -71,7 +35,7 @@ This article uses samples and screenshots from the **OAuth apps** page, which is
 
 If you are using [preview features](/en-us/microsoft-365/security/defender/preview) and have app governance turned on, the same functionality is available from the **App governance** page instead.
 
-For more information, see [App governance in Microsoft Defender for Cloud Apps](app-governance-manage-app-governance).
+For more information, see [App governance for SaaS security in Microsoft Defender](app-governance-manage-app-governance).
 
 ## How to detect risky OAuth apps
 

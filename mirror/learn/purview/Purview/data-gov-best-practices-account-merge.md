@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Purview account merge best practices | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-gov-best-practices-account-merge
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: blessonj
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-map
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Find best practices for Microsoft Purview account merge.
-locale: en-us
-document_id: 5e543f62-7451-2346-12e7-55c2dfd23840
-document_version_independent_id: 5e543f62-7451-2346-12e7-55c2dfd23840
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-gov-best-practices-account-merge.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-gov-best-practices-account-merge
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-gov-best-practices-account-merge.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-gov-best-practices-account-merge
 platformId: 8e19a2d2-df5b-d26b-1e53-f871bfefaa02
 ---
 
-# Microsoft Purview account merge best practices | Microsoft Learn
+# Microsoft Purview account merge best practices
 
 Important
 

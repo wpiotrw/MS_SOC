@@ -1,48 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Teams and Microsoft Purview Communication Compliance | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/communication-compliance-teams
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learning about Communication Compliance, part of the insider risk solution set, from the Microsoft Teams perspective (this is part of the Microsoft Purview Communication Compliance functionality).
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-communication-compliance
-audience: admin
-ms.reviewer: anwara
-ms.date: 2025-02-18T00:00:00.0000000Z
-search.appverid: MET150
-ms.collection:
-- purview-compliance
-- M365-collaboration
-locale: en-us
-document_id: af217c32-1a2f-7f44-a88d-fc721571bf21
-document_version_independent_id: af217c32-1a2f-7f44-a88d-fc721571bf21
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/communication-compliance-teams.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: communication-compliance-teams
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/communication-compliance-teams.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
+canonicalUrl: https://learn.microsoft.com/en-us/purview/communication-compliance-teams
 platformId: 851b3f33-739d-969a-a92c-de425775d322
 ---
 
-# Microsoft Teams and Microsoft Purview Communication Compliance | Microsoft Learn
+# Microsoft Teams and Microsoft Purview Communication Compliance
 
 Important
 

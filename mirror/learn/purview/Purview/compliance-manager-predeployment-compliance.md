@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Predeployment compliance with Microsoft Purview Compliance Manager (preview) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/compliance-manager-predeployment-compliance
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2024-11-04T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-compliance-manager
-ms.collection:
-- purview-compliance
-- m365solution-compliancemanager
-- m365initiative-compliance
-search.appverid:
-- MOE150
-- MET150
 description: Assess predeployment compliance (preview) with Microsoft services in Microsoft Purview Compliance Manager.
-locale: en-us
-document_id: 1f81fe82-4470-dcb3-952d-3ea52b5c51fc
-document_version_independent_id: 1f81fe82-4470-dcb3-952d-3ea52b5c51fc
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/compliance-manager-predeployment-compliance.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: compliance-manager-predeployment-compliance
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/compliance-manager-predeployment-compliance.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/eab1aabc-e18c-405b-ac29-e35eb0b15e3b
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/574d2eb1-e22a-49c0-b4eb-64e86dbeee6b
+canonicalUrl: https://learn.microsoft.com/en-us/purview/compliance-manager-predeployment-compliance
 platformId: c44f5bf6-ca00-e7bc-76c0-b653d0ac3490
 ---
 
-# Predeployment compliance with Microsoft Purview Compliance Manager (preview) | Microsoft Learn
+# Predeployment compliance with Microsoft Purview Compliance Manager (preview)
 
 Compliance Manager provides a way for organizations to understand Microsoft's compliance posture with Microsoft services before deployment. By reviewing the data provided in the **Sub-service compliance readiness** group of [regulations](compliance-manager-regulations), you can analyze in detail how using Azure services can contribute to your organization's overall compliance posture in regard to these four regulations:
 

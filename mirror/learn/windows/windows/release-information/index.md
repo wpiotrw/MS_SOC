@@ -1,47 +1,7 @@
 ---
-layout: Hub
 title: Windows release health | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/windows/release-health/
-summary: >-
-  Quickly find official information on Windows updates and servicing milestones. Access resources, tools, and news about known issues and safeguards to help you plan your next update.
-   Want the latest Windows release health updates? Follow @WindowsUpdate on X.
-breadcrumb_path: /windows/release-health/breadcrumb/toc.json
-uhfHeaderId: MSDocsHeader-Windows
-feedback_system: None
-adobe-target: true
 description: Quickly find official information on Windows updates and servicing milestones. Access resources, tools, and news about known issues and safeguards to help you plan your next update. Want the latest Windows release health updates? Follow @WindowsUpdate on X.
-services: windows
-ms.service: windows
-ms.topic: hub-page
-author: WindowsCommunications
-ms.author: direek
-ms.date: 2026-12-04T00:00:00.0000000Z
-ms.localizationpriority: medium
-locale: en-us
-document_id: 3105e4c0-7e83-7f42-7f1a-e0504b23afc9
-document_version_independent_id: 3105e4c0-7e83-7f42-7f1a-e0504b23afc9
-original_content_git_url: https://github.com/MicrosoftDocs/windows-release-pr/blob/live/windows/release-information/index.yml
-site_name: Docs
-depot_name: TechNet.rel-info
-page_type: hub
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: index
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: windows/release-information/index.yml
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/19ec6774-09b8-473e-a17e-b17b518bbad7
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ade36b61-c646-4bd8-87ee-f3a843461962
-2PlusCloud:
-- Azure
-- M365
-- Power
+canonicalUrl: https://learn.microsoft.com/en-us/windows/release-health/
 platformId: 30e55b0d-e11d-ea23-9b0e-8f6b092bee36
 ---
 
@@ -81,9 +41,9 @@ Overview
 
 ### Message center
 
-- [Action recommended: Prepare for five-digit Windows 11 build revisions](/en-us/windows/release-information/windows-message-center#5114)
-- [Windows Autopatch: Client Broker retirement and optional removal](https://support.microsoft.com/servicing/os/windows/docs/2026/12/kb5138362-retirement-of-windows-autopatch-client-broker)
-- [Windows news you can use: November 2026](https://techcommunity.microsoft.com/blog/Windows-ITPro-blog/windows-news-you-can-use-november-2026/4552397)
+- [Ask Microsoft Security: Defending against ARTEX and AI-powered attacks](https://techcommunity.microsoft.com/event/microsoft-security-events/ask-microsoft-security-defending-against-artex-and-ai-powered-attacks/4581536)
+- [Configure Windows quality update experience during OOBE](https://techcommunity.microsoft.com/blog/windows-itpro-blog/configure-windows-quality-update-experience-during-oobe/4580795)
+- [Out-of-band hotpatch update released to address potential issue during Windows startup](/en-us/windows/release-information/windows-message-center#5132)
 - [See more](/en-us/windows/release-information/windows-message-center)
 
 ### Windows 11, version 26H2

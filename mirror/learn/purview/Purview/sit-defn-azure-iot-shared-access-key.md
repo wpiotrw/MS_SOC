@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Azure IoT shared access key entity definition | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-azure-iot-shared-access-key
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-11-13T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sit-definitions
-ms.collection:
-- purview-compliance
-recommendations: false
 description: Azure IoT shared access key sensitive information type entity definition.
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1032
-locale: en-us
-document_id: 672de9a3-cadf-8416-d7b3-b9d31f2996ac
-document_version_independent_id: 672de9a3-cadf-8416-d7b3-b9d31f2996ac
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-defn-azure-iot-shared-access-key.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-defn-azure-iot-shared-access-key
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-defn-azure-iot-shared-access-key.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8905b934-b96c-4513-8447-7040eb93b2b2
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/203e4af6-88b5-4e82-bf7b-51a6102005c3
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-azure-iot-shared-access-key
 platformId: a06f06d0-0fc3-5589-4f43-9622ab92ac62
 ---
 
-# Azure IoT shared access key entity definition | Microsoft Learn
+# Azure IoT shared access key entity definition
 
 The Azure IoT shared access key sensitive information type (SIT) in Microsoft Purview identifies credentials used to authenticate Azure IoT devices and services, including shared access keys in Azure IoT connection strings.
 

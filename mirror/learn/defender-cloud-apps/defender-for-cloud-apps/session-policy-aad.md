@@ -1,49 +1,13 @@
 ---
-layout: Conceptual
 title: Create session policies - Microsoft Defender for Cloud Apps | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/session-policy-aad
-feedback_system: Standard
-feedback_product_url: https://docs.microsoft.com/cloud-app-security/support-and-ts
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
-breadcrumb_path: /defender-cloud-apps/breadcrumb/toc.json
-author: noa-cafri-microsoft
-ms.author: noacafri
-ms.collection: M365-security-compliance
-ms.service: defender-for-cloud-apps
-ms.suite: ems
 description: Learn how to configure Microsoft Defender for Cloud Apps session policies with Conditional Access app control to gain visibility into user session activities and block downloads.
-ms.date: 2026-06-16T00:00:00.0000000Z
-ms.topic: how-to
-ms.reviewer: AmitMishaeli
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: 19ef5e32-1b79-9b34-ef67-4c40cd2980c4
-document_version_independent_id: 19ef5e32-1b79-9b34-ef67-4c40cd2980c4
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-for-cloud-apps/session-policy-aad.md
-site_name: Docs
-depot_name: Learn.defender-cloud-apps
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: session-policy-aad
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-for-cloud-apps/session-policy-aad.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/07bb3e10-d135-43ff-bc8b-360497cb39fa
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://authoring-docs-microsoft.poolparty.biz/devrel/12e559b9-eaf6-4aee-9af7-62334e15f863
+canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/session-policy-aad
 platformId: 5a3ebe81-2a79-c385-8d4d-628f56b77d52
 ---
 
-# Create session policies - Microsoft Defender for Cloud Apps | Microsoft Learn
+# Create session policies - Microsoft Defender for Cloud Apps
 
-Microsoft Defender for Cloud Apps session policies provide granular visibility into cloud apps with real-time, session-level monitoring. Use session policies to take various actions, depending on the policy you set for a user session.
+Microsoft Defender session policies provide granular visibility into cloud apps with real-time, session-level monitoring. Use session policies to take various actions, depending on the policy you set for a user session.
 
 In contrast to [access policies](access-policy-aad), which allow or block access completely, session policies allow access while monitoring the session. Add Conditional Access app control to your session policies to limit specific session activities.
 
@@ -69,9 +33,9 @@ Before you start, make sure that you have the following prerequisites:
 
 In order for your session policy to work, you must also have a Microsoft Entra ID Conditional Access policy, which creates the permissions to control traffic.
 
-### Sample: Create Microsoft Entra ID Conditional Access policies for use with Defender for Cloud Apps
+### Sample: Create Microsoft Entra ID Conditional Access policies for use with SaaS security in Microsoft Defender
 
-This procedure provides a high-level example of how to create a Conditional Access policy for use with Defender for Cloud Apps.
+This procedure provides a high-level example of how to create a Conditional Access policy for use with Microsoft Defender.
 
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Policies**.
@@ -94,7 +58,7 @@ For more information, see [Conditional Access policies](/en-us/azure/active-dire
 
 Note
 
-Microsoft Defender for Cloud Apps uses the **Microsoft Defender for Cloud Apps - Session Controls** enterprise application for user sign-in through Conditional Access App Control. To protect software as a service (SaaS) applications with session controls, allow access to this application.
+Defender uses the **Microsoft Defender for Cloud Apps - Session Controls** enterprise application for user sign-in through Conditional Access App Control. To protect software as a service (SaaS) applications with session controls, allow access to this application.
 
 A Microsoft Entra Conditional Access policy that selects **Block access** under **Grant** and targets this application prevents users from accessing protected applications through session controls. For policies that block all or selected applications, exclude the session controls application under **Target resources** unless blocking it is intentional.
 
@@ -108,9 +72,9 @@ New-MgServicePrincipal -AppId 8a0c2593-9cbc-4f86-a247-beb7aab00d83
 
 Include the **Microsoft Defender for Cloud Apps - Session Controls** application in location-based Conditional Access policies to ensure the policies work correctly.
 
-## Create a Defender for Cloud Apps session policy
+## Create a session policy
 
-This procedure describes how to create a new session policy in Defender for Cloud Apps.
+This procedure describes how to create a new session policy in Defender.
 
 1. In the Defender portal, select the **Cloud Apps &gt; Policies &gt; Policy management &gt; Conditional Access** tab.
 2. Select **Create policy** &gt; **Session policy**. For example:
@@ -204,7 +168,7 @@ If you encounter errors or issues, use the admin toolbar to gather resources suc
 1. In the [Microsoft Defender Portal](https://security.microsoft.com), under **Cloud Apps**, go to **Policies**, then select **Policy management**.
 2. Select the policy you've created to view the policy report. A session policy match should appear shortly.
 
-The policy report shows which sign-ins were redirected to Microsoft Defender for Cloud Apps for session control, as well as any other actions, such as which files were downloaded or blocked from the monitored sessions.
+The policy report shows which sign-ins were redirected to Defender for session control, as well as any other actions, such as which files were downloaded or blocked from the monitored sessions.
 
 ## Turn off user notification settings
 
@@ -237,7 +201,7 @@ To export Cloud discovery logs from the cloud discovery dashboard:
 
 ## Supported activities for session policies
 
-Defender for Cloud Apps session policies support activities including monitor only, block all downloads, require step-up authentication, block specific activities, protect files on download, protect uploads of sensitive files, block malware on upload or download, and educate users to protect sensitive files.
+Defender session policies support activities including monitor only, block all downloads, require step-up authentication, block specific activities, protect files on download, protect uploads of sensitive files, block malware on upload or download, and educate users to protect sensitive files.
 
 ### Monitor only
 
@@ -257,7 +221,7 @@ When a user initiates a download, a **Download restricted** message appears for 
 
 The **Require step-up authentication**action is available when the session control type is set to **Block activities**, **Control file download (with inspection)**, or **Control file upload (with inspection)**.
 
-When this action is selected, Defender for Cloud Apps redirects the session to Microsoft Entra Conditional Access for policy reevaluation, whenever the selected activity occurs.
+When this action is selected, Defender redirects the session to Microsoft Entra Conditional Access for policy reevaluation, whenever the selected activity occurs.
 
 Use this option to check claims like multi-factor authentication and device compliance during a session, based on the configured authentication context in Microsoft Entra ID.
 
@@ -284,13 +248,13 @@ All activities from configured apps are monitored and reported in the **Cloud ap
 - Select the **Block**action to block specific activities, or select the **Audit**action and define alert settings to raise alerts for specific activities.
 - Select the **Protect**action to protect files with sensitivity labeling and other protections as per the policy's file filters.
 
-    Sensitivity labels are configured in Microsoft Purview and must be configured to apply encryption for it to appear as an option in the Defender for Cloud Apps session policy.
+    Sensitivity labels are configured in Microsoft Purview and must be configured to apply encryption for it to appear as an option in the Defender session policy.
 
     When you've configured your session policy with a specific label and the user downloads a file that meets the policy's criteria, the label and any corresponding protections and permissions are applied on the file.
 
     The original file remains as it was in the cloud app while the downloaded file is protected. Users who try to access the downloaded file must meet the permission requirements determined by the protection applied.
 
-Defender for Cloud Apps currently supports applying [sensitivity labels from Microsoft Purview Information Protection](azip-integration) for the following file types:
+Defender currently supports applying [sensitivity labels from Microsoft Purview Information Protection](azip-integration) for the following file types:
 
 - **Word**: docm, docx, dotm, dotx
 - **Excel**: xlam, xlsm, xlsx, xltx
@@ -327,7 +291,7 @@ View any files flagged as potential malware in the **Cloud apps &gt; Activity lo
 
 We recommend that you educate users when they're in violation of your policies so that they learn how to comply with your organization's requirements.
 
-Since every enterprise has unique needs and policies, Defender for Cloud Apps allows you to customize a policy's filters and the message displayed to the user when a violation is detected.
+Since every enterprise has unique needs and policies, Defender allows you to customize a policy's filters and the message displayed to the user when a violation is detected.
 
 Give specific guidance to your users, such as providing instructions on how to appropriately label a file, or how to enroll an unmanaged device to ensure files are uploaded successfully.
 

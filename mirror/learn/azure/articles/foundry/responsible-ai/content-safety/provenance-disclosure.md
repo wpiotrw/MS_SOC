@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Content provenance - Azure AI services | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/content-safety/provenance-disclosure
-breadcrumb_path: ../../../breadcrumb/azure-ai/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/133/azure
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure-ai-foundry
-ms.suite: office
-author: PoulChapman
-learn_banner_products:
-- azure
-manager: nitinme
-ms.author: pchapman
-ms.collection: ce-skilling-ai-copilot
-ms.update-cycle: 1825-days
-ms.service: azure-ai-content-safety
 description: Content provenance
-ms.topic: concept-article
-ms.date: 2026-11-17T00:00:00.0000000Z
-ai-usage: ai-assisted
-locale: en-us
-document_id: bc523717-88a8-9d85-180e-e45d0e9f9443
-document_version_independent_id: f7ea63b4-d7e7-a0a3-a482-561319f9c4ea
-original_content_git_url: https://github.com/MicrosoftDocs/azure-ai-docs-pr/blob/live/articles/foundry/responsible-ai/content-safety/provenance-disclosure.md
-site_name: Docs
-depot_name: Learn.azure-ai
-page_type: conceptual
-toc_rel: ../../toc.json
-asset_id: foundry/responsible-ai/content-safety/provenance-disclosure
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/foundry/responsible-ai/content-safety/provenance-disclosure.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/de19c5b8-e208-412e-9238-db3f631dea5b
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8a6e4dad-7050-4ce7-83f9-eb4123577a54
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ea7bf5d6-7154-4ba9-8ebc-59117ccacd49
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/0a5fc323-00ce-4c20-9095-41948f54c83f
+canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/content-safety/provenance-disclosure
 platformId: 7c2ae6bf-1d09-635f-cb58-4754e570c576
 ---
 
-# Content provenance - Azure AI services | Microsoft Learn
+# Content provenance - Azure AI services
 
 As advances in generative AI accelerate the creation and distribution of highly realistic digital content, the ability to understand where information comes from and how it was created becomes increasingly important.
 
@@ -148,7 +103,8 @@ The following table lists current invisible watermarking support for models with
 | Model provider | Models |
 | --- | --- |
 | Anthropic | See [Claude watermarking guidance](../../foundry-models/concepts/claude-models#available-claude-models) for supported models. |
-| Azure OpenAI | gpt-4.1-minigpt-5-minigpt-5-chat-minigpt-5.1gpt-5.1-chatgpt-5.2gpt-5.2-chatgpt-5.4gpt-5.4-minigpt-5.4-nanogpt-5.5gpt-5.5-chatgpt-5.6-solgpt-5.6-chatgpt-5.6-lunagpt-5.6-terragpt-6-solgpt-6-sol-chatgpt-6-astragpt-6-lunagpt-6.1-solgpt-6.1-terragpt-6.2-solgpt-6.2-astra |
+| Azure OpenAI | gpt-4.1-minigpt-5-minigpt-5-chat-minigpt-5.1gpt-5.1-chatgpt-5.2gpt-5.2-chatgpt-5.4gpt-5.4-minigpt-5.4-nanogpt-5.5gpt-5.5-chatgpt-5.6-solgpt-5.6-chatgpt-5.6-lunagpt-5.6-terragpt-6-solgpt-6-sol-chatgpt-6-astragpt-6-lunagpt-6.1-solgpt-6.1-terragpt-6.2-solgpt-6.2-astragpt-6.3-astra |
+| Microsoft AI | MAI-Thinking-2 |
 
 ## How can I detect and interpret provenance information?
 

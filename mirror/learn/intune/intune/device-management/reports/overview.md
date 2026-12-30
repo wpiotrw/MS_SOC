@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Intune Reports - Microsoft Intune | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/intune/device-management/reports/overview
-author: iceorbital
-ms.author: acabello
-breadcrumb_path: /intune/breadcrumb/toc.json
-uhfHeaderId: MSDocsHeader-Intune
-feedback_system: Standard
-ms.service: microsoft-intune
-ms.collection:
-- M365-identity-device-management
 description: Intune provides specific report types with focused views that contain consistent and timely data.
-ms.date: 2026-07-10T00:00:00.0000000Z
-ms.topic: how-to
-ai-usage: ai-assisted
-ms.reviewer: jlynn
-locale: en-us
-document_id: 11ba5689-e786-5575-9800-701bdfe2b4f2
-document_version_independent_id: 11ba5689-e786-5575-9800-701bdfe2b4f2
-original_content_git_url: https://github.com/MicrosoftDocs/memdocs-pr/blob/live/intune/device-management/reports/overview.md
-site_name: Docs
-depot_name: MSDN.memdocs
-page_type: conceptual
-toc_rel: ../../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/MSDN.memdocs/{branchName}{pdfName}
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: device-management/reports/overview
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: intune/device-management/reports/overview.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/a72e95ff-4b4f-4cc1-90c6-7dcba67ff05f
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/24dc3ccd-591a-4415-a1fe-8759afafcb12
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
+canonicalUrl: https://learn.microsoft.com/en-us/intune/device-management/reports/overview
 platformId: 47e35cac-8b11-e2cb-a23d-e717da13f419
 ---
 
-# Microsoft Intune Reports - Microsoft Intune | Microsoft Learn
+# Microsoft Intune Reports - Microsoft Intune
 
 Microsoft Intune reports allow you to more effectively and proactively monitor the health and activity of endpoints across your organization, and also provides other reporting data across Intune. For example, you are able to see reports about device compliance, device health, and device trends. In addition, you can create custom reports to obtain more specific data.
 
@@ -88,6 +50,8 @@ The **Home**, **Dashboard**, and **Apps Overview** panes provide updated tiles t
 ## Device compliance reports
 
 This set of reports focuses on compliance settings in your policies. You can get a list of all the devices that are noncompliant, review device compliance trends, and see the device names and their individual noncompliant settings.
+
+For Windows, these reports can include results from standard device compliance policies and Windows [software compliance policies](../../device-security/compliance/software-compliance-policy-windows) (public preview).
 
 Tip
 
@@ -216,6 +180,8 @@ Note
 This report is also known as the **Per policy device compliance status** report.
 
 This report displays a list of compliance policies with a count of devices that are compliant or not compliant to each policy. After the report has been generated, The top-level details you'll see include:
+
+For Windows, this report can include both standard device compliance policies and software compliance policies.
 
 - Policy name
 - Policy platform

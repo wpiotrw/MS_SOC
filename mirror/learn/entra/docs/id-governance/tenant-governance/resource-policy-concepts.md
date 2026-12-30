@@ -1,46 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Entra resource policy concepts (preview) - Microsoft Entra ID Governance | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/id-governance/tenant-governance/resource-policy-concepts
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-author: OWinfreyATL
-ms.author: owinfrey
-ms.service: entra-id-governance
-manager: dougeby
 description: Understand policy definitions, versions, assignments, parameters, enforcement modes, and permissions in Microsoft Entra resource policy.
-ms.topic: concept-article
-ms.date: 2026-11-11T00:00:00.0000000Z
-ai-usage: ai-generated
-locale: en-us
-document_id: aed5fdbb-edc8-0674-e358-afa9f9a42889
-document_version_independent_id: aed5fdbb-edc8-0674-e358-afa9f9a42889
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/id-governance/tenant-governance/resource-policy-concepts.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: id-governance/tenant-governance/resource-policy-concepts
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/id-governance/tenant-governance/resource-policy-concepts.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57eae307-c3a1-4cac-b645-1a899934bac8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac4b7417-d4c2-43d4-94bf-f22fa1416b34
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5fc61396-d075-4560-aece-fdbda73d243f
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ee561821-1ac7-45a8-9409-6ba5eb7a5b97
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68876bab-7da4-4e70-b295-395b3a255a1f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ad9437c1-8cda-4537-ad69-b4b263652e13
+canonicalUrl: https://learn.microsoft.com/en-us/entra/id-governance/tenant-governance/resource-policy-concepts
 platformId: 4ea233db-3d7b-cdb2-19a8-2e74ac3ae52e
 ---
 
-# Microsoft Entra resource policy concepts (preview) - Microsoft Entra ID Governance | Microsoft Learn
+# Microsoft Entra resource policy concepts (preview) - Microsoft Entra ID Governance
 
 Microsoft Entra resource policy separates the logic that identifies noncompliant requests from the assignment that controls where and how that logic applies. This article explains the shared concepts used across the Microsoft Entra admin center and Microsoft Graph.
 
@@ -115,10 +80,10 @@ Microsoft Entra roles and Microsoft Graph API permissions serve different purpos
 
 | Role | Intended tasks |
 | --- | --- |
-| Resource Policy Administrator | Manage definitions and assignments, and evaluate policies. |
-| Resource Policy Reader | Read definitions and assignments, and inspect policy behavior. |
-| Resource Policy Evaluator | Evaluate policy logic without policy management permissions. |
-| Reports Reader | Read [evaluation audit events](resource-policy-logs). |
+| [Resource Policy Administrator](../../identity/role-based-access-control/permissions-reference#resource-policy-administrator) | Manage definitions and assignments, and evaluate policies. |
+| [Resource Policy Reader](../../identity/role-based-access-control/permissions-reference#resource-policy-reader) | Read definitions and assignments, and inspect policy behavior. |
+| [Resource Policy Evaluator](../../identity/role-based-access-control/permissions-reference#resource-policy-evaluator) | Evaluate policy logic without policy management permissions. |
+| [Reports Reader](../../identity/role-based-access-control/permissions-reference#reports-reader) | Read [evaluation audit events](resource-policy-logs). |
 
 The following Microsoft Graph API permissions cover resource policy tasks and are available as delegated and application permissions:
 

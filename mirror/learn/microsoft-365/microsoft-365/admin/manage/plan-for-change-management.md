@@ -1,71 +1,20 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Modern change management for Microsoft 365 - Overview - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/plan-for-change-management?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-ms.author: mabond
-author: mkbond007
-manager: dansimp
-ms.date: 2026-11-03T00:00:00.0000000Z
-ms.reviewer: sangar
-audience: Admin
-ms.topic: overview
-ms.service: m365-core
-ms.subservice: change-management
-ms.localizationpriority: medium
-ms.collection:
-- Tier2
-- M365-subscription-management
-- Adm_O365
-- Adm_TOC
-- change-management
-ms.custom: 
-search.appverid: MET150
+title: Modern change management for Microsoft 365 - Overview | Microsoft Learn
 description: Proactively plan for change using AI-enabled tools to help your organization assess impact, prioritize work, and make informed decisions.
-ai-usage: ai-assisted
-locale: en-us
-document_id: 4b664eff-6310-678a-3d4a-46090b087217
-document_version_independent_id: 4b664eff-6310-678a-3d4a-46090b087217
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/manage/plan-for-change-management.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/manage/plan-for-change-management
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/change-management/plan-for-change-management?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/manage/plan-for-change-management.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
 platformId: bd9be4ac-01b2-5429-6add-593ea1f2cb01
 ---
 
-# Modern change management for Microsoft 365 - Overview - Microsoft 365 admin | Microsoft Learn
+# Modern change management for Microsoft 365 - Overview
 
 Organizations now operate in an environment of continuous change. Managing continuous service change using traditional management models can be a challenge for IT admins trying to keep pace.
 
 Microsoft is building modern change management solutions, so that IT admins can enable their organizations to proactively plan for change. By using AI enabled tools, admins can assess impact, prioritize work, and make informed decisions. Modern change management capabilities help IT admins manage risk, meet compliance requirements, and adopt Microsoft 365 features with confidence.
 
-This model gives IT admins configurable release options to control rollout timing, an enhanced Message center for clearer and more actionable communications, and two MCP (Model Context Protocol) Servers—Microsoft Release Communications MCP Server and Microsoft MCP for Enterprise—for AI-assisted change planning.
+This model gives IT admins configurable release options to control rollout timing, an enhanced Message center for clearer and more actionable communications, and two MCP (Model Context Protocol) Servers—Microsoft Release Communications MCP Server and Microsoft MCP Server for IT Admins—for AI-assisted change planning.
 
 ## Customize your organization's release experience for Microsoft 365
 
@@ -73,9 +22,11 @@ From the Microsoft 365 admin center, you can choose between various release opti
 
 Important
 
-In November 2026, admins will no longer have the ability to enroll additional users or tenants in [Targeted release](release-options-in-office-365). In January 2027, Targeted release will be retired and no longer available to use. For more information, see [Plan for the retirement of Targeted release](targeted-release-retirement).
+Microsoft is retiring Targeted release for Microsoft 365 services in January 2027 for commercial clouds and February 2027 for government clouds.
 
-We recommend configuring release preferences for Frontier, Standard release, and Deferred release audiences to align with the new release model as Microsoft begins delivering an increasing number of major features through it before Targeted release is retired. For more information, see [Configure Standard and Deferred release options for Microsoft 365](configure-release-options).
+As of November 2026, admins in commercial clouds can no longer add users to, remove users from, or otherwise modify Targeted release enrollment. This enrollment restriction takes effect in government clouds in January 2027. For more information, see [Plan for the retirement of Targeted release](targeted-release-retirement).
+
+Existing users Targeted release enrollments remain in effect until retirement. Microsoft 365 feature updates that currently use Targeted release will transition to Frontier, Standard release, and Deferred release. After retirement, users will receive feature updates according to their configured release preferences. Use Message center to stay informed about upcoming feature releases and changes. For more information, see [Configure Standard and Deferred release options for Microsoft 365](configure-release-options).
 
 ### General availability
 
@@ -87,9 +38,9 @@ Microsoft thoroughly tests and validates all features and services before releas
 
 For more information about modern release options and how to configure them, see [Configure Standard and Deferred release options for Microsoft 365](configure-release-options).
 
-Note
+Important
 
-Currently, Deferred release and Frontier aren't available in government cloud environments. Check this article for future updates regarding availability.
+For customers in GCC, GCC High, and DoD environments, Standard release and Deferred release are the supported release options following the retirement of Targeted release. Currently, Frontier isn't available in government cloud environments. Check this article for future updates regarding availability.
 
 ### Before general availability
 
@@ -116,17 +67,17 @@ AI-enabled organizations use intelligent tooling to accelerate their internal pr
 
 For information on how to start using MRC MCP server, see [Get started with Release Communications MCP Server](mrc-mcp).
 
-## Microsoft MCP Server for Enterprise
+## Microsoft MCP Server for IT Admins
 
-Shift from passively reviewing service updates to actively reasoning over change data. With Microsoft MCP Server for Enterprise, you can give AI agents conversational, read-only access to your organization's Message center and Service Health Dashboard data. The server queries Microsoft Graph using your delegated permissions, so Microsoft Entra security, access controls, and compliance requirements stay in place.
+Shift from passively reviewing service updates to actively reasoning over change data. With Microsoft MCP Server for IT Admins, you can give AI agents conversational, read-only access to your organization's Message center and Service Health Dashboard data. The server queries Microsoft Graph using your delegated permissions, so Microsoft Entra security, access controls, and compliance requirements stay in place.
 
-Use Microsoft MCP Server for Enterprise to:
+Use Microsoft MCP Server for IT Admins to:
 
 - Summarize tenant-relevant Message center posts through natural language
 - Identify changes that affect your organization and determine actions to take
 - Prioritize work by reasoning over change data without leaving your AI workflow
 
-For more information, see [Overview of Microsoft MCP Server for Enterprise - Microsoft Graph](/en-us/graph/mcp-server/overview).
+For more information, see [Overview of Microsoft MCP Server for IT Admins](/en-us/graph/mcp-server/overview).
 
 ## Available workloads for modern change management
 

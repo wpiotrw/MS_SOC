@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Configure Microsoft 365 retention settings to automatically retain or delete content | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/retention-settings
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.date: 2026-09-10T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-data-lifecycle-management
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1023
-ms.collection:
-- purview-compliance
-- SPO_Content
-search.appverid:
-- MOE150
-- MET150
 description: Understand the settings you can configure for Microsoft 365 retention policies and retention labels to retain, archive, or delete your organization's data.
-locale: en-us
-document_id: ea6cf9a8-5c9c-2bb8-3f37-67dfc63ffc83
-document_version_independent_id: ea6cf9a8-5c9c-2bb8-3f37-67dfc63ffc83
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/retention-settings.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: retention-settings
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/retention-settings.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
+canonicalUrl: https://learn.microsoft.com/en-us/purview/retention-settings
 platformId: 8f4ce3bb-bc40-b283-e934-5404a9a18792
 ---
 
-# Configure Microsoft 365 retention settings to automatically retain or delete content | Microsoft Learn
+# Configure Microsoft 365 retention settings to automatically retain or delete content
 
 > 
 > *[Microsoft 365 licensing guidance for security & compliance](https://aka.ms/ComplianceSD).*

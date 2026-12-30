@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Onboard Windows 10 and Windows 11 devices using a local script | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/device-onboarding-script
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords: NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2023-09-13T00:00:00.0000000Z
-audience: ITPro
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-device-onboarding
-ms.collection:
-- purview-compliance
-ms.custom: admindeeplinkCOMPLIANCE
-search.appverid:
-- MET150
 description: Use a local script to deploy the configuration package on devices so that they are onboarded to the service.
-locale: en-us
-document_id: 575f1fe6-0f9d-d938-3703-32f5b4b109de
-document_version_independent_id: 575f1fe6-0f9d-d938-3703-32f5b4b109de
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/device-onboarding-script.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: device-onboarding-script
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/device-onboarding-script.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e0ffb20c-01c6-407b-a9bd-29111652a1dc
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/19ec6774-09b8-473e-a17e-b17b518bbad7
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/3904bce4-d817-48cf-85fd-b6146fca83b7
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ade36b61-c646-4bd8-87ee-f3a843461962
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/device-onboarding-script
 platformId: 3ea63631-d573-6df1-7eaf-46a5b91c496a
 ---
 
-# Onboard Windows 10 and Windows 11 devices using a local script | Microsoft Learn
+# Onboard Windows 10 and Windows 11 devices using a local script
 
 **Applies to:**
 

@@ -1,48 +1,11 @@
 ---
-layout: Conceptual
 title: Indonesia passport number entity definition | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-indonesia-passport-number
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2024-10-08T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sit-definitions
-ms.collection:
-- purview-compliance
-recommendations: false
 description: Indonesia passport number sensitive information type entity definition.
-locale: en-us
-document_id: 5aad4122-9290-5361-fca2-94581427040b
-document_version_independent_id: 5aad4122-9290-5361-fca2-94581427040b
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-defn-indonesia-passport-number.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-defn-indonesia-passport-number
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-defn-indonesia-passport-number.md
-cmProducts: []
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-indonesia-passport-number
 platformId: 936470ab-3720-ee0c-a0ff-edab422b6a21
 ---
 
-# Indonesia passport number entity definition | Microsoft Learn
+# Indonesia passport number entity definition
 
 ## Format
 

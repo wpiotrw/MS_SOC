@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Search for and delete AI application data in eDiscovery | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-search-copilot-data
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Use eDiscovery and the Microsoft Graph Explorer to search for and delete Microsoft Copilot and other AI application activities in user mailboxes.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.update-cycle: 180-days
-ms.date: 2026-06-19T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-- msec-ai-copilot
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: 6bf19e5e-881d-fdfc-0915-b14f978ea062
-document_version_independent_id: 6bf19e5e-881d-fdfc-0915-b14f978ea062
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/edisc-search-copilot-data.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: edisc-search-copilot-data
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/edisc-search-copilot-data.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-search-copilot-data
 platformId: 1cad7102-aec6-927b-1f1e-8a98d3e3f555
 ---
 
-# Search for and delete AI application data in eDiscovery | Microsoft Learn
+# Search for and delete AI application data in eDiscovery
 
 You can use eDiscovery and the Microsoft Graph Explorer to search for and delete user prompts and Microsoft Copilot and other AI solutions in supported applications and services. This feature can help you find and remove sensitive information or inappropriate content included in Copilot and other AI application activities. The eDiscovery search-and-deletion workflow described in this article can also help you respond to a data spillage event, when content containing confidential or malicious information is released through AI-related activity.
 

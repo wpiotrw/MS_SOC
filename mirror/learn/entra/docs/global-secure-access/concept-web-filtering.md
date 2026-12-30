@@ -1,45 +1,11 @@
 ---
-layout: Conceptual
 title: Web filtering in Global Secure Access (V2) - Global Secure Access | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/global-secure-access/concept-web-filtering
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-author: HULKsmashGithub
-ms.author: jayrusso
-ms.service: global-secure-access
-manager: dougeby
 description: Learn how the V2 web filtering object model works in Microsoft Entra Internet Access, including policies, rules, evaluation across security profiles, destination matching, and V1 coexistence.
-ms.topic: concept-article
-ms.date: 2026-10-29T00:00:00.0000000Z
-ms.subservice: entra-internet-access
-ai-usage: ai-assisted
-locale: en-us
-document_id: 876515d2-6929-a9bb-e0be-e8e651a73b6d
-document_version_independent_id: 876515d2-6929-a9bb-e0be-e8e651a73b6d
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/global-secure-access/concept-web-filtering.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: global-secure-access/concept-web-filtering
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/global-secure-access/concept-web-filtering.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/05a837ba-792f-460a-9e68-3842c0ffd1c0
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/6640a16a-1cc5-458f-8945-86702f70af60
+canonicalUrl: https://learn.microsoft.com/en-us/entra/global-secure-access/concept-web-filtering
 platformId: a8403567-0b88-c068-13bd-47e1802e4302
 ---
 
-# Web filtering in Global Secure Access (V2) - Global Secure Access | Microsoft Learn
+# Web filtering in Global Secure Access (V2) - Global Secure Access
 
 Web filtering in Microsoft Entra Internet Access lets you control internet access for your organization based on website categorization, Uniform Resource Locators (URLs), and fully qualified domain names (FQDNs). The V2 object model aligns web filtering with the same policy structure used by other Global Secure Access security features, giving you a single, consistent way to author and manage filtering rules.
 
@@ -148,10 +114,18 @@ A web filtering rule includes the following settings:
 
 - **Rule name, description, and priority**: Rules are evaluated in priority order within the policy.
 - **Status**: Enable or disable the rule.
-- **Source** (optional): Scope the rule to a session type, such as User or Agent.
+- **Source** (optional): Scope the rule to user or agent traffic. For agent traffic, you can narrow the rule to supported local agent types (preview).
 - **HTTP method request** (optional): Scope the rule to specific HTTP methods.
 - **Destination matching**: Specify the URLs, FQDNs, and web categories the rule applies to.
 - **Rule action**: Set the rule to **Allow** or **Block**.
+
+To target specific local agent types, turn on **Source** and select **Agent** under **Session type**. Next to **Agent type**, select **Add agent types**. In the **Select agent types** pane, choose one or more agent types, then select **Add**.
+
+[![Screenshot of the Select agent types pane showing the search field, agent type checkboxes, selected items pane, and Add button.](media/concept-web-filtering/select-agent-types.png)](media/concept-web-filtering/select-agent-types.png#lightbox)
+
+For the current list of supported local agent types on Windows, see the [Microsoft Defender for Endpoint AI agent support matrix](/en-us/defender-endpoint/ai-agent-support-matrix#windows).
+
+For example, to block a local agent type from accessing a website, select that agent type as the source, enter the website URL as the destination, and set the action to **Block**. Both the agent type and the URL must match. User traffic and traffic from other agent types don't match this rule. Other rules or the policy's default action can still block that traffic.
 
 ## Destination matching behavior
 

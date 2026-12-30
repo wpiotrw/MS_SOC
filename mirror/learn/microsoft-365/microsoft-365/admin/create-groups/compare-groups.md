@@ -1,79 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Compare types of groups in Microsoft 365 - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/create-groups/compare-groups?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-ms.reviewer: batre
-ms.date: 2026-02-02T00:00:00.0000000Z
-f1.keywords: CSH
-ms.author: heidip
-author: MicrosoftHeidi
-manager: dansimp
-audience: Admin
-ms.topic: product-comparison
-ms.service: m365-core
-ms.subservice: identity
-ms.localizationpriority: medium
-ms.collection:
-- Tier2
-- scotvorg
-- M365-subscription-management
-- Adm_O365
-- Adm_TOC
-- trust-pod
-ms.custom:
-- AdminSurgePortfolio
-- okr_smb
-- AdminTemplateSet
-- admindeeplinkMAC
-- campaignIDs-batch2
-- m365-groups
-- user-accounts
-search.appverid:
-- BCS160
-- MET150
-- MOE150
-ms.assetid: 758759ad-63ee-4ea9-90a3-39f941897b7d
+title: Compare types of groups in Microsoft 365 | Microsoft Learn
 description: Learn about the types of groups that are available in Microsoft 365
-locale: en-us
-document_id: 1a37b2d3-f63b-a719-565b-a46f2b1f2e96
-document_version_independent_id: e267656e-4bda-f03b-4d9c-d5149ec0a227
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/create-groups/compare-groups.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/create-groups/compare-groups
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/identity/compare-groups?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/create-groups/compare-groups.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68cb9039-df60-49b0-8ef8-89ad96497f63
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/725b6df3-93e8-472d-834e-e7e0d2953d35
-platformId: 4774ae07-993c-74d1-4918-c0a113c27116
+platformId: 255036b2-d0ef-b207-9c35-489e9e6991b7
 ---
 
-# Compare types of groups in Microsoft 365 - Microsoft 365 admin | Microsoft Learn
+# Compare types of groups in Microsoft 365
 
 In the Microsoft 365 admin center, in the [**Groups**](https://go.microsoft.com/fwlink/p/?linkid=2052855) section, you can create and manage these types of groups:
 
@@ -101,7 +36,7 @@ Microsoft 365 groups can be used with Power Automate.
 
 Microsoft 365 Groups are used for collaboration between users, both inside and outside your company. With each Microsoft 365 group, members get a group email and shared workspace for conversations, files, and calendar events, Stream, and a Planner. Microsoft 365 Groups can also be connected to Teams or Viva Engage.
 
-You can add people from outside your organization to a group as long as this feature is [enabled by the administrator](/en-us/microsoft-365/admin/create-groups/manage-guest-access-in-groups). You can also allow external senders to send email to the group email address.
+You can add people from outside your organization to a group as long as this feature is [enabled by the administrator](manage-guest-access-in-groups). You can also allow external senders to send email to the group email address.
 
 Microsoft 365 Groups can be [configured for dynamic membership in Microsoft Entra ID](/en-us/azure/active-directory/users-groups-roles/groups-change-type), allowing group members to be added or removed automatically based on user attributes such as department, location, title, etc.
 
@@ -109,7 +44,7 @@ Microsoft 365 Groups can be accessed through mobile apps such as Outlook for iOS
 
 Group members can send as or send on behalf of the group email address if this feature is [enabled by the administrator](/en-us/previous-versions/microsoft-365/solutions/allow-members-to-send-as-or-send-on-behalf-of-group).
 
-If recipients subscribe to receive group conversations in their inbox, they can delete email messages from the group without removing those messages from the group's shared mailbox. And, if an email is deleted from the group's shared mailbox, it isn't deleted from group members' personal inbox. See [Who can delete email from the Group inbox](/en-us/microsoft-365/admin/create-groups/create-groups#who-can-delete-email-from-the-group-inbox).
+If recipients subscribe to receive group conversations in their inbox, they can delete email messages from the group without removing those messages from the group's shared mailbox. And, if an email is deleted from the group's shared mailbox, it isn't deleted from group members' personal inbox. See [Who can delete email from the Group inbox](create-groups#who-can-delete-email-from-the-group-inbox).
 
 Microsoft 365 Groups support nesting through [dynamic groups in Microsoft Entra ID](/en-us/azure/active-directory/enterprise-users/groups-dynamic-rule-member-of).
 
@@ -133,7 +68,7 @@ Unlike regular distribution groups that contain a defined set of members, the me
 
 ## Security groups
 
-[Security groups](/en-us/microsoft-365/admin/email/create-edit-or-delete-a-security-group) are used for granting access to Microsoft 365 resources, such as SharePoint sites. They can make administration easier because you need only administer the group rather than adding users to each resource individually.
+[Security groups](create-edit-or-delete-a-security-group) are used for granting access to Microsoft 365 resources, such as SharePoint sites. They can make administration easier because you need only administer the group rather than adding users to each resource individually.
 
 Security groups can contain users or devices. Creating a security group for devices can be used with mobile device management services, such as Microsoft Intune.
 

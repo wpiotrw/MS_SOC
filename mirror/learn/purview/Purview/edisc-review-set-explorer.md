@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Search content in a review set with the Advanced review set explorer (preview) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-review-set-explorer
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to use the Advanced review set explorer to query review set data with Kusto Query Language (KQL) in Microsoft Purview eDiscovery.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-29T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: f84cf8b2-489b-5aec-1f3b-f34b85249358
-document_version_independent_id: f84cf8b2-489b-5aec-1f3b-f34b85249358
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/edisc-review-set-explorer.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: edisc-review-set-explorer
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/edisc-review-set-explorer.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/26e1a60c-4ce1-41de-b2d1-e5f3b7e68e6e
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c6f99e62-1cf6-4b71-af9b-649b05f80cce
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ad3bd485-5ca9-4865-afde-baec02586899
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3f56b378-07a9-4fa1-afe8-9889fdc77628
+canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-review-set-explorer
 platformId: 46a88617-f365-a8a0-da23-05d45209acc3
 ---
 
-# Search content in a review set with the Advanced review set explorer (preview) | Microsoft Learn
+# Search content in a review set with the Advanced review set explorer (preview)
 
 The **Advanced review set explorer (preview)** in [Microsoft Purview eDiscovery](edisc) lets reviewers run real-time big data analytics on review set content by using a defined subset of Kusto Query Language (KQL). With the Advanced review set explorer (preview), you can query, filter, and visualize review set data directly in the Microsoft Purview portal without modifying the underlying content. Queries run against the full set of indexed items and return either tabular results or chart visualizations.
 

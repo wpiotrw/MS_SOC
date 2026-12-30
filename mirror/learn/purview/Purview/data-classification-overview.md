@@ -1,58 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Purview Classifiers Overview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-classification-overview
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: libarson
-author: k-reagle
-manager: laurawi
-ms.date: 2026-09-29T00:00:00.0000000Z
-audience: Admin
-ms.topic: overview
-ms.service: purview
-ms.collection:
-- highpri
-- purview-compliance
-- m365solution-mip
-- m365initiative-compliance
-- highpri
-ms.custom:
-- admindeeplinkDEFENDER
-- sfi-ga-nochange
-- msecd-doc-authoring-1028
-search.appverid:
-- MOE150
-- MET150
 description: Learn how to discover, create, inspect, and manage Microsoft Purview classifiers to identify sensitive content and understand classifier capabilities.
-ai-usage: ai-assisted
-locale: en-us
-document_id: 5e0184e1-20f1-73e4-737b-051cb2a38817
-document_version_independent_id: 5e0184e1-20f1-73e4-737b-051cb2a38817
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-classification-overview.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-classification-overview
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-classification-overview.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-classification-overview
 platformId: d4f194af-3be4-1bfa-af52-b8f325ba2e81
 ---
 
-# Microsoft Purview Classifiers Overview | Microsoft Learn
+# Microsoft Purview Classifiers Overview
 
 Microsoft Purview classifiers help administrators identify sensitive content so they can protect and manage it. The Classifiers page brings classification types together in one experience where you can discover, create, inspect, and manage classifiers.
 

@@ -1,44 +1,11 @@
 ---
-layout: Conceptual
 title: Transition from Disable Rules to Exemptions - Microsoft Defender for Cloud | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/defender-for-cloud/transition-disable-rules-exemptions
-breadcrumb_path: /azure/breadcrumb/defender-for-cloud/toc.json
-feedback_help_link_url: https://techcommunity.microsoft.com/t5/microsoft-defender-for-cloud/bd-p/MicrosoftDefenderCloud
-feedback_help_link_type: ask-the-community
-permissioned-type: public
-feedback_product_url: ''
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
-adobe-target: true
-author: noa-cafri-microsoft
-ms.author: noacafri
-ms.service: defender-for-cloud
 description: Learn how to migrate from disable rules to exemptions in Microsoft Defender for Cloud. Grouped recommendations are deprecated in favor of individual recommendations.
-ms.topic: how-to
-ms.date: 2026-07-03T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1013
-locale: en-us
-document_id: 0e832857-4dca-2532-e601-095a6035011e
-document_version_independent_id: f744a74d-2365-180c-3e1a-79ec883d5e7a
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-for-cloud/transition-disable-rules-exemptions.md
-site_name: Docs
-depot_name: Learn.defender-for-cloud
-page_type: conceptual
-toc_rel: toc.json
-feedback_system: None
-asset_id: defender-for-cloud/transition-disable-rules-exemptions
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-for-cloud/transition-disable-rules-exemptions.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8e3fdb08-a059-4277-98f6-c0e21e940707
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/88291526-9c74-4f87-878c-de0a82134421
+canonicalUrl: https://learn.microsoft.com/en-us/azure/defender-for-cloud/transition-disable-rules-exemptions
 platformId: 287371a4-5c99-ddd9-110b-1c250ab0bd22
 ---
 
-# Transition from Disable Rules to Exemptions - Microsoft Defender for Cloud | Microsoft Learn
+# Transition from Disable Rules to Exemptions - Microsoft Defender for Cloud
 
 Microsoft Defender for Cloud is changing its recommendation model from grouped recommendations to individual recommendations. Use this guidance to migrate your existing disable rules to the new exemption model. It maps each disable rule type to its exemption equivalent and outlines the steps to complete the migration before grouped recommendations are deprecated.
 
@@ -58,7 +25,7 @@ In the old model, grouped recommendations use **disable rules** to suppress find
 
 [![Screenshot showing the disable rules interface for sub-assessment recommendations.](media/transition-disable-rules-exemptions/disable-rules.png)](media/transition-disable-rules-exemptions/disable-rules.png#lightbox)
 
-In the new model, individual and risk-based recommendations use **exemption rules**. For more information, see [Exempt resources at scale](exempt-resources-at-scale) and [Exempt resources from recommendations](exempt-resource).
+In the new model, individual and risk-based recommendations use **exemption rules**. For more information, see [Manage exemptions](exempt-resource).
 
 Disable rules that you created for grouped recommendations aren't supported in the new model.
 
@@ -104,7 +71,7 @@ Use the following steps to migrate your existing disable rules to exemptions.
     | where filters != ""
     ```
 2. **Translate to exemption conditions**: Use the preceding mapping table to convert each rule to its exemption equivalent.
-3. **Create the exemptions**: To create and manage exemptions, see [Exempt resources at scale](exempt-resources-at-scale) and [Exempt resources from recommendations](exempt-resource).
+3. **Create the exemptions**: To create and manage exemptions, see [Manage exemptions](exempt-resource).
 
     [![Screenshot showing how to create a new exemption in Defender for Cloud.](media/transition-disable-rules-exemptions/create-new-exemption.png)](media/transition-disable-rules-exemptions/create-new-exemption.png#lightbox)
 4. **Prefer reusable rules**: Where possible, use broader exemption conditions that apply across multiple recommendations to reduce duplication.

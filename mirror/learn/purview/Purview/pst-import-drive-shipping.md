@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Use drive shipping to import PST files | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/pst-import-drive-shipping
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Admin can learn how to bulk-import PST files to Microsoft 365 mailboxes by copying PST files to a hard drive and then shipping it to Microsoft.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-04-06T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-exchange-legacy
-ms.collection:
-- purview-compliance
-- import
-search.appverid:
-- MOE150
-- MET150
-ai-usage: ai-assisted
-locale: en-us
-document_id: 0c2623c7-5228-f181-1a5c-6f86c1f777c0
-document_version_independent_id: 0c2623c7-5228-f181-1a5c-6f86c1f777c0
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/pst-import-drive-shipping.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: pst-import-drive-shipping
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/pst-import-drive-shipping.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/de8ce683-cbe1-461b-bae7-77db0888ec6d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/a06cf482-4ca9-4582-a142-bcf842258d42
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/pst-import-drive-shipping
 platformId: 652b1f8c-b538-febe-6407-df61544bee01
 ---
 
-# Use drive shipping to import PST files | Microsoft Learn
+# Use drive shipping to import PST files
 
 **This article is for administrators. Are you trying to import PST files to your own mailbox? See [Import email, contacts, and calendar from an Outlook .pst file](https://go.microsoft.com/fwlink/p/?LinkID=785075).**
 

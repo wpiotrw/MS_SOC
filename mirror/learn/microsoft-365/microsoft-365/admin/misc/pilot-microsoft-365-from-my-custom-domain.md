@@ -1,77 +1,21 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Pilot Microsoft 365 from my custom domain - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/misc/pilot-microsoft-365-from-my-custom-domain?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- CSH
-ms.author: frankroj
-author: frankroj
-manager: dansimp
-ms.date: 2026-04-23T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: m365-core
-ms.subservice: domains
-ms.localizationpriority: medium
-ms.collection:
-- Tier2
-- scotvorg
-- Adm_O365
-- Adm_TOC
-- operations-pod
-ms.custom:
-- admindeeplinkMAC
-- admindeeplinkEXCHANGE
-search.appverid:
-- BCS160
-- MET150
-- MOE150
+title: Pilot Microsoft 365 from my custom domain | Microsoft Learn
 description: Learn how to pilot email functionality from my custom domain to a Microsoft 365 mailbox by using only two test accounts.
-locale: en-us
-document_id: 738692b6-47ec-2a49-e576-bb6ff0cd3471
-document_version_independent_id: c9d7a0ad-2db4-dda1-6021-831e5bb38098
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/misc/pilot-microsoft-365-from-my-custom-domain.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/misc/pilot-microsoft-365-from-my-custom-domain
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/domains/pilot-microsoft-365-from-my-custom-domain?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/misc/pilot-microsoft-365-from-my-custom-domain.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-platformId: 5310e671-6439-8609-8192-65519bd409da
+platformId: d09a0065-84cd-ec10-6ca9-1a96e8681a8f
 ---
 
-# Pilot Microsoft 365 from my custom domain - Microsoft 365 admin | Microsoft Learn
+# Pilot Microsoft 365 from my custom domain
 
 You can pilot Microsoft 365 with these requirements and limitations:
 
 - Your current email provider must provide email forwarding.
 - You must manage your Microsoft 365 DNS records at your DNS hosting provider, rather than have Microsoft 365 manage these records for you.
 
-    To learn more, see [Add DNS records to connect your domain](../get-help-with-domains/create-dns-records-at-any-dns-hosting-provider).
+    To learn more, see [Add DNS records to connect your domain](create-dns-records-at-any-dns-hosting-provider).
 - Free/busy information for users on the other email server is not available.
 - Admins can't administer all user accounts from a single location.
 - Users might not be able to use Microsoft 365 spam filtering.
@@ -167,7 +111,7 @@ Click **Next**, and follow the instructions in the wizard. Click the **Help** or
 
 ### Step 7: Update DNS records at your DNS hosting provider
 
-Sign in to your DNS hosting provider's website, and follow the instructions at [Add DNS records to connect your domain](../get-help-with-domains/create-dns-records-at-any-dns-hosting-provider).
+Sign in to your DNS hosting provider's website, and follow the instructions at [Add DNS records to connect your domain](create-dns-records-at-any-dns-hosting-provider).
 
 **Make the following two exceptions:**
 

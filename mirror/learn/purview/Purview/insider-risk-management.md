@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about Insider Risk Management | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to help minimize risk in your organization with Insider Risk Management in Microsoft Purview.
-keywords: Microsoft 365, Microsoft Purview, insider risk, risk management, compliance
-ms.service: purview
-ms.subservice: purview-insider-risk-management
-ms.topic: article
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-26T00:00:00.0000000Z
-audience: itpro
-ms.collection:
-- highpri
-- purview-compliance
-- m365solution-insiderrisk
-- m365initiative-compliance
-- highpri
-locale: en-us
-document_id: 82b27e81-1adb-3ff6-63da-49fc1fe08fa5
-document_version_independent_id: 82b27e81-1adb-3ff6-63da-49fc1fe08fa5
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/insider-risk-management.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: insider-risk-management
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/insider-risk-management.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management
 platformId: a0d5f9d0-1d4b-0087-32c4-93612849ff59
 ---
 
-# Learn about Insider Risk Management | Microsoft Learn
+# Learn about Insider Risk Management
 
 Important
 

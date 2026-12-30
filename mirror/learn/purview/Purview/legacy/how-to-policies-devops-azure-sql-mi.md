@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: Manage access to Azure SQL MI system health and performance using Microsoft Purview DevOps policies, a type of RBAC policies. | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-policies-devops-azure-sql-mi
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Use Microsoft Purview DevOps policies to provision access to Azure SQL Managed Instance system metadata, so IT operations personnel can monitor performance, health and audit security, while limiting the insider threat.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: vlrodrig
-ms.service: purview
-ms.subservice: purview-data-governance-classic
-ms.topic: how-to
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-locale: en-us
-document_id: c58bb00d-9f14-c25f-6cbf-804df36c0046
-document_version_independent_id: c58bb00d-9f14-c25f-6cbf-804df36c0046
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/legacy/how-to-policies-devops-azure-sql-mi.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: legacy/how-to-policies-devops-azure-sql-mi
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/legacy/how-to-policies-devops-azure-sql-mi.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cbe4ca68-43ac-4375-aba5-5945a6394c20
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ced846cc-6a3c-4c8f-9dfb-3de0e90e2742
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-policies-devops-azure-sql-mi
 platformId: c48df0bf-a59a-c745-868f-d6ec9402f7d0
 ---
 
-# Manage access to Azure SQL MI system health and performance using Microsoft Purview DevOps policies, a type of RBAC policies. | Microsoft Learn
+# Manage access to Azure SQL MI system health and performance using Microsoft Purview DevOps policies, a type of RBAC policies.
 
 Important
 

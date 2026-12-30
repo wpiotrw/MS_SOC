@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Use sensitivity labels as conditions in DLP policies | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-sensitivity-label-as-condition
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-08-17T00:00:00.0000000Z
-audience: ITPro
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- purview-compliance
-- SPO_Content
-search.appverid:
-- MET150
-ms.custom:
-- seo-marvel-apr2020
 description: Learn about the services and item types that you can use sensitivity labels as conditions in data loss protection policies
-locale: en-us
-document_id: 0613598c-e283-e33a-ce99-6d926ffeea24
-document_version_independent_id: 0613598c-e283-e33a-ce99-6d926ffeea24
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-sensitivity-label-as-condition.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-sensitivity-label-as-condition
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-sensitivity-label-as-condition.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7428317a-e6c2-4461-ad3e-8a8ad3608734
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e4f59707-f107-48f2-8d75-0afd91868cd7
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-sensitivity-label-as-condition
 platformId: 6d1b0157-bcff-bd90-46fa-4c5105aca6ae
 ---
 
-# Use sensitivity labels as conditions in DLP policies | Microsoft Learn
+# Use sensitivity labels as conditions in DLP policies
 
 You can use [sensitivity labels](sensitivity-labels) as a condition in DLP policies for these locations:
 

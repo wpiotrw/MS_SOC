@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Add search results to a review set in eDiscovery | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-search-add-to-review-set
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about adding search results to a review set, including sampling options, for a case in eDiscovery in the Microsoft Purview portal.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-29T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: 5b571c0e-0900-b029-5c2e-092958659960
-document_version_independent_id: 5b571c0e-0900-b029-5c2e-092958659960
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/edisc-search-add-to-review-set.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: edisc-search-add-to-review-set
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/edisc-search-add-to-review-set.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-search-add-to-review-set
 platformId: f775f183-61c2-489f-020e-f76e1f283ebb
 ---
 
-# Add search results to a review set in eDiscovery | Microsoft Learn
+# Add search results to a review set in eDiscovery
 
 When you're satisfied with the results of a search and ready to review and analyze the results, add them to a review set in the case. You can add all search results or configure sampling to add a statistically representative subset based on confidence or percentage. Copying the original data to the review set also facilitates the review and analysis process by providing you with advanced analytics tools such as themes detection, near-duplicate detection, and email thread identification.
 

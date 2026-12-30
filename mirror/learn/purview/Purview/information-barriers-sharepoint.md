@@ -1,58 +1,11 @@
 ---
-layout: Conceptual
 title: Use Information Barriers with SharePoint | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/information-barriers-sharepoint
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about associating segments with a site, and what happens when segments are associated with a site.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-03-30T00:00:00.0000000Z
-audience: Admin
-f1.keywords:
-- CSH
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-information-barriers
-ms.custom:
-- admindeeplinkSPO
-- sfi-ga-nochange
-- sfi-image-nochange
-search.appverid:
-- SPO160
-- BSA160
-- GSP150
-- MET150
-ms.collection:
-- purview-compliance
-- M365-collaboration
-ai-usage: ai-assisted
-locale: en-us
-document_id: b3c86d83-4ba7-d7e3-578e-ae0a47dbbc6e
-document_version_independent_id: b3c86d83-4ba7-d7e3-578e-ae0a47dbbc6e
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/information-barriers-sharepoint.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: information-barriers-sharepoint
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/information-barriers-sharepoint.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/information-barriers-sharepoint
 platformId: 7b94accc-f243-ad5b-a91b-fc5c1b5c7c35
 ---
 
-# Use Information Barriers with SharePoint | Microsoft Learn
+# Use Information Barriers with SharePoint
 
 [Microsoft Purview Information Barriers (IB)](information-barriers) are policies that prevent users from communicating and collaborating with each other. This article covers IB behavior in SharePoint.
 

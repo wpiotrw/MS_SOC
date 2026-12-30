@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Get Started Understanding and Using Microsoft Purview solutions work together | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/purview-where-to-start
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how Microsoft Purview data security, data governance, and data compliance solutions work together to protect, govern, and manage your organization's data in the era of AI.
-keywords: Microsoft Purview, data security, data governance, data compliance, AI, solutions
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-audience: ITPro
-ms.topic: concept-article
-ms.service: purview
-search.appverid:
-- MET150
-ms.collection:
-- purview-compliance
-- essentials-compliance
-- essentials-overview
-ai-usage: ai-generated
-ms.date: 2026-06-16T00:00:00.0000000Z
-locale: en-us
-document_id: ad257e4f-40c6-4cd3-c26a-f4bf0f7500b8
-document_version_independent_id: ad257e4f-40c6-4cd3-c26a-f4bf0f7500b8
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/purview-where-to-start.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: purview-where-to-start
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/purview-where-to-start.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/07bb3e10-d135-43ff-bc8b-360497cb39fa
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/12e559b9-eaf6-4aee-9af7-62334e15f863
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
+canonicalUrl: https://learn.microsoft.com/en-us/purview/purview-where-to-start
 platformId: 97660444-98dd-5c7d-5f5d-8def87c461c4
 ---
 
-# Get Started Understanding and Using Microsoft Purview solutions work together | Microsoft Learn
+# Get Started Understanding and Using Microsoft Purview solutions work together
 
 Microsoft Purview brings together [data security](purview-security), [data governance](data-governance-overview), and [data compliance](purview-compliance) solutions in a [unified platform, the Microsoft Purview portal](purview-portal). These solutions share capabilities, exchange signals, and reinforce each other to give your organization comprehensive visibility and control over its data.
 

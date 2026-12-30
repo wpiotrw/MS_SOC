@@ -1,47 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Purview Data Sharing FAQ | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-data-share-faq
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Microsoft Purview Data Sharing frequently asked questions (FAQ) and answers.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: sidontha
-ms.service: purview
-ms.subservice: purview-data-governance-classic
-ms.topic: how-to
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-locale: en-us
-document_id: 0ac2864a-6c31-add6-4448-70c0346bdeef
-document_version_independent_id: 0ac2864a-6c31-add6-4448-70c0346bdeef
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/legacy/how-to-data-share-faq.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: legacy/how-to-data-share-faq
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/legacy/how-to-data-share-faq.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7cf8f81d-2989-4e5d-aa91-5191d10a3323
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1cb9c90f-9a3f-4389-8367-0a20c542621f
+canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-data-share-faq
 platformId: 6edc31e8-a4e8-9538-7002-b09f04554f19
 ---
 
-# Microsoft Purview Data Sharing FAQ | Microsoft Learn
+# Microsoft Purview Data Sharing FAQ
 
 Important
 

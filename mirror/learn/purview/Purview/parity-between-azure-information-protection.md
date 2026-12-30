@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Purview Information Protection for Office 365 operated by 21Vianet | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/parity-between-azure-information-protection
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-ms.reviewer: tommoser
-manager: laurawi
-ms.date: 2026-10-26T00:00:00.0000000Z
-audience: Admin
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-encryption
-ms.collection:
-- purview-compliance
 description: Learn how to configure Microsoft Purview Information Protection for tenants in China.
-locale: en-us
-document_id: 5e3f2697-b8a4-edbb-0d82-cd4d6c4290de
-document_version_independent_id: 5e3f2697-b8a4-edbb-0d82-cd4d6c4290de
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/parity-between-azure-information-protection.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: parity-between-azure-information-protection
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/parity-between-azure-information-protection.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/6ab06385-661e-4214-8870-bbe4071c960d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/131ba09e-4280-4ae7-8622-1f9f1c0daad1
+canonicalUrl: https://learn.microsoft.com/en-us/purview/parity-between-azure-information-protection
 platformId: 730d60b1-4222-dcf7-fd7d-175746ee1fbd
 ---
 
-# Microsoft Purview Information Protection for Office 365 operated by 21Vianet | Microsoft Learn
+# Microsoft Purview Information Protection for Office 365 operated by 21Vianet
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

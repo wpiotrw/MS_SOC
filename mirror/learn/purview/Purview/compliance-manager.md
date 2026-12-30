@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Purview Compliance Manager | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/compliance-manager
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2025-12-03T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-compliance-manager
-ms.collection:
-- purview-compliance
-- m365solution-compliancemanager
-- m365initiative-compliance
-- highpri
-ms.custom: admindeeplinkCOMPLIANCE
-search.appverid:
-- MOE150
-- MET150
 description: Microsoft Purview Compliance Manager helps organizations automatically assess and manage compliance across their multicloud environment.
-locale: en-us
-document_id: 02b4acb3-49cc-465e-96b9-364f0dd8f279
-document_version_independent_id: 02b4acb3-49cc-465e-96b9-364f0dd8f279
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/compliance-manager.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: compliance-manager
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/compliance-manager.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/eab1aabc-e18c-405b-ac29-e35eb0b15e3b
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/574d2eb1-e22a-49c0-b4eb-64e86dbeee6b
+canonicalUrl: https://learn.microsoft.com/en-us/purview/compliance-manager
 platformId: be30a9f4-a68b-5a32-8eae-586cc4116f27
 ---
 
-# Microsoft Purview Compliance Manager | Microsoft Learn
+# Microsoft Purview Compliance Manager
 
 ## What is Compliance Manager?
 

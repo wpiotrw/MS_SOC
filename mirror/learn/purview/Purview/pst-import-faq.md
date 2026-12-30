@@ -1,64 +1,11 @@
 ---
-layout: FAQ
 title: Importing PST files FAQ | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/pst-import-faq
-summary: >
-  <p><strong>This article is for administrators. Do you want to import PST files to your own mailbox? See <a href="https://go.microsoft.com/fwlink/p/?LinkID=785075">Import email, contacts, and calendar from an Outlook .pst file</a></strong></p>
-
-  <p>This article answers frequently asked questions about importing PST files to Microsoft 365 mailboxes. For requirements, limits, and planning guidance, see <a href="pst-import-overview">Learn about importing PST files</a>.</p>
-
-  <p>For step-by-step instructions, see <a href="pst-import-network-upload">Use network upload to import PST files</a> or <a href="pst-import-drive-shipping">Use drive shipping to import PST files</a>. To learn about filtering imported data, see <a href="pst-import-filter-data">Filter data when importing PST files</a>.</p>
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-ms.date: 2026-04-06T00:00:00.0000000Z
 description: Frequently asked questions for administrators about importing PST files to Microsoft 365 mailboxes.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-audience: Admin
-ms.topic: faq
-ms.service: purview
-ms.subservice: purview-exchange-legacy
-ms.collection:
-- purview-compliance
-- import
-search.appverid:
-- MOE150
-- MED150
-- MET150
-ms.assetid: 2fe71b05-f5a2-4182-ade7-4dc5cabdfd51
-ms.custom: seo-marvel-apr2020
-locale: en-us
-document_id: a9a1ed8f-4c70-8dd7-4ce6-bff647e8cf74
-document_version_independent_id: a9a1ed8f-4c70-8dd7-4ce6-bff647e8cf74
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/pst-import-faq.yml
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: faq
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: pst-import-faq
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/pst-import-faq.yml
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/pst-import-faq
 platformId: 8c06f2cb-66bb-4816-9e29-f910d76fd521
 ---
 
-# Importing PST files FAQ | Microsoft Learn
+# Importing PST files FAQ
 
 **This article is for administrators. Do you want to import PST files to your own mailbox? See [Import email, contacts, and calendar from an Outlook .pst file](https://go.microsoft.com/fwlink/p/?LinkID=785075)**
 

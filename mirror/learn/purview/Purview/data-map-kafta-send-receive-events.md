@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Publish and Process Atlas Kafka topics messages through Event Hubs | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-map-kafta-send-receive-events
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: blessonj
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-map
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Learn how to use Event Hubs and a .NET Core application to send and receive events to and from Microsoft Purview Apache Atlas Kafka topics.
-locale: en-us
-document_id: 04d2f642-cc7c-642c-b92a-432b59138078
-document_version_independent_id: 04d2f642-cc7c-642c-b92a-432b59138078
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-map-kafta-send-receive-events.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-map-kafta-send-receive-events
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-map-kafta-send-receive-events.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f0234678-3067-4edc-abf7-8142d54bb7d2
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7696cda6-0510-47f6-8302-71bb5d2e28cf
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b0f4f6b9-28ed-4892-be4e-517310289c68
-- https://authoring-docs-microsoft.poolparty.biz/devrel/69c76c32-967e-4c65-b89a-74cc527db725
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-map-kafta-send-receive-events
 platformId: 9a6b1a75-13cc-7a96-eac3-f436f7cf400d
 ---
 
-# Publish and Process Atlas Kafka topics messages through Event Hubs | Microsoft Learn
+# Publish and Process Atlas Kafka topics messages through Event Hubs
 
 Important
 
@@ -172,6 +127,7 @@ Next create a C# .NET console application in Visual Studio:
 ### Sample code that creates an sql table with two columns using a Create Entity JSON message
 
 ```json
+	
 	{
     "msgCreatedBy":"nayenama",
     "message":{
@@ -401,6 +357,35 @@ We'll use Azure Storage as the checkpoint store. Use the following steps to crea
 ### An example of a Message received from Microsoft Purview
 
 ```json
-{"version":	{"version":"1.0.0",	 "versionParts":[1]	},	 "msgCompressionKind":"NONE",	 "msgSplitIdx":1,	 "msgSplitCount":1,	 "msgSourceIP":"10.244.155.5",	 "msgCreatedBy":	 "",	 "msgCreationTime":1618588940869,	 "message":{		"type":"ENTITY_NOTIFICATION_V2",		"entity":{			"typeName":"azure_sql_table",				"attributes":{					"owner":"admin",					"createTime":0,					"qualifiedName":"mssql://nayenamakafka.eventhub.sql.net/salespool/dbo/SalesOrderTable",					"name":"SalesOrderTable",					"description":"Sales Order Table"					},					"guid":"ead5abc7-00a4-4d81-8432-d5f6f6f60000",					"status":"ACTIVE",					"displayText":"SalesOrderTable"				},				"operationType":"ENTITY_UPDATE",				"eventTime":1618588940567			}
+{
+	"version":
+		{"version":"1.0.0",
+		 "versionParts":[1]
+		},
+		 "msgCompressionKind":"NONE",
+		 "msgSplitIdx":1,
+		 "msgSplitCount":1,
+		 "msgSourceIP":"10.244.155.5",
+		 "msgCreatedBy":
+		 "",
+		 "msgCreationTime":1618588940869,
+		 "message":{
+			"type":"ENTITY_NOTIFICATION_V2",
+			"entity":{
+				"typeName":"azure_sql_table",
+					"attributes":{
+						"owner":"admin",
+						"createTime":0,
+						"qualifiedName":"mssql://nayenamakafka.eventhub.sql.net/salespool/dbo/SalesOrderTable",
+						"name":"SalesOrderTable",
+						"description":"Sales Order Table"
+						},
+						"guid":"ead5abc7-00a4-4d81-8432-d5f6f6f60000",
+						"status":"ACTIVE",
+						"displayText":"SalesOrderTable"
+					},
+					"operationType":"ENTITY_UPDATE",
+					"eventTime":1618588940567
+				}
 }
 ```

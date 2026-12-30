@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about retention for Teams | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/retention-policies-teams
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.date: 2026-06-03T00:00:00.0000000Z
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-lifecycle-management
-ms.collection:
-- purview-compliance
-- m365copilot
-- SPO_Content
-search.appverid:
-- MOE150
-- MET150
 description: Learn about Microsoft 365 retention policies that apply to Microsoft Teams so you can manage automatic retention or deletion of Teams messages and call logs for your organization.
-locale: en-us
-document_id: f5eb683b-55b6-d5b2-9435-7ce437a2b63b
-document_version_independent_id: f5eb683b-55b6-d5b2-9435-7ce437a2b63b
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/retention-policies-teams.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: retention-policies-teams
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/retention-policies-teams.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
+canonicalUrl: https://learn.microsoft.com/en-us/purview/retention-policies-teams
 platformId: aeef47e6-7c95-3f3a-1281-43299c808c80
 ---
 
-# Learn about retention for Teams | Microsoft Learn
+# Learn about retention for Teams
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

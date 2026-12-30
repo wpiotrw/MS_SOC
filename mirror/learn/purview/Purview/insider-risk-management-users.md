@@ -1,50 +1,11 @@
 ---
-layout: Conceptual
 title: Manage the workflow with the Insider Risk Management users dashboard | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-users
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to use the Insider Risk Management Users dashboard to review users with triggering indicators, risk scores, and active alerts as part of the investigation workflow.
-keywords: Microsoft 365, Microsoft Purview, insider risk, risk management, compliance
-ms.service: purview
-ms.subservice: purview-insider-risk-management
-ms.topic: how-to
-f1.keywords:
-- NOCSH
-ms.author: joibarr
-author: k-reagle
-manager: laurawi
-ms.date: 2026-11-13T00:00:00.0000000Z
-audience: itpro
-ms.collection:
-- purview-compliance
-ms.custom: msecd-doc-authoring-1032, admindeeplinkCOMPLIANCE, sfi-image-nochange
-ai-usage: ai-assisted
-locale: en-us
-document_id: fafa165a-2720-7d2e-ca0c-95f97ad9c6a9
-document_version_independent_id: fafa165a-2720-7d2e-ca0c-95f97ad9c6a9
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/insider-risk-management-users.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: insider-risk-management-users
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/insider-risk-management-users.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
+canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-users
 platformId: 468a4ba1-b34c-b679-e7d1-4ddf14a06ab8
 ---
 
-# Manage the workflow with the Insider Risk Management users dashboard | Microsoft Learn
+# Manage the workflow with the Insider Risk Management users dashboard
 
 Important
 

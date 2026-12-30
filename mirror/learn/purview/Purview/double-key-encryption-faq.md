@@ -1,52 +1,11 @@
 ---
-layout: FAQ
 title: Double Key Encryption FAQ | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/double-key-encryption-faq
-summary: >
-  <p>&quot;Have questions about how Double Key Encryption works that we didn't cover elsewhere? Check for an answer here.&quot;</p>
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: This article contains frequently asked questions and answers about Microsoft Purview Double Key Encryption.
-author: kreagle
-ms.author: k-reagle
-manager: laurawi
-ms.date: 2025-01-10T00:00:00.0000000Z
-audience: Admin
-ms.topic: faq
-ms.service: purview
-ms.subservice: purview-encryption
-ms.reviewer: laurawi
-ms.collection:
-- purview-compliance
-locale: en-us
-document_id: f0442f4b-8ffe-22c6-51a2-980d6bce0e54
-document_version_independent_id: f0442f4b-8ffe-22c6-51a2-980d6bce0e54
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/double-key-encryption-faq.yml
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: faq
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: double-key-encryption-faq
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/double-key-encryption-faq.yml
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/19e6356c-ba1e-4d22-9557-6222c183f04d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e93f3d5f-c77d-4365-a7fb-c9f2234416c7
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/01e6eca5-e701-4cd9-a21f-56c9258f473e
-- https://authoring-docs-microsoft.poolparty.biz/devrel/62e8d07a-cc62-4934-b30b-e168a571e51d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/double-key-encryption-faq
 platformId: f0d65c2c-ea1a-5047-5886-3164b413ef74
 ---
 
-# Double Key Encryption FAQ | Microsoft Learn
+# Double Key Encryption FAQ
 
 "Have questions about how Double Key Encryption works that we didn't cover elsewhere? Check for an answer here."
 

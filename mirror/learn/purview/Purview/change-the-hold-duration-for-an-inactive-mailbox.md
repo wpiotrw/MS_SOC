@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Change the hold duration for an inactive mailbox | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/change-the-hold-duration-for-an-inactive-mailbox
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.date: 2024-03-26T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-mailboxes
-ms.collection:
-- purview-compliance
-search.appverid:
-- MOE150
-- MET150
-ms.assetid: bdee24ed-b8cf-4dd0-92ae-b86ec4661e6b
-ms.custom:
-- seo-marvel-apr2020
 description: After an Office 365 mailbox is made inactive, change the duration of the hold or Office 365 retention policy assigned to the inactive mailbox.
-locale: en-us
-document_id: 9875bb55-6978-4178-5ef8-6704b8861038
-document_version_independent_id: 9875bb55-6978-4178-5ef8-6704b8861038
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/change-the-hold-duration-for-an-inactive-mailbox.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: change-the-hold-duration-for-an-inactive-mailbox
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/change-the-hold-duration-for-an-inactive-mailbox.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cf9b82c5-b6dc-45f3-b005-b1bc5fc03bea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0c85d34e-bfd2-4466-957c-f0b61e9692df
+canonicalUrl: https://learn.microsoft.com/en-us/purview/change-the-hold-duration-for-an-inactive-mailbox
 platformId: 17431206-bd9a-55cb-da5b-56a7b71d7807
 ---
 
-# Change the hold duration for an inactive mailbox | Microsoft Learn
+# Change the hold duration for an inactive mailbox
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

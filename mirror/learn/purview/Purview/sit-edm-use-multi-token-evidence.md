@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Use multi-token matching for corroborative evidence in EDM SITs | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-edm-use-multi-token-evidence
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-sensitive-information-types
-ms.date: 2023-12-11T00:00:00.0000000Z
-ms.collection:
-- purview-compliance
-search.appverid:
-- MOE150
-- MET150
 description: Learn how to use multi-token matching for exact data match sensitive information types.
-ms.custom: seo-marvel-apr2020
-locale: en-us
-document_id: e9c1be5b-e136-cd99-53dd-0ccf3c9fe0f4
-document_version_independent_id: e9c1be5b-e136-cd99-53dd-0ccf3c9fe0f4
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-edm-use-multi-token-evidence.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-edm-use-multi-token-evidence
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-edm-use-multi-token-evidence.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/a3955c7b-f5ee-420d-aff5-d7119738f38b
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b31948f4-2f38-404b-ac93-c3c8c5b3ae33
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-edm-use-multi-token-evidence
 platformId: 90d2d0c8-165c-760e-fea7-da7df1da183d
 ---
 
-# Use multi-token matching for corroborative evidence in EDM SITs | Microsoft Learn
+# Use multi-token matching for corroborative evidence in EDM SITs
 
 To use multi-token matching to identify corroborative evidence for your EDM sensitive information types, you must explicitly opt in for multi-token support for each multi-token corroborative evidence field. You can do this either through the new EDM UI experience or through the schema XML update process. Following are the steps for each method.
 

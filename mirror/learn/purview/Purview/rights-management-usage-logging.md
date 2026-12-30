@@ -1,50 +1,11 @@
 ---
-layout: Conceptual
 title: Usage logging for the Azure Rights Management service | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/rights-management-usage-logging
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-ms.reviewer: tommoser
-manager: laurawi
-ms.date: 2026-09-01T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-encryption
-ms.collection:
-- purview-compliance
 description: Information and instructions how to use usage logging for the Azure Rights Management encryption service from Microsoft Purview Information Protection.
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: 42d6466e-e4b9-9a1c-2ca4-66bb5c655741
-document_version_independent_id: 42d6466e-e4b9-9a1c-2ca4-66bb5c655741
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/rights-management-usage-logging.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: rights-management-usage-logging
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/rights-management-usage-logging.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/rights-management-usage-logging
 platformId: 183f65db-b7fa-8976-fa33-3ae0a9672b99
 ---
 
-# Usage logging for the Azure Rights Management service | Microsoft Learn
+# Usage logging for the Azure Rights Management service
 
 The Azure Rights Management service is a cloud-based encryption technology used by Microsoft Purview Information Protection. It helps protect files and emails across devices by applying usage rights and encryption policies.
 

@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Finding content in sites in eDiscovery | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-search-sites
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about finding content in sites in eDiscovery in the Microsoft Purview portal.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-04-02T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-locale: en-us
-document_id: d108b68f-06fd-d0d2-c9cf-bf60044f2092
-document_version_independent_id: d108b68f-06fd-d0d2-c9cf-bf60044f2092
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/edisc-search-sites.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: edisc-search-sites
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/edisc-search-sites.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7428317a-e6c2-4461-ad3e-8a8ad3608734
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e4f59707-f107-48f2-8d75-0afd91868cd7
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-search-sites
 platformId: 747a51da-e03c-43fc-6b3b-ba9925277520
 ---
 
-# Finding content in sites in eDiscovery | Microsoft Learn
+# Finding content in sites in eDiscovery
 
 When you [search for documents and files](edisc-search-query) in SharePoint or OneDrive sites, adjust your query approach based on the metadata for the documents and files you're interested in. Files and documents have relevant properties like *Author*, *Created*, *CreatedBy*, *FileName*, *LastModifiedTime*, and *Title*. Most of these properties aren't relevant when searching for communications content in Exchange Online. Using these properties might lead to unexpected results if you use them across both documents and communications. Additionally, the *FileName* and *Title* of a document might not be the same. Using one or the other to try to find a file with specific content might lead to different or inaccurate results. Keep these properties in mind when searching for specific document and file content in SharePoint and OneDrive.
 

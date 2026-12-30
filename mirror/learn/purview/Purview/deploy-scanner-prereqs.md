@@ -1,50 +1,11 @@
 ---
-layout: Conceptual
 title: Get started with the information protection scanner | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/deploy-scanner-prereqs
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords: 
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-11-30T00:00:00.0000000Z
-audience: Admin
-ms.topic: get-started
-ms.service: purview
-ms.subservice: purview-information-protection
-ms.collection:
-- purview-compliance
 description: Lists prerequisites for installing and deploying the Microsoft Purview Information Protection scanner.
-locale: en-us
-document_id: 395b4de2-27da-333e-ae49-5ec791bb73f9
-document_version_independent_id: 395b4de2-27da-333e-ae49-5ec791bb73f9
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/deploy-scanner-prereqs.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: deploy-scanner-prereqs
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/deploy-scanner-prereqs.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cbe4ca68-43ac-4375-aba5-5945a6394c20
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/fc3f72c2-fb6f-4cea-95ee-b444e52254ee
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ced846cc-6a3c-4c8f-9dfb-3de0e90e2742
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/f12cf087-582d-48ac-a085-0c19adf1e391
+canonicalUrl: https://learn.microsoft.com/en-us/purview/deploy-scanner-prereqs
 platformId: 52aec4ad-c021-792e-88b4-e019f5c34d4e
 ---
 
-# Get started with the information protection scanner | Microsoft Learn
+# Get started with the information protection scanner
 
 Note
 

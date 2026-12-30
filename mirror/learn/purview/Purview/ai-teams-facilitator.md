@@ -1,48 +1,11 @@
 ---
-layout: Conceptual
 title: Use Microsoft Purview to manage data security & compliance for Microsoft Facilitator | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ai-teams-facilitator
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.reviewer: yibingchen
-ms.service: purview
-ms.update-cycle: 180-days
-ms.date: 2026-05-01T00:00:00.0000000Z
-audience: Admin
-ms.topic: concept-article
-ms.collection:
-- highpri
-- m365copilot
-- msec-ai-copilot
 description: Use Microsoft Purview to help you protect and manage data security and compliance protections for Microsoft Facilitator.
-locale: en-us
-document_id: eefa445c-196d-862d-9c40-41179fd21695
-document_version_independent_id: eefa445c-196d-862d-9c40-41179fd21695
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ai-teams-facilitator.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ai-teams-facilitator
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ai-teams-facilitator.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ai-teams-facilitator
 platformId: 55eca2c3-370d-5018-1ec4-e424550d1e5c
 ---
 
-# Use Microsoft Purview to manage data security & compliance for Microsoft Facilitator | Microsoft Learn
+# Use Microsoft Purview to manage data security & compliance for Microsoft Facilitator
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

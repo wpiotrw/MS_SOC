@@ -1,58 +1,11 @@
 ---
-layout: Conceptual
 title: Use a delegate subagent in a voice-based agent - Microsoft Foundry | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-delegate-subagent-voice-agent
-breadcrumb_path: ../../../breadcrumb/azure-ai/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/133/azure
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure-ai-foundry
-ms.suite: office
-author: sdgilley
-learn_banner_products:
-- azure
-manager: mcleans
-ms.author: sgilley
-ms.collection: ce-skilling-ai-copilot
-ms.update-cycle: 90-days
-ms.service: microsoft-foundry
 description: Learn how a voice-based agent delegates a focused task to a separate prompt or hosted agent in Microsoft Foundry.
-ms.date: 2026-11-10T00:00:00.0000000Z
-ms.topic: how-to
-ms.subservice: foundry-agent-service
-ms.custom: doc-kit-assisted
-ai-usage: ai-assisted
-locale: en-us
-document_id: 03c89ccf-e15c-9ecd-3621-c2eeebf445da
-document_version_independent_id: 41ef11ba-63f7-6a90-74fd-ab82c88b605c
-original_content_git_url: https://github.com/MicrosoftDocs/azure-ai-docs-pr/blob/live/articles/foundry/agents/how-to/use-delegate-subagent-voice-agent.md
-site_name: Docs
-depot_name: Learn.azure-ai
-page_type: conceptual
-toc_rel: ../../toc.json
-asset_id: foundry/agents/how-to/use-delegate-subagent-voice-agent
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/foundry/agents/how-to/use-delegate-subagent-voice-agent.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/64b65f6c-101f-411a-9b83-9f577fab52d0
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/de19c5b8-e208-412e-9238-db3f631dea5b
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1a667fd1-8145-4b11-af0f-9f5de205a6e5
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ea7bf5d6-7154-4ba9-8ebc-59117ccacd49
+canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-delegate-subagent-voice-agent
 platformId: 964dc73d-8d1b-a895-2945-f2efc3fa88d9
 ---
 
-# Use a delegate subagent in a voice-based agent - Microsoft Foundry | Microsoft Learn
+# Use a delegate subagent in a voice-based agent - Microsoft Foundry
 
 In this article, you configure a voice-based agent in Microsoft Foundry to delegate a focused task to a separate prompt or hosted agent, and then test the resulting voice experience.
 
@@ -380,13 +333,13 @@ The `subagent_config` object identifies separate text agents that the voice-base
 | `agent_name` | Yes | Specifies the name of the separate prompt or hosted agent. |
 | `agent_version` | No | Pins a specific subagent version. If you omit this property, the voice agent uses the active version. |
 | `agent_capabilities` | Yes | Describes the subagent's specialization. The voice agent uses this description to decide whether to delegate a request. |
-| `invoke_timeout_seconds` | No | Sets the invocation timeout from 5 through 1,200 seconds. If you omit this property, the service timeout applies. |
+| `invoke_timeout_seconds` | No | Sets the invocation timeout from 5 through 1,200 seconds. If you omit this property, the default timeout is 600 seconds. |
 
 Use the optional `response_policy` object to control what the voice agent says while it waits for a delegated result:
 
 | Property | Description |
 | --- | --- |
-| `immediate_ack` | Specifies whether the voice agent immediately acknowledges that it forwarded the request. |
+| `immediate_ack` | Specifies whether the voice agent immediately acknowledges that it forwarded the request. The default is `true`. |
 | `ack_instructions` | Provides instructions for generating the immediate acknowledgment. |
 | `enable_delta_progress` | Emits progress incrementally instead of waiting for the subagent invocation to finish. The default is `false`. |
 | `gap_filling_interval` | Sets the period without subagent content or user input before a gap-filling response. Use a value from 5 through 120 seconds. |

@@ -1,58 +1,11 @@
 ---
-layout: Conceptual
 title: Set up Information Rights Management (IRM) in SharePoint admin center | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/set-up-irm-in-sp-admin-center
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-04-22T00:00:00.0000000Z
-audience: Admin
-ms.topic: install-set-up-deploy
-ms.service: purview
-ms.subservice: purview-encryption
-search.appverid:
-- SPO160
-- MET150
 description: Learn how to use SharePoint IRM through Azure Rights Management Services (RMS) to protect SharePoint lists and document libraries.
-ms.collection:
-- purview-compliance
-- SPO_Content
-ms.custom:
-- seo-marvel-apr2020
-- admindeeplinkSPO
-locale: en-us
-document_id: 6f520b89-4cfc-bded-9929-4a68b77a0e3a
-document_version_independent_id: 6f520b89-4cfc-bded-9929-4a68b77a0e3a
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/set-up-irm-in-sp-admin-center.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: set-up-irm-in-sp-admin-center
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/set-up-irm-in-sp-admin-center.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/set-up-irm-in-sp-admin-center
 platformId: afa053d7-f03e-c6ec-c1a9-b3ec3fe5c7c5
 ---
 
-# Set up Information Rights Management (IRM) in SharePoint admin center | Microsoft Learn
+# Set up Information Rights Management (IRM) in SharePoint admin center
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

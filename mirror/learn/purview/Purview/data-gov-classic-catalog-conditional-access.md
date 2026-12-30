@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Configure Microsoft Entra Conditional Access for Microsoft Purview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-gov-classic-catalog-conditional-access
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: blessonj
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-map
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Learn how to configure Microsoft Entra Conditional Access for Microsoft Purview.
-locale: en-us
-document_id: 973a7b95-70fa-cad2-1a1f-34d33d25dee9
-document_version_independent_id: 973a7b95-70fa-cad2-1a1f-34d33d25dee9
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-gov-classic-catalog-conditional-access.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-gov-classic-catalog-conditional-access
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-gov-classic-catalog-conditional-access.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-gov-classic-catalog-conditional-access
 platformId: 0f385918-4aae-19b6-29f9-88822fb1df35
 ---
 
-# Configure Microsoft Entra Conditional Access for Microsoft Purview | Microsoft Learn
+# Configure Microsoft Entra Conditional Access for Microsoft Purview
 
 Important
 

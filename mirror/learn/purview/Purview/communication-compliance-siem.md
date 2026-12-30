@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Use Communication Compliance with SIEM solutions | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/communication-compliance-siem
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Integrate Microsoft Purview Communication Compliance with SIEM solutions such as Microsoft Sentinel or Splunk to surface alerts, correlate audit events, and investigate incidents in the Communication Compliance workflow.
-keywords: Microsoft 365, Microsoft Purview, compliance, Communication Compliance
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-26T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-communication-compliance
-ms.collection:
-- purview-compliance
-search.appverid:
-- MET150
-- MOE150
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: ac820802-b98a-c4ef-7415-20fb9daa4ea6
-document_version_independent_id: ac820802-b98a-c4ef-7415-20fb9daa4ea6
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/communication-compliance-siem.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: communication-compliance-siem
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/communication-compliance-siem.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8a94907f-2511-4271-b5ca-ec7f2e75067c
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bffa8e88-f633-409d-a24d-083bdbc68872
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/communication-compliance-siem
 platformId: 987d9e4e-73a9-1ac8-2f09-e355db386bb0
 ---
 
-# Use Communication Compliance with SIEM solutions | Microsoft Learn
+# Use Communication Compliance with SIEM solutions
 
 Important
 

@@ -1,64 +1,11 @@
 ---
-layout: Conceptual
 title: Get started with DLP for Fabric and Power BI | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-powerbi-get-started
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-05-28T00:00:00.0000000Z
-audience: ITPro
-ms.topic: get-started
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- purview-compliance
-- m365solution-mip
-- m365initiative-compliance
-- highpri
-ms.custom:
-- admindeeplinkCOMPLIANCE
-- sfi-ga-nochange
-- sfi-image-nochange
-search.appverid:
-- MET150
 description: Prepare for and deploy DLP to Power BI and Fabric locations, to help organizations detect and protect their sensitive data.
-locale: en-us
-document_id: b36227e2-c68c-dad1-3938-116b7b293124
-document_version_independent_id: b36227e2-c68c-dad1-3938-116b7b293124
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-powerbi-get-started.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-powerbi-get-started
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-powerbi-get-started.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/e7cd09c2-9e9a-4f0d-b160-c15783f45b1f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d3197845-b4ce-44c6-a237-cd4be160e76c
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1d337399-0ca4-4b4c-acef-8df37820e018
-- https://authoring-docs-microsoft.poolparty.biz/devrel/aea905fb-0a9d-4d46-b30f-e9cbaf772d1b
-2PlusCloud:
-- Power
-- Azure
-- M365
-__autotagging_hash:
-- 71AEB728CD77242CB40610C27F19406E9BF7E6AF26F6655EAE8C84974FAB4988
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-powerbi-get-started
 platformId: 8bfdafcb-bbd5-5f14-0ed5-a39f5648110c
 ---
 
-# Get started with DLP for Fabric and Power BI | Microsoft Learn
+# Get started with DLP for Fabric and Power BI
 
 This article provides a general overview of Microsoft Purview Data Loss Prevention (DLP) policies for Fabric and Power BI. The target audience is Fabric administrators, security and compliance teams, and Fabric data owners. If you're a data owner and want to know how to respond when a policy tip tells you your item has a DLP policy match, see [Respond to a DLP policy match in Fabric](/en-us/fabric/governance/data-loss-prevention-respond). If you're a Fabric admin or a security and compliance admin and need to audit alerts on DLP policy matches, see [Monitor DLP policy matches in Fabric](/en-us/fabric/governance/data-loss-prevention-monitor).
 

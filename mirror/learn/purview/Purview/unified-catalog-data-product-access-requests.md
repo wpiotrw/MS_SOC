@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Request Access to Data Products in Unified Catalog | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/unified-catalog-data-product-access-requests
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: nidought
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-governance
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Learn how to request access to a data product in Microsoft Purview Unified Catalog.
-locale: en-us
-document_id: 3f4c757a-14d6-820b-ba37-a76e0e4b11e1
-document_version_independent_id: 3f4c757a-14d6-820b-ba37-a76e0e4b11e1
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/unified-catalog-data-product-access-requests.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: unified-catalog-data-product-access-requests
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/unified-catalog-data-product-access-requests.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/unified-catalog-data-product-access-requests
 platformId: bddf9deb-f5c0-0f86-fff5-7b1630affc7f
 ---
 
-# Request Access to Data Products in Unified Catalog | Microsoft Learn
+# Request Access to Data Products in Unified Catalog
 
 Important
 

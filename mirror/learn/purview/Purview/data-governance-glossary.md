@@ -1,51 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Purview Data Governance glossary | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-governance-glossary
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: This glossary defines key terminology and concepts in the Microsoft Purview portal and its solutions.
-keywords: Microsoft Purview, compliance, governance, solutions
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-audience: ITPro
-ms.topic: glossary
-ms.service: purview
-ms.subservice: purview-data-governance
-search.appverid:
-- MET150
-ms.collection: purview-compliance
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-locale: en-us
-document_id: bacf8d59-c380-36ae-b0b7-8ebf77860050
-document_version_independent_id: bacf8d59-c380-36ae-b0b7-8ebf77860050
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-governance-glossary.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-governance-glossary
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-governance-glossary.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-governance-glossary
 platformId: 84565843-2a77-7a11-b37c-c3da422c70f5
 ---
 
-# Microsoft Purview Data Governance glossary | Microsoft Learn
+# Microsoft Purview Data Governance glossary
 
 Important
 

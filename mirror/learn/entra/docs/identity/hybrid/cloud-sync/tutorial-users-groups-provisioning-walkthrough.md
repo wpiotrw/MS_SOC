@@ -1,46 +1,11 @@
 ---
-layout: Conceptual
-title: 'Tutorial: Govern access to an on-premises app (Preview) - Microsoft Entra ID | Microsoft Learn'
-canonicalUrl: https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/tutorial-users-groups-provisioning-walkthrough
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedback.azure.com/d365community/forum/22920db1-ad25-ec11-b6e6-000d3a4f0789
-author: dhanyahk
-ms.author: dhanyahk
-ms.service: entra-id
-manager: pmwongera
-canonicalUrl: https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/tutorial-users-groups-provisioning-walkthrough
-ms.reviewer: marshmacy
+title: 'Tutorial: Microsoft Entra on-premises app access - Microsoft Entra ID | Microsoft Learn'
 description: Provision cloud-managed users and a security group to Active Directory with Microsoft Entra Cloud Sync, so cloud group members can sign in to a Kerberos app.
-ms.topic: tutorial
-ms.date: 2026-08-20T00:00:00.0000000Z
-ms.subservice: hybrid-cloud-sync
-ms.custom: no-azure-ad-ps-ref, msecd-doc-authoring-1023
-ai-usage: ai-assisted
-locale: en-us
-document_id: 77b1e38c-5aee-ca9f-c316-9d039a784b8a
-document_version_independent_id: 77b1e38c-5aee-ca9f-c316-9d039a784b8a
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/identity/hybrid/cloud-sync/tutorial-users-groups-provisioning-walkthrough.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: identity/hybrid/cloud-sync/tutorial-users-groups-provisioning-walkthrough
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/identity/hybrid/cloud-sync/tutorial-users-groups-provisioning-walkthrough.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1433a524-c01f-4b87-beab-670c040dea4f
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/312f1f05-a431-4193-8a4d-e6245d5966de
+canonicalUrl: https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/tutorial-users-groups-provisioning-walkthrough
 platformId: 0afaac2c-1180-26f1-8ecb-4be13a9e1d53
 ---
 
-# Tutorial: Govern access to an on-premises app (Preview) - Microsoft Entra ID | Microsoft Learn
+# Tutorial: Microsoft Entra on-premises app access - Microsoft Entra ID
 
 Contoso runs an expense application on-premises. The application uses Windows Integrated Authentication, so it authenticates users with Kerberos and authorizes them by checking their membership in an Active Directory Domain Services (AD DS) security group.
 
@@ -199,11 +164,15 @@ The provisioned AD DS account exists so that Kerberos works. It isn't a second i
 
 Ada Whitfield signs in to Microsoft Entra ID with a passwordless method such as Windows Hello for Business or a FIDO2 security key. With [Cloud Kerberos Trust](/en-us/windows/security/identity-protection/hello-for-business/deploy/hybrid-cloud-kerberos-trust) configured, Microsoft Entra ID issues a Kerberos ticket for the on-premises domain, and the expense application accepts it and authorizes her through her membership in the AD DS group that provisioning maintains.
 
-Because authentication happens in the cloud, on-premises access also picks up multifactor authentication and Conditional Access policies.
+Provisioning and cloud Kerberos trust don't by themselves establish multifactor authentication or Conditional Access enforcement for every on-premises application request. Verify the controls supported by the application's actual access path.
 
-Important
+This passwordless flow is for applications that support Kerberos. If your application instead collects an AD DS password, such as for a Lightweight Directory Access Protocol (LDAP) bind, configure [password writeback for cloud-managed users provisioned to AD](how-to-configure-password-writeback).
 
-This works for applications that use Kerberos. Applications that require a password directly, such as LDAP bind or Kerberos with a password, aren't supported for cloud-managed users, because there's no AD DS password to present.
+For a password-based application, also validate the password flow after provisioning:
+
+1. Complete the [common password writeback enablement procedure](../../authentication/tutorial-enable-cloud-sync-sspr-writeback#enable-password-writeback-in-sspr) for cloud-managed users provisioned to AD.
+2. Complete a supported password reset or change for a test user whose AD account was successfully provisioned, following the UPAD password writeback validation procedure.
+3. Sign in to the application with that user's AD account and new password. Verify authentication as well as group-based authorization.
 
 ## Lock the objects so changes come only from Microsoft Entra ID
 
@@ -251,5 +220,5 @@ To stop provisioning an object without a Source of Authority change, remove it f
 ## What provisioning produces
 
 - Objects are created, or matched and updated, in the target OU based on your scope and attribute mappings.
-- Changes in Microsoft Entra ID flow to AD DS on the recurring schedule. For a Source of Authority converted object, changing a managed attribute directly in AD DS causes Cloud Sync to skip the object. For more information, see [Cloud skips changes made in AD after SOA conversion](how-to-configure-entra-to-active-directory#cloud-skips-changes-made-in-ad-after-soa-conversion).
+- Changes in Microsoft Entra ID flow to AD DS on the recurring schedule. Direct AD DS edits to managed attributes might be overwritten. For SOA-converted objects, the reverse AD-to-Microsoft Entra ID flow skips changes from AD; that doesn't mean cloud-to-AD provisioning stops. For more information, see [Provisioning directions after SOA conversion](how-to-configure-entra-to-active-directory#cloud-skips-changes-made-in-ad-after-soa-conversion).
 - For the full matching, update, and delete behavior, see [How provisioning to Active Directory works](how-provisioning-to-active-directory-works).

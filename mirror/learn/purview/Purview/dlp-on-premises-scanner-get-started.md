@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Get started with data loss prevention for on-premises repositories | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-on-premises-scanner-get-started
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-11-30T00:00:00.0000000Z
-audience: ITPro
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- purview-compliance
-- m365solution-mip
-- m365initiative-compliance
-- highpri
-ms.custom: msecd-doc-authoring-1014, admindeeplinkCOMPLIANCE, sfi-ga-nochange
-search.appverid:
-- MET150
 description: This article describes the prerequisites and configuration for the Microsoft Purview Data Loss Prevention on-premises repositories.
-ai-usage: ai-assisted
-locale: en-us
-document_id: 686a3862-1d07-d912-775b-84e0118481ab
-document_version_independent_id: 686a3862-1d07-d912-775b-84e0118481ab
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-on-premises-scanner-get-started.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-on-premises-scanner-get-started
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-on-premises-scanner-get-started.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-on-premises-scanner-get-started
 platformId: bbeeee2a-7bad-c895-df17-e71727216362
 ---
 
-# Get started with data loss prevention for on-premises repositories | Microsoft Learn
+# Get started with data loss prevention for on-premises repositories
 
 Note
 

@@ -1,50 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Purview Information Protection scanner Custom Reporting (preview) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/deploy-scanner-custom-reporting
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-04-22T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-information-protection
-ms.collection:
-- purview-compliance
-- purview-information-protection
-search.appverid:
-- MOE150
-- MET150
-ROBOTS: NOINDEX, NOFOLLOW
 description: Learn how Custom Reporting for the Microsoft Purview Information Protection scanner populates database tables so you can build reports on scan results.
-ms.custom: msecd-doc-authoring-1012
-ai-usage: ai-assisted
-locale: en-us
-document_id: 6bc92447-97c1-eee9-1026-2adc9e2d02a3
-document_version_independent_id: 6bc92447-97c1-eee9-1026-2adc9e2d02a3
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/deploy-scanner-custom-reporting.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: deploy-scanner-custom-reporting
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/deploy-scanner-custom-reporting.md
+canonicalUrl: https://learn.microsoft.com/en-us/purview/deploy-scanner-custom-reporting
 platformId: 1b858c2c-4a1c-2d7e-2bd3-322c3b7e74db
 ---
 
-# Microsoft Purview Information Protection scanner Custom Reporting (preview) | Microsoft Learn
+# Microsoft Purview Information Protection scanner Custom Reporting (preview)
 
 This article describes the Microsoft Purview Information Protection scanner **Custom Reporting** feature (preview). Custom Reporting gives scanner administrators the data they need in the scanner cluster database to build their own reports against scan results—including labeling, protection state, and matched sensitive information types (SITs).
 

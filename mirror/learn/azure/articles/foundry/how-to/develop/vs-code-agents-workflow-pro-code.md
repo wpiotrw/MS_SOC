@@ -1,63 +1,11 @@
 ---
-layout: Conceptual
 title: Create hosted agents with Microsoft Foundry Toolkit for Visual Studio Code - Microsoft Foundry | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/how-to/develop/vs-code-agents-workflow-pro-code
-breadcrumb_path: ../../../breadcrumb/azure-ai/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/133/azure
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure-ai-foundry
-ms.suite: office
-zone_pivot_group_filename: zone-pivots/azure-ai/zone-pivot-groups.json
-author: qubitron
-learn_banner_products:
-- azure
-manager: mcleans
-ms.author: dantaylo
-ms.collection: ce-skilling-ai-copilot
-ms.update-cycle: 90-days
-ms.service: microsoft-foundry
 description: Create a Python or C# agent workflow from a sample, debug it with Agent Inspector, and deploy it with Microsoft Foundry Toolkit for Visual Studio Code.
-ms.subservice: foundry-agent-service
-content_well_notification:
-- AI-contribution
-ai-usage: ai-assisted
-ms.topic: how-to
-ms.date: 2026-09-10T00:00:00.0000000Z
-ms.reviewer: erichen
-zone_pivot_groups: ai-foundry-vsc-extension-languages
-ms.custom: doc-kit-assisted
-locale: en-us
-document_id: 62011da0-1db6-0de1-899d-a179c26b163a
-document_version_independent_id: ac1dc130-e59b-5655-4f57-b5301f976f0f
-original_content_git_url: https://github.com/MicrosoftDocs/azure-ai-docs-pr/blob/live/articles/foundry/how-to/develop/vs-code-agents-workflow-pro-code.md
-site_name: Docs
-depot_name: Learn.azure-ai
-page_type: conceptual
-toc_rel: ../../toc.json
-asset_id: foundry/how-to/develop/vs-code-agents-workflow-pro-code
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/foundry/how-to/develop/vs-code-agents-workflow-pro-code.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/64b65f6c-101f-411a-9b83-9f577fab52d0
-- https://authoring-docs-microsoft.poolparty.biz/devrel/911a44a7-2f6c-477c-810f-dc8b7d425cce
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/de19c5b8-e208-412e-9238-db3f631dea5b
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1a667fd1-8145-4b11-af0f-9f5de205a6e5
-- https://authoring-docs-microsoft.poolparty.biz/devrel/14f2b9d5-6f06-45a8-ac5f-313eaa351153
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ea7bf5d6-7154-4ba9-8ebc-59117ccacd49
+canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/how-to/develop/vs-code-agents-workflow-pro-code
 platformId: 32e42078-98d8-7252-cd6f-5f4a8189437f
 ---
 
-# Create hosted agents with Microsoft Foundry Toolkit for Visual Studio Code - Microsoft Foundry | Microsoft Learn
+# Create hosted agents with Microsoft Foundry Toolkit for Visual Studio Code - Microsoft Foundry
 
 Use Microsoft Foundry Toolkit for Visual Studio Code to create a code-based workflow from a Microsoft Agent Framework sample. Run it locally with [Agent Inspector](vs-code-agent-inspector), then deploy its source code to Foundry Agent Service as a hosted agent. You maintain the code and its dependencies. Foundry manages the hosting infrastructure and scaling.
 
@@ -140,7 +88,7 @@ Keep the folder that contains `azure.yaml` open as the workspace root. Check the
 | --- | --- |
 | `azure.yaml` | Declares the hosted-agent service, source directory, runtime, protocols, and deployment settings. |
 | `main.py` or `Program.cs` in the source directory | Implements the workflow and starts its Responses server. |
-| `requirements.txt` or the `.csproj` file | Declares dependencies for the selected language. |
+| `pyproject.toml` and `uv.lock`, or the `.csproj` file | Declares dependencies for the selected language. |
 | `.env` in the source directory | Holds local project and model values. The Toolkit creates it from `.env.example` when the sample supplies that file. |
 | `.vscode/launch.json` and `.vscode/tasks.json` | Configure the local server, debugger attachment, and Agent Inspector. |
 
@@ -152,15 +100,16 @@ Use the generated sample's dependency files. Keep the selected interpreter or SD
 
 ::: zone pivot="python"
 
-1. Run **Python: Create Environment...** from the Command Palette to create a virtual environment, or **Python: Select Interpreter** to select an existing Python 3.13 environment. For environment setup and selection, see [Python environments in Visual Studio Code](https://code.visualstudio.com/docs/python/environments).
-2. Open a terminal with that environment active. Change to the source directory that contains `main.py` and `requirements.txt`.
-3. Install the sample's packages:
+1. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) if you don't have it. The sample locks its dependencies with uv.
+2. Open a terminal and change to the source directory that contains `main.py` and `pyproject.toml`.
+3. Create the sample's virtual environment and install its locked packages:
 
     ```console
-    python -m pip install -r requirements.txt
+    uv sync --frozen
     ```
 
-    The requirements include `debugpy`, which the generated F5 configuration uses. Reference: [Python workflow dependencies](https://github.com/microsoft-foundry/foundry-samples/blob/main/samples/python/hosted-agents/agent-framework/responses/05-workflows/src/agent-framework-workflows-responses/requirements.txt).
+    The dependencies include `debugpy`, which the generated F5 configuration uses. Reference: [Python workflow dependencies](https://github.com/microsoft-foundry/foundry-samples/blob/main/samples/python/hosted-agents/agent-framework/responses/05-workflows/src/agent-framework-workflows-responses/pyproject.toml).
+4. Run **Python: Select Interpreter** from the Command Palette, and select the `.venv` environment that uv created. For environment selection, see [Python environments in Visual Studio Code](https://code.visualstudio.com/docs/python/environments).
 
 ::: zone-end
 
@@ -401,7 +350,7 @@ Deployment gives the agent an endpoint for programmatic use. A separate publicat
 
 ### Pass an end-user identity
 
-The VS Code Hosted Agent Playground supports `user-identity` to send a request on behalf of an end user. For remote requests, VS Code sends the value in the `x-ms-user-identity` header. It works with the Responses, Invocations, and A2A protocols.
+The VS Code Hosted Agent Playground supports `user-identity` to send a request on behalf of an end user. For remote requests, VS Code sends the value in the `x-ms-user-identity` header. It works with the Responses, Invocations, and A2A protocols. Your signed-in identity must have the `Microsoft.CognitiveServices/accounts/AIServices/agents/endpoints/UserIdentityImpersonation/action` permission on the agent; otherwise the request fails with `403`. See [Isolate sessions for your own users](../../agents/how-to/isolate-sessions-per-user#isolate-sessions-for-your-own-users).
 
 1. Select the gear icon above the chat box in the hosted agent playground.
 2. Enter your desired `x-ms-user-identity` in the **User identity** box.
@@ -427,6 +376,6 @@ Use the reported error and the sample configuration to identify the failing step
 
 Stop the local debugging session when you're done. If you no longer need the deployed test agent, follow [Manage hosted agents](../../agents/how-to/manage-hosted-agent) to remove it.
 
-Deleting the agent removes its versions and terminates active sessions. It doesn't remove every associated Azure resource.
+Deleting the agent removes its versions. If the agent still has active or unexpired idle sessions, the delete fails with `409 Conflict`. Retry after the sessions expire, or delete with `force=true` to delete the sessions too. Deleting the agent doesn't remove every associated Azure resource.
 
 Delete only cloud resources created for this exercise that no other applications use. Don't delete a shared Foundry project, model deployment, or container registry.

@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Content stored in Exchange Online mailboxes for eDiscovery | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-what-is-stored-in-a-mailbox
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Content produced by cloud-based apps in Microsoft 365 is stored or associated with a user's Exchange Online mailbox. This content is searchable using Microsoft eDiscovery tools.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2024-10-31T00:00:00.0000000Z
-ROBOTS: NOINDEX, NOFOLLOW
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MED150
-- MET150
-locale: en-us
-document_id: 6a42ddb3-dbe0-396f-0a2e-f66101722229
-document_version_independent_id: 6a42ddb3-dbe0-396f-0a2e-f66101722229
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ediscovery-what-is-stored-in-a-mailbox.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ediscovery-what-is-stored-in-a-mailbox
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ediscovery-what-is-stored-in-a-mailbox.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/97159432-14a9-4307-a469-d2f2c75f0e33
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/50565c62-5f6b-4687-be38-323113c72c2e
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-what-is-stored-in-a-mailbox
 platformId: 50027e48-aa4c-38cd-f73e-6797fe3ffe35
 ---
 
-# Content stored in Exchange Online mailboxes for eDiscovery | Microsoft Learn
+# Content stored in Exchange Online mailboxes for eDiscovery
 
 Caution
 

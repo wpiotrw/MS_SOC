@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about properties in Exchange audit records | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/audit-log-exchange-properties
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Understand Exchange audit records with this guide to primary properties, JSON structures, and PowerShell examples for mailbox activity analysis.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-19T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-audit
-ms.collection:
-- purview-compliance
-- audit
-search.appverid:
-- MOE150
-- MET150
-ms.custom: seo-marvel-apr2020, admindeeplinkEXCHANGE, msecd-doc-authoring-1014
-ai-usage: ai-assisted
-locale: en-us
-document_id: 264f7aa9-4e5e-8c9a-c71c-dbe5d299ac35
-document_version_independent_id: 264f7aa9-4e5e-8c9a-c71c-dbe5d299ac35
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/audit-log-exchange-properties.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: audit-log-exchange-properties
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/audit-log-exchange-properties.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/a3955c7b-f5ee-420d-aff5-d7119738f38b
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b31948f4-2f38-404b-ac93-c3c8c5b3ae33
+canonicalUrl: https://learn.microsoft.com/en-us/purview/audit-log-exchange-properties
 platformId: 53c836fd-afdf-586e-b4dd-1a084ee66679
 ---
 
-# Learn about properties in Exchange audit records | Microsoft Learn
+# Learn about properties in Exchange audit records
 
 This article explains the properties and fields you see in Exchange audit records returned by [Search‑UnifiedAuditLog](/en-us/powershell/module/exchangepowershell/search-unifiedauditlog). It's written for Exchange and Microsoft 365 admins who investigate mailbox activity or build scripts to parse audit output. You find a concise description of primary properties, representative AuditData JSON for common operations, PowerShell extraction examples, and a quick reference for common property values and investigation scenarios.
 
@@ -85,112 +41,112 @@ The *AuditData* property contains detailed information in JSON format. Here are 
 - **Email deletion (SoftDelete/HardDelete)**
 
 ```json
-{   
-  "CreationTime": "2025-11-17T14:30:15",   
-  "Id": "00aa00aa-bb11-cc22-dd33-44ee44ee44ee",   
-  "Operation": "SoftDelete",   
-  "OrganizationId": "00aa00aa-bb11-cc22-dd33-44ee44ee44ee",   
-  "RecordType": 2,   
-  "ResultStatus": "Success",   
-  "UserKey": "user@domain.com",   
-  "UserType": 0,   
-  "Version": 1,   
-  "Workload": "Exchange",   
-  "ClientIP": "192.168.1.100",   
-  "ObjectId": "AAMkADM2NDIyMzUzLWE1ZjQtNGVkNS04OGE3LTg5NzY4ZDc1ZTZhNwBGAAAAAAC7...",   
-  "UserId": "user@domain.com",   
-  "ClientInfoString": "Client=OWA;Mozilla/5.0...",   
-  "ExternalAccess": false,   
-  "InternalLogonType": 0,   
-  "MailboxGuid": "87654321-4321-4321-4321-210987654321",   
-  "MailboxOwnerUPN": "mailboxowner@domain.com",   
-  "LogonType": 0,   
-  "Item": {   
-    "Id": "AAMkADM2NDIyMzUzLWE1ZjQtNGVkNS04OGE3LTg5NzY4ZDc1ZTZhNwBGAAAAAAC7...",   
-    "Subject": "Meeting Request - Q4 Planning",   
-    "ParentFolder": {   
-      "Id": "AAMkADM2NDIyMzUzLWE1ZjQtNGVkNS04OGE3LTg5NzY4ZDc1ZTZhNwAuAAAAAAC7...",   
-      "Name": "Inbox",   
-      "Path": "[\\Inbox](file:///\\inbox\)"   
-    }   
-  },   
-  "SessionId": "11111111-2222-3333-4444-555555555555"   
+{   
+  "CreationTime": "2025-11-17T14:30:15",   
+  "Id": "00aa00aa-bb11-cc22-dd33-44ee44ee44ee",   
+  "Operation": "SoftDelete",   
+  "OrganizationId": "00aa00aa-bb11-cc22-dd33-44ee44ee44ee",   
+  "RecordType": 2,   
+  "ResultStatus": "Success",   
+  "UserKey": "user@domain.com",   
+  "UserType": 0,   
+  "Version": 1,   
+  "Workload": "Exchange",   
+  "ClientIP": "192.168.1.100",   
+  "ObjectId": "AAMkADM2NDIyMzUzLWE1ZjQtNGVkNS04OGE3LTg5NzY4ZDc1ZTZhNwBGAAAAAAC7...",   
+  "UserId": "user@domain.com",   
+  "ClientInfoString": "Client=OWA;Mozilla/5.0...",   
+  "ExternalAccess": false,   
+  "InternalLogonType": 0,   
+  "MailboxGuid": "87654321-4321-4321-4321-210987654321",   
+  "MailboxOwnerUPN": "mailboxowner@domain.com",   
+  "LogonType": 0,   
+  "Item": {   
+    "Id": "AAMkADM2NDIyMzUzLWE1ZjQtNGVkNS04OGE3LTg5NzY4ZDc1ZTZhNwBGAAAAAAC7...",   
+    "Subject": "Meeting Request - Q4 Planning",   
+    "ParentFolder": {   
+      "Id": "AAMkADM2NDIyMzUzLWE1ZjQtNGVkNS04OGE3LTg5NzY4ZDc1ZTZhNwAuAAAAAAC7...",   
+      "Name": "Inbox",   
+      "Path": "[\\Inbox](file:///\\inbox\)"   
+    }   
+  },   
+  "SessionId": "11111111-2222-3333-4444-555555555555"   
 }
 ```
 
 - **Mailbox rule creation (New-InboxRule)**
 
 ```json
-{   
-  "CreationTime": "2025-11-17T14:45:22",   
-  "Id": "98765432-8765-8765-8765-876543218765",   
-  "Operation": "New-InboxRule",   
-  "OrganizationId": "00aa00aa-bb11-cc22-dd33-44ee44ee44ee",   
-  "RecordType": 1,   
-  "ResultStatus": "Success",   
-  "UserKey": "user@domain.com",   
-  "UserType": 0,   
-  "Version": 1,   
-  "Workload": "Exchange",   
-  "ClientIP": "10.0.0.50",   
-  "ObjectId": "InboxRule:aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb",   
-  "UserId": "user@domain.com",   
-  "ClientInfoString": "Client=WebServices;ExchangeWebServices",   
-  "MailboxGuid": "87654321-4321-4321-4321-210987654321",   
-  "MailboxOwnerUPN": "mailboxowner@domain.com",   
-  "Parameters": \[   
-    {   
-      "Name": "Name",   
-      "Value": "Move Microsoft Security Emails"   
-    },   
-    {   
-      "Name": "MoveToFolder",   
-      "Value": "[\\Inbox\\Security](file:///\\inbox\Security)"   
-    },   
-    {   
-      "Name": "From",   
-      "Value": "security-noreply@microsoft.com"   
-    }   
-  \],   
-  "SessionId": "22222222-3333-4444-5555-666666666666"   
-} 
+{   
+  "CreationTime": "2025-11-17T14:45:22",   
+  "Id": "98765432-8765-8765-8765-876543218765",   
+  "Operation": "New-InboxRule",   
+  "OrganizationId": "00aa00aa-bb11-cc22-dd33-44ee44ee44ee",   
+  "RecordType": 1,   
+  "ResultStatus": "Success",   
+  "UserKey": "user@domain.com",   
+  "UserType": 0,   
+  "Version": 1,   
+  "Workload": "Exchange",   
+  "ClientIP": "10.0.0.50",   
+  "ObjectId": "InboxRule:aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb",   
+  "UserId": "user@domain.com",   
+  "ClientInfoString": "Client=WebServices;ExchangeWebServices",   
+  "MailboxGuid": "87654321-4321-4321-4321-210987654321",   
+  "MailboxOwnerUPN": "mailboxowner@domain.com",   
+  "Parameters": \[   
+    {   
+      "Name": "Name",   
+      "Value": "Move Microsoft Security Emails"   
+    },   
+    {   
+      "Name": "MoveToFolder",   
+      "Value": "[\\Inbox\\Security](file:///\\inbox\Security)"   
+    },   
+    {   
+      "Name": "From",   
+      "Value": "security-noreply@microsoft.com"   
+    }   
+  \],   
+  "SessionId": "22222222-3333-4444-5555-666666666666"   
+} 
 ```
 
 - **Mailbox access (MailItemsAccessed)**
 
 ```json
-{   
-  "CreationTime": "2025-11-17T15:00:10",   
-  "Id": "13579246-1357-1357-1357-135792468135",   
-  "Operation": "MailItemsAccessed",   
-  "OrganizationId": "00aa00aa-bb11-cc22-dd33-44ee44ee44ee",   
-  "RecordType": 50,   
-  "ResultStatus": "Success",     
-  "UserKey": "user@domain.com",   
-  "UserType": 0,   
-  "Version": 1,   
-  "Workload": "Exchange",   
-  "ClientIP": "203.0.113.45",   
-  "UserId": "user@domain.com",   
-  "ClientInfoString": "Client=ActiveSync;Apple-iPhone/1309.63",   
-  "MailboxGuid": "87654321-4321-4321-4321-210987654321",   
-  "MailboxOwnerUPN": "mailboxowner@domain.com",   
-  "ClientAppId": "00000002-0000-0ff1-ce00-000000000000",   
-  "Folders": \[   
-    {   
-      "Id": "AAMkADM2NDIyMzUzLWE1ZjQtNGVkNS04OGE3LTg5NzY4ZDc1ZTZhNwAuAAAAAAC7...",   
-      "Path": "[\\Inbox](file:///\\inbox\)",   
-      "FolderItems": \[   
-        {   
-          "Id": "AAMkADM2NDIyMzUzLWE1ZjQtNGVkNS04OGE3LTg5NzY4ZDc1ZTZhNwBGAAAAAAC7...",   
-          "Subject": "Weekly Status Report"   
-        }   
-      \]   
-    }   
-  \],   
-  "OperationCount": 5,   
-  "SessionId": "33333333-4444-5555-6666-777777777777"   
-} 
+{   
+  "CreationTime": "2025-11-17T15:00:10",   
+  "Id": "13579246-1357-1357-1357-135792468135",   
+  "Operation": "MailItemsAccessed",   
+  "OrganizationId": "00aa00aa-bb11-cc22-dd33-44ee44ee44ee",   
+  "RecordType": 50,   
+  "ResultStatus": "Success",     
+  "UserKey": "user@domain.com",   
+  "UserType": 0,   
+  "Version": 1,   
+  "Workload": "Exchange",   
+  "ClientIP": "203.0.113.45",   
+  "UserId": "user@domain.com",   
+  "ClientInfoString": "Client=ActiveSync;Apple-iPhone/1309.63",   
+  "MailboxGuid": "87654321-4321-4321-4321-210987654321",   
+  "MailboxOwnerUPN": "mailboxowner@domain.com",   
+  "ClientAppId": "00000002-0000-0ff1-ce00-000000000000",   
+  "Folders": \[   
+    {   
+      "Id": "AAMkADM2NDIyMzUzLWE1ZjQtNGVkNS04OGE3LTg5NzY4ZDc1ZTZhNwAuAAAAAAC7...",   
+      "Path": "[\\Inbox](file:///\\inbox\)",   
+      "FolderItems": \[   
+        {   
+          "Id": "AAMkADM2NDIyMzUzLWE1ZjQtNGVkNS04OGE3LTg5NzY4ZDc1ZTZhNwBGAAAAAAC7...",   
+          "Subject": "Weekly Status Report"   
+        }   
+      \]   
+    }   
+  \],   
+  "OperationCount": 5,   
+  "SessionId": "33333333-4444-5555-6666-777777777777"   
+} 
 ```
 
 Here are the key fields organized by category:

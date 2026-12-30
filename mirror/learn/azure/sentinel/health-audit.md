@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Auditing and health monitoring in Microsoft Sentinel | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/sentinel/health-audit
-author: guywi-ms
-ms.author: guywild
-breadcrumb_path: breadcrumb/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/423/microsoft-sentinel/
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-learn_banner_products:
-- azure
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure
-ms.suite: office
-adobe-target: true
-ms.service: microsoft-sentinel
-ms.subservice: sentinel-siem
-search.appverid: met150
 description: Learn about the Microsoft Sentinel health and audit feature, which monitors service health drifts and user actions.
-ms.reviewer: noak
-ms.topic: concept-article
-ms.date: 2025-08-24T00:00:00.0000000Z
-locale: en-us
-document_id: c008d4af-2715-e540-7ef2-432d62652b3c
-document_version_independent_id: 015512aa-b6f6-bdc7-f11a-4d387f83446e
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/sentinel/health-audit.md
-site_name: Docs
-depot_name: Azure.sentinel-azure
-page_type: conceptual
-toc_rel: toc.json
-asset_id: sentinel/health-audit
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: sentinel/health-audit.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8a94907f-2511-4271-b5ca-ec7f2e75067c
-- https://authoring-docs-microsoft.poolparty.biz/devrel/07bb3e10-d135-43ff-bc8b-360497cb39fa
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43093068-2dda-408b-b3fe-dfd705c84f78
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bffa8e88-f633-409d-a24d-083bdbc68872
-- https://authoring-docs-microsoft.poolparty.biz/devrel/12e559b9-eaf6-4aee-9af7-62334e15f863
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e453d60d-ba7e-43bc-8028-ec38e6b62512
+canonicalUrl: https://learn.microsoft.com/en-us/azure/sentinel/health-audit
 platformId: 72e0d3c5-c38b-ac66-cfcb-9e3789be3b26
 ---
 
-# Auditing and health monitoring in Microsoft Sentinel | Microsoft Learn
+# Auditing and health monitoring in Microsoft Sentinel
 
 Microsoft Sentinel is a critical service for advancing and protecting the security of your organization’s technological and information assets, so you want to be sure that it's always running smoothly and free of interference.
 
@@ -74,6 +29,10 @@ The *SentinelHealth* table doesn't include a record of the execution of a playbo
 The most common way you use this data is by querying these tables. For best results, build your queries on the **pre-built functions** on these tables, ***\_SentinelHealth()*** and ***\_SentinelAudit()***, instead of querying the tables directly. These functions ensure the maintenance of your queries' backward compatibility in the event of changes being made to the schema of the tables themselves.
 
 The *SentinelHealth* table isn't billable and incurs no charges for ingesting health data. The *SentinelAudit* table is billable, and as in other areas of Microsoft Sentinel, costs incurred depend on the log volume, which might be affected by the number of activities and changes made on related rules. For more information, see [Plan costs and understand Microsoft Sentinel pricing and billing](billing).
+
+Note
+
+Microsoft Defender reports the health of supported workloads to a separate table, [SOCHealth](/en-us/defender-xdr/advanced-hunting-sochealth-table), in advanced hunting (preview). Currently, it covers actions and playbooks that run as Microsoft Defender actions. *SOCHealth* doesn't need to be turned on and doesn't include *SentinelHealth* data. For more information, see [Monitor SOCHealth in the Microsoft Defender portal](/en-us/defender-xdr/sochealth-overview).
 
 ### Questions to verify service health and audit data
 

@@ -1,56 +1,16 @@
 ---
-layout: Conceptual
 title: What's new - Microsoft Defender for Cloud Apps | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/release-notes
-feedback_system: Standard
-feedback_product_url: https://docs.microsoft.com/cloud-app-security/support-and-ts
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
-breadcrumb_path: /defender-cloud-apps/breadcrumb/toc.json
-author: shragar
-ms.author: shragar
-ms.collection: M365-security-compliance
-ms.service: defender-for-cloud-apps
-ms.suite: ems
 description: This article is updated frequently to let you know what's new in the latest release of Microsoft Defender for Cloud Apps.
-ms.date: 2026-12-03T00:00:00.0000000Z
-ms.topic: overview
-ms.custom:
-- msecd-doc-authoring-1032
-- sfi-ga-nochange
-- sfi-image-nochange
-ai-usage: ai-assisted
-locale: en-us
-document_id: 9a3d9f7b-4864-bde6-1ec0-292f4af822bd
-document_version_independent_id: 9a3d9f7b-4864-bde6-1ec0-292f4af822bd
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-for-cloud-apps/release-notes.md
-site_name: Docs
-depot_name: Learn.defender-cloud-apps
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: release-notes
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-for-cloud-apps/release-notes.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c671beaa-a830-4c9f-aceb-97379ee031ca
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1e69816a-aaaa-474e-a36f-3ec7790fadc3
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8921374c-4dbe-4ed0-b011-a39e18bfbd98
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ae012320-d2b3-47d8-abdc-898a64d069a9
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
+canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/release-notes
 platformId: 5d9783d4-8da0-0843-847b-aae17323f853
 ---
 
-# What's new - Microsoft Defender for Cloud Apps | Microsoft Learn
+# What's new - Microsoft Defender for Cloud Apps
 
 > 
 > *Applies to: Microsoft Defender for Cloud Apps*
 
-This article is updated frequently to let you know what's new in the latest release of Microsoft Defender for Cloud Apps.
+Learn about the latest updates to SaaS security capabilities in Microsoft Defender.
 
 For more information on what's new with other Microsoft Defender security products, see:
 
@@ -61,6 +21,12 @@ For more information on what's new with other Microsoft Defender security produc
 For news about earlier releases, see [Archive of past updates for Microsoft Defender for Cloud Apps](release-note-archive).
 
 ## December 2026
+
+### SSPM enabled by default for supported app connectors
+
+Starting in December 2026, Microsoft Defender for Cloud Apps is enabling SaaS security posture management (SSPM) by default for supported app connectors. This applies both to apps you connect going forward and to supported apps you've already connected. As the change rolls out, security posture recommendations for these apps will begin appearing in Microsoft Secure Score and Microsoft Security Exposure Management.
+
+Learn more: [SaaS security posture management](posture-overview) and [Protect connected apps](/en-us/defender-cloud-apps/protect-connected-apps).
 
 ### App governance supports unified RBAC (Preview)
 
@@ -84,15 +50,15 @@ For setup guidance, see [Protect your GitHub Enterprise environment](protect-git
 
 ### Automatic enablement of SaaS accounts integration with Identity inventory
 
-Starting **October 15, 2026**, the SaaS accounts integration between Microsoft Defender for Cloud Apps and Identity inventory will transition from opt-in to automatic enablement. The integration will be enabled automatically for eligible tenants that don't use the **User group admin** or **App/instance admin** roles. Eligible tenants don't need to take any action.
+Starting **October 15, 2026**, the SaaS accounts integration between Defender and Identity inventory will transition from opt-in to automatic enablement. The integration will be enabled automatically for eligible tenants that don't use the **User group admin** or **App/instance admin** roles. Eligible tenants don't need to take any action.
 
 For more information, see [Identity inventory integration](https://aka.ms/saas-accounts-integration).
 
 ## August 2026
 
-### Unified RBAC is enabled by default for new Defender for Cloud Apps customers
+### Unified RBAC is enabled by default for new SaaS security customers in Microsoft Defender
 
-Starting in August 2026, Microsoft Defender unified role-based access control (RBAC) is automatically enabled for **new** Defender for Cloud Apps customers. No manual workload activation is required.
+Starting in August 2026, Microsoft Defender unified role-based access control (RBAC) is automatically enabled for **new** Microsoft Defender for Cloud Apps customers. No manual workload activation is required.
 
 Unified RBAC provides a centralized experience for managing roles and permissions across Microsoft Defender products. For more information, see [Microsoft Defender unified role-based access control](/en-us/defender-xdr/manage-rbac) and [Configure admin access in Defender for Cloud Apps](manage-admins).
 
@@ -100,7 +66,7 @@ Unified RBAC provides a centralized experience for managing roles and permission
 
 ### File policies retiring January 6, 2027
 
-File-based data protection is moving from Defender for Cloud Apps to Microsoft Purview. File policies retire on **January 6, 2027**. Review your existing file policies and recreate them as Microsoft Purview DLP or auto-labeling policies before the retirement date. For detailed guidance, including parity gaps and governance action mapping, see [Migrate file policies to Microsoft Purview](migrate-file-policies-to-purview).
+File-based data protection for SaaS security is moving from Defender to Microsoft Purview. File policies retire on **January 6, 2027**. Review your existing file policies and recreate them as Microsoft Purview DLP or auto-labeling policies before the retirement date. For detailed guidance, including parity gaps and governance action mapping, see [Migrate file policies to Microsoft Purview](migrate-file-policies-to-purview).
 
 ### Salesforce connector enhancements (Preview)
 
@@ -130,14 +96,14 @@ To improve accuracy and better protect organizational identities, some security 
 
 The Workday connector now requires only “View” permissions to function. We have removed the “Modify” permission requirement to better align with the principle of least privilege. While existing configurations will continue to work, admins are encouraged to update the Workday account settings to remove these unnecessary rights as a security best practice.
 
-For more information see: [How Defender for Cloud Apps helps protect your Workday environment](protect-workday)
+For more information see: [Protect your Workday environment with SaaS security in Microsoft Defender](protect-workday)
 
 ## December 2025
 
-### Microsoft Defender for Cloud Apps permissions are now integrated with Microsoft Defender unified RBAC
+### SaaS security permissions are now integrated with Microsoft Defender unified RBAC
 
 [Integration of Microsoft Defender for Cloud Apps permissions with Microsoft Defender unified RBAC](/en-us/defender-xdr/whats-new-in-microsoft-defender-urbac#microsoft-defender-for-cloud-apps-permissions-are-now-integrated-with-microsoft-defender-xdr-unified-rbac) is now available worldwide. For more information, see [Map Microsoft Defender for Cloud Apps permissions to the Microsoft Defender unified RBAC permissions](/en-us/defender-xdr/compare-rbac-roles#map-microsoft-defender-xdr-unified-rbac-permissions-to-existing-rbac-permissions). To activate the Defender for Cloud Apps workload, see [Activate Microsoft Defender unified RBAC](/en-us/defender-xdr/activate-defender-rbac).
 
 ### Increased availability of App governance unused app insights feature (Preview)
 
-The Microsoft Defender for Cloud Apps app governance unused app insights feature helps administrators identify and manage unused Microsoft 365-connected OAuth apps, enforce policy-based governance, and use advanced hunting queries for better security. This feature is now available for most commercial cloud customers. For more information, see [Secure apps with app hygiene features](app-governance-secure-apps-app-hygiene-features).
+The Defender app governance unused app insights feature helps administrators identify and manage unused Microsoft 365-connected OAuth apps, enforce policy-based governance, and use advanced hunting queries for better security. This feature is now available for most commercial cloud customers. For more information, see [Secure apps with app hygiene features](app-governance-secure-apps-app-hygiene-features).

@@ -1,54 +1,15 @@
 ---
-layout: Conceptual
 title: Microsoft Purview Endpoint DLP on macOS 27 | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/endpoint-dlp-macos-27-changes
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how macOS 27 permission changes affect Microsoft Purview Endpoint DLP protection, configuration, notifications, and device monitoring.
-author: pan11gadi
-ms.author: pangadi
-manager: pangadi
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.topic: concept-article
-ms.custom: msecd-doc-authoring-1023
-ms.date: 2026-08-26T00:00:00.0000000Z
-ai-usage: ai-generated
-locale: en-us
-document_id: 78ca2351-9b23-874f-27ff-6cdb1aa9dd10
-document_version_independent_id: 78ca2351-9b23-874f-27ff-6cdb1aa9dd10
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/endpoint-dlp-macos-27-changes.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: endpoint-dlp-macos-27-changes
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/endpoint-dlp-macos-27-changes.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/07bb3e10-d135-43ff-bc8b-360497cb39fa
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/12e559b9-eaf6-4aee-9af7-62334e15f863
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
+canonicalUrl: https://learn.microsoft.com/en-us/purview/endpoint-dlp-macos-27-changes
 platformId: 385729c1-177b-ce68-0f54-011213b97159
 ---
 
-# Microsoft Purview Endpoint DLP on macOS 27 | Microsoft Learn
+# Microsoft Purview Endpoint DLP on macOS 27
 
 Microsoft Purview Endpoint Data Loss Prevention (Endpoint DLP) uses macOS permissions to identify websites, applications, files, and active content involved in user activities. This information helps Endpoint DLP evaluate policies and apply protection actions for activities such as uploading sensitive data to websites and cloud services or copying sensitive content to a browser.
 
-Before macOS 27 (Golden Gate), Endpoint DLP relied on the **Accessibility** permission for browser and website visibility. In macOS 27, **Device Control and Data Access** manages this capability. Users can disable this permission after it's deployed through mobile device management (MDM), which can affect Endpoint DLP's ability to get browser and website context. To help maintain data protection coverage, administrators can configure protection modes, monitor permission status, and guide users to restore the required permission when needed.
-
-This article describes the changes introduced in macOS 27, their impact on Endpoint DLP, and how administrators can prepare their organization. Administrators can configure protection modes, monitor affected devices, and validate deployment readiness.
+This article helps IT administrators understand permission changes in macOS 27.0 to 27.2 and macOS 27.3 and later. Administrators can configure protection modes, monitor affected devices, and validate deployment readiness.
 
 Important
 
@@ -59,7 +20,11 @@ Use Endpoint DLP client version 101.26072 or later with this macOS 27 guidance.
 - Endpoint DLP client version 101.26072 or later.
 - Familiarity with [onboarding macOS devices into Microsoft Purview](device-onboarding-macos-overview).
 
-## Permission changes in macOS 27
+## macOS 27.0 to 27.2
+
+Before macOS 27 (Golden Gate), Endpoint DLP relied on the **Accessibility** permission for browser and website visibility. In macOS 27, **Device Control and Data Access** manages this capability. Users can disable this permission after it's deployed through mobile device management (MDM), which can affect Endpoint DLP's ability to get browser and website context. To help maintain data protection coverage, administrators can configure protection modes, monitor permission status, and guide users to restore the required permission when needed.
+
+### Permission changes in macOS 27
 
 On macOS 27, Endpoint DLP uses **Device Control and Data Access** permission to support browser visibility, activity monitoring, and policy enforcement. The permission lets Endpoint DLP identify the active browser, website, application, and file associated with user activity. This context supports policies for activities such as uploading sensitive files and pasting sensitive content into browsers.
 
@@ -69,7 +34,7 @@ In some macOS interfaces, management profiles, and diagnostic logs, Microsoft En
 
 ![Screenshot of macOS Device Control and Data Access settings with permission enabled for com.microsoft.dlp.daemon.](media/endpoint-dlp-macos-27/device-control-data-access.png)
 
-## Behavior when permission is turned off
+### Behavior when permission is turned off
 
 When Endpoint DLP detects that a user turned off the Microsoft Purview Endpoint DLP permission under **Device Control and Data Access**, Endpoint DLP can no longer get URL and browser context for Safari, Chrome, and Firefox. Endpoint DLP responds by:
 
@@ -84,11 +49,11 @@ Administrators can configure separate protection modes for:
 - Uploading sensitive files to websites and cloud services
 - Copying sensitive data to a browser
 
-## Protection modes
+### Protection modes
 
 Endpoint DLP provides **Enforce**, **Audit**, and **Off** modes for cloud egress and paste-to-browser activities when the permission is unavailable. The default for both settings is **Enforce**.
 
-### Uploading sensitive files to websites and cloud services
+#### Uploading sensitive files to websites and cloud services
 
 **Setting name:** Restricted protection mode for cloud egress
 
@@ -98,7 +63,7 @@ This setting controls how Endpoint DLP handles uploads of sensitive files when b
 - **Audit**: Records and monitors the condition without enforcing upload restrictions.
 - **Off**: Doesn't apply permission-related upload protection.
 
-### Copying sensitive data to a browser
+#### Copying sensitive data to a browser
 
 **Setting name:** Restricted protection mode for paste to browser
 
@@ -108,7 +73,7 @@ This setting controls how Endpoint DLP handles copy-and-paste activities into br
 - **Audit**: Records events without enforcing restrictions.
 - **Off**: Doesn't apply permission-related browser copy-and-paste protection.
 
-### Permission notification
+#### Permission notification
 
 **Setting name:** Permission notification (`notification`)
 
@@ -142,7 +107,7 @@ The following source fragment sets both protection modes to Enforce:
                     </dict>
 ```
 
-## MDM configuration options
+### MDM configuration options
 
 Microsoft provides configuration samples for Microsoft Intune and Jamf Pro. These options configure the protection modes and the message that prompts users to turn on the permission.
 
@@ -152,7 +117,7 @@ Microsoft provides configuration samples for Microsoft Intune and Jamf Pro. Thes
 
 ![Screenshot of Jamf Pro Data Loss Prevention configuration with Accessibility enforcement and notification settings.](media/endpoint-dlp-macos-27/jamf-accessibility-settings.jpg)
 
-## Audit mode
+### Audit mode
 
 Audit mode lets administrators assess the effect of unavailable permissions before they enable enforcement. Endpoint DLP continues to detect when the permission is turned off and can notify users to restore access, but it doesn't apply the additional restricted protection behavior for cloud egress or paste-to-browser activities.
 
@@ -178,6 +143,34 @@ The following source fragment sets both protection modes to Audit:
                     </dict>
 ```
 
+## macOS 27.3 and later
+
+Starting with macOS 27.3, users can't turn off Accessibility access granted through an MDM-deployed Privacy Preferences Policy Control (PPPC) profile. As a result, the additional Endpoint DLP protection modes introduced for macOS 27.0, 27.1, and 27.2 aren't activated by users disabling this managed permission.
+
+### Changes in System Settings
+
+In macOS 27.3, **Device Control and Data Access** is renamed **System & App Protection Override**.
+
+You can find this setting under **System Settings** &gt; **Privacy & Security** &gt; **System & App Protection Override**.
+
+When Accessibility access is granted through a device management (PPPC) profile, the setting appears dimmed and can't be changed by users. The message "This setting has been configured by a profile" indicates that the setting is managed by their organization.
+
+The following screenshot shows this behavior for `com.microsoft.dlp.daemon.app`.
+
+[![Screenshot of System &amp; App Protection Override showing that a profile manages the dimmed Endpoint DLP permission.](media/endpoint-dlp-macos-27/system-app-protection-override-managed-inline.png)](media/endpoint-dlp-macos-27/system-app-protection-override-managed.png#lightbox)
+
+### Live Activity indicator
+
+In macOS 27.3, users see a persistent Live Activity indicator while an app actively uses Accessibility access, including apps granted access through device management.
+
+![Screenshot of the Microsoft Data Loss Prevention Live Activity indicator listing recently accessed apps and settings.](media/endpoint-dlp-macos-27/accessibility-live-activity-indicator.png)
+
+### Keep your existing protection settings
+
+You don't need to change or remove existing Endpoint DLP protection settings when devices upgrade to macOS 27.3. Keep these settings configured for devices running macOS 27.0, 27.1, or 27.2, where users can still disable Accessibility access.
+
+Permission monitoring in macOS 27.3 is similar to earlier macOS 27 versions.
+
 ## Permission monitoring
 
 Monitor Endpoint DLP permission status in Microsoft Purview. The device details pane shows the **Accessibility** configuration status for an onboarded macOS device. A status of **Installed** indicates the required permission is configured, while **Not updated** indicates the permission isn't available to Endpoint DLP and requires administrator attention. See the following screenshot examples.
@@ -190,8 +183,10 @@ Monitor Endpoint DLP permission status in Microsoft Purview. The device details 
 
 Preparing Endpoint DLP for macOS 27 includes the following activities:
 
-1. Review the updated macOS deployment guidance for Endpoint DLP.
-2. Deploy or validate the required Endpoint DLP permission configuration on managed macOS devices.
-3. Upgrade to Endpoint DLP client version 101.26072 or later.
-4. Monitor the **Device Onboarding** page for devices that report the permission as off.
-5. Configure user notifications and educate users to restore the permission if it's turned off.
+- Review the updated macOS deployment guidance for Endpoint DLP.
+- Deploy or validate the required Endpoint DLP permission configuration on managed macOS devices.
+- Upgrade to Endpoint DLP client version 101.26072 or later.
+- Monitor the **Device Onboarding** page for devices that report the permission as off.
+- In macOS 27.0, 27.1, and 27.2: Configure user notifications and educate users to restore the permission if it's turned off.
+- In macOS 27.3 and later: Keep your existing Endpoint DLP profile settings when devices upgrade. You don't need to remove or reverse them.
+- In macOS 27.3 and later: Educate users about the **System & App Protection Override** label and the Live Activity indicator.

@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Get started with Power Automate integration | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-powerautomate-int-get-started
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-26T00:00:00.0000000Z
-audience: ITPro
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- purview-compliance
-- m365solution-mip
-- m365initiative-compliance
-ms.custom: admindeeplinkCOMPLIANCE, msecd-doc-authoring-1014
-search.appverid:
-- MET150
 description: Use Power Automate integration to trigger custom workflows in data loss prevention rules.
-ai-usage: ai-assisted
-locale: en-us
-document_id: bad16e74-27fe-6653-d927-8364cd2c288d
-document_version_independent_id: bad16e74-27fe-6653-d927-8364cd2c288d
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-powerautomate-int-get-started.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-powerautomate-int-get-started
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-powerautomate-int-get-started.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1ae5c491-970a-4062-8301-6336e69f9026
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f2c3e52e-3667-4e8a-bf11-20b9eaccdc8c
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-powerautomate-int-get-started
 platformId: 57954f14-a7b8-9880-fb6a-0382cf59292e
 ---
 
-# Get started with Power Automate integration | Microsoft Learn
+# Get started with Power Automate integration
 
 Microsoft Power Automate is a workflow service that automates actions across applications and services. By using flows from templates or created manually, you can automate common tasks associated with these applications and services. Microsoft Purview Data Loss Prevention (DLP) can take various actions across locations on sensitive content identified as per DLP policies. With Power Automate integration, you can now trigger custom Power Automate workflows as a DLP rule action.
 

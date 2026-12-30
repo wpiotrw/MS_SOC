@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Live view (preview) for data governance in Microsoft Purview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-gov-live-view
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: blessonj
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-map
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Learn about live view (preview) in Microsoft Purview and how it can help users quickly access and govern their data estate.
-locale: en-us
-document_id: 865b585c-9abc-3ff0-a312-0ed1862d2432
-document_version_independent_id: 865b585c-9abc-3ff0-a312-0ed1862d2432
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-gov-live-view.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-gov-live-view
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-gov-live-view.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-gov-live-view
 platformId: 59e45c43-e226-2eb4-3866-a460941698b0
 ---
 
-# Live view (preview) for data governance in Microsoft Purview | Microsoft Learn
+# Live view (preview) for data governance in Microsoft Purview
 
 Important
 

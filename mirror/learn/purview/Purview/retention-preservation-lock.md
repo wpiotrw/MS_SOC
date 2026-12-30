@@ -1,51 +1,11 @@
 ---
-layout: Conceptual
 title: Use Preservation Lock to restrict changes to retention policies | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/retention-preservation-lock
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.date: 2024-06-10T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-records-management
-ms.collection:
-- purview-compliance
-search.appverid:
-- MOE150
-- MET150
 description: Use Preservation Lock with retention policies and retention label policies to help you meet regulatory requirements and safeguard against rogue administrators.
-ms.custom: sfi-ga-nochange
-locale: en-us
-document_id: 8247d838-1610-a4ce-a8a4-a1eaa1e02c2c
-document_version_independent_id: 8247d838-1610-a4ce-a8a4-a1eaa1e02c2c
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/retention-preservation-lock.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: retention-preservation-lock
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/retention-preservation-lock.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/retention-preservation-lock
 platformId: 61fa9018-cc97-c3a7-6f72-6c8724093bda
 ---
 
-# Use Preservation Lock to restrict changes to retention policies | Microsoft Learn
+# Use Preservation Lock to restrict changes to retention policies
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

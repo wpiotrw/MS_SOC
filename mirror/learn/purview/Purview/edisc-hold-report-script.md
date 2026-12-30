@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Use a script to create a hold report in eDiscovery | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-hold-report-script
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to generate a report that contains information about holds that are associated with eDiscovery cases.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-19T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: a60fbc42-f7d7-b447-cf9f-b2ac994894f2
-document_version_independent_id: a60fbc42-f7d7-b447-cf9f-b2ac994894f2
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/edisc-hold-report-script.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: edisc-hold-report-script
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/edisc-hold-report-script.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/03921bea-3752-4ddc-98c2-5aa70db91565
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/09911d3e-3eb9-4c8d-ab86-ce80d8d36bbd
+canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-hold-report-script
 platformId: 4f2d01c3-bdae-2513-5df6-58bd4b6dd9cd
 ---
 
-# Use a script to create a hold report in eDiscovery | Microsoft Learn
+# Use a script to create a hold report in eDiscovery
 
 This PowerShell script lets eDiscovery administrators and eDiscovery managers generate a report that contains information about all holds that are associated with eDiscovery cases in the Microsoft Purview portal. The report contains information such as the name of the case a hold is associated with, the content locations that are placed on hold, and whether the hold is query-based. If there are cases that don't have any holds, the script creates an additional report with a list of cases without holds.
 

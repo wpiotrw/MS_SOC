@@ -1,67 +1,19 @@
 ---
-layout: Conceptual
 title: Promote hosted agents to production with the Azure Developer CLI - Microsoft Foundry | Microsoft Learn
+description: Promote Microsoft Foundry hosted agents across development, test, and production, then test a new version in production before you switch the endpoint to it with azd.
 canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/deploy-hosted-agent-production
-breadcrumb_path: ../../../breadcrumb/azure-ai/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/133/azure
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure-ai-foundry
-ms.suite: office
-author: sdgilley
-learn_banner_products:
-- azure
-manager: mcleans
-ms.author: sgilley
-ms.collection: ce-skilling-ai-copilot
-ms.update-cycle: 90-days
-ms.service: microsoft-foundry
-description: Promote Microsoft Foundry hosted agents across development, test, and production, then use canary deployments to release new versions gradually with azd.
-ms.manager: mcleans
-ms.subservice: foundry-agent-service
-ms.topic: how-to
-ms.date: 2026-09-21T00:00:00.0000000Z
-ms.custom: dev-focus, doc-kit-assisted
-ai-usage: ai-assisted
-locale: en-us
-document_id: 4f13c8da-a2bf-660d-1814-0ec324dee447
-document_version_independent_id: 3a62c61c-8274-b052-200f-413834522bb8
-original_content_git_url: https://github.com/MicrosoftDocs/azure-ai-docs-pr/blob/live/articles/foundry/agents/how-to/deploy-hosted-agent-production.md
-site_name: Docs
-depot_name: Learn.azure-ai
-page_type: conceptual
-toc_rel: ../../toc.json
-asset_id: foundry/agents/how-to/deploy-hosted-agent-production
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/foundry/agents/how-to/deploy-hosted-agent-production.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/64b65f6c-101f-411a-9b83-9f577fab52d0
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/de19c5b8-e208-412e-9238-db3f631dea5b
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1a667fd1-8145-4b11-af0f-9f5de205a6e5
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ea7bf5d6-7154-4ba9-8ebc-59117ccacd49
 platformId: f906c012-609c-5b53-2f2f-d970adca37c0
 ---
 
-# Promote hosted agents to production with the Azure Developer CLI - Microsoft Foundry | Microsoft Learn
+# Promote hosted agents to production with the Azure Developer CLI - Microsoft Foundry
 
 Important
 
 Items marked preview in this article are currently in preview. This preview is provided without a service-level agreement, and Microsoft doesn't recommend it for production workloads. Certain features might not be supported or might have constrained capabilities. For more information, see [Supplemental Terms of Use for Microsoft Azure Previews](https://azure.microsoft.com/support/legal/preview-supplemental-terms/).
 
-Release your Microsoft Foundry hosted agent through development, test, and production environments with the Azure Developer CLI (`azd`). After validating a release in test, deploy it to production and gradually increase the new version's share of traffic. If you find a problem, route traffic back to the previous version.
+Release your Microsoft Foundry hosted agent through development, test, and production environments with the Azure Developer CLI (`azd`). After validating a release in test, deploy it to production, test the new version while the previous version keeps serving the endpoint, and then switch the endpoint to the new version. If you find a problem, switch the endpoint back to the previous version.
 
-This article builds on [Set up CI/CD for hosted agents](set-up-ci-cd-cli). It extends your existing pipeline with source-code deployment across environments and a gradual production rollout. The Bash commands work in GitHub Actions jobs and Azure DevOps pipeline stages.
+This article builds on [Set up CI/CD for hosted agents](set-up-ci-cd-cli). It extends your existing pipeline with source-code deployment across environments and a controlled production rollout. The Bash commands work in GitHub Actions jobs and Azure DevOps pipeline stages.
 
 Use `azd` to manage deployment and endpoint updates. Without it, you need to manage the Azure resources and deployment operations yourself through the portal, SDKs, or REST APIs.
 
@@ -124,7 +76,7 @@ Use the following sequence in either CI/CD provider. Replace `my-agent` with you
 
     Confirm that the agent returns the expected result, and record the source commit.
 2. Check out the same commit in the test job or stage. Repeat the commands with `TARGET_ENV="test"`, then run your regression and integration tests. If code or dependencies change, repeat both environments' checks.
-3. After approval, use the same commit in the production job or stage. Follow Roll out a production version gradually before deploying to keep the stable version serving traffic.
+3. After approval, use the same commit in the production job or stage. Follow Roll out a production version before deploying to keep the stable version serving traffic.
 
 ### Apply the stages in your pipeline
 
@@ -133,11 +85,11 @@ Extend your existing pipeline with the sequence above:
 - **GitHub Actions:** Use dependent jobs for development, test, and production. Scope variables and secrets to each GitHub environment, and configure [environment protection rules](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments) for production approval.
 - **Azure DevOps:** Use dependent stages with deployment jobs targeting development, test, and production environments. Scope variables and service connections to the appropriate stage, and configure [approvals and checks](/en-us/azure/devops/pipelines/process/approvals) on the production environment.
 
-For either provider, configure the selected `azd` environment on each runner or build agent; local `.azure` settings aren't transferred automatically. Serialize production deployments and route changes, and require approval before increasing the candidate's traffic share.
+For either provider, configure the selected `azd` environment on each runner or build agent; local `.azure` settings aren't transferred automatically. Serialize production deployments and route changes, and require approval before you switch the endpoint to the candidate.
 
-## Roll out a production version gradually
+## Roll out a production version
 
-A canary deployment sends a small share of production traffic to a candidate version while the stable version serves the rest. Both versions use the same production agent endpoint. Change traffic through `agentEndpoint.versionSelector` and `azd ai agent endpoint update`; use `--version` to test a specific candidate.
+An agent endpoint serves one version at a time: its version selector routes 100% of traffic to that version. Splitting traffic between versions isn't supported. An endpoint update with two version selection rules, or with a rule below 100%, fails with HTTP `400`. To release a new version, keep the stable version serving the endpoint, test the candidate directly with `--version`, and then switch the endpoint to the candidate through `agentEndpoint.versionSelector` and `azd ai agent endpoint update`.
 
 Use an isolated production checkout for the following routing edits. Keep the source revision approved in test unchanged, and retain the production routing configuration with your release records. Don't apply production version numbers to development or test.
 
@@ -172,7 +124,7 @@ Record the stable version and the existing endpoint settings. The following exam
 
     Confirm that `version_selection_rules` assigns 100% to the stable version. Do this before deploying new code, and keep this block in place during deployment.
 
-### Deploy the candidate and start a canary
+### Deploy the candidate
 
 Deploy the approved source revision while keeping the stable route configured:
 
@@ -182,29 +134,7 @@ azd ai agent show my-agent -e production --output json --no-prompt
 azd ai agent endpoint show my-agent -e production --output json --no-prompt
 ```
 
-Confirm that the candidate is active, record its production version number, and verify that the endpoint still points to the stable version. The following example assumes the new version is `2`.
-
-1. Change only the version selection rules to send 10% to the candidate and 90% to the stable version:
-
-    ```yaml
-    agentEndpoint:
-      versionSelector:
-        versionSelectionRules:
-          - type: FixedRatio
-            agentVersion: "1"
-            trafficPercentage: 90
-          - type: FixedRatio
-            agentVersion: "2"
-            trafficPercentage: 10
-    ```
-2. Apply the change without redeploying the code:
-
-    ```bash
-    azd ai agent endpoint update my-agent -e production --no-prompt
-    azd ai agent endpoint show my-agent -e production --output json --no-prompt
-    ```
-
-    Confirm that the returned rules contain both production versions with the intended percentages. Endpoint updates change routing without creating another agent version.
+Confirm that the candidate is active, record its production version number, and verify that the endpoint still points to the stable version. The following examples assume the new version is `2`.
 
 ### Test the candidate version
 
@@ -216,7 +146,7 @@ azd ai agent invoke my-agent "<candidate-feature-test-prompt>" \
   --new-session --new-conversation --no-prompt
 ```
 
-Inspect the response and confirm the new behavior against your expected result. You can also point your application's test client at the production agent endpoint and run end-to-end feature checks. Review errors, latency, and response quality during the canary before approving more traffic.
+Inspect the response and confirm the new behavior against your expected result. To run end-to-end checks from your application's test client, [create a session that starts on the candidate](manage-hosted-sessions#create-a-session-explicitly-advanced) and send the test requests with that session ID. The session stays on the candidate only while its compute is running. After the session goes idle and its compute is deprovisioned, the next request resumes it on the version that the endpoint resolves, which is the stable version. Don't leave a gap between test requests that's longer than the idle timeout (15 minutes by default), or create a new session for each test run. Requests to the production agent endpoint that don't use such a session are served by the stable version. Review errors, latency, and response quality before you approve the switch.
 
 For an agent that uses the Invocations protocol, supply a payload that matches its handler:
 
@@ -225,13 +155,11 @@ azd ai agent invoke my-agent --input-file candidate-test.json \
   -e production --protocol invocations --version 2 --new-session --no-prompt
 ```
 
-Create `candidate-test.json` from a known, read-only request for your agent and check the returned result. The `--version` flag selects the version for the session; it doesn't change the configured traffic percentages.
+Create `candidate-test.json` from a known, read-only request for your agent and check the returned result. The `--version` flag selects the version for the session; it doesn't change which version the endpoint serves.
 
-### Increase traffic or return to the stable version
+### Switch to the candidate or return to the stable version
 
-After testing succeeds, adjust the two percentages, apply the endpoint update, and review the result at each stage. Keep the total at 100%. For example, move from 90/10 to 50/50 before completing the rollout.
-
-To complete the release, replace the selection rules with a single rule for the candidate:
+After testing succeeds, switch the endpoint to the candidate by replacing the selection rule:
 
 ```yaml
 agentEndpoint:
@@ -242,14 +170,14 @@ agentEndpoint:
         trafficPercentage: 100
 ```
 
-Apply and verify the full rollout:
+Apply and verify the switch. Endpoint updates change routing without creating another agent version:
 
 ```bash
 azd ai agent endpoint update my-agent -e production --no-prompt
 azd ai agent endpoint show my-agent -e production --output json --no-prompt
 ```
 
-If a canary check fails, stop increasing traffic. Replace the rules with the stable version at 100%:
+If a check fails after the switch, replace the rule with the stable version at 100%:
 
 ```yaml
 agentEndpoint:
@@ -262,4 +190,4 @@ agentEndpoint:
 
 Run the same endpoint update and show commands to apply and verify the return to the stable version. This operation doesn't rebuild code or create another version. Retain the working stable version until the release is accepted.
 
-Save the final routing configuration with the production release settings. Use it as the starting point for the next deployment, so a later pipeline run doesn't reapply an outdated traffic split.
+Save the final routing configuration with the production release settings. Use it as the starting point for the next deployment, so a later pipeline run doesn't reapply an outdated route.

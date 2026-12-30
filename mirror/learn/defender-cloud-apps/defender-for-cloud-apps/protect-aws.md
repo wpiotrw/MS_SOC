@@ -1,66 +1,28 @@
 ---
-layout: Conceptual
 title: Protect your Amazon Web Services environment - Microsoft Defender for Cloud Apps | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/protect-aws
-feedback_system: Standard
-feedback_product_url: https://docs.microsoft.com/cloud-app-security/support-and-ts
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
-breadcrumb_path: /defender-cloud-apps/breadcrumb/toc.json
-author: noa-cafri-microsoft
-ms.author: noacafri
-ms.collection: M365-security-compliance
-ms.service: defender-for-cloud-apps
-ms.suite: ems
 description: Learn how to connect your Amazon Web Services (AWS) environment to Microsoft Defender for Cloud Apps using the API connector to monitor activities and detect threats.
-ms.date: 2026-07-03T00:00:00.0000000Z
-ms.topic: how-to
-ms.reviewer: AmitMishaeli
-ms.custom: sfi-image-nochange, msecd-doc-authoring-1016
-ai-usage: ai-assisted
-locale: en-us
-document_id: 130de9b6-57bc-f828-ded7-a22e66c7e851
-document_version_independent_id: 130de9b6-57bc-f828-ded7-a22e66c7e851
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-for-cloud-apps/protect-aws.md
-site_name: Docs
-depot_name: Learn.defender-cloud-apps
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: protect-aws
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-for-cloud-apps/protect-aws.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8e3fdb08-a059-4277-98f6-c0e21e940707
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1e69816a-aaaa-474e-a36f-3ec7790fadc3
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b1cfdec6-b0c3-4209-818c-736879856e0e
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/88291526-9c74-4f87-878c-de0a82134421
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ae012320-d2b3-47d8-abdc-898a64d069a9
-- https://authoring-docs-microsoft.poolparty.biz/devrel/2d0723c1-cf38-4c30-ab3d-5df787b33270
+canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/protect-aws
 platformId: c57d6435-93e4-62a1-103d-3bdfe288c6cc
 ---
 
-# Protect your Amazon Web Services environment - Microsoft Defender for Cloud Apps | Microsoft Learn
+# Protect your Amazon Web Services environment - Microsoft Defender for Cloud Apps
 
 Amazon Web Services (AWS) is an IaaS provider that lets your organization host and manage workloads in the cloud. While cloud infrastructure offers many benefits, it can also expose critical assets to threats. These assets include storage instances with sensitive data, compute resources that run key applications, ports, and virtual private networks.
 
-Connect AWS to Defender for Cloud Apps to secure your assets and detect threats. The connector monitors admin and sign-in activity. It notifies you about brute force attacks, misuse of privileged accounts, unusual VM deletions, and publicly exposed storage buckets.
+Connect AWS to Microsoft Defender to secure your assets and detect threats. The connector monitors admin and sign-in activity. It notifies you about brute force attacks, misuse of privileged accounts, unusual VM deletions, and publicly exposed storage buckets.
 
 ## Main threats
 
-Connecting AWS to Defender for Cloud Apps helps you detect and respond to the following threats:
+Connecting AWS to Defender helps you detect and respond to the following threats:
 
 - Abuse of cloud resources
 - Compromised accounts and insider threats
 - Data leakage
 - Resource misconfiguration and insufficient access control
 
-## Protect your environment with Defender for Cloud Apps
+## How Defender helps protect your environment
 
-Defender for Cloud Apps protects your AWS environment by helping you:
+Defender protects your AWS environment by helping you:
 
 - [Detect cloud threats, compromised accounts, and malicious insiders](best-practices#detect-cloud-threats-compromised-accounts-malicious-insiders-and-ransomware)
 - [Limit exposure of shared data and enforce collaboration policies](best-practices#limit-exposure-of-shared-data-and-enforce-collaboration-policies)
@@ -72,7 +34,12 @@ You can use the following built-in policy templates to detect and notify you abo
 
 Important
 
-File policies retire on January 6, 2027. To maintain file-based data protection for this app, [migrate to Microsoft Purview DLP or auto-labeling policies](migrate-file-policies-to-purview).
+Data Loss Prevention (DLP) file policies in Microsoft Defender for Cloud Apps are being retired:
+
+- SharePoint and OneDrive workloads: January 6, 2027.
+- Non-Microsoft workloads: April 30, 2027.
+
+To maintain file-based data protection, [Migrate file policies to Microsoft Purview](migrate-file-policies-to-purview).
 
 | Type | Name |
 | --- | --- |
@@ -97,15 +64,15 @@ For more information about remediating threats from apps, see [Governing connect
 
 Review our best practices for [blocking and protecting the download of sensitive data to unmanaged or risky devices](best-practices#block-and-protect-download-of-sensitive-data-to-unmanaged-or-risky-devices).
 
-## Connect Amazon Web Services to Microsoft Defender for Cloud Apps
+## Connect Amazon Web Services to Defender
 
 Defender for Cloud Apps provides connector APIs that integrate with supported cloud services to ingest activity data. Use these APIs to connect your existing Amazon Web Services (AWS) account to Defender for Cloud Apps. For information about how Defender for Cloud Apps protects AWS, see [Protect AWS](protect-aws).
 
-You can connect AWS **Security auditing** to Defender for Cloud Apps connections to gain visibility into and control over AWS app use.
+You can connect AWS **Security auditing** to Defender connections to gain visibility into and control over AWS app use.
 
 ### Step 1: Configure Amazon Web Services auditing
 
-To configure AWS auditing for Defender for Cloud Apps, perform the following steps:
+To configure AWS auditing for Defender, perform the following steps:
 
 1. Sign in to the [Amazon Web Services console](https://aws.amazon.com/console/)
 2. Add a new user for Defender for Cloud Apps, and give the user **Programmatic access**.
@@ -142,9 +109,9 @@ To configure AWS auditing for Defender for Cloud Apps, perform the following ste
 
     After connecting AWS, you'll receive events for seven days prior to connection. If you just enabled CloudTrail, you receive events from the time you enabled CloudTrail.
 
-### Step 2: Connect Amazon Web Services auditing to Defender for Cloud Apps
+### Step 2: Connect Amazon Web Services auditing to Defender
 
-To connect AWS auditing to Defender for Cloud Apps, complete the following steps:
+To connect AWS auditing to Defender, complete the following steps:
 
 1. In the Microsoft Defender Portal, select **Settings**. Then choose **Cloud Apps**. Under **Connected apps**, select **App Connectors**.
 2. In the **App connectors** page, to provide the AWS connector credentials, do one of the following:

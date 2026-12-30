@@ -1,59 +1,11 @@
 ---
-layout: Conceptual
 title: Delete items in the Recoverable Items folder for mailboxes on hold in eDiscovery | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-hold-delete-recoverable-items
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how admins can delete items in a user's Recoverable Items folder for an Exchange Online mailbox, even if that mailbox is placed on hold.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-23T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-ms.custom:
-- msecd-doc-authoring-1014
-- msecd-doc-authoring-1015
-locale: en-us
-document_id: fa9aed4a-d0d9-0203-519a-62dc3716599b
-document_version_independent_id: fa9aed4a-d0d9-0203-519a-62dc3716599b
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/edisc-hold-delete-recoverable-items.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: edisc-hold-delete-recoverable-items
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/edisc-hold-delete-recoverable-items.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cf9b82c5-b6dc-45f3-b005-b1bc5fc03bea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0c85d34e-bfd2-4466-957c-f0b61e9692df
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-hold-delete-recoverable-items
 platformId: e744a444-a59f-de91-26a7-0f0198abfd9c
 ---
 
-# Delete items in the Recoverable Items folder for mailboxes on hold in eDiscovery | Microsoft Learn
+# Delete items in the Recoverable Items folder for mailboxes on hold in eDiscovery
 
 The **Recoverable Items** folder for an Exchange Online mailbox protects against accidental or malicious deletions. Exchange Online also uses this folder to store items that compliance features retain and access, such as holds and eDiscovery searches. However, in some situations, organizations might need to delete data unintentionally retained in the Recoverable Items folder.
 

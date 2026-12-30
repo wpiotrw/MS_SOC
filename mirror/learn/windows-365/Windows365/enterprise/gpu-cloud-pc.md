@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: GPU Cloud PCs in Windows 365 | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/windows-365/enterprise/gpu-cloud-pc
-breadcrumb_path: /windows-365/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedbackportal.microsoft.com/feedback/forum/6ab53114-95ab-ec11-9840-000d3a1c7d74
-uhfHeaderId: MSDocsHeader-Windows365
 description: Learn about GPU-enabled Cloud PCs in Windows 365.
-keywords: 
-author: heetpalod13
-ms.author: hpalod
-manager: dougeby
-ms.date: 2026-05-19T00:00:00.0000000Z
-ms.topic: overview
-ms.service: windows-365
-ms.subservice: windows-365-enterprise
-ms.localizationpriority: high
-ms.assetid: 
-ms.reviewer: sefriend
-ms.suite: ems
-search.appverid: MET150
-ms.custom: intune-azure; get-started
-ms.collection:
-- M365-identity-device-management
-- tier2
-locale: en-us
-document_id: d831ca2d-c3b8-d69c-ddcb-2555513df789
-document_version_independent_id: d831ca2d-c3b8-d69c-ddcb-2555513df789
-original_content_git_url: https://github.com/MicrosoftDocs/windows-cloud-pr/blob/live/Windows365/enterprise/gpu-cloud-pc.md
-site_name: Docs
-depot_name: Learn.Windows365
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: enterprise/gpu-cloud-pc
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Windows365/enterprise/gpu-cloud-pc.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/72cb4d1c-66f7-4281-99d5-e04a64d084fc
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c450d479-44e5-4a9c-9b93-e6f9b69dd42d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d9ebaec0-4879-449e-9781-0afdce99fe0a
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e273b0-a43e-4cc8-9bf9-67d4d6a1e869
+canonicalUrl: https://learn.microsoft.com/en-us/windows-365/enterprise/gpu-cloud-pc
 platformId: 2918c3e5-1fd0-2bbf-ea37-e68ddbbf450d
 ---
 
-# GPU Cloud PCs in Windows 365 | Microsoft Learn
+# GPU Cloud PCs in Windows 365
 
 Windows 365 offers GPU-enabled Cloud PCs that are suitable for graphics intense workloads that need to be performance optimized. These offerings can help with graphic design, image and video rendering, 3D modeling, and data processing and visualization applications that require a GPU to perform.
 
@@ -104,33 +61,39 @@ You must allow the following URLs on each Windows 365 GPU Cloud PC:
 
 ## Supported regions
 
-GPU offerings (Standard, Super & Max) are available in all [Windows 365 supported regions](requirements?tabs=enterprise,ent#supported-azure-regions-for-cloud-pc-provisioning) except for the following regions:
-
-- Central US
-- Norway East
-- West Europe (Windows 365 Enterprise GPU Standard is available in this region)
-- Mexico Central
-- Japan West
-- Spain Central
-- Israel Central
-
-Note that the West US 2 region is supported but is a restricted region.
-
-The GPU Select and GPU Flex Cloud PCs (in shared mode) offerings are available in the following regions:
+The GPU offerings Standard, Super & Max are available in the following regions:
 
 - Australia East
 - Brazil South
 - East Asia
+- East US
+- Germany West Central
 - India Central
 - Italy North
 - Japan East
 - Korea Central
 - Poland Central
 - South Africa North
+- South Central US
 - Southeast Asia
-- Sweden Central
+- Switzerland North
+- UAE North
+- West US 3
 
-Note that the West Europe & East US 2 regions are supported but are restricted regions.
+The GPU Select and GPU Flex Cloud PCs (in shared mode) offerings are available in the following regions:
+
+- Australia East
+- Brazil South
+- East Asia
+- Germany West Central
+- India Central
+- Italy North
+- Japan East
+- Korea Central
+- Poland Central
+- South Africa North
+- South Central US
+- Southeast Asia
 
 ## Recommendations when using GPU Cloud PCs
 

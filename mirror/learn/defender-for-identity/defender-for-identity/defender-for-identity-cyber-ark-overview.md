@@ -1,49 +1,15 @@
 ---
-layout: Conceptual
-title: How Microsoft Defender for Identity protects your CyberArk identity accounts - Microsoft Defender for Identity | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-for-identity/defender-for-identity-cyber-ark-overview
-feedback_system: Standard
-feedback_product_url: https://aka.ms/MDIcommunity
-breadcrumb_path: /azure-advanced-threat-protection/bread/toc.json
-author: noa-cafri-microsoft
-ms.author: noacafri
-ms.collection: M365-security-compliance
-ms.service: microsoft-defender-for-identity
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
-ms.suite: ems
+title: How Microsoft Defender protects your CyberArk identity accounts - Identity security in Microsoft Defender | Microsoft Learn
 description: Learn how Microsoft Defender for Identity protect your CyberArk accounts and what the integration enables.
-ms.date: 2026-02-15T00:00:00.0000000Z
-ms.topic: overview
-ms.reviewer: himanch
-locale: en-us
-document_id: d479edcc-1927-fae7-b3de-fb427e269512
-document_version_independent_id: d479edcc-1927-fae7-b3de-fb427e269512
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-for-identity/defender-for-identity-cyber-ark-overview.md
-site_name: Docs
-depot_name: Learn.ATP-Docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: defender-for-identity-cyber-ark-overview
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-for-identity/defender-for-identity-cyber-ark-overview.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5711eaa5-435f-4c40-8d89-924ef7945eec
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b1cfdec6-b0c3-4209-818c-736879856e0e
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8ee4d551-d6c4-4e91-986e-0f1afd52559f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/2d0723c1-cf38-4c30-ab3d-5df787b33270
+canonicalUrl: https://learn.microsoft.com/en-us/defender-for-identity/defender-for-identity-cyber-ark-overview
 platformId: 9d405a8b-a543-a5c6-1893-2387724ff81b
 ---
 
-# How Microsoft Defender for Identity protects your CyberArk identity accounts - Microsoft Defender for Identity | Microsoft Learn
+# How Microsoft Defender protects your CyberArk identity accounts - Identity security in Microsoft Defender
 
 CyberArk Identity is a SaaS-based privileged access management (PAM) solution that manages privileged accounts across cloud and enterprise environments.
 
-When you connect CyberArk Identity with Microsoft Defender for Identity, identity data from CyberArk Identity is added to the identity inventory and correlated with identities from on-premises Active Directory and Microsoft Entra ID. Accounts that are managed by CyberArk Identity as PAM accounts are tagged in the inventory.
+When you connect CyberArk Identity with Microsoft Defender, identity data from CyberArk Identity is added to the identity inventory and correlated with identities from on-premises Active Directory and Microsoft Entra ID. Accounts that are managed by CyberArk Identity as PAM accounts are tagged in the inventory.
 
 ## What you can do after connecting CyberArk Identity to Microsoft Defender for Identity
 

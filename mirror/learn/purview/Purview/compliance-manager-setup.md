@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Get started with Microsoft Purview Compliance Manager | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/compliance-manager-setup
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2024-11-27T00:00:00.0000000Z
-audience: Admin
-ms.topic: get-started
-ms.service: purview
-ms.subservice: purview-compliance-manager
-ms.collection:
-- purview-compliance
-- m365solution-compliancemanager
-- m365initiative-compliance
-- highpri
-ms.custom:
-- admindeeplinkCOMPLIANCE
-- sfi-ga-blocked
-search.appverid:
-- MOE150
-- MET150
 description: Set up user permissions and roles, and set up automated testing, for Microsoft Purview Compliance Manager.
-locale: en-us
-document_id: ddcc77a8-14c1-dc0f-e67d-53f76a5b8d55
-document_version_independent_id: ddcc77a8-14c1-dc0f-e67d-53f76a5b8d55
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/compliance-manager-setup.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: compliance-manager-setup
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/compliance-manager-setup.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/eab1aabc-e18c-405b-ac29-e35eb0b15e3b
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/574d2eb1-e22a-49c0-b4eb-64e86dbeee6b
+canonicalUrl: https://learn.microsoft.com/en-us/purview/compliance-manager-setup
 platformId: c3b92ca1-f505-be46-8e90-31559375d8ea
 ---
 
-# Get started with Microsoft Purview Compliance Manager | Microsoft Learn
+# Get started with Microsoft Purview Compliance Manager
 
 ## Who can access Compliance Manager
 

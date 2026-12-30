@@ -1,63 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Message center updates - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/message-center-updates?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-ms.author: mabond
-author: mkbond007
-manager: dansimp
-ms.date: 2026-09-03T00:00:00.0000000Z
-ms.reviewer: brimcg
-audience: Admin
-ms.topic: release-notes
-ms.service: m365-core
-ms.subservice: change-management
-ms.localizationpriority: medium
-search.appverid: MET150
-ms.collection:
-- Tier2
-- M365-subscription-management
-- Adm_O365
-- change-management
-ms.custom: 
+title: Message center updates | Microsoft Learn
 description: See what's new with Microsoft 365 Message center to help you track new and changed features.
-locale: en-us
-document_id: 52a98dcc-df5c-90fc-292d-42387f0173ce
-document_version_independent_id: 52a98dcc-df5c-90fc-292d-42387f0173ce
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/manage/message-center-updates.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/manage/message-center-updates
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/change-management/message-center-updates?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/manage/message-center-updates.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
 platformId: a0b3df40-8477-d109-5220-1e08580d82ef
 ---
 
-# Message center updates - Microsoft 365 admin | Microsoft Learn
+# Message center updates
 
 This article describes the new features and improvements in the Microsoft 365 Message center. For more information about Message center, see [Prepare for Microsoft 365 updates with Message center](message-center).
 
@@ -67,7 +18,7 @@ The Microsoft 365 Message center is now more timely, relevant, and concise to su
 
 A new **Timing of change** column allows you to sort and filter posts by when a rollout is planned. To view a list of all available columns and their descriptions, see [Message center in the Microsoft 365 admin center](message-center).
 
-For AI-powered workflows, you can use Microsoft Model Context Protocol (MCP) Server for Enterprise. For more information, see [Overview of Microsoft MCP Server for Enterprise](/en-us/graph/mcp-server/overview).
+For AI-powered workflows, you can use Microsoft Model Context Protocol (MCP) Server for Enterprise. For more information, see [Overview of Microsoft MCP Server for IT Admins](/en-us/graph/mcp-server/overview).
 
 Message Center posts now include a dedicated section that describes known security and compliance considerations for each feature release. This inclusion helps admins, especially those in highly regulated industries, with security and compliance-specific information necessary to understand potential compliance and regulatory impact for each feature.
 

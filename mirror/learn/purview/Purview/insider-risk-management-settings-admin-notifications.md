@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Enable admin notifications in Insider Risk Management | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-settings-admin-notifications
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Enable admin notifications in Microsoft Purview Insider Risk Management to send email alerts for first-time policy matches, daily high-severity alerts, weekly unresolved warnings, and analytics insights.
-keywords: Microsoft 365, Microsoft Purview, insider risk, risk management, compliance
-ms.service: purview
-ms.subservice: purview-insider-risk-management
-ms.topic: how-to
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-22T00:00:00.0000000Z
-audience: itpro
-ms.collection:
-- highpri
-- purview-compliance
-- m365solution-insiderrisk
-- m365initiative-compliance
-- highpri
-ms.custom: admindeeplinkCOMPLIANCE, msecd-doc-authoring-1014
-ai-usage: ai-assisted
-locale: en-us
-document_id: c73182a2-d8e2-fa07-03d3-1260b1939d02
-document_version_independent_id: c73182a2-d8e2-fa07-03d3-1260b1939d02
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/insider-risk-management-settings-admin-notifications.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: insider-risk-management-settings-admin-notifications
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/insider-risk-management-settings-admin-notifications.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-settings-admin-notifications
 platformId: 313b2ca6-b851-f1b1-8b19-8fbc922b995b
 ---
 
-# Enable admin notifications in Insider Risk Management | Microsoft Learn
+# Enable admin notifications in Insider Risk Management
 
 Important
 

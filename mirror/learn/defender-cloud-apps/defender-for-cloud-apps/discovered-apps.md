@@ -1,53 +1,15 @@
 ---
-layout: Conceptual
 title: View discovered apps on the Cloud discovery dashboard - Microsoft Defender for Cloud Apps | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/discovered-apps
-feedback_system: Standard
-feedback_product_url: https://docs.microsoft.com/cloud-app-security/support-and-ts
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
-breadcrumb_path: /defender-cloud-apps/breadcrumb/toc.json
-author: noa-cafri-microsoft
-ms.author: noacafri
-ms.collection: M365-security-compliance
-ms.service: defender-for-cloud-apps
-ms.suite: ems
 description: Learn how to view cloud discovery insights, app risk levels, top users, and filter dashboard data in Microsoft Defender for Cloud Apps.
-ms.date: 2026-07-03T00:00:00.0000000Z
-ms.topic: how-to
-ms.reviewer: Mravela
-ms.custom: sfi-image-nochange, msecd-doc-authoring-1016
-ai-usage: ai-assisted
-locale: en-us
-document_id: 10d693fc-e579-4a12-0664-fc5c0bbb137a
-document_version_independent_id: 10d693fc-e579-4a12-0664-fc5c0bbb137a
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-for-cloud-apps/discovered-apps.md
-site_name: Docs
-depot_name: Learn.defender-cloud-apps
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: discovered-apps
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-for-cloud-apps/discovered-apps.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c671beaa-a830-4c9f-aceb-97379ee031ca
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1e69816a-aaaa-474e-a36f-3ec7790fadc3
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8921374c-4dbe-4ed0-b011-a39e18bfbd98
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ae012320-d2b3-47d8-abdc-898a64d069a9
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
+canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/discovered-apps
 platformId: cc1e0cab-0b01-4c41-1511-b169e4c6e475
 ---
 
-# View discovered apps on the Cloud discovery dashboard - Microsoft Defender for Cloud Apps | Microsoft Learn
+# View discovered apps on the Cloud discovery dashboard - Microsoft Defender for Cloud Apps
 
-The **Cloud discovery** page provides a dashboard designed to give you more insight into how cloud apps are being used in your organization. The dashboard provides an at-a-glance view of the types of apps being used, your open alerts, and the risk levels of apps in your organization. It also shows who your top app users are, and provides an **App headquarter location** map.
+The **SaaS discovery** page provides a dashboard designed to give you more insight into how cloud apps are being used in your organization. The dashboard provides an at-a-glance view of the types of apps being used, your open alerts, and the risk levels of apps in your organization. It also shows who your top app users are, and provides an **App headquarter location** map.
 
-Filter your **Cloud discovery** data to generate specific views, depending on what interests you most. For more information, see [Discovered app filters](discovered-app-queries#discovered-app-filters).
+Filter your **SaaS discovery** data to generate specific views, depending on what interests you most. For more information, see [Discovered app filters](discovered-app-queries#discovered-app-filters).
 
 ## Prerequisites
 
@@ -55,13 +17,13 @@ For information about roles required, see [Manage admin access](manage-admins).
 
 ## Review the cloud discovery dashboard
 
-This procedure describes how to get an initial, general picture of your cloud discovery apps in the **Cloud discovery** dashboard.
+This procedure describes how to get an initial, general picture of your cloud discovery apps in the **SaaS discovery** dashboard.
 
-1. In the Microsoft Defender portal, select **Cloud apps &gt; Cloud discovery**.
+1. In the Microsoft Defender portal, select **SaaS security &gt; SaaS discovery**.
 
     For example:
 
-    [![Screenshot of the Cloud discovery dashboard](media/cloud-discovery-dashboard.png)](media/cloud-discovery-dashboard.png#lightbox)
+    [![Screenshot of the SaaS discovery dashboard.](media/cloud-discovery-dashboard.png)](media/cloud-discovery-dashboard.png#lightbox)
 
     Supported apps include Windows and macOS apps, which are both listed under the **Defender - managed endpoints** stream.
 2. Review the following information:
@@ -79,7 +41,7 @@ To dive deeper in to cloud discovery data, use the filters to check for risky or
 
 For example, if you want to identify commonly used, risky cloud storage and collaboration apps, use the **Discovered apps** page to filter for the apps you want. Then, [unsanction or block discovered apps](governance-discovery) as follows:
 
-1. In the Microsoft Defender portal, under **Cloud Apps**, select **Cloud discovery**. Then choose the **Discovered apps** tab.
+1. In the Microsoft Defender portal, under **SaaS security**, select **SaaS discovery**. Then choose the **Discovered apps** tab.
 2. In the **Discovered apps** tab, under **Browse by category** select both **Cloud storage** and **Collaboration**.
 3. Use the advanced filters to set **Compliance risk factor** to **SOC 2** = **No**.
 4. For **Usage**, set **Users** to greater than 50 users and **Transactions** to greater than 100.
@@ -99,7 +61,7 @@ The feature of discovered subdomains will be deprecated by Dec 31st, 2025. After
 
 Deep dives into discovered apps are supported only in firewalls and proxies that contain target URL data. For more information, see [Supported firewalls and proxies](set-up-cloud-discovery#supported-firewalls-and-proxies).
 
-If Defender for Cloud Apps can't match the subdomain detected in the traffic logs with the data stored in the app catalog, the subdomain is tagged as **Other**.
+If Microsoft Defender can't match the subdomain detected in the traffic logs with the data stored in the app catalog, the subdomain is tagged as **Other**.
 
 ## Discover resources and custom apps
 
@@ -113,7 +75,7 @@ Discovery of IaaS and PaaS resources is supported only in firewalls and proxies 
 
 **To view discovered resources**:
 
-1. In the Microsoft Defender portal, under **Cloud Apps**, select **Cloud discovery**. Then choose the **Discovered resources** tab.
+1. In the Microsoft Defender portal, under **SaaS security**, select **SaaS discovery**. Then choose the **Discovered resources** tab.
 
     [![Screenshot that shows the discovered resources menu.](media/discovered-resources-menu.png)](media/discovered-resources-menu.png#lightbox)
 2. In the **Discovered resources** page, drill down into each resource to see what kinds of transactions occurred, who accessed it, and then drill down to investigate the users even further.
@@ -127,8 +89,8 @@ The best way to get an overview of Shadow IT use across your organization is by 
 
 **To generate a cloud discovery executive report**:
 
-1. In the Microsoft Defender portal, under **Cloud Apps**, select **Cloud discovery**.
-2. From the **Cloud discovery** page, select **Actions** &gt; **Generate Cloud Discovery executive report**.
+1. In the Microsoft Defender portal, under **SaaS security**, select **SaaS discovery**.
+2. From the **SaaS discovery** page, select **Actions** &gt; **Generate Cloud Discovery executive report**.
 3. Optionally, change the report name, and then select **Generate**.
 
 Note
@@ -141,7 +103,7 @@ If you have system users, IP addresses, or devices that are noisy but uninterest
 
 **To create an exclusion:**
 
-1. In the Microsoft Defender portal, select **Settings** &gt; **Cloud Apps** &gt; **Cloud Discovery** &gt; **Exclude entities**.
+1. In the Microsoft Defender portal, select **Settings** &gt; **SaaS security** &gt; **SaaS discovery** &gt; **Exclude entities**.
 2. Select either the **Excluded users**, **Excluded groups**, **Excluded IP addresses**, or **Excluded devices** tab and select the **+Add** button to add your exclusion.
 3. Add a user alias, IP address, or device name. We recommend adding information about why the exclusion was made.
 
@@ -161,7 +123,7 @@ Custom continuous reports provide you with more granularity when monitoring your
 
 **To create a new continuous report**:
 
-1. In the Microsoft Defender portal, select **Settings** &gt; **Cloud Apps** &gt; **Cloud Discovery** &gt; **Continuous report** &gt; **Create report**.
+1. In the Microsoft Defender portal, select **Settings** &gt; **SaaS security** &gt; **SaaS discovery** &gt; **Continuous reports** &gt; **Create report**.
 2. Enter a report name.
 3. Select the data sources you want to include (all or specific).
 4. Set the filters you want on the data. These filters can be **User groups**, **IP address tags**, or **IP address ranges**. For more information on working with IP address tags and IP address ranges, see [Organize the data according to your needs](ip-tags).
@@ -186,7 +148,7 @@ Make sure you want to delete data before doing so. Deleting cloud discovery data
 
 **To delete cloud discovery data**:
 
-1. In the Microsoft Defender Portal, select **Settings** &gt; **Cloud Apps** &gt; **Cloud Discovery** &gt; **Delete data**.
+1. In the Microsoft Defender portal, select **Settings** &gt; **SaaS security** &gt; **SaaS discovery** &gt; **Delete data**.
 2. Select the **Delete** button.
 
     [![Screenshot of deleting cloud discovery data.](media/delete-data.png)](media/delete-data.png#lightbox)

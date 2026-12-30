@@ -1,73 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Transfer a domain from Microsoft to another host - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/get-help-with-domains/transfer-a-domain-from-microsoft-to-another-host?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- NOCSH
-ms.author: frankroj
-author: frankroj
-manager: dansimp
-ms.date: 2026-06-16T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: m365-core
-ms.subservice: domains
-ms.localizationpriority: medium
-ms.collection:
-- Tier2
-- scotvorg
-- M365-subscription-management
-- Adm_O365
-- Adm_TOC
-- Adm_O365_Setup
-- operations-pod
-ms.custom:
-- AdminSurgePortfolio
-- domains
-search.appverid:
-- BCS160
-- MET150
-- MOE150
-- GEA150
+title: Transfer a domain from Microsoft to another host | Microsoft Learn
 description: Transfer a domain from Microsoft to another host with this step-by-step guide. Learn how to unlock your domain, get an authorization code, and complete the transfer.
-locale: en-us
-document_id: f82907a2-5f0a-b909-0e15-f7b90768664b
-document_version_independent_id: 33c36d45-0ec6-3225-9ad2-f3d040406d2d
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/get-help-with-domains/transfer-a-domain-from-microsoft-to-another-host.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/get-help-with-domains/transfer-a-domain-from-microsoft-to-another-host
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/domains/transfer-a-domain-from-microsoft-to-another-host?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/get-help-with-domains/transfer-a-domain-from-microsoft-to-another-host.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-platformId: b35e3206-22c0-27da-7758-a601003fe065
+platformId: 6519d6d2-1d92-a885-6d96-6acb033399f9
 ---
 
-# Transfer a domain from Microsoft to another host - Microsoft 365 admin | Microsoft Learn
+# Transfer a domain from Microsoft to another host
 
 You can't transfer a Microsoft 365 domain to another registrar for 60 days after you purchase the domain from Microsoft.
 
@@ -79,7 +20,7 @@ Sign in with an account with appropriate permissions, follow these steps to get 
 
 Important
 
-Microsoft recommends that you use roles with the fewest permissions. Using roles with the fewest permissions helps improve security for your organization. Global Administrator is a highly privileged role that should be limited to emergency scenarios when you can't use an existing role. For more information, see [About administrator roles in the Microsoft 365 admin center](/en-us/microsoft-365/admin/add-users/about-admin-roles).
+Microsoft recommends that you use roles with the fewest permissions. Using roles with the fewest permissions helps improve security for your organization. Global Administrator is a highly privileged role that should be limited to emergency scenarios when you can't use an existing role. For more information, see [About administrator roles in the Microsoft 365 admin center](../admin-center/about-admin-roles).
 
 ## Transfer a domain
 

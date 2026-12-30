@@ -1,46 +1,11 @@
 ---
-layout: Conceptual
 title: Create content policies for network content filtering - Global Secure Access | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-network-content-filtering
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-author: HULKsmashGithub
-ms.author: jayrusso
-ms.service: global-secure-access
-manager: dougeby
 description: Discover how to configure network content filtering with Global Secure Access to enforce data protection policies for files and text content in real time.
-ms.topic: how-to
-ms.date: 2026-06-30T00:00:00.0000000Z
-ms.reviewer: absinh
-ms.custom: sfi-image-nochange
-ai-usage: ai-assisted
-locale: en-us
-document_id: bb976507-a008-e0aa-ba8f-21593ab09d32
-document_version_independent_id: bb976507-a008-e0aa-ba8f-21593ab09d32
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/global-secure-access/how-to-network-content-filtering.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: global-secure-access/how-to-network-content-filtering
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/global-secure-access/how-to-network-content-filtering.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57eae307-c3a1-4cac-b645-1a899934bac8
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ee561821-1ac7-45a8-9409-6ba5eb7a5b97
+canonicalUrl: https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-network-content-filtering
 platformId: cb8a1cfd-ba57-af6a-f350-78ffbbc4b706
 ---
 
-# Create content policies for network content filtering - Global Secure Access | Microsoft Learn
+# Create content policies for network content filtering - Global Secure Access
 
 Microsoft Entra Global Secure Access content policies provide real-time control over what users and agents share with generative AI applications, unmanaged cloud apps, and other internet destinations. These controls apply to content shared from managed endpoints through browsers, applications, add-ins, APIs, and more.
 
@@ -78,7 +43,6 @@ To use the content policy feature, you need the following prerequisites:
 
 - A valid Microsoft Entra tenant.
 - Licensing for the product. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
-
     - A valid Microsoft Entra Internet Access license.
     - A valid Microsoft Purview license, required for **Scan with Purview** inspection.
     - You can use basic content filtering without a Purview license.
@@ -86,11 +50,7 @@ To use the content policy feature, you need the following prerequisites:
 - A [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference#conditional-access-administrator) role to configure Conditional Access policies.
 - The Global Secure Access client requires a device (or virtual machine) that is either Microsoft Entra ID joined or Microsoft Entra ID Hybrid joined.
 - To use **web categories** as a content policy destination, you must also configure any [web content filtering policy](how-to-configure-web-content-filtering).
-- User Datagram Protocol (UDP) traffic (that is, QUIC) isn't supported. Most websites support fallback to Transmission Control Protocol (TCP) when QUIC can't be established. For an improved user experience, you can deploy a Windows Firewall rule that blocks outbound UDP 443:
-
-    ```powershell
-    New-NetFirewallRule -DisplayName "Block QUIC" -Direction Outbound -Action Block -Protocol UDP -RemotePort 443
-    ```
+- To prevent QUIC traffic from bypassing HTTP inspection, acquire and block it with cloud firewall. HTTP applications that support fallback can use HTTP/2 or HTTP/1.1 over TCP; applications without fallback might lose connectivity. Known client issues can also cause QUIC failures on some platforms even when traffic is allowed, but don't rely on these failures to enforce inspection. For configuration and verification steps, see [Control QUIC traffic on UDP port 443](how-to-configure-cloud-firewall-clients#control-quic-traffic-on-udp-port-443).
 
 ## Initial configuration
 

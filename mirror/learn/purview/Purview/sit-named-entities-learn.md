@@ -1,48 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about named entities | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-named-entities-learn
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2024-10-08T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-sensitive-information-types
-ms.collection:
-- purview-compliance
 description: Learn how named entities help you detect sensitive items containing names of people, physical addresses, and medical terms via data loss prevention policies
-locale: en-us
-document_id: 35e96b1a-dc01-e50e-ddc4-c0237e2a4c2f
-document_version_independent_id: 35e96b1a-dc01-e50e-ddc4-c0237e2a4c2f
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-named-entities-learn.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-named-entities-learn
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-named-entities-learn.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-named-entities-learn
 platformId: b916aa27-f8c3-eed6-06bd-5a73be34f8a6
 ---
 
-# Learn about named entities | Microsoft Learn
+# Learn about named entities
 
 *Named entities* are [sensitive information types](sit-sensitive-information-type-learn-about) (SIT). They're complex dictionary and pattern-based classifiers that you can use to detect person names, physical addresses, and medical terms and conditions. You can see them in the **Microsoft Purview portal &gt; Data classification &gt; Sensitive info types**. Here's a partial list of where you can use SITs:
 

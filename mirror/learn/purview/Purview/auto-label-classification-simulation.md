@@ -1,51 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Purview Auto-Labeling Concepts | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/auto-label-classification-simulation
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how Microsoft Purview classification, simulation, and enforcement differ for existing SharePoint and OneDrive files, and when to refresh classification.
-author: nickjrobinson
-ms.author: nickrob
-manager: laurawi
-audience: Admin
-ms.service: purview
-ms.subservice: purview-information-protection
-ms.topic: concept-article
-ms.date: 2026-10-14T00:00:00.0000000Z
-ms.collection:
-- purview-compliance
-ms.custom: msecd-doc-authoring-1030
-ai-usage: ai-generated
-locale: en-us
-document_id: f0253c12-eaba-acf1-9df3-0acf37709f96
-document_version_independent_id: f0253c12-eaba-acf1-9df3-0acf37709f96
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/auto-label-classification-simulation.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: auto-label-classification-simulation
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/auto-label-classification-simulation.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7428317a-e6c2-4461-ad3e-8a8ad3608734
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e4f59707-f107-48f2-8d75-0afd91868cd7
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/auto-label-classification-simulation
 platformId: 63d927b2-75bb-52bc-e909-e2460c7ad150
 ---
 
-# Microsoft Purview Auto-Labeling Concepts | Microsoft Learn
+# Microsoft Purview Auto-Labeling Concepts
 
 In Microsoft Purview, service-side auto-labeling is a policy-based capability that applies or removes sensitivity labels. For existing files in SharePoint and OneDrive, classification, policy evaluation, and label enforcement are distinct stages. These distinctions help you interpret unexpected matches and decide whether to change a policy, update classification, or investigate a labeling failure.
 

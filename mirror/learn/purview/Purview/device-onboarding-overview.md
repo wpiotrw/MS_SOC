@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Onboard Windows devices into Microsoft 365 overview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/device-onboarding-overview
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-26T00:00:00.0000000Z
-audience: ITPro
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-device-onboarding
-ms.collection:
-- purview-compliance
-- m365solution-mip
-- m365initiative-compliance
-- highpri
-search.appverid:
-- MET150
 description: Onboard Windows devices into Microsoft 365
-ms.custom: sfi-ga-nochange
-locale: en-us
-document_id: 722fdda9-c4c3-0654-181d-c37926f956e5
-document_version_independent_id: 722fdda9-c4c3-0654-181d-c37926f956e5
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/device-onboarding-overview.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: device-onboarding-overview
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/device-onboarding-overview.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/19ec6774-09b8-473e-a17e-b17b518bbad7
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/fc3f72c2-fb6f-4cea-95ee-b444e52254ee
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ade36b61-c646-4bd8-87ee-f3a843461962
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/f12cf087-582d-48ac-a085-0c19adf1e391
+canonicalUrl: https://learn.microsoft.com/en-us/purview/device-onboarding-overview
 platformId: 0cea4b76-66b7-f617-b047-0d5cc3d2e986
 ---
 
-# Onboard Windows devices into Microsoft 365 overview | Microsoft Learn
+# Onboard Windows devices into Microsoft 365 overview
 
 **Applies to:**
 

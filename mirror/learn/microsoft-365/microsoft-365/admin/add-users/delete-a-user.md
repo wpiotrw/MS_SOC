@@ -1,73 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Delete a user from your organization - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/delete-a-user?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- NOCSH
-ms.author: heidip
-author: MicrosoftHeidi
-manager: dansimp
-ms.date: 2026-02-19T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: m365-core
-ms.subservice: identity
-ms.localizationpriority: medium
-ms.collection:
-- Tier1
-- scotvorg
-- M365-subscription-management
-- Adm_O365
-- SPO_Content
-- trust-pod
-ms.custom:
-- AdminSurgePortfolio
-- AdminTemplateSet
-- user-accounts
+title: Delete a user from your organization | Microsoft Learn
 description: Learn how to delete a Microsoft 365 user account, what to do with the user's email and OneDrive content, and whether to keep the product license.
-customer-intent: As an administrator, I need to delete a user account because someone has left our organization.
-locale: en-us
-document_id: f6245943-00b8-c47b-f739-731531d5d357
-document_version_independent_id: a9ec7066-ed8c-7b77-1d87-8c50bf74ec6c
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/add-users/delete-a-user.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/add-users/delete-a-user
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/identity/delete-a-user?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/add-users/delete-a-user.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7428317a-e6c2-4461-ad3e-8a8ad3608734
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e4f59707-f107-48f2-8d75-0afd91868cd7
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-platformId: 106de4a6-5a38-53bd-aea5-1cbb163e743a
+platformId: 0c7a3bf1-f615-a8e3-333b-4e03e24f97cc
 ---
 
-# Delete a user from your organization - Microsoft 365 admin | Microsoft Learn
+# Delete a user from your organization
 
 If someone leaves your organization, or if you can't change a user's information, such as their email address, you can delete a user account in Microsoft 365 and then set up a new account. This article describes how to delete a user account and includes some important points to keep in mind.
 
@@ -76,15 +17,15 @@ If someone leaves your organization, or if you can't change a user's information
 
 ## Before you begin
 
-- You need to be a [user administrator](/en-us/microsoft-365/admin/add-users/about-admin-roles?view=o365-worldwide#commonly-used-microsoft-365-admin-center-roles&amp;preserve-view=true) for the business or school to delete user accounts.
+- You need to be a [user administrator](../admin-center/about-admin-roles) for the business or school to delete user accounts.
 - You have 30 days to [restore](restore-user) the account before the user's data is permanently deleted.
-- If you want to keep the user's OneDrive data, move it to a different location. You can even move the data up to 30 days after deleting the account. See [Get access to and back up a former user's data](get-access-to-and-back-up-a-former-user-s-data). You don't need to move their SharePoint files; you'll still have access to them.
+- If you want to keep the user's OneDrive data, move it to a different location. You can even move the data up to 30 days after deleting the account. See [Get access to and back up a former user's data](remove-former-employee-step-4). You don't need to move their SharePoint files; you'll still have access to them.
 - If you want to keep the user's email, **BEFORE** you delete the account, move the email to a different location. If you've already deleted the account: if it's been less than 30 days you can restore it, then move the email data, then delete the account. See [Get access to and back up a former user's data](remove-former-employee-step-5).
-- If you have an Enterprise subscription like Office 365 Enterprise E3, you can preserve the mailbox data of a deleted user account by turning it into an *inactive mailbox*. To learn more, see [Manage inactive mailboxes in Exchange Online](../../compliance/inactive-mailboxes-in-office-365).
+- If you have an Enterprise subscription like Office 365 Enterprise E3, you can preserve the mailbox data of a deleted user account by turning it into an *inactive mailbox*. To learn more, see [Manage inactive mailboxes in Exchange Online](/en-us/purview/inactive-mailboxes-in-office-365).
 
 ## Stop paying for their license, and choose what to do with their email and OneDrive content
 
-If you're a [user administrator, SharePoint administrator and an Exchange online administrator](about-admin-roles), when you delete a user you can give another user access to their email and choose what to do with their OneDrive content.
+If you're a [user administrator, SharePoint administrator and an Exchange online administrator](../admin-center/about-admin-roles), when you delete a user you can give another user access to their email and choose what to do with their OneDrive content.
 
 ### Things to consider
 
@@ -115,17 +56,17 @@ Since the guided experience walks through the steps to delete a user, here's how
 
 1. Select the user that you want to delete to open their account details. The following screenshot shows details for a fictitious user account called "User Two":
 
-    [![Screenshot showing user account details.](../../media/delete-a-user/manage-user-flyout.png)](../../media/delete-a-user/manage-user-flyout.png#lightbox)
+    [![Screenshot showing user account details.](media/delete-a-user/manage-user-flyout.png)](media/delete-a-user/manage-user-flyout.png#lightbox)
 2. On the **Delete user** page, select what you want to do with the user's license and email and OneDrive accounts. The following screenshot shows options for our example User Two:
 
-    [![Screenshot showing options to select when deleting a user account.](../../media/delete-a-user/delete-user-options.png)](../../media/delete-a-user/delete-user-options.png#lightbox)
+    [![Screenshot showing options to select when deleting a user account.](media/delete-a-user/delete-user-options.png)](media/delete-a-user/delete-user-options.png#lightbox)
 3. Select **Delete user**.
 
 ## User management admin: Delete one or more users from Microsoft 365
 
 Important
 
-Don't delete a user's account if you've [converted it to a shared mailbox](../email/convert-user-mailbox-to-shared-mailbox) or if you've set up email forwarding on the account. Those functions still need the account. A shared mailbox doesn't require a license. If you've converted the account to a shared mailbox you can Stop paying for the license. If you've set up email forwarding on the account, you can't remove the license. Doing so will stop email forwarding and deactivate the mailbox.
+Don't delete a user's account if you've [converted it to a shared mailbox](/en-us/microsoft-365/admin/email/convert-user-mailbox-to-shared-mailbox) or if you've set up email forwarding on the account. Those functions still need the account. A shared mailbox doesn't require a license. If you've converted the account to a shared mailbox you can Stop paying for the license. If you've set up email forwarding on the account, you can't remove the license. Doing so will stop email forwarding and deactivate the mailbox.
 
 ::: moniker range="o365-worldwide"
 
@@ -175,7 +116,7 @@ See the [Remove-MgUser](/en-us/powershell/module/microsoft.graph.users/remove-mg
 Here are the most common issues people encounter when deleting a user:
 
 - **You get an error message along the lines of "User cannot be deleted. Please try again later."** Double-check whether the account has email forwarding set up on it, or it's been converted to a shared mailbox. Both of these will cause that error. Don't delete the account if it has email forwarding or it's been converted to a shared mailbox.
-- **You don't have the appropriate permissions to delete a user**. People who are [user management admins](about-admin-roles) can delete users. Usually this is the technical support in your school or business.
+- **You don't have the appropriate permissions to delete a user**. People who are [user management admins](../admin-center/about-admin-roles) can delete users. Usually this is the technical support in your school or business.
 - **You delete the user but their name continues appear in your global address book**. This happens when a business is using Active Directory. You must delete the users account from Active Directory. For instructions, see [Delete a User Account.](/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc753730%28v=ws.11%29).
 
-**Do you want to delete Microsoft 365 from your computer? Go to [Cancel your subscription](../../commerce/subscriptions/cancel-your-subscription).**
+**Do you want to delete Microsoft 365 from your computer? Go to [Cancel your subscription](../commerce/cancel-your-subscription).**

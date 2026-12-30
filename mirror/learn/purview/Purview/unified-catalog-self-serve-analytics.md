@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Self-Serve Analytics in Unified Catalog | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/unified-catalog-self-serve-analytics
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: mannan
-ms.date: 2026-10-13T00:00:00.0000000Z
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-governance
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
-ai-usage: ai-assisted
 description: Get step-by-step instructions for using metadata in Microsoft Purview Unified Catalog for analytics and insights.
-ms.custom: sfi-image-nochange, msecd-doc-authoring-1030
-locale: en-us
-document_id: 1509f59c-d8b2-e9e9-4145-c8428ce2d892
-document_version_independent_id: 1509f59c-d8b2-e9e9-4145-c8428ce2d892
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/unified-catalog-self-serve-analytics.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: unified-catalog-self-serve-analytics
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/unified-catalog-self-serve-analytics.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/e7cd09c2-9e9a-4f0d-b160-c15783f45b1f
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1d337399-0ca4-4b4c-acef-8df37820e018
+canonicalUrl: https://learn.microsoft.com/en-us/purview/unified-catalog-self-serve-analytics
 platformId: 638ee4aa-7fd8-472e-7ec3-8983c86f5804
 ---
 
-# Self-Serve Analytics in Unified Catalog | Microsoft Learn
+# Self-Serve Analytics in Unified Catalog
 
 Important
 

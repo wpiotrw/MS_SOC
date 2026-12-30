@@ -1,51 +1,11 @@
 ---
-layout: Conceptual
 title: Search for eDiscovery activities in the audit log | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-ref-audit-log
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: This article provides guidance about eDiscovery activities that are logged in the Microsoft Purview audit log.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-19T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: fe7ffe56-2bc9-47e0-3b9d-e17de21ca3a3
-document_version_independent_id: fe7ffe56-2bc9-47e0-3b9d-e17de21ca3a3
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/edisc-ref-audit-log.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: edisc-ref-audit-log
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/edisc-ref-audit-log.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-ref-audit-log
 platformId: 8c583689-9717-7a75-3d21-f9ef4c626d6c
 ---
 
-# Search for eDiscovery activities in the audit log | Microsoft Learn
+# Search for eDiscovery activities in the audit log
 
 The audit log records eDiscovery activities that you perform in Microsoft Purview portal or in PowerShell. Events are logged when administrators, eDiscovery managers, or any user assigned [eDiscovery permissions](edisc-permissions) perform the following tasks:
 

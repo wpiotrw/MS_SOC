@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Use Information Barriers with OneDrive | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/information-barriers-onedrive
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about associating segments with a OneDrive, and what happens when segments are associated with a OneDrive.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-03-30T00:00:00.0000000Z
-audience: Admin
-f1.keywords:
-- NOCSH
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-information-barriers
-ms.collection:
-- purview-compliance
-- M365-collaboration
-- essentials-compliance
-ms.custom:
-- onedrive-toc
-- sfi-ga-nochange
-search.appverid:
-- ODB160
-- ODB150
-- MET150
-ai-usage: ai-assisted
-locale: en-us
-document_id: 75381dbb-9ea7-54f6-3912-b650e632b2bd
-document_version_independent_id: 75381dbb-9ea7-54f6-3912-b650e632b2bd
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/information-barriers-onedrive.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: information-barriers-onedrive
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/information-barriers-onedrive.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7428317a-e6c2-4461-ad3e-8a8ad3608734
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e4f59707-f107-48f2-8d75-0afd91868cd7
+canonicalUrl: https://learn.microsoft.com/en-us/purview/information-barriers-onedrive
 platformId: 247f5ff5-0378-d902-3077-bd423d805f66
 ---
 
-# Use Information Barriers with OneDrive | Microsoft Learn
+# Use Information Barriers with OneDrive
 
 [Microsoft Purview Information Barriers](information-barriers) are policies that prevent users from communicating and collaborating with each other. This article covers IB behavior in OneDrive.
 

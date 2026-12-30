@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: Ireland passport number entity definition | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-ireland-passport-number
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2023-06-01T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sit-definitions
-ms.collection:
-- purview-compliance
-recommendations: false
 description: Ireland passport number sensitive information type entity definition.
-locale: en-us
-document_id: e2cfb486-691e-af6d-8186-652e32571eea
-document_version_independent_id: e2cfb486-691e-af6d-8186-652e32571eea
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-defn-ireland-passport-number.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-defn-ireland-passport-number
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-defn-ireland-passport-number.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8b896464-3b7d-4e1f-84b0-9bb45aeb5f64
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b1d2d671-9549-46e8-918c-24349120dbf5
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-ireland-passport-number
 platformId: 3171c1cd-d61d-8ae4-b99b-8df1a4eff4fe
 ---
 
-# Ireland passport number entity definition | Microsoft Learn
+# Ireland passport number entity definition
 
 ## Format
 

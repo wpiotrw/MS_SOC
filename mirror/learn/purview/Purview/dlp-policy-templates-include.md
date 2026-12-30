@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: What DLP policy templates include | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-policy-templates-include
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-07-18T00:00:00.0000000Z
-audience: Admin
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- purview-compliance
-search.appverid:
-- MOE150
-- MET150
-ms.custom:
-- seo-marvel-apr2020
-recommendations: false
 description: Learn what the data loss prevention (DLP) policy templates in the Microsoft Purview portal include.
-locale: en-us
-document_id: a89330fd-d139-d50c-b011-9696abc79840
-document_version_independent_id: a89330fd-d139-d50c-b011-9696abc79840
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-policy-templates-include.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-policy-templates-include
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-policy-templates-include.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7428317a-e6c2-4461-ad3e-8a8ad3608734
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e4f59707-f107-48f2-8d75-0afd91868cd7
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-policy-templates-include
 platformId: fc51f138-8a33-d506-88c0-032fa1f64f09
 ---
 
-# What DLP policy templates include | Microsoft Learn
+# What DLP policy templates include
 
 Microsoft Purview Data Loss Prevention (DLP) in the Microsoft Purview portal includes ready-to-use policy templates that address common compliance requirements, such as helping you to protect sensitive information subject to the U.S. Health Insurance Act (HIPAA), U.S. Gramm-Leach-Bliley Act (GLBA), or U.S. Patriot Act. This article lists all of the policy templates, what types of sensitive information they look for, and what the default conditions and actions are. This article doesn't include every detail of how each policy template is configured; instead, the article presents with you enough information to help you decide which template is the best starting point for your scenario. Remember, you can customize these policy templates to meet your specific requirements.
 

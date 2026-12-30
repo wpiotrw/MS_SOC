@@ -1,48 +1,11 @@
 ---
-layout: Conceptual
 title: Client secret / API key entity definition | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-client-secret-api-key
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-05-29T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sit-definitions
-ms.collection:
-- purview-compliance
-recommendations: false
 description: Client secret / API key sensitive information type entity definition.
-locale: en-us
-document_id: fa6d2e52-0feb-4182-cdb9-9ccb48b562c9
-document_version_independent_id: fa6d2e52-0feb-4182-cdb9-9ccb48b562c9
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-defn-client-secret-api-key.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-defn-client-secret-api-key
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-defn-client-secret-api-key.md
-cmProducts: []
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-client-secret-api-key
 platformId: f3cc9c6d-2fa5-a91f-1fd7-f1ed10330b68
 ---
 
-# Client secret / API key entity definition | Microsoft Learn
+# Client secret / API key entity definition
 
 This SIT is also included in the [All credentials](sit-defn-all-creds) bundled SIT.
 

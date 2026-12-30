@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: German Driver's License Number entity definition | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-germany-drivers-license-number
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2023-09-13T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sit-definitions
-ms.collection:
-- purview-compliance
-recommendations: false
 description: German Driver's License Number sensitive information type entity definition.
-locale: en-us
-document_id: db1109aa-287d-d856-16f7-96f65ea72dd8
-document_version_independent_id: db1109aa-287d-d856-16f7-96f65ea72dd8
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-defn-germany-drivers-license-number.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-defn-germany-drivers-license-number
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-defn-germany-drivers-license-number.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/540ac133-a371-4dbb-8f94-28d6cc77a70b
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/60bfc045-f127-4841-9d00-ea35495a5800
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-germany-drivers-license-number
 platformId: 4a60c356-3266-efa9-8a73-35eab5860f4b
 ---
 
-# German Driver's License Number entity definition | Microsoft Learn
+# German Driver's License Number entity definition
 
 This sensitive information type entity is included in the EU Driver's License Number sensitive information type. It's also available as a stand-alone sensitive information type entity.
 

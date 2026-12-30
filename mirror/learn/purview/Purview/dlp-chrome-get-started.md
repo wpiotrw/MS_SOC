@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Get started with the Microsoft Purview extension for Chrome | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-chrome-get-started
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-26T00:00:00.0000000Z
-audience: ITPro
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- purview-compliance
-- m365solution-mip
-- m365initiative-compliance
-- highpri
-ms.custom: msecd-doc-authoring-1014, admindeeplinkCOMPLIANCE, sfi-ga-nochange
-search.appverid:
-- MET150
 description: Prepare for and deploy the Microsoft Purview extension for Chrome.
-ai-usage: ai-assisted
-locale: en-us
-document_id: e5978527-e372-073a-57e1-43e16f629b2c
-document_version_independent_id: e5978527-e372-073a-57e1-43e16f629b2c
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-chrome-get-started.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-chrome-get-started
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-chrome-get-started.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-chrome-get-started
 platformId: 66560f14-9c3f-4872-777a-69ef865b45a2
 ---
 
-# Get started with the Microsoft Purview extension for Chrome | Microsoft Learn
+# Get started with the Microsoft Purview extension for Chrome
 
 Use these procedures to roll out the Microsoft Purview extension for Chrome.
 

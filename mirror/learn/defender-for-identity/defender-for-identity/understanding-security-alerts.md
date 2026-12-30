@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
-title: View and manage Microsoft Defender for Identity security alerts - Microsoft Defender for Identity | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-for-identity/understanding-security-alerts
-feedback_system: Standard
-feedback_product_url: https://aka.ms/MDIcommunity
-breadcrumb_path: /azure-advanced-threat-protection/bread/toc.json
-author: noa-cafri-microsoft
-ms.author: noacafri
-ms.collection: M365-security-compliance
-ms.service: microsoft-defender-for-identity
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
-ms.suite: ems
+title: View and manage Microsoft Defender for Identity security alerts - Identity security in Microsoft Defender | Microsoft Learn
 description: Learn how to view, filter, investigate, classify, and manage security alerts in Microsoft Defender for Identity using the alerts queue in the Microsoft Defender portal.
-ms.date: 2026-11-16T00:00:00.0000000Z
-ms.topic: how-to
-ms.reviewer: rlitinsky
-ms.custom: sfi-image-nochange, msecd-doc-authoring-1030
-ai-usage: ai-assisted
-locale: en-us
-document_id: 448b0551-12b9-73b2-152c-9d2e5cdbf6bc
-document_version_independent_id: 448b0551-12b9-73b2-152c-9d2e5cdbf6bc
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-for-identity/understanding-security-alerts.md
-site_name: Docs
-depot_name: Learn.ATP-Docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: understanding-security-alerts
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-for-identity/understanding-security-alerts.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5711eaa5-435f-4c40-8d89-924ef7945eec
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c671beaa-a830-4c9f-aceb-97379ee031ca
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1577a46d-8446-40bd-bfae-0578362f4d94
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8ee4d551-d6c4-4e91-986e-0f1afd52559f
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8921374c-4dbe-4ed0-b011-a39e18bfbd98
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/cdf3f22d-5420-4d59-a2bf-66d6b3d9c828
+canonicalUrl: https://learn.microsoft.com/en-us/defender-for-identity/understanding-security-alerts
 platformId: 81f306c5-35b3-46e0-9156-7df5d68328ad
 ---
 
-# View and manage Microsoft Defender for Identity security alerts - Microsoft Defender for Identity | Microsoft Learn
+# View and manage Microsoft Defender for Identity security alerts - Identity security in Microsoft Defender
 
 The alerts queue shows a list of alerts that were flagged from identities in your network. By default, the queue displays alerts seen in the last seven days in a grouped view. The most recent alerts are shown at the top of the list helping you see the most recent alerts first.
 
@@ -104,7 +66,7 @@ The alerts page provides context into the alert, by combining attack signals and
 
 Note
 
-Identity security alerts currently appear in two different layouts in the Microsoft Defender portal. While the alert views show different information, all alerts are based on Defender for Identity collected data. The differences between these two alert layouts are part of an ongoing transition to a unified alerting experience in Defender.
+Identity security alerts currently appear in two different layouts in the Microsoft Defender portal. While the alert views show different information, all alerts are based on data collected by Defender for Identity sensors. The differences between these two alert layouts are part of an ongoing transition to a unified alerting experience in Defender.
 
 To view alerts from both Defender for Identity and Defender XDR, select **Filter**, then under **Service sources** choose **Microsoft Defender for Identity** and **Defender XDR**, and select **Apply**:
 
@@ -197,4 +159,4 @@ An increase of alerts of the exact same type typically reduces the suspicious/im
 
 Tune your alerts to adjust and optimize them, reducing false positives. Alert tuning allows your SOC teams to focus on high-priority alerts and improve threat detection coverage in your system. In Microsoft Defender, create rule conditions based on evidence types, and then apply your rule on any rule type that matches your conditions.
 
-For more information, see [Tune an alert](/en-us/microsoft-365/security/defender/investigate-alerts#tune-an-alert).
+For more information, see [Tune an alert](/en-us/defender-xdr/alert-tuning).

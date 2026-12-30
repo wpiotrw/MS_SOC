@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about Information Barriers | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/information-barriers
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about Information Barriers in Microsoft Purview. Information Barriers can help to avoid conflicts of interest and safeguard internal information between users and organizational areas.
-keywords: Microsoft 365, Microsoft Purview, compliance, Information Barriers
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-03-30T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-information-barriers
-ms.collection:
-- purview-compliance
-- m365solution-mip
-- m365initiative-compliance
-f1.keywords:
-- NOCSH
-ms.custom: seo-marvel-apr2020
-ai-usage: ai-assisted
-locale: en-us
-document_id: d314e4e1-d3d7-2b2d-9f7c-cf803daf7c14
-document_version_independent_id: d314e4e1-d3d7-2b2d-9f7c-cf803daf7c14
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/information-barriers.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: information-barriers
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/information-barriers.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1bb724a6-ed07-4064-971d-80071e714f16
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b9e0ece8-b7ea-432b-9fb5-167c6aef3222
+canonicalUrl: https://learn.microsoft.com/en-us/purview/information-barriers
 platformId: 6d06616f-058a-cf05-12ce-cce3cb585099
 ---
 
-# Learn about Information Barriers | Microsoft Learn
+# Learn about Information Barriers
 
 Microsoft Purview Information Barriers (IB) is a compliance solution that restricts two-way communication and collaboration between groups and users in Microsoft Teams, SharePoint, and OneDrive. Often used in highly regulated industries, IB helps avoid conflicts of interest and safeguards internal information between users and organizational areas.
 

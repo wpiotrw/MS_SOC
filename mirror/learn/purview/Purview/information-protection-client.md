@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Extend sensitivity labeling on Windows | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/information-protection-client
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-10-26T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-information-protection
-ms.collection:
-- purview-compliance
-search.appverid:
-- MOE150
-- MET150
 description: Extend sensitivity labels to more file types on Windows, using the Microsoft Purview Information Protection client.
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: 08f2a33d-ae06-1f82-2b36-9618192b846a
-document_version_independent_id: 08f2a33d-ae06-1f82-2b36-9618192b846a
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/information-protection-client.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: information-protection-client
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/information-protection-client.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/5cf46315-b33f-4e99-8224-a1592697eff9
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/715d24c3-3683-4219-82c5-1e3c813fb7fc
+canonicalUrl: https://learn.microsoft.com/en-us/purview/information-protection-client
 platformId: ef5f9c57-95f3-1754-db28-beaee61c4f21
 ---
 
-# Extend sensitivity labeling on Windows | Microsoft Learn
+# Extend sensitivity labeling on Windows
 
 The Microsoft Purview Information Protection client extends [sensitivity labels](sensitivity-labels) beyond labels that are built into Microsoft 365 apps and services, and supports a wider range of file types.
 

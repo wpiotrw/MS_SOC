@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Develop a Security Copilot agent platform solution | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/sentinel/isv/build-agent-security-copilot
-author: EdB-MSFT
-ms.author: edbaynash
-breadcrumb_path: ../breadcrumb/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/423/microsoft-sentinel/
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-learn_banner_products:
-- azure
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure
-ms.suite: office
-adobe-target: true
-ms.service: microsoft-sentinel
-ms.subservice: sentinel-platform
-search.appverid: met150
 description: Learn how to create and deploy a Security Copilot agent that correlates identity, endpoint, and cloud security signals to automate threat investigations.
-ms.reviewer: smarapareddy
-ms.date: 2026-06-29T00:00:00.0000000Z
-ms.topic: how-to
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-10012
-locale: en-us
-document_id: 956a759c-9ae9-3c80-efa5-70fdfc4c9176
-document_version_independent_id: 596cd690-b569-55fb-5c57-576e6acf4535
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/sentinel/isv/build-agent-security-copilot.md
-site_name: Docs
-depot_name: Azure.sentinel-azure
-page_type: conceptual
-toc_rel: ../toc.json
-asset_id: sentinel/isv/build-agent-security-copilot
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: sentinel/isv/build-agent-security-copilot.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/03921bea-3752-4ddc-98c2-5aa70db91565
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/09911d3e-3eb9-4c8d-ab86-ce80d8d36bbd
+canonicalUrl: https://learn.microsoft.com/en-us/azure/sentinel/isv/build-agent-security-copilot
 platformId: 5e10f9e4-0481-490e-284a-195a8dea6f9b
 ---
 
-# Develop a Security Copilot agent platform solution | Microsoft Learn
+# Develop a Security Copilot agent platform solution
 
 In this article, you build a Security Copilot agent that uses the fictional ISV **IdentityDrift** with Microsoft Entra ID, Microsoft Defender for Endpoint, and Microsoft Defender for Cloud alerts.
 

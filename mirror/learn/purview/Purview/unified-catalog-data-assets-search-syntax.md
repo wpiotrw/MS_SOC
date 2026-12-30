@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Keyword search syntax | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/unified-catalog-data-assets-search-syntax
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: blessonj
-ms.date: 2026-10-13T00:00:00.0000000Z
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-governance
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
 description: Learn about keyword search syntax, operators, and field-scoped search for finding data assets in Microsoft Purview Unified Catalog.
-locale: en-us
-document_id: 6cb28a78-a5e1-762a-82d5-ffc5c23bd5af
-document_version_independent_id: 6cb28a78-a5e1-762a-82d5-ffc5c23bd5af
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/unified-catalog-data-assets-search-syntax.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: unified-catalog-data-assets-search-syntax
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/unified-catalog-data-assets-search-syntax.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/unified-catalog-data-assets-search-syntax
 platformId: 1890408a-2675-8060-ce4b-1f4d7df9890e
 ---
 
-# Keyword search syntax | Microsoft Learn
+# Keyword search syntax
 
 Important
 

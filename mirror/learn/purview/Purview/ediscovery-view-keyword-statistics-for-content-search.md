@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: View statistics for eDiscovery search results | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-view-keyword-statistics-for-content-search
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to use the search statistics feature to display statistics for Content searches and searches associated with an eDiscovery (Standard) case in the Microsoft Purview portal.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2024-10-31T00:00:00.0000000Z
-ROBOTS: NOINDEX, NOFOLLOW
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.search: purview-compliance
-search.appverid:
-- MOE150
-- MET150
-ms.custom: seo-marvel-apr2020
-ms.collection:
-- purview-compliance
-- ediscovery
-locale: en-us
-document_id: 7b99890a-4219-3c2c-e44b-c15d33b7cbbd
-document_version_independent_id: 7b99890a-4219-3c2c-e44b-c15d33b7cbbd
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ediscovery-view-keyword-statistics-for-content-search.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ediscovery-view-keyword-statistics-for-content-search
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ediscovery-view-keyword-statistics-for-content-search.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-view-keyword-statistics-for-content-search
 platformId: 8dbd6b7b-e8da-11c3-203e-08bbb6e5335b
 ---
 
-# View statistics for eDiscovery search results | Microsoft Learn
+# View statistics for eDiscovery search results
 
 Caution
 

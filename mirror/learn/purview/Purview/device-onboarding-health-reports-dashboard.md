@@ -1,44 +1,11 @@
 ---
-layout: Conceptual
 title: Monitor Endpoint DLP Device Health in Microsoft Purview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/device-onboarding-health-reports-dashboard
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Use the Microsoft Purview device health reports dashboard to monitor device onboarding status, policy update readiness, and feature readiness for Endpoint DLP.
-author: k-reagle
-ms.author: kreagle
-ms.service: purview
-ms.topic: how-to
-ms.date: 2026-06-03T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1013
-locale: en-us
-document_id: 722a8213-237c-b67c-5fd2-6531223ba00a
-document_version_independent_id: 722a8213-237c-b67c-5fd2-6531223ba00a
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/device-onboarding-health-reports-dashboard.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: device-onboarding-health-reports-dashboard
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/device-onboarding-health-reports-dashboard.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/07bb3e10-d135-43ff-bc8b-360497cb39fa
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/12e559b9-eaf6-4aee-9af7-62334e15f863
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/device-onboarding-health-reports-dashboard
 platformId: fa5af7f9-3664-71f7-123e-f3591b5c950b
 ---
 
-# Monitor Endpoint DLP Device Health in Microsoft Purview | Microsoft Learn
+# Monitor Endpoint DLP Device Health in Microsoft Purview
 
 The device health reporting dashboard in Microsoft Purview gives compliance and security administrators a centralized view of device readiness for Endpoint Data Loss Prevention (Endpoint DLP). Use the dashboard to monitor device onboarding status, policy update readiness, and feature readiness for Endpoint DLP.
 

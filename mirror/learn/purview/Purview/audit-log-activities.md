@@ -1,58 +1,11 @@
 ---
-layout: Conceptual
 title: Audit log activities | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/audit-log-activities
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Discover how to monitor and investigate activities in Microsoft 365 with the unified audit log. Search for specific events and export results.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-11-03T00:00:00.0000000Z
-audience: Admin
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-audit
-ms.collection:
-- purview-compliance
-- audit
-- m365copilot
-search.appverid:
-- MOE150
-- MET150
-ai-usage: ai-assisted
-ms.custom: sfi-ga-nochange, msecd-doc-authoring-1018
-locale: en-us
-document_id: 7405f5ff-bcb6-7799-db12-f2c730686c19
-document_version_independent_id: 7405f5ff-bcb6-7799-db12-f2c730686c19
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/audit-log-activities.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: audit-log-activities
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/audit-log-activities.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
+canonicalUrl: https://learn.microsoft.com/en-us/purview/audit-log-activities
 platformId: d429f232-553e-51b1-bfef-e34a4f45b360
 ---
 
-# Audit log activities | Microsoft Learn
+# Audit log activities
 
 The tables in this article describe the activities recorded in the Microsoft 365 audit log. You can search for these activities by searching the audit log in the [Microsoft Purview portal](https://purview.microsoft.com).
 
@@ -644,6 +597,7 @@ The following table lists the Microsoft Fabric activities in Power BI that the M
 | Applied a PostgreSQL database schema | ApplyPostgreSQLDatabaseSchema | Generated when a user applies (plans and executes) a PostgreSQL database schema through the custom PG schema service (pgschema-based ALM flow). The audit log records caller identity, operation result, and the affected PostgreSQL database artifact. |
 | Assign Warehouse Server Alias | AssignWarehouseServerAlias | A workspace administrator assigned a server alias to a Fabric Warehouse workspace. |
 | Automatically bound user credentials to Git | AutoBoundGitCredentials | Automatically bound user credentials to Git. |
+| Blocked artifact as admin | BlockedArtifactAsAdmin | A tenant administrator successfully placed a block on a previously unblocked artifact. |
 | Branch workspace admin profile configured | GitBranchWorkspaceAdminProfileConfigured | Branch workspace admin profile configured. |
 | Branch workspace configured | GitBranchWorkspaceConfigured | Branch workspace configured. |
 | Branched out to a workspace in Git | GitBranchedOut | Branched out to a workspace in Git. |
@@ -727,6 +681,7 @@ The following table lists the Microsoft Fabric activities in Power BI that the M
 | Updated MirroredStorage definition | UpdatedMirroredStorageDefinition | Generated when a user or service principal modifies the mirroring scope of an existing MirroredStorage item, changing which external paths are exposed in OneLake. |
 | Updated an existing outbound IP firewall rule for a workspace. | UpdatedOutboundIpFirewallRule | Updated an existing outbound IP firewall rule for a workspace. |
 | Unassign Warehouse Server Alias | UnassignWarehouseServerAlias | A workspace administrator assigned a server alias to a Fabric Warehouse workspace. |
+| Unblocked artifact as admin | UnblockedArtifactAsAdmin | A tenant administrator successfully removed an existing block from a previously blocked artifact. |
 | Viewed Workspace App | ViewedWorkspaceApp | Viewed Workspace App is generated when a user opens a Power BI workspace app. |
 | Workspace relations retrieved | WorkspaceRelationsRetrieved | Workspace relations retrieved. |
 
@@ -1202,16 +1157,22 @@ The following table lists automation activities for Microsoft Defender XDR recor
 
 | Friendly name | Operation | Description |
 | --- | --- | --- |
-| Created a generated playbook | GeneratedPlaybookCreated | A user created a generated playbook. |
+| Triggered an action or a playbook | ActionTriggered | Microsoft Defender XDR accepted a request to run an action, a generated playbook, or an Azure Logic Apps playbook. This event doesn't indicate successful execution. |
+| Approved an action | ActionApproved | A user approved a pending request to run an action. |
+| Rejected an action | ActionRejected | A user rejected a pending request to run an action. |
 | Created an automation rule | AutomationRuleCreated | A user created an automation rule. |
-| Deactivated a generated playbook | GeneratedPlaybookInactive | A user deactivated a generated playbook. |
-| Deactivated an automation rule | AutomationRuleInactive | A user deactivated an automation rule. |
-| Edited a generated playbook | GeneratedPlaybookEdited | A user edited a generated playbook. |
 | Edited an automation rule | AutomationRuleEdited | A user edited an automation rule. |
-| Activated a generated playbook | GeneratedPlaybookActivated | A user activated a generated playbook. |
 | Activated an automation rule | AutomationRuleActivated | A user activated an automation rule. |
-| Removed a generated playbook | GeneratedPlaybookRemoved | A user removed a generated playbook. |
+| Deactivated an automation rule | AutomationRuleInactive | A user deactivated an automation rule. |
 | Removed an automation rule | AutomationRuleRemoved | A user removed an automation rule. |
+| Created a generated playbook | GeneratedPlaybookCreated | A user created a generated playbook. |
+| Edited a generated playbook | GeneratedPlaybookEdited | A user edited a generated playbook. |
+| Activated a generated playbook | GeneratedPlaybookActivated | A user activated a generated playbook. |
+| Deactivated a generated playbook | GeneratedPlaybookInactive | A user deactivated a generated playbook. |
+| Removed a generated playbook | GeneratedPlaybookRemoved | A user removed a generated playbook. |
+| Created an integration | IntegrationCreated | A user created an integration. |
+| Edited an integration | IntegrationEdited | A user edited an integration. |
+| Removed an integration | IntegrationRemoved | A user removed an integration. |
 
 ## Microsoft Defender XDR case management activities
 
@@ -1571,9 +1532,9 @@ The following table lists the activities in People Skills (Viva) that are logged
 | Added skill from learning | SkillAddedFromLearning | Generated when the system adds a skill inferred from learning activity. |
 | Added user skill | UserSkillAdded | Generated when a user adds a skill to their own profile. |
 | Applied external bulk tag | ExternalBulkTagApplied | Generated when a third-party application applies bulk content tags via the service-to-service (S2S) API. |
-| Changed inferencing setting | InferencingToggleChanged | Generated when the E3/E5 inferencing toggle status changes. |
+| Changed skills inferencing setting | SkillsInferencingToggleChanged | Generated when the E3/E5 inferencing toggle status changes. |
 | Completed tenant offboarding | TenantOffboardCompleted | Generated when tenant offboarding completes and all tenant data has been deleted. |
-| Deactivated tenant auto-on | TenantAutoOnDeactivated | Generated when the auto-on tenant setting is deactivated by the system. |
+| Deactivated tenant auto-on | TenantAutoOnDeactivated | Generated when a tenant administrator turns off auto-on for the tenant. |
 | Deleted custom skills | CustomSkillsDeleted | Generated when a tenant administrator deletes custom skills from the tenant library. |
 | Deleted external skills | ExternalSkillsDeleted | Generated when a third-party application deletes previously ingested skills data. |
 | Deleted graph skills | GraphSkillsDeleted | Generated when a tenant administrator removes graph-based skills from the tenant library. |
@@ -2486,3 +2447,29 @@ The following table lists the Fabric admin activities for enabling and disabling
 | --- | --- | --- |
 | Enabled external data shares bypass on the workspace | ExternalDataSharesBypassForWorkspaceEnabled | Admin allowed External Data Shares to access data in workspaces where inbound public network access is restricted. |
 | Disabled external data shares bypass on the workspace | ExternalDataSharesBypassForWorkspaceDisabled | Admin blocked External Data Shares from accessing data in workspaces where inbound public network access is restricted. |
+
+## IQPlaybook activities
+
+The following table lists the activities for IQPlaybook sections, groups, contexts, and section role assignments. For more information, see the [Microsoft IQ documentation](/en-us/microsoft-iq/).
+
+| Friendly name | Operation | Description |
+| --- | --- | --- |
+| Read IQPlaybook section | ReadIQPlaybookSection | GET: Read a section's description and the visible items directly under it. |
+| Read IQPlaybook group | ReadIQPlaybookSectionGroup | GET: Read a group, or list the groups in a section. |
+| Created or updated IQPlaybook group | UpsertIQPlaybookSectionGroup | PUT: Create a group or update its description. |
+| Renamed IQPlaybook group | RenameIQPlaybookSectionGroup | PUT: Rename a group within its section. |
+| Reordered IQPlaybook groups | ReorderIQPlaybookSectionGroups | PATCH: Change the order of the groups in a section. |
+| Deleted IQPlaybook group | DeleteIQPlaybookSectionGroup | DELETE: Delete a group and all the context in it. |
+| Created or replaced IQPlaybook context | UpsertIQPlaybookContext | PUT: Add context or replace existing context. This can be an uploaded package or a reference. |
+| Read IQPlaybook context | ReadIQPlaybookContext | GET: Read context, and its content if requested. |
+| Downloaded IQPlaybook context | DownloadIQPlaybookContext | GET: Download context as a ZIP package. It's logged only after the download finishes. |
+| Updated IQPlaybook context summary | UpdateIQPlaybookContextSummary | PATCH: Update only the summary of context. |
+| Deleted IQPlaybook context | DeleteIQPlaybookContext | DELETE: Delete context and all related data stored for it. |
+| Uploaded IQPlaybook reference context | UploadIQPlaybookContext | POST: Add a reference to a source, such as Work IQ or Foundry IQ, as context. |
+| Read IQPlaybook section role assignments | ReadIQPlaybookSectionRoleAssignments | GET: List the User and Curator roles assigned directly on a section. |
+| Created IQPlaybook section role assignment | CreateIQPlaybookSectionRoleAssignment | POST: Give a user or group a role on a section. |
+| Updated IQPlaybook section role assignment | UpdateIQPlaybookSectionRoleAssignment | PATCH: Change a user's or group's role on a section. |
+| Deleted IQPlaybook section role assignment | DeleteIQPlaybookSectionRoleAssignment | DELETE: Remove a user's or group's role from a section. |
+| Created or updated IQPlaybook section | UpsertIQPlaybookSection | PUT: Create a section or update its description. |
+| Renamed IQPlaybook section | RenameIQPlaybookSection | PUT: Rename a section. |
+| Deleted IQPlaybook section | DeleteIQPlaybookSection | DELETE: Delete a section, and optionally everything under it. |

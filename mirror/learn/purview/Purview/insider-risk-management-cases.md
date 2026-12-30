@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Take action on Insider Risk Management cases | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-cases
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Investigate Insider Risk Management cases in Microsoft Purview and take actions such as notifying users, resolving cases, sharing details, or escalating to eDiscovery (Premium).
-keywords: Microsoft 365, Microsoft Purview, insider risk, risk management, compliance
-ms.service: purview
-ms.subservice: purview-insider-risk-management
-ms.topic: how-to
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-26T00:00:00.0000000Z
-audience: itpro
-ms.collection:
-- purview-compliance
-ms.custom: msecd-doc-authoring-1014, admindeeplinkCOMPLIANCE, sfi-image-nochange
-ai-usage: ai-assisted
-locale: en-us
-document_id: 699d73b9-a740-675d-02ee-766041b7d0ec
-document_version_independent_id: 699d73b9-a740-675d-02ee-766041b7d0ec
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/insider-risk-management-cases.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: insider-risk-management-cases
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/insider-risk-management-cases.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
+canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-cases
 platformId: 825bac38-685e-3ed2-9ba7-9daf988124ae
 ---
 
-# Take action on Insider Risk Management cases | Microsoft Learn
+# Take action on Insider Risk Management cases
 
 Important
 

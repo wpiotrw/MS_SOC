@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Available metadata for PowerBI in Microsoft Purview Unified Catalog | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-power-bi-tenant-available-metadata
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: chigupta
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-governance
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Find a list of metadata available for a Power BI tenant in the Microsoft Purview Unified Catalog.
-locale: en-us
-document_id: 35c546b2-ef70-f0c0-a92f-4af5c923baf5
-document_version_independent_id: 35c546b2-ef70-f0c0-a92f-4af5c923baf5
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/register-scan-power-bi-tenant-available-metadata.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: register-scan-power-bi-tenant-available-metadata
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/register-scan-power-bi-tenant-available-metadata.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d3197845-b4ce-44c6-a237-cd4be160e76c
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/aea905fb-0a9d-4d46-b30f-e9cbaf772d1b
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-power-bi-tenant-available-metadata
 platformId: 353e3cc8-0617-969e-0be4-32d568d40ab0
 ---
 
-# Available metadata for PowerBI in Microsoft Purview Unified Catalog | Microsoft Learn
+# Available metadata for PowerBI in Microsoft Purview Unified Catalog
 
 Important
 

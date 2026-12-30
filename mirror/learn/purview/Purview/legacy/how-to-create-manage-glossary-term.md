@@ -1,45 +1,11 @@
 ---
-layout: Conceptual
 title: Create and manage glossary terms | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-create-manage-glossary-term
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to create and manage business glossary terms in Microsoft Purview.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: evwhite
-ms.service: purview
-ms.subservice: purview-data-governance-classic
-ms.topic: how-to
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: sfi-image-nochange, msecd-doc-authoring-1030
-locale: en-us
-document_id: 6bb45317-3a9c-71b7-5990-0fe43cc38483
-document_version_independent_id: 6bb45317-3a9c-71b7-5990-0fe43cc38483
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/legacy/how-to-create-manage-glossary-term.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: legacy/how-to-create-manage-glossary-term
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/legacy/how-to-create-manage-glossary-term.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-create-manage-glossary-term
 platformId: 44265a98-0cf0-54e6-c156-211bb9315b0d
 ---
 
-# Create and manage glossary terms | Microsoft Learn
+# Create and manage glossary terms
 
 Important
 

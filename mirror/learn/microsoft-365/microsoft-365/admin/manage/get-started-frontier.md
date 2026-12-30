@@ -1,63 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Get started with the Microsoft Frontier Program - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/get-started-frontier?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
+title: Get started with the Microsoft Frontier Program | Microsoft Learn
 description: Learn how IT administrators can get started with the Microsoft Frontier program to evaluate innovative and emerging AI and non-AI features and AI agents before general availability.
-author: mkbond007
-ms.author: mabond
-manager: dansimp
-ms.reviwer: perfarny
-ms.date: 2026-11-16T00:00:00.0000000Z
-ms.topic: how-to
-ms.service: m365-core
-ms.subservice: change-management
-ms.custom: copilot-frontier
-audience: Admin
-ms.collection: change-management
-ms.localizationpriority: medium
-ai-usage: ai-assisted
-locale: en-us
-document_id: 38f23ecc-4ec1-d183-93bf-5aee4a0f0a97
-document_version_independent_id: 38f23ecc-4ec1-d183-93bf-5aee4a0f0a97
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/manage/get-started-frontier.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/manage/get-started-frontier
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/change-management/get-started-frontier?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/manage/get-started-frontier.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-platformId: 7b2e97a4-7e98-9c71-ab22-baed75ab99cd
+platformId: 606e760e-be17-c9ab-b8da-9ad1b6546dc5
 ---
 
-# Get started with the Microsoft Frontier Program - Microsoft 365 admin | Microsoft Learn
+# Get started with the Microsoft Frontier Program
 
 The Microsoft Frontier program gives organizations preview access to innovative and emerging capabilities in Microsoft 365 before those features reach general availability (GA). By opting in to Frontier, IT administrators can evaluate new Microsoft Copilot agents, review AI and non-AI powered experiences, determine readiness for broader deployment across their tenant, and provide feedback about Frontier feature capabilities to Microsoft.
 
@@ -69,7 +20,7 @@ Microsoft's audience-based release model helps IT admins control how features ar
 
 You can opt in users to both Frontier preview *and* assign them to Standard release or Deferred release. Users who are opted in to Frontier receive eligible Microsoft 365 features before general availability. For features that aren't part of Frontier, the user's existing Standard release or Deferred release preference determines when they receive features at GA.
 
-To learn more about the audience-based release model, see [Configure modern release options for Microsoft 365 features](/en-us/microsoft-365/admin/manage/configure-release-options).
+To learn more about the audience-based release model, see [Configure modern release options for Microsoft 365 features](configure-release-options).
 
 Access to Frontier program experiences vary depending on your organization's subscription and user roles.
 
@@ -85,7 +36,7 @@ Frontier is managed at the tenant level. Production tenants can safely enroll us
 
 Review the following requirements and recommendations:
 
-- Verify your [admin role](/en-us/microsoft-365/admin/add-users/about-admin-roles) in Microsoft 365 admin center. You need an account that includes one of the following roles:
+- Verify your [admin role](../admin-center/about-admin-roles) in Microsoft 365 admin center. You need an account that includes one of the following roles:
 
     - AI Administrator
     - Security Administrator
@@ -118,7 +69,7 @@ Release preferences for Frontier, Standard release, and Deferred release can now
     - **All users** - All users automatically receive Frontier features and agents.
     - **Specific users and groups** - Only specified users and groups automatically receive Frontier features and agents.
 
-    ![Screenshot of the Release preferences panel showing the Frontier release preference toggle and user selections in Microsoft 365 admin center.](../../media/frontier-release-preference.png)
+    ![Screenshot of the Release preferences panel showing the Frontier release preference toggle and user selections in Microsoft 365 admin center.](media/get-started-frontier/frontier-release-preference.png)
 5. Select **Save**.
 
 ### Existing experience

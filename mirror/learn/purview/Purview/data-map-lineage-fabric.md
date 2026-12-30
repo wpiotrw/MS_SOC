@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Metadata and Lineage from Fabric into Microsoft Purview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-map-lineage-fabric
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: blessonj
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-map
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Learn the data lineage extraction from Microsoft Fabric as a source into Microsoft Purview.
-locale: en-us
-document_id: afdf679b-676e-9706-ec6e-b74ee5f26840
-document_version_independent_id: afdf679b-676e-9706-ec6e-b74ee5f26840
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-map-lineage-fabric.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-map-lineage-fabric
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-map-lineage-fabric.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/e7cd09c2-9e9a-4f0d-b160-c15783f45b1f
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1d337399-0ca4-4b4c-acef-8df37820e018
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-map-lineage-fabric
 platformId: 8ae9ced3-4970-ef40-c6cb-14d9d476980f
 ---
 
-# Metadata and Lineage from Fabric into Microsoft Purview | Microsoft Learn
+# Metadata and Lineage from Fabric into Microsoft Purview
 
 Important
 

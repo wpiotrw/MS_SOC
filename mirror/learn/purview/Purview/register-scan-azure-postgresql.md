@@ -1,47 +1,11 @@
 ---
-layout: Conceptual
 title: Connect to and manage an Azure Database for PostgreSQL | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-azure-postgresql
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: This guide describes how to connect to an Azure Database for PostgreSQL single server in Microsoft Purview, and use Microsoft Purview's features to scan and manage your Azure Database for PostgreSQL source.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: shjia
-ms.service: purview
-ms.subservice: purview-data-map
-ms.topic: how-to
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: template-how-to, ignite-fall-2021, msecd-doc-authoring-1030
-locale: en-us
-document_id: 1bdb53ed-7b8c-b719-0a27-c93ad910cdf1
-document_version_independent_id: 1bdb53ed-7b8c-b719-0a27-c93ad910cdf1
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/register-scan-azure-postgresql.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: register-scan-azure-postgresql
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/register-scan-azure-postgresql.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cf9527be-7cdf-4bdd-8574-272df09987d3
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e87f9e59-cf8f-4272-9365-9d20f2c3efe5
+canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-azure-postgresql
 platformId: d4424d1b-0fc2-6df7-276e-31f248978728
 ---
 
-# Connect to and manage an Azure Database for PostgreSQL | Microsoft Learn
+# Connect to and manage an Azure Database for PostgreSQL
 
 Important
 

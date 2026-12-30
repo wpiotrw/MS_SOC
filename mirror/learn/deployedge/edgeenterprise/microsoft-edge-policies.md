@@ -1,48 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Edge Browser Policy Documentation | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies
-breadcrumb_path: /DeployEdge/breadcrumb/toc.json
-recommendations: true
-feedback_system: Standard
-feedback_product_url: https://support.microsoft.com/help/4021566/windows-10-send-feedback-to-microsoft-with-feedback-hub-app
-uhfHeaderId: MSDocsHeader-MSEdge
-ms.author: gabrielbanda
-author: vmliramichael
-manager: nuyunzhang
-ms.date: 2026-12-02T00:00:00.0000000Z
-audience: ITPro
-ms.topic: reference
-ms.service: microsoft-edge
-ms.subservice: edge-admin
-ms.localizationpriority: high
-ms.collection: M365-modern-desktop
-ms.custom: 
 description: Windows and Mac documentation for all policies supported by the Microsoft Edge Browser
-locale: en-us
-document_id: 198c6f64-9e5c-f18e-8439-8d0d11d4228d
-document_version_independent_id: 83f32be1-063c-284c-dfdc-6b5976a5b7cc
-original_content_git_url: https://github.com/MicrosoftDocs/Edge-Enterprise-pr/blob/live/edgeenterprise/microsoft-edge-policies.md
-site_name: Docs
-depot_name: office.Edge-Enterprise
-page_type: conceptual
-toc_rel: toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Edge-Enterprise/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: microsoft-edge-policies
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: edgeenterprise/microsoft-edge-policies.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5287f575-02f0-405f-92b7-800456526b0c
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/06e86142-34c2-4b94-ab9c-9477c21f7152
+canonicalUrl: https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies
 platformId: c8b55903-5d7b-134b-f016-9eee01df8e62
 ---
 
-# Microsoft Edge Browser Policy Documentation | Microsoft Learn
+# Microsoft Edge Browser Policy Documentation
 
 The latest version of Microsoft Edge includes the following policies. You can use these policies to configure how Microsoft Edge runs in your organization.
 
@@ -58,23 +21,14 @@ This article applies to Microsoft Edge version 77 or later.
 
 ## New policies
 
+There are no new policies in Microsoft Edge version 161.
+
 The following table lists the new policies for Microsoft Edge version 160.
 
 | Policy Name | Caption |
 | --- | --- |
 | [BatterySaverModeAvailability](microsoft-edge-policies/batterysavermodeavailability) | Configure when energy saver is active |
 | [BlueprintGWAAvailability](microsoft-edge-policies/blueprintgwaavailability) | Control Interactive Brief availability |
-
-The following table lists the new policies for Microsoft Edge version 159.
-
-| Policy Name | Caption |
-| --- | --- |
-| [ProfilePickerAvailability](microsoft-edge-policies/profilepickeravailability) | Profile picker availability |
-| [EnableProxyOverrideRulesForAllUsers](microsoft-edge-policies/enableproxyoverriderulesforallusers) | Allow proxy override rules for unaffiliated users |
-| [RemixBulkExtractionAllowed](microsoft-edge-policies/remixbulkextractionallowed) | Allow bulk extraction in Custom Remixes |
-| [RemixCustomRemixesAllowed](microsoft-edge-policies/remixcustomremixesallowed) | Allow Custom Remixes |
-| [RemixDomainBlocklist](microsoft-edge-policies/remixdomainblocklist) | Block Remix on specified domains |
-| [SpawnNtpOnLastTabCloseEnabled](microsoft-edge-policies/spawnntponlasttabcloseenabled) | Keep Microsoft Edge window open when user closes their last tab. |
 
 ## Deprecated policies
 
@@ -112,15 +66,9 @@ The following table lists all deprecated policies.
 
 ## Obsolete policies
 
+There are no obsoleted policies in Microsoft Edge version 161.
+
 There are no obsoleted policies in Microsoft Edge version 160.
-
-The following table lists the obsoleted policies for Microsoft Edge version 159.
-
-| Policy Name | Caption |
-| --- | --- |
-| [AdHocCodeSigningForPWAsEnabled](microsoft-edge-policies/adhoccodesigningforpwasenabled) | Native application signing during Progressive Web Application installation (obsolete) |
-| [AllowBrowsingWithCopilot](microsoft-edge-policies/allowbrowsingwithcopilot) | Controls the availability of browsing with Copilot in Microsoft Edge. (obsolete) |
-| [LiveVideoTranslationEnabled](microsoft-edge-policies/livevideotranslationenabled) | Allows users to translate videos to different languages. (obsolete) |
 
 ## Available policies
 
@@ -928,9 +876,9 @@ These tables list all of the browser-related group policies available in this re
 | [ClickOnceEnabled](microsoft-edge-policies/clickonceenabled) | Allow users to open files using the ClickOnce protocol |
 | [ClipboardAllowedForUrls](microsoft-edge-policies/clipboardallowedforurls) | Allow clipboard use on specific sites |
 | [ClipboardBlockedForUrls](microsoft-edge-policies/clipboardblockedforurls) | Block clipboard use on specific sites |
-| [CloudManagementEnrollmentToken](microsoft-edge-policies/cloudmanagementenrollmenttoken) | The enrollment token of cloud policy |
 | [CollectionsServicesAndExportsBlockList](microsoft-edge-policies/collectionsservicesandexportsblocklist) | Block access to a specified list of services and export targets in Collections (obsolete) |
 | [CommandLineFlagSecurityWarningsEnabled](microsoft-edge-policies/commandlineflagsecuritywarningsenabled) | Enable security warnings for command-line flags |
+| [CommercialCopilotContextMenuEnabled](microsoft-edge-policies/commercialcopilotcontextmenuenabled) | Allow the Copilot compose box and quick actions in the right-click context menu |
 | [ComponentUpdatesEnabled](microsoft-edge-policies/componentupdatesenabled) | Enable component updates in Microsoft Edge |
 | [ComponentUpdatesMode](microsoft-edge-policies/componentupdatesmode) | Configure component updates |
 | [ComposeInlineEnabled](microsoft-edge-policies/composeinlineenabled) | Commercial Writing |

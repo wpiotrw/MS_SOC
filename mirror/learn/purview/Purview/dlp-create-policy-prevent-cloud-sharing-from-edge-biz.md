@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Help prevent users from sharing sensitive information with cloud apps in Microsoft Edge for Business | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-create-policy-prevent-cloud-sharing-from-edge-biz
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-26T00:00:00.0000000Z
-audience: ITPro
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- highpri
-- tier1
-- M365-security-compliance
-- m365solution-mip
-- m365initiative-compliance
-ms.custom: admindeeplinkCOMPLIANCE, msecd-doc-authoring-1014
-search.appverid:
-- MET150
-ai-usage: ai-assisted
 description: Create a Microsoft Purview DLP policy to block users from exfiltrating sensitive information from managed cloud apps through Microsoft Edge for Business, including prerequisites for Microsoft Entra Conditional Access session controls.
-locale: en-us
-document_id: b6473af2-9ea0-0241-8998-8133857641de
-document_version_independent_id: b6473af2-9ea0-0241-8998-8133857641de
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-create-policy-prevent-cloud-sharing-from-edge-biz.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-create-policy-prevent-cloud-sharing-from-edge-biz
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-create-policy-prevent-cloud-sharing-from-edge-biz.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5287f575-02f0-405f-92b7-800456526b0c
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/06e86142-34c2-4b94-ab9c-9477c21f7152
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-create-policy-prevent-cloud-sharing-from-edge-biz
 platformId: 6c116ab0-a94a-f38c-f4d4-e1e007b96d90
 ---
 
-# Help prevent users from sharing sensitive information with cloud apps in Microsoft Edge for Business | Microsoft Learn
+# Help prevent users from sharing sensitive information with cloud apps in Microsoft Edge for Business
 
 Use this procedure to create a Microsoft Purview data loss prevention (DLP) policy that blocks users from exfiltrating sensitive information from business-managed apps (such as ServiceNow and Workday) in Microsoft Edge for Business. This procedure follows the policy design process described in [Design a data loss prevention policy](dlp-policy-design#design-a-data-loss-prevention-policy). Work through this scenario in your test environment to familiarize yourself with the policy creation UI.
 

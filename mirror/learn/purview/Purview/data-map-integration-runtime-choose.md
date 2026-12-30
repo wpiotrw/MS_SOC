@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Choose the right integration runtime configuration for your scenario with Microsoft Purview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-map-integration-runtime-choose
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: blessonj
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-map
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Learn about the different integration runtime options and the recommended configuration when you're using Microsoft Purview.
-locale: en-us
-document_id: 6b76c3e8-7eb5-d9d4-4112-29fc1aea3fa3
-document_version_independent_id: 6b76c3e8-7eb5-d9d4-4112-29fc1aea3fa3
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-map-integration-runtime-choose.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-map-integration-runtime-choose
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-map-integration-runtime-choose.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/20ed8455-bc18-4537-87a4-83784e7b2a39
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9a7f703b-30bb-4d62-9eb4-97213f571849
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-map-integration-runtime-choose
 platformId: f0f48fa4-6ae8-2bc7-3182-7f42fe42943c
 ---
 
-# Choose the right integration runtime configuration for your scenario with Microsoft Purview | Microsoft Learn
+# Choose the right integration runtime configuration for your scenario with Microsoft Purview
 
 Important
 

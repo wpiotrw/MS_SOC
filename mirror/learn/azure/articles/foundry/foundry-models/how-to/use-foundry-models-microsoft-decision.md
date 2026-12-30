@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Deploy and use Microsoft-Decision-1.1 in Microsoft Foundry - Microsoft Foundry | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-microsoft-decision
-breadcrumb_path: ../../../breadcrumb/azure-ai/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/133/azure
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure-ai-foundry
-ms.suite: office
-author: siddharthsi
-learn_banner_products:
-- azure
-manager: mcleans
-ms.author: siddharthsi
-ms.collection: ce-skilling-ai-copilot
-ms.update-cycle: 90-days
-ms.service: microsoft-foundry
 description: Deploy Microsoft-Decision-1.1 in Microsoft Foundry and use typed questions to classify, score, and route text, JSON, or images.
-ms.subservice: foundry-models
-ms.topic: how-to
-ms.date: 2026-10-07T00:00:00.0000000Z
-ai-usage: ai-assisted
-locale: en-us
-document_id: 283ac5e9-a799-5b59-79fb-079090918a71
-document_version_independent_id: 0fa779b6-2abb-ec22-c8a2-add3a79982c9
-original_content_git_url: https://github.com/MicrosoftDocs/azure-ai-docs-pr/blob/live/articles/foundry/foundry-models/how-to/use-foundry-models-microsoft-decision.md
-site_name: Docs
-depot_name: Learn.azure-ai
-page_type: conceptual
-toc_rel: ../../toc.json
-asset_id: foundry/foundry-models/how-to/use-foundry-models-microsoft-decision
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/foundry/foundry-models/how-to/use-foundry-models-microsoft-decision.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/de19c5b8-e208-412e-9238-db3f631dea5b
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/cbd33d8f-e9af-440e-8f1e-fc69e07b902b
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ea7bf5d6-7154-4ba9-8ebc-59117ccacd49
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3820371b-086e-47fb-9d1f-b215f569127a
+canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-microsoft-decision
 platformId: 5d1feae4-f1a3-ce60-723e-a88be47a0eb2
 ---
 
-# Deploy and use Microsoft-Decision-1.1 in Microsoft Foundry - Microsoft Foundry | Microsoft Learn
+# Deploy and use Microsoft-Decision-1.1 in Microsoft Foundry - Microsoft Foundry
 
 `Microsoft-Decision-1.1` is generally available in Microsoft Foundry for classification, routing, ranking, grading, and binary decisions. Use it to triage support tickets, prioritize incidents, filter content, evaluate model output, or select a model, tool, or agent for a request.
 
@@ -66,11 +20,11 @@ In this article, you deploy `Microsoft-Decision-1.1` in Microsoft Foundry, call 
 - A [Microsoft Foundry project](../../how-to/create-projects).
 - Permission to create and manage model deployments. The **Cognitive Services Contributor** role lets you deploy models. For more information, see [Azure RBAC roles](/en-us/azure/role-based-access-control/built-in-roles).
 - An authentication method: Microsoft Entra ID (recommended) or an API key.
-- Python 3.10 or later to run the quickstart.
-- The Azure Identity library:
+- Python 3.11 or later to run the quickstart.
+- The Azure Identity library and the Jev Python SDK:
 
     ```bash
-    pip install azure-identity
+    pip install azure-identity typesafe-sdk
     ```
 
 ## Choose a question type
@@ -160,7 +114,17 @@ List the levels from lowest to highest. The returned score is the probability-we
 | --- | --- | --- | --- |
 | `Microsoft-Decision-1.1` | 1 | `DataZoneStandard` in selected regions; `GlobalStandard` | Decision |
 
-To minimize network latency between your application and Foundry, create the Foundry resource in a region close to your application and users, and call that resource's endpoint. For locality-sensitive workloads, use `DataZoneStandard` in the data zone closest to your application when it's available. This deployment type keeps inference processing within that data zone and can reduce long-distance routing. Benchmark your workload because a deployment type doesn't guarantee lower latency.
+### Choose a region
+
+For the lowest latency, create your Foundry resource in one of the preferred regions for Microsoft-Decision-1.1, and choose the one closest to your application and users. Requests to a deployment in another region are routed to a preferred region, which adds network latency to every request.
+
+| Geography | Preferred regions |
+| --- | --- |
+| United States | West US (`westus`), South Central US (`southcentralus`), Central US (`centralus`) |
+| Europe | Sweden Central (`swedencentral`), Spain Central (`spaincentral`) |
+| Asia Pacific | Australia East (`australiaeast`) |
+
+Both `DataZoneStandard` and `GlobalStandard` are available in every preferred region. Call the endpoint of the resource that you create. For locality-sensitive workloads, use `DataZoneStandard` in the data zone closest to your application when it's available. This deployment type keeps inference processing within that data zone and can reduce long-distance routing. Benchmark your workload because a deployment type doesn't guarantee lower latency.
 
 `GlobalStandard` is also supported and provides access to global capacity. Because inference can be processed in any supported Azure region, latency might be higher or more variable. For more information, see [Deployment types for Microsoft Foundry Models](../concepts/deployment-types) and [region availability for Foundry Models sold by Azure](../concepts/models-sold-directly-by-azure-region-availability).
 
@@ -168,7 +132,7 @@ To minimize network latency between your application and Foundry, create the Fou
 
 Deploy the model from the Foundry model catalog.
 
-1. Open the [Foundry portal](https://ai.azure.com), and go to your project.
+1. Open the [Foundry portal](https://ai.azure.com), and go to your project. The project's Foundry resource should be in one of the preferred regions.
 2. Select **Model catalog**.
 3. Search for and select **Microsoft-Decision-1.1**.
 4. Select **Deploy**, configure the deployment, and then select **Deploy**.
@@ -302,22 +266,24 @@ Send this body as JSON using the endpoint and authentication described earlier. 
 
 This quickstart uses a `choice` question to route customer support requests to the billing, technical, or account team. It also measures accuracy and median request latency across a small set of labeled examples.
 
+The quickstart calls the model with the [Jev Python SDK](https://docs.typesafe.ai/sdk/python) (`typesafe-sdk`), which provides typed questions and answers, retries, and connection reuse. Create one credential and one client when your application starts, and pass the client to the code that makes requests. The client keeps its connections open, and the credential caches its access token, so creating either one for each request makes every request slower.
+
 1. Create a file named `support_ticket_classifier.py`.
 2. Add the following code:
 
     ```python
-    import json
     import os
-    import urllib.error
-    import urllib.request
-    from collections.abc import Mapping
     from statistics import median
     from time import perf_counter
-    from typing import Any
     
-    from azure.identity import DefaultAzureCredential
-
-    OPTIONS = {
+    import httpx2  # Installed with typesafe-sdk.
+    from azure.core.credentials import TokenCredential
+    from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+    from typesafe_sdk import Choice, TypeSafeClient
+    
+    TOKEN_SCOPE = "https://cognitiveservices.azure.com/.default"
+    
+    TEAMS = {
         "billing": "Charges, invoices, refunds, or subscription payments",
         "technical": "Software errors, bugs, or integration failures",
         "account": "Sign-in, password, or account-access problems",
@@ -328,134 +294,78 @@ This quickstart uses a `choice` question to route customer support requests to t
         ("The integration crashes during checkout.", "technical"),
         ("I cannot sign in after resetting my password.", "account"),
     ]
-    
-    AZURE_ENDPOINT = os.environ["AZURE_ENDPOINT"].rstrip("/")
-    DEPLOYMENT_NAME = os.environ["DEPLOYMENT_NAME"]
-    TIMEOUT_SECONDS = 60
-    TOKEN_SCOPE = "https://cognitiveservices.azure.com/.default"
-    CREDENTIAL = DefaultAzureCredential()
 
-    class DecisionAPIError(RuntimeError):
-        """Raised when the API can't return a valid classification."""
+    class EntraTransport(httpx2.HTTPTransport):
+        """Sends a current Microsoft Entra access token with every request."""
+    
+        def __init__(self, credential: TokenCredential) -> None:
+            super().__init__()
+            self._get_token = get_bearer_token_provider(credential, TOKEN_SCOPE)
+    
+        def handle_request(self, request: httpx2.Request) -> httpx2.Response:
+            request.headers["Authorization"] = f"Bearer {self._get_token()}"
+            return super().handle_request(request)
 
-    def read_choice(
-        payload: Any,
-        options: Mapping[str, str],
-    ) -> str:
-        if not isinstance(payload, dict):
-            raise DecisionAPIError("The API returned an invalid response.")
-    
-        answers = payload.get("answers")
-        if not isinstance(answers, dict):
-            raise DecisionAPIError("The API returned no answers object.")
-    
-        answer = answers.get("team")
-        if not isinstance(answer, dict) or answer.get("type") != "choice":
-            raise DecisionAPIError("The API returned an invalid answer.")
-    
-        choice = answer.get("choice")
-        if not isinstance(choice, str) or choice not in options:
-            raise DecisionAPIError(
-                f"The API selected an unsupported team: {choice!r}."
-            )
-        return choice
-
-    def predict(
-        text: str,
-        options: Mapping[str, str],
-    ) -> str:
-        if not text.strip():
-            raise ValueError("text must not be empty.")
-        if len(options) < 2:
-            raise ValueError("options must contain at least two choices.")
-    
-        body = json.dumps(
-            {
-                "model": DEPLOYMENT_NAME,
-                "state": text,
-                "questions": {
-                    "team": {
-                        "type": "choice",
-                        "instructions": (
-                            "Which team should handle this customer support "
-                            "request? Select exactly one team based on the "
-                            "primary problem."
-                        ),
-                        "criteria": dict(options),
-                    }
-                },
-            }
-        ).encode("utf-8")
-        access_token = CREDENTIAL.get_token(TOKEN_SCOPE).token
-    
-        request = urllib.request.Request(
-            f"{AZURE_ENDPOINT}/providers/microsoft/v1/systemone",
-            data=body,
-            headers={
-                "Authorization": f"Bearer {access_token}",
-                "Content-Type": "application/json",
-                "Accept": "application/json",
-            },
-            method="POST",
+    def create_client(credential: TokenCredential) -> TypeSafeClient:
+        endpoint = os.environ["AZURE_ENDPOINT"].rstrip("/")
+        return TypeSafeClient(
+            api_key="unused",  # EntraTransport sets the token on every request.
+            base_url=f"{endpoint}/providers/microsoft",
+            model=os.environ["DEPLOYMENT_NAME"],
+            transport=EntraTransport(credential),
         )
-    
-        try:
-            with urllib.request.urlopen(
-                request,
-                timeout=TIMEOUT_SECONDS,
-            ) as response:
-                response_body = response.read()
-        except urllib.error.HTTPError as exc:
-            raise DecisionAPIError(
-                f"The API returned HTTP {exc.code}."
-            ) from exc
-        except urllib.error.URLError as exc:
-            raise DecisionAPIError(
-                f"Couldn't reach the API: {exc.reason}."
-            ) from exc
-    
-        try:
-            payload = json.loads(response_body)
-        except (json.JSONDecodeError, UnicodeDecodeError) as exc:
-            raise DecisionAPIError(
-                "The API returned invalid JSON."
-            ) from exc
-        return read_choice(payload, options)
+
+    def classify(client: TypeSafeClient, ticket: str) -> str:
+        response = client.system_one(
+            state=ticket,
+            questions={
+                "team": Choice(
+                    instructions=(
+                        "Which team should handle this customer support "
+                        "request? Select exactly one team based on the "
+                        "primary problem."
+                    ),
+                    criteria=TEAMS,
+                )
+            },
+        )
+        return response.choices["team"].choice
 
     def main() -> None:
-        correct = 0
-        latencies_ms = []
+        # Create the credential and the client once, and reuse them for every request.
+        credential = DefaultAzureCredential()
+        with create_client(credential) as client:
+            correct = 0
+            latencies_ms = []
     
-        for text, expected in EXAMPLES:
-            start = perf_counter()
-            predicted = predict(text, OPTIONS)
-            elapsed_ms = (perf_counter() - start) * 1000
+            for ticket, expected in EXAMPLES:
+                start = perf_counter()
+                predicted = classify(client, ticket)
+                elapsed_ms = (perf_counter() - start) * 1000
     
-            correct += int(predicted == expected)
-            latencies_ms.append(elapsed_ms)
-            print(
-                f"Expected={expected}, predicted={predicted}, "
-                f"latency={elapsed_ms:.1f} ms"
-            )
+                correct += int(predicted == expected)
+                latencies_ms.append(elapsed_ms)
+                print(
+                    f"Expected={expected}, predicted={predicted}, "
+                    f"latency={elapsed_ms:.1f} ms"
+                )
     
-        accuracy = correct / len(EXAMPLES)
-        print(f"Accuracy: {accuracy:.1%}")
-        print(
-            "Median request latency: "
-            f"{median(latencies_ms):.1f} ms"
-        )
+        print(f"Accuracy: {correct / len(EXAMPLES):.1%}")
+        print(f"Median request latency: {median(latencies_ms):.1f} ms")
 
     if __name__ == "__main__":
         main()
     ```
-3. Set the environment variables from Call the decision API.
+3. Set the `AZURE_ENDPOINT` and `DEPLOYMENT_NAME` environment variables from Call the decision API, and sign in with `az login`. `DefaultAzureCredential` uses that sign-in locally, and a managed identity when the code runs in Azure.
 4. Run the sample:
 
     ```bash
     python support_ticket_classifier.py
     ```
 
-The script prints the expected and predicted team for each request. It then prints accuracy and median latency for the sample set. Replace `EXAMPLES` with representative, labeled examples from your workload before you use the measurements to make deployment decisions.
+The script prints the expected and predicted team for each request. It then prints accuracy and median latency for the sample set. The first request includes connection setup and token acquisition, so it's slower than later requests. Replace `EXAMPLES` with representative, labeled examples from your workload before you use the measurements to make deployment decisions.
+
+The `EntraTransport` class sets a current access token on every request, including retries. Access tokens expire after about an hour, and the token provider fetches a new one shortly before then, so a long-running application stays authenticated.
 
 ## Combine decisions in one request
 

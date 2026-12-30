@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: How data flows in Microsoft Purview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/purview-data-flows
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Use this article to learn more about how data flows between Data Map, Defender for Cloud Apps, and Microsoft Purview solutions.
-keywords: Microsoft 365, Microsoft Purview, compliance, solutions
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-04-01T00:00:00.0000000Z
-audience: Admin
-ms.topic: overview
-ms.service: purview
-search.appverid:
-- MET150
-ms.collection:
-- purview-compliance
-- essentials-compliance
-ai-usage: ai-assisted
-locale: en-us
-document_id: 18b3c362-3959-9464-6e71-fa1417e55323
-document_version_independent_id: 18b3c362-3959-9464-6e71-fa1417e55323
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/purview-data-flows.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: purview-data-flows
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/purview-data-flows.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1ae5c491-970a-4062-8301-6336e69f9026
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1e69816a-aaaa-474e-a36f-3ec7790fadc3
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f2c3e52e-3667-4e8a-bf11-20b9eaccdc8c
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ae012320-d2b3-47d8-abdc-898a64d069a9
+canonicalUrl: https://learn.microsoft.com/en-us/purview/purview-data-flows
 platformId: 2c7b6634-d670-45ad-340e-89dbd9a377c8
 ---
 
-# How data flows in Microsoft Purview | Microsoft Learn
+# How data flows in Microsoft Purview
 
 This article describes how [Microsoft Purview](purview) shares data between Purview solutions. This information supplements the commitments made to you in the relevant sections of the [Microsoft Product Terms](https://www.microsoft.com/licensing/docs/view/Product-Terms) and the [Microsoft Products and Services Data Protection Addendum](https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA).
 

@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Set up a connector to archive Zoom data in Microsoft 365 | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/archive-17a-4-zoom-data
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to set up and use a 17a-4 Zoom DataParser connector to import and archive Zoom data in Microsoft 365.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-19T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-connectors
-ms.collection:
-- purview-compliance
-- data-connectors
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: 20b2fff8-9f75-768d-3b6d-76ea3a28b744
-document_version_independent_id: 20b2fff8-9f75-768d-3b6d-76ea3a28b744
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/archive-17a-4-zoom-data.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: archive-17a-4-zoom-data
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/archive-17a-4-zoom-data.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/archive-17a-4-zoom-data
 platformId: abb4da0e-b841-a7cd-9bcb-6fec12e57cbd
 ---
 
-# Set up a connector to archive Zoom data in Microsoft 365 | Microsoft Learn
+# Set up a connector to archive Zoom data in Microsoft 365
 
 ## Archive Zoom data with the 17a-4 Zoom DataParser connector
 

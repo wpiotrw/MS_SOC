@@ -1,46 +1,11 @@
 ---
-layout: Conceptual
 title: How to configure Global Secure Access threat intelligence - Global Secure Access | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-configure-threat-intelligence
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-author: HULKsmashGithub
-ms.author: jayrusso
-ms.service: global-secure-access
-manager: dougeby
 description: Learn how to configure threat intelligence in Microsoft Entra Internet Access.
-ms.topic: how-to
-ms.date: 2026-04-18T00:00:00.0000000Z
-ms.subservice: entra-internet-access
-locale: en-us
-document_id: 20186138-87c3-b3f7-524a-97e64fed14ab
-document_version_independent_id: 20186138-87c3-b3f7-524a-97e64fed14ab
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/global-secure-access/how-to-configure-threat-intelligence.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: global-secure-access/how-to-configure-threat-intelligence
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/global-secure-access/how-to-configure-threat-intelligence.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/05a837ba-792f-460a-9e68-3842c0ffd1c0
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57eae307-c3a1-4cac-b645-1a899934bac8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/6640a16a-1cc5-458f-8945-86702f70af60
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ee561821-1ac7-45a8-9409-6ba5eb7a5b97
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
+canonicalUrl: https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-configure-threat-intelligence
 platformId: 31cafae5-d00e-1ded-9058-b1c6b66c265e
 ---
 
-# How to configure Global Secure Access threat intelligence - Global Secure Access | Microsoft Learn
+# How to configure Global Secure Access threat intelligence - Global Secure Access
 
 ## Overview
 
@@ -50,7 +15,8 @@ You can configure a threat intelligence policy to block users from high-severity
 
 ## Prerequisites
 
-- Administrators who interact with **Global Secure Access**features must have one or more of the following role assignments depending on the tasks they're performing.
+- Administrators who interact with **Global Secure Access** features must have one or more of the following role assignments depending on the tasks they're performing.
+
     - The [Global Secure Access Administrator role](/en-us/azure/active-directory/roles/permissions-reference) role to manage the Global Secure Access features.
     - The [Conditional Access Administrator](/en-us/azure/active-directory/roles/permissions-reference#conditional-access-administrator) to create and interact with Conditional Access policies.
 - Complete the [Get started with Global Secure Access](quickstart-access-admin-center) guide.
@@ -58,12 +24,7 @@ You can configure a threat intelligence policy to block users from high-severity
 - You must disable Domain Name System (DNS) over HTTPS (Secure DNS) to tunnel network traffic. Use the rules of the fully qualified domain names (FQDNs) in the traffic forwarding profile. For more information, see [Configure the DNS client to support DoH](/en-us/windows-server/networking/dns/doh-client-support#configure-the-dns-client-to-support-doh).
 - Disable built-in DNS client on Chrome and Microsoft Edge.
 - IPv6 traffic isn't acquired by the client and is therefore transferred directly to the network. To enable all relevant traffic to be tunneled, set the network adapter properties to [IPv4 preferred](troubleshoot-global-secure-access-client-diagnostics-health-check#ipv4-preferred).
-- User Datagram Protocol (UDP) traffic (that is, QUIC) isn't supported. Most websites support fallback to Transmission Control Protocol (TCP) when QUIC can't be established. For an improved user experience, you can deploy a Windows Firewall rule that blocks outbound UDP 443:
-
-```powershell
-New-NetFirewallRule -DisplayName "Block QUIC" -Direction Outbound -Action Block -Protocol UDP -RemotePort 443
-```
-
+- To prevent QUIC traffic from bypassing HTTP inspection, acquire and block it with cloud firewall. HTTP applications that support fallback can use HTTP/2 or HTTP/1.1 over TCP; applications without fallback might lose connectivity. Known client issues can also cause QUIC failures on some platforms even when traffic is allowed, but don't rely on these failures to enforce inspection. For configuration and verification steps, see [Control QUIC traffic on UDP port 443](how-to-configure-cloud-firewall-clients#control-quic-traffic-on-udp-port-443).
 - (Optional) [Configure Transport Layer Security (TLS) inspection](how-to-transport-layer-security) in order for URL indicators to be evaluated against HTTPS traffic.
 
 ## High level steps

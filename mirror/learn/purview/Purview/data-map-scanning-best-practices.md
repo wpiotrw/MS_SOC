@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Best practices for scanning data sources in Microsoft Purview Data Map | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-map-scanning-best-practices
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: blessonj
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-map
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Get best practices for registering and scanning various data sources in Microsoft Purview Data Map.
-ms.custom: sfi-image-nochange, msecd-doc-authoring-1030
-locale: en-us
-document_id: e1fdf038-ec73-eafd-9899-ec2646b84b17
-document_version_independent_id: e1fdf038-ec73-eafd-9899-ec2646b84b17
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-map-scanning-best-practices.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-map-scanning-best-practices
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-map-scanning-best-practices.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-map-scanning-best-practices
 platformId: 1f7ad89e-c1c7-1443-4c02-3b4094294eaa
 ---
 
-# Best practices for scanning data sources in Microsoft Purview Data Map | Microsoft Learn
+# Best practices for scanning data sources in Microsoft Purview Data Map
 
 Important
 

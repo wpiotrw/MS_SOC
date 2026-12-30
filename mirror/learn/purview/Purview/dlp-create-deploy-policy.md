@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Create and deploy a data loss prevention policy | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-create-deploy-policy
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-10-23T00:00:00.0000000Z
-audience: ITPro
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- highpri
-- tier1
-- M365-security-compliance
-- m365solution-mip
-- m365initiative-compliance
-ms.custom: admindeeplinkCOMPLIANCE, msecd-doc-authoring-1014
-search.appverid:
-- MET150
 description: Learn common scenarios for creating and deploying Microsoft Purview DLP policies. Understand key configuration options and deployment controls to roll out policies with minimal business disruption.
-ai-usage: ai-assisted
-locale: en-us
-document_id: e2629dbf-687f-b48d-05c5-d6dd9846cdb6
-document_version_independent_id: e2629dbf-687f-b48d-05c5-d6dd9846cdb6
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-create-deploy-policy.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-create-deploy-policy
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-create-deploy-policy.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-create-deploy-policy
 platformId: f1c6e45e-88f6-88ee-55da-75931169de72
 ---
 
-# Create and deploy a data loss prevention policy | Microsoft Learn
+# Create and deploy a data loss prevention policy
 
 Microsoft Purview Data Loss Prevention (DLP) policies include many configuration options. Each option changes the policy's behavior. The articles in this series cover some of the most common DLP policy scenarios. They walk you through configuring those options to give you hands-on experience with the DLP policy creation process. When you familiarize yourself with these scenarios, you gain the foundational skills that you need to use the DLP policy creation UX to create your own policies.
 

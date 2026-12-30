@@ -1,47 +1,11 @@
 ---
-layout: Conceptual
 title: Manage access to your SAP applications - Microsoft Entra ID Governance | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/id-governance/sap
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-author: OWinfreyATL
-ms.author: owinfrey
-ms.service: entra-id-governance
-manager: dougeby
 description: Learn how to bring identities from SAP SuccessFactors into Microsoft Entra ID and provision access to SAP ERP Central Component (ECC), SAP S/4HANA, and other SAP applications.
-editor: markwahl-msft
-ms.topic: concept-article
-ms.date: 2024-01-29T00:00:00.0000000Z
-ms.reviewer: markwahl-msft
-locale: en-us
-document_id: 108f4bbe-a713-5a51-0b71-c5464fd6f8c3
-document_version_independent_id: 15fefe32-b256-d533-7b01-48b140fb77b0
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/id-governance/sap.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: id-governance/sap
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/id-governance/sap.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b1cfdec6-b0c3-4209-818c-736879856e0e
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1433a524-c01f-4b87-beab-670c040dea4f
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57eae307-c3a1-4cac-b645-1a899934bac8
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/2d0723c1-cf38-4c30-ab3d-5df787b33270
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/312f1f05-a431-4193-8a4d-e6245d5966de
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ee561821-1ac7-45a8-9409-6ba5eb7a5b97
+canonicalUrl: https://learn.microsoft.com/en-us/entra/id-governance/sap
 platformId: 1c05dff1-0956-22e6-00aa-69bb96d8593f
 ---
 
-# Manage access to your SAP applications - Microsoft Entra ID Governance | Microsoft Learn
+# Manage access to your SAP applications - Microsoft Entra ID Governance
 
 SAP software and services likely run critical functions, such as HR and ERP, for your organization. At the same time, your organization relies on Microsoft for various Azure services, Microsoft 365, and Microsoft Entra ID Governance for managing access to applications. This article describes how you can use Identity Governance to manage identities across your SAP applications.
 
@@ -127,7 +91,7 @@ You can also use Microsoft Entra ID to provision workers into Active Directory, 
 
 In addition to assigning users to roles via group memberships provisioned through SAP Cloud Identity Services, you can also integrate Microsoft Entra entitlement management with SAP Cloud Identity Access Governance (IAG). This integration enables you to add SAP IAG business roles as resources in entitlement management catalogs, so you can grant users access to SAP applications through Microsoft Entra access packages. You can then automate role assignments in SAP IAG and downstream SAP applications, based on approvals in Microsoft Entra.
 
-For more information, see [Microsoft Entra SAP IAG integration (Preview)](entitlement-management-sap-integration).
+For more information, see [Microsoft Entra SAP IAG integration](entitlement-management-sap-integration).
 
 ## Trigger custom workflows
 

@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: System classifications supported in Microsoft Purview Data Map | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-map-classification-supported-list
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: pragyarathi
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-map
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: This article lists the supported system classifications in Microsoft Purview Data Map.
-locale: en-us
-document_id: ea918e0c-c0ee-b067-2110-0c579b06150f
-document_version_independent_id: ea918e0c-c0ee-b067-2110-0c579b06150f
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-map-classification-supported-list.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-map-classification-supported-list
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-map-classification-supported-list.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d6f38669-3d05-40f2-afd8-e49f7dd20884
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/55265cca-de9b-48dc-a77a-9047cc39a575
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-map-classification-supported-list
 platformId: bc13f990-7567-12f4-c87f-e5d1cc4a2770
 ---
 
-# System classifications supported in Microsoft Purview Data Map | Microsoft Learn
+# System classifications supported in Microsoft Purview Data Map
 
 Important
 

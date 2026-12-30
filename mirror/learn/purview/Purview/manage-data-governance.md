@@ -1,51 +1,11 @@
 ---
-layout: Conceptual
 title: Data lifecycle & records management overview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/manage-data-governance
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.date: 2026-02-26T00:00:00.0000000Z
-audience: Admin
-ms.topic: overview
-ms.service: purview
-ms.subservice: purview-data-lifecycle-management
-ms.collection:
-- purview-compliance
-search.appverid:
-- MOE150
-- MET150
-recommendations: false
 description: Implement data lifecycle & records management in Microsoft Purview to manage compliance or regulatory requirements foryour data & records across their lifecycle.
-locale: en-us
-document_id: 6d0a1651-c6c4-7e29-fccb-d6c165153617
-document_version_independent_id: 6d0a1651-c6c4-7e29-fccb-d6c165153617
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/manage-data-governance.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: manage-data-governance
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/manage-data-governance.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/manage-data-governance
 platformId: b8a3ae6f-3d13-1981-a913-5d6084b7a70b
 ---
 
-# Data lifecycle & records management overview | Microsoft Learn
+# Data lifecycle & records management overview
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

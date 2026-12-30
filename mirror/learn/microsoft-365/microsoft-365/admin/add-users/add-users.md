@@ -1,91 +1,28 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Add users and assign licenses in Microsoft 365 - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/add-users?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
+title: Add users and assign licenses in Microsoft 365 | Microsoft Learn
 description: Learn how to add users and assign licenses in Microsoft 365. Create user accounts, manage access to apps and mailboxes for your organization.
-customer intent: As an admin, I want to add users and assign licenses in Microsoft 365 so that they can access the necessary tools and services.
-f1.keywords:
-- NOCSH
-ms.author: heidip
-author: MicrosoftHeidi
-manager: dansimp
-audience: Admin
-ms.topic: how-to
-ms.service: m365-core
-ms.subservice: identity
-ms.localizationpriority: medium
-ms.collection:
-- Tier1
-- scotvorg
-- highpri
-- M365-subscription-management
-- Adm_O365_Setup
-- Adm_TOC
-ms.custom:
-- VSBFY23
-- okr_smb
-- AdminSurgePortfolio
-- AdminTemplateSet
-- adminvideo
-- business_assist
-- user-accounts
-search.appverid:
-- MET150
-ms.date: 2026-01-06T00:00:00.0000000Z
-locale: en-us
-document_id: 83719909-241b-2902-5ff1-496934da24e3
-document_version_independent_id: d05e079d-f0d6-11ac-577c-f407cc49fcb7
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/add-users/add-users.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/add-users/add-users
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/identity/add-users?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/add-users/add-users.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f
-platformId: c31cdc62-a3dd-5c19-3827-2831af9f0a81
+platformId: ed3e849d-8a6f-c8f9-69ef-ae59670e9eae
 ---
 
-# Add users and assign licenses in Microsoft 365 - Microsoft 365 admin | Microsoft Learn
+# Add users and assign licenses in Microsoft 365
 
 Each person in your organization needs a user account before they can sign in and access [Microsoft 365 for business](https://www.microsoft.com/microsoft-365/business). This article describes how to add users one at a time, or adds multiple users at once.
 
-If you need help with adding users, [Get support for Microsoft 365 for business](../get-help-support).
+If you need help with adding users, [Get support for Microsoft 365 for business](/en-us/microsoft-365/admin/get-help-support).
 
 ## Before you begin
 
-Make sure that licenses are purchased for users. For more information, see [Buy or remove licenses for a Microsoft business subscription](/en-us/microsoft-365/commerce/licenses/buy-licenses).
+Make sure that licenses are purchased for users. For more information, see [Buy or remove licenses for a Microsoft business subscription](../commerce/buy-licenses).
 
-You must be a license or user administrator to add users and assign licenses. For more information, see [About admin roles](about-admin-roles).
+You must be a license or user administrator to add users and assign licenses. For more information, see [About admin roles](../admin-center/about-admin-roles).
 
 Important
 
-Use roles with the fewest permissions. Lower permissioned accounts help improve security for your organization. Global Administrator is a highly privileged role. Limit its use to emergency scenarios when you can't use an existing role. For more information, see [About admin roles in the Microsoft 365 admin center](/en-us/microsoft-365/admin/add-users/about-admin-roles).
+Use roles with the fewest permissions. Lower permissioned accounts help improve security for your organization. Global Administrator is a highly privileged role. Limit its use to emergency scenarios when you can't use an existing role. For more information, see [About admin roles in the Microsoft 365 admin center](../admin-center/about-admin-roles).
 
 ## Add a user in Microsoft 365
 
@@ -111,10 +48,10 @@ Sign in to the [Microsoft 365 admin center](https://admin.cloud.microsoft).
 
     - If the top of the Microsoft 365 admin center shows **Dashboard view**, go to **Users** &gt; **Active users**, and select **Add a user**.
 
-        ![A screenshot of the Dashboard view in the Microsoft 365 admin center.](../../media/classic-admin-center.png)
+        ![A screenshot of the Dashboard view in the Microsoft 365 admin center.](media/add-users/classic-admin-center.png)
     - If the top of the Microsoft 365 admin center shows **Simplified view**, select **Add user**. You can select either the **Add user** button at the top of the page or in the **Users** tab under **Your organization**.
 
-        ![A screenshot of the Simplified view in the Microsoft 365 admin center.](../../media/vsb-add-user-view.png)
+        ![A screenshot of the Simplified view in the Microsoft 365 admin center.](media/add-users/vsb-add-user-view.png)
 2. **Set up the basics**: fill in the basic user information, and then select **Next**.
 
     - **Name**: Fill in the first name, family name, display name, and username.
@@ -147,7 +84,7 @@ The following video shows how to add multiple users in Microsoft 365. It's one m
 1. In the [Microsoft 365 admin center](https://admin.microsoft.com), go to **Users** &gt; **Active users**, and then select **Add multiple users**.
 2. **Add list of users**: choose whether to add users via rows on this page or upload a CSV with user information.
 
-    ![A screenshot from the Microsoft 365 admin center to add a list of users.](../../media/upload-csv-file.png)
+    ![A screenshot from the Microsoft 365 admin center to add a list of users.](media/add-users/upload-csv-file.png)
 
     If you select **I'd like to upload a CSV with user information**, follow these steps:
 
@@ -162,9 +99,9 @@ The following video shows how to add multiple users in Microsoft 365. It's one m
 
 You can also use any of the following methods to add multiple users at the same time:
 
-- **Automate adding accounts and assigning licenses.** Choose this method if you're already familiar with using Windows PowerShell cmdlets. For more information, see [Create user accounts with Microsoft 365 PowerShell](../../enterprise/create-user-accounts-with-microsoft-365-powershell).
-- **Synchronize with Active Directory.** Use the Microsoft Entra Connect tool to replicate Active Directory user accounts in Microsoft 365. The sync only adds the user accounts. You must assign licenses to the synced users before they can use email and other apps for Microsoft 365. For more information, see [Set up directory synchronization for Microsoft 365](../../enterprise/set-up-directory-synchronization).
-- **Migrate email accounts from Exchange.** When you migrate multiple mailboxes to Microsoft 365 by using either cutover, staged, or a hybrid Exchange method, you automatically add users as part of the migration. The migration only adds the user accounts. You must assign licenses to the users before they can use email and other apps for Microsoft 365. If you don't assign a license to a user, their mailbox is disabled after a grace period of 30 days. Learn how to [assign licenses to users](../manage/assign-licenses-to-users) in the Microsoft 365 admin center. For more information, see [Ways to migrate multiple email accounts to Microsoft 365](/en-us/Exchange/mailbox-migration/mailbox-migration).
+- **Automate adding accounts and assigning licenses.** Choose this method if you're already familiar with using Windows PowerShell cmdlets. For more information, see [Create user accounts with Microsoft 365 PowerShell](create-user-accounts-with-microsoft-365-powershell).
+- **Synchronize with Active Directory.** Use the Microsoft Entra Connect tool to replicate Active Directory user accounts in Microsoft 365. The sync only adds the user accounts. You must assign licenses to the synced users before they can use email and other apps for Microsoft 365. For more information, see [Set up directory synchronization for Microsoft 365](set-up-directory-synchronization).
+- **Migrate email accounts from Exchange.** When you migrate multiple mailboxes to Microsoft 365 by using either cutover, staged, or a hybrid Exchange method, you automatically add users as part of the migration. The migration only adds the user accounts. You must assign licenses to the users before they can use email and other apps for Microsoft 365. If you don't assign a license to a user, their mailbox is disabled after a grace period of 30 days. Learn how to [assign licenses to users](/en-us/microsoft-365/admin/manage/assign-licenses-to-users) in the Microsoft 365 admin center. For more information, see [Ways to migrate multiple email accounts to Microsoft 365](/en-us/Exchange/mailbox-migration/mailbox-migration).
 
 ## Create, edit, or delete custom user views
 

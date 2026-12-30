@@ -1,46 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Entra ID Governance deployment guide to govern privileged identities and access - Microsoft Entra | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/architecture/governance-deployment-privileged-identities
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-author: janicericketts
-ms.author: jricketts
-ms.service: entra-id-governance
-manager: martinco
 description: Learn how to govern privileged identities and their access in Microsoft Entra ID Governance.
-ms.topic: concept-article
-ms.date: 2025-03-25T00:00:00.0000000Z
-ms.reviewer: gasinh
-locale: en-us
-document_id: 03e33b29-8c8e-bedf-b99a-65fb81cc1293
-document_version_independent_id: 03e33b29-8c8e-bedf-b99a-65fb81cc1293
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/architecture/governance-deployment-privileged-identities.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: architecture/governance-deployment-privileged-identities
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/architecture/governance-deployment-privileged-identities.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1433a524-c01f-4b87-beab-670c040dea4f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b1cfdec6-b0c3-4209-818c-736879856e0e
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/312f1f05-a431-4193-8a4d-e6245d5966de
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://authoring-docs-microsoft.poolparty.biz/devrel/2d0723c1-cf38-4c30-ab3d-5df787b33270
+canonicalUrl: https://learn.microsoft.com/en-us/entra/architecture/governance-deployment-privileged-identities
 platformId: fce1028d-29da-15af-01ce-3c450676bac4
 ---
 
-# Microsoft Entra ID Governance deployment guide to govern privileged identities and access - Microsoft Entra | Microsoft Learn
+# Microsoft Entra ID Governance deployment guide to govern privileged identities and access - Microsoft Entra
 
 Deployment scenarios are guidance on how to combine and test Microsoft Security products and services. You can discover how capabilities work together to improve productivity, strengthen security, and more easily meet compliance and regulatory requirements.
 
@@ -224,22 +189,20 @@ For more information:
 
 ## Deploy PIM
 
-1. [Discover Azure resources you want to manage in PIM](/en-us/azure/active-directory/privileged-identity-management/pim-resource-roles-discover-resources)
-2. [Bring groups into PIM](/en-us/azure/active-directory/privileged-identity-management/groups-discover-groups)
-3. [Learn role settings for Microsoft Entra ID roles](/en-us/azure/active-directory/privileged-identity-management/pim-how-to-change-default-settings)
-4. [Learn role settings for Azure resource roles](/en-us/azure/active-directory/privileged-identity-management/pim-resource-roles-configure-role-settings)
-5. [Enable group settings for PIM](/en-us/azure/active-directory/privileged-identity-management/groups-role-settings)
-6. [Assign Microsoft Entra ID roles in PIM](/en-us/azure/active-directory/privileged-identity-management/pim-how-to-add-role-to-user)
-7. [Assign Azure resources in PIM](/en-us/azure/active-directory/privileged-identity-management/pim-resource-roles-assign-roles)
-8. [Assign Groups in PIM](/en-us/azure/active-directory/privileged-identity-management/groups-assign-member-owner)
-9. [Activate Microsoft Entra ID roles in PIM](/en-us/azure/active-directory/privileged-identity-management/pim-how-to-activate-role)
-10. [Activate Azure resources in PIM](/en-us/azure/active-directory/privileged-identity-management/pim-resource-roles-activate-your-roles)
-11. [Activate groups in PIM](/en-us/azure/active-directory/privileged-identity-management/groups-activate-roles)
-12. [Approve Microsoft Entra ID roles in PIM](/en-us/azure/active-directory/privileged-identity-management/pim-approval-workflow)
-13. [Approve Azure resources in PIM](/en-us/azure/active-directory/privileged-identity-management/pim-resource-roles-approval-workflow)
-14. [Approve Groups in PIM](/en-us/azure/active-directory/privileged-identity-management/groups-approval-workflow)
-15. [Extend Microsoft Entra ID roles in PIM](/en-us/azure/active-directory/privileged-identity-management/pim-how-to-renew-extend)
-16. [Extend Azure resources in PIM](/en-us/azure/active-directory/privileged-identity-management/pim-resource-roles-renew-extend)
-17. [Extend groups in PIM](/en-us/azure/active-directory/privileged-identity-management/groups-renew-extend)
-18. [Create an access review](/en-us/azure/active-directory/privileged-identity-management/pim-create-roles-and-resource-roles-review)
-19. [Perform an access review](/en-us/azure/active-directory/privileged-identity-management/pim-perform-roles-and-resource-roles-review)
+1. [Learn role settings for Microsoft Entra ID roles](/en-us/azure/active-directory/privileged-identity-management/pim-how-to-change-default-settings)
+2. [Learn role settings for Azure resource roles](/en-us/azure/active-directory/privileged-identity-management/pim-resource-roles-configure-role-settings)
+3. [Enable group settings for PIM](/en-us/azure/active-directory/privileged-identity-management/groups-role-settings)
+4. [Assign Microsoft Entra ID roles in PIM](/en-us/azure/active-directory/privileged-identity-management/pim-how-to-add-role-to-user)
+5. [Assign Azure resources in PIM](/en-us/azure/active-directory/privileged-identity-management/pim-resource-roles-assign-roles)
+6. [Assign Groups in PIM](/en-us/azure/active-directory/privileged-identity-management/groups-assign-member-owner)
+7. [Activate Microsoft Entra ID roles in PIM](/en-us/azure/active-directory/privileged-identity-management/pim-how-to-activate-role)
+8. [Activate Azure resources in PIM](/en-us/azure/active-directory/privileged-identity-management/pim-resource-roles-activate-your-roles)
+9. [Activate groups in PIM](/en-us/azure/active-directory/privileged-identity-management/groups-activate-roles)
+10. [Approve Microsoft Entra ID roles in PIM](/en-us/azure/active-directory/privileged-identity-management/pim-approval-workflow)
+11. [Approve Azure resources in PIM](/en-us/azure/active-directory/privileged-identity-management/pim-resource-roles-approval-workflow)
+12. [Approve Groups in PIM](/en-us/azure/active-directory/privileged-identity-management/groups-approval-workflow)
+13. [Extend Microsoft Entra ID roles in PIM](/en-us/azure/active-directory/privileged-identity-management/pim-how-to-renew-extend)
+14. [Extend Azure resources in PIM](/en-us/azure/active-directory/privileged-identity-management/pim-resource-roles-renew-extend)
+15. [Extend groups in PIM](/en-us/azure/active-directory/privileged-identity-management/groups-renew-extend)
+16. [Create an access review](/en-us/azure/active-directory/privileged-identity-management/pim-create-roles-and-resource-roles-review)
+17. [Perform an access review](/en-us/azure/active-directory/privileged-identity-management/pim-perform-roles-and-resource-roles-review)

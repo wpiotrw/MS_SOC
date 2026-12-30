@@ -1,45 +1,11 @@
 ---
-layout: Conceptual
 title: Connect to ServiceNow in workflows | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-use-servicenow-workflows
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: This article describes how to connect to your ServiceNow instance in Microsoft Purview workflows to manage records.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: zeinam
-ms.service: purview
-ms.subservice: purview-data-map-classic
-ms.topic: how-to
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: template-how-to, msecd-doc-authoring-1030
-locale: en-us
-document_id: 52a6fe05-6107-2d7a-50a7-21f2d69459ef
-document_version_independent_id: 52a6fe05-6107-2d7a-50a7-21f2d69459ef
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/legacy/how-to-use-servicenow-workflows.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: legacy/how-to-use-servicenow-workflows
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/legacy/how-to-use-servicenow-workflows.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-use-servicenow-workflows
 platformId: 957286fe-fa17-0c32-ac64-52f2fe70bfd6
 ---
 
-# Connect to ServiceNow in workflows | Microsoft Learn
+# Connect to ServiceNow in workflows
 
 Important
 

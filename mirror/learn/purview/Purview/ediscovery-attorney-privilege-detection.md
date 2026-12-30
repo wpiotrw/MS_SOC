@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Set up attorney-client privilege detection in eDiscovery (Premium) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-attorney-privilege-detection
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Use the attorney-client privilege detection model to use the machine learning-based detection of privileged content when reviewing content in a Microsoft Purview eDiscovery (Premium) case.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2024-10-31T00:00:00.0000000Z
-ROBOTS: NOINDEX, NOFOLLOW
-audience: Admin
-ms.topic: install-set-up-deploy
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-ms.custom: sfi-image-nochange
-locale: en-us
-document_id: e499b99b-ed40-e57d-936b-513aca7b5ac1
-document_version_independent_id: e499b99b-ed40-e57d-936b-513aca7b5ac1
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ediscovery-attorney-privilege-detection.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ediscovery-attorney-privilege-detection
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ediscovery-attorney-privilege-detection.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d6f38669-3d05-40f2-afd8-e49f7dd20884
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/55265cca-de9b-48dc-a77a-9047cc39a575
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-attorney-privilege-detection
 platformId: fe791dbc-6d25-9599-f571-f7f30231cf16
 ---
 
-# Set up attorney-client privilege detection in eDiscovery (Premium) | Microsoft Learn
+# Set up attorney-client privilege detection in eDiscovery (Premium)
 
 Caution
 

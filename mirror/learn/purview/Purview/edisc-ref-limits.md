@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Limits in eDiscovery | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-ref-limits
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about the feature area and individual item limits for eDiscovery.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-08T00:00:00.0000000Z
-audience: Admin
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-ms.custom:
-- seo-marvel-apr2020
-ai-usage: ai-assisted
-locale: en-us
-document_id: df77475f-92e4-05da-1bad-b8eb71bc8c20
-document_version_independent_id: df77475f-92e4-05da-1bad-b8eb71bc8c20
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/edisc-ref-limits.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: edisc-ref-limits
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/edisc-ref-limits.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
+canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-ref-limits
 platformId: 3f7bf42b-b5e0-f708-53db-172f09525594
 ---
 
-# Limits in eDiscovery | Microsoft Learn
+# Limits in eDiscovery
 
 This article describes the limits in Microsoft Purview eDiscovery.
 

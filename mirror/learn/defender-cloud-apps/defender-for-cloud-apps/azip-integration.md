@@ -1,55 +1,24 @@
 ---
-layout: Conceptual
 title: Integrate Microsoft Purview sensitivity labels with Defender for Cloud Apps - Microsoft Defender for Cloud Apps | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/azip-integration
-feedback_system: Standard
-feedback_product_url: https://docs.microsoft.com/cloud-app-security/support-and-ts
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
-breadcrumb_path: /defender-cloud-apps/breadcrumb/toc.json
-author: noa-cafri-microsoft
-ms.author: noacafri
-ms.collection: M365-security-compliance
-ms.service: defender-for-cloud-apps
-ms.suite: ems
 description: Use Microsoft Purview sensitivity labels in Defender for Cloud Apps to classify, protect, and investigate files across your cloud apps.
-ms.date: 2026-07-03T00:00:00.0000000Z
-ms.topic: how-to
-ms.reviewer: MayaAbelson
-ms.custom: sfi-image-nochange, msecd-doc-authoring-1016
-ai-usage: ai-assisted
-locale: en-us
-document_id: 67734dfd-c8be-7217-beea-dd18e54f119b
-document_version_independent_id: 67734dfd-c8be-7217-beea-dd18e54f119b
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-for-cloud-apps/azip-integration.md
-site_name: Docs
-depot_name: Learn.defender-cloud-apps
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: azip-integration
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-for-cloud-apps/azip-integration.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8e3fdb08-a059-4277-98f6-c0e21e940707
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/88291526-9c74-4f87-878c-de0a82134421
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/azip-integration
 platformId: ffc3504c-c8a8-b126-e5f5-685c6aed4c56
 ---
 
-# Integrate Microsoft Purview sensitivity labels with Defender for Cloud Apps - Microsoft Defender for Cloud Apps | Microsoft Learn
+# Integrate Microsoft Purview sensitivity labels with Defender for Cloud Apps - Microsoft Defender for Cloud Apps
 
 Important
 
-File policies retire on January 6, 2027. To maintain file-based data protection, [migrate to Microsoft Purview DLP or auto-labeling policies](migrate-file-policies-to-purview).
+Data Loss Prevention (DLP) file policies in Microsoft Defender for Cloud Apps are being retired:
 
-Microsoft Defender for Cloud Apps lets you automatically apply sensitivity labels from Microsoft Purview. These labels are applied to files as a file policy governance action, and depending on the label configuration, can apply encryption for additional protection. You can also investigate files by filtering for the applied sensitivity label within Defender for Cloud Apps. Using labels enables greater visibility and control of your sensitive data in the cloud. Integrating Microsoft Purview with Defender for Cloud Apps is as easy as selecting a single checkbox.
+- SharePoint and OneDrive workloads: January 6, 2027.
+- Non-Microsoft workloads: April 30, 2027.
 
-By integrating Microsoft Purview into Defender for Cloud Apps, you can use the full power of both services and secure files in your cloud, including:
+To maintain file-based data protection, [Migrate file policies to Microsoft Purview](migrate-file-policies-to-purview).
+
+The SaaS security capabilities in Microsoft Defender let you automatically apply sensitivity labels from Microsoft Purview. These labels are applied to files as a file policy governance action, and depending on the label configuration, can apply encryption for additional protection. You can also investigate files by filtering for the applied sensitivity label within Defender. Using labels enables greater visibility and control of your sensitive data in the cloud. Integrating Microsoft Purview with Defender is as easy as selecting a single checkbox.
+
+By integrating Microsoft Purview into Defender, you can use the full power of both services and secure files in your cloud, including:
 
 - The ability to apply sensitivity labels as a governance action to files that match specific policies
 - The ability to view all classified files in a central location
@@ -80,7 +49,7 @@ Applying sensitivity labels from Microsoft Purview is currently available for fi
 
 ## How it works
 
-You can see the sensitivity labels from Microsoft Purview in Defender for Cloud Apps. As soon as you integrate Defender for Cloud Apps with Microsoft Purview, Defender for Cloud Apps scans files as follows:
+You can see the sensitivity labels from Microsoft Purview in Defender. As soon as you integrate Defender with Microsoft Purview, Defender scans files as follows:
 
 1. Defender for Cloud Apps retrieves the list of all the sensitivity labels used in your tenant. Defender for Cloud Apps performs this retrieval every hour to keep the list up to date.
 2. Defender for Cloud Apps then scans the files for sensitivity labels, as follows:
@@ -93,30 +62,30 @@ You can see the sensitivity labels from Microsoft Purview in Defender for Cloud 
 
 ### Integration limits
 
-Note the following limits when using Microsoft Purview labels with Defender for Cloud Apps.
+Note the following limits when using Microsoft Purview labels with Defender.
 
 | Limit | Description |
 | --- | --- |
 | **Files with labels or protection applied outside of Defender for Cloud Apps** | Unprotected labels applied outside of Defender for Cloud Apps can be overridden by Defender for Cloud Apps but can’t be removed. Defender for Cloud Apps can't remove labels with protection from files that were labeled outside of Defender for Cloud Apps. To scan files with protection applied outside of Defender for Cloud apps, [grant permissions to inspect content for protected files](content-inspection#content-inspection-for-protected-files). |
-| **Files labeled by Defender for Cloud Apps** | Defender for Cloud Apps doesn't override labels on files that have already been labeled by Defender for Cloud Apps. |
-| **Password protected files** | Defender for Cloud Apps can't read labels on password-protected files. |
-| **Empty files** | Empty files aren't labeled by Defender for Cloud Apps. |
-| **Libraries that require checkout** | Defender for Cloud Apps can't label files located in libraries that are [configured to require checkout](https://support.microsoft.com/office/set-up-a-library-to-require-check-out-of-files-0c73792b-f727-4e19-a1f9-3173899e695b). |
-| **Scope requirements** | In order for Defender for Cloud Apps to recognize a sensitivity label, the label scope in Purview must be configured for at least Files and Emails. |
+| **Files labeled by Defender for Cloud Apps** | Defender doesn't override labels on files that have already been labeled by Defender. |
+| **Password protected files** | Defender can't read labels on password-protected files. |
+| **Empty files** | Empty files aren't labeled by Defender. |
+| **Libraries that require checkout** | Defender can't label files located in libraries that are [configured to require checkout](https://support.microsoft.com/office/set-up-a-library-to-require-check-out-of-files-0c73792b-f727-4e19-a1f9-3173899e695b). |
+| **Scope requirements** | In order for Defender to recognize a sensitivity label, the label scope in Purview must be configured for at least Files and Emails. |
 
 Note
 
 Microsoft Purview is Microsoft’s principal solution for labeling services. For more information, see the [Microsoft Purview documentation](/en-us/purview/apply-sensitivity-label-automatically).
 
-## How to integrate Microsoft Purview with Defender for Cloud Apps
+## How to integrate Microsoft Purview with SaaS security in Microsoft Defender
 
-You can enable Microsoft Purview integration, apply sensitivity labels directly to files, and configure automatic labeling policies in Defender for Cloud Apps.
+You can enable Microsoft Purview integration, apply sensitivity labels directly to files, and configure automatic labeling policies in Defender.
 
 ### Enable Microsoft Purview
 
-All you have to do to integrate Microsoft Purview with Defender for Cloud Apps is select a single checkbox. By enabling automatic scan, you enable searching for sensitivity labels from Microsoft Purview on your Microsoft 365 files without the need to create a policy. After you enable automatic scan, if you have files in your cloud environment that are labeled with sensitivity labels from Microsoft Purview, you'll see them in Defender for Cloud Apps.
+All you have to do to integrate Microsoft Purview with Defender is select a single checkbox. By enabling automatic scan, you enable searching for sensitivity labels from Microsoft Purview on your Microsoft 365 files without the need to create a policy. After you enable automatic scan, if you have files in your cloud environment that are labeled with sensitivity labels from Microsoft Purview, you'll see them in Defender.
 
-To enable Defender for Cloud Apps to scan files with content inspection enabled for sensitivity labels:
+To enable Defender to scan files with content inspection enabled for sensitivity labels:
 
 In the Microsoft Defender Portal, select **Settings**. Then choose **Cloud Apps**. Then go to **Information Protection** -&gt; **Microsoft Information Protection**.
 
@@ -124,7 +93,7 @@ In the Microsoft Defender Portal, select **Settings**. Then choose **Cloud Apps*
 
     ![Screenshot of the Microsoft Information Protection settings page with the automatic scan option enabled.](media/enable-azip.png)
 
-After enabling Microsoft Purview, you'll be able to see files that have sensitivity labels and filter them per label in Defender for Cloud Apps. After Defender for Cloud Apps is connected to the cloud app, you'll be able to use the Microsoft Purview integration features to apply sensitivity labels from Microsoft Purview (with or without encryption) in the Defender for Cloud Apps, by adding them directly to files or by configuring a file policy to apply sensitivity labels automatically as a governance action.
+After enabling Microsoft Purview, you'll be able to see files that have sensitivity labels and filter them per label in Defender. After Defender is connected to the cloud app, you'll be able to use the Microsoft Purview integration features to apply sensitivity labels from Microsoft Purview (with or without encryption) in the Defender, by adding them directly to files or by configuring a file policy to apply sensitivity labels automatically as a governance action.
 
 Note
 
@@ -132,7 +101,7 @@ Automatic scan does not scan existing files until they are modified again. To sc
 
 #### Set internal and external labels
 
-By default, Defender for Cloud Apps scans sensitivity labels that were defined in your organization and external ones defined by other organizations.
+By default, Defender scans sensitivity labels that were defined in your organization and external ones defined by other organizations.
 
 To ignore sensitivity labels set external to your organization, go to the Microsoft Defender Portal and select **Settings**. Then choose **Cloud Apps**. Under **Information Protection**, select **Microsoft Information Protection**. Then select **Only scan files for Microsoft Information Protection sensitivity labels and content inspection warnings from this tenant**.
 
@@ -140,7 +109,7 @@ To ignore sensitivity labels set external to your organization, go to the Micros
 
 ### Apply labels directly to files
 
-Use the following steps to apply a sensitivity label directly to a file in Defender for Cloud Apps.
+Use the following steps to apply a sensitivity label directly to a file in Defender.
 
 1. In the Microsoft Defender Portal, under **Cloud Apps**, choose **Files**. Then select the file you want to protect. Select the three dots at the end of the file's row and then choose **Apply sensitivity label**.
 
@@ -148,14 +117,14 @@ Use the following steps to apply a sensitivity label directly to a file in Defen
 
     Note
 
-    Defender for Cloud Apps can apply Microsoft Purview on files that are up to 30 MB.
+    Defender can apply Microsoft Purview on files that are up to 30 MB.
 2. Choose one of your organization's sensitivity labels to apply to the file, and select **Apply**.
 
     ![Screenshot of the dialog to choose a sensitivity label to apply to a file.](media/protect-template.png)
 3. After you choose a sensitivity label and select **Apply**, Defender for Cloud Apps will apply the sensitivity label to the original file.
 4. You can also remove sensitivity labels by choosing the **Remove sensitivity label** option.
 
-    For more information about how Defender for Cloud Apps and Microsoft Purview work together, see [Automatically apply sensitivity labels from Microsoft Purview](use-case-information-protection).
+    For more information about how Defender and Microsoft Purview work together, see [Automatically apply sensitivity labels from Microsoft Purview](use-case-information-protection).
 
 ### Automatically label files
 
@@ -177,7 +146,7 @@ Note
 
 ### Control file exposure
 
-The following example shows how labeled files can be located and managed in Defender for Cloud Apps.
+The following example shows how labeled files can be located and managed in Defender.
 
 1. For example, let's say you labeled the following document with a Microsoft Purview sensitivity label:
 
@@ -195,7 +164,7 @@ The following example shows how labeled files can be located and managed in Defe
 
 Note
 
-When sensitivity labels are disabled on a file, the disabled labels appear as disabled in Defender for Cloud Apps. Deleted labels are not displayed.
+When sensitivity labels are disabled on a file, the disabled labels appear as disabled in Defender. Deleted labels are not displayed.
 
 **Sample policy - confidential data that is externally shared on Box:**
 

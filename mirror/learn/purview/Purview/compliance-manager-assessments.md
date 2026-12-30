@@ -1,58 +1,11 @@
 ---
-layout: Conceptual
 title: Build and manage assessments in Microsoft Purview Compliance Manager | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/compliance-manager-assessments
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-07-01T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-compliance-manager
-ms.collection:
-- purview-compliance
-- m365solution-compliancemanager
-- m365initiative-compliance
-search.appverid:
-- MOE150
-- MET150
 description: Build assessments from regulatory templates to evaluate and manage compliance requirements in Microsoft Purview Compliance Manager.
-ms.custom: sfi-ga-nochange, msecd-doc-authoring-1014
-ai-usage: ai-assisted
-locale: en-us
-document_id: 8bc1bc8c-fb8e-7bd1-c125-b9ec02463730
-document_version_independent_id: 8bc1bc8c-fb8e-7bd1-c125-b9ec02463730
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/compliance-manager-assessments.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: compliance-manager-assessments
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/compliance-manager-assessments.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/eab1aabc-e18c-405b-ac29-e35eb0b15e3b
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/574d2eb1-e22a-49c0-b4eb-64e86dbeee6b
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/compliance-manager-assessments
 platformId: 068677c2-8ddc-cefa-ad5a-ea8ccf97b90f
 ---
 
-# Build and manage assessments in Microsoft Purview Compliance Manager | Microsoft Learn
+# Build and manage assessments in Microsoft Purview Compliance Manager
 
 Compliance Manager assessments help your organization evaluate its compliance with industry and regional regulations. Setting up the most relevant assessments for your organization can help you implement policies and operational procedures to limit your compliance risk. Ready-to-use regulatory templates for over 360 regulations contain the necessary controls and improvement actions for completing the assessment.
 

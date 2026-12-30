@@ -1,73 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
 title: About shared mailboxes in Microsoft 365 - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/email/about-shared-mailboxes?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- NOCSH
-ms.author: dansimp
-author: Dansimp
-manager: dansimp
-ms.date: 2026-03-13T00:00:00.0000000Z
-audience: Admin
-ms.topic: concept-article
-ms.service: microsoft-365-business
-ms.localizationpriority: medium
-ms.collection:
-- Tier2
-- scotvorg
-- M365-subscription-management
-- Adm_O365
-- Adm_TOC
-- operations-pod
-ms.custom:
-- MSStore_Link
-- AdminSurgePortfolio
-- okr_smb
-- AdminTemplateSet
-- user-accounts
 description: Learn about shared mailboxes in Microsoft 365, including licensing, permissions, storage limits, and troubleshooting. Find out what to know before creating a shared mailbox.
-locale: en-us
-document_id: 289f2440-9c44-7d93-20e3-baa9e9892cd9
-document_version_independent_id: abc4e209-a071-d28a-cb01-aa72bbaee7c0
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/email/about-shared-mailboxes.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/email/about-shared-mailboxes
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/email/about-shared-mailboxes?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/email/about-shared-mailboxes.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cf9b82c5-b6dc-45f3-b005-b1bc5fc03bea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/3e34b70d-bca0-4369-a01b-71d1edfd427b
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0c85d34e-bfd2-4466-957c-f0b61e9692df
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8ca32b3f-fa14-46df-b09a-9c4a591d6396
 platformId: ca325339-e40c-61ae-0896-ceec82816cc8
 ---
 
-# About shared mailboxes in Microsoft 365 - Microsoft 365 admin | Microsoft Learn
+# About shared mailboxes in Microsoft 365 - Microsoft 365 admin
 
 This article explains what shared mailboxes are, when to use them, licensing considerations, limitations, and common troubleshooting scenarios.
 
@@ -105,16 +46,16 @@ Know the following items before [creating a shared mailbox](create-a-shared-mail
 ### Access and permissions
 
 - **User permissions**: To use the shared mailbox, assign permissions to users through a membership. Only people inside your organization can use a shared mailbox.
-- **External users**: You can't give people outside your business, such as people with a Gmail account, access to your shared mailbox. If you want to give people outside your business access to your shared mailbox, consider creating a group for Outlook instead. To learn more, see [Create a Microsoft 365 group in the admin center](../create-groups/create-groups).
+- **External users**: You can't give people outside your business, such as people with a Gmail account, access to your shared mailbox. If you want to give people outside your business access to your shared mailbox, consider creating a group for Outlook instead. To learn more, see [Create a Microsoft 365 group in the admin center](/en-us/microsoft-365/identity/create-groups).
 - **Signing in**: A shared mailbox isn't intended for direct sign-in by using its associated user account. Always block sign-in for the shared mailbox account and keep it blocked.
 - **Admin roles**: Users with Exchange admin roles can create shared mailboxes.
 - **Shared mailbox password**: Every shared mailbox has a corresponding user account with a system-generated password that isn't known or intended for use. Don't use the account to sign in to the shared mailbox.
 
 ### Client support and usage
 
-- **Use with Outlook for Android and Outlook for iOS App**: In addition to using Outlook on the web from your browser to access shared mailboxes, you can also use the Outlook for iOS app or the Outlook for Android app. To learn more, see [Add a shared mailbox to Outlook mobile](https://support.microsoft.com/office/f866242c-81b2-472e-8776-6c49c5473c9f). Another option is to create a group for your shared mailbox. To learn more, see [Compare Groups](../create-groups/compare-groups).
+- **Use with Outlook for Android and Outlook for iOS App**: In addition to using Outlook on the web from your browser to access shared mailboxes, you can also use the Outlook for iOS app or the Outlook for Android app. To learn more, see [Add a shared mailbox to Outlook mobile](https://support.microsoft.com/office/f866242c-81b2-472e-8776-6c49c5473c9f). Another option is to create a group for your shared mailbox. To learn more, see [Compare Groups](/en-us/microsoft-365/identity/compare-groups).
 - **Too many users**: A shared mailbox supports a maximum of 25 users. If too many users access the mailbox at the same time, they might experience connection failures or duplicated messages. If you need more users, use a Microsoft 365 group instead.
-- **Message deletion**: You can't prevent users from deleting messages in a shared mailbox. To restrict deletion, [create a Microsoft 365 group](/en-us/microsoft-365/admin/create-groups/create-groups) instead of a shared mailbox. A Microsoft 365 group in Outlook provides shared access to email and a calendar, but it uses a different model than a shared mailbox. For a comparison of the two, see [Compare groups](../create-groups/compare-groups). To learn more about groups, see [Learn about Microsoft 365 groups](https://support.microsoft.com/office/b565caa1-5c40-40ef-9915-60fdb2d97fa2).
+- **Message deletion**: You can't prevent users from deleting messages in a shared mailbox. To restrict deletion, [create a Microsoft 365 group](/en-us/microsoft-365/identity/create-groups) instead of a shared mailbox. A Microsoft 365 group in Outlook provides shared access to email and a calendar, but it uses a different model than a shared mailbox. For a comparison of the two, see [Compare groups](/en-us/microsoft-365/identity/compare-groups). To learn more about groups, see [Learn about Microsoft 365 groups](https://support.microsoft.com/office/b565caa1-5c40-40ef-9915-60fdb2d97fa2).
 
 ### Security and compliance considerations
 

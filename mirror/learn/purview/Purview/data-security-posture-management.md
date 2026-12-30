@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about Data Security Posture Management (classic) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-posture-management
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to use Copilot with Data Security Posture Management (classic).
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.date: 2025-12-15T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-data-security-posture-management
-ms.collection:
-- purview-compliance
-- data-security-posture-management
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-locale: en-us
-document_id: e669a54c-c433-6fdd-409c-a330547b2e39
-document_version_independent_id: e669a54c-c433-6fdd-409c-a330547b2e39
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-security-posture-management.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-security-posture-management
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-security-posture-management.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-posture-management
 platformId: 84d7676b-4628-37ef-5dd4-076e49e6b72e
 ---
 
-# Learn about Data Security Posture Management (classic) | Microsoft Learn
+# Learn about Data Security Posture Management (classic)
 
 Note
 

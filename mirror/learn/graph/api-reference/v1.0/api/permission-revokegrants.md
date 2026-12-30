@@ -1,53 +1,13 @@
 ---
-layout: Conceptual
-monikers:
-- graph-rest-1.0
-defaultMoniker: graph-rest-1.0
-versioningType: Ranged
 title: 'permission: revokeGrants - Microsoft Graph v1.0 | Microsoft Learn'
-canonicalUrl: https://learn.microsoft.com/en-us/graph/api/permission-revokegrants?view=graph-rest-1.0
-config_moniker_range: '>= graph-rest-1.0'
-feedback_system: Standard
-feedback_product_url: https://developer.microsoft.com/graph/support
-author: spgraph-docs-team
-ms.author: MSGraphDocsVteam
-ms.suite: microsoft-graph
-ms.subservice: sharepoint
-uhfHeaderId: MSDocsHeader-MSGraph
-toc_preview: true
-recommendations: false
-breadcrumb_path: /graph/ref-breadcrumb/toc.json
-ms.service: microsoft-graph
-ms.topic: reference
 description: Revoke access to a listItem or driveItem granted via a sharing link by removing the specified driveRecipient entries from the link.
-ms.localizationpriority: medium
-doc_type: apiPageType
-ms.date: 2026-09-25T00:00:00.0000000Z
-locale: en-us
-document_id: 747964d3-2d8f-a1f2-8bed-76be892c2fce
-document_version_independent_id: ebe944f9-6b5c-e746-a173-cff6c9a2cd7d
-original_content_git_url: https://github.com/microsoftgraph/microsoft-graph-docs/blob/live/api-reference/v1.0/api/permission-revokegrants.md
-default_moniker: graph-rest-1.0
-site_name: Docs
-depot_name: MSDN.microsoft-graph-ref
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: api/permission-revokegrants
-moniker_range_name: 107bf06837724705de50667b407c0197
+canonicalUrl: https://learn.microsoft.com/en-us/graph/api/permission-revokegrants?view=graph-rest-1.0
 monikers:
 - graph-rest-1.0
-item_type: Content
-source_path: api-reference/v1.0/api/permission-revokegrants.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
 platformId: 89607ea8-70e6-bef7-7d8e-9af9d7d028fd
 ---
 
-# permission: revokeGrants - Microsoft Graph v1.0 | Microsoft Learn
+# permission: revokeGrants - Microsoft Graph v1.0
 
 Namespace: microsoft.graph
 
@@ -59,13 +19,11 @@ Note
 
 This action is only supported on sharing links that are scoped to specific users.
 
-## API availability
-
 This API is available in the following [national cloud deployments](/en-us/graph/deployments).
 
 | Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |
 | --- | --- | --- | --- |
-| ✅ | ❌ | ❌ | ❌ |
+| ✅ | ✅ | ✅ | ✅ |
 
 ## Permissions
 

@@ -1,48 +1,11 @@
 ---
-layout: Conceptual
 title: Supported AI sites by Microsoft Purview for data security and compliance protections | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ai-microsoft-purview-supported-sites
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.reviewer: soqureshi
-ms.service: purview
-ms.date: 2025-12-15T00:00:00.0000000Z
-ms.update-cycle: 180-days
-audience: Admin
-ms.topic: reference
-ms.collection:
-- highpri
-- m365copilot
-- msec-ai-copilot
 description: List of all AI sites supported by Microsoft Purview Data Security Posture Management, for data security and compliance protections.
-locale: en-us
-document_id: 88cbf4be-182a-a9a0-6d21-bd3c6a2cf689
-document_version_independent_id: 88cbf4be-182a-a9a0-6d21-bd3c6a2cf689
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ai-microsoft-purview-supported-sites.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ai-microsoft-purview-supported-sites
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ai-microsoft-purview-supported-sites.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ai-microsoft-purview-supported-sites
 platformId: 3610dd75-4c8a-d47b-ce84-be1b6f017c26
 ---
 
-# Supported AI sites by Microsoft Purview for data security and compliance protections | Microsoft Learn
+# Supported AI sites by Microsoft Purview for data security and compliance protections
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

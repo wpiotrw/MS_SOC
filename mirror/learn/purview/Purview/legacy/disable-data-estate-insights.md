@@ -1,45 +1,11 @@
 ---
-layout: Conceptual
 title: Disable Data Estate Insights | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/disable-data-estate-insights
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: This article provides the steps to disable or enable Data Estate Insights in the Microsoft Purview governance portal.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: suvirdi
-ms.service: purview
-ms.subservice: purview-data-governance-classic
-ms.topic: how-to
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-locale: en-us
-document_id: 0033aedf-9329-e5ca-31a6-9e68710f5541
-document_version_independent_id: 0033aedf-9329-e5ca-31a6-9e68710f5541
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/legacy/disable-data-estate-insights.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: legacy/disable-data-estate-insights
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/legacy/disable-data-estate-insights.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/disable-data-estate-insights
 platformId: 013fdac8-8fad-2e1e-d694-1233a3e1f773
 ---
 
-# Disable Data Estate Insights | Microsoft Learn
+# Disable Data Estate Insights
 
 Important
 

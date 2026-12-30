@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Windows compliance settings in Microsoft Intune - Microsoft Intune | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/intune/device-security/compliance/ref-windows-settings
-author: ilwu-microsoft
-ms.author: ilwu
-breadcrumb_path: /intune/breadcrumb/toc.json
-uhfHeaderId: MSDocsHeader-Intune
-feedback_system: Standard
-ms.service: microsoft-intune
-ms.collection:
-- M365-identity-device-management
-- compliance
-- sub-device-compliance
-ms.subservice: protect
 description: See a list of all the settings you can use when setting compliance for your Windows, Windows Holographic, and Surface Hub devices in Microsoft Intune. Check for compliance on the minimum and maximum operating system, set password restrictions and length, check for partner anti-virus (AV) solutions, enable encryption on data storage, and more.
-ms.date: 2026-09-17T00:00:00.0000000Z
-ms.topic: reference
-ms.reviewer: tycast
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1023
-locale: en-us
-document_id: 7c18d61b-f53c-50e1-4ff2-b8a7811b3a15
-document_version_independent_id: 7c18d61b-f53c-50e1-4ff2-b8a7811b3a15
-original_content_git_url: https://github.com/MicrosoftDocs/memdocs-pr/blob/live/intune/device-security/compliance/ref-windows-settings.md
-site_name: Docs
-depot_name: MSDN.memdocs
-page_type: conceptual
-toc_rel: ../../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/MSDN.memdocs/{branchName}{pdfName}
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: device-security/compliance/ref-windows-settings
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: intune/device-security/compliance/ref-windows-settings.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/a72e95ff-4b4f-4cc1-90c6-7dcba67ff05f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/24dc3ccd-591a-4415-a1fe-8759afafcb12
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
+canonicalUrl: https://learn.microsoft.com/en-us/intune/device-security/compliance/ref-windows-settings
 platformId: eaa88939-f9d5-848d-6f29-bac1695ffbe9
 ---
 
-# Windows compliance settings in Microsoft Intune - Microsoft Intune | Microsoft Learn
+# Windows compliance settings in Microsoft Intune - Microsoft Intune
 
 This article lists and describes the different compliance settings you can configure on Windows devices in Intune. As part of your mobile device management (MDM) solution, use these settings to require BitLocker, set a minimum and maximum operating system, set a risk level using Microsoft Defender for Endpoint, and more.
 
@@ -59,9 +17,13 @@ This feature applies to:
 
 Settings in this article are organized by the sections that appear in the admin center when you create a compliance policy.
 
+Important
+
+This article documents the standard Windows device compliance settings, such as OS version, encryption, firewall, and Microsoft Defender requirements. If you want to mark Windows devices noncompliant when Intune detects restricted software on a managed device, see [Software compliance policies for Windows devices](software-compliance-policy-windows).
+
 ## Before you begin
 
-[Create a compliance policy](create-policy#create-the-policy). For **Platform**, select **Windows 10 and later**.
+[Create a device compliance policy](create-policy#create-the-policy). For **Platform**, select **Windows 10 and later**.
 
 ## Device health
 

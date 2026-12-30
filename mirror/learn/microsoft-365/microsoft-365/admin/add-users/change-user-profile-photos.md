@@ -1,85 +1,22 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Change user profile photo - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/change-user-profile-photos?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- NOCSH
-ms.author: heidip
-author: MicrosoftHeidi
-manager: dansimp
-ms.date: 2025-12-11T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: m365-core
-ms.subservice: identity
-ms.localizationpriority: medium
-ms.collection:
-- Tier2
-- scotvorg
-- highpri
-- M365-subscription-management
-- Adm_O365
-- Adm_TOC
-ms.custom:
-- VSBFY23
-- MSStore_Link
-- AdminSurgePortfolio
-- AdminTemplateSet
-- has-azure-ad-ps-ref
-- user-accounts
-search.appverid: 
+title: Change user profile photo | Microsoft Learn
 description: Learn how a Microsoft 365 admin can add, update, and remove the pictures in user account profiles and Microsoft 365 Group profiles.
-customer-intent: As an admin, I want to update a user's profile photo in Microsoft 365.
-locale: en-us
-document_id: 27d32511-e023-d009-1847-f91dc04845e1
-document_version_independent_id: 27d32511-e023-d009-1847-f91dc04845e1
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/add-users/change-user-profile-photos.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/add-users/change-user-profile-photos
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/identity/change-user-profile-photos?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/add-users/change-user-profile-photos.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5fc61396-d075-4560-aece-fdbda73d243f
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/5cf46315-b33f-4e99-8224-a1592697eff9
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ad9437c1-8cda-4537-ad69-b4b263652e13
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/715d24c3-3683-4219-82c5-1e3c813fb7fc
-platformId: f3a82699-83be-3246-6507-4de9be80d2c2
+platformId: fa375f54-ac5f-ed97-9992-e5890656da56
 ---
 
-# Change user profile photo - Microsoft 365 admin | Microsoft Learn
+# Change user profile photo
 
 Check out [Microsoft 365 small business help](https://go.microsoft.com/fwlink/?linkid=2197659) on YouTube.
 
-This article explains how to manage profile photos and photo update settings on user accounts and [Microsoft 365 Groups](../create-groups/office-365-groups).
+This article explains how to manage profile photos and photo update settings on user accounts and [Microsoft 365 Groups](office-365-groups).
 
 ## Before you begin
 
-You must be a [Global Administrator](about-admin-roles) to complete these steps.
+You must be a [Global Administrator](../admin-center/about-admin-roles) to complete these steps.
 
 Important
 
@@ -97,10 +34,10 @@ Here are some points to keep in mind:
 1. In the Microsoft 365 admin center, go to **Users** &gt; [Active users](https://go.microsoft.com/fwlink/p/?linkid=834822).
 2. On the **Active users** page, select the user by clicking on their display name. In the details flyout that opens, select **Change photo** under their existing photo placeholder or photo at the top of the flyout.
 
-    [![The Change user action in the properties of the user account in the Microsoft 365 admin center.](../../media/user-photo-user-properties.png)](../../media/user-photo-user-properties.png#lightbox)
-3. In the **Change photo** flyout that opens, select ![](../../media/m365-cc-sc-import-icon.png)**Choose photo**.
+    [![The Change user action in the properties of the user account in the Microsoft 365 admin center.](media/change-user-profile-photos/user-photo-user-properties.png)](media/change-user-profile-photos/user-photo-user-properties.png#lightbox)
+3. In the **Change photo** flyout that opens, select ![](media/change-user-profile-photos/m365-cc-sc-import-icon.png)**Choose photo**.
 4. In the **File upload** dialog that opens, find and select the photo, and then select **Open**.
-5. On the **Change photo** flyout, select **Save changes**, and then select ![](../../media/m365-cc-sc-back-icon.png)**Back** to return to the details flyout, or ![](../../media/m365-cc-sc-remove-selection-icon.png)**Close** to return to the **Active users** page
+5. On the **Change photo** flyout, select **Save changes**, and then select ![](media/change-user-profile-photos/m365-cc-sc-back-icon.png)**Back** to return to the details flyout, or ![](media/change-user-profile-photos/m365-cc-sc-remove-selection-icon.png)**Close** to return to the **Active users** page
 
 Tip
 

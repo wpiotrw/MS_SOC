@@ -1,47 +1,11 @@
 ---
-layout: Conceptual
 title: Data loss prevention policy tip reference for Outlook for Android, iOS, and macOS | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-outlook-mobile-policy-tip-ref
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-author: kreagle
-ms.author: kreagle
-manager: laurawi
-ms.date: 2026-03-26T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- purview-compliance
 description: Outlook policy tip reference for Android, iOS, and macOS
-ai-usage: ai-assisted
-locale: en-us
-document_id: 3bc848d8-3c78-d858-7950-c01a5707fcd7
-document_version_independent_id: 3bc848d8-3c78-d858-7950-c01a5707fcd7
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-outlook-mobile-policy-tip-ref.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-outlook-mobile-policy-tip-ref
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-outlook-mobile-policy-tip-ref.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/3e34b70d-bca0-4369-a01b-71d1edfd427b
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8ca32b3f-fa14-46df-b09a-9c4a591d6396
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-outlook-mobile-policy-tip-ref
 platformId: a01d38fb-7da8-a1a7-95bd-d1dd3c5ceff7
 ---
 
-# Data loss prevention policy tip reference for Outlook for Android, iOS, and macOS | Microsoft Learn
+# Data loss prevention policy tip reference for Outlook for Android, iOS, and macOS
 
 Outlook for Android, iOS, and macOS now supports data loss prevention (DLP) policy tips with commonly used predicates and exceptions, advanced classifiers, and override capabilities.
 

@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Purview Role Assignment Migrator | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/purview-role-assignment-migrator
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about synchronization of role assignments from Microsoft Purview to Microsoft Entra managed by the Microsoft Purview Role Assignment Migrator.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-10-23T00:00:00.0000000Z
-ms.service: purview
-ms.subservice: purview-permissions
-audience: Admin
-ms.topic: concept-article
-ms.collection:
-- purview-compliance
-- essentials-manage
-ms.custom:
-- admindeeplinkCOMPLIANCE
-ai-usage: ai-assisted
-locale: en-us
-document_id: 9e2ed92c-5f38-647c-5723-5ac3455b26e9
-document_version_independent_id: 9e2ed92c-5f38-647c-5723-5ac3455b26e9
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/purview-role-assignment-migrator.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: purview-role-assignment-migrator
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/purview-role-assignment-migrator.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57eae307-c3a1-4cac-b645-1a899934bac8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/439169bb-ca98-4939-bfdf-143f64c492d8
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ee561821-1ac7-45a8-9409-6ba5eb7a5b97
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/27ece40b-27ae-490b-850a-e99fc3e2c052
+canonicalUrl: https://learn.microsoft.com/en-us/purview/purview-role-assignment-migrator
 platformId: bb23842e-9406-b13d-3246-327f090d30f3
 ---
 
-# Microsoft Purview Role Assignment Migrator | Microsoft Learn
+# Microsoft Purview Role Assignment Migrator
 
 The **Microsoft Purview Role Assignment Migrator** is a Microsoft first-party enterprise application in Microsoft Entra ID that runs the background synchronization *from* Microsoft Purview role assignments *to* corresponding Entra roles. Microsoft 365 services use these Entra roles to verify that the administrator has the correct level of permissions before allowing long-running Microsoft Purview operations, such as content search and export, to proceed.
 
@@ -60,7 +16,7 @@ The following table shows which Purview roles map to each of the following Entra
 | Purview roles | Mapped Entra role | Description |
 | --- | --- | --- |
 | Insider Risk Management Analysis  Insider Risk Management Investigation  Compliance Search  Export  Privacy Management Admin  Privacy Management Analysis  Privacy Management Investigation  Privacy Management Permanent Contribution  Privacy Management Temporary Contribution  Privacy Management Viewer  Data Security Investigation Reviewer | Purview Workload Content Reader | Allows Microsoft Purview operations to read content from Microsoft 365 services (for example, read a file in SharePoint). |
-| Hold  Privacy Management Investigation  Data Security Investigation Investigator | Purview Workload Content Writer | Allows Microsoft Purview operations to read and write content to Microsoft 365 services (for example, store mail items in Exchange). |
+| Hold  Privacy Management Investigation  Data Security Investigation Investigator  Data Classification Contributor | Purview Workload Content Writer | Allows Microsoft Purview operations to read and write content to Microsoft 365 services (for example, store mail items in Exchange). |
 | Search and Purge  Data Security Investigation Admin  Data Security Investigation Analyst | Purview Workload Content Administrator | Allows Microsoft Purview operations to read, write, and delete content in Microsoft 365 services (for example, purge messages in Microsoft Teams). |
 
 If an administrator holds multiple Purview roles that map to different Entra roles, they receive the highest-privilege Entra role. The precedence order is: **Administrator &gt; Writer &gt; Reader**.

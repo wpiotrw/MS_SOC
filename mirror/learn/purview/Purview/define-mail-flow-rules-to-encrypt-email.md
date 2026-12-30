@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Define mail flow rules to encrypt email messages | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/define-mail-flow-rules-to-encrypt-email
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-22T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-encryption
-search.appverid:
-- MET150
-- MOE150
-ms.assetid: 9b7daf19-d5f2-415b-bc43-a0f5f4a585e8
-ms.collection:
-- purview-compliance
-ms.custom: msecd-doc-authoring-1014, admindeeplinkMAC, admindeeplinkEXCHANGE, sfi-ga-nochange
 description: Admins can learn to create mail flow rules (transport rules) to encrypt and decrypt messages using Microsoft Purview Message Encryption.
-ai-usage: ai-assisted
-locale: en-us
-document_id: 1f48c14f-5c2c-0be5-b40d-95f0b2281b97
-document_version_independent_id: 1f48c14f-5c2c-0be5-b40d-95f0b2281b97
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/define-mail-flow-rules-to-encrypt-email.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: define-mail-flow-rules-to-encrypt-email
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/define-mail-flow-rules-to-encrypt-email.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1ae5c491-970a-4062-8301-6336e69f9026
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cf9b82c5-b6dc-45f3-b005-b1bc5fc03bea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f2c3e52e-3667-4e8a-bf11-20b9eaccdc8c
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0c85d34e-bfd2-4466-957c-f0b61e9692df
+canonicalUrl: https://learn.microsoft.com/en-us/purview/define-mail-flow-rules-to-encrypt-email
 platformId: f92756fe-5436-dc94-4f0d-0cd95fc210b1
 ---
 
-# Define mail flow rules to encrypt email messages | Microsoft Learn
+# Define mail flow rules to encrypt email messages
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

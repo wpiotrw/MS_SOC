@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Configure IRM to use an on-premises AD RMS server | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/configure-irm-to-use-an-on-premises-ad-rms-server
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-26T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-encryption
-search.appverid:
-- MET150
-ms.assetid: 3ecde857-4b7c-451d-b4aa-9eeffc8a8c61
-ms.collection:
-- purview-compliance
 description: Learn how to configure Information Rights Management (IRM) in Exchange Online to use an Active Directory Rights Management Service (AD RMS) server.
-ms.custom: seo-marvel-apr2020, msecd-doc-authoring-1014
-ai-usage: ai-assisted
-locale: en-us
-document_id: 6207fc32-8204-8a9f-eecf-7d67f9e0b093
-document_version_independent_id: 6207fc32-8204-8a9f-eecf-7d67f9e0b093
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/configure-irm-to-use-an-on-premises-ad-rms-server.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: configure-irm-to-use-an-on-premises-ad-rms-server
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/configure-irm-to-use-an-on-premises-ad-rms-server.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b1cfdec6-b0c3-4209-818c-736879856e0e
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cf9b82c5-b6dc-45f3-b005-b1bc5fc03bea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/2d0723c1-cf38-4c30-ab3d-5df787b33270
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0c85d34e-bfd2-4466-957c-f0b61e9692df
+canonicalUrl: https://learn.microsoft.com/en-us/purview/configure-irm-to-use-an-on-premises-ad-rms-server
 platformId: ec0479d6-ebf0-a884-57dc-146a1b4a3b04
 ---
 
-# Configure IRM to use an on-premises AD RMS server | Microsoft Learn
+# Configure IRM to use an on-premises AD RMS server
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

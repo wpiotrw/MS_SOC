@@ -1,47 +1,11 @@
 ---
-layout: Conceptual
 title: Troubleshoot Microsoft Purview policies for SQL data sources | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/troubleshoot-policy-sql
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Check how to see if SQL data sources are receiving policies from Microsoft Purview.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: vlrodrig
-ms.service: purview
-ms.subservice: purview-data-governance-classic
-ms.topic: tutorial
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-locale: en-us
-document_id: afc23b75-cce7-0ba9-fd78-d1eaf3b7eb5d
-document_version_independent_id: afc23b75-cce7-0ba9-fd78-d1eaf3b7eb5d
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/legacy/troubleshoot-policy-sql.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: legacy/troubleshoot-policy-sql
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/legacy/troubleshoot-policy-sql.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cbe4ca68-43ac-4375-aba5-5945a6394c20
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ced846cc-6a3c-4c8f-9dfb-3de0e90e2742
+canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/troubleshoot-policy-sql
 platformId: 9aa3a32a-2aa7-f300-73fe-5839609fb4ca
 ---
 
-# Troubleshoot Microsoft Purview policies for SQL data sources | Microsoft Learn
+# Troubleshoot Microsoft Purview policies for SQL data sources
 
 Important
 

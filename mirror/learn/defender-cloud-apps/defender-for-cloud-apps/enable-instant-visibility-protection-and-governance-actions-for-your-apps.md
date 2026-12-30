@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: Connect apps with API connectors in Microsoft Defender for Cloud Apps - Microsoft Defender for Cloud Apps | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/enable-instant-visibility-protection-and-governance-actions-for-your-apps
-feedback_system: Standard
-feedback_product_url: https://docs.microsoft.com/cloud-app-security/support-and-ts
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
-breadcrumb_path: /defender-cloud-apps/breadcrumb/toc.json
-author: noa-cafri-microsoft
-ms.author: noacafri
-ms.collection: M365-security-compliance
-ms.service: defender-for-cloud-apps
-ms.suite: ems
 description: Connect cloud apps to Microsoft Defender for Cloud Apps by using API connectors. Learn how connected apps provide visibility, control, and policy enforcement through provider APIs.
-ms.date: 2026-07-03T00:00:00.0000000Z
-ms.topic: how-to
-ms.reviewer: Shweta Choudhary
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1016
-locale: en-us
-document_id: 95e7f954-1727-59ea-1b1c-c5fa41febb07
-document_version_independent_id: 95e7f954-1727-59ea-1b1c-c5fa41febb07
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-for-cloud-apps/enable-instant-visibility-protection-and-governance-actions-for-your-apps.md
-site_name: Docs
-depot_name: Learn.defender-cloud-apps
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: enable-instant-visibility-protection-and-governance-actions-for-your-apps
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-for-cloud-apps/enable-instant-visibility-protection-and-governance-actions-for-your-apps.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1e69816a-aaaa-474e-a36f-3ec7790fadc3
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8e3fdb08-a059-4277-98f6-c0e21e940707
-- https://authoring-docs-microsoft.poolparty.biz/devrel/486161dc-fa28-4625-9b1c-1a21d690bc8d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ae012320-d2b3-47d8-abdc-898a64d069a9
-- https://authoring-docs-microsoft.poolparty.biz/devrel/88291526-9c74-4f87-878c-de0a82134421
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5dd28c86-729c-4723-ab5a-57e26fcec2a8
+canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/enable-instant-visibility-protection-and-governance-actions-for-your-apps
 platformId: cb26f2a4-cfb0-d4ef-637e-15dc210d543b
 ---
 
-# Connect apps with API connectors in Microsoft Defender for Cloud Apps - Microsoft Defender for Cloud Apps | Microsoft Learn
+# Connect apps with API connectors in Microsoft Defender for Cloud Apps - Microsoft Defender for Cloud Apps
 
 App connectors use the APIs of app providers to enable greater visibility and control by Microsoft Defender for Cloud Apps over the apps you connect to. This article describes the supported app connectors, how they scan and collect data, how to enable or disable connectors, and the prerequisites for connecting apps.
 
@@ -51,7 +13,7 @@ Microsoft Defender for Cloud Apps uses the APIs provided by the cloud provider. 
 
 Important
 
-Starting **September 1, 2024**, Microsoft deprecated the **Files** page from Microsoft Defender for Cloud Apps. For more information, see [File policies in Microsoft Defender for Cloud Apps](data-protection-policies).
+Starting **September 1, 2024**, Microsoft deprecated the **Files** page from Microsoft Defender. For more information, see [File policies for SaaS security in Microsoft Defender](data-protection-policies).
 
 ## Multi-instance support
 
@@ -63,7 +25,7 @@ Multi-instance isn't supported for Microsoft 365 and Azure.
 
 ## How app connectors scan and collect data
 
-Defender for Cloud Apps is deployed with system admin privileges to allow full access to all objects in your environment.
+Defender is deployed with system admin privileges to allow full access to all objects in your environment.
 
 The App Connector flow is as follows:
 
@@ -218,9 +180,9 @@ To enable an app connector, perform these steps:
 
 Each cloud app has its own enablement process based on the APIs it supports.
 
-### ExpressRoute integration with Defender for Cloud Apps
+### ExpressRoute integration with SaaS security in Microsoft Defender
 
-Defender for Cloud Apps is deployed in Azure and fully integrated with [ExpressRoute](/en-us/azure/expressroute/expressroute-introduction). All interactions with the Defender for Cloud Apps apps and traffic sent to Defender for Cloud Apps, including upload of discovery logs, is routed via ExpressRoute for improved latency, performance, and security. For more information about Microsoft Peering, see [ExpressRoute circuits and routing domains](/en-us/azure/expressroute/expressroute-circuit-peerings).
+Defender is deployed in Azure and fully integrated with [ExpressRoute](/en-us/azure/expressroute/expressroute-introduction). All interactions with the Defender apps and traffic sent to Defender, including upload of discovery logs, is routed via ExpressRoute for improved latency, performance, and security. For more information about Microsoft Peering, see [ExpressRoute circuits and routing domains](/en-us/azure/expressroute/expressroute-circuit-peerings).
 
 ## Disable app connectors
 

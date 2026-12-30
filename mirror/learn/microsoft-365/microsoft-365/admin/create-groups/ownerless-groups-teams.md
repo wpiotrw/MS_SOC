@@ -1,75 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Manage ownerless Microsoft 365 groups and teams - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/create-groups/ownerless-groups-teams?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-ms.reviewer: rahulnayak
-ms.date: 2026-08-13T00:00:00.0000000Z
-f1.keywords: NOCSH
-ms.author: heidip
-author: MicrosoftHeidi
-manager: dansimp
-audience: Admin
-ms.topic: how-to
-ms.service: m365-core
-ms.subservice: identity
-ms.localizationpriority: medium
-ms.collection:
-- M365-subscription-management
-- Adm_O365
-- Adm_TOC
-- trust-pod
-ms.custom:
-- AdminSurgePortfolio
-- AdminTemplateSet
-- admindeeplinkMAC
-- m365-groups
-- user-accounts
-search.appverid:
-- MET150
-- MOE150
+title: Manage ownerless Microsoft 365 groups and teams | Microsoft Learn
 description: Learn how to automatically invite members to become owners in an ownerless Microsoft 365 group or a team in Microsoft Teams.
-locale: en-us
-document_id: 44c73a40-30f1-78f4-9130-37790d58fcda
-document_version_independent_id: 44c73a40-30f1-78f4-9130-37790d58fcda
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/create-groups/ownerless-groups-teams.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/create-groups/ownerless-groups-teams
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/identity/ownerless-groups-teams?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/create-groups/ownerless-groups-teams.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
-platformId: cc417a46-e1b3-f5b1-67c0-66a85659551c
+platformId: 54431497-c0de-68dc-6bc2-2d4ade26c96a
 ---
 
-# Manage ownerless Microsoft 365 groups and teams - Microsoft 365 admin | Microsoft Learn
+# Manage ownerless Microsoft 365 groups and teams
 
 A team in Microsoft Teams or a Microsoft 365 group can become ownerless if you delete an owner's account in Microsoft 365. Groups and teams need an owner to add or remove members and change group settings.
 
@@ -202,15 +141,15 @@ To find details about changes to the ownerless group policy, search for the **Up
 2. Under **Activities - friendly names**, type **ownerless group**, and select the **Updated the ownerless group policy** activity.
 3. Specify the start and end dates for the audit log search.
 
-    [![Screenshot of audit log.](../../media/audit-ownerless-group1.png)](../../media/audit-ownerless-group1.png#lightbox)
+    [![Screenshot of audit log.](media/ownerless-groups-teams/audit-ownerless-group1.png)](media/ownerless-groups-teams/audit-ownerless-group1.png#lightbox)
 
     When the search finishes, you see the following result.
 
-    [![Screenshot of result of audit log search.](../../media/result-audit-ownerless-group1.png)](../../media/result-audit-ownerless-group1.png#lightbox)
+    [![Screenshot of result of audit log search.](media/ownerless-groups-teams/result-audit-ownerless-group1.png)](media/ownerless-groups-teams/result-audit-ownerless-group1.png#lightbox)
 
     The following example shows an audit log entry for changes made:
 
-    [![Screenshot of an audit log.](../../media/audit-log1.png)](../../media/audit-log1.png#lightbox)
+    [![Screenshot of an audit log.](media/ownerless-groups-teams/audit-log1.png)](media/ownerless-groups-teams/audit-log1.png#lightbox)
 
 ## Common issues with the ownerless group policy
 
@@ -223,7 +162,7 @@ To find details about changes to the ownerless group policy, search for the **Up
 - **Member can't see *Yes* and *No* in the notification email.**
 
     - Members should open notification emails in a separate window, not a preview pane. If the member views the notification in an email preview pane, they can't see the **Yes** and **No** options.
-    - Make sure that the user principal name (UPN) and primary email address of the sender are the same. For information about how to update the UPN or primary email address of a user, see [Change a user name and email address](/en-us/microsoft-365/admin/add-users/change-a-user-name-and-email-address). If they don't match, the recipient can't see the **Yes** and **No** options.
+    - Make sure that the user principal name (UPN) and primary email address of the sender are the same. For information about how to update the UPN or primary email address of a user, see [Change a user name and email address](change-a-user-name-and-email-address). If they don't match, the recipient can't see the **Yes** and **No** options.
 - **The policy for ownerless groups is configured, but group members don't receive notifications.**
 
     - This problem occurs if the specified sender in the policy doesn't have a user or group mailbox provisioned in Exchange Online. If the sender has a user or group mailbox, check the [audit log](/en-us/purview/audit-get-started#step-3-search-the-audit-log) in the [Microsoft Purview portal](https://go.microsoft.com/fwlink/p/?linkid=2077149) to trace whether email notifications were sent.

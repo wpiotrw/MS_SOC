@@ -1,58 +1,11 @@
 ---
-layout: Conceptual
 title: Get started with Information Barriers | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/information-barriers-policies
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to get started with Information Barriers in Microsoft Purview.
-keywords: Microsoft 365, Microsoft Purview, compliance, Information Barriers
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-04-22T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-information-barriers
-ms.collection:
-- purview-compliance
-- m365solution-mip
-- m365initiative-compliance
-f1.keywords:
-- NOCSH
-ms.custom:
-- seo-marvel-apr2020
-- sfi-ga-nochange
-ai-usage: ai-assisted
-locale: en-us
-document_id: 83cd494e-f221-abf7-a59b-64f68779b52c
-document_version_independent_id: 83cd494e-f221-abf7-a59b-64f68779b52c
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/information-barriers-policies.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: information-barriers-policies
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/information-barriers-policies.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cf9b82c5-b6dc-45f3-b005-b1bc5fc03bea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0c85d34e-bfd2-4466-957c-f0b61e9692df
+canonicalUrl: https://learn.microsoft.com/en-us/purview/information-barriers-policies
 platformId: 665e61f9-e617-566d-08b3-fd8acf4efcab
 ---
 
-# Get started with Information Barriers | Microsoft Learn
+# Get started with Information Barriers
 
 This article describes how to configure Information Barriers (IB) policies in your organization. Several steps are involved, so review the entire process before you begin configuring IB policies.
 

@@ -1,59 +1,11 @@
 ---
-layout: Conceptual
 title: Create a DLP Policy Using Device Scoping | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/endpoint-dlp-create-policy-device-scoping
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-26T00:00:00.0000000Z
-audience: ITPro
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- highpri
-- tier1
-- M365-security-compliance
-- m365solution-mip
-- m365initiative-compliance
-ms.custom: admindeeplinkCOMPLIANCE
-ai-usage: ai-assisted
-search.appverid:
-- MET150
 description: Learn how to create a Microsoft Purview DLP policy scoped to specific device groups so you can enforce different data protection rules.
-locale: en-us
-document_id: e02de5d6-1ee4-21eb-b215-162248ade467
-document_version_independent_id: e02de5d6-1ee4-21eb-b215-162248ade467
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/endpoint-dlp-create-policy-device-scoping.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: endpoint-dlp-create-policy-device-scoping
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/endpoint-dlp-create-policy-device-scoping.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68cb9039-df60-49b0-8ef8-89ad96497f63
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/725b6df3-93e8-472d-834e-e7e0d2953d35
+canonicalUrl: https://learn.microsoft.com/en-us/purview/endpoint-dlp-create-policy-device-scoping
 platformId: 6ae556fe-4217-5844-244e-c8c7c02a3322
 ---
 
-# Create a DLP Policy Using Device Scoping | Microsoft Learn
+# Create a DLP Policy Using Device Scoping
 
 This scenario shows how to scope a Microsoft Purview Endpoint DLP policy to specific device groups. For example, you can enforce a policy only when Finance users access data from Windows devices while excluding macOS devices. Device groups are commonly defined using dynamic device groups in Microsoft Entra ID.
 

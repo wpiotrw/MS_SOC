@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Legacy eDiscovery tools retired | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-legacy-retirement
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn more about the retirement of eDiscovery tools or functionality and features that are no longer available.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2024-10-31T00:00:00.0000000Z
-ROBOTS: NOINDEX, NOFOLLOW
-audience: Admin
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-ediscovery
-search.appverid:
-- MET150
-ms.collection:
-- purview-compliance
-- ediscovery
-ms.custom: admindeeplinkCOMPLIANCE
-locale: en-us
-document_id: c4e98d14-39d1-5861-cbe9-e744c63d1f67
-document_version_independent_id: c4e98d14-39d1-5861-cbe9-e744c63d1f67
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ediscovery-legacy-retirement.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ediscovery-legacy-retirement
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ediscovery-legacy-retirement.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-legacy-retirement
 platformId: 5af08ddb-604d-b1a0-1e9a-cdea76c2d331
 ---
 
-# Legacy eDiscovery tools retired | Microsoft Learn
+# Legacy eDiscovery tools retired
 
 Caution
 

@@ -1,51 +1,11 @@
 ---
-layout: Conceptual
 title: How to share data | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-share-data
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to share data with Microsoft Purview Data Sharing.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: sidontha
-ms.service: purview
-ms.subservice: purview-data-governance-classic
-ms.topic: how-to
-ms.custom:
-- references_regions
-- devx-track-azurepowershell
-- sfi-image-nochange
-- msecd-doc-authoring-1030
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-locale: en-us
-document_id: a36f53d2-34f9-ded1-0ae6-ddbb2d5ecf05
-document_version_independent_id: a36f53d2-34f9-ded1-0ae6-ddbb2d5ecf05
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/legacy/how-to-share-data.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: legacy/how-to-share-data
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/legacy/how-to-share-data.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7cf8f81d-2989-4e5d-aa91-5191d10a3323
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1cb9c90f-9a3f-4389-8367-0a20c542621f
+canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-share-data
 platformId: d374f716-5225-0a3c-f071-ab6872abaac2
 ---
 
-# How to share data | Microsoft Learn
+# How to share data
 
 Important
 

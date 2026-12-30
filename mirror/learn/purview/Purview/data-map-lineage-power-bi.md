@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Metadata and lineage from Power BI into Microsoft Purview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-map-lineage-power-bi
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: blessonj
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-map
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: This article describes the data lineage extraction from Power BI source into Microsoft Purview.
-ms.custom: sfi-image-nochange, msecd-doc-authoring-1030
-locale: en-us
-document_id: a49b9d74-05d0-18bb-e440-a10551607e29
-document_version_independent_id: a49b9d74-05d0-18bb-e440-a10551607e29
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-map-lineage-power-bi.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-map-lineage-power-bi
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-map-lineage-power-bi.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d3197845-b4ce-44c6-a237-cd4be160e76c
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/aea905fb-0a9d-4d46-b30f-e9cbaf772d1b
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-map-lineage-power-bi
 platformId: 0ca8e70b-ae98-168e-ad65-a7c89952bb85
 ---
 
-# Metadata and lineage from Power BI into Microsoft Purview | Microsoft Learn
+# Metadata and lineage from Power BI into Microsoft Purview
 
 Important
 

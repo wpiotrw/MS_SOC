@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about Microsoft Purview Data Lifecycle Management | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-lifecycle-management
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.date: 2024-05-06T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-data-lifecycle-management
-ms.collection:
-- purview-compliance
-- highpri
-- SPO_Content
 description: Learn how Microsoft Purview Data Lifecycle Management helps you keep what you need and delete what you don't.
-locale: en-us
-document_id: 06574876-3297-0f0b-ecdd-c4e455019b70
-document_version_independent_id: 06574876-3297-0f0b-ecdd-c4e455019b70
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-lifecycle-management.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-lifecycle-management
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-lifecycle-management.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-lifecycle-management
 platformId: 59c55d3b-ddd6-a4f6-3a61-b65661f87d58
 ---
 
-# Learn about Microsoft Purview Data Lifecycle Management | Microsoft Learn
+# Learn about Microsoft Purview Data Lifecycle Management
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

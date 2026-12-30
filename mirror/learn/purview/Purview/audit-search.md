@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Search the audit log | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/audit-search
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Discover how to effectively search audit logs in Microsoft Purview, manage search jobs, and analyze user activity for compliance and security.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-19T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-audit
-ms.collection:
-- purview-compliance
-- audit
-search.appverid:
-- MOE150
-- MET150
-ms.custom: seo-marvel-apr2020, admindeeplinkEXCHANGE, msecd-doc-authoring-1014
-ai-usage: ai-assisted
-locale: en-us
-document_id: 6408997d-c5c2-afec-5f48-1471024ffc86
-document_version_independent_id: 6408997d-c5c2-afec-5f48-1471024ffc86
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/audit-search.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: audit-search
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/audit-search.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/audit-search
 platformId: caba0dfb-c592-a02e-73ec-dec3ef60025b
 ---
 
-# Search the audit log | Microsoft Learn
+# Search the audit log
 
 Search in Microsoft Purview Audit (Standard) and Audit (Premium) gives your organization access to critical audit log event data so you can gain insight and further investigate user activities.
 

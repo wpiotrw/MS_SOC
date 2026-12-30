@@ -1,41 +1,11 @@
 ---
-layout: Conceptual
 title: Cloud PC configurations | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/windows-365/enterprise/cloud-pc-configurations
-breadcrumb_path: /windows-365/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedbackportal.microsoft.com/feedback/forum/6ab53114-95ab-ec11-9840-000d3a1c7d74
-uhfHeaderId: MSDocsHeader-Windows365
 description: This article will provide information about Cloud PC configurations in Intune.
-author: maddiecarr22
-ms.author: madelinecarr
-ms.service: windows-365
-ms.topic: how-to
-ms.date: 2026-11-02T00:00:00.0000000Z
-ms.subservice: windows-365-enterprise
-locale: en-us
-document_id: db88c9bf-6717-f497-9c94-45f438b5b41b
-document_version_independent_id: db88c9bf-6717-f497-9c94-45f438b5b41b
-original_content_git_url: https://github.com/MicrosoftDocs/windows-cloud-pr/blob/live/Windows365/enterprise/cloud-pc-configurations.md
-site_name: Docs
-depot_name: Learn.Windows365
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: enterprise/cloud-pc-configurations
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Windows365/enterprise/cloud-pc-configurations.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/72cb4d1c-66f7-4281-99d5-e04a64d084fc
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d9ebaec0-4879-449e-9781-0afdce99fe0a
+canonicalUrl: https://learn.microsoft.com/en-us/windows-365/enterprise/cloud-pc-configurations
 platformId: 5c01110c-b65e-0c73-5a59-d79f9060cfc2
 ---
 
-# Cloud PC configurations | Microsoft Learn
+# Cloud PC configurations
 
 Cloud PC configurations encompass settings that affect Cloud PCs, specifically addressing configurations that can be enabled or disabled after initial provisioning. Cloud PC configurations support targeting to user groups or all users.
 
@@ -47,7 +17,7 @@ The **Cloud PC configurations** page lets IT administrators manage the following
 
 Note
 
-We recommend using Cloud PC configurations when creating new policies for Enable local admin, Point-in-time restore, Cross-Region Disaster Recovery, and Disaster Recovery Plus. While new policies can no longer be created through **User settings (legacy)**, existing policies can still be edited. We encourage admins to recreate their existing configurations in Cloud PC configurations before editing is disabled.
+Use Cloud PC configurations to configure Enable local admin, Point-in-time restore, Cross-Region Disaster Recovery, and Disaster Recovery Plus. **User settings (legacy)** policies can no longer be created or edited. Existing policies continue to apply. To change any of these settings currently managed through a User settings (legacy) policy, configure them in Cloud PC configurations.
 
 ## Add a new setting
 

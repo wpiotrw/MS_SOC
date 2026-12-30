@@ -1,71 +1,23 @@
 ---
-layout: Conceptual
 title: Long-running agent API reference - Microsoft Foundry | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/long-running-agent-reference
-breadcrumb_path: ../../../breadcrumb/azure-ai/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/133/azure
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure-ai-foundry
-ms.suite: office
-author: sdgilley
-learn_banner_products:
-- azure
-manager: mcleans
-ms.author: sgilley
-ms.collection: ce-skilling-ai-copilot
-ms.update-cycle: 90-days
-ms.service: microsoft-foundry
 description: 'API surface for building long-running, crash-resilient hosted agents with the AgentServer SDKs: task decorators, TaskContext, retry policy, resilient response options, and the streaming registry, in Python and C#.'
-ms.manager: mcleans
-ms.date: 2026-10-14T00:00:00.0000000Z
-ms.topic: reference
-ms.subservice: foundry-agent-service
-ms.custom: doc-kit-assisted
-ai-usage: ai-assisted
-locale: en-us
-document_id: 7d6da340-3c39-034b-a389-9fe49331a862
-document_version_independent_id: a500b448-99c1-68e6-b094-3e7232affdd4
-original_content_git_url: https://github.com/MicrosoftDocs/azure-ai-docs-pr/blob/live/articles/foundry/agents/concepts/long-running-agent-reference.md
-site_name: Docs
-depot_name: Learn.azure-ai
-page_type: conceptual
-toc_rel: ../../toc.json
-asset_id: foundry/agents/concepts/long-running-agent-reference
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/foundry/agents/concepts/long-running-agent-reference.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/2d774b87-7dcb-40bf-a0b9-5a7a9efff0d1
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/062d60c9-ee0f-402e-a046-b4e67c3572d6
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/89dc5f37-0e4e-4b05-ad87-5fcd2b941a8a
-- https://authoring-docs-microsoft.poolparty.biz/devrel/17d3b3f6-a66e-4c69-9774-14a73c38e669
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/long-running-agent-reference
 platformId: 9cbbc9e2-0124-a857-f7d9-79c45bc300aa
 ---
 
-# Long-running agent API reference - Microsoft Foundry | Microsoft Learn
+# Long-running agent API reference - Microsoft Foundry
 
 This reference lists the AgentServer SDK surface for building [long-running, resilient hosted agents](long-running-agent-resilience): the resilient task primitives, the resilient Responses options, and the streaming registry. For the concepts behind these APIs, see [Resilience for long-running hosted agents](long-running-agent-resilience). For task-oriented walkthroughs, see the [how-to guides](../how-to/recover-long-running-work).
 
 ## Packages
 
-The APIs on this page require at least the following generally available package versions.
+The APIs on this page require at least the following package versions. The Python packages are generally available. The .NET packages are in preview, so install the latest prerelease version (for example, `dotnet add package Azure.AI.AgentServer.Core --prerelease`).
 
-| Protocol | Python (minimum version) | .NET (minimum version) |
+| Protocol | Python (minimum version) | .NET (preview) |
 | --- | --- | --- |
-| Core (tasks, streaming, storage) | `azure-ai-agentserver-core` ≥ 2.0.0 | `Azure.AI.AgentServer.Core` ≥ 1.0.0 |
-| Responses | `azure-ai-agentserver-responses` ≥ 2.0.0 | `Azure.AI.AgentServer.Responses` ≥ 1.0.0 |
-| Invocations | `azure-ai-agentserver-invocations` ≥ 1.0.0 | `Azure.AI.AgentServer.Invocations` ≥ 1.0.0 |
+| Core (tasks, streaming, storage) | `azure-ai-agentserver-core` ≥ 2.0.0 | `Azure.AI.AgentServer.Core`, latest prerelease |
+| Responses | `azure-ai-agentserver-responses` ≥ 2.0.0 | `Azure.AI.AgentServer.Responses`, latest prerelease |
+| Invocations | `azure-ai-agentserver-invocations` ≥ 1.0.0 | `Azure.AI.AgentServer.Invocations`, latest prerelease |
 
 Note
 
@@ -103,27 +55,24 @@ using Azure.AI.AgentServer.Core.Tasks;
 // Register the task engine, then declare tasks.
 builder.Services.AddResilientTasks(credential);
 
-builder.Services.AddResilientTaskBuilder(tasks =>
+TaskDefinition<string, string> summarize = builder.Services.AddResilientTask<string, string>("summarize", async (TaskContext<string> ctx, CancellationToken ct) =>
 {
-    tasks.AddTask<string, string>("summarize", async (TaskContext<string> ctx, CancellationToken ct) =>
-    {
-        // ...
-        return result;
-    });
-
-    tasks.AddMultiTurnTask<ChatInput, ChatOutput>("chat", async (ctx, ct) =>
-    {
-        // ...
-        return output;
-    }, steerable: true);
+    // ...
+    return result;
 });
+
+TaskDefinition<ChatInput, ChatOutput> chat = builder.Services.AddResilientMultiTurnTask<ChatInput, ChatOutput>("chat", async (ctx, ct) =>
+{
+    // ...
+    return output;
+}, steerable: true);
 ```
 
 | Method | Purpose |
 | --- | --- |
 | `services.AddResilientTasks(TokenCredential)` | Registers the resilient task engine and recovery scanner. |
-| `ResilientTaskBuilder.AddTask<TIn,TOut>(name, handler, configure?)` | Declares one-shot resilient work. |
-| `ResilientTaskBuilder.AddMultiTurnTask<TIn,TOut>(name, handler, steerable, configure?)` | Declares a multi-turn chain. |
+| `services.AddResilientTask<TInput,TOutput>(name, handler, configure?)` | Declares one-shot resilient work. Returns the `TaskDefinition<TInput,TOutput>` you call `RunAsync` / `StartAsync` on. |
+| `services.AddResilientMultiTurnTask<TInput,TOutput>(name, handler, steerable, configure?)` | Declares a multi-turn chain. Returns a `TaskDefinition<TInput,TOutput>`. |
 
 ---
 
@@ -135,7 +84,7 @@ builder.Services.AddResilientTaskBuilder(tasks =>
 result = await summarize.run(input="...")
 
 # Multi-turn: same task_id resumes the chain; if_last_input_id enforces ordering.
-r = await chat.run(task_id="conv-7", input={"msg": "hi"}, if_last_input_id=prev_id)
+r = await chat.run(task_id="conv-7", input={"msg": "hi"}, input_id="turn-2", if_last_input_id=prev_id)
 
 # Fire-and-track: start returns a TaskRun handle.
 run = await chat.start(task_id="conv-7", input={"msg": "hi"})
@@ -143,8 +92,8 @@ run = await chat.start(task_id="conv-7", input={"msg": "hi"})
 
 | Call | Returns | Notes |
 | --- | --- | --- |
-| `await task.run(*, input, task_id=None, if_last_input_id=None)` | `Output` | Runs to completion and returns the result. |
-| `task.start(*, input, task_id=None, if_last_input_id=None)` | `TaskRun[Output]` | Returns a handle you can await or cancel. |
+| `await task.run(*, input, task_id=None, input_id=None, if_last_input_id=None)` | `Output` | Runs to completion and returns the result. `if_last_input_id` requires `input_id`. |
+| `task.start(*, input, task_id=None, input_id=None, if_last_input_id=None)` | `TaskRun[Output]` | Returns a handle you can await or cancel. |
 
 # [C#](#tab/csharp)
 ```csharp
@@ -152,12 +101,13 @@ run = await chat.start(task_id="conv-7", input={"msg": "hi"})
 var run = await task.StartAsync(input, new RunOptions
 {
     TaskId = "conv-7",
+    InputId = "turn-2",
     IfLastInputId = prevId,
 });
-var output = await run.GetResultAsync();
+var output = await run.Completion;
 ```
 
-`RunOptions` carries `TaskId`, `InputId`, and `IfLastInputId` (the ordering precondition).
+`RunOptions` carries `TaskId`, `InputId`, and `IfLastInputId` (the ordering precondition, which requires an explicit `InputId`).
 
 ---
 
@@ -171,9 +121,8 @@ The handler receives a `TaskContext` describing the current attempt.
 | `task_id` | `TaskId` | The durable work identity. |
 | `input_id` | `InputId` | The per-turn/per-input identity. |
 | `entry_mode` | `EntryMode` | `fresh`, `resumed`, or `recovered`. |
-| `metadata` | `Metadata` | Small durable key-value state (`TaskMetadata`). |
 | `retry_attempt` | `RetryAttempt` | 0 on the first try. |
-| — | `RecoveryCount` | Number of crash recoveries for this attempt. |
+| `recovery_count` | `RecoveryCount` | Number of crash recoveries for this attempt. |
 | `is_steered_turn` | `IsSteeredTurn` | `True` if this turn was promoted from the steering queue. |
 | `pending_input_count` | `PendingInputCount` | How many newer turns are queued. |
 | `cancel` | `Cancellation` | Cooperative cancel signal (any cause). |
@@ -198,11 +147,10 @@ The handle returned by `start` / `StartAsync`.
 | --- | --- | --- |
 | `task_id` | `TaskId` | The work identity. |
 | `input_id` | `InputId` | The input identity. |
-| `metadata` | `Metadata` | Live metadata reference while in flight. |
 | `is_queued` | `IsQueued` | `True` if this input was queued behind an active steerable turn. |
-| `await run.result()` | `await run.GetResultAsync()` | Await the output. |
-| `await run.cancel()` | `await run.CancelAsync()` | Cooperatively cancel. |
-| `await run` | `run.GetAwaiter()` | Awaitable directly. |
+| `await run.result()` | `await run.Completion` | Await the output. |
+| `await run.cancel()` | `await run.RequestCancellationAsync()` | Cooperatively cancel. |
+| `await run` | — | Awaitable directly. |
 
 ### Retry policy
 
@@ -225,30 +173,35 @@ Delay formula: `min(initial_delay * backoff_coefficient ** attempt, max_delay)`.
 
 # [C#](#tab/csharp)
 ```csharp
-TaskRetryPolicy.ExponentialBackoff(maxAttempts: 3, initialDelay: TimeSpan.FromSeconds(1),
-    backoffCoefficient: 2.0, maxDelay: TimeSpan.FromSeconds(60), jitter: true);
-TaskRetryPolicy.FixedDelay(maxAttempts, delay, jitter);
-TaskRetryPolicy.LinearBackoff(maxAttempts, initialDelay, increment, maxDelay, jitter);
-TaskRetryPolicy.NoRetry;
+using Azure.Core;
+
+var retry = new TaskRetryPolicy
+{
+    MaxAttempts = 3,
+    Delay = DelayStrategy.CreateExponentialDelayStrategy(
+        initialDelay: TimeSpan.FromSeconds(1), maxDelay: TimeSpan.FromSeconds(60)),
+};
 ```
 
-Properties: `InitialDelay`, `BackoffCoefficient`, `MaxDelay`, `MaxAttempts`, `Jitter`, `RetryOn`.
+Properties: `Delay` (an `Azure.Core.DelayStrategy`), `MaxAttempts`, `RetryOn`.
 
 ---
 
 ### Task status and exceptions
 
-`TaskStatus` (C#) / status values: `Pending`, `InProgress`, `Suspended`, `Completed`.
+`TaskRunStatus` (C#) / status values: `Pending`, `InProgress`, `Suspended`, `Completed`.
 
 | Python exception | C# exception | Raised when |
 | --- | --- | --- |
-| `TaskConflictError` | `TaskConflictException` | A concurrent non-steerable `start` hit an in-flight task. |
-| `TaskCancelled` | `TaskCancelledException` | The run was cancelled. |
-| `TaskFailed` | `TaskFailedException` | The handler failed terminally. |
-| `TaskDeferred` | `TaskDeferredException` | Work was deferred for recovery. |
-| `SteeringQueueFull` | `SteeringQueueFullException` | The steering queue is at capacity. |
-| `LastInputIdPreconditionFailed` | `LastInputIdPreconditionFailedException` | `if_last_input_id` / `IfLastInputId` didn't match. |
-| `InputTooLarge` | `InputTooLargeException` | The input exceeded the task payload limit (~10 MiB). |
+| `TaskConflictError` | — | A concurrent non-steerable `start` hit an in-flight task. |
+| `TaskCancelled` | — | The run was cancelled. |
+| `TaskFailed` | — | The handler failed terminally. |
+| `TaskDeferred` | — | Work was deferred for recovery. |
+| `SteeringQueueFull` | — | The steering queue is at capacity. |
+| `LastInputIdPreconditionFailed` | — | `if_last_input_id` / `IfLastInputId` didn't match. |
+| `InputTooLarge` | — | The input exceeded the task payload limit (~10 MiB). |
+
+In C#, task-framework failures surface as a single `ResilientTaskException`. Read its `ErrorCode` (`Conflict`, `PreconditionFailed`, `QueueFull`, `HandlerError`, `ExhaustedRetries`, or `NotEnabled`). Cancellation surfaces as `OperationCanceledException`, and argument validation, such as an oversized input, as `ArgumentException`. A run that's deferred for recovery doesn't throw; its `Completion` task stays pending.
 
 ### Enable resilient tasks
 
@@ -261,9 +214,26 @@ set_resilient_tasks_enabled(True)   # call at import time, before host startup
 ```
 
 # [C#](#tab/csharp)
-`AddResilientTasks(credential)` registers the recovery scanner during host startup; no separate switch is required.
+```csharp
+builder.Services.AddResilientTasks(credential);
+builder.Services.SetResilientTasksEnabled();   // opt in before host startup
+```
+
+Resilient tasks are opt-in in C# too. Without `SetResilientTasksEnabled()`, running a task throws `ResilientTaskException` with the `NotEnabled` error code.
 
 ---
+
+### Task ownership
+
+In a hosted agent, each task belongs to the agent and session that created it. The SDK records the agent name from the platform-provided `FOUNDRY_AGENT_NAME` environment variable and the ID of the current session on every task. The service compares those values with the agent and session in the hosted agent's credential. If they don't match, the Tasks API rejects the request with HTTP 403 and the error code `hosted_agent_task_scope_mismatch`.
+
+Keep the agent name and session consistent:
+
+- Make sure the process that runs your agent server inherits `FOUNDRY_AGENT_NAME` and `FOUNDRY_AGENT_SESSION_ID` unchanged. Don't start the server with a fresh environment, and don't clear or overwrite these variables in code. A local `.env` file that sets them to blank or placeholder values and is loaded with override enabled, such as `load_dotenv(override=True)`, also replaces the platform values.
+- If `FOUNDRY_AGENT_NAME` is empty when the agent server starts, the SDK uses a placeholder agent name: `default` in Python and `unknown-agent` in C#. In a hosted agent, task creation, task listing, and lease renewal then fail because the placeholder doesn't match your agent's name.
+- Create, read, and update only the tasks of the agent and session that the request runs in. A hosted agent can't use the Tasks API to act on another agent's or session's tasks.
+
+To confirm the values your agent server sees, log `FOUNDRY_AGENT_NAME` and `FOUNDRY_AGENT_SESSION_ID` at startup in a hosted session. For the full list of platform variables, see [Configure environment variables for a hosted agent](../how-to/configure-hosted-agent-env-variables#review-platform-environment-variables).
 
 ## Resilient Responses options
 
@@ -300,7 +270,7 @@ var options = new ResponsesServerOptions
 | --- | --- | --- | --- |
 | `resilient_background` | `ResilientBackground` | `False` | Re-invoke the handler on restart. Applies only to `store=true`, `background=true` responses. |
 | `steerable_conversations` | `SteerableConversations` | `False` | Queue a concurrent turn instead of rejecting it. |
-| `default_fetch_history_count` | `DefaultFetchHistoryCount` | `100` | Max history items hydrated per turn. |
+| `default_fetch_history_count` | `DefaultFetchHistoryCount` | `-1` (unlimited) | Max history items hydrated per turn. Set a positive value to cap it. In versions 2.0.0 and 2.1.0 of `azure-ai-agentserver-responses`, the default is `100` and `-1` isn't accepted. |
 | `sse_keep_alive_interval_seconds` | — | `None` | SSE keep-alive interval. |
 | `shutdown_grace_period_seconds` | — | `10` | Seconds to wait for in-flight work on shutdown. |
 
@@ -328,8 +298,7 @@ from azure.ai.agentserver.core.streaming import streams
 
 streams.use_in_memory_live()                                        # no replay, no restart survival
 streams.use_in_memory_replay(cursor_fn=lambda e: e["n"], ttl_seconds=600)
-streams.use_file_backed_replay(storage_dir=Path("/streams"),
-                               cursor_fn=lambda e: e["n"])
+streams.use_file_backed_replay(cursor_fn=lambda e: e["n"])
 
 stream = await streams.get_or_create(invocation_id)
 await stream.emit({"n": 0, "delta": "..."})
@@ -342,7 +311,7 @@ await stream.close()
 | --- | --- | --- |
 | `use_in_memory_live()` | No | No |
 | `use_in_memory_replay(*, cursor_fn=None, ttl_seconds=None)` | Yes, within TTL | No |
-| `use_file_backed_replay(*, storage_dir=None, cursor_fn=None, ttl_seconds=None, serializer=None, deserializer=None)` | Yes | Yes |
+| `use_file_backed_replay(*, storage_dir=None, cursor_fn=None, ttl_seconds=None, serializer=None, deserializer=None)` | Yes, within TTL | Yes |
 
 Registry operations: `await streams.get_or_create(id)`, `await streams.delete(id)`. Pass `cursor_fn` to enable `subscribe(after=...)` and `last_cursor()`.
 
@@ -350,17 +319,17 @@ Registry operations: `await streams.get_or_create(id)`, `await streams.delete(id
 ```csharp
 using Azure.AI.AgentServer.Core.Streaming;
 
-builder.Services.AddEventStreams(options =>
+builder.Services.AddAgentEventStreams(options =>
 {
-    // Configure the backing (live / replay / file-backed) via EventStreamOptions.
+    // Configure the backing (live / replay / file-backed) via AgentEventStreamOptions.
 });
 
 // Resolve the registry and obtain a per-turn stream.
-EventStream stream = await registry.GetOrCreateAsync(invocationId);
+AgentEventStream stream = await registry.GetOrCreateAsync(invocationId);
 ```
 
-Backings: `BroadcastEventStream` (live), `ReplayEventStream` (in-memory replay), `FileBackedReplayEventStream` (persistent). Registry: `EventStreamRegistry` / `InMemoryEventStreamRegistry`.
+Backings (set on `AgentEventStreamOptions`): `UseInMemoryLive()` (live), `UseInMemoryReplay()` (in-memory replay), `UseFileBackedReplay()` (persistent). Registry: `AgentEventStreamRegistry`.
 
 ---
 
-Streaming exceptions: `EventStreamClosedError`/`EventStreamClosedException`, `EventStreamNotFoundError`/`EventStreamNotFoundException`, and the base `EventStreamError`/`EventStreamException`.
+Streaming exceptions: `EventStreamClosedError`/`AgentEventStreamClosedException`, `EventStreamNotFoundError`/`AgentEventStreamNotFoundException`, and the base `EventStreamError`/`AgentEventStreamException`.

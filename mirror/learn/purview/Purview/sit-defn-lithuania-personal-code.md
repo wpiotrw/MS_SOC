@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: Lithuania personal code entity definition | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-lithuania-personal-code
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2023-09-13T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sit-definitions
-ms.collection:
-- purview-compliance
-recommendations: false
 description: Lithuania personal code sensitive information type entity definition.
-locale: en-us
-document_id: 6d927335-cba8-c720-195e-b76b859152a1
-document_version_independent_id: 6d927335-cba8-c720-195e-b76b859152a1
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-defn-lithuania-personal-code.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-defn-lithuania-personal-code
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-defn-lithuania-personal-code.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/540ac133-a371-4dbb-8f94-28d6cc77a70b
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/60bfc045-f127-4841-9d00-ea35495a5800
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-lithuania-personal-code
 platformId: 51f924fb-560f-297e-4a65-9faed33368eb
 ---
 
-# Lithuania personal code entity definition | Microsoft Learn
+# Lithuania personal code entity definition
 
 ## Format
 

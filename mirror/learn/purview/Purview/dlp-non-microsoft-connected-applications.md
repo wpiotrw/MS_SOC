@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Use Microsoft Purview data loss prevention policies for non-Microsoft connected apps (preview) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-non-microsoft-connected-applications
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: v-reezaali
-author: ReezaAli149
-manager: laurawi
-ms.date: 2026-08-26T00:00:00.0000000Z
-audience: ITPro
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- highpri
-- purview-compliance
-search.appverid:
-- MET150
-ms.custom: seo-marvel-apr2021
 description: Learn how to use Microsoft Purview data loss prevention policies to protect sensitive data at rest in non-Microsoft connected apps like Box, Dropbox, Google Workspace, and Salesforce.
-ai-usage: ai-assisted
-locale: en-us
-document_id: 802a16be-e89d-dd72-ec07-22590ae9b698
-document_version_independent_id: 802a16be-e89d-dd72-ec07-22590ae9b698
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-non-microsoft-connected-applications.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-non-microsoft-connected-applications
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-non-microsoft-connected-applications.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1e69816a-aaaa-474e-a36f-3ec7790fadc3
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ae012320-d2b3-47d8-abdc-898a64d069a9
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-non-microsoft-connected-applications
 platformId: 8d788806-e765-1043-3a1f-f4b3adb4831e
 ---
 
-# Use Microsoft Purview data loss prevention policies for non-Microsoft connected apps (preview) | Microsoft Learn
+# Use Microsoft Purview data loss prevention policies for non-Microsoft connected apps (preview)
 
 Important
 

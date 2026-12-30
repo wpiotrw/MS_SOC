@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Add non-custodial data sources to an eDiscovery (Premium) case | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-non-custodial-data-sources
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: You can add non-custodial data sources to an eDiscovery (Premium) case and place a hold on the data source. Non-custodial data sources are reindexed, so any content that was marked as partially indexed is reprocessed to make it fully and quickly searchable.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2024-10-31T00:00:00.0000000Z
-ROBOTS: NOINDEX, NOFOLLOW
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-locale: en-us
-document_id: 0e5f80c8-0eda-30e8-272c-ed773ee255bb
-document_version_independent_id: 0e5f80c8-0eda-30e8-272c-ed773ee255bb
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ediscovery-non-custodial-data-sources.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ediscovery-non-custodial-data-sources
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ediscovery-non-custodial-data-sources.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-non-custodial-data-sources
 platformId: af49a7c2-5c36-dfe0-249f-03f732e1df93
 ---
 
-# Add non-custodial data sources to an eDiscovery (Premium) case | Microsoft Learn
+# Add non-custodial data sources to an eDiscovery (Premium) case
 
 Caution
 

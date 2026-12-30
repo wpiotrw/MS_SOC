@@ -1,53 +1,13 @@
 ---
-layout: Conceptual
 title: Predictive shielding in Microsoft Defender - Microsoft Defender XDR | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-xdr/shield-predict-threats
-author: mberdugo
-ms.author: monaberdugo
-breadcrumb_path: /defender-xdr/breadcrumb/toc.json
-permissioned-type: public
-feedback_system: Standard
-feedback_product_url: https://techcommunity.microsoft.com/t5/microsoft-365-defender/bd-p/MicrosoftThreatProtection
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
 description: Predictive shielding dynamically infers risk, anticipates attacker progression, and hardens your environment.
-ms.service: defender-xdr
-ms.localizationpriority: medium
-ms.collection:
-- m365-security
-- tier1
-- usx-security
-- usx-security
-ms.topic: concept-article
-ms.date: 2025-11-04T00:00:00.0000000Z
-locale: en-us
-document_id: b4eb1046-f5e4-4a6f-b464-14e9bd89c96e
-document_version_independent_id: b4eb1046-f5e4-4a6f-b464-14e9bd89c96e
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-xdr/shield-predict-threats.md
-site_name: Docs
-depot_name: MSDN.defender-xdr
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: shield-predict-threats
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-xdr/shield-predict-threats.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c671beaa-a830-4c9f-aceb-97379ee031ca
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8921374c-4dbe-4ed0-b011-a39e18bfbd98
+canonicalUrl: https://learn.microsoft.com/en-us/defender-xdr/shield-predict-threats
 platformId: c6784dd6-39ed-6958-98af-cdecba92e3a8
 ---
 
-# Predictive shielding in Microsoft Defender - Microsoft Defender XDR | Microsoft Learn
+# Predictive shielding in Microsoft Defender - Microsoft Defender XDR
 
-Important
-
-Some information in this article relates to a prereleased product which may be substantially modified before it's commercially released. Microsoft makes no warranties, expressed or implied, with respect to the information provided here.
-
-Predictive shielding (Preview) is a proactive defense strategy designed to anticipate and mitigate threats as part of an ongoing attack. Predictive shielding expands the Microsoft Defender autonomous protection stack, enhancing automatic attack disruption capabilities with proactive measures.
+Predictive shielding is a proactive defense strategy designed to anticipate and mitigate threats as part of an ongoing attack. Predictive shielding expands the Microsoft Defender autonomous protection stack, enhancing automatic attack disruption capabilities with proactive measures.
 
 This article provides an overview of predictive shielding so that you can understand its capabilities and how it enhances your security posture.
 
@@ -62,6 +22,8 @@ In a typical attack, defenders react after malicious activity is detected — bu
 - An active attack is detected in your environment (for example, a compromised device or credential).
 - Defender identifies other assets that are likely targets based on exposure data, attacker behavior patterns, and organizational topology.
 - Instead of waiting for the attacker to reach those assets, predictive shielding proactively applies targeted restrictions — such as containing at-risk user accounts, hardening GPO settings, or enforcing Safeboot — to cut off the attack path.
+
+For example, if Defender predicts that a Windows device is at risk of credential theft, [Remote Registry Hardening](/en-us/defender-endpoint/respond-machine-alerts#remote-registry-hardening) can block remote registry save operations on that device without restricting local registry operations.
 
 This means security teams gain critical response time. Rather than racing to manually isolate every potentially affected asset, Defender autonomously narrows the attacker's options while analysts investigate.
 
@@ -106,6 +68,10 @@ Defender uses multiple layers of insight to make accurate predictions:
 
 Together, these insights create a dynamic understanding of the environment and its risks.
 
+#### Shield custom vulnerabilities (Preview)
+
+[Custom vulnerability rules](create-custom-vulnerability-rules) let you identify organization-specific vulnerable applications and assets that Defender doesn't track, including vulnerabilities without a CVE. The shielding logic considers these custom vulnerabilities alongside CVEs tracked by Defender.
+
 ### Graph-based logic
 
 Graph-based prediction logic bridges the gap between pre-breach and post-breach systems, providing a unified view of attacker activity across the organizational topology. This unified view includes the organization's assets, connections, and vulnerabilities. Graph-based logic combines live activity data with the structural map of the environment.
@@ -123,3 +89,7 @@ This dynamic understanding allows Defender to move beyond reactive responses, en
 ## Predictive shielding actions
 
 Predictive shielding uses Defender for Endpoint-based actions. To use these actions, you need a Defender for Endpoint license. For a list of actions, see [Automated response actions](automatic-attack-disruption#automated-response-actions).
+
+## Trigger predictive shielding with custom detections
+
+You can use custom detections to trigger predictive shielding, even when Defender hasn't independently identified an active attack. Defender still evaluates the attack context and determines whether a suitable protection action is available. To enable protection for a detection, see [Configure protection actions](custom-detection-rules#configure-protection-actions).

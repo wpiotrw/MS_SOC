@@ -1,83 +1,20 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
 title: Create a shared mailbox - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/email/create-a-shared-mailbox?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- NOCSH
-ms.author: dansimp
-author: Dansimp
-manager: dansimp
-ms.date: 2026-02-02T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: microsoft-365-business
-ms.localizationpriority: high
-ms.collection:
-- Tier2
-- scotvorg
-- M365-subscription-management
-- Adm_O365
-- Adm_TOC
-- operations-pod
-ms.custom:
-- MSStore_Link
-- AdminSurgePortfolio
-- okr_smb
-- AdminTemplateSet
-- admindeeplinkEXCHANGE
-- business_assist
-- has-azure-ad-ps-ref
-- azure-ad-ref-level-one-done
-- user-accounts
 description: Create a shared mailbox to enable multiple users in your business to share the responsibility of reading and answering email sent to one address.
-locale: en-us
-document_id: db2dbb29-38c4-afe4-bc0d-3bbc195f6288
-document_version_independent_id: bcfee113-ecfe-e358-974e-6f9cd76b8d35
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/email/create-a-shared-mailbox.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/email/create-a-shared-mailbox
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/email/create-a-shared-mailbox?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/email/create-a-shared-mailbox.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/3e34b70d-bca0-4369-a01b-71d1edfd427b
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8ca32b3f-fa14-46df-b09a-9c4a591d6396
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f
 platformId: 473fee98-bf35-951e-98ca-d286ae1043b4
 ---
 
-# Create a shared mailbox - Microsoft 365 admin | Microsoft Learn
+# Create a shared mailbox - Microsoft 365 admin
 
 Note
 
 If your organization uses a hybrid Exchange environment, you should use the on-premises [Exchange admin center](https://go.microsoft.com/fwlink/p/?linkid=2059104) to create and manage shared mailboxes. See [Create shared mailboxes in the Exchange admin center](/en-us/Exchange/collaboration/shared-mailboxes/create-shared-mailboxes?preserve-view=true.&amp;view=exchserver-2019)
 
-If you're not sure if you should create a shared mailbox or a Microsoft 365 group for Outlook, see [Compare groups](../create-groups/compare-groups) for some guidance. It's not possible to migrate a shared mailbox to a Microsoft 365 group.
+If you're not sure if you should create a shared mailbox or a Microsoft 365 group for Outlook, see [Compare groups](/en-us/microsoft-365/identity/compare-groups) for some guidance. It's not possible to migrate a shared mailbox to a Microsoft 365 group.
 
 Create shared mailboxes so a group of people can monitor and send email from a common email addresses, like info@contoso.com. When a person in the group replies to a message sent to the shared mailbox, the email appears to be from the shared mailbox, not from the individual user.
 
@@ -108,7 +45,7 @@ Before creating a shared mailbox, be sure to read [About shared mailboxes](about
 
 Note
 
-By default, every new shared mailbox has sign-in blocked. For instructions on how to block sign-in for accounts using &gt;[Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/overview) (including many accounts at the same time), see [Block Microsoft 365 user accounts with PowerShell](../../enterprise/block-user-accounts-with-microsoft-365-powershell).
+By default, every new shared mailbox has sign-in blocked. For instructions on how to block sign-in for accounts using &gt;[Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/overview) (including many accounts at the same time), see [Block Microsoft 365 user accounts with PowerShell](/en-us/microsoft-365/identity/block-user-accounts-with-microsoft-365-powershell).
 
 ## Which permissions should you use?
 
@@ -210,4 +147,4 @@ For step-by-step instructions on how to assign licenses, see [Assign licenses to
 2. One the **Licenses and Apps** tab, expand **Licenses** and uncheck the box for the license you want to remove.
 3. Select **Save changes**.
 4. When you return to the **Active users** page, the status of the shared mailbox will be **Unlicensed**.
-5. You're still paying for the license. To stop paying for it, [remove the license from your subscription](../../commerce/licenses/buy-licenses).
+5. You're still paying for the license. To stop paying for it, [remove the license from your subscription](/en-us/microsoft-365/commerce/buy-licenses).

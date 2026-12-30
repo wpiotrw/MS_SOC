@@ -1,59 +1,11 @@
 ---
-layout: Conceptual
 title: Help prevent sharing sensitive items via SharePoint and OneDrive with external users | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-create-policy-spo-odb-external
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-26T00:00:00.0000000Z
-audience: ITPro
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- highpri
-- tier1
-- M365-security-compliance
-- m365solution-mip
-- m365initiative-compliance
-ms.custom: admindeeplinkCOMPLIANCE, msecd-doc-authoring-1014
-search.appverid:
-- MET150
 description: Create a Microsoft Purview DLP policy to stop users from sharing sensitive items in SharePoint and OneDrive with external users, using a step-by-step policy configuration scenario.
-ai-usage: ai-assisted
-locale: en-us
-document_id: fc0f2fd9-2bec-83cc-95c7-1a0419277637
-document_version_independent_id: fc0f2fd9-2bec-83cc-95c7-1a0419277637
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-create-policy-spo-odb-external.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-create-policy-spo-odb-external
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-create-policy-spo-odb-external.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7428317a-e6c2-4461-ad3e-8a8ad3608734
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e4f59707-f107-48f2-8d75-0afd91868cd7
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-create-policy-spo-odb-external
 platformId: 911a4607-1311-2a05-50b0-41eee3807a4b
 ---
 
-# Help prevent sharing sensitive items via SharePoint and OneDrive with external users | Microsoft Learn
+# Help prevent sharing sensitive items via SharePoint and OneDrive with external users
 
 This article uses the process you learned in [Design a data loss prevention policy](dlp-policy-design#design-a-data-loss-prevention-policy) to show you how to create a Microsoft Purview Data Loss Prevention (DLP) policy that helps prevent users from sharing sensitive items via SharePoint and OneDrive with external users. Work through these scenarios in your test environment to familiarize yourself with the policy creation UI.
 

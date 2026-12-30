@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Set up global exclusions for Insider Risk Management policies | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-settings-global-exclusions
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to exclude domains, email signature attachments, file types, file paths, sensitive info types, trainable classifiers, SharePoint sites, and keywords from being scored by Insider Risk Management policies
-keywords: Microsoft 365, Microsoft Purview, insider risk, risk management, compliance
-ms.service: purview
-ms.subservice: purview-insider-risk-management
-ms.topic: install-set-up-deploy
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-02-27T00:00:00.0000000Z
-audience: itpro
-ms.collection:
-- highpri
-- purview-compliance
-- m365solution-insiderrisk
-- m365initiative-compliance
-- highpri
-ms.custom: admindeeplinkCOMPLIANCE
-locale: en-us
-document_id: d365acda-ec8a-87de-109d-312d4b2be62e
-document_version_independent_id: d365acda-ec8a-87de-109d-312d4b2be62e
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/insider-risk-management-settings-global-exclusions.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: insider-risk-management-settings-global-exclusions
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/insider-risk-management-settings-global-exclusions.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-settings-global-exclusions
 platformId: 67054091-299b-9e73-9457-e553789dddcf
 ---
 
-# Set up global exclusions for Insider Risk Management policies | Microsoft Learn
+# Set up global exclusions for Insider Risk Management policies
 
 Important
 

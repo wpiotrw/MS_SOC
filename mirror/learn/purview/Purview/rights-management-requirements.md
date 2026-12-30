@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Requirements for the Azure Rights Management service | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/rights-management-requirements
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-ms.reviewer: tommoser
-manager: laurawi
-ms.date: 2025-08-31T00:00:00.0000000Z
-audience: Admin
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-encryption
-ms.collection:
-- purview-compliance
 description: Identify the prerequisites required to use the Azure Rights Management encryption service from Microsoft Purview Information Protection.
-locale: en-us
-document_id: c9cfad74-9133-640b-8ea8-258a79d21184
-document_version_independent_id: c9cfad74-9133-640b-8ea8-258a79d21184
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/rights-management-requirements.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: rights-management-requirements
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/rights-management-requirements.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b1cfdec6-b0c3-4209-818c-736879856e0e
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/2d0723c1-cf38-4c30-ab3d-5df787b33270
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/rights-management-requirements
 platformId: b03f8462-86b4-1820-b214-ec65269a0228
 ---
 
-# Requirements for the Azure Rights Management service | Microsoft Learn
+# Requirements for the Azure Rights Management service
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

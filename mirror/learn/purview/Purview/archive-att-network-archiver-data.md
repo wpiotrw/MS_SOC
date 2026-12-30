@@ -1,51 +1,11 @@
 ---
-layout: Conceptual
 title: Set up a connector to archive AT&T SMS/MMS Network data | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/archive-att-network-archiver-data
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Admins can set up a TeleMessage connector to import and archive SMS and MMS data from the AT&T Mobile Network. This lets you archive data from third-party data sources in Microsoft Purview so you can use compliance features such as legal hold, eDiscovery, and retention policies to manage your organization's third-party data.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-03-13T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-connectors
-ms.collection:
-- purview-compliance
-- data-connectors
-ai-usage: ai-assisted
-locale: en-us
-document_id: c460ab71-cec7-86ef-69e3-79d866168c7f
-document_version_independent_id: c460ab71-cec7-86ef-69e3-79d866168c7f
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/archive-att-network-archiver-data.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: archive-att-network-archiver-data
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/archive-att-network-archiver-data.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
+canonicalUrl: https://learn.microsoft.com/en-us/purview/archive-att-network-archiver-data
 platformId: a37702b6-aff6-8129-7c83-89faf07ed192
 ---
 
-# Set up a connector to archive AT&T SMS/MMS Network data | Microsoft Learn
+# Set up a connector to archive AT&T SMS/MMS Network data
 
 Use a TeleMessage connector to import and archive SMS and MMS data from the AT&T Mobile Network. After you set up and configure a connector, it connects to your organization's AT&T Network once every day and imports SMS and MMS data to mailboxes in Microsoft Purview.
 

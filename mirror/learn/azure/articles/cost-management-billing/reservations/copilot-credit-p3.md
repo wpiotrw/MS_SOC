@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Copilot Credit P3 - Microsoft Cost Management | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/copilot-credit-p3
-breadcrumb_path: /azure/bread/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/118/azure-cost-management/
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/f54500da-fd24-ec11-b6e6-000d3a4f07b8
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure
-ms.suite: office
-adobe-target: true
-learn_banner_products:
-- azure
 description: Learn about Copilot Credit P3 in Azure reservations.
-author: pri-mittal
-ms.reviewer: primittal
-ms.service: cost-management-billing
-ms.subservice: reservations
-ms.topic: how-to
-ms.date: 2026-12-02T00:00:00.0000000Z
-ms.author: primittal
-locale: en-us
-document_id: 9bf324e1-99de-01d1-b45f-51f920d720ad
-document_version_independent_id: 7a0f4c3d-b11b-bc23-ba37-6b21ce1e9134
-original_content_git_url: https://github.com/MicrosoftDocs/azure-docs-pr/blob/live/articles/cost-management-billing/reservations/copilot-credit-p3.md
-site_name: Docs
-depot_name: Azure.azure-documents
-page_type: conceptual
-toc_rel: toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/Azure.azure-documents/{branchName}{pdfName}
-asset_id: cost-management-billing/reservations/copilot-credit-p3
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/cost-management-billing/reservations/copilot-credit-p3.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
+canonicalUrl: https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/copilot-credit-p3
 platformId: 4f506637-ba18-41e5-1324-596b840d82c3
 ---
 
-# Copilot Credit P3 - Microsoft Cost Management | Microsoft Learn
+# Copilot Credit P3 - Microsoft Cost Management
 
 Important
 
@@ -54,7 +13,7 @@ Important
 
 Starting January 1, 2027, new purchases of Copilot Credit pre-purchase plans will be available only through eligible Enterprise Agreements (EA). New purchases through Microsoft Customer Agreement for enterprise (MCA-E), Cloud Solution Provider (CSP) partners, and direct online channels will no longer be available.
 
-Renewals of existing pre-purchase plan commitments will no longer be supported through any channel, including EA, starting January 1, 2027. Built-in tiered volume discounts will no longer apply to new purchases.
+Plans purchased on or after January 1, 2027, are eligible for renewal. Plans purchased before that date aren't eligible for renewal.
 
 Existing pre-purchase plan commitments remain valid through their terms. You can continue using your remaining balance until your plan expires. Any unused balance at expiration is forfeited.
 

@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Best practices for managing your alert volume in Insider Risk Management | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-best-practices-alert-tuning
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about best practices for managing your Insider Risk Management alert queue so that you don't have too few or too many alerts to review.
-keywords: Microsoft 365, Microsoft Purview, insider risk, risk management, compliance
-ms.service: purview
-ms.subservice: purview-insider-risk-management
-ms.topic: best-practice
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-02-27T00:00:00.0000000Z
-audience: itpro
-ms.collection:
-- highpri
-- purview-compliance
-- m365solution-insiderrisk
-- m365initiative-compliance
-- highpri
-ms.custom: admindeeplinkCOMPLIANCE
-locale: en-us
-document_id: e82e78c9-2b02-5614-35f7-9d8ecd65bbcb
-document_version_independent_id: e82e78c9-2b02-5614-35f7-9d8ecd65bbcb
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/insider-risk-management-best-practices-alert-tuning.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: insider-risk-management-best-practices-alert-tuning
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/insider-risk-management-best-practices-alert-tuning.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-best-practices-alert-tuning
 platformId: 80ee6c82-34b5-18e2-71a9-197b9ed122e9
 ---
 
-# Best practices for managing your alert volume in Insider Risk Management | Microsoft Learn
+# Best practices for managing your alert volume in Insider Risk Management
 
 Important
 

@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Get started with collecting files that match data loss prevention policies from devices | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-copy-matched-items-get-started
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-26T00:00:00.0000000Z
-audience: ITPro
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- purview-compliance
-search.appverid:
-- MET150
 description: Learn how to configure data loss prevention to collect items that match policies from devices to an Azure storage account.
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: 31d5b968-ddff-1719-a520-95a19fbb0163
-document_version_independent_id: 31d5b968-ddff-1719-a520-95a19fbb0163
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-copy-matched-items-get-started.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-copy-matched-items-get-started
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-copy-matched-items-get-started.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/de8ce683-cbe1-461b-bae7-77db0888ec6d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/a06cf482-4ca9-4582-a142-bcf842258d42
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-copy-matched-items-get-started
 platformId: 4d22f241-8507-7b45-cad3-90efa6cce854
 ---
 
-# Get started with collecting files that match data loss prevention policies from devices | Microsoft Learn
+# Get started with collecting files that match data loss prevention policies from devices
 
 This article walks you through the prerequisites and configuration steps for evidence collection for file activities on devices and introduces how to view the items that are copied and saved.
 

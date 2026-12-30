@@ -1,48 +1,11 @@
 ---
-layout: Conceptual
 title: Use Microsoft Purview to manage data security & compliance for ChatGPT Enterprise | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ai-chatgpt-enterprise
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.reviewer: sseth
-ms.service: purview
-ms.update-cycle: 180-days
-ms.date: 2026-05-01T00:00:00.0000000Z
-audience: Admin
-ms.topic: concept-article
-ms.collection:
-- highpri
-- m365copilot
-- msec-ai-copilot
 description: Use Microsoft Purview to help you protect and manage data security and compliance protections for ChatGPT Enterprise.
-locale: en-us
-document_id: c7caf131-dd88-02c1-9a70-f11d42a83299
-document_version_independent_id: c7caf131-dd88-02c1-9a70-f11d42a83299
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ai-chatgpt-enterprise.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ai-chatgpt-enterprise
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ai-chatgpt-enterprise.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ai-chatgpt-enterprise
 platformId: d417c231-29af-3302-d5b6-a040e31b75da
 ---
 
-# Use Microsoft Purview to manage data security & compliance for ChatGPT Enterprise | Microsoft Learn
+# Use Microsoft Purview to manage data security & compliance for ChatGPT Enterprise
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

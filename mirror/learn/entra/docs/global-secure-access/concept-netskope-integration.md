@@ -1,47 +1,11 @@
 ---
-layout: Conceptual
 title: 'Global Secure Access: Advanced Threat Protection - Global Secure Access | Microsoft Learn'
-canonicalUrl: https://learn.microsoft.com/en-us/entra/global-secure-access/concept-netskope-integration
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-author: HULKsmashGithub
-ms.author: jayrusso
-ms.service: global-secure-access
-manager: dougeby
 description: Learn how to protect your organization with Global Secure Access Advanced Threat Protection (ATP) and Data Loss Prevention (DLP) policies powered by Netskope.
-ms.topic: how-to
-ms.date: 2025-11-07T00:00:00.0000000Z
-ms.reviewer: abhijeetsinha
-ai-usage: ai-assisted
-locale: en-us
-document_id: 9781f51c-6f76-54b0-f0ce-71316598c59e
-document_version_independent_id: 9781f51c-6f76-54b0-f0ce-71316598c59e
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/global-secure-access/concept-netskope-integration.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: global-secure-access/concept-netskope-integration
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/global-secure-access/concept-netskope-integration.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57eae307-c3a1-4cac-b645-1a899934bac8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/00675be6-8413-445a-927c-01fdfb06925d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ee561821-1ac7-45a8-9409-6ba5eb7a5b97
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/3f4c9937-0bf4-403a-90e9-153dbfe1b4c3
+canonicalUrl: https://learn.microsoft.com/en-us/entra/global-secure-access/concept-netskope-integration
 platformId: 0f4a2ce2-d0cc-22c4-2176-332fbb9ee2f2
 ---
 
-# Global Secure Access: Advanced Threat Protection - Global Secure Access | Microsoft Learn
+# Global Secure Access: Advanced Threat Protection - Global Secure Access
 
 In today's evolving threat landscape, organizations face challenges protecting sensitive data and systems from cyberattacks. Global Secure Access Advanced Threat Protection (ATP) combines Microsoft Security Service Edge (SSE) with Netskope's advanced threat detection and data loss prevention (DLP) capabilities to deliver a comprehensive security solution. This integration offers real-time protection against malware, zero-day vulnerabilities, and data leaks, and simplifies management through a unified platform.
 
@@ -246,7 +210,7 @@ To enforce the Global Secure Access security profile and TLS inspection policy, 
 
 Because of token life validity on the Global Secure Access client, changes to the Security Profile policy or the ATP policy can take up to one hour to apply.
 
-To ensure that TLS inspection works as expected, disable QUIC protocol support for your browsers. To disable QUIC, see [QUIC not supported for Internet Access](troubleshoot-global-secure-access-client-diagnostics-health-check#quic-not-supported-for-internet-access). For more detail, see the troubleshooting section TLS inspection only works on some sites.
+To ensure that TLS inspection works as expected, acquire and block QUIC traffic with cloud firewall so that HTTP applications that support fallback can use HTTP/2 or HTTP/1.1 over TCP. Applications without fallback might lose connectivity. For configuration and verification steps, see [Control QUIC traffic on UDP port 443](how-to-configure-cloud-firewall-clients#control-quic-traffic-on-udp-port-443). For more detail, see the troubleshooting section TLS inspection only works on some sites.
 
 Important
 
@@ -268,7 +232,7 @@ To test your ATP policies, use the European Institute for Computer Antivirus Res
 
 1. Sign in to the test device by using a test user targeted by the Conditional Access policy you created.
 2. Download the [EICAR test file](http://secure.eicar.org/eicar_com.zip). If Microsoft Defender SmartScreen blocks the download, select **More actions**, then select **Keep**.
-3. Disable QUIC protocol support for your browsers. To disable QUIC, see [QUIC not supported for Internet Access](troubleshoot-global-secure-access-client-diagnostics-health-check#quic-not-supported-for-internet-access).
+3. Verify QUIC acquisition and blocking with cloud firewall. See [Troubleshoot QUIC acquisition and blocking](troubleshoot-global-secure-access-client-diagnostics-health-check#troubleshoot-quic-acquisition-and-blocking).
 
 ### Test DLP policies
 
@@ -345,7 +309,7 @@ This sample shows an event triggered by an ATP policy with blocked content. Chec
     "trafficType": "Internet",
     "transactionId": "55556666-ffff-7777-aaaa-8888bbbb9999",
     "transportProtocol": "TCP",
-    "userId": "ffffffff-eeee-dddd-cccc-bbbbbbbbbbb0",
+    "userId": "00aa00aa-bb11-cc22-dd33-44ee44ee44ee",
     "userPrincipalName": "user@contoso.com",
     "vendorNames": "Netskope"
 }
@@ -382,7 +346,7 @@ If you configured TLS inspection correctly, waited at least 10 minutes after con
 
 ### TLS inspection only works on some sites
 
-The Global Secure Access client doesn't currently intercept requests that use the QUIC protocol. The Global Secure Access client has a check for QUIC status within **Advanced diagnostics** &gt; **Health check**. To disable QUIC in your browser, see [QUIC not supported for Internet Access](troubleshoot-global-secure-access-client-diagnostics-health-check#quic-not-supported-for-internet-access).
+TLS inspection doesn't inspect QUIC traffic. Cloud firewall can acquire and block QUIC traffic so that HTTP applications that support fallback can use HTTP/2 or HTTP/1.1 over TCP. Known client issues can also cause QUIC connectivity failures on some platforms even when a firewall rule allows the traffic; those failures don't establish that inspection is enforced. Verify acquisition and a matching cloud firewall **Block** decision. Applications without fallback might lose connectivity. For configuration and health check considerations, see [Troubleshoot QUIC acquisition and blocking](troubleshoot-global-secure-access-client-diagnostics-health-check#troubleshoot-quic-acquisition-and-blocking).
 
 ### Check which Netskope web category a URL maps to
 

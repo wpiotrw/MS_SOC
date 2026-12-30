@@ -1,58 +1,11 @@
 ---
-layout: Conceptual
 title: Collection policies policy reference | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/collection-policies-policy-reference
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords: CSH
-ms.author: brenle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-11-12T00:00:00.0000000Z
-audience: Admin
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-collection-policies
-search.appverid:
-- MET150
-- SPO160
-ms.collection:
-- highpri
-- purview-compliance
-- SPO_Content
-recommendations: false
 description: Collection policy component and configuration reference. This article provides a detailed anatomy of a collection policy.
-ms.custom: seo-marvel-apr2021
-ai-usage: ai-assisted
-locale: en-us
-document_id: b19a59e1-37c5-1732-ccd8-d8d35dbd3cf7
-document_version_independent_id: b19a59e1-37c5-1732-ccd8-d8d35dbd3cf7
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/collection-policies-policy-reference.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: collection-policies-policy-reference
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/collection-policies-policy-reference.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5287f575-02f0-405f-92b7-800456526b0c
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/06e86142-34c2-4b94-ab9c-9477c21f7152
+canonicalUrl: https://learn.microsoft.com/en-us/purview/collection-policies-policy-reference
 platformId: c7420f63-d166-d06a-8710-0a772b8ebe5c
 ---
 
-# Collection policies policy reference | Microsoft Learn
+# Collection policies policy reference
 
 Microsoft Purview collection policies have many components to configure. To create an effective policy, you need to understand the purpose of each component and how its configuration alters the behavior of the policy. This article provides a detailed anatomy of a collection policy.
 

@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Export, configure, and view audit log records | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/audit-log-export-records
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to export, configure, and view Microsoft 365 audit log records. Follow step-by-step instructions to analyze and transform audit data efficiently.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-19T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-audit
-ms.collection:
-- purview-compliance
-- audit
-search.appverid:
-- MOE150
-- MET150
-ms.custom: msecd-doc-authoring-1014, seo-marvel-apr2020, sfi-image-nochange
-ai-usage: ai-assisted
-locale: en-us
-document_id: 43912a28-5350-5cc2-9156-66bf0f8a66dd
-document_version_independent_id: 43912a28-5350-5cc2-9156-66bf0f8a66dd
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/audit-log-export-records.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: audit-log-export-records
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/audit-log-export-records.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/audit-log-export-records
 platformId: 07113a16-44fa-1108-f21d-9add0b9d4e49
 ---
 
-# Export, configure, and view audit log records | Microsoft Learn
+# Export, configure, and view audit log records
 
 When you search the audit log and download the search results to a comma-separated value (.csv) file, the file contains a column named **AuditData**. This column holds extra information about each event. The data in this column is formatted as a JSON object. This object contains multiple properties that appear as *property:value* pairs separated by commas. You can use the JSON transform feature in the Power Query Editor in Excel to split each property in the JSON object in the **AuditData** column into multiple columns so that each property has its own column. This feature lets you sort and filter on one or more of these properties, which can help you quickly locate the specific auditing data you're looking for.
 

@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Create and manage cases in eDiscovery | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-cases-manage
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to create and manage Microsoft Purview eDiscovery cases, add data sources, configure case settings, and manage case status.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-09-19T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1028
-locale: en-us
-document_id: ecfa284f-ed46-a12c-5f53-36df57805cbc
-document_version_independent_id: ecfa284f-ed46-a12c-5f53-36df57805cbc
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/edisc-cases-manage.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: edisc-cases-manage
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/edisc-cases-manage.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
+canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-cases-manage
 platformId: a49ca72c-7394-095c-c7d9-a93071b7370e
 ---
 
-# Create and manage cases in eDiscovery | Microsoft Learn
+# Create and manage cases in eDiscovery
 
 After setting up Microsoft Purview eDiscovery and [assigning permissions to eDiscovery managers](edisc-get-started#step-1-assign-permissions) in your organization who manage cases, create and manage a case for escalation activities or investigation requests.
 

@@ -1,62 +1,11 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Manage the lifecycle of personal environments and Copilot Managed Runtime apps - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/personal-environments-lifecycle-copilot-managed-runtime?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
+title: Manage the lifecycle of personal environments and Copilot Managed Runtime apps | Microsoft Learn
 description: Learn what happens to Copilot Managed Runtime apps when their owner leaves, and how to hand over the apps, their data, and their personal environment.
-author: sidhartg
-ms.author: sidhartg
-ms.reviewer: jadaphillips
-ms.component: pa-admin
-ms.topic: how-to
-ms.service: microsoft-365
-ms.subservice: managed-apps-admin
-ms.date: 2026-11-17T00:00:00.0000000Z
-ai-usage: ai-assisted
-manager: tapanm
-search.audienceType:
-- admin
-locale: en-us
-document_id: be6445cf-9287-0ee1-e8a0-aef1ba2e87e6
-document_version_independent_id: be6445cf-9287-0ee1-e8a0-aef1ba2e87e6
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/manage/apps/personal-environments-lifecycle-copilot-managed-runtime.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/manage/apps/personal-environments-lifecycle-copilot-managed-runtime
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
-monikers:
-- o365-21vianet
-- o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/manage/apps/personal-environments-lifecycle-copilot-managed-runtime.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e6f942e8-55a7-4c86-b8e3-7456508ea850
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/0ceb3227-2ff7-4d97-8e75-3d7b9ccc937a
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f1834696-48d6-470d-966b-6ee418881596
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/4d680e1a-c470-4772-a236-5c714bd09be0
+canonicalUrl: https://learn.microsoft.com/en-us/copilot/managed-runtime/admin/apps/personal-environments-lifecycle-copilot-managed-runtime
 platformId: d6211930-34a6-3b4e-6242-f350af231609
 ---
 
-# Manage the lifecycle of personal environments and Copilot Managed Runtime apps - Microsoft 365 admin | Microsoft Learn
+# Manage the lifecycle of personal environments and Copilot Managed Runtime apps
 
 When a maker builds an app with Copilot Managed Runtime, for example in Copilot Cowork, Copilot Studio, or the Copilot Managed Runtime CLI, the app is created in the maker's personal environment by default. The maker owns the app and is the environment's only admin. When the maker leaves your organization, the environment and its apps stay behind. People might still use the apps every day, but nobody else can change an app unless the maker gave them edit access, and apps that rely on the departed user's credentials or files can stop working.
 
@@ -109,8 +58,8 @@ People can rely on the apps in a personal environment every day. Include persona
 
 These practices make departures easier to handle:
 
-- Give apps that other people rely on a second owner, so someone else can maintain them after the maker leaves. To add an owner, run `ms admin add owner`, as described in Step 3. Makers can also give a teammate edit access by running `ms app share <teammate's email address> --access edit` in the app's directory. Learn more in [Share a Copilot Managed Runtime app with users and groups](/en-us/microsoft-365/copilot-managed-runtime/developer/apps/share-app).
-- Build apps that a team will rely on in a shared environment that the team owns, instead of in a personal environment. Makers can choose a different environment only in the CLI, by running `ms app create` with the `--environment-id` parameter. In that environment, turn on the **Allow app creation with the Copilot Managed Runtime command line interface (CLI)** setting, and make sure the makers have permission to create and update apps. Learn more in [Control whether apps can be created using the CLI](/en-us/microsoft-365/admin/manage/apps/governance#control-whether-apps-can-be-created-using-the-cli).
+- Give apps that other people rely on a second owner, so someone else can maintain them after the maker leaves. To add an owner, run `ms admin add owner`, as described in Step 3. Makers can also give a teammate edit access by running `ms project assign <teammate's email address> --role contributor` in the app's directory. Learn more in [Share a Copilot Managed Runtime app with users and groups](../../developer/apps/share-app).
+- Build apps that a team will rely on in a shared environment that the team owns, instead of in a personal environment. Makers can choose a different environment only in the CLI, by running `ms app create` with the `--environment-id` parameter. In that environment, turn on the **Allow app creation with the Copilot Managed Runtime command line interface (CLI)** setting, and make sure the makers have permission to create and update apps. Learn more in [Control whether apps can be created using the CLI](governance#control-whether-apps-can-be-created-using-the-cli).
 - Ask makers to keep the data that apps use in a SharePoint site or another data source that the team owns, rather than in their OneDrive.
 - Prefer connections where each user signs in with their own account. If an app needs a shared connection, create it with an account that your team manages rather than a person's account, and give that account access only to the data the app needs.
 - Add Copilot Managed Runtime apps to your offboarding checklist. Before you delete a person's account, check which apps they own, and hand them over while their connections still work.
@@ -119,7 +68,7 @@ These practices make departures easier to handle:
 ## Before you begin
 
 - You need the Global Administrator or Power Platform Administrator role to view, block, and delete Copilot Managed Runtime apps in the Microsoft 365 admin center, to change their owners with the Copilot Managed Runtime CLI, and to manage the personal environment in the Power Platform admin center. The AI Administrator, AI Reader, and Global Reader roles can view apps but can't change them.
-- To change an app's owners, install the Copilot Managed Runtime CLI, and sign in by running `ms auth login`. Learn more in [Install the Copilot Managed Runtime CLI](/en-us/microsoft-365/copilot-managed-runtime/developer/apps/quickstart-managed-apps-cli#install-the-copilot-managed-runtime-cli).
+- To change an app's owners, install the Copilot Managed Runtime CLI, and sign in by running `ms auth login`. Learn more in [Install the Copilot Managed Runtime CLI](../../developer/apps/quickstart-managed-apps-cli#install-the-copilot-managed-runtime-cli).
 - For the PowerShell steps, install the Microsoft.PowerApps.Administration.PowerShell module, which requires Windows PowerShell 5.x. Learn more in [PowerShell support for Power Apps](/en-us/power-platform/admin/powerapps-powershell).
 - Get the Microsoft Entra object IDs of the departed user and the new owner. Several steps need them, and a deleted user's email address might not resolve.
 - Choose the new owner. In most cases, choose the departed employee's manager, the same person who gets access to the employee's OneDrive by default. If an app belongs to another team, choose the person who will maintain it. Learn more in [OneDrive retention and deletion](/en-us/sharepoint/retention-and-deletion).
@@ -163,7 +112,7 @@ Then decide what to do with each app:
 | Apps that only the departed user used, or that nobody uses anymore | Block them, and let them be deleted with the environment in step 6. |
 | Apps you're not sure about | Reassign them, and let the new owner decide before you delete the environment. |
 
-To block an app, select it in **Apps** &gt; **All apps**, and then select **Block**. People who try to open a blocked app see that it's blocked. Blocking keeps the app and its data, and you can unblock the app later. Learn more in [View and oversee apps in Copilot Managed Runtime across your tenant](/en-us/microsoft-365/admin/manage/apps/inventory).
+To block an app, select it in **Apps** &gt; **All apps**, and then select **Block**. People who try to open a blocked app see that it's blocked. Blocking keeps the app and its data, and you can unblock the app later. Learn more in [View and oversee apps in Copilot Managed Runtime across your tenant](inventory).
 
 ### Step 2: Give the new owner admin access
 
@@ -231,7 +180,7 @@ After you reassign an app:
 
 If you can't reassign an app right away:
 
-- Find out whether someone can already maintain the app. If the departed user gave someone edit access, that person can keep working on the app's source code. They find the app by running `ms app list --permission edit`, and get its source code by running `ms app clone --app <app ID>`. Learn more in [Collaborate on an app](/en-us/microsoft-365/copilot-managed-runtime/developer/apps/collaborate-on-app).
+- Find out whether someone can already maintain the app. If the departed user gave someone edit access, that person can keep working on the app's source code. They find the app by running `ms app list --permission edit`, and get its source code by running `ms app clone --app <app ID>`. Learn more in [Collaborate on an app](../../developer/apps/collaborate-on-app).
 - Keep the apps that people rely on, and the personal environment that holds them. Deleting the environment deletes the apps in it.
 - Block apps that shouldn't run without an owner. Blocking stops people from opening an app but keeps the app and its data, so you can unblock it after you reassign it.
 
@@ -253,7 +202,7 @@ To see what an app connects to, select it in **Apps** &gt; **All apps**, and the
 
 By default, each person who uses an app signs in with their own connection. A maker can also add a shared connection. With a shared connection, the app accesses the data source with the connection's credentials instead of each user's. If those credentials stop working, the connection stops working for everyone.
 
-To find out whether an app uses a shared connection, someone with edit access checks the app's `ms.config.json` file. A shared connection has a `sharedConnectionId` under `connectionReferences`. If the departed user created the connection, that person adds the data source again with a connection they own by running `ms app add data-source`, and then builds and deploys the app. Learn more in [Use shared connections in an app](/en-us/microsoft-365/copilot-managed-runtime/developer/apps/shared-connections).
+To find out whether an app uses a shared connection, someone with edit access checks the app's `ms.config.json` file. A shared connection has a `sharedConnectionId` under `connectionReferences`. If the departed user created the connection, that person adds the data source again with a connection they own by running `ms app add data-source`, and then builds and deploys the app. Learn more in [Use shared connections in an app](../../developer/apps/shared-connections).
 
 #### Keep the source code
 
@@ -262,7 +211,7 @@ Each app's source code is in a Git repository, either one that the platform mana
 - For a repository that the platform manages, someone with edit access keeps a copy by running `ms app clone --app <app ID>`.
 - For a repository in GitHub, give the new owner access to it in GitHub, and keep a copy with `git clone`.
 
-Deleting an app with `ms app delete` doesn't delete its Git repository immediately. It could take several hours before the repo is purged completely.
+Deleting an app with [`ms app delete`](../../developer/apps/ms-cli-command-reference#ms-app-delete) doesn't delete its project or Git repository. To delete the project, all its contained objects, and its platform-managed repository, use [`ms project delete`](../../developer/apps/ms-cli-command-reference#ms-project-delete).
 
 ### Step 5: Delete the personal environment
 
@@ -319,4 +268,4 @@ It depends on what they do with the apps:
 - To build apps in Copilot Cowork, a user needs a Microsoft Copilot license and Copilot Credits.
 - To build apps in Copilot Studio, no Copilot license is required. Building uses Copilot Credits billed to the environment through Copilot Studio billing.
 
-Learn more in [Copilot Managed Runtime licensing FAQ](/en-us/microsoft-365/admin/manage/apps/licensing-faq).
+Learn more in [Copilot Managed Runtime licensing FAQ](licensing-faq).

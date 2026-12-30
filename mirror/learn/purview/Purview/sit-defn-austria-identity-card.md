@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: Austria identity card entity definition | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-austria-identity-card
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2023-09-13T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sit-definitions
-ms.collection:
-- purview-compliance
-recommendations: false
 description: Austria identity card sensitive information type entity definition.
-locale: en-us
-document_id: e81fb1cb-0ced-2367-25db-321206ab193c
-document_version_independent_id: e81fb1cb-0ced-2367-25db-321206ab193c
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-defn-austria-identity-card.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-defn-austria-identity-card
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-defn-austria-identity-card.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8b896464-3b7d-4e1f-84b0-9bb45aeb5f64
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b1d2d671-9549-46e8-918c-24349120dbf5
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-austria-identity-card
 platformId: 8dbc2c3b-be84-670b-888f-33919f49278f
 ---
 
-# Austria identity card entity definition | Microsoft Learn
+# Austria identity card entity definition
 
 ## Format
 

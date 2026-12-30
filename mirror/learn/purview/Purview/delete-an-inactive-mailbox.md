@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Delete an inactive mailbox | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/delete-an-inactive-mailbox
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.date: 2026-08-05T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-mailboxes
-ms.collection:
-- purview-compliance
-search.appverid:
-- MOE150
-- MET150
-ms.assetid: f5caf497-5e8d-4b7a-bfff-d02942f38150
-ms.custom:
-- seo-marvel-apr2020
 description: When you no longer need to preserve the contents of a Microsoft 365 inactive mailbox, you can permanently delete the inactive mailbox.
-locale: en-us
-document_id: 54839a5d-4512-1569-3421-f07ae06d4812
-document_version_independent_id: 54839a5d-4512-1569-3421-f07ae06d4812
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/delete-an-inactive-mailbox.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: delete-an-inactive-mailbox
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/delete-an-inactive-mailbox.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cf9b82c5-b6dc-45f3-b005-b1bc5fc03bea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0c85d34e-bfd2-4466-957c-f0b61e9692df
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
+canonicalUrl: https://learn.microsoft.com/en-us/purview/delete-an-inactive-mailbox
 platformId: a453ee46-d713-4e83-904d-32b47fe008cc
 ---
 
-# Delete an inactive mailbox | Microsoft Learn
+# Delete an inactive mailbox
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

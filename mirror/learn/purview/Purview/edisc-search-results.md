@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Evaluate and refine search results in eDiscovery | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-search-results
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about evaluating and refining search results for a case in eDiscovery in the Microsoft Purview portal.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-29T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-locale: en-us
-document_id: 83f405cf-64bb-f694-6120-b9133cf388c0
-document_version_independent_id: 83f405cf-64bb-f694-6120-b9133cf388c0
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/edisc-search-results.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: edisc-search-results
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/edisc-search-results.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-search-results
 platformId: 9203e1f7-a5cb-78af-e1eb-768262a3d2d3
 ---
 
-# Evaluate and refine search results in eDiscovery | Microsoft Learn
+# Evaluate and refine search results in eDiscovery
 
 Evaluating and refining your search results is an important step in your eDiscovery investigation. The search query you configure and the results that return help you determine if you discover items and information applicable to your investigation or if you need to modify your search to try to discover additional pertinent items. This initial search of items and initial review of information helps you determine what actions are required after you finalize your search parameters.
 

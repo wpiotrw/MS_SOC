@@ -1,44 +1,7 @@
 ---
-layout: Landing
 title: Configuration Manager hotfixes - Configuration Manager | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/intune/configmgr/hotfix/
-summary: Knowledge Base articles for Microsoft Configuration Manager hotfixes, update rollups, and summary articles for new releases.
-author: iceorbital
-ms.author: acabello
-breadcrumb_path: /intune/breadcrumb/toc.json
-uhfHeaderId: MSDocsHeader-Intune
-feedback_system: Standard
-ms.service: configuration-manager
-feedback_product_url: https://feedbackportal.microsoft.com/feedback/forum/4669adfc-ee1b-ec11-b6e7-0022481f8472
-ms.reviewer:
-- umaikhan
-- brianhun
-- payur
-- hugowu
-- qiani
 description: Knowledge Base articles for Microsoft Configuration Manager hotfixes, update rollups, and summary articles for new releases.
-ms.subservice: core-infra
-ms.topic: landing-page
-ms.date: 2026-11-03T00:00:00.0000000Z
-locale: en-us
-document_id: 44b6e3c1-c0ff-b9ab-b751-be915f43213c
-document_version_independent_id: 78df709e-f702-5cae-1539-89231a720345
-original_content_git_url: https://github.com/MicrosoftDocs/memdocs-pr/blob/live/intune/configmgr/hotfix/index.yml
-site_name: Docs
-depot_name: MSDN.memdocs
-page_type: landing
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: configmgr/hotfix/index
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: intune/configmgr/hotfix/index.yml
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/4c50f262-d533-4ba4-9d4a-08899ec3a3d1
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/6a8c83be-f1de-4e90-bde0-bd097999a60c
+canonicalUrl: https://learn.microsoft.com/en-us/intune/configmgr/hotfix/
 platformId: f6d26c70-ac65-56fa-5c31-6ec9a53008df
 ---
 
@@ -64,6 +27,7 @@ Knowledge Base articles for Microsoft Configuration Manager hotfixes, update rol
 - [KB 39398030 Security update for scripts, SMS Provider, MPE, and DDR](2603/39398030)
 - [KB 39169655 Update rollup for Microsoft Configuration Manager version 2603](2603/39169655)
 - [KB 40345593 Bulk registration token verification fails after 2603 update rollup](2603/40345593)
+- [KB 40430090 Security update for Configuration Manager 2603 and 2509](2603/40430090)
 
 ## Configuration Manager 2509
 
@@ -76,6 +40,7 @@ Knowledge Base articles for Microsoft Configuration Manager hotfixes, update rol
 - [KB 37864969 Second update rollup for Microsoft Configuration Manager version 2509](2509/37864969)
 - [KB 38982839 Security update for the SMS Provider and administration service](2603/38982839)
 - [KB 39398030 Security update for scripts, SMS Provider, MPE, and DDR](2603/39398030)
+- [KB 40430090 Security update for Configuration Manager 2603 and 2509](2603/40430090)
 
 ## Configuration Manager 2503
 

@@ -1,45 +1,11 @@
 ---
-layout: Conceptual
 title: Classic Microsoft Purview governance portal | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/use-microsoft-purview-governance-portal
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: This article describes how to use the classic Microsoft Purview governance portal.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: nayenama
-ms.service: purview
-ms.subservice: purview-data-governance-classic
-ms.topic: how-to
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: sfi-image-nochange, msecd-doc-authoring-1030
-locale: en-us
-document_id: 33acbd81-de88-e353-0b54-01d7d536445d
-document_version_independent_id: 33acbd81-de88-e353-0b54-01d7d536445d
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/legacy/use-microsoft-purview-governance-portal.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: legacy/use-microsoft-purview-governance-portal
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/legacy/use-microsoft-purview-governance-portal.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/use-microsoft-purview-governance-portal
 platformId: 6b5e8328-df16-5756-95a7-13c883e53a6b
 ---
 
-# Classic Microsoft Purview governance portal | Microsoft Learn
+# Classic Microsoft Purview governance portal
 
 Important
 

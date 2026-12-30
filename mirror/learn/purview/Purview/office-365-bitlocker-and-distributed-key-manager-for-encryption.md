@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: BitLocker for encryption | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/office-365-bitlocker-and-distributed-key-manager-for-encryption
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2023-09-08T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-encryption
-search.appverid:
-- MET150
-ms.collection:
-- Strat_O365_Enterprise
-- purview-compliance
-- Strat_O365_Enterprise
 description: Learn about how Office 365 uses BitLocker encryption, reducing the potential for data theft due to lost or stolen computers and disks.
-ms.custom: seo-marvel-apr2020
-locale: en-us
-document_id: 7455cb2b-04fe-6608-1073-0c835a0d1836
-document_version_independent_id: 7455cb2b-04fe-6608-1073-0c835a0d1836
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/office-365-bitlocker-and-distributed-key-manager-for-encryption.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: office-365-bitlocker-and-distributed-key-manager-for-encryption
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/office-365-bitlocker-and-distributed-key-manager-for-encryption.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cf9b82c5-b6dc-45f3-b005-b1bc5fc03bea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/6ab06385-661e-4214-8870-bbe4071c960d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0c85d34e-bfd2-4466-957c-f0b61e9692df
-- https://authoring-docs-microsoft.poolparty.biz/devrel/131ba09e-4280-4ae7-8622-1f9f1c0daad1
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/office-365-bitlocker-and-distributed-key-manager-for-encryption
 platformId: 2a1edcb6-4098-da0a-f05c-37587b91a0a3
 ---
 
-# BitLocker for encryption | Microsoft Learn
+# BitLocker for encryption
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

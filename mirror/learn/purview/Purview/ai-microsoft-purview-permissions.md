@@ -1,51 +1,11 @@
 ---
-layout: Conceptual
 title: Permissions for Microsoft Purview Data Security Posture Management for AI (classic) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ai-microsoft-purview-permissions
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.reviewer: helenachen-microsoft
-ms.service: purview
-ms.update-cycle: 180-days
-ms.date: 2026-04-01T00:00:00.0000000Z
-audience: Admin
-ms.topic: concept-article
-ms.collection:
-- highpri
-- m365copilot
-- msec-ai-copilot
 description: Identify the roles and role groups required for activities in Microsoft Purview Data Security Posture Management for AI (classic).
-ms.custom: sfi-ga-nochange
-locale: en-us
-document_id: 42e03c02-6788-0b1a-a0b1-02a40a2940de
-document_version_independent_id: 42e03c02-6788-0b1a-a0b1-02a40a2940de
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ai-microsoft-purview-permissions.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ai-microsoft-purview-permissions
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ai-microsoft-purview-permissions.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57eae307-c3a1-4cac-b645-1a899934bac8
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ee561821-1ac7-45a8-9409-6ba5eb7a5b97
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ai-microsoft-purview-permissions
 platformId: 5cdf1527-76d7-0247-106d-dfbacce6203b
 ---
 
-# Permissions for Microsoft Purview Data Security Posture Management for AI (classic) | Microsoft Learn
+# Permissions for Microsoft Purview Data Security Posture Management for AI (classic)
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

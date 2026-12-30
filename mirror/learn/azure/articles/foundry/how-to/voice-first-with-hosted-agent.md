@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Use a hosted agent as the conversation engine in a voice agent - Microsoft Foundry | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/how-to/voice-first-with-hosted-agent
-breadcrumb_path: ../../breadcrumb/azure-ai/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/133/azure
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure-ai-foundry
-ms.suite: office
-author: knitvoger
-learn_banner_products:
-- azure
-manager: mcleans
-ms.author: wujin
-ms.collection: ce-skilling-ai-copilot
-ms.update-cycle: 90-days
-ms.service: microsoft-foundry
 description: Learn how to create a voice agent in Microsoft Foundry that uses a hosted agent as its conversation engine, including deployment and SDK setup.
-ms.date: 2026-11-13T00:00:00.0000000Z
-ms.topic: how-to
-ms.subservice: foundry-agent-service
-ms.custom: doc-kit-assisted
-ai-usage: ai-assisted
-locale: en-us
-document_id: 3c5040c9-e9e7-7df2-a627-78c93550619e
-document_version_independent_id: 58fb54bb-4fe8-6caa-a260-434b43d66dd5
-original_content_git_url: https://github.com/MicrosoftDocs/azure-ai-docs-pr/blob/live/articles/foundry/how-to/voice-first-with-hosted-agent.md
-site_name: Docs
-depot_name: Learn.azure-ai
-page_type: conceptual
-toc_rel: ../toc.json
-asset_id: foundry/how-to/voice-first-with-hosted-agent
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/foundry/how-to/voice-first-with-hosted-agent.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/64b65f6c-101f-411a-9b83-9f577fab52d0
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1a667fd1-8145-4b11-af0f-9f5de205a6e5
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/how-to/voice-first-with-hosted-agent
 platformId: eddbf1ea-d82c-85f0-88e6-671df88141cd
 ---
 
-# Use a hosted agent as the conversation engine in a voice agent - Microsoft Foundry | Microsoft Learn
+# Use a hosted agent as the conversation engine in a voice agent - Microsoft Foundry
 
 In this article, you create a voice agent in Microsoft Foundry that uses a hosted agent as its conversation engine. You keep conversation logic in your application code while Voice Live provides the managed speech experience.
 
@@ -538,7 +493,7 @@ async def check_connection():
 asyncio.run(asyncio.wait_for(check_connection(), timeout=10))
 ```
 
-Reference: [AsyncBetaRealtime.connect](/en-us/python/api/azure-ai-projects/azure.ai.projects.aio.operations.asyncbetarealtime#azure-ai-projects-aio-operations-asyncbetarealtime-connect).
+Reference: [AsyncRealtime.connect](/en-us/python/api/azure-ai-projects/azure.ai.projects.aio.operations.asyncrealtime#azure-ai-projects-aio-operations-asyncrealtime-connect).
 
 For microphone capture, playback, and interruption handling, reuse the audio-processing code in the [Python live-audio conversation sample](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ai/azure-ai-projects/samples/agents/voice/sample_voice_agent_realtime_audio_conversation_async.py). Install that sample's audio dependencies, including PyAudio and PortAudio. Its standalone entry point creates a model-backed agent; adapt its audio loop to connect to the voice agent created in this article instead of running its agent creation and cleanup steps.
 

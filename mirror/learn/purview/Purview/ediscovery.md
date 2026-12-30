@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Purview eDiscovery legacy solutions | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Microsoft Purview offers three eDiscovery tools that you can use to search for and export content found in different locations such as Exchange mailboxes, SharePoint and OneDrive for Business sites, Microsoft 365 Groups, Microsoft Teams, and Skype for Business conversations. eDiscovery (Standard) and eDiscovery (Premium) provide many additional features to help you manage your investigations.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2024-10-31T00:00:00.0000000Z
-audience: Admin
-ms.topic: solution-overview
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- m365solution-ediscovery
-- m365solution-overview
-- highpri
-- ediscovery
-search.appverid:
-- SPO160
-- MOE150
-- MET150
-locale: en-us
-document_id: c0368c57-e52c-14bf-a753-d46a313cd4f3
-document_version_independent_id: c0368c57-e52c-14bf-a753-d46a313cd4f3
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ediscovery.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ediscovery
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ediscovery.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery
 platformId: d4a6dbcf-1ecd-08ba-e07b-0c12774e9045
 ---
 
-# Microsoft Purview eDiscovery legacy solutions | Microsoft Learn
+# Microsoft Purview eDiscovery legacy solutions
 
 Caution
 

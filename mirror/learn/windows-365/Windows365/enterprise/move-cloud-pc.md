@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Cloud PC Move | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/windows-365/enterprise/move-cloud-pc
-breadcrumb_path: /windows-365/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedbackportal.microsoft.com/feedback/forum/6ab53114-95ab-ec11-9840-000d3a1c7d74
-uhfHeaderId: MSDocsHeader-Windows365
 description: Learn how to move Windows 365 Cloud PCs to a different region or network by using the Move device action or a provisioning policy.
-keywords: 
-author: ErikjeMS
-ms.author: ashleyvarma
-manager: dougeby
-ms.date: 2026-11-10T00:00:00.0000000Z
-ms.topic: how-to
-ms.service: windows-365
-ms.subservice: windows-365-enterprise
-ms.localizationpriority: high
-ms.assetid: 
-ms.reviewer: mattsha
-ms.suite: ems
-search.appverid: MET150
-ms.custom: intune-azure; get-started
-ms.collection:
-- M365-identity-device-management
-- tier2
-locale: en-us
-document_id: c5ae470a-3468-2f55-f302-47111eb94936
-document_version_independent_id: c5ae470a-3468-2f55-f302-47111eb94936
-original_content_git_url: https://github.com/MicrosoftDocs/windows-cloud-pr/blob/live/Windows365/enterprise/move-cloud-pc.md
-site_name: Docs
-depot_name: Learn.Windows365
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: enterprise/move-cloud-pc
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Windows365/enterprise/move-cloud-pc.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/72cb4d1c-66f7-4281-99d5-e04a64d084fc
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57eae307-c3a1-4cac-b645-1a899934bac8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c450d479-44e5-4a9c-9b93-e6f9b69dd42d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d9ebaec0-4879-449e-9781-0afdce99fe0a
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ee561821-1ac7-45a8-9409-6ba5eb7a5b97
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e273b0-a43e-4cc8-9bf9-67d4d6a1e869
+canonicalUrl: https://learn.microsoft.com/en-us/windows-365/enterprise/move-cloud-pc
 platformId: 8a5a15d0-4c7a-d0a5-0e4b-3bfa32ab113b
 ---
 
-# Cloud PC Move | Microsoft Learn
+# Cloud PC Move
 
 Note
 
@@ -71,7 +26,8 @@ Moving Cloud PCs doesn't result in reprovisioning.
 
 Important
 
-A Cloud PC is unavailable while it's being moved, and connected users can be disconnected. Users aren't notified automatically, so tell them in advance to save their work and sign out. After a Cloud PC is moved to a new region or ANC, its [restore points](restore-overview) in the previous region or ANC are deleted and no longer accessible.
+- **User downtime:** A Cloud PC is unavailable while it's being moved, and connected users are disconnected. Users aren't notified automatically, so tell them in advance to save their work and sign out.
+- **Point-in-time restore points are deleted:** Moving a Cloud PC to a different region or network permanently deletes all existing [restore points](restore-overview) from its previous location (for both Microsoft-hosted networks and ANCs). You can't restore a moved Cloud PC to a point in time before the move.
 
 ## Choose how to move Cloud PCs
 
@@ -219,6 +175,7 @@ Track the status of a move in the [Cloud PC actions report](report-cloud-pc-acti
 
 ### After a move
 
+- All [restore points](restore-overview) from the Cloud PC's previous region or network are deleted and no longer accessible. You can't restore the Cloud PC to a point in time before the move until a new restore point is created after the move completes.
 - The provisioning policy and the settings it uses for new Cloud PCs don't change. A Cloud PC that you move can have a different region or network than its provisioning policy specifies.
 - If you [reprovision](reprovision-cloud-pc) a Cloud PC after you move it, the Cloud PC is reprovisioned based on the region and network in its provisioning policy, so it can return to its previous location. Review the policy before you reprovision a Cloud PC that you moved. To change a Cloud PC's region or network, use Move.
 - A move can show as completed before the Cloud PC is connectable. Before you tell users that the move is finished, confirm that the Cloud PC is available and that a user can connect.
@@ -237,8 +194,8 @@ Track the status of a move in the [Cloud PC actions report](report-cloud-pc-acti
 | **Move** isn't available | Confirm that you have the **Cloud PCs** &gt; **Relocate** permission, that the Cloud PC is an Enterprise Cloud PC with a **Provisioned** status, that it isn't GPU-enabled, and that it doesn't have another action in progress. Cloud PCs that have an unsupported third-party agent can't be moved. |
 | No destination ANC appears | Confirm that a healthy and compatible ANC exists for the join type of the Cloud PC. |
 | Validation prevents you from submitting the move | Review the message, remove unsupported Cloud PCs from your selection, or select a compatible destination. For example, you can't move a Microsoft Entra hybrid joined Cloud PC to a Microsoft-hosted network. |
-| The move failed | Open the action details. If **Retry** is available, correct the reported condition, and then retry the action. |
-| The move stays pending or doesn't complete | Network settings on the Cloud PC, such as a VPN, proxy, or secure web gateway, can block the connectivity that Windows 365 needs. Confirm that these settings allow access to the required endpoints. See [Network requirements for Windows 365](requirements-network). If the move still doesn't progress, contact Microsoft Support. |
+| The move failed | Open **Devices** &gt; **Monitor** &gt; **Cloud PC actions** and select the failed action to view details. Confirm no other Cloud PC action, restore, or disaster recovery operation is running on the device. If a background snapshot or overlapping operation was in progress when the move started, wait 15–30 minutes and then select **Retry** (or start a new move). If **Retry** is available after fixing a reported network or configuration issue, retry the action. |
+| The move stays pending or doesn't complete | Guest OS network settings—such as custom DNS server overrides, a VPN, a proxy, or a secure web gateway—can block connectivity that Windows 365 requires during or after a move (especially when moving from an ANC to a Microsoft-hosted network, where Azure's default DHCP DNS must remain reachable). Confirm that guest policies allow the [network requirements for Windows 365](requirements-network). If the move still doesn't progress, contact Microsoft Support. |
 | The move completed, but the Cloud PC isn't available | Wait for the connection status to update, and review the action details. If users connect by using Windows App, ask them to refresh their workspace. If the Cloud PC stays unavailable, contact Microsoft Support. |
 | A Cloud PC returns to its previous location after you reprovision it | Reprovisioning uses the region and network in the provisioning policy. To change the location of a Cloud PC, use Move. |
 

@@ -1,48 +1,11 @@
 ---
-layout: Conceptual
 title: Business terms approval workflow | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-workflow-business-terms-approval
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: This article describes how to create and manage workflows to approve business terms in Microsoft Purview.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: nayenama
-ms.service: purview
-ms.subservice: purview-data-map-classic
-ms.topic: how-to
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom:
-- template-how-to
-- sfi-image-nochange
-- msecd-doc-authoring-1030
-locale: en-us
-document_id: fd9dea1b-fc3c-f125-29d4-07ea3e03554a
-document_version_independent_id: fd9dea1b-fc3c-f125-29d4-07ea3e03554a
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/legacy/how-to-workflow-business-terms-approval.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: legacy/how-to-workflow-business-terms-approval
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/legacy/how-to-workflow-business-terms-approval.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-workflow-business-terms-approval
 platformId: 9e5f527d-2a50-7868-e7e0-f071dbe61ba8
 ---
 
-# Business terms approval workflow | Microsoft Learn
+# Business terms approval workflow
 
 Important
 

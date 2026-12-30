@@ -1,88 +1,24 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Create DNS records for Microsoft using Windows-based DNS - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/dns/create-dns-records-using-windows-based-dns?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- NOCSH
-ms.author: frankroj
-author: frankroj
-manager: dansimp
-ms.date: 2026-06-16T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: m365-core
-ms.subservice: domains
-ms.localizationpriority: medium
-ms.collection:
-- Tier2
-- scotvorg
-- M365-subscription-management
-- Adm_O365
-- Adm_NonTOC
-- Adm_O365_Setup
-- operations-pod
-ms.custom:
-- AdminSurgePortfolio
-- AdminTemplateSet
-- domains
-search.appverid:
-- BCS160
-- MET150
-- MOE150
-ms.assetid: 9eec911d-5773-422c-9593-40e1147ffbde
+title: Create DNS records for Microsoft using Windows-based DNS | Microsoft Learn
 description: Learn to verify your domain and set up DNS records for email, Microsoft Teams Online, and other services at Windows-based DNS for Microsoft.
-locale: en-us
-document_id: d93d2308-0cb6-9479-f45b-7701a12dd0ee
-document_version_independent_id: e4038958-6a2b-a982-ccfd-37bf3d9b03a3
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/dns/create-dns-records-using-windows-based-dns.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/dns/create-dns-records-using-windows-based-dns
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/domains/create-dns-records-using-windows-based-dns?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/dns/create-dns-records-using-windows-based-dns.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/fc3f72c2-fb6f-4cea-95ee-b444e52254ee
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/f12cf087-582d-48ac-a085-0c19adf1e391
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f
-platformId: 382de8ec-de16-3914-c015-90919e716f42
+platformId: e3dbd208-90e8-503b-f257-7808f3db368b
 ---
 
-# Create DNS records for Microsoft using Windows-based DNS - Microsoft 365 admin | Microsoft Learn
+# Create DNS records for Microsoft using Windows-based DNS
 
 If you host your own DNS records using Windows-based DNS, follow the steps in this article to manually add the DNS records required for Microsoft 365 services such as email, Microsoft Teams, and device management. After you add these records in Windows based DNS, your domain is ready to work with Microsoft 365.
 
 To get started, you need to find your DNS records in Windows-based DNS so you can update them. Also, if you're planning to synchronize your on-premises Active Directory with Microsoft, see Non-routable email address used as a UPN in your on-premises Active Directory.
 
-Trouble with mail flow or other issues after adding DNS records, see [Troubleshoot issues after changing your domain name or DNS records](../get-help-with-domains/find-and-fix-issues).
+Trouble with mail flow or other issues after adding DNS records, see [Troubleshoot issues after changing your domain name or DNS records](find-and-fix-issues).
 
 Note
 
-When creating or updating DNS records, it typically takes about 15 minutes for DNS changes to take effect. However, it can occasionally take longer for a DNS record change to update across the Internet's DNS system. If you're having trouble with mail flow or other issues after adding DNS records, see [Find and fix issues after adding your domain or DNS records](../get-help-with-domains/find-and-fix-issues).
+When creating or updating DNS records, it typically takes about 15 minutes for DNS changes to take effect. However, it can occasionally take longer for a DNS record change to update across the Internet's DNS system. If you're having trouble with mail flow or other issues after adding DNS records, see [Find and fix issues after adding your domain or DNS records](find-and-fix-issues).
 
 ## Find your DNS records in Windows-based DNS
 
@@ -104,7 +40,7 @@ The procedures in this section assume that you started the process of [adding a 
 
 To add the TXT record for domain verification on your Windows Server DNS server, follow these steps:
 
-1. Get the **TXT** value specific for your domain from the [Microsoft 365 admin center](https://go.microsoft.com/fwlink/p/?linkid=2024339). For help on finding the value of your TXT record in the Microsoft 365 admin center, see [Gather the information you need to create DNS records](../get-help-with-domains/information-for-dns-records#step-1-find-the-txt-record-value-and-verify).
+1. Get the **TXT** value specific for your domain from the [Microsoft 365 admin center](https://go.microsoft.com/fwlink/p/?linkid=2024339). For help on finding the value of your TXT record in the Microsoft 365 admin center, see [Gather the information you need to create DNS records](information-for-dns-records#step-1-find-the-txt-record-value-and-verify).
 2. If not already open, open **DNS Manager** as described in Find your DNS records in Windows-based DNS.
 3. In **DNS Manager**, go to the **Action** menu and then select **Other New Records...**
 4. Under **Select a resource record type:** in the **Resource Record Type** window, select **Text (TXT)**, and then select **Create Record...**
@@ -125,12 +61,12 @@ To verify the record in the Microsoft 365 admin center, follow these steps:
 3. Under **Settings**, select [**Domains**](https://go.microsoft.com/fwlink/p/?linkid=834818).
 4. In the **Domains** page, select the ellipsis **⋮** next to the domain that you're verifying, and then select **Start setup**.
 
-    [![Screenshot of the Microsoft 365 admin center Domains page with the Start setup option selected to begin domain verification.](../../media/dns-ionos/ionos-domainconnects-2.png)](../../media/dns-ionos/ionos-domainconnects-2.png#lightbox)
+    [![Screenshot of the Microsoft 365 admin center Domains page with the Start setup option selected to begin domain verification.](media/create-dns-records-using-windows-based-dns/ionos-domainconnects-2.png)](media/create-dns-records-using-windows-based-dns/ionos-domainconnects-2.png#lightbox)
 5. In the **Verify you own your domain** page, make sure **Add a TXT record to the domain's DNS records** is selected, and then select **Continue**.
 6. On the **Add a record to verify domain ownership** page, select **Verify**.
 7. After you verify domain ownership, the **How do you want to connect your domain?** page appears. The rest of the wizard walks you through adding additional DNS records to connect your domain to Microsoft 365 services. For more information, see the following article or the following sections in this article:
 
-    - [Connect to Microsoft services by adding DNS records](../get-help-with-domains/create-dns-records-at-any-dns-hosting-provider?&amp;tabs=manual#step-2-connect-to-microsoft-services-by-adding-dns-records).
+    - [Connect to Microsoft services by adding DNS records](create-dns-records-at-any-dns-hosting-provider?&amp;tabs=manual#step-2-connect-to-microsoft-services-by-adding-dns-records).
     - [Add an MX record to enable email delivery to Microsoft 365](create-dns-records-at-namecheap?&amp;tabs=email#add-an-mx-record-to-enable-email-delivery-to-microsoft-365).
     - [Add a CNAME record so email accounts are automatically set up in Outlook and other email clients](create-dns-records-at-namecheap?&amp;tabs=email#add-a-cname-record-so-email-accounts-are-automatically-set-up-in-outlook-and-other-email-clients).
     - [Add an SPF TXT record to help prevent email spam](create-dns-records-at-namecheap?&amp;tabs=email#add-an-spf-txt-record-to-help-prevent-email-spam).
@@ -139,13 +75,13 @@ To verify the record in the Microsoft 365 admin center, follow these steps:
 
 ## Non-routable email address used as a UPN in your on-premises Active Directory
 
-If you're planning to synchronize your on-premises Active Directory with Microsoft, make sure that the Active Directory user principal name (UPN) suffix is a valid domain suffix. Domain suffixes such as **@contoso.local** aren't supported. If you need to change your UPN suffix, see [How to prepare a non-routable domain for directory synchronization](../../enterprise/prepare-a-non-routable-domain-for-directory-synchronization).
+If you're planning to synchronize your on-premises Active Directory with Microsoft, make sure that the Active Directory user principal name (UPN) suffix is a valid domain suffix. Domain suffixes such as **@contoso.local** aren't supported. If you need to change your UPN suffix, see [How to prepare a non-routable domain for directory synchronization](../identity/prepare-a-non-routable-domain-for-directory-synchronization).
 
 ## Add MX record
 
 To add an MX record so email for your domain comes to Microsoft, follow these steps:
 
-1. Get the **MX** value specific for your domain from the [Microsoft 365 admin center](https://go.microsoft.com/fwlink/p/?linkid=2024339). For help on finding the value of your MX record in the Microsoft 365 admin center, see [Gather the information you need to create DNS records](../get-help-with-domains/information-for-dns-records#step-2-find-the-mx-record-value-for-email-and-more).
+1. Get the **MX** value specific for your domain from the [Microsoft 365 admin center](https://go.microsoft.com/fwlink/p/?linkid=2024339). For help on finding the value of your MX record in the Microsoft 365 admin center, see [Gather the information you need to create DNS records](information-for-dns-records#step-2-find-the-mx-record-value-for-email-and-more).
 
     The MX record looks like the following example:
 
@@ -229,7 +165,7 @@ To add the two SRV records that are required for Teams, follow these steps:
 
 ## Support
 
-If you don't find what you're looking for, check the [**Domains FAQ**](../setup/domains-faq).
+If you don't find what you're looking for, check the [**Domains FAQ**](domains-faq).
 
 Tip
 

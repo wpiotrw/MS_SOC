@@ -1,62 +1,21 @@
 ---
-layout: Conceptual
 title: Custom Authentication Extensions - Microsoft Entra External ID | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/external-id/customers/concept-custom-extensions
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://aka.ms/microsoftentraexternalid
-author: csmulligan
-ms.author: cmulligan
-ms.service: entra-external-id
-ms.subservice: external
-manager: dougeby
 description: Use Microsoft Entra External ID custom authentication extensions to customize attribute collection, email passcode delivery, and token issuance.
-ms.topic: concept-article
-ms.date: 2026-11-13T00:00:00.0000000Z
-ms.custom: it-pro, msecd-doc-authoring-1030
-ai-usage: ai-assisted
-locale: en-us
-document_id: 243a8eac-13bc-1757-4ca5-e6d429b81962
-document_version_independent_id: 5e474120-15a2-c09d-2d13-1cebc6bd0e62
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/external-id/customers/concept-custom-extensions.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: external-id/customers/concept-custom-extensions
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/external-id/customers/concept-custom-extensions.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c77bc83e-f0b0-4b63-836e-6630e606bf7c
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1ae5c491-970a-4062-8301-6336e69f9026
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1433a524-c01f-4b87-beab-670c040dea4f
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/b98eda1f-6af8-444f-bbfb-7f2366948cbc
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f2c3e52e-3667-4e8a-bf11-20b9eaccdc8c
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/312f1f05-a431-4193-8a4d-e6245d5966de
+canonicalUrl: https://learn.microsoft.com/en-us/entra/external-id/customers/concept-custom-extensions
 platformId: 8d1c591b-a280-bccb-c6c9-00db6877974b
 ---
 
-# Custom Authentication Extensions - Microsoft Entra External ID | Microsoft Learn
+# Custom Authentication Extensions - Microsoft Entra External ID
 
 Custom authentication extensions add business logic at specific events in Microsoft Entra External ID sign-up and sign-in flows. An extension listens for an event and calls a REST API endpoint where you define a workflow action. For example, an extension can validate submitted sign-up attributes or add claims from an external system before token issuance.
 
-**Applies to external tenants:** Feature support varies by authentication approach and API or SDK version. Compare Microsoft-hosted authentication, Embedded native authentication, and Bring Your Own UX (BYO UX) in the [authentication approach overview](concept-choose-authentication-approach). Check feature availability in the [authentication support matrix](concept-supported-features-customers#authentication-approach-supportability).
+**Applies to external tenants:** Compare Microsoft-hosted authentication, Embedded native authentication, and Bring Your Own UX (BYO UX) in the [authentication approach overview](concept-choose-authentication-approach). Check feature availability in the [authentication support matrix](concept-supported-features-customers#authentication-approach-supportability).
 
 ## Event coverage by authentication approach
 
-Important
-
-The Native Authentication API V2 is in preview. The [Native Authentication API V1](../../identity-platform/reference-native-authentication-api-v1) remains generally available. See the [Supplemental Terms of Use for Microsoft Azure Previews](https://azure.microsoft.com/support/legal/preview-supplemental-terms/) for legal terms that apply to preview features.
-
 Tenant, application, and user-flow configuration define the extension and the event listener. The event also needs a supported execution point in the selected integration. Sharing tenant policies doesn't imply that every authentication approach executes every event.
 
-Confirm event availability for your approach and API or SDK version in the [custom authentication extension event comparison](concept-supported-features-customers#custom-authentication-extension-applicability).
+Check which events your authentication approach supports in the [custom authentication extension event comparison](concept-supported-features-customers#custom-authentication-extension-applicability).
 
 Use the event's documented inputs and responses. Support for the four documented events doesn't establish password-migration hooks, password-update synchronization, or arbitrary context propagation. For architectural guidance, see [Choose an authentication approach](concept-choose-authentication-approach).
 

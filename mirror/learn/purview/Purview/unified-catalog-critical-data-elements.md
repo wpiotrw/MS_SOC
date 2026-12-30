@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Critical Data Elements in Unified Catalog (Preview) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/unified-catalog-critical-data-elements
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: sidontha
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-governance
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Learn how to create and manage critical data elements (preview) in governance domains in Microsoft Purview Unified Catalog.
-locale: en-us
-document_id: c4dd2a1c-8728-aa6b-2e90-2d11c3ca1667
-document_version_independent_id: c4dd2a1c-8728-aa6b-2e90-2d11c3ca1667
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/unified-catalog-critical-data-elements.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: unified-catalog-critical-data-elements
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/unified-catalog-critical-data-elements.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
+canonicalUrl: https://learn.microsoft.com/en-us/purview/unified-catalog-critical-data-elements
 platformId: f449b812-6f41-6105-1466-9e35022ab6b2
 ---
 
-# Critical Data Elements in Unified Catalog (Preview) | Microsoft Learn
+# Critical Data Elements in Unified Catalog (Preview)
 
 Important
 

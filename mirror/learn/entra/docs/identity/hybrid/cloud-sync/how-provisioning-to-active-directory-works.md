@@ -1,47 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Entra provisioning behavior (Preview) - Microsoft Entra ID | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/how-provisioning-to-active-directory-works
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedback.azure.com/d365community/forum/22920db1-ad25-ec11-b6e6-000d3a4f0789
-author: dhanyahk
-ms.author: dhanyahk
-ms.service: entra-id
-manager: mwongerapk
-ms.reviewer: marshmacy
-ms.subservice: hybrid-cloud-sync
-ms.topic: concept-article
-ms.date: 2026-08-19T00:00:00.0000000Z
 description: Learn how Microsoft Entra Cloud Sync matches, creates, updates, disables, and deletes users, groups, and memberships in Active Directory.
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1023
-locale: en-us
-document_id: c2c84ba5-cf56-c081-6369-fbb8a51a56e0
-document_version_independent_id: c2c84ba5-cf56-c081-6369-fbb8a51a56e0
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/identity/hybrid/cloud-sync/how-provisioning-to-active-directory-works.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: identity/hybrid/cloud-sync/how-provisioning-to-active-directory-works
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/identity/hybrid/cloud-sync/how-provisioning-to-active-directory-works.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b1cfdec6-b0c3-4209-818c-736879856e0e
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1433a524-c01f-4b87-beab-670c040dea4f
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/2d0723c1-cf38-4c30-ab3d-5df787b33270
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/312f1f05-a431-4193-8a4d-e6245d5966de
+canonicalUrl: https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/how-provisioning-to-active-directory-works
 platformId: c8944cfb-b6bc-ac3f-31b7-8f544785affa
 ---
 
-# Microsoft Entra provisioning behavior (Preview) - Microsoft Entra ID | Microsoft Learn
+# Microsoft Entra provisioning behavior (Preview) - Microsoft Entra ID
 
 This article explains how the Microsoft Entra Cloud Sync provisioning engine processes objects when it provisions **users, groups, and memberships** from Microsoft Entra ID to on-premises Active Directory Domain Services (AD DS). Understanding this behavior helps you plan a deployment, predict what happens on create, update, or delete, and troubleshoot unexpected results.
 
@@ -179,9 +143,15 @@ Warning
 
 Validate scope changes in a test configuration before you apply them in production. When an object leaves scope, review the provisioning logs to confirm the resulting action. AD groups can't be disabled, so don't apply user deprovisioning behavior to groups.
 
-## Password writeback
+## Password writeback (preview)
 
-Password writeback, which synchronizes password changes in Microsoft Entra ID to the matched AD account, isn't available for cloud-managed users. These users can access Kerberos-based applications through passwordless authentication with the AD account that provisioning creates. For more information, see [How cloud-managed users sign in to the application](tutorial-users-groups-provisioning-walkthrough#how-cloud-managed-users-sign-in-to-the-application).
+Self-service password reset (SSPR) handles password writeback to the provisioned AD account, separately from the recurring Cloud Sync user and attribute provisioning cycle. Supported operations include password resets, voluntary password changes, and forced password changes after a reset, as specified in the password writeback guide. This supports applications that authenticate against AD with a password, such as applications that perform an LDAP bind. User and attribute provisioning alone doesn't validate that password writeback is working.
+
+Note
+
+During a move to cloud authentication, users in [password hash synchronization (PHS) staged rollout](../connect/how-to-connect-staged-rollout#supported-scenarios) can use SSPR writeback with Microsoft Entra Cloud Sync. Microsoft Entra Connect Sync doesn't support password writeback for users in staged rollout. For more information, see [How SSPR password writeback works](../../authentication/concept-sspr-writeback).
+
+See how to [configure password writeback for users provisioned to AD](how-to-configure-password-writeback).
 
 ## Sync frequency
 

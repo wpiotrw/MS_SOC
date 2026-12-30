@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Set up a connector to archive Rogers Network data in Microsoft 365 | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/archive-rogers-network-archiver-data
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Admins can set up a TeleMessage connector to import and archive Rogers Network data in Microsoft 365. This lets you archive data from third-party data sources in Microsoft 365 so you can use compliance features such as legal hold, eDiscovery, and retention policies to manage your organization's third-party data.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-19T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-connectors
-ms.collection:
-- purview-compliance
-- data-connectors
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: 40d12359-742f-7d8d-6012-46f573d8a853
-document_version_independent_id: 40d12359-742f-7d8d-6012-46f573d8a853
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/archive-rogers-network-archiver-data.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: archive-rogers-network-archiver-data
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/archive-rogers-network-archiver-data.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/archive-rogers-network-archiver-data
 platformId: 7357edea-fb0f-380b-37a3-b36a952767ef
 ---
 
-# Set up a connector to archive Rogers Network data in Microsoft 365 | Microsoft Learn
+# Set up a connector to archive Rogers Network data in Microsoft 365
 
 Use the TeleMessage connector to import and archive SMS and MMS data from the Rogers mobile network. When you set up and configure a [Rogers Network Archiver connector](https://www.telemessage.com), it connects to your organization's Rogers mobile network and imports SMS and MMS data to mailboxes in Microsoft 365. Before you set up the connector, you need a TeleMessage account, Rogers account details, and the Data Connector Admin role. For the full list of prerequisites, see Before you begin.
 

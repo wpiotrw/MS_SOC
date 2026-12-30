@@ -1,81 +1,20 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
 title: Monitor Microsoft 365 Business Premium and Defender for Business - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/security-and-compliance/m365bp-security-monitor?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- NOCSH
-ms.author: vpattnaik
-author: vpattnai
-manager: dansimp
-audience: Admin
-ms.topic: how-to
-ms.service: m365-core
-ms.subservice: security
-ms.date: 2025-08-14T00:00:00.0000000Z
-ms.localizationpriority: medium
-ms.collection:
-- M365-Campaigns
-- m365solution-smb
-- highpri
-- m365-security
-- tier2
-- essentials-manage
-- trust-pod
-ms.custom:
-- MiniMaven
-- compliance
-search.appverid:
-- BCS160[Email and calendars](#email-and-calendars)
-- MET150
 description: Use this article as a security operations (SecOps) guide to monitor and maintain security in Microsoft 365 Business Premium and Microsoft Defender for Business.
-locale: en-us
-document_id: 391361f4-edb7-7a88-e032-c4e4481b2937
-document_version_independent_id: 391361f4-edb7-7a88-e032-c4e4481b2937
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/security-and-compliance/m365bp-security-monitor.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/security-and-compliance/m365bp-security-monitor
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/security-and-compliance/m365bp-security-monitor?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/security-and-compliance/m365bp-security-monitor.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c671beaa-a830-4c9f-aceb-97379ee031ca
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/b11ae577-8d18-47ab-998c-ea182a941e71
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cd48b104-e308-4e08-a405-66f04a7df418
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8921374c-4dbe-4ed0-b011-a39e18bfbd98
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/87b1d24d-826d-4337-90a0-b6c35e4561f2
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ac23bdb5-c078-4620-8ee2-60eba45e97f8
 platformId: 3a9d0a3b-941f-119b-6a60-7375489f0c2b
 ---
 
-# Monitor Microsoft 365 Business Premium and Defender for Business - Microsoft 365 admin | Microsoft Learn
+# Monitor Microsoft 365 Business Premium and Defender for Business - Microsoft 365 admin
 
 In Microsoft 365 Business Premium or the standalone version of [Microsoft Defender for Business](/en-us/defender-business/mdb-overview), you need to prepare a plan for security maintenance and security operations. It's important to keep your systems, devices, user accounts, and security policies up to date to help protect against attacks. You can use this article as a guide to prepare your plan.
 
 Security tasks are typically done by members of the Security Administrators and Security Operators roles. For more information, see the following articles:
 
-- [Learn more about admin roles](../add-users/about-admin-roles)
+- [Learn more about admin roles](/en-us/microsoft-365/admin-center/about-admin-roles)
 - [Assign security roles and permissions](/en-us/defender-business/mdb-roles-permissions)
 
 Tip

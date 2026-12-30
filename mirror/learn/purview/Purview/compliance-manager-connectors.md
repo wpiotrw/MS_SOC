@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Connectors for Microsoft Purview Compliance Manager | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/compliance-manager-connectors
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2024-04-01T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-compliance-manager
-ms.collection:
-- purview-compliance
-- m365solution-compliancemanager
-- m365initiative-compliance
-search.appverid:
-- MOE150
-- MET150
 description: Set up connectors to build assessments for non-Microsoft services in Microsoft Purview Compliance Manager.
-ms.custom: sfi-ga-nochange
-locale: en-us
-document_id: 4826ce1b-6ec8-52a8-aeb2-db45c5334b5e
-document_version_independent_id: 4826ce1b-6ec8-52a8-aeb2-db45c5334b5e
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/compliance-manager-connectors.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: compliance-manager-connectors
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/compliance-manager-connectors.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/eab1aabc-e18c-405b-ac29-e35eb0b15e3b
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/574d2eb1-e22a-49c0-b4eb-64e86dbeee6b
+canonicalUrl: https://learn.microsoft.com/en-us/purview/compliance-manager-connectors
 platformId: 0687de4c-bc94-e0d8-9270-a59cc1089506
 ---
 
-# Connectors for Microsoft Purview Compliance Manager | Microsoft Learn
+# Connectors for Microsoft Purview Compliance Manager
 
 Compliance Manager offers a set of connectors designed to help you gain a clear understanding of your compliance obligations across the services used in your organization. The connectors provide a seamless link to non-Microsoft services so that you can include them in your assessments and take advantage of automatic monitoring and testing of controls. Connecting your services to Compliance Manager requires a few simple setup steps. Once your connector is activated, you can select it as an in-scope service when creating an assessment.
 

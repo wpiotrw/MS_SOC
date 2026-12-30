@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Check your search query for errors | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-check-your-content-search-query-for-errors
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to detect errors and typos in your keyword query for eDiscovery searches before running the search.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2024-10-31T00:00:00.0000000Z
-ROBOTS: NOINDEX, NOFOLLOW
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-ediscovery
-search.appverid:
-- MOE150
-- MET150
-ms.assetid: 88898874-e262-4c5c-b6d2-4e697497fc74
-ms.custom: seo-marvel-apr2020
-ms.collection:
-- purview-compliance
-- ediscovery
-locale: en-us
-document_id: 2df268e8-ffa1-6ae1-b533-afb8f24f8e7a
-document_version_independent_id: 2df268e8-ffa1-6ae1-b533-afb8f24f8e7a
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ediscovery-check-your-content-search-query-for-errors.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ediscovery-check-your-content-search-query-for-errors
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ediscovery-check-your-content-search-query-for-errors.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-check-your-content-search-query-for-errors
 platformId: cf4d3114-b6b8-804a-7f5a-af73c74c226d
 ---
 
-# Check your search query for errors | Microsoft Learn
+# Check your search query for errors
 
 Caution
 

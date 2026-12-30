@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Set up a connector to manage Anthropic Claude data | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/manage-anthropic-data
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how administrators can setup & use a native connector to manage data from Anthropic Claude.
-f1.keywords:
-- NOCSH
-ms.author: v-reezaali
-author: ReezaAli149
-manager: laurawi
-ms.date: 2026-05-21T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-connectors
-search.appverid:
-- MET150
-ms.collection:
-- purview-compliance
-- data-connectors
-ai-usage: ai-assisted
-locale: en-us
-document_id: 0ffd749e-d2c8-a28e-da3a-1e4a45135cc2
-document_version_independent_id: 0ffd749e-d2c8-a28e-da3a-1e4a45135cc2
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/manage-anthropic-data.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: manage-anthropic-data
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/manage-anthropic-data.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
+canonicalUrl: https://learn.microsoft.com/en-us/purview/manage-anthropic-data
 platformId: addfaaa1-6b89-2800-d78c-cbaedff3c734
 ---
 
-# Set up a connector to manage Anthropic Claude data | Microsoft Learn
+# Set up a connector to manage Anthropic Claude data
 
 Use a connector to manage the activity feed and chat conversations from Anthropic Claude. After you set up and configure the connector, it connects by using the Anthropic Compliance API. Microsoft Purview ingests the data, which begins showing up in Data Security Posture Management reports after about one day.
 

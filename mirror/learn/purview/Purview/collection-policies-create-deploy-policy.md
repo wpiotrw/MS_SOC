@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Create and deploy a collection policy | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/collection-policies-create-deploy-policy
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: brenle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-11-23T00:00:00.0000000Z
-audience: ITPro
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-collection-policies
-ms.collection:
-- highpri
-- tier1
-- M365-security-compliance
-- m365solution-mip
-- m365initiative-compliance
-ms.custom: admindeeplinkCOMPLIANCE, msecd-doc-authoring-1014
-search.appverid:
-- MET150
 description: Learn common Microsoft Purview collection policy scenarios and how configuration options affect policy behavior. Follow guided examples to create and deploy collection policies.
-ai-usage: ai-assisted
-locale: en-us
-document_id: 7f458185-7964-dd86-2e3d-b1bb118dabda
-document_version_independent_id: 7f458185-7964-dd86-2e3d-b1bb118dabda
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/collection-policies-create-deploy-policy.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: collection-policies-create-deploy-policy
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/collection-policies-create-deploy-policy.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/collection-policies-create-deploy-policy
 platformId: cd1edc60-a618-f39a-9cc7-f07cf85efc7d
 ---
 
-# Create and deploy a collection policy | Microsoft Learn
+# Create and deploy a collection policy
 
 There are many configuration options in a Microsoft Purview collection policy. Each option changes the policy's behavior. This article presents some common intent scenarios for policies that map to configuration options. Then it walks you through configuring those options. Once you familiarize yourself with the scenarios in this article, you'll have the foundational skills that you need to use the collection policy creation UX to create your own policies.
 

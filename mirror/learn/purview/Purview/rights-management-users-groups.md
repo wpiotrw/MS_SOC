@@ -1,50 +1,11 @@
 ---
-layout: Conceptual
 title: Understand how user accounts and groups use the Azure Rights Management service | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/rights-management-users-groups
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-ms.reviewer: tommoser
-manager: laurawi
-ms.date: 2025-08-26T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-encryption
-ms.collection:
-- purview-compliance
 description: How user accounts and groups work with the Azure Rights Management encryption service from Microsoft Purview Information Protection.
-locale: en-us
-document_id: 8fb0aa2f-d5d1-3cbb-6a06-7fbd5dba98e6
-document_version_independent_id: 8fb0aa2f-d5d1-3cbb-6a06-7fbd5dba98e6
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/rights-management-users-groups.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: rights-management-users-groups
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/rights-management-users-groups.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1433a524-c01f-4b87-beab-670c040dea4f
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/312f1f05-a431-4193-8a4d-e6245d5966de
+canonicalUrl: https://learn.microsoft.com/en-us/purview/rights-management-users-groups
 platformId: aa11b84c-5dc7-ccf4-1faf-56ea0c8c4a70
 ---
 
-# Understand how user accounts and groups use the Azure Rights Management service | Microsoft Learn
+# Understand how user accounts and groups use the Azure Rights Management service
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

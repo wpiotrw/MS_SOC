@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about Microsoft Purview billing models | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/purview-billing-models
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about how the two Microsoft Purview billing models complement each other and the pay-as-you-go billing model that's used to extend Microsoft Purview controls beyond Microsoft 365 based assets.
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-01-05T00:00:00.0000000Z
-ms.service: purview
-ms.subservice: purview-portal
-audience: ITPro
-ms.topic: concept-article
-ms.collection:
-- purview-compliance
-- essentials-get-started
-ms.custom:
-- admindeeplinkCOMPLIANCE
-- intro-overview
-locale: en-us
-document_id: 10de6e26-a996-aedc-b70c-919e00ad0a20
-document_version_independent_id: 10de6e26-a996-aedc-b70c-919e00ad0a20
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/purview-billing-models.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: purview-billing-models
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/purview-billing-models.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/purview-billing-models
 platformId: 59a16ed3-3154-ffc5-ba00-56028c6af05b
 ---
 
-# Learn about Microsoft Purview billing models | Microsoft Learn
+# Learn about Microsoft Purview billing models
 
 [Microsoft Purview](purview) offers a set of integrated solutions that help customers secure and govern their data. It's composed of data security and data governance solutions for:
 

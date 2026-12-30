@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Permissions in the Microsoft Purview portal | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/purview-permissions
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about managing role group and role permissions for users who perform tasks in the Microsoft Purview portal.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-07-30T00:00:00.0000000Z
-ms.service: purview
-ms.subservice: purview-permissions
-audience: Admin
-ms.topic: concept-article
-ms.collection:
-- purview-compliance
-- essentials-manage
-ms.custom:
-- admindeeplinkCOMPLIANCE
-- admindeeplinkEXCHANGE
-- sfi-ga-nochange
-- msecd-doc-authoring-1018
-ai-usage: ai-assisted
-locale: en-us
-document_id: e31a3d4d-b25a-f0e3-709c-8cd1e2038719
-document_version_independent_id: e31a3d4d-b25a-f0e3-709c-8cd1e2038719
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/purview-permissions.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: purview-permissions
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/purview-permissions.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57eae307-c3a1-4cac-b645-1a899934bac8
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ee561821-1ac7-45a8-9409-6ba5eb7a5b97
+canonicalUrl: https://learn.microsoft.com/en-us/purview/purview-permissions
 platformId: 0cd48463-f726-886c-d368-d8f50510db2b
 ---
 
-# Permissions in the Microsoft Purview portal | Microsoft Learn
+# Permissions in the Microsoft Purview portal
 
 The [Microsoft Purview portal](purview-portal) supports direct management of permissions for users who perform tasks within [Microsoft Purview](purview). By using the **Roles and scopes** area in **Settings** for the portal, you can manage permissions for users across your Purview data security, data governance, and risk and compliance solutions. You can limit users to perform only specific tasks that you explicitly grant them access to.
 

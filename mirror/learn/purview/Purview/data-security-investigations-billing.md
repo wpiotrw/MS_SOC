@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Billing in Data Security Investigations | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-investigations-billing
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Discover the pay-as-you-go billing model for Data Security Investigations. Manage storage and AI capacity costs effectively with detailed guidance.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-11T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-data-security-investigations
-ms.collection:
-- purview-compliance
-- data-security-investigations
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-ms.custom: sfi-ga-nochange
-locale: en-us
-document_id: 248102b9-5085-419f-cd91-b1be2533771a
-document_version_independent_id: 248102b9-5085-419f-cd91-b1be2533771a
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-security-investigations-billing.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-security-investigations-billing
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-security-investigations-billing.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-investigations-billing
 platformId: 386cf3d2-681c-7b78-8657-5e75870fed4b
 ---
 
-# Billing in Data Security Investigations | Microsoft Learn
+# Billing in Data Security Investigations
 
 Billing in Data Security Investigations is based solely on the combination of the amount of stored data and the associated computing capacity needed for AI analysis. It isn't based on a dedicated enterprise [plan or license](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description).
 

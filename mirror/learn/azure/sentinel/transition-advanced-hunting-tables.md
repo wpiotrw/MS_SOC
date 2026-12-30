@@ -1,62 +1,11 @@
 ---
-layout: Conceptual
 title: Update Microsoft Sentinel content to use Advanced Hunting tables | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/sentinel/transition-advanced-hunting-tables
-author: mberdugo
-ms.author: monaberdugo
-breadcrumb_path: breadcrumb/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/423/microsoft-sentinel/
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-learn_banner_products:
-- azure
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure
-ms.suite: office
-adobe-target: true
-ms.service: microsoft-sentinel
-ms.subservice: sentinel-siem
-search.appverid: met150
 description: Learn how to update Microsoft Sentinel queries and dependent content to use Microsoft Defender XDR Advanced Hunting tables when transitioning an existing Microsoft Sentinel deployment to ISOC.
-ms.localizationpriority: high
-ms.collection:
-- m365-security
-- tier1
-- usx-security
-ms.topic: how-to
-ai-usage: ai-assisted
-ms.date: 2026-11-15T00:00:00.0000000Z
-ms.custom: msecd-doc-authoring-1032
-locale: en-us
-document_id: a6b1c2de-7bed-2f65-c84c-97b8836ba90d
-document_version_independent_id: 98eb7ef5-b61b-b623-521d-538a6e87bc16
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/sentinel/transition-advanced-hunting-tables.md
-site_name: Docs
-depot_name: Azure.sentinel-azure
-page_type: conceptual
-toc_rel: toc.json
-asset_id: sentinel/transition-advanced-hunting-tables
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: sentinel/transition-advanced-hunting-tables.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8a94907f-2511-4271-b5ca-ec7f2e75067c
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c671beaa-a830-4c9f-aceb-97379ee031ca
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1577a46d-8446-40bd-bfae-0578362f4d94
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bffa8e88-f633-409d-a24d-083bdbc68872
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8921374c-4dbe-4ed0-b011-a39e18bfbd98
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/cdf3f22d-5420-4d59-a2bf-66d6b3d9c828
+canonicalUrl: https://learn.microsoft.com/en-us/azure/sentinel/transition-advanced-hunting-tables
 platformId: 98c9781d-cf1c-7618-3360-5f3f85200bb9
 ---
 
-# Update Microsoft Sentinel content to use Advanced Hunting tables | Microsoft Learn
+# Update Microsoft Sentinel content to use Advanced Hunting tables
 
 When you transition Microsoft Sentinel content from workspace-based Microsoft Defender data to Microsoft Defender XDR Advanced Hunting data, review the queries and dependent content that use the affected tables.
 
@@ -64,7 +13,7 @@ Most Microsoft Defender tables have the same name in Microsoft Sentinel and Adva
 
 Important
 
-Before you stop ingestion, update and validate all dependent queries, detections, workbooks, and automation for all Defender XDR tables. **Configure workspace** stops ingestion for the supported Defender XDR tables at the same time. If ingestion stops first, dependent content might reference data that is no longer arriving in the Microsoft Sentinel workspace.
+Before you stop ingestion for a table, update and validate all dependent queries, detections, workbooks, and automation for that table. If you use **Configure workspace**, it stops ingestion for all supported Defender XDR tables at the same time, so validate every table first. If ingestion stops first, dependent content might reference data that is no longer arriving in the Microsoft Sentinel workspace.
 
 For the full Advanced Hunting schema, see [Understand the Advanced Hunting schema](/en-us/defender-xdr/advanced-hunting-schema-tables).
 
@@ -292,4 +241,4 @@ Before you stop ingestion in Microsoft Sentinel:
 2. **Validate detections.** Confirm that analytics rules and custom detections return the expected results.
 3. **Validate workbooks.** Check tiles, filters, and parameters that reference changed columns or data types.
 4. **Validate automation.** Test playbooks, Logic Apps, and API integrations against the Advanced Hunting response format, and confirm Microsoft Defender permissions and workload scoping for automation identities.
-5. **Stop ingestion.** When all content is updated and validated, stop ingestion for the supported Defender XDR tables. For steps, see [Optimize Microsoft Defender XDR data ingestion](transition-optimize-xdr-ingestion).
+5. **Stop ingestion.** When the content for a table is updated and validated, stop ingestion for that table. For steps, see [Optimize Microsoft Defender XDR data ingestion](transition-optimize-xdr-ingestion).

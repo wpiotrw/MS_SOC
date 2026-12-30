@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Data risk graph in Insider Risk Management | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-data-risk-graph
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about data risk graph in Insider Risk Management in Microsoft Purview.
-keywords: Microsoft 365, Microsoft Purview, insider risk, risk management, compliance
-ms.service: purview
-ms.subservice: purview-insider-risk-management
-ms.topic: how-to
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-08-27T00:00:00.0000000Z
-audience: itpro
-ms.collection:
-- purview-compliance
-ms.custom: msecd-doc-authoring-1024, admindeeplinkCOMPLIANCE, sfi-ga-nochange
-ai-usage: ai-assisted
-locale: en-us
-document_id: dd03b231-380b-3085-9a46-8ce3884685c6
-document_version_independent_id: dd03b231-380b-3085-9a46-8ce3884685c6
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/insider-risk-management-data-risk-graph.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: insider-risk-management-data-risk-graph
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/insider-risk-management-data-risk-graph.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8f37329d-5c2f-4d50-b9b8-aa5cf54dbffe
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8a94907f-2511-4271-b5ca-ec7f2e75067c
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e13db295-3de6-46d5-bcdf-8785a76e3843
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bffa8e88-f633-409d-a24d-083bdbc68872
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-data-risk-graph
 platformId: d1ea7a3e-c435-17e8-7188-c79f141d1017
 ---
 
-# Data risk graph in Insider Risk Management | Microsoft Learn
+# Data risk graph in Insider Risk Management
 
 Important
 

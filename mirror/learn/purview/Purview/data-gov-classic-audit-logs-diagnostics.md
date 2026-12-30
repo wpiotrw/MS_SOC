@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Audit logs, diagnostics, and activity history in Data Map | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-gov-classic-audit-logs-diagnostics
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: blessonj
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-map
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Learn how to enable enable and capture audit logs and time series activity history in Microsoft Purview Data Map with Azure Event Hubs.
-ms.custom: sfi-image-nochange, msecd-doc-authoring-1030
-locale: en-us
-document_id: 0f04683e-1298-9cd5-10a3-56a6357c21ef
-document_version_independent_id: 0f04683e-1298-9cd5-10a3-56a6357c21ef
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-gov-classic-audit-logs-diagnostics.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-gov-classic-audit-logs-diagnostics
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-gov-classic-audit-logs-diagnostics.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f0234678-3067-4edc-abf7-8142d54bb7d2
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b0f4f6b9-28ed-4892-be4e-517310289c68
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-gov-classic-audit-logs-diagnostics
 platformId: be8725d3-ef72-5071-2007-aa040d682ac4
 ---
 
-# Audit logs, diagnostics, and activity history in Data Map | Microsoft Learn
+# Audit logs, diagnostics, and activity history in Data Map
 
 Important
 

@@ -1,70 +1,11 @@
 ---
-layout: Conceptual
 title: Overview of the Tools page in Microsoft 365 admin center | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-tools-overview
-breadcrumb_path: ../breadcrumb/agent365/toc.json
-uhfHeaderId: MSDocsHeader-Agent365
-feedback_system: Standard
-permissioned-type: public
-ms.service: agent-365
-hideScope: false
-ms.custom:
-- AdminSurgePortfolio
-- AdminTemplateSet
-ms.subservice: admin
 description: Learn about the Tools page in the Microsoft 365 admin center, where you can view and manage agent tools and MCP servers available in your tenant.
-ai-usage: ai-assisted
-f1.keywords:
-- NOCSH
-ms.author: mkaur
-author: mduelae
-manager: tapanm
-ms.date: 2026-11-06T00:00:00.0000000Z
-ms.update-cycle: 180-days
-audience: Admin
-ms.topic: concept-article
-ms.localizationpriority: medium
-ms.collection:
-- Tier2
-- scotvorg
-- M365-subscription-management
-- Adm_O365
-- Adm_TOC
-- m365copilot
-- magic-ai-copilot
-- operations-pod
-search.appverid:
-- BCS160
-- MET150
-- MOE150
-locale: en-us
-document_id: d8b886e4-ac9a-27e9-169f-2919b691431f
-document_version_independent_id: d8b886e4-ac9a-27e9-169f-2919b691431f
-original_content_git_url: https://github.com/MicrosoftDocs/agent365-docs-pr/blob/live/agent365-docs/admin/agent-tools-overview.md
-site_name: Docs
-depot_name: Learn.agent365
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/agent-tools-overview
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: agent365-docs/admin/agent-tools-overview.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e6f942e8-55a7-4c86-b8e3-7456508ea850
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/302444b9-4a43-4841-8014-3d9e4251ff15
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f1834696-48d6-470d-966b-6ee418881596
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/bebd8809-dac1-4c22-83e2-66d98af8a94d
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-tools-overview
 platformId: bd321fc5-cb4a-8c8d-c893-e4195f56f6c6
 ---
 
-# Overview of the Tools page in Microsoft 365 admin center | Microsoft Learn
+# Overview of the Tools page in Microsoft 365 admin center
 
 The **Tools** page in the [Microsoft 365 admin center](https://admin.microsoft.com/) provides a centralized view of the AI-powered tools available in your organization, including plugins, skills, Model Context Protocol (MCP) servers, and connectors. Use this page to monitor tool availability, manage access, and help ensure compliance with organizational policies. For more information about how plugins extend Microsoft Copilot, see [Plugins hub](/en-us/plugins) on Microsoft Learn.
 
@@ -72,10 +13,11 @@ Use the **Registry** tab to discover and manage tools available in your tenant. 
 
 For more information about managing tools, see the following articles:
 
-- [Manage plugins, skills, and MCP servers](manage-plugins-skills-mcp-servers).
-- [Manage gateway](manage-tools-gateway).
-- [Govern tools with Microsoft Agent 365 and Azure API Management (preview)](https://go.microsoft.com/fwlink/?LinkId=2382608).
-- [Bring your own (BYO) MCP server](manage-byo-mcp-server).
+- [Manage plugins, skills, and MCP servers](manage-plugins-skills-mcp-servers)
+- [Tools Gateway overview](manage-tools-gateway)
+- [Connect a GitHub Enterprise tool catalog (preview)](connected-platforms-github-enterprise)
+- [Govern tools with Microsoft Agent 365 and Azure API Management (preview)](/en-us/azure/api-management/agent-365)
+- [Bring your own (BYO) MCP server](manage-byo-mcp-server)
 
 ## Key concepts
 
@@ -87,6 +29,20 @@ The Tools page brings together several types of tools that agents can use. The f
 | **Skills** | Reusable instructions or workflows that teach an agent how to do a task consistently. |
 | **MCP servers** | Standardized servers that expose tools and resources an agent can dynamically discover and use. |
 | **Connectors** | Connections to external systems and data sources. The **Connectors** view shows Power Platform connector usage; manage connector policies in the Power Platform admin center. |
+
+## Connect tool catalogs and gateways (preview)
+
+Important
+
+This feature is part of [Frontier preview program](https://www.microsoft.com/microsoft-365-copilot/frontier-program). Frontier connects you directly with Microsoft's latest AI innovations. Frontier previews are subject to the existing preview terms of your customer agreements. As these features are still in development, their availability and capabilities might change over time.
+
+From **Agents** &gt; **Tools**, select **Manage connected tools** &gt; **Add connections**. Choose **Tool catalog** &gt; **GitHub** to [import repository assets](connected-platforms-github-enterprise), or **Gateway** to [connect a supported gateway](manage-tools-gateway).
+
+Note
+
+These connection experiences are rolling out gradually and might not yet be available in your region.
+
+For enrollment guidance, see [Preview Agent 365 features through the Frontier program](../frontier).
 
 ## View the tools registry
 
@@ -112,6 +68,8 @@ These actions don't apply to the Power Platform connector usage view, which prov
 
 Blocking a plugin doesn't block associated MCP servers or connectors that other plugins use. For the effects of blocking plugins and their components, see [Block a plugin or skill](manage-plugins-skills-mcp-servers#block-a-plugin-or-skill).
 
+Deletion support depends on the item type and source. For supported procedures, see [Delete a plugin or skill](manage-plugins-skills-mcp-servers#delete-a-plugin-or-skill) and [Delete a BYO MCP server](manage-byo-mcp-server#delete-a-byo-mcp-server). Don't treat these actions as deleting a remote service or revoking its credentials.
+
 Note
 
 Microsoft Agent 365 provides administrative controls for supported tools. Copilot Studio and Power Platform can have separate controls for their components. An approval or block doesn't necessarily apply across all products or connected components.
@@ -134,11 +92,29 @@ The following table describes the columns that are available in the agent tools 
 | Column | Description |
 | --- | --- |
 | Name | The tool's display name, such as **Microsoft Teams MCP Server**. |
-| Status | Shows whether the tool is **Available** or **Blocked**. |
+| Status | Shows whether the tool is **Available**, **Blocked**, or **Not available**. |
 | Type | Shows the tool category, such as **MCP Server**. |
 | Publisher | Shows the publisher, such as Microsoft for first-party tools. |
 
 For MCP servers, registration approval and required Microsoft Entra consent are separate steps. The server becomes available to agent-building surfaces only after consent is granted. For details, see [Review and approve MCP requests](manage-plugins-skills-mcp-servers#review-and-approve-mcp-requests).
+
+## MCP server activity insights (preview)
+
+Important
+
+This feature is part of [Frontier preview program](https://www.microsoft.com/microsoft-365-copilot/frontier-program). Frontier connects you directly with Microsoft's latest AI innovations. Frontier previews are subject to the existing preview terms of your customer agreements. As these features are still in development, their availability and capabilities might change over time.
+
+Note
+
+This feature is rolling out gradually and might not yet be available in your region.
+
+MCP server activity insights cover the last 30 days and include top agents, total calls, and exceptions. Use these insights to review MCP server usage and investigate activity that needs attention.
+
+To view these insights, go to **Agents** &gt; **Tools**, select an MCP server, and then select the **Activity** tab.
+
+[![Screenshot of an MCP server's Activity tab showing total calls, agents, exceptions, calls over time, and activity by agent for the past 30 days.](media/agents/mcp-server-activity.png)](media/agents/mcp-server-activity.png#lightbox)
+
+For the existing Defender-based monitoring procedure and its coverage limits, see [Monitor and observe MCP server activity](manage-byo-mcp-server#monitor-and-observe-mcp-server-activity).
 
 ## View Power Platform connector usage (preview)
 

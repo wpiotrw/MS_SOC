@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: Manage access to SQL Server 2022 system health and performance using Microsoft Purview DevOps policies (RBAC). | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-policies-devops-arc-sql-server
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Use Microsoft Purview DevOps policies to provision access to SQL Server 2022 system metadata, so IT operations personnel can monitor performance, health and audit security, while limiting the insider threat.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: vlrodrig
-ms.service: purview
-ms.subservice: purview-data-governance-classic
-ms.topic: how-to
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-locale: en-us
-document_id: 731ccd84-311e-c803-694a-a16912f814ac
-document_version_independent_id: 731ccd84-311e-c803-694a-a16912f814ac
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/legacy/how-to-policies-devops-arc-sql-server.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: legacy/how-to-policies-devops-arc-sql-server
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/legacy/how-to-policies-devops-arc-sql-server.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cbe4ca68-43ac-4375-aba5-5945a6394c20
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ced846cc-6a3c-4c8f-9dfb-3de0e90e2742
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
+canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-policies-devops-arc-sql-server
 platformId: 34cb11bc-a5fb-68f0-c62f-5335b655e798
 ---
 
-# Manage access to SQL Server 2022 system health and performance using Microsoft Purview DevOps policies (RBAC). | Microsoft Learn
+# Manage access to SQL Server 2022 system health and performance using Microsoft Purview DevOps policies (RBAC).
 
 Important
 

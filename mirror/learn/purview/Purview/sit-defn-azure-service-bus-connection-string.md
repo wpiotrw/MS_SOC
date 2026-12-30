@@ -1,50 +1,11 @@
 ---
-layout: Conceptual
 title: Azure service bus connection string entity definition | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-azure-service-bus-connection-string
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-02-10T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sit-definitions
-ms.collection:
-- purview-compliance
-recommendations: false
 description: Azure service bus connection string sensitive information type entity definition.
-ms.custom: sfi-ropc-nochange
-locale: en-us
-document_id: a6239a32-76aa-a2c1-e10a-ce9fde0166ab
-document_version_independent_id: a6239a32-76aa-a2c1-e10a-ce9fde0166ab
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-defn-azure-service-bus-connection-string.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-defn-azure-service-bus-connection-string
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-defn-azure-service-bus-connection-string.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/828c518e-a2df-46f1-8871-b760959c8fa8
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/54f6b674-eb1d-48ca-9254-9665ddd64677
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-azure-service-bus-connection-string
 platformId: a3d6da80-e1bf-acb8-ef9b-e1ffe0f01273
 ---
 
-# Azure service bus connection string entity definition | Microsoft Learn
+# Azure service bus connection string entity definition
 
 ## Format
 

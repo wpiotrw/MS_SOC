@@ -1,50 +1,11 @@
 ---
-layout: Conceptual
 title: Create Insider Risk Management notice templates | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-notices
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Create notice templates in Microsoft Purview Insider Risk Management to send automated reminder or training emails when cases are created from policy matches and confirmed alerts.
-keywords: Microsoft 365, Microsoft Purview, insider risk, risk management, compliance
-ms.service: purview
-ms.subservice: purview-insider-risk-management
-ms.topic: how-to
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-22T00:00:00.0000000Z
-audience: itpro
-ms.collection:
-- purview-compliance
-ms.custom: admindeeplinkCOMPLIANCE, msecd-doc-authoring-1014
-ai-usage: ai-assisted
-locale: en-us
-document_id: 2978a4ff-19cf-02c0-22df-673c1d5c241f
-document_version_independent_id: 2978a4ff-19cf-02c0-22df-673c1d5c241f
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/insider-risk-management-notices.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: insider-risk-management-notices
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/insider-risk-management-notices.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-notices
 platformId: 82bb7c33-6777-9856-3960-333a578fd28d
 ---
 
-# Create Insider Risk Management notice templates | Microsoft Learn
+# Create Insider Risk Management notice templates
 
 Important
 

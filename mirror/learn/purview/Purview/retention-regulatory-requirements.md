@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Resources to help you meet regulatory requirements for data lifecycle management and records management | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/retention-regulatory-requirements
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.date: 2024-06-28T00:00:00.0000000Z
-audience: Admin
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-records-management
-ms.collection:
-- purview-compliance
-search.appverid:
-- MOE150
-- MET150
 description: Resources to help you meet regulatory requirements for data lifecycle management and records management.
-locale: en-us
-document_id: 03916a88-ce41-8b00-c013-1d32830ffb41
-document_version_independent_id: 03916a88-ce41-8b00-c013-1d32830ffb41
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/retention-regulatory-requirements.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: retention-regulatory-requirements
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/retention-regulatory-requirements.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7428317a-e6c2-4461-ad3e-8a8ad3608734
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e4f59707-f107-48f2-8d75-0afd91868cd7
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
+canonicalUrl: https://learn.microsoft.com/en-us/purview/retention-regulatory-requirements
 platformId: a7f4420e-f6e1-e233-5f38-995425edf159
 ---
 
-# Resources to help you meet regulatory requirements for data lifecycle management and records management | Microsoft Learn
+# Resources to help you meet regulatory requirements for data lifecycle management and records management
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

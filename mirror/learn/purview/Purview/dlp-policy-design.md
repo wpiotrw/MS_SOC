@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Design a data loss prevention policy | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-policy-design
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-04-08T00:00:00.0000000Z
-audience: ITPro
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- highpri
-- purview-compliance
-search.appverid:
-- MET150
 description: Learn how to design a data loss prevention (DLP) policy
-locale: en-us
-document_id: 49317725-0d40-54e5-1648-7401829ff257
-document_version_independent_id: 49317725-0d40-54e5-1648-7401829ff257
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-policy-design.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-policy-design
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-policy-design.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/07bb3e10-d135-43ff-bc8b-360497cb39fa
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/03921bea-3752-4ddc-98c2-5aa70db91565
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/12e559b9-eaf6-4aee-9af7-62334e15f863
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/09911d3e-3eb9-4c8d-ab86-ce80d8d36bbd
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-policy-design
 platformId: e4924f75-5410-782e-a359-49080231f13e
 ---
 
-# Design a data loss prevention policy | Microsoft Learn
+# Design a data loss prevention policy
 
 Taking the time to design a policy before you implement it gets you to the desired results faster, with fewer unintended issues, than creating it and then tuning by trial and error alone. Having your policy designs documented will help you in communications, policy reviews, troubleshooting, and further tuning.
 

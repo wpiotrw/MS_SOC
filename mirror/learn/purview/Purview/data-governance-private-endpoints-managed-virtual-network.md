@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Managed virtual networks and private endpoints in Microsoft Purview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-governance-private-endpoints-managed-virtual-network
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: blessonj
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-governance
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Understand how to use managed virtual networks and managed private endpoints in Microsoft Purview
-ms.custom: sfi-image-nochange, msecd-doc-authoring-1030
-locale: en-us
-document_id: 07d16c65-812f-8b83-8340-d58674563060
-document_version_independent_id: 07d16c65-812f-8b83-8340-d58674563060
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-governance-private-endpoints-managed-virtual-network.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-governance-private-endpoints-managed-virtual-network
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-governance-private-endpoints-managed-virtual-network.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/20ed8455-bc18-4537-87a4-83784e7b2a39
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9a7f703b-30bb-4d62-9eb4-97213f571849
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-governance-private-endpoints-managed-virtual-network
 platformId: fd0ea58d-8ded-215b-525f-f77977db8880
 ---
 
-# Managed virtual networks and private endpoints in Microsoft Purview | Microsoft Learn
+# Managed virtual networks and private endpoints in Microsoft Purview
 
 Important
 

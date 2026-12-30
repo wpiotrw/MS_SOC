@@ -1,57 +1,15 @@
 ---
-layout: Conceptual
 title: Use the Web App Pen Test Agent in Microsoft Perception (preview) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/security/agentic-security/web-app-pen-test-agent
-feedback_system: Standard
-breadcrumb_path: breadcrumb/agentic-security/toc.json
-permissioned-type: public
-uhfHeaderId: MSDocsHeader-Security
 description: Learn how to test web applications, validate code-scanning findings, and plan remediation with Perception playbooks.
-ms.service: project-perception
-ms.author: inbarc
-author: InbarckMS
-ms.localizationpriority: medium
-ms.collection:
-- m365-security
-- tier1
-- security-copilot
-- magic-ai-copilot
-ms.topic: how-to
-ms.date: 2026-11-13T00:00:00.0000000Z
-ms.update-cycle: 180-days
-ai-usage: ai-generated
-locale: en-us
-document_id: 9cda08b7-ae8a-352b-4cd0-4fa9b5a11ab0
-document_version_independent_id: 9cda08b7-ae8a-352b-4cd0-4fa9b5a11ab0
-original_content_git_url: https://github.com/MicrosoftDocs/security-docs-pr/blob/live/docs/agentic-security/web-app-pen-test-agent.md
-site_name: Docs
-depot_name: Learn.agentic-security
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: web-app-pen-test-agent
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/agentic-security/web-app-pen-test-agent.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7ebba99b-05c3-4387-8883-f7bbf6632cb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e8fdebed-2921-4997-a75a-fa863723a535
-- https://authoring-docs-microsoft.poolparty.biz/devrel/07bb3e10-d135-43ff-bc8b-360497cb39fa
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/006ab567-b18c-4cf1-9a25-c24daa46ede1
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cf1e63a8-325f-42be-b60c-d84a95a42b1f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/12e559b9-eaf6-4aee-9af7-62334e15f863
+canonicalUrl: https://learn.microsoft.com/en-us/security/agentic-security/web-app-pen-test-agent
 platformId: 14e5f3b3-80fd-d7b0-108d-5197ddda899e
 ---
 
-# Use the Web App Pen Test Agent in Microsoft Perception (preview) | Microsoft Learn
+# Use the Web App Pen Test Agent in Microsoft Perception (preview)
 
 Important
 
-Some information in this article relates to a prereleased product which may be substantially modified before it's commercially released. Microsoft makes no warranties, expressed or implied, with respect to the information provided here. Perception is currently in limited public preview. The limited public preview program means Perception is available to a small, invitation-only set of customers for a defined preview window before broader public availability.
+Some information in this article relates to a prereleased product which may be substantially modified before it's commercially released. Microsoft makes no warranties, expressed or implied, with respect to the information provided here.
 
 Use the Web App Pen Test Agent to assess an authorized, internet-reachable web application from an attacker's perspective. The **Run web pen test** playbook explores the application, proposes a testing plan, and tests for exploitable weaknesses within the approved target boundary. Testing can examine areas such as authentication, authorization, injection, application programming interfaces (APIs), and business logic. Use the assessment to discover weaknesses, validate findings from code scanning, or mitigate exposure.
 
@@ -68,7 +26,7 @@ Choose the workflow that matches your objective:
 | Goal | Playbook | How to use it |
 | --- | --- | --- |
 | Pen test your application | **Run web pen test** | Assess a verified application, with or without authorized test credentials, and review the findings and supporting evidence. |
-| Validate code-scanning findings | **Run web pen test** | Supply code-scanning findings from codename MDASH as input to test whether suspected code weaknesses are exploitable in the deployed application. |
+| Validate code-scanning findings | **Run web pen test** | Supply code-scanning findings from Codename MDASH as input to test whether suspected code weaknesses are exploitable in the deployed application. |
 | Mitigate weaknesses with configuration changes | **Protect web app** | Run a pen test, then plan containment, permanent fixes, and eligible Azure Web Application Firewall (WAF) policy changes for Azure Front Door. |
 
 ## Before each assessment
@@ -89,7 +47,7 @@ Don't assume a redirect or discovered link expands the approved target. Don't re
 
 ## Pen test your application
 
-Use **Run web pen test** to discover and validate weaknesses in a verified application. Choose unauthenticated testing to assess publicly reachable areas, or provide least-privileged test credentials for a supported sign-in flow to assess areas available to a test user.
+Use **Run web pen test** to discover and validate weaknesses in a verified application. Choose unauthenticated testing to assess publicly reachable areas, or configure a supported authentication method to assess areas available to an authorized test user.
 
 ### Start a Run web pen test session
 
@@ -97,36 +55,114 @@ Use **Run web pen test** to discover and validate weaknesses in a verified appli
 2. Select **New session**.
 3. Select **Run web pen test**.
 
-    [![Screenshot of Run web pen test inputs showing Target domain, Advanced settings, and Start session, with the OWASP Juice Shop sample selected.](media/web-app-pen-test-agent-run-session.png)](media/web-app-pen-test-agent-run-session.png#lightbox)
+    [![Screenshot of the Run web pen test form showing Target domain and the collapsed Advanced settings section.](media/web-app-pen-test-agent-advanced-settings.png)](media/web-app-pen-test-agent-advanced-settings.png#lightbox)
 
-    The screenshot shows the OWASP Juice Shop sample target. For your own application, select an approved, verified domain. Expand **Advanced settings** to review additional inputs.
+    Select an approved, verified domain. Expand **Advanced settings** to configure authentication. The screenshot shows the entry point, not the expanded authentication fields.
 4. Review and complete the session inputs:
 
     | Input | What to provide |
     | --- | --- |
-    | **Target domain** | Select the approved, verified domain for the assessment. |
-    | **Exclusions** | Specify application areas that should not be tested. Confirm that the environment also enforces any boundary you must not cross. |
+    | **Target domain** | Select the approved, verified target from **Approved domains**. Review its subdomain scope. |
+    | **Inclusions** | Select the approved domain, specific subdomains, or URLs to assess. See Choose session inclusions and exclusions. |
+    | **Exclusions** | Enter domains or URLs within the selected scope that should be omitted from testing. Independently enforce any boundary that must not be crossed. |
     | **Security tests** | Select the testing categories that match your assessment objective and authorization. |
     | Approval setting | Review the available approval options before starting. Keep human review enabled for actions that require approval under your rules of engagement. |
-    | **Username and Password** (optional) | Provide an authorized test account if you need authenticated testing. Include any necessary sign-in instructions. |
+    | **Target authentication** (under **Advanced settings**) | Choose unauthenticated testing, login credentials, or session cookies as appropriate. See Authenticated testing. |
     | **Header** (optional) | Enter the header name and value agreed with the WAF or firewall administrator. |
     | Code-scanning findings (optional) | Include selected findings when you want source-informed exploit validation. See Validate code-scanning findings. |
-5. Check that the selected target, test categories, test account, and any WAF exception match the authorization.
+5. Check that the selected target, inclusions, exclusions, test categories, authentication settings, and any WAF exception match the authorization.
 6. Select **Start session**.
 
 Starting the session begins discovery and planning. Discovery can contact the application, so the approved testing window and monitoring must already be in place.
 
-### Authenticated testing
+### Choose session inclusions and exclusions
 
-The preview supports username-and-password input for authenticated testing. Use a least-privileged test account and a supported sign-in flow. Check the session activity to confirm that sign-in succeeded before interpreting findings about authenticated application areas.
+An administrator defines which hosts are approved for testing. Your session selections narrow that approval for one assessment; they don't change the saved target or authorize additional hosts.
+
+1. Under **Target domain**, choose your verified target from **Approved domains**.
+
+    [![Screenshot of the Target domain dropdown showing Approved domains with hostnames redacted, subdomain summaries, and a separate Sample targets group.](media/web-app-pen-test-agent-approved-domains.png)](media/web-app-pen-test-agent-approved-domains.png#lightbox)
+2. Review the target's scope summary, including whether subdomains are approved.
+3. Under **Inclusions**, select the domain or specific subdomains, or enter the URLs you want to focus the assessment on. To assess only an approved subdomain, select that subdomain and deselect the parent domain if it's selected.
+4. For an inclusion, select **Include subdomains** only if you intend to assess its descendants and the administrator's configuration permits it. If the control is unavailable, ask the administrator to [review or change the approved target's subdomains](web-app-pen-test-agent-setup#change-subdomains-for-an-existing-target).
+5. For a URL inclusion, review whether child paths are included. If the form shows **Include subdirectories**, select it to include the URL's child paths.
+6. Under **Exclusions**, enter domains or URLs within the selected scope that should be omitted from testing.
+7. Review all selected entries before starting. Avoid conflicting or overlapping entries, and don't assume wildcard or URL path-matching behavior that the form doesn't describe.
+
+[![Screenshot of a selected target with hostnames redacted, No subdomains included, Inclusions, and a disabled Include subdomains checkbox.](media/web-app-pen-test-agent-session-scope.png)](media/web-app-pen-test-agent-session-scope.png#lightbox)
+
+This example has **No subdomains included**, so **Include subdomains** is unavailable. **Exclusions** is below the visible area. Hostnames are redacted.
+
+For example, to assess only `shop.contoso.com`, confirm that the administrator has approved that host, include `shop.contoso.com`, and leave **Include subdomains** clear. Don't include `contoso.com` unless the parent domain is also part of the assessment.
 
 Important
 
-Don't put credentials in general chat, exclusions, or report notes. Use the designated credential inputs. 
+URL inclusions focus testing; they aren't a guarantee that only those URLs will be accessed. Don't treat exclusions as network-level access controls. If an application area must never be accessed, use application-side restrictions or an isolated test environment. DNS verification, authentication, redirects, and discovered links don't expand the approved testing boundary.
+
+### Authenticated testing
+
+Expand **Advanced settings**, then configure **Target authentication** for the access you want to assess.
+
+| Method | When to use it |
+| --- | --- |
+| **None** | Assess publicly accessible areas without supplying a signed-in identity. |
+| **Provide login credentials** | Sign in with a dedicated, least-privileged test account through a supported application sign-in flow. Some preview forms label this method **Username and password**. |
+| **Session cookies** | Use an existing authenticated test session where this method is enabled. |
+
+Supported sign-in scenarios include Microsoft Entra ID and Okta. Support depends on the application's login flow, identity-provider policies, and enabled preview configuration; selecting a provider doesn't establish support for every single sign-on or multifactor authentication configuration.
+
+Important
+
+Use the designated authentication fields for passwords, cookies, verification codes, and authenticator secrets. Don't put them in general chat, exclusions, additional instructions, or report notes.
+
+#### Provide login credentials
+
+1. Select **Provide login credentials**, or **Username and password** if that's the label shown in your form.
+2. Enter the test account's **Username or email** and **Password**.
+3. If **Identity provider** is shown and applies to your application, select **Microsoft Entra ID** or **Okta**, as appropriate.
+4. Complete the optional sign-in guidance where available:
+
+    | Field | What to provide |
+    | --- | --- |
+    | **Sign-in URL** | The application's authorized login entry point, if the agent needs help finding it. |
+    | **Page to verify successful sign-in** (also labeled **URL to confirm access** in some forms) | A protected application page that requires the intended account to be signed in, such as `https://shop.contoso.com/account`. |
+    | **Additional instructions** | Nonsecret guidance, such as which sign-in button to use. Don't include credentials or permission to test other hosts. |
+5. If **Two-step verification** is shown, configure only a factor supported for your application and test account. See Multifactor authentication.
+6. Check that the account and application URLs match the authorized assessment.
+
+[![Screenshot of the username-and-password form with identity provider and two-step verification selectors, a sample account and sign-in URL, and the password value covered.](media/web-app-pen-test-agent-authentication.png)](media/web-app-pen-test-agent-authentication.png#lightbox)
+
+This example uses the **Username and password** label. The **Identity provider** and **Two-step verification** selectors aren't expanded. The password value is covered. The screenshot ends after **Sign-in URL**; the verification-page field is below the visible area.
+
+A protected verification page helps check access. Reaching a public page or receiving an HTTP success response doesn't by itself establish that the agent is signed in as the intended account.
+
+#### Use session cookies
+
+1. Sign in to the authorized application with a dedicated test account.
+2. Use your organization's approved process to obtain the application's session cookie.
+3. Select **Session cookies** and enter the cookie in the designated field. Where the form accepts cookie-header values, use `name=value; name2=value2`, not a screenshot or a full HTTP request.
+4. If available, provide a protected **Page to verify successful sign-in** and any nonsecret guidance needed to verify access.
+5. Confirm that the cookie belongs to the intended application and account and is still valid when the session starts.
+
+Treat cookies like credentials. An expired or revoked cookie doesn't provide authenticated coverage. Don't assume that supplying a cookie enables automatic renewal.
+
+#### Multifactor authentication
+
+Multifactor authentication (MFA), including supported time-based one-time password (TOTP) scenarios, depends on the application's sign-in flow, account policy, and enabled preview configuration. Confirm support for the required factor before starting.
+
+Use only the designated **Two-step verification** controls where available. An authenticator setup key or QR code is a long-lived secret, not a current verification code. Supply one only through a designated control when that automation is explicitly approved for a dedicated test account.
+
+Don't assume support for push approval, number matching, passkeys, hardware keys, CAPTCHA, or device-compliance requirements. Don't disable security controls to make a test run. If the required challenge can't be completed through a supported flow, resolve access with your administrator before proceeding.
+
+#### Verify authenticated access
+
+After starting the session, check session activity to confirm that sign-in succeeded as the intended test account and that protected application areas were reached. Starting a session or submitting credentials doesn't prove successful authentication.
+
+If sign-in fails or a session cookie expires, resolve the access issue before interpreting authenticated coverage. Don't treat unassessed protected areas as having passed the assessment.
 
 ## Validate code-scanning findings
 
-Use the same **Run web pen test** playbook with code-scanning findings as input to focus testing on suspected code weaknesses. You don't need a separate validation playbook.
+Use the same **Run web pen test** playbook with code-scanning findings from [Codename MDASH](/en-us/security-exposure-management/ai-code-security-overview) as input to focus testing on suspected code weaknesses. You don't need a separate validation playbook.
 
 Before using this input, confirm that you have permission to read the findings and associated exposure information, and that they correspond to the application you're authorized to test.
 
@@ -164,7 +200,7 @@ Open the session from **Perception** &gt; **Sessions**. Review the activity, tas
 During the assessment:
 
 - Monitor application health independently of the session status.
-- Check for sign-in failures, unreachable application areas, blocked requests, and requests for input.
+- Check for sign-in failures, unreachable application areas, expired session cookies, blocked requests, and requests for input.
 - Compare activity with the authorized target and testing window.
 - Use the agreed stop procedure if testing affects the application or no longer matches the authorization.
 
@@ -275,8 +311,15 @@ Follow the report's verification checks after an approved change. A recommendati
 | Issue | What to do |
 | --- | --- |
 | The target isn't selectable | Ask the administrator to check [approved targets and verification](web-app-pen-test-agent-setup#step-3-add-target-domains). |
+| A subdomain can't be selected, or **Include subdomains** is unavailable | Ask the administrator to review the saved target's subdomain configuration. Session inputs can't expand administrator approval. |
+| A required scope restriction can't be maintained | Don't run against that environment. Apply an application-side restriction or use an isolated test environment. |
 | The application can't be reached | Check internet reachability, redirects, WAF rules, and the matching custom header with the application owner. |
-| Sign-in fails | Confirm the test account and supported sign-in flow. Don't interpret unauthenticated results as authenticated coverage. |
+| Sign-in fails | Check the test account, sign-in URL, protected verification page, and supported identity-provider and MFA flow. Don't interpret unauthenticated results as authenticated coverage. |
+| A session cookie stops working | Check expiration, revocation, and whether it belongs to the intended application and account. Use fresh authorized credentials for another attempt; don't assume automatic renewal. |
 | The session is waiting for input | Open the session, review the request, and respond only within the approved assessment scope. |
 | Some tests fail or the report is incomplete | Review failed tasks and access limitations before drawing conclusions. Resolve the cause before planning another assessment. |
 | The application becomes unhealthy | Use the agreed stop procedure, notify the application owner, and investigate before starting another test. |
+
+## After the assessment
+
+Revoke temporary test sessions and rotate or remove temporary credentials according to your organization's process. Remove temporary network exceptions when the testing window closes. Keep reports and any authentication-related evidence restricted to authorized reviewers.

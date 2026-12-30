@@ -1,71 +1,33 @@
 ---
-layout: Conceptual
 title: Investigate apps discovered by Microsoft Defender for Endpoint - Microsoft Defender for Cloud Apps | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/mde-investigation
-feedback_system: Standard
-feedback_product_url: https://docs.microsoft.com/cloud-app-security/support-and-ts
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
-breadcrumb_path: /defender-cloud-apps/breadcrumb/toc.json
-author: noa-cafri-microsoft
-ms.author: noacafri
-ms.collection: M365-security-compliance
-ms.service: defender-for-cloud-apps
-ms.suite: ems
 description: Learn how to use Microsoft Defender for Cloud Apps to investigate Microsoft Defender for Endpoint discovered devices, network events, and app usage.
-ms.date: 2026-07-03T00:00:00.0000000Z
-ms.topic: how-to
-ms.reviewer: Mravela
-ms.custom: sfi-image-nochange, msecd-doc-authoring-1016
-ai-usage: ai-assisted
-locale: en-us
-document_id: aee96322-3ff4-29a3-9552-b2dd98dec557
-document_version_independent_id: aee96322-3ff4-29a3-9552-b2dd98dec557
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-for-cloud-apps/mde-investigation.md
-site_name: Docs
-depot_name: Learn.defender-cloud-apps
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: mde-investigation
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-for-cloud-apps/mde-investigation.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8b9ae643-2e85-42b8-beb2-eef4bae8c4bc
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8e3fdb08-a059-4277-98f6-c0e21e940707
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1e69816a-aaaa-474e-a36f-3ec7790fadc3
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/e047e27d-b5f3-43a8-b4b0-4f6dca95e7c9
-- https://authoring-docs-microsoft.poolparty.biz/devrel/88291526-9c74-4f87-878c-de0a82134421
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ae012320-d2b3-47d8-abdc-898a64d069a9
+canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/mde-investigation
 platformId: dba39622-af0f-e8f2-9d3a-4de7d27bd603
 ---
 
-# Investigate apps discovered by Microsoft Defender for Endpoint - Microsoft Defender for Cloud Apps | Microsoft Learn
+# Investigate apps discovered by Microsoft Defender for Endpoint - Microsoft Defender for Cloud Apps
 
-The Microsoft Defender for Cloud Apps [integration with Microsoft Defender for Endpoint](mde-integration) provides a seamless Shadow IT visibility and control solution. Our integration enables Defender for Cloud Apps administrators to investigate discovered devices, network events, and app usage. Before you begin, make sure you meet the prerequisites, including configuring the Defender for Endpoint integration.
+The [integration between endpoint security and SaaS security capabilities in Microsoft Defender](mde-integration) provides a seamless Shadow IT visibility and control solution. Our integration enables Defender administrators to investigate discovered devices, network events, and app usage. Before you begin, make sure you meet the prerequisites, including configuring the Defender for Endpoint integration.
 
 ## Prerequisites
 
 Before performing the procedures in this article, make sure that you've completed the [Defender for Endpoint and Defender for Cloud Apps integration](mde-integration).
 
-## Investigate discovered devices in Defender for Cloud Apps
+## Investigate discovered devices for SaaS security in Microsoft Defender
 
-After you integrate Defender for Endpoint with Defender for Cloud Apps, investigate discovered device data in the cloud discovery dashboard.
+After you connect endpoint security and SaaS security capabilities in Defender, investigate discovered device data in the cloud discovery dashboard.
 
 1. In the Microsoft Defender portal, under **Cloud Apps**, select **Cloud Discovery** &gt; **Dashboard**.
 2. At the top of the **Cloud Discovery Dashboard** page, select **Defender-managed endpoints**. The Defender-managed endpoints stream contains data from any operating systems mentioned in Defender for Cloud Apps [integration prerequisites](mde-integration#prerequisites).
 
-At the top of the Cloud Discovery dashboard, you'll see the number of discovered devices added after the Defender for Endpoint and Defender for Cloud Apps integration was configured.
+At the top of the Cloud Discovery dashboard, you'll see the number of discovered devices added after the integration between endpoint security and SaaS security was configured.
 
 1. Select the **Devices** tab.
 2. Drill down into each device that's listed, and use the tabs to view the investigation data. Find correlations between the devices, the users, IP addresses, and apps that were involved in incidents:
 
     - **Overview**:
 
-        - **Device risk level**: Shows how risky the device's profile is relative to other devices in your organization, as indicated by the severity (high, medium, low, informational). Defender for Cloud Apps uses device profiles from Defender for Endpoint for each device based on advanced analytics. Activity that is anomalous to a device's baseline is evaluated and determines the device's risk level. Use the device risk level to determine which devices to investigate first.
+        - **Device risk level**: Shows how risky the device's profile is relative to other devices in your organization, as indicated by the severity (high, medium, low, informational). Defender uses device profiles from Defender for Endpoint for each device based on advanced analytics. Activity that is anomalous to a device's baseline is evaluated and determines the device's risk level. Use the device risk level to determine which devices to investigate first.
         - **Transactions**: Information about the number of transactions that took place on the device over the selected period of time.
         - **Total traffic**: Information about the total amount of traffic (in MB) over the selected period of time.
         - Uploads: Information about the total amount of traffic (in MB) uploaded by the device over the selected period of time.
@@ -78,12 +40,12 @@ As with any other cloud discovery source, you can export the data from the **Def
 
 Note
 
-- Defender for Endpoint forwards data to Defender for Cloud Apps in chunks of ~4 MB (~4000 endpoint transactions)
+- Defender for Endpoint forwards data to Defender in chunks of ~4 MB (~4000 endpoint transactions)
 - If the 4 MB limit isn't reached within 1 hour, Defender for Endpoint reports all the transactions performed over the last hour.
 
 ### Discover apps via Defender for Endpoint when the endpoint is behind a network proxy
 
-Defender for Cloud Apps can discover Shadow IT network events detected from Defender for Endpoint devices that are working in the same environment as a network proxy. For example, if your Windows 10 endpoint device is in the same environment as ZScalar, Defender for Cloud Apps can discover Shadow IT applications via the **Win10 Endpoint Users** stream.
+Defender can discover Shadow IT network events detected from Defender for Endpoint devices that are working in the same environment as a network proxy. For example, if your Windows 10 endpoint device is in the same environment as ZScalar, Defender can discover Shadow IT applications via the **Win10 Endpoint Users** stream.
 
 ## Investigate device network events in Microsoft Defender
 
@@ -133,6 +95,6 @@ Sometimes, access to an unsanctioned app isn't blocked, either because the endpo
 Note
 
 - It takes up to two hours after you tag an app as **Unsanctioned** for app domains to propagate to endpoint devices.
-- By default, apps and domains marked as **Unsanctioned** in Defender for Cloud Apps, will be blocked for all endpoint devices in the organization.
+- By default, apps and domains marked as **Unsanctioned** in Defender, will be blocked for all endpoint devices in the organization.
 - Currently, full URLs are not supported for unsanctioned apps. Therefore, when unsanctioning apps configured with full URLs, they are not propagated to Defender for Endpoint and will not be blocked. For example, `google.com/drive` is not supported, while `drive.google.com` is supported.
 - In-browser notifications may vary between different browsers.

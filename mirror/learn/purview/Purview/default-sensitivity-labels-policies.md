@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about the default sensitivity labels and policies to protect your data | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/default-sensitivity-labels-policies
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.date: 2026-05-01T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-information-protection
-ms.collection:
-- purview-compliance
-- m365copilot
 description: Learn about the default sensitivity labels and policies for Microsoft Purview Information Protection to classify and protect sensitive data.
-locale: en-us
-document_id: 41b71426-1fb7-365b-9cea-37ea176ab9d2
-document_version_independent_id: 41b71426-1fb7-365b-9cea-37ea176ab9d2
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/default-sensitivity-labels-policies.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: default-sensitivity-labels-policies
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/default-sensitivity-labels-policies.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7428317a-e6c2-4461-ad3e-8a8ad3608734
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e4f59707-f107-48f2-8d75-0afd91868cd7
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/default-sensitivity-labels-policies
 platformId: 1e7447af-c195-5820-861f-b7cd999835a4
 ---
 
-# Learn about the default sensitivity labels and policies to protect your data | Microsoft Learn
+# Learn about the default sensitivity labels and policies to protect your data
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

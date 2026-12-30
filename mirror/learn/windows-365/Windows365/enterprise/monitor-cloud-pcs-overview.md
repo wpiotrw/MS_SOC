@@ -1,55 +1,13 @@
 ---
-layout: Conceptual
 title: Monitor Cloud PCs | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/windows-365/enterprise/monitor-cloud-pcs-overview
-breadcrumb_path: /windows-365/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedbackportal.microsoft.com/feedback/forum/6ab53114-95ab-ec11-9840-000d3a1c7d74
-uhfHeaderId: MSDocsHeader-Windows365
 description: Learn about the new Monitor Cloud PCs page for Windows 365 Cloud PCs managed in Microsoft Intune, including how to use its dashboards, tabs, and filters.
-keywords: Monitor Cloud PCs, reporting, monitoring, troubleshooting
-author: rachellelcheung
-ms.author: racheun
-ms.date: 2026-09-29T00:00:00.0000000Z
-ms.topic: overview
-ms.service: windows-365
-ms.subservice: windows-365-enterprise
-ms.localizationpriority: high
-ai-usage: ai-assisted
-ms.reviewer: mattsha
-ms.suite: ems
-search.appverid: MET150
-ms.custom: intune-azure;
-ms.collection:
-- M365-identity-device-management
-- tier2
-locale: en-us
-document_id: a3a54772-dc0e-bd77-2151-60608a665ac0
-document_version_independent_id: a3a54772-dc0e-bd77-2151-60608a665ac0
-original_content_git_url: https://github.com/MicrosoftDocs/windows-cloud-pr/blob/live/Windows365/enterprise/monitor-cloud-pcs-overview.md
-site_name: Docs
-depot_name: Learn.Windows365
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: enterprise/monitor-cloud-pcs-overview
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Windows365/enterprise/monitor-cloud-pcs-overview.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/07bb3e10-d135-43ff-bc8b-360497cb39fa
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/72cb4d1c-66f7-4281-99d5-e04a64d084fc
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/12e559b9-eaf6-4aee-9af7-62334e15f863
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d9ebaec0-4879-449e-9781-0afdce99fe0a
+canonicalUrl: https://learn.microsoft.com/en-us/windows-365/enterprise/monitor-cloud-pcs-overview
 platformId: 72a03d62-86a7-82b5-494c-71cdd7050085
 ---
 
-# Monitor Cloud PCs | Microsoft Learn
+# Monitor Cloud PCs
 
-Windows 365 monitoring gives you a unified view of Cloud PC connection health, performance, and configuration. Use these pages to monitor your environment, investigate user-reported issues, compare Cloud PCs, and identify trends that might require further attention.
+The Windows 365 monitoring and reporting platform gives you a unified view of Cloud PC connection health, performance, and configuration. Use these pages to monitor your environment, investigate user-reported issues, compare Cloud PCs, and identify trends that might require further attention.
 
 - **Connection health** provides an environment-wide view of connection activity, reliability, sign-in performance, Cloud PC health, and network responsiveness.
 - **Users and devices** provides detailed connection and performance data for individual users and Cloud PCs, including errors, CPU, memory, disk, and network activity.

@@ -1,77 +1,61 @@
 ---
-layout: Conceptual
 title: Release notes for Microsoft Edge Security Updates | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnotes-security
-breadcrumb_path: /DeployEdge/breadcrumb/toc.json
-recommendations: true
-feedback_system: Standard
-feedback_product_url: https://support.microsoft.com/help/4021566/windows-10-send-feedback-to-microsoft-with-feedback-hub-app
-uhfHeaderId: MSDocsHeader-MSEdge
-ms.author: pchiquini
-author: Y-Kelly
-manager: robfranco
-ms.date: 2026-12-02T00:00:00.0000000Z
-audience: ITPro
-ms.topic: release-notes
-ms.service: microsoft-edge
-ms.subservice: edge-admin
-ms.localizationpriority: high
-ms.collection: M365-modern-desktop
 description: Release notes for Microsoft Edge Security Updates
-locale: en-us
-document_id: 85b3847f-f5e0-539e-6d00-81887b0a0be8
-document_version_independent_id: 061f97c4-56ec-4064-9f70-7e3c1f789ac6
-original_content_git_url: https://github.com/MicrosoftDocs/Edge-Enterprise-pr/blob/live/edgeenterprise/microsoft-edge-relnotes-security.md
-site_name: Docs
-depot_name: office.Edge-Enterprise
-page_type: conceptual
-toc_rel: toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Edge-Enterprise/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: microsoft-edge-relnotes-security
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: edgeenterprise/microsoft-edge-relnotes-security.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5287f575-02f0-405f-92b7-800456526b0c
-- https://authoring-docs-microsoft.poolparty.biz/devrel/a3955c7b-f5ee-420d-aff5-d7119738f38b
-- https://authoring-docs-microsoft.poolparty.biz/devrel/64b65f6c-101f-411a-9b83-9f577fab52d0
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/06e86142-34c2-4b94-ab9c-9477c21f7152
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b31948f4-2f38-404b-ac93-c3c8c5b3ae33
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1a667fd1-8145-4b11-af0f-9f5de205a6e5
+canonicalUrl: https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnotes-security
 platformId: 542ff93e-6d46-54de-7a89-9dca7b8f83ef
 ---
 
-# Release notes for Microsoft Edge Security Updates | Microsoft Learn
+# Release notes for Microsoft Edge Security Updates
 
 These release notes provide information about security fixes that are included in updates to Microsoft Edge Stable channel.
+
+## December 21, 2026
+
+Microsoft released the latest **Microsoft Edge for iOS (Version 159.0.4402.70)** which incorporates the latest Security Updates of the Chromium project. For more information, see the [Security Update Guide](https://msrc.microsoft.com/update-guide).
+
+## December 21st, 2026
+
+Microsoft released the latest **Microsoft Edge for Stable (Version 159.0.4402.78)** which incorporates the latest Security Updates of the Chromium project. For more information, see the [Security Update Guide](https://msrc.microsoft.com/update-guide).
+
+**Note:** CVE's will be added as soon as available.
+
+## December 18, 2026
+
+Microsoft released the latest **Microsoft Edge for Stable (Version 159.0.4402.72)** and **Microsoft Edge for Extended Stable (Version 156.0.4314.155)** which incorporates the latest Security Updates of the Chromium project. For more information, see the [Security Update Guide](https://msrc.microsoft.com/update-guide).
+
+**Note:** CVE's will be added as soon as available.
+
+## December 17, 2026
+
+Microsoft released the latest **Microsoft Edge for Stable (Version 159.0.4402.70)** and **Microsoft Edge for Extended Stable (Version 156.0.4314.153)** which incorporates the latest Security Updates of the Chromium project. For more information, see the [Security Update Guide](https://msrc.microsoft.com/update-guide).
+
+## December 14, 2026
+
+Microsoft released the latest **Microsoft Edge for Android and iOS (Version 159.0.4402.56)** which incorporates the latest Security Updates of the Chromium project. For more information, see the [Security Update Guide](https://msrc.microsoft.com/update-guide).
+
+## December 10, 2026
+
+Microsoft released the latest **Microsoft Edge for Stable (Version 159.0.4402.55)** and **Microsoft Edge for Extended Stable (Version 156.0.4314.140)** which incorporates the latest Security Updates of the Chromium project. For more information, see the [Security Update Guide](https://msrc.microsoft.com/update-guide).
+
+## December 07, 2026
+
+Microsoft released the latest **Microsoft Edge for Android and iOS (Version 158.0.4370.61)** which incorporates the latest Security Updates of the Chromium project. For more information, see the [Security Update Guide](https://msrc.microsoft.com/update-guide).
 
 ## December 03, 2026
 
 Microsoft released the latest **Microsoft Edge for Stable (Version 158.0.4370.61)** and **Microsoft Edge for Extended Stable (Version 156.0.4314.127)** which incorporates the latest Security Updates of the Chromium project. For more information, see the [Security Update Guide](https://msrc.microsoft.com/update-guide).
 
-**Note:** CVE's will be added as soon as available.
-
 ## November 25, 2026
 
-Microsoft released the latest **Microsoft Edge for Stable (Version 158.0.4370.45)** and **Microsoft Edge for Extended Stable (Version 156.0.4314.110)** which incorporates the latest Security Updates of the Chromium project. For more information, see the [Security Update Guide](https://msrc.microsoft.com/update-guide).
-
-**Note:** CVE's will be added as soon as available.
+Microsoft released the latest **Microsoft Edge for Stable (Version 158.0.4370.45)** which incorporates the latest Security Updates of the Chromium project. For more information, see the [Security Update Guide](https://msrc.microsoft.com/update-guide).
 
 ## November 23, 2026
 
 Microsoft released the latest **Microsoft Edge for Android and iOS (Version 158.0.4370.33)** which incorporates the latest Security Updates of the Chromium project. For more information, see the [Security Update Guide](https://msrc.microsoft.com/update-guide).
 
-**Note:** CVE's will be added as soon as available.
-
 ## November 19, 2026
 
 Microsoft released the latest **Microsoft Edge for Stable (Version 158.0.4370.33)** and **Microsoft Edge for Extended Stable (Version 156.0.4314.98)** which incorporates the latest Security Updates of the Chromium project. For more information, see the [Security Update Guide](https://msrc.microsoft.com/update-guide).
-
-**Note:** CVE's will be added as soon as available.
 
 ## November 13, 2026
 

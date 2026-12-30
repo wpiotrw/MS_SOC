@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Recover an inactive mailbox | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/recover-an-inactive-mailbox
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.date: 2025-08-28T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-mailboxes
-ms.collection:
-- purview-compliance
-search.appverid:
-- MOE150
-- MET150
-ms.assetid: 35d0ecdb-7cb0-44be-ad5c-69df2f8f8b25
-ms.custom: seo-marvel-apr2020
 description: Learn how to recover the contents of an inactive mailbox in Office 365 by converting it to a new mailbox that contains the contents of the inactive mailbox.
-locale: en-us
-document_id: 6774868a-3d30-3529-3351-45ddabeb1d81
-document_version_independent_id: 6774868a-3d30-3529-3351-45ddabeb1d81
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/recover-an-inactive-mailbox.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: recover-an-inactive-mailbox
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/recover-an-inactive-mailbox.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cf9b82c5-b6dc-45f3-b005-b1bc5fc03bea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/6ab06385-661e-4214-8870-bbe4071c960d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0c85d34e-bfd2-4466-957c-f0b61e9692df
-- https://authoring-docs-microsoft.poolparty.biz/devrel/131ba09e-4280-4ae7-8622-1f9f1c0daad1
+canonicalUrl: https://learn.microsoft.com/en-us/purview/recover-an-inactive-mailbox
 platformId: 04433218-cdcc-f8c2-bb37-c36fce661d11
 ---
 
-# Recover an inactive mailbox | Microsoft Learn
+# Recover an inactive mailbox
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

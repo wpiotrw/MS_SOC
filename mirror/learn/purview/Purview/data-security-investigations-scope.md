@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Manage investigation scopes in Data Security Investigations | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-investigations-scope
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to manage investigation scopes in Data Security Investigations. Access, filter, and prepare data for AI analysis with step-by-step guidance.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-22T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-data-security-investigations
-ms.collection:
-- purview-compliance
-- data-security-investigations
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-locale: en-us
-document_id: 1dab564f-712b-9593-0b83-f6f874e5be7c
-document_version_independent_id: 1dab564f-712b-9593-0b83-f6f874e5be7c
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-security-investigations-scope.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-security-investigations-scope
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-security-investigations-scope.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-investigations-scope
 platformId: 1ac67201-e9e3-af89-029b-e08a9777a469
 ---
 
-# Manage investigation scopes in Data Security Investigations | Microsoft Learn
+# Manage investigation scopes in Data Security Investigations
 
 After you add data items from your [search queries](data-security-investigations-search) to the scope of the investigation, you can start working with your data and validate items before preparing for AI analysis. You can add items to an investigation scope by using any of the following search tools:
 

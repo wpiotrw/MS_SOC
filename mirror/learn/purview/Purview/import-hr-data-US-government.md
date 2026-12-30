@@ -1,51 +1,11 @@
 ---
-layout: Conceptual
 title: Set up a connector to import HR data to the US Government cloud | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/import-hr-data-us-government
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Administrators in the US Government cloud can set up a data connector to import employee data from their organization's human resources (HR) system to Microsoft 365. This lets you use HR data in insider risk management policies to help you detect activity by specific users that may pose an internal threat to your organization.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-03-30T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-connectors
-search.appverid:
-- MET150
-ms.collection:
-- purview-compliance
-- data-connectors
-ms.custom:
-- admindeeplinkCOMPLIANCE
-- sfi-image-nochange
-ROBOTS: NOINDEX, NOFOLLOW
-ai-usage: ai-assisted
-locale: en-us
-document_id: 28e7f0ff-3883-fff7-7dc2-acd0971d7732
-document_version_independent_id: 28e7f0ff-3883-fff7-7dc2-acd0971d7732
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/import-hr-data-US-government.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: import-hr-data-us-government
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/import-hr-data-US-government.md
+canonicalUrl: https://learn.microsoft.com/en-us/purview/import-hr-data-us-government
 platformId: d37cc9c4-8508-18c5-6f85-affa6ba6b34b
 ---
 
-# Set up a connector to import HR data to the US Government cloud | Microsoft Learn
+# Set up a connector to import HR data to the US Government cloud
 
 You can set up a data connector to import human resources (HR) data to your US Government organization. HR-related data includes the date an employee submitted their resignation and date of the employee's last day. Microsoft information protection solutions, such as the [insider risk management solution](insider-risk-management), use this HR data to help protect your organization from malicious activity or data theft inside your organization. Setting up an HR connector consists of creating an app in Microsoft Entra that's used for authentication by connector, creating a CSV mapping files that contains your HR data, creating a data connector in the Microsoft Purview portal, and then running a script (on a scheduled basis) that ingests the HR data in the CSV file to the Microsoft cloud. Then the data connector is used by the insider risk management tool to access the HR data that you imported to your Microsoft 365 US Government organization.
 

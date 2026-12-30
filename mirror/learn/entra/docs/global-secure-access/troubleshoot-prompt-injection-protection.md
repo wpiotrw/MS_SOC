@@ -1,44 +1,11 @@
 ---
-layout: Conceptual
 title: Troubleshoot prompt injection protection - Global Secure Access | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/global-secure-access/troubleshoot-prompt-injection-protection
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-author: HULKsmashGithub
-ms.author: jayrusso
-ms.service: global-secure-access
-manager: dougeby
 description: Reduce risk from malicious or manipulated prompts sent to generative AI sites and apps with prompt injection protection policies in Global Secure Access.
-ms.topic: troubleshooting
-ms.subservice: entra-internet-access
-ms.reviewer: KaTabish, jricketts
-ms.date: 2026-11-06T00:00:00.0000000Z
-ai-usage: ai-assisted
-locale: en-us
-document_id: bec8d8d7-3b09-5b52-21c4-392948049e5c
-document_version_independent_id: bec8d8d7-3b09-5b52-21c4-392948049e5c
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/global-secure-access/troubleshoot-prompt-injection-protection.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: global-secure-access/troubleshoot-prompt-injection-protection
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/global-secure-access/troubleshoot-prompt-injection-protection.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
+canonicalUrl: https://learn.microsoft.com/en-us/entra/global-secure-access/troubleshoot-prompt-injection-protection
 platformId: 28396d58-231c-01fd-2d2f-8daa79d260d3
 ---
 
-# Troubleshoot prompt injection protection - Global Secure Access | Microsoft Learn
+# Troubleshoot prompt injection protection - Global Secure Access
 
 Prompt injection protection policies in Global Secure Access help reduce risk from malicious or manipulated prompts sent to generative AI sites and apps. When protection doesn't apply or doesn't behave as expected, these issues are the most common causes:
 
@@ -111,7 +78,7 @@ Keep QUIC enabled in browsers. Prompt injection protection relies on TLS inspect
 3. Verify that the client acquires the connection and that **Traffic logs** record a **Block** decision for the UDP port `443` connection. A timeout alone doesn't prove cloud firewall blocking.
 4. Confirm that the browser falls back to HTTPS over TCP and that the certificate for the target AI site is the Global Secure Access inspection certificate.
 
-Cloud firewall for clients supports QUIC acquisition and blocking in preview, not end-to-end QUIC forwarding. An **Allow** rule for UDP port `443` doesn't enable supported end-to-end QUIC connectivity. For prerequisites, configuration, and verification steps, see [Control QUIC traffic on UDP port 443](how-to-configure-cloud-firewall-clients#control-quic-traffic-on-udp-port-443).
+Cloud firewall supports QUIC traffic acquisition and blocking. However, known client issues can affect QUIC connectivity on some platforms, so connections might succeed or fail depending on the client platform and application, even when a firewall rule allows UDP port `443`. Browsers and other HTTP applications that support fallback can use HTTP/2 or HTTP/1.1 over TCP when QUIC fails. Applications without a fallback mechanism might lose connectivity. An **Allow** rule doesn't enable TLS inspection of QUIC traffic; use the **Block** configuration described earlier for prompt injection protection. For prerequisites, configuration, and verification steps, see [Control QUIC traffic on UDP port 443](how-to-configure-cloud-firewall-clients#control-quic-traffic-on-udp-port-443).
 
 ## 5. Confirm successful prompt injection protection
 

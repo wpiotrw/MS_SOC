@@ -1,81 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Add or replace a onmicrosoft.com fallback domain - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/setup/add-or-replace-your-onmicrosoftcom-domain?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- NOCSH
-ms.author: frankroj
-author: frankroj
-manager: dansimp
-ms.date: 2026-04-23T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: m365-core
-ms.subservice: domains
-ms.localizationpriority: medium
-ms.collection:
-- Tier2
-- scotvorg
-- highpri
-- M365-subscription-management
-- Adm_O365_Setup
-- Adm_O365
-- Adm_TOC
-- operations-pod
-ms.custom:
-- VSBFY23
-- TopSMBIssues
-- SaRA
-- MSStore_Link
-- okr_smb
-- business_assist
-- AdminSurgePortfolio
-- AdminTemplateSet
-- domains
-search.appverid:
-- BCS160
-- MET150
-- MOE150
-ms.assetid: 
+title: Add or replace a onmicrosoft.com fallback domain | Microsoft Learn
 description: Learn how to add a new onmicrosoft.com domain and set it as your fallback domain in Microsoft 365. Follow step-by-step instructions to get started.
-locale: en-us
-document_id: 0a66bd91-6de1-5128-0f77-df1573b7f800
-document_version_independent_id: 0a66bd91-6de1-5128-0f77-df1573b7f800
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/setup/add-or-replace-your-onmicrosoftcom-domain.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/setup/add-or-replace-your-onmicrosoftcom-domain
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/domains/add-or-replace-your-onmicrosoftcom-domain?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/setup/add-or-replace-your-onmicrosoftcom-domain.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-platformId: df1478b6-5255-5063-0063-1c29e04b5c63
+platformId: 7fed3c2f-2723-2f27-b398-39a641483977
 ---
 
-# Add or replace a onmicrosoft.com fallback domain - Microsoft 365 admin | Microsoft Learn
+# Add or replace a onmicrosoft.com fallback domain
 
 When you sign up for Microsoft 365, Microsoft provides an *onmicrosoft.com* domain. The *onmicrosoft.com* domain is your **fallback domain**. Microsoft provides the fallback domain in case you don't own a domain or don't want to connect a domain to Microsoft 365. An example of a fallback domain is:
 
@@ -122,20 +55,20 @@ To add a new onmicrosoft.com domain, follow these steps:
 3. Under **Settings**, select [**Domains**](https://go.microsoft.com/fwlink/p/?linkid=834818).
 4. In the **Domains** page, select your onmicrosoft.com default domain.
 
-    [![Screenshot of the Domains page showing the onmicrosoft.com default domain.](../../media/onmicrosoft-domains.png)](../../media/onmicrosoft-domains.png#lightbox)
+    [![Screenshot of the Domains page showing the onmicrosoft.com default domain.](media/add-or-replace-your-onmicrosoftcom-domain/onmicrosoft-domains.png)](media/add-or-replace-your-onmicrosoftcom-domain/onmicrosoft-domains.png#lightbox)
 5. On the domain properties page, in the **About this domain** section, select **Add onmicrosoft domain**.
 
-    [![Screenshot of the About this domain section with the Add onmicrosoft domain link.](../../media/add-onmicrosoft-domain-link.png)](../../media/add-onmicrosoft-domain-link.png#lightbox)
+    [![Screenshot of the About this domain section with the Add onmicrosoft domain link.](media/add-or-replace-your-onmicrosoftcom-domain/add-onmicrosoft-domain-link.png)](media/add-or-replace-your-onmicrosoftcom-domain/add-onmicrosoft-domain-link.png#lightbox)
 6. In the **Add onmicrosoft domain** page, in the **Domain name** box, type the name for your new onmicrosoft.com domain.
 
-    [![Screenshot of the Add onmicrosoft domain page with the Domain name box.](../../media/add-an-onmicrosoftcom-domain-page.png)](../../media/add-an-onmicrosoftcom-domain-page.png#lightbox)
+    [![Screenshot of the Add onmicrosoft domain page with the Domain name box.](media/add-or-replace-your-onmicrosoftcom-domain/add-an-onmicrosoftcom-domain-page.png)](media/add-or-replace-your-onmicrosoftcom-domain/add-an-onmicrosoftcom-domain-page.png#lightbox)
 
     Important
 
     Make sure to verify the spelling and accuracy of the domain name you entered. You're limited to five onmicrosoft.com domains, and currently you can't delete them once you create them.
 7. Select **Add domain**. When you add the domain successfully, you see a message stating that it was successfully added.
 
-    [![Screenshot of the confirmation message indicating the domain was added successfully.](../../media/domain-added.png)](../../media/domain-added.png#lightbox)
+    [![Screenshot of the confirmation message indicating the domain was added successfully.](media/add-or-replace-your-onmicrosoftcom-domain/domain-added.png)](media/add-or-replace-your-onmicrosoftcom-domain/domain-added.png#lightbox)
 
 ## Make your new onmicrosoft.com domain your fallback domain
 
@@ -152,13 +85,13 @@ After you create your new onmicrosoft.com domain, change your fallback domain:
 3. Under **Settings**, select [**Domains**](https://go.microsoft.com/fwlink/p/?linkid=834818).
 4. In the **Domains** page, select the new onmicrosoft.com domain that you created.
 
-    [![Screenshot of the Domains page showing the newly added onmicrosoft.com domain.](../../media/onmicrosoft-domains-added.png)](../../media/onmicrosoft-domains-added.png#lightbox)
+    [![Screenshot of the Domains page showing the newly added onmicrosoft.com domain.](media/add-or-replace-your-onmicrosoftcom-domain/onmicrosoft-domains-added.png)](media/add-or-replace-your-onmicrosoftcom-domain/onmicrosoft-domains-added.png#lightbox)
 5. On the domain's property page, select **Make fallback domain**.
 
-    [![Screenshot of the domain property page with the Make fallback domain option.](../../media/new-fallback.png)](../../media/new-fallback.png#lightbox)
+    [![Screenshot of the domain property page with the Make fallback domain option.](media/add-or-replace-your-onmicrosoftcom-domain/new-fallback.png)](media/add-or-replace-your-onmicrosoftcom-domain/new-fallback.png#lightbox)
 6. A message displays on the page stating that your fallback domain changed to the new domain.
 
-    [![Screenshot of the confirmation message indicating the fallback domain was successfully changed.](../../media/fallback-success.png)](../../media/fallback-success.png#lightbox)
+    [![Screenshot of the confirmation message indicating the fallback domain was successfully changed.](media/add-or-replace-your-onmicrosoftcom-domain/fallback-success.png)](media/add-or-replace-your-onmicrosoftcom-domain/fallback-success.png#lightbox)
 
 ## Support
 

@@ -1,48 +1,11 @@
 ---
-layout: Conceptual
 title: What's New in Defender for Cloud Features - Microsoft Defender for Cloud | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/defender-for-cloud/release-notes
-breadcrumb_path: /azure/breadcrumb/defender-for-cloud/toc.json
-feedback_help_link_url: https://techcommunity.microsoft.com/t5/microsoft-defender-for-cloud/bd-p/MicrosoftDefenderCloud
-feedback_help_link_type: ask-the-community
-permissioned-type: public
-feedback_product_url: ''
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
-adobe-target: true
-author: noa-cafri-microsoft
-ms.author: noacafri
-ms.service: defender-for-cloud
 description: Learn about new, updated, and deprecated features in Microsoft Defender for Cloud, including preview releases, general availability updates, and upcoming changes.
-ms.topic: overview
-ms.custom: references_regions, msecd-doc-authoring-1030
-ms.date: 2026-11-05T00:00:00.0000000Z
-ai-usage: ai-assisted
-locale: en-us
-document_id: 0cdaa215-1c9d-088d-65a0-67efec1dc3b9
-document_version_independent_id: d0259860-396b-ad91-513a-9468671000bb
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-for-cloud/release-notes.md
-site_name: Docs
-depot_name: Learn.defender-for-cloud
-page_type: conceptual
-toc_rel: toc.json
-feedback_system: None
-asset_id: defender-for-cloud/release-notes
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-for-cloud/release-notes.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c671beaa-a830-4c9f-aceb-97379ee031ca
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cbe4ca68-43ac-4375-aba5-5945a6394c20
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8e3fdb08-a059-4277-98f6-c0e21e940707
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8921374c-4dbe-4ed0-b011-a39e18bfbd98
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ced846cc-6a3c-4c8f-9dfb-3de0e90e2742
-- https://authoring-docs-microsoft.poolparty.biz/devrel/88291526-9c74-4f87-878c-de0a82134421
+canonicalUrl: https://learn.microsoft.com/en-us/azure/defender-for-cloud/release-notes
 platformId: 8e52c7f4-0513-cf2a-2a7e-e8b7c4b9b436
 ---
 
-# What's New in Defender for Cloud Features - Microsoft Defender for Cloud | Microsoft Learn
+# What's New in Defender for Cloud Features - Microsoft Defender for Cloud
 
 This article summarizes what's new in Microsoft Defender for Cloud. It includes information about new features in preview or in general availability (GA), feature updates, upcoming feature plans, and deprecated functionality.
 
@@ -55,6 +18,24 @@ Tip
 Get notified when this page is updated by copying and pasting the following URL into your feed reader:
 
 `https://aka.ms/mdc/rss`
+
+## December 2026
+
+| Date | Category | Update |
+| --- | --- | --- |
+| December 23, 2026 | Upcoming deprecation | Defender for SQL on Machines protection based on Microsoft Monitoring Agent (MMA) retirement |
+
+### Defender for SQL on Machines protection based on Microsoft Monitoring Agent (MMA) retirement
+
+December 23, 2026
+
+On **February 23, 2027**, MMA-based protection retires only for the Defender for SQL on Machines plan in Azure Public and Azure Government clouds.
+
+If your non-Azure SQL Server instances are protected through MMA, connect each affected machine to Azure Arc before that date to keep protection. Otherwise, protection and billing under this plan stop for those instances. You can restore protection later by completing the migration.
+
+Before you migrate, note that pricing changes from per vCore to per instance, which might change your [bill](https://azure.microsoft.com/pricing/details/defender-for-cloud/).
+
+[Identify affected instances](identify-sql-servers-protected-by-monitor-agent), then [connect each machine to Azure Arc](/en-us/azure/azure-arc/servers/quick-enable-hybrid-vm) or [onboard at scale](/en-us/azure/azure-arc/servers/onboard-service-principal). If you use a different subscription from the one that hosts your Log Analytics workspace, make sure Defender for SQL Servers on Machines is enabled there. [Verify protection for each instance](verify-machine-protection).
 
 ## November 2026
 
@@ -109,7 +90,7 @@ The new Defender server security experience expands to include onboarding guidan
 
 With this update, you can:
 
-- Onboard supported Azure virtual machines and Azure Arc-enabled servers automatically through Defender for Servers.
+- Onboard [supported Azure virtual machines running server operating systems](support-matrix-defender-for-servers#operating-system-eligibility-for-mde-provisioning) and Azure Arc-enabled servers automatically through Defender for Servers.
 - Choose a supported deployment method to onboard Windows and Linux servers manually to Defender for Endpoint.
 - Connect on-premises servers to Defender for Servers by using Azure Arc or Direct onboarding.
 - Verify server onboarding and review available offboarding methods.
@@ -234,6 +215,36 @@ When Plan 1 is enabled, billing depends on the server's operating system:
 | --- | --- |
 | Windows | Windows servers in a connected environment, such as an Azure subscription, AWS accounts, or GCP projects and other supported environments, are billed because they receive built-in Plan 1 Windows Server protection without requiring you to manually deploy or manage the Microsoft Defender for Endpoint agent. |
 | Linux and other non-Windows | Linux and other non-Windows servers in a connected environment, such as Azure subscriptions, AWS accounts, or GCP projects and other supported environments, don't get built-in Plan 1 protection and are billed only when the Defender for Endpoint agent is deployed, because the applicable Defender for Servers Plan 1 capabilities depend on it. |
+
+#### Defender for Servers: Changes to automatic provisioning following the new billing policy
+
+Important
+
+Following the November 2026 billing policy update, Defender for Servers no longer automatically onboards Windows workstation operating systems, including Azure Virtual Desktop (AVD) workstation scenarios. The change applies to Plan 1 and Plan 2.
+
+**What changes:**
+
+- **Existing installations:** Windows workstations already onboarded to Microsoft Defender for Endpoint remain onboarded. Verify that they have appropriate workstation licensing.
+- **New installations:** Windows workstations aren't automatically onboarded through Defender for Servers. Use [Windows client onboarding](/en-us/defender-endpoint/onboard-client) and appropriate workstation licensing. For non-persistent virtual desktops, follow the [VDI onboarding guidance](/en-us/defender-endpoint/configure-endpoints-vdi).
+
+**Applicability:**
+
+- This change applies to Defender for Servers Plan 1 and Plan 2.
+
+**Scenarios to review:**
+
+- AVD environments that recreate virtual machines during patching or maintenance.
+- Environments that add machines during scaling operations.
+- Automated deployments that rely on Defender for Servers to onboard Windows workstation operating systems.
+
+**Recommended customer actions:**
+
+- Review provisioning and maintenance workflows that create or recreate Windows workstation machines.
+- Use a supported [Windows client onboarding method](/en-us/defender-endpoint/onboard-client) and appropriate workstation licensing. For non-persistent virtual desktops, follow the [VDI onboarding guidance](/en-us/defender-endpoint/configure-endpoints-vdi).
+- Validate successful Defender for Endpoint onboarding and device compliance after provisioning and before expanding deployments.
+- Review monitoring and compliance policies to detect onboarding failures before they affect users.
+
+For detailed guidance, see [Workstation operating systems](tutorial-enable-servers-plan#workstation-operating-systems).
 
 #### Billable Server Identification Mechanism Update
 

@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Azure built-in roles - Azure RBAC | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles
-breadcrumb_path: /azure/bread/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/189/azure-rbac/
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure
-ms.suite: office
-adobe-target: true
-learn_banner_products:
-- azure
 description: This article describes the Azure built-in roles for Azure role-based access control (Azure RBAC). It lists Actions, NotActions, DataActions, and NotDataActions.
-ms.service: role-based-access-control
-ms.topic: generated-reference
-ms.workload: identity
-author: diberry
-manager: pmwongera
-ms.author: diberry
-ms.date: 2026-09-10T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: generated, msecd-doc-authoring-1028
-locale: en-us
-document_id: 99581afb-7950-6daa-7227-055d04446b7e
-document_version_independent_id: f1a5bf89-9e54-aede-3a9a-70788a95927b
-original_content_git_url: https://github.com/MicrosoftDocs/azure-docs-pr/blob/live/articles/role-based-access-control/built-in-roles.md
-site_name: Docs
-depot_name: Azure.azure-documents
-page_type: conceptual
-toc_rel: toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/Azure.azure-documents/{branchName}{pdfName}
-asset_id: role-based-access-control/built-in-roles
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/role-based-access-control/built-in-roles.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles
 platformId: cbb971bc-ab95-76ea-20e7-b42484e29244
 ---
 
-# Azure built-in roles - Azure RBAC | Microsoft Learn
+# Azure built-in roles - Azure RBAC
 
 [Azure role-based access control (Azure RBAC)](/en-us/azure/role-based-access-control/overview) has several Azure built-in roles that you can assign to users, groups, service principals, and managed identities. Role assignments are the way you control access to Azure resources. If the built-in roles don't meet the specific needs of your organization, you can create your own [Azure custom roles](/en-us/azure/role-based-access-control/custom-roles). For information about how to assign roles, see [Steps to assign an Azure role](/en-us/azure/role-based-access-control/role-assignments-steps).
 
@@ -241,6 +196,10 @@ The following table provides a brief description of each built-in role. Click th
 | [Azure Container Storage Contributor](built-in-roles/containers#azure-container-storage-contributor) | Install Azure Container Storage and manage its storage resources. Includes an ABAC condition to constrain role assignments. | 95dd08a6-00bd-4661-84bf-f6726f83a4d0 |
 | [Azure Container Storage Operator](built-in-roles/containers#azure-container-storage-operator) | Enable a managed identity to perform Azure Container Storage operations, such as manage virtual machines and manage virtual networks. | 08d4c71a-cc63-4ce4-a9c8-5dd251b4d619 |
 | [Azure Container Storage Owner](built-in-roles/containers#azure-container-storage-owner) | Install Azure Container Storage, grant access to its storage resources, and configure Azure Elastic storage area network (SAN). Includes an ABAC condition to constrain role assignments. | 95de85bd-744d-4664-9dde-11430bc34793 |
+| [Azure Kubernetes Fleet Manager ABAC Custom Resources Reader](built-in-roles/containers#azure-kubernetes-fleet-manager-abac-custom-resources-reader) | Allows read-only access to view Kubernetes custom resources on Azure Kubernetes Fleet Manager fleets. This role enables viewing custom resources without the ability to create, modify, or delete them. Applying this role at cluster scope will give read access to custom resources across all namespaces. More information on supported attributes for Attribute-Based Access Control (ABAC) conditions can be found under documentation at aka.ms/aks/abac/custom-resources/docs | 20cf746c-c765-402a-885e-c389c64478ce |
+| [Azure Kubernetes Fleet Manager ABAC Custom Resources Reader for Member Clusters](built-in-roles/containers#azure-kubernetes-fleet-manager-abac-custom-resources-reader-for-member-clusters) | Allows read-only access to view Kubernetes custom resources on Azure Kubernetes Fleet Manager member clusters. This role enables viewing custom resources without the ability to create, modify, or delete them. Applying this role at cluster scope will give read access to custom resources across all namespaces. More information on supported attributes for Attribute-Based Access Control (ABAC) conditions can be found under documentation at aka.ms/aks/abac/custom-resources/docs | e1663658-d5f7-4383-9afb-af9fdc9c5eae |
+| [Azure Kubernetes Fleet Manager ABAC Custom Resources Writer](built-in-roles/containers#azure-kubernetes-fleet-manager-abac-custom-resources-writer) | Allows write and delete access to manage Kubernetes custom resources on Azure Kubernetes Fleet Manager fleets. This role enables creating, modifying, and deleting custom resources. Applying this role at cluster scope will give access to custom resources across all namespaces. More information on supported attributes for Attribute-Based Access Control (ABAC) conditions can be found under documentation at aka.ms/aks/abac/custom-resources/docs | ff8eb232-5069-437e-94e5-31112ef30539 |
+| [Azure Kubernetes Fleet Manager ABAC Custom Resources Writer for Member Clusters](built-in-roles/containers#azure-kubernetes-fleet-manager-abac-custom-resources-writer-for-member-clusters) | Allows write and delete access to manage Kubernetes custom resources on Azure Kubernetes Fleet Manager member clusters. This role enables creating, modifying, and deleting custom resources. Applying this role at cluster scope will give access to custom resources across all namespaces. More information on supported attributes for Attribute-Based Access Control (ABAC) conditions can be found under documentation at aka.ms/aks/abac/custom-resources/docs | 673366d4-9664-4020-b03b-b0093366bff9 |
 | [Azure Kubernetes Fleet Manager Contributor Role](built-in-roles/containers#azure-kubernetes-fleet-manager-contributor-role) | Grants read/write access to Azure resources provided by Azure Kubernetes Fleet Manager, including fleets, fleet members, fleet update strategies, fleet update runs, etc. | 63bb64ad-9799-4770-b5c3-24ed299a07bf |
 | [Azure Kubernetes Fleet Manager Hub Agent Role](built-in-roles/containers#azure-kubernetes-fleet-manager-hub-agent-role) | Grants access to Azure resources needed by Azure Kubernetes Fleet Manager hub agents. | de2b316d-7a2c-4143-b4cd-c148f6a355a1 |
 | [Azure Kubernetes Fleet Manager Hub Cluster User Role](built-in-roles/containers#azure-kubernetes-fleet-manager-hub-cluster-user-role) | Grants read access to Azure Kubernetes Fleet Manager as well as the Kubernetes config file to connect to the fleet-managed hub cluster. | 850c5848-fc51-4a9a-8823-f220370626e3 |

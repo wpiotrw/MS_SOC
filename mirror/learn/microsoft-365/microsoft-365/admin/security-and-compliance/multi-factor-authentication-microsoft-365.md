@@ -1,66 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
 title: Multifactor authentication for Microsoft 365 - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/security-and-compliance/multi-factor-authentication-microsoft-365?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- NOCSH
-ms.author: vpattnaik
-author: vpattnai
-manager: dansimp
-ms.date: 2026-06-16T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: m365-core
-ms.subservice: security
-ms.localizationpriority: medium
-ms.collection:
-- Tier1
-- scotvorg
-- M365-subscription-management
-- Adm_O365
-- Adm_TOC
-- trust-pod
-ms.custom:
-- AdminSurgePortfolio
-- okr_smb
-- AdminTemplateSet
-- admindeeplinkMAC
-ROBOTS: NOINDEX, NOFOLLOW
 description: Learn about the options for multi-factor authentication in Microsoft 365 (also known as MFA, two-factor authentication, or 2FA).
-locale: en-us
-document_id: 4f7ee91e-a312-e712-e8e3-60cfe433c8e2
-document_version_independent_id: 4f7ee91e-a312-e712-e8e3-60cfe433c8e2
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/security-and-compliance/multi-factor-authentication-microsoft-365.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/security-and-compliance/multi-factor-authentication-microsoft-365
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/security-and-compliance/multi-factor-authentication-microsoft-365?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/security-and-compliance/multi-factor-authentication-microsoft-365.md
 platformId: a4bdaa0d-048d-120e-fe6d-6178f51783cf
 ---
 
-# Multifactor authentication for Microsoft 365 - Microsoft 365 admin | Microsoft Learn
+# Multifactor authentication for Microsoft 365 - Microsoft 365 admin
 
 Passwords are the most common method of authenticating users, but they're also the most vulnerable. People often use weak, easy to guess passwords, and use the same credentials at different services.
 
@@ -73,7 +21,7 @@ The extra verification method is used only after the password is verified. Even 
 
 The available methods to enable MFA in Microsoft 365 organizations, including Microsoft 365 for business organizations, are described in the following sections.
 
-For configuration instructions, see [Set up MFA for Microsoft 365](set-up-multi-factor-authentication).
+For configuration instructions, see [Set up MFA for Microsoft 365](/en-us/microsoft-365/security/set-up-multi-factor-authentication).
 
 ## Security defaults
 
@@ -91,7 +39,7 @@ Security defaults is either on or off in an organization. Microsoft 365 organiza
 
 For more information about security defaults and the policies enforced, see [Enforced security policies in security defaults](/en-us/entra/fundamentals/security-defaults#enforced-security-policies).
 
-To configure security defaults, see [Manage security defaults](set-up-multi-factor-authentication#manage-security-defaults).
+To configure security defaults, see [Manage security defaults](/en-us/microsoft-365/security/set-up-multi-factor-authentication#manage-security-defaults).
 
 ## Conditional Access policies
 
@@ -114,7 +62,7 @@ Organizations can use security defaults or Conditional Access policies, but not 
 
 For more information about Conditional Access policies, see [What is Conditional Access?](/en-us/entra/identity/conditional-access/overview).
 
-To configure Conditional Access policies, see [Manage Conditional Access policies](set-up-multi-factor-authentication#manage-conditional-access-policies).
+To configure Conditional Access policies, see [Manage Conditional Access policies](/en-us/microsoft-365/security/set-up-multi-factor-authentication#manage-conditional-access-policies).
 
 ## Legacy per-user MFA (not recommended)
 
@@ -124,7 +72,7 @@ For configuration instructions, see [Enable per-user Microsoft Entra multifactor
 
 Important
 
-Microsoft recommends that you use roles with the fewest permissions. Using lower permissioned accounts helps improve security for your organization. Global Administrator is a highly privileged role that should be limited to emergency scenarios when you can't use an existing role. To learn more, see [About admin roles in the Microsoft 365 admin center](/en-us/microsoft-365/admin/add-users/about-admin-roles).
+Microsoft recommends that you use roles with the fewest permissions. Using lower permissioned accounts helps improve security for your organization. Global Administrator is a highly privileged role that should be limited to emergency scenarios when you can't use an existing role. To learn more, see [About admin roles in the Microsoft 365 admin center](/en-us/microsoft-365/admin-center/about-admin-roles).
 
 ## Comparing MFA methods
 

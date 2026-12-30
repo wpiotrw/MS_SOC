@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Search for and delete email messages in your organization | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-search-for-and-delete-email-messages
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Use the search and purge feature in the Microsoft Purview portal to search for and delete an email message from all mailboxes in your organization.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2024-10-31T00:00:00.0000000Z
-ROBOTS: NOINDEX, NOFOLLOW
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- content-search
-search.appverid:
-- MOE150
-- MET150
-locale: en-us
-document_id: 919b06bb-e453-62eb-8d46-86f64084a4ac
-document_version_independent_id: 919b06bb-e453-62eb-8d46-86f64084a4ac
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ediscovery-search-for-and-delete-email-messages.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ediscovery-search-for-and-delete-email-messages
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ediscovery-search-for-and-delete-email-messages.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-search-for-and-delete-email-messages
 platformId: 14afb0cb-fe75-1bb4-4fe5-fcdf22ac0ac3
 ---
 
-# Search for and delete email messages in your organization | Microsoft Learn
+# Search for and delete email messages in your organization
 
 Caution
 

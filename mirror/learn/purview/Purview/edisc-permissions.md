@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Assign permissions in eDiscovery | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-permissions
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Assign the permissions required to perform eDiscovery-related tasks in eDiscovery.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-09-18T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: 2dfa854e-cacc-f17b-cd99-778cd0829100
-document_version_independent_id: 2dfa854e-cacc-f17b-cd99-778cd0829100
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/edisc-permissions.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: edisc-permissions
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/edisc-permissions.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-permissions
 platformId: e922c432-bfe7-3f02-3cf1-77562abf0732
 ---
 
-# Assign permissions in eDiscovery | Microsoft Learn
+# Assign permissions in eDiscovery
 
 To use eDiscovery capabilities and features in the Microsoft Purview portal, assign the appropriate permissions to users. The easiest way to assign roles is to add users to the appropriate role group on the **Role groups** page in the [Microsoft Purview portal](purview-portal). This article describes the permissions required to perform eDiscovery tasks.
 

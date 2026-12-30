@@ -1,47 +1,11 @@
 ---
-layout: Conceptual
 title: 'Device Action: Collect Diagnostics - Microsoft Intune | Microsoft Learn'
-canonicalUrl: https://learn.microsoft.com/en-us/intune/device-management/actions/collect-diagnostics
-author: iceorbital
-ms.author: acabello
-breadcrumb_path: /intune/breadcrumb/toc.json
-uhfHeaderId: MSDocsHeader-Intune
-feedback_system: Standard
-ms.service: microsoft-intune
-ms.collection:
-- M365-identity-device-management
-ms.subservice: remote-actions
-zone_pivot_group_filename: device-management/actions/zone-pivot-groups.json
 description: Learn how to collect diagnostics with Microsoft Intune.
-ms.date: 2025-10-27T00:00:00.0000000Z
-ms.topic: how-to
-ms.reviewer: jlynn
-zone_pivot_groups: d4b2a9c3-d659-4922-8403-9b50d065fc07
-locale: en-us
-document_id: 35adda04-cb96-e42b-6292-76ea881b6e01
-document_version_independent_id: 35adda04-cb96-e42b-6292-76ea881b6e01
-original_content_git_url: https://github.com/MicrosoftDocs/memdocs-pr/blob/live/intune/device-management/actions/collect-diagnostics.md
-site_name: Docs
-depot_name: MSDN.memdocs
-page_type: conceptual
-toc_rel: ../../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/MSDN.memdocs/{branchName}{pdfName}
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: device-management/actions/collect-diagnostics
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: intune/device-management/actions/collect-diagnostics.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/a72e95ff-4b4f-4cc1-90c6-7dcba67ff05f
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/24dc3ccd-591a-4415-a1fe-8759afafcb12
+canonicalUrl: https://learn.microsoft.com/en-us/intune/device-management/actions/collect-diagnostics
 platformId: 494e7aaf-d2e3-293b-b37b-99a345fab020
 ---
 
-# Device Action: Collect Diagnostics - Microsoft Intune | Microsoft Learn
+# Device Action: Collect Diagnostics - Microsoft Intune
 
 Collecting diagnostics in Microsoft Intune is a powerful action that enables IT administrators to gather troubleshooting data from managed devices without interrupting users. This feature is essential for identifying and resolving issues related to device compliance, app performance, or enrollment failures—especially in large or distributed environments where hands-on access to devices is limited. For example, if a Windows device fails during Autopilot provisioning, Intune can automatically collect logs from the device and upload them for review, helping admins pinpoint the root cause quickly. This feature can also be used in bulk across up to 25 devices at once, streamlining diagnostics at scale.
 
@@ -75,7 +39,9 @@ The *collect diagnostics* action lets you collect and download managed device di
 ![](../../media/icons/16/network-connectivity.svg)**Network and connectivity requirements**
 
 > 
-> For diagnostics to be able to upload successfully from the client, make sure that the URL for your region isn't blocked on the network. Refer to endpoint.microsoft.com, Tenant Administration | Tenant Status, to identify the geo and data center for your tenant:
+> Devices must be able to access the endpoints listed in [Network endpoints for Microsoft Intune](../../fundamentals/endpoints).
+> 
+> Diagnostics uploads also require access to the URLs for your tenant's region. To find your tenant's geographic location and data center, open the [Microsoft Intune admin center](https://go.microsoft.com/fwlink/?linkid=2109431) and select **Tenant administration** &gt; **Tenant status**. Allow access to the URLs listed for that region:
 > 
 > - Americas:
 > 

@@ -1,44 +1,11 @@
 ---
-layout: Conceptual
 title: 'Troubleshoot the Windows Global Secure Access client: Health check - Global Secure Access | Microsoft Learn'
-canonicalUrl: https://learn.microsoft.com/en-us/entra/global-secure-access/troubleshoot-global-secure-access-client-diagnostics-health-check
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-author: HULKsmashGithub
-ms.author: jayrusso
-ms.service: global-secure-access
-manager: dougeby
 description: Troubleshoot the Global Secure Access client using the Health check tab in the Advanced diagnostics utility.
-ms.topic: troubleshooting
-ms.date: 2026-11-06T00:00:00.0000000Z
-ms.reviewer: lirazbarak
-ms.custom: sfi-image-nochange
-ai-usage: ai-assisted
-locale: en-us
-document_id: 8bf5bcdb-7797-918c-2ba9-20f9e6e43101
-document_version_independent_id: 8bf5bcdb-7797-918c-2ba9-20f9e6e43101
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/global-secure-access/troubleshoot-global-secure-access-client-diagnostics-health-check.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: global-secure-access/troubleshoot-global-secure-access-client-diagnostics-health-check
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/global-secure-access/troubleshoot-global-secure-access-client-diagnostics-health-check.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
+canonicalUrl: https://learn.microsoft.com/en-us/entra/global-secure-access/troubleshoot-global-secure-access-client-diagnostics-health-check
 platformId: 925f56de-8ba1-edaf-fd16-f040fafa3444
 ---
 
-# Troubleshoot the Windows Global Secure Access client: Health check - Global Secure Access | Microsoft Learn
+# Troubleshoot the Windows Global Secure Access client: Health check - Global Secure Access
 
 This article provides troubleshooting guidance for the Global Secure Access Windows client using the **Health check** tab in the Advanced diagnostics utility.
 
@@ -405,7 +372,7 @@ To investigate the process dump file when a process crashes:
 
 Keep QUIC enabled in Microsoft Edge, Chrome, and Firefox. To prevent QUIC connections from bypassing Internet Access inspection, acquire and block the traffic with **Custom Acquire** and cloud firewall instead of disabling QUIC in browsers.
 
-Cloud firewall for clients supports QUIC acquisition and blocking in preview, not end-to-end QUIC forwarding. An **Allow** rule for UDP port `443` doesn't enable supported end-to-end QUIC connectivity.
+Cloud firewall supports QUIC traffic acquisition and blocking. However, known client issues can affect QUIC connectivity on some platforms, so connections might succeed or fail depending on the client platform and application, even when a firewall rule allows UDP port `443`. Browsers and other HTTP applications that support fallback can use HTTP/2 or HTTP/1.1 over TCP when QUIC fails. Applications without a fallback mechanism might lose connectivity.
 
 Tip
 

@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Details of the policy definition structure policy rules - Azure Policy | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/governance/policy/concepts/definition-structure-policy-rule
-breadcrumb_path: /azure/bread/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/228/azure-policy
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/675ae472-f324-ec11-b6e6-000d3a4f0da0
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure
-ms.suite: office
-adobe-target: true
-author: kgremban
-learn_banner_products:
-- azure
-ms.author: kgremban
-ms.service: azure-policy
-ms.reviewer: kgremban
 description: Describes how policy definition policy rules are used to establish conventions for Azure resources in your organization.
-ms.date: 2026-11-23T00:00:00.0000000Z
-ms.topic: concept-article
-locale: en-us
-document_id: b01a4450-66b7-2407-d032-fd4b99aa6ef1
-document_version_independent_id: e287baf7-823a-53f7-8dae-ee7d459ce71c
-original_content_git_url: https://github.com/MicrosoftDocs/azure-docs-pr/blob/live/articles/governance/policy/concepts/definition-structure-policy-rule.md
-site_name: Docs
-depot_name: Azure.azure-documents
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/Azure.azure-documents/{branchName}{pdfName}
-asset_id: governance/policy/concepts/definition-structure-policy-rule
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/governance/policy/concepts/definition-structure-policy-rule.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8b896464-3b7d-4e1f-84b0-9bb45aeb5f64
-- https://authoring-docs-microsoft.poolparty.biz/devrel/540ac133-a371-4dbb-8f94-28d6cc77a70b
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b1d2d671-9549-46e8-918c-24349120dbf5
-- https://authoring-docs-microsoft.poolparty.biz/devrel/60bfc045-f127-4841-9d00-ea35495a5800
+canonicalUrl: https://learn.microsoft.com/en-us/azure/governance/policy/concepts/definition-structure-policy-rule
 platformId: a9a29dd0-48d7-d19e-e106-deb623baba13
 ---
 
-# Details of the policy definition structure policy rules - Azure Policy | Microsoft Learn
+# Details of the policy definition structure policy rules - Azure Policy
 
 The policy rule consists of `if` and `then` blocks. In the `if` block, you define one or more conditions that specify when the policy is enforced. You can apply logical operators to these conditions to precisely define the scenario for a policy.
 
@@ -101,8 +59,8 @@ You can nest logical operators. The following example shows a `not` operation th
 
 A condition evaluates whether a value meets certain criteria. The supported conditions are:
 
-- `"equals": "stringValue"`
-- `"notEquals": "stringValue"`
+- `"equals": "stringValue"` | `"equals": boolValue`
+- `"notEquals": "stringValue"` | `"notEquals": boolValue`
 - `"like": "stringValue"`
 - `"notLike": "stringValue"`
 - `"match": "stringValue"`

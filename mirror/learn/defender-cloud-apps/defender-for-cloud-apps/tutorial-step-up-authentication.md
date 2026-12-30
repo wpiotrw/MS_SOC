@@ -1,46 +1,11 @@
 ---
-layout: Conceptual
 title: Require step-up authentication (authentication context) upon risky action - Microsoft Defender for Cloud Apps | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/tutorial-step-up-authentication
-feedback_system: Standard
-feedback_product_url: https://docs.microsoft.com/cloud-app-security/support-and-ts
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
-breadcrumb_path: /defender-cloud-apps/breadcrumb/toc.json
-author: noa-cafri-microsoft
-ms.author: noacafri
-ms.collection: M365-security-compliance
-ms.service: defender-for-cloud-apps
-ms.suite: ems
 description: This tutorial provides instructions for requiring step-up authentication (authentication context) upon risky action.
-ms.date: 2024-05-15T00:00:00.0000000Z
-ms.topic: tutorial
-locale: en-us
-document_id: 9f6ab683-1d42-5c18-f3ad-f96e04f2a633
-document_version_independent_id: 9f6ab683-1d42-5c18-f3ad-f96e04f2a633
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-for-cloud-apps/tutorial-step-up-authentication.md
-site_name: Docs
-depot_name: Learn.defender-cloud-apps
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: tutorial-step-up-authentication
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-for-cloud-apps/tutorial-step-up-authentication.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57eae307-c3a1-4cac-b645-1a899934bac8
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ee561821-1ac7-45a8-9409-6ba5eb7a5b97
+canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/tutorial-step-up-authentication
 platformId: fee87d93-e635-112a-68bb-07a5cb054456
 ---
 
-# Require step-up authentication (authentication context) upon risky action - Microsoft Defender for Cloud Apps | Microsoft Learn
+# Require step-up authentication (authentication context) upon risky action - Microsoft Defender for Cloud Apps
 
 As an IT admin today, you're stuck between a rock and hard place. You want to enable your employees to be productive. That means allowing employees to access apps so they can work at any time, from any device. However, you want to protect the company's assets including proprietary and privileged information. How can you enable employees to access your cloud apps while protecting your data?
 
@@ -52,7 +17,7 @@ An employee logged in to SharePoint Online from the corporate office. During the
 
 ## The solution
 
-Protect your organization by requiring Microsoft Entra Conditional Access policies to be reassessed during sensitive session actions the Defender for Cloud Apps conditional access app control.
+Protect your organization by requiring Microsoft Entra Conditional Access policies to be reassessed during sensitive session actions with Conditional Access app control, a SaaS security capability in Microsoft Defender.
 
 ## Prerequisites
 
@@ -62,7 +27,7 @@ Protect your organization by requiring Microsoft Entra Conditional Access polici
 
 ## Create a policy to enforce step-up authentication
 
-Defender for Cloud Apps session policies allow you to restrict a session based on device state. To accomplish control of a session using its device as a condition, create both a Conditional Access policy **and** a session policy.
+Defender session policies allow you to restrict a session based on device state. To accomplish control of a session using its device as a condition, create both a Conditional Access policy **and** a session policy.
 
 **To create your policy**:
 

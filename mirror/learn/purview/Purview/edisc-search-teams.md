@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Finding content in Microsoft Teams in eDiscovery | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-search-teams
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about finding content in Microsoft Teams in eDiscovery in the Microsoft Purview portal.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-04-02T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-locale: en-us
-document_id: 185c38a7-9549-ef38-c5ad-49d291488100
-document_version_independent_id: 185c38a7-9549-ef38-c5ad-49d291488100
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/edisc-search-teams.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: edisc-search-teams
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/edisc-search-teams.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-search-teams
 platformId: 350481f0-afaa-923b-138d-9d347fa4904a
 ---
 
-# Finding content in Microsoft Teams in eDiscovery | Microsoft Learn
+# Finding content in Microsoft Teams in eDiscovery
 
 This article provides a comprehensive set of procedures, guidelines, and best practices for using eDiscovery to preserve, collect, [review](edisc-review-set-teams-data), and export content from [Microsoft Teams](/en-us/microsoftteams/teams-overview). The goal of this article is to help you optimize your eDiscovery search for Teams content.
 

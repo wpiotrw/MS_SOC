@@ -1,58 +1,11 @@
 ---
-layout: Conceptual
 title: SAP security parameters monitored by the Microsoft Sentinel solution for SAP to detect suspicious configuration changes | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/sentinel/sap/sap-suspicious-configuration-security-parameters
-author: mberdugo
-ms.author: monaberdugo
-breadcrumb_path: ../breadcrumb/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/423/microsoft-sentinel/
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-learn_banner_products:
-- azure
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure
-ms.suite: office
-adobe-target: true
-ms.service: microsoft-sentinel
-ms.subservice: sentinel-siem
-search.appverid: met150
-ms.reviewer: mapankra
 description: Learn about the security parameters in the SAP system that the Microsoft Sentinel solution for SAP applications monitors for suspicious configuration changes.
-ms.topic: reference
-ms.date: 2026-08-04T00:00:00.0000000Z
-ms.collection: usx-security
-ai-usage: ai-assisted
-locale: en-us
-document_id: d0bec8e9-6363-d56a-c5e8-4d5a750a0164
-document_version_independent_id: 04e9a7e0-6240-20e0-5c38-240eff615b09
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/sentinel/sap/sap-suspicious-configuration-security-parameters.md
-site_name: Docs
-depot_name: Azure.sentinel-azure
-page_type: conceptual
-toc_rel: ../toc.json
-asset_id: sentinel/sap/sap-suspicious-configuration-security-parameters
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: sentinel/sap/sap-suspicious-configuration-security-parameters.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8a94907f-2511-4271-b5ca-ec7f2e75067c
-- https://authoring-docs-microsoft.poolparty.biz/devrel/07bb3e10-d135-43ff-bc8b-360497cb39fa
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bffa8e88-f633-409d-a24d-083bdbc68872
-- https://authoring-docs-microsoft.poolparty.biz/devrel/12e559b9-eaf6-4aee-9af7-62334e15f863
+canonicalUrl: https://learn.microsoft.com/en-us/azure/sentinel/sap/sap-suspicious-configuration-security-parameters
 platformId: 19e7f1e6-1331-75a0-a9fa-cec5a0ae26f5
 ---
 
-# SAP security parameters monitored by the Microsoft Sentinel solution for SAP to detect suspicious configuration changes | Microsoft Learn
+# SAP security parameters monitored by the Microsoft Sentinel solution for SAP to detect suspicious configuration changes
 
 This article lists the static security parameters in the SAP system that the Microsoft Sentinel solution for SAP applications monitors as part of the [*SAP - (Preview) Sensitive Static Parameter has Changed* analytics rule](sap-solution-security-content).
 

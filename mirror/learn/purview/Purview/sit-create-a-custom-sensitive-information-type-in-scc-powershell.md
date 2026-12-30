@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Create a custom sensitive information type using PowerShell | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-create-a-custom-sensitive-information-type-in-scc-powershell
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-26T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-sensitive-information-types
-ms.collection:
-- purview-compliance
-search.appverid:
-- MOE150
-- MET150
 description: Create an XML rule package for a custom sensitive information type and import it to Microsoft 365 using PowerShell for use in Microsoft Purview policies.
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: 9d58696a-d967-eb74-bdf2-63dffea858af
-document_version_independent_id: 9d58696a-d967-eb74-bdf2-63dffea858af
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-create-a-custom-sensitive-information-type-in-scc-powershell.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-create-a-custom-sensitive-information-type-in-scc-powershell
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-create-a-custom-sensitive-information-type-in-scc-powershell.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8b896464-3b7d-4e1f-84b0-9bb45aeb5f64
-- https://authoring-docs-microsoft.poolparty.biz/devrel/540ac133-a371-4dbb-8f94-28d6cc77a70b
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b1d2d671-9549-46e8-918c-24349120dbf5
-- https://authoring-docs-microsoft.poolparty.biz/devrel/60bfc045-f127-4841-9d00-ea35495a5800
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-create-a-custom-sensitive-information-type-in-scc-powershell
 platformId: c7fc8bb3-c6bc-885d-f4fe-7964903f283c
 ---
 
-# Create a custom sensitive information type using PowerShell | Microsoft Learn
+# Create a custom sensitive information type using PowerShell
 
 This article shows you how to create an XML *rule package* file that defines custom [sensitive information types](sit-sensitive-information-type-entity-definitions). This article describes a custom sensitive information type that detects employee ID numbers. You can use the sample XML in this article as a starting point for your own XML file.
 

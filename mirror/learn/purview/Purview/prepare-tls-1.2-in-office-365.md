@@ -1,48 +1,11 @@
 ---
-layout: Conceptual
 title: Preparing for TLS 1.2 in Office 365 and Office 365 GCC | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/prepare-tls-1.2-in-office-365
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: How to prepare to use TLS 1.2 for all client-server and browser-server combinations in Office 365 and Office 365 GCC after support for TLS 1.0 and 1.1 is disabled.
-author: k-reagle
-manager: laurawi
-search.appverid:
-- MET150
-audience: ITPro
-ms.service: purview
-ms.subservice: purview-encryption
-ms.topic: article
-ms.author: kreagle
-ms.reviewer: pefrem
-ms.date: 2025-01-16T00:00:00.0000000Z
-ms.collection:
-- purview-compliance
-locale: en-us
-document_id: 9db2238b-b5b7-80ac-b81e-ce91eb7042da
-document_version_independent_id: 9db2238b-b5b7-80ac-b81e-ce91eb7042da
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/prepare-tls-1.2-in-office-365.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: prepare-tls-1.2-in-office-365
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/prepare-tls-1.2-in-office-365.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/6ab06385-661e-4214-8870-bbe4071c960d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/131ba09e-4280-4ae7-8622-1f9f1c0daad1
+canonicalUrl: https://learn.microsoft.com/en-us/purview/prepare-tls-1.2-in-office-365
 platformId: f752b460-b298-b164-8246-4a5925d70804
 ---
 
-# Preparing for TLS 1.2 in Office 365 and Office 365 GCC | Microsoft Learn
+# Preparing for TLS 1.2 in Office 365 and Office 365 GCC
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

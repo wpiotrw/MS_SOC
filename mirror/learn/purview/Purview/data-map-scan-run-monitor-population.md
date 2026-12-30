@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Monitor Data Map population in Microsoft Purview Data Map | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-map-scan-run-monitor-population
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: blessonj
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-map
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: This guide describes how to monitor Microsoft Purview Data Map population, including the scan runs and links.
-locale: en-us
-document_id: cdb030f4-95fd-42f4-1869-0d866a59696a
-document_version_independent_id: cdb030f4-95fd-42f4-1869-0d866a59696a
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-map-scan-run-monitor-population.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-map-scan-run-monitor-population
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-map-scan-run-monitor-population.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/07bb3e10-d135-43ff-bc8b-360497cb39fa
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/12e559b9-eaf6-4aee-9af7-62334e15f863
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-map-scan-run-monitor-population
 platformId: 5a84315a-9122-dd34-c621-a59de9e777bc
 ---
 
-# Monitor Data Map population in Microsoft Purview Data Map | Microsoft Learn
+# Monitor Data Map population in Microsoft Purview Data Map
 
 Important
 

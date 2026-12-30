@@ -1,57 +1,13 @@
 ---
-layout: Conceptual
-monikers:
-- graph-rest-1.0
-defaultMoniker: graph-rest-1.0
-versioningType: Ranged
 title: 'accessPackageAssignmentRequest: filterByCurrentUser - Microsoft Graph v1.0 | Microsoft Learn'
-canonicalUrl: https://learn.microsoft.com/en-us/graph/api/accesspackageassignmentrequest-filterbycurrentuser?view=graph-rest-1.0
-config_moniker_range: '>= graph-rest-1.0'
-feedback_system: Standard
-feedback_product_url: https://developer.microsoft.com/graph/support
-author: AlexFilipin
-ms.author: MSGraphDocsVteam
-ms.suite: microsoft-graph
-ms.subservice: entra-id-governance
-uhfHeaderId: MSDocsHeader-MSGraph
-toc_preview: true
-recommendations: false
-breadcrumb_path: /graph/ref-breadcrumb/toc.json
-ms.service: microsoft-graph
-ms.topic: reference
 description: Retrieve a list of accesspackageassignmentrequest objects filtered on the signed-in user.
-ms.localizationpriority: medium
-doc_type: apiPageType
-ms.date: 2024-04-04T00:00:00.0000000Z
-locale: en-us
-document_id: f077ba5c-0952-7302-5f6b-d10c69c61943
-document_version_independent_id: eef1a869-4ffa-e5fd-4044-cd3ba1a51c3e
-original_content_git_url: https://github.com/microsoftgraph/microsoft-graph-docs/blob/live/api-reference/v1.0/api/accesspackageassignmentrequest-filterbycurrentuser.md
-default_moniker: graph-rest-1.0
-site_name: Docs
-depot_name: MSDN.microsoft-graph-ref
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: api/accesspackageassignmentrequest-filterbycurrentuser
-moniker_range_name: 107bf06837724705de50667b407c0197
+canonicalUrl: https://learn.microsoft.com/en-us/graph/api/accesspackageassignmentrequest-filterbycurrentuser?view=graph-rest-1.0
 monikers:
 - graph-rest-1.0
-item_type: Content
-source_path: api-reference/v1.0/api/accesspackageassignmentrequest-filterbycurrentuser.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5fc61396-d075-4560-aece-fdbda73d243f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/540ac133-a371-4dbb-8f94-28d6cc77a70b
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57eae307-c3a1-4cac-b645-1a899934bac8
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ad9437c1-8cda-4537-ad69-b4b263652e13
-- https://authoring-docs-microsoft.poolparty.biz/devrel/60bfc045-f127-4841-9d00-ea35495a5800
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ee561821-1ac7-45a8-9409-6ba5eb7a5b97
 platformId: 80a02994-b487-9274-e31d-da97ddd2220c
 ---
 
-# accessPackageAssignmentRequest: filterByCurrentUser - Microsoft Graph v1.0 | Microsoft Learn
+# accessPackageAssignmentRequest: filterByCurrentUser - Microsoft Graph v1.0
 
 Namespace: microsoft.graph
 
@@ -85,7 +41,7 @@ The following table shows the parameters that can be used with this function.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| on | [accessPackageAssignmentRequestFilterByCurrentUserOptions](resources/accesspackageassignmentrequestfilterbycurrentuseroptions) | The list of user options that can be used to filter on the access package assignment requests list. |
+| `on` | [accessPackageAssignmentRequestFilterByCurrentUserOptions](resources/accesspackageassignmentrequestfilterbycurrentuseroptions) | Required. The user relationship used to filter the access package assignment requests list. |
 
 ## Request headers
 
@@ -101,122 +57,21 @@ Don't supply a request body for this method.
 
 If successful, this method returns a `200 OK` response code and an [accessPackageAssignmentRequest](resources/accesspackageassignmentrequest) collection in the response body.
 
+Detailed **resourceRoleRiskAnalysisResults** are included through `on='approver'`, `on='createdBy'`, and `on='requestForOthers'`, subject to each view's authorization, tenant feature availability, licensing, and available analysis data. The `targetOrRequestor` view and other relationship views withhold detailed findings, even when the signed-in user is the stored requestor. Administrator status, an ID filter, or an expansion doesn't override these checks.
+
+Filtering by an ID still returns a collection; it doesn't invoke [item GET](accesspackageassignmentrequest-get). An empty **value** collection means that no accessible matching request was returned. It differs from an accessible request with an empty **resourceRoleRiskAnalysisResults** collection. Missing, empty, reduced, or withheld results don't establish that access is free of separation-of-duties (SoD) conflicts.
+
 ## Examples
 
-### Request
+### Example 1: Get requests for the signed-in target
 
-# [HTTP](#tab/http)
+#### Request
+
 ```http
 GET https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignmentRequests/filterByCurrentUser(on='target')
 ```
 
-# [C#](#tab/csharp)
-```csharp
-
-// Code snippets are only available for the latest version. Current version is 5.x
-
-// Dependencies
-using Microsoft.Graph.Models;
-
-// To initialize your graphClient, see https://learn.microsoft.com/en-us/graph/sdks/create-client?from=snippets&tabs=csharp
-var result = await graphClient.IdentityGovernance.EntitlementManagement.AssignmentRequests.FilterByCurrentUserWithOn("target").GetAsFilterByCurrentUserWithOnGetResponseAsync();
-
-```
-
-> 
-> For details about how to [add the SDK](/en-us/graph/sdks/sdk-installation) to your project and [create an authProvider](/en-us/graph/sdks/choose-authentication-providers) instance, see the [SDK documentation](/en-us/graph/sdks/sdks-overview).
-
-# [Go](#tab/go)
-```go
-
-// Code snippets are only available for the latest major version. Current major version is $v1.*
-
-// Dependencies
-import (  "context"  msgraphsdk "github.com/microsoftgraph/msgraph-sdk-go"  //other-imports
-)
-
-// To initialize your graphClient, see https://learn.microsoft.com/en-us/graph/sdks/create-client?from=snippets&tabs=go
-on := "target"
-filterByCurrentUser, err := graphClient.IdentityGovernance().EntitlementManagement().AssignmentRequests().FilterByCurrentUserWithOn(&on).GetAsFilterByCurrentUserWithOnGetResponse(context.Background(), nil)
-
-```
-
-> 
-> For details about how to [add the SDK](/en-us/graph/sdks/sdk-installation) to your project and [create an authProvider](/en-us/graph/sdks/choose-authentication-providers) instance, see the [SDK documentation](/en-us/graph/sdks/sdks-overview).
-
-# [Java](#tab/java)
-```java
-
-// Code snippets are only available for the latest version. Current version is 6.x
-
-GraphServiceClient graphClient = new GraphServiceClient(requestAdapter);
-
-var result = graphClient.identityGovernance().entitlementManagement().assignmentRequests().filterByCurrentUserWithOn("target").get();
-
-```
-
-> 
-> For details about how to [add the SDK](/en-us/graph/sdks/sdk-installation) to your project and [create an authProvider](/en-us/graph/sdks/choose-authentication-providers) instance, see the [SDK documentation](/en-us/graph/sdks/sdks-overview).
-
-# [JavaScript](#tab/javascript)
-```javascript
-
-const options = {authProvider,
-};
-
-const client = Client.init(options);
-
-let filterByCurrentUser = await client.api('/identityGovernance/entitlementManagement/assignmentRequests/filterByCurrentUser(on='target')').get();
-
-```
-
-> 
-> For details about how to [add the SDK](/en-us/graph/sdks/sdk-installation) to your project and [create an authProvider](/en-us/graph/sdks/choose-authentication-providers) instance, see the [SDK documentation](/en-us/graph/sdks/sdks-overview).
-
-# [PHP](#tab/php)
-```php
-
-<?php
-use Microsoft\Graph\GraphServiceClient;
-
-$graphServiceClient = new GraphServiceClient($tokenRequestContext, $scopes);
-
-$result = $graphServiceClient->identityGovernance()->entitlementManagement()->assignmentRequests()->filterByCurrentUserWithOn('target', )->get()->wait();
-
-```
-
-> 
-> For details about how to [add the SDK](/en-us/graph/sdks/sdk-installation) to your project and [create an authProvider](/en-us/graph/sdks/choose-authentication-providers) instance, see the [SDK documentation](/en-us/graph/sdks/sdks-overview).
-
-# [PowerShell](#tab/powershell)
-```powershell
-
-Import-Module Microsoft.Graph.Identity.Governance
-
-Invoke-MgFilterEntitlementManagementAssignmentRequestByCurrentUser -On $onId 
-
-```
-
-> 
-> For details about how to [add the SDK](/en-us/graph/sdks/sdk-installation) to your project and [create an authProvider](/en-us/graph/sdks/choose-authentication-providers) instance, see the [SDK documentation](/en-us/graph/sdks/sdks-overview).
-
-# [Python](#tab/python)
-```python
-
-# Code snippets are only available for the latest version. Current version is 1.x
-from msgraph import GraphServiceClient
-# To initialize your graph_client, see https://learn.microsoft.com/en-us/graph/sdks/create-client?from=snippets&tabs=python
-
-result = await graph_client.identity_governance.entitlement_management.assignment_requests.filter_by_current_user_with_on("target").get()
-
-```
-
-> 
-> For details about how to [add the SDK](/en-us/graph/sdks/sdk-installation) to your project and [create an authProvider](/en-us/graph/sdks/choose-authentication-providers) instance, see the [SDK documentation](/en-us/graph/sdks/sdks-overview).
-
----
-
-### Response
+#### Response
 
 > 
 > **Note:** The response object shown here might be shortened for readability.
@@ -237,6 +92,80 @@ Content-Type: application/json
       "schedule": {
         "@odata.type": "microsoft.graph.entitlementManagementSchedule"
       }
+    }
+  ]
+}
+```
+
+### Example 2: Get SoD results through the approver view
+
+The signed-in user is an authorized approver and satisfies the tenant requirements for detailed results.
+
+#### Request
+
+```http
+GET https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignmentRequests/filterByCurrentUser(on='approver')?$filter=id eq 'e2332990-c64f-4596-ae27-fd394b2e9296'
+```
+
+#### Response
+
+The response is shortened to show the relevant properties.
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "value": [
+    {
+      "id": "e2332990-c64f-4596-ae27-fd394b2e9296",
+      "resourceRoleRiskAnalysisResults": [
+        {
+          "riskAnalysisResults": [
+            {
+              "externalReferenceUrl": null,
+              "violations": [
+                {
+                  "description": "Development and system administration permissions conflict.",
+                  "level": "Medium"
+                },
+                {
+                  "description": "Role maintenance and role assignment permissions conflict.",
+                  "level": "High"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+### Example 3: Get requests through a view that withholds SoD details
+
+The `targetOrRequestor` view doesn't expose detailed SoD findings. The empty collection in this example illustrates withheld results, not a completed analysis with zero conflicts.
+
+#### Request
+
+```http
+GET https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignmentRequests/filterByCurrentUser(on='targetOrRequestor')?$filter=id eq 'e2332990-c64f-4596-ae27-fd394b2e9296'&$expand=requestor,assignment($expand=accessPackage,target)
+```
+
+#### Response
+
+The response is shortened to show the relevant properties.
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "value": [
+    {
+      "id": "e2332990-c64f-4596-ae27-fd394b2e9296",
+      "resourceRoleRiskAnalysisResults": []
     }
   ]
 }

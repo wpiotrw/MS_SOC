@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Manage hold notifications | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-manage-hold-notifications
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Use the communications workflow in eDiscovery (Premium) to track the status of your legal hold notifications and if necessary update and resend them.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2024-10-31T00:00:00.0000000Z
-ROBOTS: NOINDEX, NOFOLLOW
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-locale: en-us
-document_id: 621f28e8-a02a-aab3-5725-98dfdac0b7b6
-document_version_independent_id: 621f28e8-a02a-aab3-5725-98dfdac0b7b6
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ediscovery-manage-hold-notifications.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ediscovery-manage-hold-notifications
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ediscovery-manage-hold-notifications.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/07bb3e10-d135-43ff-bc8b-360497cb39fa
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/12e559b9-eaf6-4aee-9af7-62334e15f863
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-manage-hold-notifications
 platformId: 61fb44a4-dd5a-13db-6c2d-9115524e3cc4
 ---
 
-# Manage hold notifications | Microsoft Learn
+# Manage hold notifications
 
 Important
 

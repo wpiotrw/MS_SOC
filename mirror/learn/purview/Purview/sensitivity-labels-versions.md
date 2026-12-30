@@ -1,58 +1,11 @@
 ---
-layout: Conceptual
 title: Minimum versions for sensitivity labels in Microsoft 365 Apps | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sensitivity-labels-versions
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: TracyP
-author: MSFTTracyP
-ms.reviewer: pefrem
-manager: laurawi
-ms.date: 2026-06-30T00:00:00.0000000Z
-audience: Admin
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-information-protection
-ms.collection:
-- purview-compliance
-search.appverid:
-- MOE150
 description: Identify the minimum versions of Office apps that support specific capabilities for sensitivity labels from Microsoft Purview Information Protection.
-locale: en-us
-document_id: 0383a7eb-e0e8-220a-5816-446e3592ddb2
-document_version_independent_id: 0383a7eb-e0e8-220a-5816-446e3592ddb2
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sensitivity-labels-versions.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sensitivity-labels-versions
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sensitivity-labels-versions.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/3e34b70d-bca0-4369-a01b-71d1edfd427b
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/19e6356c-ba1e-4d22-9557-6222c183f04d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8ca32b3f-fa14-46df-b09a-9c4a591d6396
-- https://authoring-docs-microsoft.poolparty.biz/devrel/01e6eca5-e701-4cd9-a21f-56c9258f473e
-2PlusCloud:
-- M365
-- Azure
-- Power
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sensitivity-labels-versions
 platformId: 25cd4075-210c-8b56-d8f3-26ac184b9dfc
 ---
 
-# Minimum versions for sensitivity labels in Microsoft 365 Apps | Microsoft Learn
+# Minimum versions for sensitivity labels in Microsoft 365 Apps
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

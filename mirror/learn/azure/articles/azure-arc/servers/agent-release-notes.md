@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: What's new with Azure Connected Machine agent - Azure Arc | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/azure-arc/servers/agent-release-notes
-breadcrumb_path: ../../breadcrumb/azure-management/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/146/azure-arc/
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/5c778dec-0625-ec11-b6e6-000d3a4f0858
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure
-ms.suite: office
-author: schaffererin
-learn_banner_products:
-- azure
-ms.reviewer: davidsmatlak
-ms.author: schaffererin
-ms.service: azure-arc
-ms.subservice: servers-azure-arc
 description: This article has release notes for Azure Connected Machine agent. For many of the summarized issues, there are links to more details.
-ms.topic: overview
-ms.date: 2026-03-24T00:00:00.0000000Z
-ms.custom: references_regions
-locale: en-us
-document_id: fa5a1757-17d6-ba9a-a68b-c2852e286cf8
-document_version_independent_id: bfa064e7-f057-d1c0-9f4e-a98849ad3c63
-original_content_git_url: https://github.com/MicrosoftDocs/azure-management-docs-pr/blob/live/articles/azure-arc/servers/agent-release-notes.md
-site_name: Docs
-depot_name: Learn.azure-management
-page_type: conceptual
-toc_rel: toc.json
-asset_id: azure-arc/servers/agent-release-notes
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/azure-arc/servers/agent-release-notes.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/azure/azure-arc/servers/agent-release-notes
 platformId: cd12107b-7017-8732-b1c3-2ab63e80212d
 ---
 
-# What's new with Azure Connected Machine agent - Azure Arc | Microsoft Learn
+# What's new with Azure Connected Machine agent - Azure Arc
 
 Warning
 
@@ -64,6 +22,25 @@ This page is updated monthly, so revisit it regularly. If you're looking for ite
 Warning
 
 Effective February 2027, the Azure Connected Machine agent will no longer accept certificates with negative serial numbers, in compliance with RFC 5280 Section 4.1.2.2, which states that "the serial number MUST be a positive integer assigned by the CA to each certificate."
+
+## Version 1.71 - December 2026
+
+Download for [Windows](https://gbl.his.arc.azure.com/azcmagent/1.71/AzureConnectedMachineAgent.msi) or [Linux](manage-agent#install-a-specific-version-of-the-agent).
+
+| Feature | Windows | Linux | Change Type |
+| --- | --- | --- | --- |
+| **Guest Config** | **1.29.123.0** | **1.26.123.0** |  |
+| Updated bundled OpenSSL from version 3.5.9 to 3.5.10. |  | ✓ | Security Fix |
+| **Azcmagent** | **1.71** | **1.71** |  |
+| Added the `cloud.requestheaders` local setting to customize HTTP headers sent to Azure Arc services. | ✓ | ✓ | Feature |
+| Improved managed identity certificate renewal for Trusted Platform Module (TPM)-backed credentials, including retries after expiration and support for updated renewal schedules from the service. | ✓ | ✓ | Bug Fix |
+| Prevented heartbeat interruptions after a resource move. | ✓ | ✓ | Bug Fix |
+| Fixed missing system-assigned managed identity details in `azcmagent show` and `azcmagent identity list` when credentials are stored in the filesystem. | ✓ | ✓ | Bug Fix |
+| Improved cleanup of background operations. | ✓ | ✓ | Bug Fix |
+| Fixed onboarding failures caused by checking Arc Proxy before the service finishes starting. | ✓ | ✓ | Bug Fix |
+| Updated TLS handling to use TLS 1.2 on Windows versions earlier than Windows 11 and Windows Server 2022. | ✓ |  | Bug Fix |
+| Improved installation reliability. | ✓ |  | Bug Fix |
+| Improved automatic-upgrade failure diagnostics. |  | ✓ | Bug Fix |
 
 ## Version 1.70 - November 2026
 
@@ -186,7 +163,7 @@ The `himds.log` file also shows this error:
 To temporarily restore functionality, roll back the agent or run the following repair command:
 
 ```powershell
-Start-Process msiexec.exe -Wait -PassThru -ArgumentList  '/fa "C:\Temp\AzureConnectedMachineAgent.msi" /qn /norestart /L*v "C:\Temp\himds-wfp-repair.log"'
+Start-Process msiexec.exe -Wait -PassThru -ArgumentList  '/fa "C:\Temp\AzureConnectedMachineAgent.msi" /qn /norestart /L*v "C:\Temp\himds-wfp-repair.log"'
 ```
 
 Note

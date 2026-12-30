@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: Azure DevOps app secret entity definition | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-azure-devops-app-secret
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-02-07T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sit-definitions
-ms.collection:
-- purview-compliance
-recommendations: false
 description: Azure DevOps app secret sensitive information type entity definition.
-locale: en-us
-document_id: 29f1d71e-5360-8557-ac8a-c636236de184
-document_version_independent_id: 29f1d71e-5360-8557-ac8a-c636236de184
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-defn-azure-devops-app-secret.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-defn-azure-devops-app-secret
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-defn-azure-devops-app-secret.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5bd2b3fa-c186-4b92-a3c8-09f22a249d37
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7eba7926-b7b2-4a7a-bf89-e6ac53b3e7f6
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-azure-devops-app-secret
 platformId: 8a029b34-98b9-f340-885f-dc7a10d1177d
 ---
 
-# Azure DevOps app secret entity definition | Microsoft Learn
+# Azure DevOps app secret entity definition
 
 This SIT is also included in the [All credentials](sit-defn-all-creds) bundled SIT.
 

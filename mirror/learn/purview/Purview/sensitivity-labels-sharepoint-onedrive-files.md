@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Enable sensitivity labels for files in SharePoint and OneDrive | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sensitivity-labels-sharepoint-onedrive-files
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-audience: Admin
-ms.topic: how-to
-ms.date: 2026-12-01T00:00:00.0000000Z
-ms.service: purview
-ms.subservice: purview-information-protection
-ms.collection:
-- purview-compliance
-- SPO_Content
-search.appverid:
-- MOE150
-- MET150
 description: Administrators can enable sensitivity label support for Word, Excel, PowerPoint, and PDF files in SharePoint and OneDrive.
-ms.custom: sfi-ga-blocked, msecd-doc-authoring-1030
-ai-usage: ai-assisted
-locale: en-us
-document_id: 96fedf23-2f39-3282-c100-44e002f318af
-document_version_independent_id: 96fedf23-2f39-3282-c100-44e002f318af
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sensitivity-labels-sharepoint-onedrive-files.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sensitivity-labels-sharepoint-onedrive-files
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sensitivity-labels-sharepoint-onedrive-files.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7428317a-e6c2-4461-ad3e-8a8ad3608734
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e93f3d5f-c77d-4365-a7fb-c9f2234416c7
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e4f59707-f107-48f2-8d75-0afd91868cd7
-- https://authoring-docs-microsoft.poolparty.biz/devrel/62e8d07a-cc62-4934-b30b-e168a571e51d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sensitivity-labels-sharepoint-onedrive-files
 platformId: 7c44350d-0235-3a94-7224-b71cff737f28
 ---
 
-# Enable sensitivity labels for files in SharePoint and OneDrive | Microsoft Learn
+# Enable sensitivity labels for files in SharePoint and OneDrive
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*
@@ -123,11 +77,21 @@ Uploading a labeled Office document, and then extracting and displaying that sen
 
 ### Video support (MP4 files and Clipchamp projects)
 
-Enable sensitivity label support for MP4 files by using the SharePoint Online PowerShell setting `EnableSensitivityLabelForVideoFiles`. The same setting also controls sensitivity label behavior for Clipchamp projects.
+Sensitivity label support for MP4 files isn't enabled by default. You must enable this support for your tenant before users can apply sensitivity labels to MP4 files.
 
 MP4 files support manually applying sensitivity labels, but can't be labeled automatically or by default. Additionally, MP4 files can [automatically inherit a sensitivity label from a Teams meeting](sensitivity-labels-meetings#policy-settings-meetings).
 
-To turn on support for MP4 video files, use the [Set-SPOTenant](/en-us/powershell/module/sharepoint-online/set-spotenant) cmdlet with the *EnableSensitivityLabelForVideoFiles* parameter:
+**To enable sensitivity label support for MP4 files, use either of the following methods:**
+
+**Option 1: Microsoft Purview portal**
+
+1. Sign in to the Microsoft Purview portal.
+2. Go to **Settings &gt; Information Protection &gt; MP4 video file support**.
+3. Enable MP4 video file support.
+
+**Option 2: SharePoint Online PowerShell**
+
+Use the [Set-SPOTenant](/en-us/powershell/module/sharepoint-online/set-spotenant) cmdlet with the *EnableSensitivityLabelForVideoFiles* parameter:
 
 ```PowerShell
  Set-SPOTenant -EnableSensitivityLabelForVideoFiles $true
@@ -138,6 +102,24 @@ For Microsoft 365 Multi-Geo, you must connect to each of your geo-locations and 
 When MP4 files have a sensitivity label that applies encryption, they can't be downloaded. All labeled MP4 files support playback in SharePoint, Teams, and Clipchamp.
 
 Sensitivity labels that apply encryption must be configured with the [Assign permissions now](encryption-sensitivity-labels#assign-permissions-now) option, rather than user-defined permissions.
+
+Important
+
+You can **disable sensitivity label support for MP4 files only by using SharePoint Online PowerShell**. This setting can't be disabled from the Microsoft Purview portal.
+
+**Before disabling MP4 support, review your sensitivity label publishing policies**. If any policies are configured to automatically apply meeting sensitivity labels to recordings, disabling MP4 support will cause this functionality to stop working.
+
+To avoid disrupting these policies, update them to turn off the setting that applies meeting sensitivity labels to recordings before disabling MP4 support.
+
+**To disable sensitivity label support for MP4 files:**
+
+1. In the Microsoft Purview portal, review your sensitivity label publishing policies and identify any policies configured to apply meeting sensitivity labels to recordings.
+2. Update the affected policies to turn off this setting.
+3. After updating the policies, use the Set-SPOTenant cmdlet with the EnableSensitivityLabelForVideoFiles parameter set to $false:
+
+```PowerShell
+Set-SPOTenant -EnableSensitivityLabelForVideoFiles $false
+```
 
 #### Clipchamp projects
 

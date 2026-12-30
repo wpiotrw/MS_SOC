@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about collecting files that match DLP policies from devices | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-copy-matched-items-learn
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-22T00:00:00.0000000Z
-audience: ITPro
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- purview-compliance
-search.appverid:
-- MET150
 description: Learn about copying files that have sensitive content detected by Microsoft Purview to an Azure storage account.
-locale: en-us
-document_id: 2f698819-8fcf-4c68-a4dc-99d11e1436ea
-document_version_independent_id: 2f698819-8fcf-4c68-a4dc-99d11e1436ea
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-copy-matched-items-learn.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-copy-matched-items-learn
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-copy-matched-items-learn.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/a9a12e3a-5d9d-4197-ad96-b826bc774b60
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/6dfd60ec-b0d6-48ef-9c74-057162ea03fb
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-copy-matched-items-learn
 platformId: 5c1d28a4-32a6-6150-fd76-23a8f7d77b85
 ---
 
-# Learn about collecting files that match DLP policies from devices | Microsoft Learn
+# Learn about collecting files that match DLP policies from devices
 
 When you're investigating a Microsoft Purview Data Loss Prevention (DLP) incident or troubleshooting a DLP policy, it can be helpful to have a complete copy of the item that matched the policy to refer to. DLP can copy the item that matches a DLP policy from onboarded Windows devices or macOS devices (preview) to an Azure storage account. DLP incident investigators and administrators that have been granted the appropriate permissions on the Azure storage blob can then access the files.
 

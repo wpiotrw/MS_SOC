@@ -1,70 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Turn pronouns on or off for your organization in the Microsoft 365 admin center - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/turn-pronouns-on-or-off?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords: CSH
-ms.author: heidip
-author: MicrosoftHeidi
-manager: dansimp
-audience: Admin
-ms.topic: how-to
-ms.service: m365-core
-ms.subservice: identity
-ms.localizationpriority: medium
-ms.collection:
-- Tier2
-- M365-subscription-management
-- scotvorg
-- Adm_O365
-- Adm_TOC
-- GAUpdates
-- operations-pod
-ms.custom:
-- okr_smb
-- AdminTemplateSet
-search.appverid: MET150
+title: Turn pronouns on or off for your organization in the Microsoft 365 admin center | Microsoft Learn
 description: Learn how to turn the pronouns feature on or off in the Microsoft 365 admin center.
-ms.date: 2026-04-21T00:00:00.0000000Z
-locale: en-us
-document_id: 9673b777-a479-8c08-88cf-50c1dfea76cd
-document_version_independent_id: 9673b777-a479-8c08-88cf-50c1dfea76cd
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/add-users/turn-pronouns-on-or-off.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/add-users/turn-pronouns-on-or-off
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/identity/turn-pronouns-on-or-off?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/add-users/turn-pronouns-on-or-off.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-platformId: 8380bbe9-a77f-74ed-de37-737652548147
+platformId: b6100abb-fd2d-1ca7-2700-17e9a5d65c2e
 ---
 
-# Turn pronouns on or off for your organization in the Microsoft 365 admin center - Microsoft 365 admin | Microsoft Learn
+# Turn pronouns on or off for your organization in the Microsoft 365 admin center
 
 As a Microsoft 365 administrator, you can turn on a feature that lets all users in your organization add their pronouns on their profile cards in Microsoft 365. The pronouns feature is off by default and requires configuration to turn on.
 
@@ -76,7 +20,7 @@ Before you decide to turn the feature on or off, see the following resources:
 
 Pronouns are stored together with a user's other profile data in Microsoft 365 and can be temporarily cached in other Exchange mailboxes (within the same tenant) for faster access by Copilot experiences. The cached data is updated when profile data is updated, and can't be accessed or edited by the user who owns the mailbox where the data is cached.
 
-Pronouns are stored with other data in the user's Exchange mailbox. For more information, see [Data Residency for Exchange Online](../../enterprise/m365-dr-service-exo#how-can-i-determine-customer-data-location).
+Pronouns are stored with other data in the user's Exchange mailbox. For more information, see [Data Residency for Exchange Online](../data-residency/m365-dr-service-exo#how-can-i-determine-customer-data-location).
 
 For example, if a user changes their pronouns in the profile card, the cached data in another user's mailbox is updated with the new pronouns. Users can't edit someone else's pronouns; they can only see pronouns through experiences that show pronouns. Microsoft Copilot is an example of an experience that has access to pronouns.
 
@@ -87,7 +31,7 @@ Important
 
 ## Before you begin
 
-You must be a Global Administrator to do the task in this article. For more information, see [About admin roles](about-admin-roles).
+You must be a Global Administrator to do the task in this article. For more information, see [About admin roles](../admin-center/about-admin-roles).
 
 Caution
 

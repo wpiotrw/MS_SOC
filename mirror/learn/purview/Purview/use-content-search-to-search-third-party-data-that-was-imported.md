@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Use Content Search to search third-party imported data | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/use-content-search-to-search-third-party-data-that-was-imported
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Use the Content Search eDiscovery tool to search for items imported to mailboxes in Microsoft 365 from a third-party data source by creating queries.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2025-01-01T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- content-search
-search.appverid:
-- MOE150
-- MET150
-ms.custom: seo-marvel-apr2020
-locale: en-us
-document_id: 0efa0dda-0904-36ce-da81-948abb59376b
-document_version_independent_id: 0efa0dda-0904-36ce-da81-948abb59376b
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/use-content-search-to-search-third-party-data-that-was-imported.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: use-content-search-to-search-third-party-data-that-was-imported
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/use-content-search-to-search-third-party-data-that-was-imported.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/use-content-search-to-search-third-party-data-that-was-imported
 platformId: e4956adc-18cf-7723-63e1-5a5b30f76c1a
 ---
 
-# Use Content Search to search third-party imported data | Microsoft Learn
+# Use Content Search to search third-party imported data
 
 Caution
 

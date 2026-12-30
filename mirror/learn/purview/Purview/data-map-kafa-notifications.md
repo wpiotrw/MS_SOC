@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Configure Event Hubs with Microsoft Purview for Atlas Kafka Topics | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-map-kafa-notifications
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: blessonj
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-map
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Learn how to configure Event Hubs to send and receive events to and from Microsoft Purview's Apache Atlas Kafka topics.
-locale: en-us
-document_id: 5f698b1e-8601-e1ee-db09-00d66f2307be
-document_version_independent_id: 5f698b1e-8601-e1ee-db09-00d66f2307be
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-map-kafa-notifications.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-map-kafa-notifications
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-map-kafa-notifications.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f0234678-3067-4edc-abf7-8142d54bb7d2
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b0f4f6b9-28ed-4892-be4e-517310289c68
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-map-kafa-notifications
 platformId: ea5d7fbd-bce9-74b0-6d83-a14509608027
 ---
 
-# Configure Event Hubs with Microsoft Purview for Atlas Kafka Topics | Microsoft Learn
+# Configure Event Hubs with Microsoft Purview for Atlas Kafka Topics
 
 Important
 

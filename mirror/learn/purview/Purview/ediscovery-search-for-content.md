@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Search for content in an eDiscovery (Standard) case | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-search-for-content
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Search for content that may be relevant to an eDiscovery (Standard) case.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2024-10-31T00:00:00.0000000Z
-ROBOTS: NOINDEX, NOFOLLOW
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-locale: en-us
-document_id: 1384bc3e-4b12-2ea4-6a2a-31748b498268
-document_version_independent_id: 1384bc3e-4b12-2ea4-6a2a-31748b498268
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ediscovery-search-for-content.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ediscovery-search-for-content
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ediscovery-search-for-content.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-search-for-content
 platformId: d372aa81-cf1c-f45b-8f2e-83590b79bdd6
 ---
 
-# Search for content in an eDiscovery (Standard) case | Microsoft Learn
+# Search for content in an eDiscovery (Standard) case
 
 Caution
 

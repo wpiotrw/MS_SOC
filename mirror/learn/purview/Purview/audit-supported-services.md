@@ -1,59 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft services that support auditing | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/audit-supported-services
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Discover Microsoft services that support auditing in Microsoft Purview. Learn how to search the unified audit log for activities across various apps and features.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-02-18T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-audit
-ms.collection:
-- purview-compliance
-- audit
-search.appverid:
-- MOE150
-- MET150
-ms.custom:
-- seo-marvel-apr2020
-- admindeeplinkEXCHANGE
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-locale: en-us
-document_id: 770444f2-e073-657a-e1ef-950050d3a49f
-document_version_independent_id: 770444f2-e073-657a-e1ef-950050d3a49f
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/audit-supported-services.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: audit-supported-services
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/audit-supported-services.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5711eaa5-435f-4c40-8d89-924ef7945eec
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8ee4d551-d6c4-4e91-986e-0f1afd52559f
+canonicalUrl: https://learn.microsoft.com/en-us/purview/audit-supported-services
 platformId: d2c7dd20-743d-763c-4700-d51fd3d6dea6
 ---
 
-# Microsoft services that support auditing | Microsoft Learn
+# Microsoft services that support auditing
 
 You can search the unified audit log for activities performed in different Microsoft services. The following table lists the Microsoft services, apps, and features that the unified audit log supports.
 

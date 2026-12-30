@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Purview and CluedIn Master Data Management (MDM) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-governance-master-data-management-cluedin
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: mannan
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-governance
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Learn how to deploy the Microsoft Purview and CluedIn integration as a master data management (MDM) solution for your data estate governance.
-locale: en-us
-document_id: d51309f7-4abd-feb7-f469-00f06b810aa3
-document_version_independent_id: d51309f7-4abd-feb7-f469-00f06b810aa3
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-governance-master-data-management-cluedin.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-governance-master-data-management-cluedin
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-governance-master-data-management-cluedin.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d44a5346-5de4-439c-b804-7b2a536cbb55
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/da41a22b-b7a0-42d3-9c35-50da1c2b7b87
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-governance-master-data-management-cluedin
 platformId: cb6e9bb5-afb8-dbed-9429-796072fa1f66
 ---
 
-# Microsoft Purview and CluedIn Master Data Management (MDM) | Microsoft Learn
+# Microsoft Purview and CluedIn Master Data Management (MDM)
 
 Important
 

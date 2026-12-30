@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
-title: View the Identity inventory - Microsoft Defender for Identity | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-for-identity/identity-inventory
-feedback_system: Standard
-feedback_product_url: https://aka.ms/MDIcommunity
-breadcrumb_path: /azure-advanced-threat-protection/bread/toc.json
-author: noa-cafri-microsoft
-ms.author: noacafri
-ms.collection: M365-security-compliance
-ms.service: microsoft-defender-for-identity
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
-ms.suite: ems
+title: View the Identity inventory - Identity security in Microsoft Defender | Microsoft Learn
 description: View and manage all identities across your organization from the Identity inventory page in Microsoft Defender. Investigate identity types, domains, and attributes.
-ms.topic: article
-ms.custom:
-- msecd-doc-authoring-1032
-- sfi-ga-nochange
-- sfi-image-nochange
-ms.date: 2026-11-09T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.reviewer: maelgami
-locale: en-us
-document_id: b70d63e9-d4f9-ef18-98b7-276e39e78bc3
-document_version_independent_id: b70d63e9-d4f9-ef18-98b7-276e39e78bc3
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-for-identity/identity-inventory.md
-site_name: Docs
-depot_name: Learn.ATP-Docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: identity-inventory
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-for-identity/identity-inventory.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b1cfdec6-b0c3-4209-818c-736879856e0e
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1433a524-c01f-4b87-beab-670c040dea4f
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/37da4cc9-0cfc-42a9-ba5e-805706b01ef8
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/2d0723c1-cf38-4c30-ab3d-5df787b33270
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/312f1f05-a431-4193-8a4d-e6245d5966de
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3661fb96-d414-4a4e-b7ad-9370637790dd
+canonicalUrl: https://learn.microsoft.com/en-us/defender-for-identity/identity-inventory
 platformId: f514b218-b4d7-7a81-523f-78fc7425be9d
 ---
 
-# View the Identity inventory - Microsoft Defender for Identity | Microsoft Learn
+# View the Identity inventory - Identity security in Microsoft Defender
 
 The **Identity inventory** provides a centralized view of all identities in your organization, so you can investigate, monitor, and manage them efficiently. At a glance, see key details like the identity's type, domain, tags, and other attributes to quickly spot identities that require attention.
 
@@ -54,18 +13,18 @@ When you [enable the Identity inventory integration](/en-us/defender-cloud-apps/
 
 Important
 
-As Microsoft Defender moves toward a fully unified identity platform, some Defender for Cloud Apps data pipelines remain separate from the Identity inventory. As a result, identity correlations defined in the Identity inventory, including manual and policy-based correlations, don't currently affect the following Defender for Cloud Apps capabilities:
+As Microsoft Defender moves toward a fully unified identity platform, some SaaS security data pipelines remain separate from the Identity inventory. As a result, identity correlations defined in the Identity inventory, including manual and policy-based correlations, don't currently affect the following SaaS security capabilities:
 
 - Built-in detections
 - UEBA (User and Entity Behavior Analytics)
 - Scoped deployment
 - Governance actions
-- Defender for Cloud Apps policies
+- SaaS security policies
 - Activity log
 - Cloud discovery user enrichment and anonymization
 - RBAC scoping
 
-These features continue to use the Cloud Application Accounts inventory. For more information, see the relevant Defender for Cloud Apps documentation.
+These features continue to use the Cloud Application Accounts inventory. For more information, see the relevant SaaS security documentation.
 
 The **Identity inventory** page includes tabs for:
 

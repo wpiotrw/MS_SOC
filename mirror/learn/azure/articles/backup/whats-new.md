@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: What's new in the Azure Backup service - Azure Backup | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/backup/whats-new
-breadcrumb_path: /azure/bread/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/28/azure-backup/
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/153aa817-0725-ec11-b6e6-000d3a4f0858
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure
-ms.suite: office
-adobe-target: true
-author: AbhishekMallick-MS
-learn_banner_products:
-- azure
-manager: akashdubey
-ms.author: v-mallicka
-ms.service: azure-backup
-ms.reviewer: v-mallicka
 description: Learn about the new features in the Azure Backup service.
-ms.topic: release-notes
-ms.date: 2026-11-24T00:00:00.0000000Z
-ms.custom:
-- ignite-2023
-- build-2026
-locale: en-us
-document_id: 4be135d5-a5ad-f14b-eb0c-187b87d5c764
-document_version_independent_id: 435636ff-2c97-5031-18d1-d6c30ce45d0f
-original_content_git_url: https://github.com/MicrosoftDocs/azure-docs-pr/blob/live/articles/backup/whats-new.md
-site_name: Docs
-depot_name: Azure.azure-documents
-page_type: conceptual
-toc_rel: toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/Azure.azure-documents/{branchName}{pdfName}
-asset_id: backup/whats-new
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/backup/whats-new.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/aebdc4a3-c54b-4eea-94e3-663d5e166f57
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1baec8e6-ab38-4b56-bb59-f6282d94f311
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/azure/backup/whats-new
 platformId: dba3d424-db38-28d1-b895-111ed8690c6f
 ---
 
-# What's new in the Azure Backup service - Azure Backup | Microsoft Learn
+# What's new in the Azure Backup service - Azure Backup
 
 Azure Backup is constantly improving and releasing new features that enhance the protection of your data in Azure. These new features expand your data protection to new workload types, enhance security, and improve the availability of your backup data. They also add new management, monitoring, and automation capabilities.
 
@@ -263,9 +217,7 @@ For more information, see [Azure Elastic SAN volume operational backup](azure-el
 
 ## Time-based immutability for Recovery Services vaults and Backup vaults
 
-Azure Backup now supports time-based immutability for both Recovery Services vaults and Backup vaults in all Azure regions, so you can configure immutability for a specific duration that's independent of the backup policy retention period. Recovery points stay immutable for the duration you set and continue to be retained according to the backup policy. This feature prevents backup policy retention from being shorter than the immutability duration you set. It provides greater flexibility to balance data protection requirements with storage costs, especially when immutability is locked.
-
-For more information, see [Immutable vault for Azure Backup](backup-azure-immutable-vault-concept#immutability-enablement-options).
+Azure Backup supports time-based immutability for both Recovery Services vaults and Backup vaults in all Azure regions. This feature lets you configure an immutability duration independently of the backup policy's retention period. The policy continues to define how long recovery points are retained, while the immutability setting defines the period for immutability. Keeping these settings independent lets you align protection and retention with your needs without requiring every recovery point to remain immutable for its full policy retention. The way policy retention changes interact with this duration differs by vault type. For details, see [time-based immutability](backup-azure-immutable-vault-concept#immutability-enablement-options).
 
 ## Auto-protection support for Azure Blob backup for up to 1,000 containers
 

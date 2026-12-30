@@ -1,46 +1,13 @@
 ---
-layout: Conceptual
 title: In-browser protection with Microsoft Edge for Business - Microsoft Defender for Cloud Apps | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/in-browser-protection
-feedback_system: Standard
-feedback_product_url: https://docs.microsoft.com/cloud-app-security/support-and-ts
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
-breadcrumb_path: /defender-cloud-apps/breadcrumb/toc.json
-author: noa-cafri-microsoft
-ms.author: noacafri
-ms.collection: M365-security-compliance
-ms.service: defender-for-cloud-apps
-ms.suite: ems
 description: Learn about using in-browser protection with Microsoft Defender for Cloud Apps session policies and Microsoft Edge for Business.
-ms.date: 2026-07-03T00:00:00.0000000Z
-ms.topic: how-to
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1016
-locale: en-us
-document_id: ccee9d5b-7a7c-9408-34ab-6c6c4c605aa0
-document_version_independent_id: ccee9d5b-7a7c-9408-34ab-6c6c4c605aa0
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-for-cloud-apps/in-browser-protection.md
-site_name: Docs
-depot_name: Learn.defender-cloud-apps
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: in-browser-protection
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-for-cloud-apps/in-browser-protection.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5287f575-02f0-405f-92b7-800456526b0c
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/06e86142-34c2-4b94-ab9c-9477c21f7152
+canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/in-browser-protection
 platformId: e95569a6-30b4-f3be-af70-57e58376dbe7
 ---
 
-# In-browser protection with Microsoft Edge for Business - Microsoft Defender for Cloud Apps | Microsoft Learn
+# In-browser protection with Microsoft Edge for Business - Microsoft Defender for Cloud Apps
 
-Defender for Cloud Apps users who use Microsoft Edge for Business or Purview Data Loss Prevention policies for Cloud Apps in Edge and are subject to session policies are protected directly from within the browser. In-browser protection reduces the need for proxies, improving both security and productivity.
+Users of SaaS security capabilities in Microsoft Defender who use Microsoft Edge for Business or Purview Data Loss Prevention policies for Cloud Apps in Edge and are subject to session policies are protected directly from within the browser. In-browser protection reduces the need for proxies, improving both security and productivity.
 
 Protected users experience a smooth experience with their cloud apps, without latency or app compatibility issues, and with a higher level of security protection.
 
@@ -81,7 +48,7 @@ For instance, these scenarios are served by the reverse proxy:
 
 ## User experience with in-browser protection
 
-To confirm that in-browser protection is active, users need to select the "lock" icon in the browser's address bar and look for the "suitcase" symbol in the form that appears. The suitcase symbol indicates that the session is protected by Defender for Cloud Apps. For example:
+To confirm that in-browser protection is active, users need to select the "lock" icon in the browser's address bar and look for the "suitcase" symbol in the form that appears. The suitcase symbol indicates that the session is protected by Defender. For example:
 
 ![Screenshot of the lock icon in the Edge address bar showing the suitcase symbol indicating the session is protected by Defender for Cloud Apps.](media/in-browser-protection/edge-in-browser-indication.png)
 
@@ -99,7 +66,7 @@ For more information, see [Microsoft Edge for Business](/en-us/deployedge/micros
 
 In-browser protection with Microsoft Edge for Business is turned on by default, with **Do not enforce** selected. You can turn the integration off and on, change settings to enforce use of Microsoft Edge for Business, and configure a prompt for non-Microsoft Edge users to switch to Microsoft Edge for enhanced performance and security.
 
-1. In the Microsoft Defender portal at https://security.microsoft.com, go to **System** &gt; **Settings** &gt; **Cloud apps** &gt; **Conditional Access App Control** section &gt; **Edge for Business protection**. Or, to go directly to the **Edge for Business protection** page, use https://security.microsoft.com/cloudapps/settings?tabid=edgeIntegration.
+1. In the Microsoft Defender portal at https://security.microsoft.com, go to **Setup & configuration** &gt; **Settings** &gt; **SaaS security** &gt; **Conditional Access App Control** section &gt; **Edge for Business protection**. Or, to go directly to the **Edge for Business protection** page, use https://security.microsoft.com/cloudapps/settings?tabid=edgeIntegration.
 2. On the **Edge for Business protection** page, configure the following settings as needed:
 
     - **Turn on Edge for Business browser protection**: The default value for **Turn on Edge for Business browser protection** is **On**, but you can toggle the setting to **Off**.
@@ -114,9 +81,9 @@ In-browser protection with Microsoft Edge for Business is turned on by default, 
 
 ## Working with Microsoft Purview Endpoint data loss prevention
 
-Endpoint data loss prevention (DLP) policies are prioritized and applied if the same context and action are configured for the Endpoint policy and either a Defender for Cloud Apps session policy or a [Purview DLP policy for cloud apps](/en-us/purview/dlp-browser-dlp-learn#activities-you-can-monitor-and-take-action-on).
+Endpoint data loss prevention (DLP) policies are prioritized and applied if the same context and action are configured for the Endpoint policy and either a Defender session policy or a [Purview DLP policy for cloud apps](/en-us/purview/dlp-browser-dlp-learn#activities-you-can-monitor-and-take-action-on).
 
-For example, if you have an Endpoint DLP policy that blocks a file upload to Salesforce and a Defender for Cloud Apps session policy that monitors file uploads to Salesforce, the Endpoint DLP policy takes priority and is applied.
+For example, if you have an Endpoint DLP policy that blocks a file upload to Salesforce and a Defender session policy that monitors file uploads to Salesforce, the Endpoint DLP policy takes priority and is applied.
 
 For more information, see [Learn about Endpoint data loss prevention](/en-us/purview/endpoint-dlp-learn-about).
 
@@ -124,7 +91,7 @@ For more information, see [Learn about Endpoint data loss prevention](/en-us/pur
 
 Because the barrier to circumventing session controls using Microsoft Edge is much higher than with reverse proxy technology, administrators can require users to use Microsoft Edge when accessing corporate resources. For Purview DLP policies, these settings are required to be on and enforcing access only from Microsoft Edge for business application when using policies that [help prevent users from sharing sensitive info with Cloud Apps in Edge for Business](/en-us/purview/dlp-create-policy-prevent-cloud-sharing-from-edge-biz).
 
-1. In the Microsoft Defender portal at https://security.microsoft.com, go to **System** &gt; **Settings** &gt; **Cloud apps** &gt; **Conditional Access App Control** section &gt; **Edge for Business protection**. Or, to go directly to the **Edge for Business protection** page, use https://security.microsoft.com/cloudapps/settings?tabid=edgeIntegration.
+1. In the Microsoft Defender portal at https://security.microsoft.com, go to **Setup & configuration** &gt; **Settings** &gt; **SaaS security** &gt; **Conditional Access App Control** section &gt; **Edge for Business protection**. Or, to go directly to the **Edge for Business protection** page, use https://security.microsoft.com/cloudapps/settings?tabid=edgeIntegration.
 2. On the **Edge for Business protection** page, as long as **Turn on Edge for Business browser protection** is on, **Enforce usage of Edge for Business** is available with the following values:
 
     - **Do not enforce** (default)
@@ -142,4 +109,4 @@ Because the barrier to circumventing session controls using Microsoft Edge is mu
     - **Unmanaged devices only**
 4. When you're finished on the **Edge for Business protection** page, select **Save**.
 
-    [![Screenshot of Microsoft Edge for business protection settings.](media/in-browser-protection/edge-for-business-protection-settings.png)](media/in-browser-protection/edge-for-business-protection-settings.png#lightbox)
+    [![Screenshot of Microsoft Edge for Business protection settings under SaaS security.](media/in-browser-protection/edge-for-business-protection-settings.png)](media/in-browser-protection/edge-for-business-protection-settings.png#lightbox)

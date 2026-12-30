@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Purview and Reltio Master Data Management (MDM) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-governance-master-data-management-reltio
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: mannan
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-governance
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Learn how to deploy the Microsoft Purview and Reltio integration as a master data management (MDM) solution for your data estate governance.
-ms.custom: sfi-image-nochange, msecd-doc-authoring-1030
-locale: en-us
-document_id: bb3b8a8f-6649-89e8-1b8b-fc655e4a4db3
-document_version_independent_id: bb3b8a8f-6649-89e8-1b8b-fc655e4a4db3
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-governance-master-data-management-reltio.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-governance-master-data-management-reltio
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-governance-master-data-management-reltio.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-governance-master-data-management-reltio
 platformId: 0b67fb0b-1787-cd23-b792-84d4ff524d3a
 ---
 
-# Microsoft Purview and Reltio Master Data Management (MDM) | Microsoft Learn
+# Microsoft Purview and Reltio Master Data Management (MDM)
 
 Important
 

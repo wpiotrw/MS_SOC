@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Configure default protection for classification failures in DLP for Exchange | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-exchange-classification-failure-protection
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: v-reezaali
-author: ReezaAli149
-manager: laurawi
-ms.date: 2026-07-16T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- purview-compliance
-search.appverid:
-- MOE150
-- MET150
-recommendations: false
 description: Learn how to configure default protection for classification failures in data loss prevention for Exchange Online
-ms.custom: sfi-image-nochange
-locale: en-us
-document_id: 56fde790-fedc-fc95-c5f5-a7ef7116186c
-document_version_independent_id: 56fde790-fedc-fc95-c5f5-a7ef7116186c
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-exchange-classification-failure-protection.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-exchange-classification-failure-protection
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-exchange-classification-failure-protection.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cf9b82c5-b6dc-45f3-b005-b1bc5fc03bea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0c85d34e-bfd2-4466-957c-f0b61e9692df
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-exchange-classification-failure-protection
 platformId: 95341be4-ec4b-160b-2ea5-b14aeaab6119
 ---
 
-# Configure default protection for classification failures in DLP for Exchange | Microsoft Learn
+# Configure default protection for classification failures in DLP for Exchange
 
 Microsoft Purview data loss prevention (DLP) policies for Exchange Online can detect and act on classification failures—cases where the classification service can't fully scan a document. This article shows you how to enable classification failure detection and use the improved conditions to apply protection actions for specific failure types, such as timeouts and throttling.
 

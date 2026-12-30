@@ -1,48 +1,11 @@
 ---
-layout: Conceptual
 title: Use external APIs in Workflows | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-use-workflow-http-connector
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Work with external APIs using HTTP connector and Parse JSON in Microsoft Purview workflows.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: nayenama
-ms.service: purview
-ms.subservice: purview-data-map-classic
-ms.topic: how-to
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom:
-- template-how-to
-- sfi-image-nochange
-- msecd-doc-authoring-1030
-locale: en-us
-document_id: 74193ccd-b22b-2b60-4770-4eca8c757b22
-document_version_independent_id: 74193ccd-b22b-2b60-4770-4eca8c757b22
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/legacy/how-to-use-workflow-http-connector.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: legacy/how-to-use-workflow-http-connector
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/legacy/how-to-use-workflow-http-connector.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-use-workflow-http-connector
 platformId: 5f2b7304-2c6e-1c9a-99e4-2c4e56cc7ed9
 ---
 
-# Use external APIs in Workflows | Microsoft Learn
+# Use external APIs in Workflows
 
 Important
 

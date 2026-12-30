@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Purview Compliance Manager regulations list | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/compliance-manager-regulations-list
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2025-03-06T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-compliance-manager
-ms.collection:
-- purview-compliance
-- m365solution-compliancemanager
-- m365initiative-compliance
-search.appverid:
-- MOE150
-- MET150
 description: Find the list of regulatory templates provided in Microsoft Purview Compliance Manager for creating assessments.
-locale: en-us
-document_id: 92954c19-7667-0f36-3139-151719801c92
-document_version_independent_id: 92954c19-7667-0f36-3139-151719801c92
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/compliance-manager-regulations-list.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: compliance-manager-regulations-list
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/compliance-manager-regulations-list.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/eab1aabc-e18c-405b-ac29-e35eb0b15e3b
-- https://authoring-docs-microsoft.poolparty.biz/devrel/54918a83-0404-4863-9c91-715186c1f582
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/574d2eb1-e22a-49c0-b4eb-64e86dbeee6b
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b26f5f7a-0913-4a95-8337-ed7543902f2d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/compliance-manager-regulations-list
 platformId: a4059e47-b5a6-79c9-4d83-d89497725965
 ---
 
-# Microsoft Purview Compliance Manager regulations list | Microsoft Learn
+# Microsoft Purview Compliance Manager regulations list
 
 **In this article:** View the comprehensive list of **regulations** available to build assessments in Compliance Manager.
 

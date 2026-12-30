@@ -1,50 +1,17 @@
 ---
-layout: Conceptual
-title: Configure cloud firewall for Global Secure Access clients (preview) - Global Secure Access | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-configure-cloud-firewall-clients
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-author: HULKsmashGithub
-ms.author: jayrusso
-ms.service: global-secure-access
-manager: dougeby
+title: Configure cloud firewall for Global Secure Access clients - Global Secure Access | Microsoft Learn
 description: Learn how to configure cloud firewall for traffic from Global Secure Access clients and verify Allow and Block decisions in Microsoft Entra Internet Access.
-ms.topic: how-to
-ms.subservice: entra-internet-access
-ms.date: 2026-10-27T00:00:00.0000000Z
-ms.custom: it-pro
-ai-usage: ai-generated
-locale: en-us
-document_id: 3a43881b-7d8a-5f30-170f-8779a96ef844
-document_version_independent_id: 3a43881b-7d8a-5f30-170f-8779a96ef844
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/global-secure-access/how-to-configure-cloud-firewall-clients.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: global-secure-access/how-to-configure-cloud-firewall-clients
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/global-secure-access/how-to-configure-cloud-firewall-clients.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/05a837ba-792f-460a-9e68-3842c0ffd1c0
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/6640a16a-1cc5-458f-8945-86702f70af60
+canonicalUrl: https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-configure-cloud-firewall-clients
 platformId: 57fa8e1e-8806-33eb-a33e-b57170072a15
 ---
 
-# Configure cloud firewall for Global Secure Access clients (preview) - Global Secure Access | Microsoft Learn
+# Configure cloud firewall for Global Secure Access clients - Global Secure Access
 
 Cloud firewall in Microsoft Entra Internet Access helps you control outbound network access by applying **Allow** or **Block** rules to internet traffic. Use cloud firewall to restrict access to specific destinations, ports, and protocols.
 
 This article describes how to create a cloud firewall policy for traffic from Global Secure Access clients, configure rules, apply the policy through a security profile, and verify traffic decisions.
+
+Cloud firewall is generally available for Global Secure Access clients on Windows, iOS, and Android. Cloud firewall for the macOS client remains in preview.
 
 For branch-office traffic forwarded through a remote network, see [Configure cloud firewall for remote networks](how-to-configure-cloud-firewall).
 
@@ -108,7 +75,7 @@ Prepare and review your rules before linking the policy to an active security pr
 
 ## Create a cloud firewall policy
 
-The **Cloud firewall policies** page lists saved policies and their default actions. The preview banner identifies client cloud firewall policies as a preview feature.
+The **Cloud firewall policies** page lists saved policies and their default actions. The following screenshot shows an earlier preview banner. For current platform availability, see the introduction to this article.
 
 [![Screenshot showing the Cloud firewall policies page, Create firewall policy command, a sample policy with default Allow action, and the client preview banner.](media/how-to-configure-cloud-firewall-clients/cloud-firewall-policies.png)](media/how-to-configure-cloud-firewall-clients/cloud-firewall-policies.png#lightbox)
 
@@ -213,7 +180,7 @@ Ensure the Internet Access traffic forwarding profile acquires UDP port `443` fo
 
 Important
 
-The preview supports QUIC acquisition and blocking, but not end-to-end QUIC forwarding. You can configure **Allow** for UDP port 443, but this doesn't enable supported end-to-end QUIC connectivity. Global Secure Access client gaps remain even when the firewall rule allows the traffic.
+Cloud firewall supports QUIC traffic acquisition and blocking. However, known client issues can affect QUIC connectivity on some platforms, so connections might succeed or fail depending on the client platform and application, even when a firewall rule allows UDP port 443. Browsers and other HTTP applications that support fallback can use HTTP/2 or HTTP/1.1 over TCP when QUIC fails. Applications without a fallback mechanism might lose connectivity.
 
 ## Apply the policy through a security profile
 
@@ -271,14 +238,16 @@ For more information, see [Global Secure Access network traffic logs](how-to-vie
 | TCP on ports 80 and 443 is acquired, but another port or UDP isn't. | Check the acquisition configuration for the required destination, port, and protocol. |
 | A different rule is associated with the connection. | Review overlapping rules, priorities, and the destination information in the connection log. |
 | A UDP request times out. | Verify that the service responds without the Block rule, correlate the request with a connection log, and test an unaffected control destination. |
-| QUIC fails despite an Allow rule for UDP port 443. | Confirm acquisition and the matching firewall decision. The preview supports QUIC acquisition and blocking, not end-to-end QUIC forwarding. |
+| QUIC fails despite an Allow rule for UDP port 443. | Confirm acquisition and the matching firewall decision. Known client issues can cause QUIC failures on some platforms even when the firewall allows the traffic. HTTP applications that support fallback can use HTTP/2 or HTTP/1.1 over TCP; applications without fallback might lose connectivity. |
 | A hostname Block rule doesn't stop direct-IP access. | Check whether a destination FQDN was available for that connection. Review matching IP rules and the policy's default Allow action. |
 | Policy changes don't appear to apply. | Allow for the policy propagation interval and retry with a new connection. |
 
-## Preview considerations
+## Known limitations
 
-The Internet Access traffic forwarding profile doesn't acquire DNS traffic in this preview, including with wildcard acquisition rules. Cloud firewall therefore doesn't support filtering DNS traffic. FQDN-based firewall rules match connections to named destinations; they don't filter DNS queries.
+The Internet Access traffic forwarding profile doesn't acquire DNS traffic, including with wildcard acquisition rules. Cloud firewall therefore doesn't support filtering DNS traffic. FQDN-based firewall rules match connections to named destinations; they don't filter DNS queries.
 
 The examples in this article cover IPv4 traffic over TCP and UDP. The `0.0.0.0/0` acquisition destination doesn't include IPv6, and these instructions don't configure IPv6 protection.
 
-QUIC acquisition and blocking are supported; end-to-end QUIC forwarding isn't supported in this preview. FQDN rules require a destination name at the time of the firewall decision and don't replace IP-based restrictions.
+QUIC acquisition and blocking are supported, but known client issues can affect connectivity on some platforms even when traffic is allowed. For connectivity and application fallback considerations, see Control QUIC traffic on UDP port 443.
+
+FQDN rules require a destination name at the time of the firewall decision and don't replace IP-based restrictions.

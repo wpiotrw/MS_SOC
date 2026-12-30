@@ -1,75 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
 title: Set up Basic Mobility and Security - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/security-and-compliance/m365b-devices-basic-mobility-security-set-up?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- NOCSH
-ms.author: vpattnaik
-author: vpattnai
-manager: dansimp
-ms.date: 2025-08-14T00:00:00.0000000Z
-audience: Admin
-ms.topic: install-set-up-deploy
-ms.service: m365-core
-ms.subservice: security
-ms.localizationpriority: medium
-ms.collection:
-- Tier2
-- scotvorg
-- highpri
-- M365-subscription-management
-- Adm_O365
-- Adm_TOC
-- basic-mobility-security
-- trust-pod
-ms.custom:
-- VSBFY23
-- AdminSurgePortfolio
-- AdminTemplateSet
-- basic-mobility-security
 description: Admins can learn how to set up Basic Mobility and Security in Microsoft 365 Basic or Microsoft 365 Standard organizations to secure and manage mobile devices that access company data.
-locale: en-us
-document_id: a98c9535-5625-398f-6712-9cb6abc749da
-document_version_independent_id: a98c9535-5625-398f-6712-9cb6abc749da
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/security-and-compliance/m365b-devices-basic-mobility-security-set-up.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/security-and-compliance/m365b-devices-basic-mobility-security-set-up
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/security-and-compliance/m365b-devices-basic-mobility-security-set-up?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/security-and-compliance/m365b-devices-basic-mobility-security-set-up.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/5cf46315-b33f-4e99-8224-a1592697eff9
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/715d24c3-3683-4219-82c5-1e3c813fb7fc
 platformId: eaa8726e-5d78-b369-4ace-bdc6075dd4a6
 ---
 
-# Set up Basic Mobility and Security - Microsoft 365 admin | Microsoft Learn
+# Set up Basic Mobility and Security - Microsoft 365 admin
 
 Before you can use Basic Mobility and Security to manage devices and protect access to company, you need to follow the procedures in this article to turn on and configure Basic Mobility and Security in the organization.
 
@@ -167,7 +106,7 @@ Points to address or value: EnterpriseRegistration.windows.net
 
 Tip
 
-Need help with setting up the CNAME records? We provide instructions to create CNAME records for different Microsoft 365 services at many domain registrars. You can use these instructions as a starting point to create the CNAME records for Basic Mobility and Security. For more information, see [Add DNS records to connect your domain](../get-help-with-domains/create-dns-records-at-any-dns-hosting-provider).
+Need help with setting up the CNAME records? We provide instructions to create CNAME records for different Microsoft 365 services at many domain registrars. You can use these instructions as a starting point to create the CNAME records for Basic Mobility and Security. For more information, see [Add DNS records to connect your domain](/en-us/microsoft-365/domains/create-dns-records-at-any-dns-hosting-provider).
 
 If you're unfamiliar with DNS configuration, contact your domain registrar and ask for help.
 
@@ -208,7 +147,7 @@ The **Organization Setting** tab on the **Basic Mobility and Security** page at 
 
     The following security group types are supported:
 
-    - **User groups**: To create user security groups in the Microsoft 365 admin center, see [Create, edit, or delete a security group](../email/create-edit-or-delete-a-security-group)
+    - **User groups**: To create user security groups in the Microsoft 365 admin center, see [Create, edit, or delete a security group](/en-us/microsoft-365/identity/create-edit-or-delete-a-security-group)
 
         Business Basic and Business Standard include Microsoft Entra Free, which supports creating **assigned user groups** (not dynamic user groups), although the built-in **All Users** dynamic user group is available. To create assigned user groups in the Microsoft Entra admin center, see [Create a basic group and add members](/en-us/entra/fundamentals/how-to-manage-groups#create-a-basic-group-and-add-members). Use the following settings:
 
@@ -282,7 +221,7 @@ If you'd rather use [Security & Compliance PowerShell](/en-us/powershell/exchang
 
                 You might need to decrease the font size in the PowerShell window and run the command again to clearly see all of the values. For example, click in the window and use the scroll wheel on your mouse to scroll down, and then run the command again.
 
-                You can't use [Microsoft 365 Groups](../create-groups/office-365-groups) (the *GroupTypes* property value is `Unified`).
+                You can't use [Microsoft 365 Groups](/en-us/microsoft-365/identity/office-365-groups) (the *GroupTypes* property value is `Unified`).
 
                 Values that you specify for the *ExclusionList* parameter overwrite existing values. Refer back to Step 1 to see how to view the complete list of security groups.
 

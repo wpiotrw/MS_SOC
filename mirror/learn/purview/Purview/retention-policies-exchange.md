@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about retention for Exchange | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/retention-policies-exchange
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.date: 2024-09-15T00:00:00.0000000Z
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-lifecycle-management
-ms.collection:
-- purview-compliance
-- m365copilot
-- SPO_Content
-search.appverid:
-- MOE150
-- MET150
 description: Learn how Microsoft 365 retention works for Exchange, using retention policies and retention labels to manage the automatic retention or deletion of data for your organization.
-locale: en-us
-document_id: 7b83fc05-ccd2-3120-bc91-0470d63cc93e
-document_version_independent_id: 7b83fc05-ccd2-3120-bc91-0470d63cc93e
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/retention-policies-exchange.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: retention-policies-exchange
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/retention-policies-exchange.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/retention-policies-exchange
 platformId: 5b0c3dac-d268-d141-8f5e-109c9d0308d0
 ---
 
-# Learn about retention for Exchange | Microsoft Learn
+# Learn about retention for Exchange
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

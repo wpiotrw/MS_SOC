@@ -1,58 +1,11 @@
 ---
-layout: Conceptual
 title: SOC optimization reference | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/sentinel/soc-optimization/soc-optimization-reference
-author: mberdugo
-ms.author: monaberdugo
-breadcrumb_path: ../breadcrumb/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/423/microsoft-sentinel/
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-learn_banner_products:
-- azure
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure
-ms.suite: office
-adobe-target: true
-ms.service: microsoft-sentinel
-ms.subservice: sentinel-siem
-search.appverid: met150
-ms.reviewer: yohasson
 description: Learn about the Microsoft Sentinel SOC optimization recommendations available to help you optimize your security operations.
-ms.collection:
-- usx-security
-ms.topic: reference
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1032
-ms.date: 2026-11-15T00:00:00.0000000Z
-locale: en-us
-document_id: 39ba3288-2fe1-0fa1-df7a-6db393f7f00d
-document_version_independent_id: de93cae5-1680-6b42-d068-a2dc601bccbe
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/sentinel/soc-optimization/soc-optimization-reference.md
-site_name: Docs
-depot_name: Azure.sentinel-azure
-page_type: conceptual
-toc_rel: ../toc.json
-asset_id: sentinel/soc-optimization/soc-optimization-reference
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: sentinel/soc-optimization/soc-optimization-reference.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8a94907f-2511-4271-b5ca-ec7f2e75067c
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c671beaa-a830-4c9f-aceb-97379ee031ca
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bffa8e88-f633-409d-a24d-083bdbc68872
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8921374c-4dbe-4ed0-b011-a39e18bfbd98
+canonicalUrl: https://learn.microsoft.com/en-us/azure/sentinel/soc-optimization/soc-optimization-reference
 platformId: d703e32a-4344-7c72-bda1-a921bf3cc55a
 ---
 
-# SOC optimization reference | Microsoft Learn
+# SOC optimization reference
 
 Use SOC optimization recommendations to help you close coverage gaps against specific threats and tighten your ingestion rates against data that doesn't provide security value. SOC optimizations help you optimize your Microsoft Sentinel workspace, without having your SOC teams spend time on manual analysis and research.
 
@@ -166,16 +119,16 @@ SOC optimization uses advanced machine learning to identify tables that are miss
 
 SOC optimization shows a **Lower Defender data costs** recommendation when a Microsoft Defender XDR table is ingested into a Microsoft Sentinel workspace, and the same data is available in Microsoft Defender for 90 days as part of ISOC. SIEM features can query this data in Microsoft Defender. For more information, see [Data ingestion, retention, and billing for ISOC](/en-us/defender-xdr/integrated-security-operations-data-billing-retention).
 
-Each recommendation covers one table in one workspace. The recommendation shows the analytics rules, workbooks, and playbooks that use the table.
+Each recommendation covers one table in one workspace. The recommendation shows the analytics rules, workbooks, and Logic App playbooks that use the table. To track the work for multiple tables and workspaces, [export your recommendations to Excel](../transition-soc-optimization-recommendations#export-your-recommendations-to-excel).
 
-Completing a recommendation doesn't lower costs by itself. Costs go down only after you stop ingestion for the supported Defender XDR tables with **Configure workspace**.
+Completing a recommendation doesn't lower costs by itself. Costs go down only after you stop ingesting the table into Log Analytics.
 
 Important
 
-You can't stop ingestion for a single table. **Configure workspace** stops ingesting data into Log Analytics for the supported Defender XDR tables in the workspace at the same time, except tables with analytics retention set to 180 days or more, which stay ingested. Before you select it, make sure no analytics rules, workbooks, playbooks, or other content still use these tables in Log Analytics, and that you don't need to keep any of them in Log Analytics for compliance or other reasons.
+Before you stop ingesting a table, make sure no analytics rules, workbooks, playbooks, or other content still use it in Log Analytics, and that you don't need to keep it there for compliance or other reasons. There's no option to turn streaming back on. To stream the table to Log Analytics again, you need to increase its analytics retention, and charges apply.
 
 | Type of observation | Action |
 | --- | --- |
-| A Microsoft Defender XDR table is ingested into a Microsoft Sentinel workspace, and the same data is available in Microsoft Defender. | Update the content that uses the table, such as analytics rules, workbooks, and playbooks, to use Defender data through Advanced Hunting instead of Log Analytics. After you complete all **Lower Defender data costs** recommendations, stop ingestion for the supported Defender XDR tables. In the Microsoft Defender portal, go to **Setup & configuration** &gt; **Data management** &gt; **Data & connectors**, select the **Tables** tab, and then select **Configure workspace**. Stopping this ingestion lowers your costs. |
+| A Microsoft Defender XDR table is ingested into a Microsoft Sentinel workspace, and the same data is available in Microsoft Defender. | Update the content that uses the table, such as analytics rules, workbooks, and playbooks, to use Defender data through Advanced Hunting instead of Log Analytics. After you complete the recommendation, stop ingesting the table into Log Analytics in its retention settings. For steps, see [Stop duplicate ingestion for one Defender XDR table](../manage-table-tiers-retention-isoc#stop-streaming-for-a-table). Stopping this ingestion lowers your costs. |
 
 These recommendations don't change status automatically. Set the status yourself: **In progress**, **Completed**, or **Dismissed**.

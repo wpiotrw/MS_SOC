@@ -1,51 +1,11 @@
 ---
-layout: Conceptual
 title: Plan for Insider Risk Management | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-plan
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to plan for using Insider Risk Management policies in your organization.
-keywords: Microsoft 365, Microsoft Purview, insider risk, risk management, compliance
-ms.service: purview
-ms.subservice: purview-insider-risk-management
-ms.topic: article
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-02-27T00:00:00.0000000Z
-audience: itpro
-ms.collection:
-- purview-compliance
-ms.custom: admindeeplinkCOMPLIANCE
-locale: en-us
-document_id: 27c7796a-c42c-8c5b-4431-259ae59fc0ee
-document_version_independent_id: 27c7796a-c42c-8c5b-4431-259ae59fc0ee
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/insider-risk-management-plan.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: insider-risk-management-plan
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/insider-risk-management-plan.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-plan
 platformId: b674f1ce-5e11-afec-00ed-5c79c188d688
 ---
 
-# Plan for Insider Risk Management | Microsoft Learn
+# Plan for Insider Risk Management
 
 Important
 

@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about retention for SharePoint and OneDrive | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/retention-policies-sharepoint
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.date: 2025-09-22T00:00:00.0000000Z
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-lifecycle-management
-ms.collection:
-- purview-compliance
-- m365copilot
-- SPO_Content
-search.appverid:
-- MOE150
-- MET150
 description: Learn how Microsoft 365 retention works for SharePoint and OneDrive, using retention policies and retention labels to manage the automatic retention or deletion of data for your organization.
-locale: en-us
-document_id: 7411a4d7-82e8-d8e3-0c0c-7841d3ae6baa
-document_version_independent_id: 7411a4d7-82e8-d8e3-0c0c-7841d3ae6baa
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/retention-policies-sharepoint.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: retention-policies-sharepoint
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/retention-policies-sharepoint.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7428317a-e6c2-4461-ad3e-8a8ad3608734
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e4f59707-f107-48f2-8d75-0afd91868cd7
+canonicalUrl: https://learn.microsoft.com/en-us/purview/retention-policies-sharepoint
 platformId: 3ce29e94-f4c4-8663-5f94-5ae18e459c30
 ---
 
-# Learn about retention for SharePoint and OneDrive | Microsoft Learn
+# Learn about retention for SharePoint and OneDrive
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*
@@ -73,6 +30,8 @@ All files stored in SharePoint (and SharePoint Embedded) or OneDrive sites can b
 The following files can be deleted:
 
 - When you use a retention policy: All files in document libraries, which include any automatically created SharePoint document libraries, such as **Site Assets**.
+
+    Retention policies don't delete files in the following library types: web page libraries and XML form libraries.
 - When you use retention labels: All files in all document libraries, and all files at the root level that aren't in a folder.
 
 Tip
@@ -92,7 +51,7 @@ When you apply a retention label to a supported list item that has a document at
 
 Retention settings from both retention policies and retention labels don't apply to organizing structures that include libraries, lists, folders, and Loop workspaces.
 
-For retention policies and label policies: SharePoint sites must be indexed for the retention settings to be applied. However, if items in SharePoint document libraries are configured to not appear in search results, this configuration doesn't exclude files from the retention settings.
+For retention policies and label policies: SharePoint sites must be indexed for retention settings to be applied. If a document library is set so its items don't appear in search results, files in that library are still retained, but they aren't deleted at the end of the retention period.
 
 If a site is configured with the [Set-SPOSite](/en-us/powershell/module/sharepoint-online/set-sposite) parameter *LockState* that's set to NoAccess or ReadOnly, items in that site can't be deleted with this site configuration.
 

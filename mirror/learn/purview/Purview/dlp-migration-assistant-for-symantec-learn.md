@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about the Microsoft Purview Data Loss Prevention migration assistant for Symantec and Forcepoint | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-migration-assistant-for-symantec-learn
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurwi
-ms.date: 2025-01-28T00:00:00.0000000Z
-audience: ITPro
-ms.topic: upgrade-and-migration-article
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- purview-compliance
-- m365solution-mip
-- m365initiative-compliance
-- highpri
-search.appverid:
-- MET150
 description: The migration assistant is a Windows based desktop application that migrates your DLP policies from other DLP platforms to Microsoft DLP platform.
-locale: en-us
-document_id: 44ff80f3-8787-e790-11d8-0f01eaf82a90
-document_version_independent_id: 44ff80f3-8787-e790-11d8-0f01eaf82a90
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-migration-assistant-for-symantec-learn.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-migration-assistant-for-symantec-learn
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-migration-assistant-for-symantec-learn.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8b896464-3b7d-4e1f-84b0-9bb45aeb5f64
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b1d2d671-9549-46e8-918c-24349120dbf5
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-migration-assistant-for-symantec-learn
 platformId: 96c21490-641a-2552-9817-b18f0f5d453c
 ---
 
-# Learn about the Microsoft Purview Data Loss Prevention migration assistant for Symantec and Forcepoint | Microsoft Learn
+# Learn about the Microsoft Purview Data Loss Prevention migration assistant for Symantec and Forcepoint
 
 This article helps you to learn about the Microsoft Purview Data Loss Prevention migration assistant for Symantec and Forcepoint.
 

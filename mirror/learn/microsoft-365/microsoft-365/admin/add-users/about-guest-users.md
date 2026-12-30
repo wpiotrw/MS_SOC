@@ -1,72 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Guests in the Microsoft 365 admin center - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/about-guest-users?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
+title: Guests in the Microsoft 365 admin center | Microsoft Learn
 description: Learn how to manage guest access in the Microsoft 365 admin center. Add guests to attend meetings, view documents, and chat in Teams they're invited to.
-f1.keywords:
-- NOCSH
-ms.author: heidip
-author: MicrosoftHeidi
-manager: dansimp
-ms.date: 2025-09-17T00:00:00.0000000Z
-audience: Admin
-ms.topic: overview
-ms.service: m365-core
-ms.subservice: identity
-ms.localizationpriority: medium
-ms.collection:
-- Tier2
-- scotvorg
-- M365-subscription-management
-- Adm_O365
-- Adm_TOC
-- must-keep
-ms.custom:
-- AdminSurgePortfolio
-- AdminTemplateSet
-- admindeeplinkMAC
-locale: en-us
-document_id: 1015a9d3-f0bb-dad5-7210-e3dd9b62881c
-document_version_independent_id: 5c517c9b-cd05-2794-2f5d-c89c4d72b4a4
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/add-users/about-guest-users.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/add-users/about-guest-users
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/identity/about-guest-users?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/add-users/about-guest-users.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-platformId: 9a553fd9-9e12-3bdf-7dc4-9c3b6528c2fc
+platformId: 095432d8-a683-e48e-3814-766c7d6c8ef0
 ---
 
-# Guests in the Microsoft 365 admin center - Microsoft 365 admin | Microsoft Learn
+# Guests in the Microsoft 365 admin center
 
 By default, guest access for Microsoft 365 Groups is turned on for your organization. Admins can control whether to allow guest access to groups for their whole organization or for individual groups.
 
@@ -80,7 +22,7 @@ To add a guest, you need to have a role that allows you to create users in your 
 
 Important
 
-Use roles with the fewest permissions. Lower permissioned accounts help improve security for your organization. Global Administrator is a highly privileged role. Limit its use to emergency scenarios when you can't use an existing role. For more information, see [About admin roles in the Microsoft 365 admin center](/en-us/microsoft-365/admin/add-users/about-admin-roles).
+Use roles with the fewest permissions. Lower permissioned accounts help improve security for your organization. Global Administrator is a highly privileged role. Limit its use to emergency scenarios when you can't use an existing role. For more information, see [About admin roles in the Microsoft 365 admin center](../admin-center/about-admin-roles).
 
 ## Add guests to Teams
 
@@ -105,7 +47,7 @@ In addition to Microsoft Teams and SharePoint, Microsoft 365 also supports guest
 - **Lists**: [External or guest sharing in OneDrive, SharePoint, and Lists](https://support.microsoft.com/office/external-or-guest-sharing-in-onedrive-sharepoint-and-lists-7aa070b8-d094-4921-9dd9-86392f2a79e7).
 - **OneDrive**: [External or guest sharing in OneDrive, SharePoint, and Lists](https://support.microsoft.com/office/external-or-guest-sharing-in-onedrive-sharepoint-and-lists-7aa070b8-d094-4921-9dd9-86392f2a79e7).
 - **Planner**: Applies to Web and mobile platforms. [Guest access in Microsoft Planner](https://support.microsoft.com/office/guest-access-in-microsoft-planner-cc5d7f96-dced-4da4-ab62-08c72d9759c6).
-- **Microsoft 365 Groups**: [Manage guest access in Microsoft 365 Groups](../create-groups/manage-guest-access-in-groups).
+- **Microsoft 365 Groups**: [Manage guest access in Microsoft 365 Groups](manage-guest-access-in-groups).
 - **Viva Engage**: [Work with external groups in Viva Engage networks not aligned to native mode](/en-us/viva/engage/work-with-external-users/create-and-manage-external-groups).
 
 For apps in Microsoft 365 like Word and Excel, the location of the output file controls guest access. For example, Microsoft SharePoint, Teams, and OneDrive.

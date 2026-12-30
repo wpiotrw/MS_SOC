@@ -1,66 +1,11 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Review default governance settings for apps - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/governance?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
+title: Review default governance settings for apps | Microsoft Learn
 description: Learn about the default settings for Microsoft Copilot Managed Runtime, where to review them, how to customize them, and how they work with existing Power Platform governance.
-ms.date: 2026-12-02T00:00:00.0000000Z
-author: mikferland-msft
-ms.author: miferlan
-manager: zoraz
-ms.reviewer: mkaur
-contributors:
-- sidhartg
-- mihaelablendea
-- laneswenka
-- praveenmantha
-- jordanchodakWork
-- caburk
-ms.topic: how-to
-ms.service: microsoft-365
-ms.subservice: managed-apps-admin
-ai-usage: ai-assisted
-locale: en-us
-document_id: 43385640-88a2-64e2-dc5c-1b36b6557646
-document_version_independent_id: 43385640-88a2-64e2-dc5c-1b36b6557646
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/manage/apps/governance.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/manage/apps/governance
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
-monikers:
-- o365-21vianet
-- o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/manage/apps/governance.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b1cfdec6-b0c3-4209-818c-736879856e0e
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1433a524-c01f-4b87-beab-670c040dea4f
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
-- https://authoring-docs-microsoft.poolparty.biz/devrel/2d0723c1-cf38-4c30-ab3d-5df787b33270
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/312f1f05-a431-4193-8a4d-e6245d5966de
+canonicalUrl: https://learn.microsoft.com/en-us/copilot/managed-runtime/admin/apps/governance
 platformId: 417aa135-7d5f-ebe4-8e64-d729f30608d7
 ---
 
-# Review default governance settings for apps - Microsoft 365 admin | Microsoft Learn
+# Review default governance settings for apps
 
 Anyone in your organization can build apps with Copilot Managed Runtime and bring them to the Microsoft 365 ecosystem. Every one of those apps comes with a set of **default settings** already in place. Each app built with Copilot Managed Runtime inherits a default policy that governs what it can connect to, how broadly it can be shared, and how it behaves at runtime.
 
@@ -170,11 +115,34 @@ The **Manage app sharing** panel includes these settings:
 | Control | Default | What it does |
 | --- | --- | --- |
 | **Allow organization-wide sharing** | On | App owners can create links that anyone in their organization can open to access an app. When a recipient opens the link and signs in, they get access to run the app. A recipient can pass the link on to other people in the organization. When this setting is off, app owners can't create organization-wide links. They can share only with specific people and security groups, and recipients can't share the app with others. |
-| **Allow sharing with guest users** | Off | App owners can share with guest (B2B) users in the tenant directory directly, through security groups, or through organization-wide sharing, depending on which options are turned on. Guest sharing isn't limited to shared links. When this setting is off, guest access isn't allowed through these sharing options. |
+| **Allow sharing with guest users** | Off | App owners can share with B2B guest users and external members in the tenant directory directly, through security groups, or through organization-wide sharing, depending on which options are turned on. Sharing with these users isn't limited to shared links. When this setting is off, their access isn't allowed through these sharing options. |
 
-Note
+#### Sharing with guest users and external members
 
-Guest users can't open apps built with Copilot Managed Runtime, even when **Allow sharing with guest users** is turned on. This behavior is a known issue. We're working on a fix.
+You can share apps with Microsoft Entra B2B guest users and external members in the tenant that contains the app when **Allow sharing with guest users** is turned on. An *external member* authenticates with an account from another organization or identity provider but has a user object with **UserType** set to **Member** in the app's tenant, rather than **Guest**. For background, see [Microsoft Entra B2B collaboration user properties](/en-us/entra/external-id/user-properties).
+
+The same sharing and sign-in instructions apply to both guest users and external members. The recipient must have access through direct sharing, a security group, or an organization-wide sharing link, subject to the environment group's sharing settings.
+
+To open an app as a guest user or external member, the app play URL must include the `ms_tenantid` query parameter with the **tenant ID of the organization that hosts the app**. Use the tenant's GUID, not its domain name or the recipient's home tenant ID. An administrator can find this value in the [Microsoft Entra admin center](https://entra.microsoft.com) under **Entra ID** &gt; **Overview** &gt; **Tenant ID**.
+
+1. Turn on **Allow sharing with guest users** for the app's environment group.
+2. Ensure the recipient has a B2B guest or external member user object in the app's tenant, and [share the app](../../developer/apps/share-app) with that recipient using an allowed sharing method.
+3. Add `ms_tenantid=<app-tenant-id>` to the app play URL. Use `?` if the URL has no query string, or `&` if it already has query parameters. Preserve existing parameters, including `ms_slid` on organization-wide sharing links. If the URL has a fragment (`#`), add the query parameter before it.
+4. Give the resulting URL to the recipient. The recipient opens this link and signs in with the account associated with their B2B user object in the app's tenant.
+
+For example, a play URL with no existing query parameters becomes:
+
+```text
+https://play.managedapps.cloud.microsoft/apps/<app-id>?ms_tenantid=<app-tenant-id>
+```
+
+If the link already contains a sharing parameter, preserve it:
+
+```text
+https://play.managedapps.cloud.microsoft/apps/<app-id>?ms_slid=<share-link-id>&ms_tenantid=<app-tenant-id>
+```
+
+The tenant parameter directs sign-in to the app's tenant so the player uses the recipient's B2B identity there. It doesn't grant access to the app or its data, turn on guest sharing, or bypass Conditional Access. Both guest users and external members still need the required app and data-source permissions.
 
 ### Content security policy
 
@@ -225,7 +193,7 @@ Keep additions as narrow as possible. Add specific origins (`https://contoso.com
 
 The **Allow Backend as a Service (Fabric) for Copilot Managed Runtime** rule controls whether Copilot Managed Runtime apps in this group's environments can use the Fabric Apps integration.
 
-Through this integration, Fabric Apps provides Backend as a Service for Copilot Managed Runtime apps. Database is currently the only supported backend capability in the integration, with additional capabilities planned for future releases. For the integration's scope and the role of each service, see [Fabric integration with Copilot Managed Runtime (preview)](../../../copilot-managed-runtime/backend-integration/fabric-integration).
+Through this integration, Fabric Apps provides Backend as a Service for Copilot Managed Runtime apps. Database is currently the only supported backend capability in the integration, with additional capabilities planned for future releases. For the integration's scope and the role of each service, see [Fabric integration with Copilot Managed Runtime (preview)](../../backend-integration/fabric-integration).
 
 To review the setting:
 
@@ -311,13 +279,13 @@ For environment groups, you can instead use the group-management experience:
 
 Copilot Managed Runtime supports external repositories owned by GitHub Enterprise Cloud organizations. Configure repository visibility and other repository management policies in GitHub Enterprise Cloud. For more information, see [Enforcing repository management policies in your enterprise](https://docs.github.com/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-repository-management-policies-in-your-enterprise#about-policies-for-repository-management-in-your-enterprise).
 
-For the first-party GitHub App installation, permissions, and the current limitation on requiring a specific GitHub organization, see [Integrate Copilot Managed Runtime apps with GitHub](../../../copilot-managed-runtime/developer/apps/github-integration).
+For the first-party GitHub App installation, permissions, and the current limitation on requiring a specific GitHub organization, see [Integrate Copilot Managed Runtime apps with GitHub](../../developer/apps/github-integration).
 
 Copilot Managed Runtime provides a separate control for externally built artifacts. This setting is disabled by default and can be configured for an environment or environment group. When an environment group has a published rule, it supersedes and locks the corresponding environment setting. Per-environment exceptions aren't supported. For more information, see [Environment groups](/en-us/power-platform/admin/environment-groups#rules).
 
 ### External artifact deployment
 
-The **Allow external artifact deployment** setting controls whether developers can deploy artifacts built outside the Microsoft-managed build system. When it's on, [`ms app deploy --artifact <path>`](../../../copilot-managed-runtime/developer/apps/ms-cli-command-reference#ms-app-deploy) uploads and deploys an artifact without triggering a platform-managed build. When it's off, the CLI throws an error and directs the developer to contact an administrator.
+The **Allow external artifact deployment** setting controls whether developers can deploy artifacts built outside the Microsoft-managed build system. When it's on, [`ms app deploy --artifact <path>`](../../developer/apps/ms-cli-command-reference#ms-app-deploy) uploads and deploys an artifact without triggering a platform-managed build. When it's off, the CLI throws an error and directs the developer to contact an administrator.
 
 Important
 

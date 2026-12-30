@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Use Process reports in eDiscovery | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-process-report-use
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to review and manage processes with Process reports in eDiscovery.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-04-01T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-locale: en-us
-document_id: c8d213e6-b1a9-f521-15ef-8005a0132d4c
-document_version_independent_id: c8d213e6-b1a9-f521-15ef-8005a0132d4c
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/edisc-process-report-use.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: edisc-process-report-use
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/edisc-process-report-use.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-process-report-use
 platformId: 4d6328fe-d43f-ef37-41f6-80e779607c6e
 ---
 
-# Use Process reports in eDiscovery | Microsoft Learn
+# Use Process reports in eDiscovery
 
 ## Process report for the organization
 

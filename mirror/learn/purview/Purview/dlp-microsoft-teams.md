@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: Data loss prevention and Microsoft Teams | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-microsoft-teams
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-08-26T00:00:00.0000000Z
-audience: ITPro
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- purview-compliance
-search.appverid:
-- MET150
 description: Microsoft Teams chats and channels support Data Loss Prevention (DLP) policies.
-locale: en-us
-document_id: b815aaef-1a45-df0e-5109-58484c53149f
-document_version_independent_id: b815aaef-1a45-df0e-5109-58484c53149f
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-microsoft-teams.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-microsoft-teams
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-microsoft-teams.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-microsoft-teams
 platformId: 0c0f6b7c-bc50-8083-6831-a70b0e6bc09a
 ---
 
-# Data loss prevention and Microsoft Teams | Microsoft Learn
+# Data loss prevention and Microsoft Teams
 
 If your organization has Microsoft Purview Data Loss Prevention (DLP), you can define policies that help prevent people from sharing sensitive information in a Microsoft Teams channel or chat session. Here are some example scenarios:
 

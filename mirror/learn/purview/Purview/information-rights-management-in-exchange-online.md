@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Exchange Online mail encryption with AD RMS | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/information-rights-management-in-exchange-online
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2023-09-08T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-encryption
-search.appverid:
-- MET150
-ms.assetid: 2c956776-0016-4be6-b4cd-133a237f4a9e
-ms.collection: 
-ms.custom:
-- seo-marvel-apr2020
 description: Learn how to configure Exchange Online IRM to use on-premises Active Directory Rights Management Service (AD RMS) to satisfy your organization requirements.
-locale: en-us
-document_id: e33eff78-80c8-d1db-d15c-cc7e207a9957
-document_version_independent_id: e33eff78-80c8-d1db-d15c-cc7e207a9957
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/information-rights-management-in-exchange-online.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: information-rights-management-in-exchange-online
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/information-rights-management-in-exchange-online.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b1cfdec6-b0c3-4209-818c-736879856e0e
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cf9b82c5-b6dc-45f3-b005-b1bc5fc03bea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/2d0723c1-cf38-4c30-ab3d-5df787b33270
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0c85d34e-bfd2-4466-957c-f0b61e9692df
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/information-rights-management-in-exchange-online
 platformId: f5263c5d-4e0a-f74a-ee4f-e0484c941113
 ---
 
-# Exchange Online mail encryption with AD RMS | Microsoft Learn
+# Exchange Online mail encryption with AD RMS
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

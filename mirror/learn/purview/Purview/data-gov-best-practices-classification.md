@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Classification best practices for Microsoft Purview Data Map | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-gov-best-practices-classification
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: blessonj
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-map
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Find best practices for classification in Microsoft Purview Data Map so you can effectively identify sensitive data across your environment.
-ms.custom: sfi-image-nochange, msecd-doc-authoring-1030
-locale: en-us
-document_id: 9b319935-88d2-d02f-8f08-360f511a9f9e
-document_version_independent_id: 9b319935-88d2-d02f-8f08-360f511a9f9e
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-gov-best-practices-classification.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-gov-best-practices-classification
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-gov-best-practices-classification.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-gov-best-practices-classification
 platformId: e74426fc-9ccc-1cd8-aef6-6ad9bad5fff8
 ---
 
-# Classification best practices for Microsoft Purview Data Map | Microsoft Learn
+# Classification best practices for Microsoft Purview Data Map
 
 Important
 

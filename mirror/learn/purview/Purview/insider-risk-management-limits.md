@@ -1,47 +1,11 @@
 ---
-layout: Conceptual
 title: Limits in Insider Risk Management | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-limits
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about limits in Microsoft Purview Insider Risk Management
-keywords: Microsoft 365, Microsoft Purview, insider risk, risk management, compliance, limitations
-ms.service: purview
-ms.topic: article
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-07-18T00:00:00.0000000Z
-audience: itpro
-ms.collection:
-- purview-compliance
-ms.custom: admindeeplinkCOMPLIANCE
-ms.subservice: purview-insider-risk-management
-locale: en-us
-document_id: 7c9532c4-230f-d712-bdf3-aa6daae657ba
-document_version_independent_id: 7c9532c4-230f-d712-bdf3-aa6daae657ba
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/insider-risk-management-limits.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: insider-risk-management-limits
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/insider-risk-management-limits.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-limits
 platformId: 822873c5-f7be-efe7-b392-517395592bfb
 ---
 
-# Limits in Insider Risk Management | Microsoft Learn
+# Limits in Insider Risk Management
 
 Important
 

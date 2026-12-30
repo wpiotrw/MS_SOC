@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Get started with DLP file quarantine for SharePoint and OneDrive | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-spo-odb-quarantine-get-started
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-22T00:00:00.0000000Z
-audience: ITPro
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- highpri
-- purview-compliance
-- SPO_Content
-search.appverid:
-- MET150
 description: Learn the prerequisites, permissions, and configuration steps for using the DLP file quarantine action for SharePoint and OneDrive.
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: fbac11ec-4776-8727-181d-c9d694c7523b
-document_version_independent_id: fbac11ec-4776-8727-181d-c9d694c7523b
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-spo-odb-quarantine-get-started.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-spo-odb-quarantine-get-started
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-spo-odb-quarantine-get-started.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7428317a-e6c2-4461-ad3e-8a8ad3608734
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e4f59707-f107-48f2-8d75-0afd91868cd7
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-spo-odb-quarantine-get-started
 platformId: 8e04492e-9353-1f1d-d351-749184a8173f
 ---
 
-# Get started with DLP file quarantine for SharePoint and OneDrive | Microsoft Learn
+# Get started with DLP file quarantine for SharePoint and OneDrive
 
 Note
 

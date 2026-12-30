@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: Use Microsoft MCP Server for IT Admins from Copilot Studio - Microsoft Graph | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/graph/mcp-server/use-it-admins-mcp-server-copilot-studio
-feedback_system: Standard
-feedback_product_url: https://developer.microsoft.com/graph/support
-breadcrumb_path: /graph/concepts/breadcrumb/toc.json
-author: Licantrop0
-ms.author: lucaspol
-uhfHeaderId: MSDocsHeader-MSGraph
-ms.suite: microsoft-graph
-ms.subservice: ent-mcp-server
-toc_preview: true
-recommendations: false
-ms.service: microsoft-graph
-ms.topic: how-to
 description: Learn how to connect a Microsoft Copilot Studio agent to Microsoft MCP Server for IT Admins to query Microsoft Graph data with natural language.
-ms.custom: msecd-doc-authoring-106
-ms.date: 2026-11-17T00:00:00.0000000Z
-locale: en-us
-document_id: 00cb0039-abe1-f812-c42d-ee0d9edbae23
-document_version_independent_id: 00cb0039-abe1-f812-c42d-ee0d9edbae23
-original_content_git_url: https://github.com/microsoftgraph/microsoft-graph-docs/blob/live/concepts/mcp-server/use-it-admins-mcp-server-copilot-studio.md
-site_name: Docs
-depot_name: MSDN.microsoft-graph-docs
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: mcp-server/use-it-admins-mcp-server-copilot-studio
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: concepts/mcp-server/use-it-admins-mcp-server-copilot-studio.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c389ea6b-b6a0-46df-93a1-1e21f25e19e7
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57eae307-c3a1-4cac-b645-1a899934bac8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5fc61396-d075-4560-aece-fdbda73d243f
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/19ada1b6-705b-4ed7-aad0-bffd1bd03dfa
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ee561821-1ac7-45a8-9409-6ba5eb7a5b97
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ad9437c1-8cda-4537-ad69-b4b263652e13
+canonicalUrl: https://learn.microsoft.com/en-us/graph/mcp-server/use-it-admins-mcp-server-copilot-studio
 platformId: 0eb6026f-3c37-70aa-2dc5-150fa25ed9f8
 ---
 
-# Use Microsoft MCP Server for IT Admins from Copilot Studio - Microsoft Graph | Microsoft Learn
+# Use Microsoft MCP Server for IT Admins from Copilot Studio - Microsoft Graph
 
 [Microsoft MCP Server for IT Admins](overview) lets AI agents query data in your Microsoft Entra tenant by using natural language. This article shows how to connect a Microsoft Copilot Studio agent to the MCP server through a custom connector to run read queries.
 
@@ -56,7 +18,7 @@ platformId: 0eb6026f-3c37-70aa-2dc5-150fa25ed9f8
 - A [client app registration](/en-us/entra/identity-platform/quickstart-register-app)in Microsoft Entra. You need the following from your app registration:
     - **Application (client) ID**
     - A **Web** redirect URI (confidential client), which you add in a later step. Desktop clients use **Mobile and desktop applications** instead.
-    - The three [required Microsoft Graph delegated permissions](get-started#required-permissions) and the Graph permissions for your scenarios, with admin consent.
+    - The two [required Microsoft Graph delegated permissions](get-started#required-permissions) and the Graph permissions for your scenarios, with admin consent.
 - A Power Platform environment that isn't blocked by Data Loss Prevention (DLP) policies. Avoid using the default environment, as tenant-level DLP policies often restrict custom connectors there. Use a **Developer** or **Sandbox** environment instead. If needed, create one from the [Power Platform Admin Center](https://admin.powerplatform.microsoft.com) &gt; **Environments** &gt; **+ New**.
 - A Copilot Studio agent. If you don't have one, [create an agent in Copilot Studio](/en-us/microsoft-copilot-studio/fundamentals-get-started).
 
@@ -85,7 +47,7 @@ Create a connector to Microsoft MCP Server for IT Admins from Copilot Studio. Yo
     | **Authorization URL** | `https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize` |
     | **Token URL template** | `https://login.microsoftonline.com/organizations/oauth2/v2.0/token` |
     | **Refresh URL** | `https://login.microsoftonline.com/organizations/oauth2/v2.0/token` |
-    | **Scopes** | Enter these three scopes, separated by spaces:`https://mcp.svc.cloud.microsoft/admin/MCP.Server.Access``https://mcp.svc.cloud.microsoft/admin/User.Read``https://mcp.svc.cloud.microsoft/admin/EntitlementMgmt-SubjectAccess.ReadWrite` |
+    | **Scopes** | Enter these two scopes, separated by a space:`https://mcp.svc.cloud.microsoft/admin/MCP.Server.Access``https://mcp.svc.cloud.microsoft/admin/User.Read` |
 8. Select **Create**. Wait for the connector to initialize.
 9. Copy the **Redirect URL** from the confirmation page. You need this URL in the next step.
 

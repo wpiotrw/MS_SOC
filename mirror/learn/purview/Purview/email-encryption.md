@@ -1,58 +1,11 @@
 ---
-layout: Conceptual
 title: Email encryption in Microsoft 365 | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/email-encryption
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2023-09-08T00:00:00.0000000Z
-audience: Admin
-ms.topic: overview
-ms.service: purview
-ms.subservice: purview-encryption
-search.appverid:
-- MOE150
-- MET150
-ms.assetid: c0d87cbe-6d65-4c03-88ad-5216ea5564e8
-ms.collection:
-- purview-compliance
-- m365solution-mip
-- m365initiative-compliance
-- highpri
 description: Compare Microsoft 365 encryption options including Microsoft Purview Message Encryption, S/MIME, Information Rights Management (IRM), and learn about Transport Layer Security (TLS).
-locale: en-us
-document_id: 72721a30-cac7-6c89-aa47-a3f8145155c8
-document_version_independent_id: 72721a30-cac7-6c89-aa47-a3f8145155c8
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/email-encryption.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: email-encryption
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/email-encryption.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/6ab06385-661e-4214-8870-bbe4071c960d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/131ba09e-4280-4ae7-8622-1f9f1c0daad1
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/email-encryption
 platformId: 91a47e96-8dd1-fbc8-66f6-9755108984cb
 ---
 
-# Email encryption in Microsoft 365 | Microsoft Learn
+# Email encryption in Microsoft 365
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

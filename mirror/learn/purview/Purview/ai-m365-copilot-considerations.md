@@ -1,51 +1,11 @@
 ---
-layout: Conceptual
 title: Considerations for Microsoft Purview to manage Microsoft 365 Copilot and Channel Agent in Teams for security and compliance | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ai-m365-copilot-considerations
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.reviewer: yibingchen
-ms.service: purview
-ms.date: 2026-06-30T00:00:00.0000000Z
-ms.update-cycle: 180-days
-audience: Admin
-ms.topic: reference
-ms.collection:
-- highpri
-- m365copilot
-- msec-ai-copilot
 description: Learn about deployment details to manage Microsoft 365 Copilot and Channel Agent in Teams for security and compliance.
-ms.custom: sfi-image-nochange
-locale: en-us
-document_id: 21233e2c-9667-5d72-ec4e-1a261e1a454a
-document_version_independent_id: 21233e2c-9667-5d72-ec4e-1a261e1a454a
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ai-m365-copilot-considerations.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ai-m365-copilot-considerations
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ai-m365-copilot-considerations.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0fc65d4-7c73-4029-a261-7f99ff744363
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/b2daec57-5914-4967-8ed3-1d444897ba59
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ai-m365-copilot-considerations
 platformId: 59dcf1d2-be30-9425-71ee-92772674533d
 ---
 
-# Considerations for Microsoft Purview to manage Microsoft 365 Copilot and Channel Agent in Teams for security and compliance | Microsoft Learn
+# Considerations for Microsoft Purview to manage Microsoft 365 Copilot and Channel Agent in Teams for security and compliance
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

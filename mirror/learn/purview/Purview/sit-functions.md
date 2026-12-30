@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Sensitive information type functions | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-functions
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2023-03-01T00:00:00.0000000Z
-audience: Admin
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sensitive-information-types
-ms.collection:
-- purview-compliance
-search.appverid:
-- MOE150
-- MET150
-ms.custom:
-- seo-marvel-apr2020
-recommendations: false
 description: Learn what the sensitive information type functions look for.
-locale: en-us
-document_id: a3c43ca0-e642-52f7-0ead-a9386fab05a4
-document_version_independent_id: a3c43ca0-e642-52f7-0ead-a9386fab05a4
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-functions.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-functions
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-functions.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/540ac133-a371-4dbb-8f94-28d6cc77a70b
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/60bfc045-f127-4841-9d00-ea35495a5800
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-functions
 platformId: 40fd256a-e4cf-4ae3-0f91-073ed487b243
 ---
 
-# Sensitive information type functions | Microsoft Learn
+# Sensitive information type functions
 
 Sensitive information types (SIT) can use functions as primary elements for identifying sensitive items. For example, the Credit Card Number SIT uses the Func\_credit\_card function to detect credit card number.
 

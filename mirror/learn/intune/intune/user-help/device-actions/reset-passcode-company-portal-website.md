@@ -1,0 +1,63 @@
+---
+title: Reset Device Passcode from Intune Company Portal Website - Microsoft Intune | Microsoft Learn
+description: Reset a forgotten device passcode from the Intune Company Portal website. Learn how to remotely unlock your enrolled Android or iOS/iPadOS device.
+canonicalUrl: https://learn.microsoft.com/en-us/intune/user-help/device-actions/reset-passcode-company-portal-website
+platformId: 5d83165b-739e-a816-be59-c0989677cdf7
+---
+
+# Reset Device Passcode from Intune Company Portal Website - Microsoft Intune
+
+**Applies to**:
+
+- Android
+- iOS/iPadOS
+
+Remotely reset an enrolled device's PIN or passcode. Sign in to the [Company Portal website](https://portal.manage.microsoft.com) on any device to access the *reset passcode* option. Contact your support person for help if the option is missing and you need to reset a device.
+
+Note
+
+Passcode reset doesn't work on these types of devices:
+
+- Personal devices that have an Android work profile, that run Android 8.0 and later
+- Dedicated Android Enterprise work devices, such as kiosks, that run Android 8.0 and later
+- Devices utilizing Android device administrator, that run Android 8.0 and later
+
+If you forget your passcode on one of these devices, the only way to regain access is to reset the whole device to factory settings.
+
+## Reset your passcode
+
+1. Sign in to the [Company Portal website](https://portal.manage.microsoft.com).
+2. Go to **Devices**.
+3. Select the device that needs a passcode reset.
+4. Select **Reset Passcode**. If the passcode option isn't visible at the top of your page, select the **More (…)** menu to see all overflow actions.
+
+    ![Screenshot shows the device details page for a selected device on the Company Portal website, with a list of links at the top. ](media/reset-passcode-company-portal-website/rename-reset-device-1808.png)
+5. When prompted, choose **Sign out**.
+6. When prompted again, sign back in.
+
+    You must sign back in to the Company Portal website within five minutes, or Company Portal doesn't reset the device passcode. You must sign back in to confirm your identity. This step prevents malicious attempts to reset your device passcode.
+
+    ![Screenshot shows a prompt to sign out of the Company Portal.](media/reset-passcode-company-portal-website/iwp-reset-passcode-popup-1808.png)
+7. A message appears to warn you that the existing device passcode is about to be removed. Select **Reset passcode** to confirm.
+
+    Warning
+
+    After you reset your passcode, anyone who has physical access to the device can access most personal and corporate information on it. If you don't currently have the device in your possession, don't reset the passcode.
+
+    ![Screenshot shows the second reset passcode message, including a link to learn more about setting a new passcode in the documentation.](media/reset-passcode-company-portal-website/iwp-reset-passcode-popup2-1808.png)
+8. If you reset the passcode for an iOS device, its existing passcode is removed. For Android devices, you are issued a temporary passcode to unlock the device and set a new passcode.
+
+    Note
+
+    You can find the temporary password for an Android device in Company Portal. Select the device to drill down into device details.
+9. On your device, go to the **Settings** app and change your passcode.
+10. Select the notification that appears on the Company Portal website. Confirm that the password was successfully reset.
+
+## Set up a new passcode
+
+This section describes the passcode reset and the temporary password behavior for each device platform.
+
+- **Android**: Removes the existing passcode and creates a temporary passcode made up of letters and numbers.
+- **iOS**: Removes the existing passcode and doesn't create a temporary passcode. If you use Touch ID to open your device or make purchases, you must set it up again.
+
+Still need help? Contact your company support. For contact information, check the [Company Portal website](https://go.microsoft.com/fwlink/?linkid=2010980).

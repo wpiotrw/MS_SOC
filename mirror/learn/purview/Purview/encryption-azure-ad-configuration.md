@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Entra configuration for content encrypted by Microsoft Purview Information Protection | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/encryption-azure-ad-configuration
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-ms.reviewer: tommoser
-manager: laurawi
-ms.date: 2026-10-26T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-encryption
-ms.collection:
-- purview-compliance
 description: How to configure Microsoft Entra cross-tenant access settings and Conditional Access policies for content encrypted with rights management from Microsoft Purview Information Protection.
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: 3540f811-77e1-e58d-411f-26846522918a
-document_version_independent_id: 3540f811-77e1-e58d-411f-26846522918a
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/encryption-azure-ad-configuration.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: encryption-azure-ad-configuration
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/encryption-azure-ad-configuration.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57eae307-c3a1-4cac-b645-1a899934bac8
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ee561821-1ac7-45a8-9409-6ba5eb7a5b97
+canonicalUrl: https://learn.microsoft.com/en-us/purview/encryption-azure-ad-configuration
 platformId: 811ad644-33de-110f-0ae5-9808b6a01c71
 ---
 
-# Microsoft Entra configuration for content encrypted by Microsoft Purview Information Protection | Microsoft Learn
+# Microsoft Entra configuration for content encrypted by Microsoft Purview Information Protection
 
 ## Service description
 

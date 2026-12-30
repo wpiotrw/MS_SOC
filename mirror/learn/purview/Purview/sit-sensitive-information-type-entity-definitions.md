@@ -1,51 +1,11 @@
 ---
-layout: Conceptual
 title: Sensitive information type entity definitions | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-sensitive-information-type-entity-definitions
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2023-06-23T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sensitive-information-types
-ms.collection:
-- purview-compliance
-recommendations: false
 description: There are many sensitive information types that are ready for you to use in your DLP policies. This article is a list of all these sensitive information type entity definitions.
-locale: en-us
-document_id: 6d29a7c2-b1e6-f306-5650-ff75bb55c6f8
-document_version_independent_id: 6d29a7c2-b1e6-f306-5650-ff75bb55c6f8
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-sensitive-information-type-entity-definitions.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-sensitive-information-type-entity-definitions
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-sensitive-information-type-entity-definitions.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/a9a12e3a-5d9d-4197-ad96-b826bc774b60
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/6dfd60ec-b0d6-48ef-9c74-057162ea03fb
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-sensitive-information-type-entity-definitions
 platformId: 9b1ff8c1-fc3f-0470-6238-99698d43c202
 ---
 
-# Sensitive information type entity definitions | Microsoft Learn
+# Sensitive information type entity definitions
 
 This article is a list of all sensitive information type (SIT) entity definitions. Each link takes you to the definition of that specific SIT and shows what a DLP policy looks for to detect each type. To learn more about sensitive information types, see [Sensitive information types](sit-sensitive-information-type-learn-about).
 

@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Create a legal hold notice | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-create-hold-notification
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Use the Communications tool in an eDiscovery (Premium) case to send, collect, and track legal hold notifications.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2024-10-31T00:00:00.0000000Z
-ROBOTS: NOINDEX, NOFOLLOW
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-ms.custom:
-- seo-marvel-mar2020
-- sfi-image-nochange
-locale: en-us
-document_id: d545d303-c7e1-adfd-2645-eac1ec2a0743
-document_version_independent_id: d545d303-c7e1-adfd-2645-eac1ec2a0743
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ediscovery-create-hold-notification.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ediscovery-create-hold-notification
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ediscovery-create-hold-notification.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-create-hold-notification
 platformId: ffcc1c99-029c-467e-d7b2-a4c152aa9a20
 ---
 
-# Create a legal hold notice | Microsoft Learn
+# Create a legal hold notice
 
 Caution
 

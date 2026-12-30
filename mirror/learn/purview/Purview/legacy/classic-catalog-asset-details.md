@@ -1,47 +1,11 @@
 ---
-layout: Conceptual
 title: Asset management in the Microsoft Purview Data Catalog | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/classic-catalog-asset-details
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: View relevant information and take action on assets in the Microsoft Purview Data Catalog.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: nayenama
-ms.service: purview
-ms.subservice: purview-data-governance-classic
-ms.topic: how-to
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-locale: en-us
-document_id: 9de80a66-0a03-0b0f-da66-a3215ce618da
-document_version_independent_id: 9de80a66-0a03-0b0f-da66-a3215ce618da
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/legacy/classic-catalog-asset-details.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: legacy/classic-catalog-asset-details
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/legacy/classic-catalog-asset-details.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/3f837592-9b7c-422c-82fa-3523042264d7
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f37b967c-efb8-47e1-9b0d-0ab7670e3db4
+canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/classic-catalog-asset-details
 platformId: 911f6807-2035-856e-42b0-02260524b7a3
 ---
 
-# Asset management in the Microsoft Purview Data Catalog | Microsoft Learn
+# Asset management in the Microsoft Purview Data Catalog
 
 Important
 

@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: Luxembourg National Identification Number (Natural persons) entity definition | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-luxemburg-national-identification-number-natural-persons
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2023-09-13T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sit-definitions
-ms.collection:
-- purview-compliance
-recommendations: false
 description: Luxembourg National Identification Number (Natural persons) sensitive information type entity definition.
-locale: en-us
-document_id: c8fa51e5-57db-764c-5a0b-5d29a5806688
-document_version_independent_id: c8fa51e5-57db-764c-5a0b-5d29a5806688
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-defn-luxemburg-national-identification-number-natural-persons.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-defn-luxemburg-national-identification-number-natural-persons
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-defn-luxemburg-national-identification-number-natural-persons.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/540ac133-a371-4dbb-8f94-28d6cc77a70b
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/60bfc045-f127-4841-9d00-ea35495a5800
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-luxemburg-national-identification-number-natural-persons
 platformId: 98553c23-39c7-86f1-11e9-76ef1db10a63
 ---
 
-# Luxembourg National Identification Number (Natural persons) entity definition | Microsoft Learn
+# Luxembourg National Identification Number (Natural persons) entity definition
 
 ## Format
 

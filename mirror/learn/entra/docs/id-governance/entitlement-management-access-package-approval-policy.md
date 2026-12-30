@@ -1,46 +1,11 @@
 ---
-layout: Conceptual
 title: Change approval settings for an access package in entitlement management - Microsoft Entra - Microsoft Entra ID Governance | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-access-package-approval-policy
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-author: OWinfreyATL
-ms.author: owinfrey
-ms.service: entra-id-governance
-manager: dougeby
 description: Learn how to change approval and requestor information settings for an access package in entitlement management.
-ms.subservice: entitlement-management
-ms.topic: how-to
-ms.date: 2025-06-26T00:00:00.0000000Z
-locale: en-us
-document_id: 1be40387-d7c0-48b8-d687-fa36b8727ae8
-document_version_independent_id: 1bf72b62-4eca-6c96-b972-ce930cfa73f2
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/id-governance/entitlement-management-access-package-approval-policy.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: id-governance/entitlement-management-access-package-approval-policy
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/id-governance/entitlement-management-access-package-approval-policy.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57eae307-c3a1-4cac-b645-1a899934bac8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1433a524-c01f-4b87-beab-670c040dea4f
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ee561821-1ac7-45a8-9409-6ba5eb7a5b97
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/312f1f05-a431-4193-8a4d-e6245d5966de
+canonicalUrl: https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-access-package-approval-policy
 platformId: d9b77755-134a-49e7-9a32-bb71c5aeb705
 ---
 
-# Change approval settings for an access package in entitlement management - Microsoft Entra - Microsoft Entra ID Governance | Microsoft Learn
+# Change approval settings for an access package in entitlement management - Microsoft Entra - Microsoft Entra ID Governance
 
 Each access package must have one or more access package assignment policies, before an identity can be assigned access. When an access package is created in the Microsoft Entra admin center, the Microsoft Entra admin center automatically creates the first access package assignment policy for that access package. The policy determines who can request access, and who if anyone must approve access.
 
@@ -56,6 +21,8 @@ In the Approval section, you specify whether an approval is required when identi
 - Only one of the selected approvers from each stage needs to approve a request for multi-stage approval for the request to progress to the next stage.
 - If one of the selected approved in a stage denies a request before another approver in that stage approves it, or if no one approves, the request terminates and the identity doesn't receive access.
 - The approver can be a specified identity or member of a group, the requestor's Manager, Internal sponsor, or External sponsor depending on who the policy is governing access.
+
+You can also select **Catalog owner**, **Access package manager**, or **Access package assignment manager** as an approver (preview). These options route requests to users assigned the selected role in the access package's catalog. For more information about these catalog-specific roles, see [Delegation and roles in entitlement management](entitlement-management-delegate#entitlement-management-roles).
 
 For a demonstration of how to add approvers to a request policy, watch the following video:
 

@@ -1,43 +1,11 @@
 ---
-layout: Conceptual
 title: Windows App settings (Preview) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/windows-365/enterprise/windows-app-settings
-breadcrumb_path: /windows-365/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedbackportal.microsoft.com/feedback/forum/6ab53114-95ab-ec11-9840-000d3a1c7d74
-uhfHeaderId: MSDocsHeader-Windows365
 description: This settings object allows IT administrators the ability to customize options for users of the Windows App.
-author: maddiecarr22
-ms.author: madelinecarr
-ms.service: windows-365
-ms.topic: how-to
-ms.date: 2026-10-08T00:00:00.0000000Z
-ms.subservice: windows-365-enterprise
-locale: en-us
-document_id: 07ae0825-f24b-03d1-2e5c-d65262a894ff
-document_version_independent_id: 07ae0825-f24b-03d1-2e5c-d65262a894ff
-original_content_git_url: https://github.com/MicrosoftDocs/windows-cloud-pr/blob/live/Windows365/enterprise/windows-app-settings.md
-site_name: Docs
-depot_name: Learn.Windows365
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: enterprise/windows-app-settings
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Windows365/enterprise/windows-app-settings.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/cd440f3c-1b78-40a7-97ba-aa00a1d79df7
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/72cb4d1c-66f7-4281-99d5-e04a64d084fc
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c828f7e0-89b4-459c-9bae-d7ab1c4bd9ad
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d9ebaec0-4879-449e-9781-0afdce99fe0a
+canonicalUrl: https://learn.microsoft.com/en-us/windows-365/enterprise/windows-app-settings
 platformId: c6cc6d8d-0705-c41e-2382-a4167e3f357a
 ---
 
-# Windows App settings (Preview) | Microsoft Learn
+# Windows App settings (Preview)
 
 This settings object allows IT administrators the ability to customize options for users of the [Windows App](/en-us/windows-app/get-started-connect-devices-desktops-apps?tabs=windows-avd%2Cwindows-w365%2Cwindows-devbox%2Cmacos-rds%2Cmacos-pc&amp;pivots=azure-virtual-desktop). Windows App settings support targeting to user groups or all users.
 
@@ -46,8 +14,11 @@ The **Windows App settings** page lets IT administrators manage the following se
 - **Enable users to reset their Cloud PC:** Enabling this setting will allow targeted users to reprovision their Cloud PC from within the Windows 365 app and web app.
 - **Allow users to initiate a Restore:** Allow user to initiate restore service.
 - **Allow users to initiate Disaster Recovery Plus service:** Protect Cloud PCs during regional outages. Learn more about optional [Business Continuity and Disaster Recovery](/en-us/windows-365/enterprise/disaster-recovery-plus).
+- **Enable users to provision new Cloud PC instances:** Enabling this setting will allow targeted users to provision their Reserve Cloud PC from within the Windows 365 app and web app.
 
-    **Enable users to provision new Cloud PC instances:** Enabling this setting will allow targeted users to provision their Reserve Cloud PC from within the Windows 365 app and web app.
+Note
+
+Use Windows App settings to configure Enable users to reset their Cloud PC and Allow users to initiate a Restore. **User settings (legacy)** policies can no longer be created or edited. Existing policies continue to apply. To change any of these settings currently managed through a User settings (legacy) policy, configure them in Windows App settings.
 
 Note
 

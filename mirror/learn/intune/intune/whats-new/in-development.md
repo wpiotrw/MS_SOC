@@ -1,48 +1,11 @@
 ---
-layout: Conceptual
 title: In development - Microsoft Intune | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/intune/whats-new/in-development
-author: iceorbital
-ms.author: acabello
-breadcrumb_path: /intune/breadcrumb/toc.json
-uhfHeaderId: MSDocsHeader-Intune
-feedback_system: Standard
-ms.service: microsoft-intune
 description: This article describes Microsoft Intune features that are in development.
-ms.date: 2026-11-30T00:00:00.0000000Z
-ms.topic: whats-new
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-ms.reviewer: intuner
-ms.collection:
-- M365-identity-device-management
-locale: en-us
-document_id: ce9feffb-f053-c29a-55c3-4ea91ddf31e9
-document_version_independent_id: ce9feffb-f053-c29a-55c3-4ea91ddf31e9
-original_content_git_url: https://github.com/MicrosoftDocs/memdocs-pr/blob/live/intune/whats-new/in-development.md
-site_name: Docs
-depot_name: MSDN.memdocs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/MSDN.memdocs/{branchName}{pdfName}
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: whats-new/in-development
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: intune/whats-new/in-development.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/a72e95ff-4b4f-4cc1-90c6-7dcba67ff05f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/24dc3ccd-591a-4415-a1fe-8759afafcb12
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
+canonicalUrl: https://learn.microsoft.com/en-us/intune/whats-new/in-development
 platformId: c5eb57bc-c27a-1714-8de9-d23a130c0177
 ---
 
-# In development - Microsoft Intune | Microsoft Learn
+# In development - Microsoft Intune
 
 To help in your readiness and planning, this article lists Intune UI updates and features that are in development but not yet released. Also:
 
@@ -65,14 +28,6 @@ You can use RSS to be notified when this article is updated. For more informatio
 We're fixing how scope tags work with Endpoint Privilege Management (EPM) reports. With this change, EPM reports will respect the report viewer's assigned scope and display the details for only the users and devices that the report user is scoped to view.
 
 ## Device configuration
-
-### View eSIM profiles and deployment status for Windows devices
-
-Microsoft Intune will add Windows eSIM profile information and deployment status to the Properties Catalog. This visibility will make it easier to identify devices that require follow-up and validate profile deployment across your managed Windows estate.
-
-Applies to:
-
-- Windows
 
 ### Support for the KEYENCE OEMConfig app on Android Enterprise
 
@@ -98,16 +53,6 @@ For more information, see:
 Applies to:
 
 - macOS 15 and later
-
-## Device enrollment
-
-### Just-in-time registration automatically enabled for eligible iOS/iPadOS tenants
-
-Microsoft Intune will automatically enable just-in-time (JIT) registration for eligible iOS/iPadOS tenants with the 2611 release. This change will apply to tenants with Microsoft Authenticator deployed as a required app and an existing device single sign-on (SSO) extension policy that doesn't already include the required JIT registration configuration. Intune will add the required configuration to the existing policy, so no administrator action will be needed. Users will be able to complete device registration from a supported work or school app without an additional Company Portal sign-in.
-
-Applies to:
-
-- iOS/iPadOS
 
 ## Device management
 

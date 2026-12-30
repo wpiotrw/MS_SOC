@@ -1,45 +1,11 @@
 ---
-layout: Conceptual
 title: Expedite Policies for Windows Quality Updates - Microsoft Intune | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/intune/device-updates/windows/configure-expedite-policy
-author: iceorbital
-ms.author: acabello
-breadcrumb_path: /intune/breadcrumb/toc.json
-uhfHeaderId: MSDocsHeader-Intune
-feedback_system: Standard
-ms.service: microsoft-intune
-ms.subservice: protect
 description: Learn how to use expedite policies in Microsoft Intune to quickly deploy a specific Windows security update, bypass deferrals, and monitor installation status across devices.
-ms.date: 2026-03-31T00:00:00.0000000Z
-ms.reviewer: mobattul
-ms.topic: how-to
-locale: en-us
-document_id: ff8fca75-6908-c455-a359-7ae2448a0bf7
-document_version_independent_id: ff8fca75-6908-c455-a359-7ae2448a0bf7
-original_content_git_url: https://github.com/MicrosoftDocs/memdocs-pr/blob/live/intune/device-updates/windows/configure-expedite-policy.md
-site_name: Docs
-depot_name: MSDN.memdocs
-page_type: conceptual
-toc_rel: ../../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/MSDN.memdocs/{branchName}{pdfName}
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: device-updates/windows/configure-expedite-policy
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: intune/device-updates/windows/configure-expedite-policy.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/a72e95ff-4b4f-4cc1-90c6-7dcba67ff05f
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/24dc3ccd-591a-4415-a1fe-8759afafcb12
+canonicalUrl: https://learn.microsoft.com/en-us/intune/device-updates/windows/configure-expedite-policy
 platformId: 283b0b09-3c71-e594-fb8a-d82829ab86b6
 ---
 
-# Expedite Policies for Windows Quality Updates - Microsoft Intune | Microsoft Learn
+# Expedite Policies for Windows Quality Updates - Microsoft Intune
 
 Expedite policies let you accelerate the installation of specific Windows security and non-security updates on the devices you manage with Microsoft Intune. Expedited updates install as soon as possible, bypassing deferral settings and normal deployment timing, without requiring you to pause or modify your existing monthly update policies.
 
@@ -167,6 +133,10 @@ A more recent update is deployed when the following conditions are met:
     When a scan identifies a newer update, Windows Update attempts to stop installation of the original update, cancels the restart, and then starts the download and installation of the more recent update.
 
 While expedite update policies will override an update deferral for the update version that's specified in the policy, they don't override deferrals that are in place for any other update version.
+
+Tip
+
+Before you expedite, check for paused quality updates. Devices with an active pause don't get expedited updates until the pause ends or is removed.
 
 ### Example of installing an expedited update
 

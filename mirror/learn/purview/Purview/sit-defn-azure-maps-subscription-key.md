@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: Azure Maps subscription key entity definition | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-azure-maps-subscription-key
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2023-09-13T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sit-definitions
-ms.collection:
-- purview-compliance
-recommendations: false
 description: Azure Maps subscription key sensitive information type entity definition.
-locale: en-us
-document_id: e26a5b57-faff-eeb7-2ade-ffa1acd7157e
-document_version_independent_id: e26a5b57-faff-eeb7-2ade-ffa1acd7157e
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-defn-azure-maps-subscription-key.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-defn-azure-maps-subscription-key
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-defn-azure-maps-subscription-key.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cdf84aa8-8dea-4da6-9d1d-74eaf3cb9ded
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e41b1e1f-03a5-4691-b451-eeddb1f58325
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-azure-maps-subscription-key
 platformId: 1e0c74b4-f3c1-97da-885e-bac7b8aa9921
 ---
 
-# Azure Maps subscription key entity definition | Microsoft Learn
+# Azure Maps subscription key entity definition
 
 This SIT is also included in the [All credentials](sit-defn-all-creds) bundled SIT.
 

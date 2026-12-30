@@ -1,70 +1,11 @@
 ---
-layout: Conceptual
 title: Agent Registry in Microsoft 365 admin center | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview
-breadcrumb_path: ../breadcrumb/agent365/toc.json
-uhfHeaderId: MSDocsHeader-Agent365
-feedback_system: Standard
-permissioned-type: public
-ms.service: agent-365
-hideScope: false
-ms.custom:
-- AdminSurgePortfolio
-- AdminTemplateSet
-ms.subservice: admin
 description: Learn how to use Agent Registry in the Microsoft 365 admin center to manage, govern, and audit agents across your organization.
-ai-usage: ai-assisted
-f1.keywords:
-- NOCSH
-ms.author: mkaur
-author: mduelae
-manager: tapanm
-ms.date: 2026-11-06T00:00:00.0000000Z
-ms.update-cycle: 180-days
-audience: Admin
-ms.topic: concept-article
-ms.localizationpriority: medium
-ms.collection:
-- Tier2
-- scotvorg
-- M365-subscription-management
-- Adm_O365
-- Adm_TOC
-- m365copilot
-- magic-ai-copilot
-- operations-pod
-search.appverid:
-- BCS160
-- MET150
-- MOE150
-locale: en-us
-document_id: 3fcee699-69d2-59c3-f00d-07be07be9797
-document_version_independent_id: 3fcee699-69d2-59c3-f00d-07be07be9797
-original_content_git_url: https://github.com/MicrosoftDocs/agent365-docs-pr/blob/live/agent365-docs/admin/agent-registry-overview.md
-site_name: Docs
-depot_name: Learn.agent365
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/agent-registry-overview
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: agent365-docs/admin/agent-registry-overview.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d56bfe0c-ecd5-4d90-854f-35482bbb1314
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
-- https://authoring-docs-microsoft.poolparty.biz/devrel/02e99b71-5808-477b-9387-4c6efa24e46b
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview
 platformId: b19ab000-3e54-4f3b-fe9b-34c51249f236
 ---
 
-# Agent Registry in Microsoft 365 admin center | Microsoft Learn
+# Agent Registry in Microsoft 365 admin center
 
 The agent registry in [Microsoft 365 admin center](https://admin.microsoft.com/) provides a centralized view of all agents available for your organization. This list helps you monitor, manage, and govern agents for your organization.
 
@@ -74,8 +15,6 @@ In this article, **Registry** refers to the agent inventory under **Agents** &gt
 
 1. Sign in to the [Microsoft 365 admin center](https://admin.microsoft.com/).
 2. In the left navigation pane, select **Agents** &gt; **All Agents** &gt; **Registry**.
-
-    [![Screenshot of a list of available agents for a tenant.](media/agents/agent-registry.png)](media/agents/agent-registry.png#lightbox)
 
 ## Agent types
 
@@ -112,7 +51,8 @@ The agent **Registry** provides quick details about the agents your organization
 | --- | --- |
 | **Total agents** | The number of agents available in your organization's tenant.<br>**Note:** Applying filters to the list of agents doesn't change the **Total agents** count. |
 | **Agents without owners** | The number of agents that no longer have owners at your organization. |
-| **Unmanaged agents** | The number of agents created or managed outside of Agent 365, without its risk protection and observability. |
+| **Unmanaged agents** | The number of agents created or managed outside of Agent365, without its risk protection and observability. |
+| **Agents At risk** | The number of agents with any level of risk (low, medium, or high). |
 
 ### Agent registry filters
 
@@ -161,8 +101,6 @@ Shared agents can become ownerless when you delete the user who created them fro
 
 To help administrators manage these scenarios, the Microsoft 365 admin center enables you to identify and manage ownerless shared agents. The dashboard displays the total count of such agents, a one-click filter to quickly isolate them, and real-time updates that reflect user deletions. When administrators use these features, they can efficiently review and address ownership gaps by blocking or deleting affected agents.
 
-[![Screenshot of the ownerless agents view.](media/agents/agent-without-owners.png)](media/agents/agent-without-owners.png#lightbox)
-
 When you select the **Agents without owners** card, the agent list is filtered to show the agents based on **Publisher type** and **Owner**. You can review the list of agents without owners and take appropriate actions for each agent, such as [blocking](agent-actions#block-or-unblock-agents) or [deleting](agent-actions#delete-agents) the agent.
 
 ### Key features
@@ -173,58 +111,51 @@ When you select the **Agents without owners** card, the agent list is filtered t
 
 ## Agent risks
 
+The Agent Registry provides a consolidated view of agent risk across your tenant. Use this information to identify agents that need attention and work with your security team to investigate and remediate risks.
+
+### Understand Dynamic Agent Risk
+
+Dynamic agent risk (preview) combines correlated signals from Microsoft Entra ID Protection, Microsoft Defender, and Microsoft Purview with an agent's exposure and blast radius to assess overall risk. The assessment reflects related security findings, rather than a count of individual detections.
+
+Dynamic agent risk considers three dimensions:
+
+- **Exposure:** Potential security vulnerabilities, misconfigurations, or other conditions that could expose an agent to threats.
+- **Blast radius:** The potential impact if an agent is compromised, based on the resources and permissions accessible to the agent.
+- **Runtime risk:** Risk signals detected from an agent's activities and behavior during operation.
+
+These dimensions contribute to an overall risk level of low, medium, or high for supported agents. The availability of an assessment depends on the agent type and supported capabilities. For example, agents that act on behalf of a user support exposure and blast radius assessments, but not overall or runtime risk assessments.
+
+Start with high-risk agents when you prioritize investigation. Work with the agent's owner to address exposure recommendations and remove unnecessary access, tools, and connections to reduce blast radius. Investigate runtime risk in Microsoft Defender XDR or Microsoft Entra ID Protection.
+
+For assessment coverage by agent type, licensing and roles, investigation and remediation, and risk-based Conditional Access, see [Risky agents](/en-us/entra/id-protection/concept-risky-agents).
+
+### Prerequisites for viewing agent risk
+
+Your tenant must have an E7 or Agent 365 (A365) license. To view your subscriptions in the Microsoft 365 admin center, select **Billing** &gt; **Licenses** &gt; **Subscriptions**. For more information, see [Licensing for agent management](/en-us/microsoft-agent-365/admin/agent-365-overview#licensing-for-agent-management).
+
 Note
 
-The updated risk details experience is rolling out gradually. If you see the previous interface, the updated experience hasn't reached your region yet.
+For supported agents that run locally on Windows devices, enable [AI agent runtime protection with Microsoft Defender for Endpoint (preview) agents](/en-us/defender-endpoint/ai-agent-runtime-protection-overview). It detects malicious prompts and risky actions and raises alerts for investigation.
 
-Risk signals in the Agent Registry are a consolidated set of agent-related security detections that give IT administrators a single view of agent risks across their tenant. By bringing signals from multiple security platforms into one place, IT administrators can understand what is flagged without switching between portals or elevating their permissions to different security roles.
+### Investigate agent risks
 
-Security platforms detect risk signals when an agent's activities conflict with your organization's security policies. You can share these details with your security team for investigation and remediation.
+Review the agent's available risk assessment and supporting evidence. Use the source security portals for further investigation and remediation, subject to your roles and permissions.
 
-### Prerequisites for viewing risk signals
+Each Microsoft security platform provides additional information about the risks it detects and the actions administrators can take.
 
-- Your tenant must have an E7 or A365 license. To view your subscriptions in the Microsoft 365 admin center, select **Billing** &gt; **Licenses** &gt; **Subscriptions**. For more information, see [Licensing for agent management](agent-365-overview#licensing-for-agent-management).
+- **Microsoft Entra:** Provides information about Dynamic agent risk, investigation, remediation, and risk-based Conditional Access. For more information, see [Risky agents](/en-us/entra/id-protection/concept-risky-agents).
+- **Microsoft Defender:** Provides information about agent security posture, exposure, and blast radius. For more information, see [AI agent posture risk in Microsoft Defender](/en-us/defender-xdr/security-for-ai/ai-agent-risk-assessment). For examples of risk indicators and recommendations, see [AI agent risk indicators in Microsoft Defender](/en-us/defender-xdr/security-for-ai/ai-agent-risk-indicators-recommendations).
+- **Microsoft Purview:** Provides AI observability for cloud and local agents with activity in the last 30 days, including high-risk agents, sensitive interactions, and governing policies. Agent risk levels come from Dynamic Agent Risk (preview). For more information, see [Learn about Data Security Posture Management](/en-us/purview/data-security-posture-management-learn-about#how-to-use-data-security-posture-management).
 
-### The Risks column and risk details
+The security platforms maintain their respective risk detection information, investigation guidance, and configuration requirements. Refer to these articles for product-specific details.
 
-The **Risks** column on the **All agents** page shows the aggregated count of risk signals for each agent. When you select the count, the **Risk details** pane opens. This pane offers a focused, actionable view of the agent's risk signals. It provides:
+#### Roles required to access security portals
 
-- Full coverage across all high, medium, and low risk signals.
-- Risk signals grouped into expandable high, medium, and low severity sections.
-- Detailed descriptions of individual risk signals.
-- An **Occurrences** count for each individual risk signal, showing how many times that signal was raised.
-- Risk signals are sourced from: Displays the Microsoft security platforms contributing risk signals for the agent, such as Microsoft Purview, Microsoft Entra, and Microsoft Defender. Only platforms with contributing signals are shown. Each platform name is a deep link to the respective portal for further investigation, subject to the user’s roles and permissions.
-- When an agent has multiple instances, risk signals are grouped by instance, allowing you to drill down into the aggregated signals for the selected agent instance.
+Permissions to access risk information are managed in each source security portal. For current role-based access control (RBAC) requirements, see:
 
-[![Screenshot of the All agents page showing the Risks column with aggregated risk signal counts for each agent.](media/agents/all-agents-registry-risks-column.png)](media/agents/all-agents-registry-risks-column.png#lightbox)
-
-[![Screenshot of the Risk details pane showing source links and risk signals grouped into expandable High, Medium, and Low severity sections.](media/agents/agent-risk-details-pane.png)](media/agents/agent-risk-details-pane.png#lightbox)
-
-Important
-
-The risk signal counts in the Microsoft 365 admin center might be up to an hour behind what the security portals show. Counts reflect active risk signals. A count of zero indicates that no active signals are currently detected for that agent across the connected platforms.
-
-### Roles required to access source attribution deep links
-
-| Security portal | Required role — any one |
-| --- | --- |
-| Microsoft Entra | Global Administrator, Global Reader, Security Reader, Security Administrator, or AI Administrator |
-| Microsoft Defender | Global Administrator, Global Reader, Security Reader, Security Administrator, or AI Administrator |
-| Microsoft Purview — IRM alerts | IRM Analyst or IRM Investigator. Global Administrator alone is insufficient; a Global Administrator can assign themselves the additional IRM role. |
-
-### Agents at risk tile
-
-The **Agents at risk** tile on the **All agents** page shows the total number of agents in the tenant that have one or more risk signals. When you select the tile, you open a prefiltered view that shows only agents with detected risk signals, so you can prioritize investigation and remediation.
-
-[![Screenshot of the Agents at risk tile on the All agents page showing the total count of agents with risk signals.](media/agents/agent-settings-1.png)](media/agents/agent-settings-1.png#lightbox)
-
-### Agents at risk card on the Overview page
-
-The **Agents at risk** card on the Microsoft 365 admin center **Overview** page lists the three agents with the highest aggregated risk counts across Microsoft security platforms and connected third-party platforms.
-
-[![Screenshot of the Agents at risk card on the Microsoft 365 admin center Overview page listing the top three most at-risk agents.](media/agents/agent365-overview-agents-at-risk-card.png)](media/agents/agent365-overview-agents-at-risk-card.png#lightbox)
-
-Select **View agents** to open **All agents** &gt; **Registry**, where the list is filtered and sorted by risk level so that you can prioritize investigation and remediation.
+- **Microsoft Entra:**[Roles for viewing and managing risky agents](/en-us/entra/id-protection/concept-risky-agents#roles).
+- **Microsoft Defender:**[Microsoft Defender unified RBAC permissions](/en-us/defender-xdr/custom-permissions-details).
+- **Microsoft Purview:**[Permissions for Data Security Posture Management](/en-us/purview/data-security-posture-management-permissions).
 
 ## Upload custom agent
 
@@ -257,7 +188,7 @@ To upload an agent as a ZIP packet file to the Microsoft 365 admin center:
     Note
 
     You can select a small audience for testing purposes. For instance, select **Just me**, or a single test group to narrow the availability of the agent.
-6. Choose to apply either an existing policy template, a custom policy, or the default policy. For more existing policy template information, see [Security templates](agent-settings#policy-templates). Agent 365 users can apply selected custom policies and protections. Default policies and protections are managed through their security platform. Check the status of each in the platform. Note policies and protections might not be enabled. Then, select **Next**.
+6. Choose to apply either an existing policy template, a custom policy, or the default policy. For more existing policy template information, see [Security templates](policy-template). Agent 365 users can apply selected custom policies and protections. Default policies and protections are managed through their security platform. Check the status of each in the platform. Note policies and protections might not be enabled. Then, select **Next**.
 
     [![Screenshot of 'Apply Security Template' during agent ZIP upload in Microsoft 365 admin center.](media/agents/agent-upload-02.png)](media/agents/agent-upload-02.png#lightbox)
 7. Review agent permissions. Then, select **Next**.

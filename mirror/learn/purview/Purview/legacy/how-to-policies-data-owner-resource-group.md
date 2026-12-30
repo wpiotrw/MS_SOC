@@ -1,47 +1,11 @@
 ---
-layout: Conceptual
 title: Grant read or modify access to all data assets in a resource group or subscription using Data owner policies (preview) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-policies-data-owner-resource-group
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Use Microsoft Purview Data owner policies to manage access to a resource group or subscription so users or groups in your enterprise can read or modify data assets.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: vlrodrig
-ms.service: purview
-ms.subservice: purview-data-governance-classic
-ms.topic: how-to
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-locale: en-us
-document_id: 8181a293-628f-38a8-3059-2c9a157f6173
-document_version_independent_id: 8181a293-628f-38a8-3059-2c9a157f6173
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/legacy/how-to-policies-data-owner-resource-group.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: legacy/how-to-policies-data-owner-resource-group
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/legacy/how-to-policies-data-owner-resource-group.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
+canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-policies-data-owner-resource-group
 platformId: 33a7bdc4-dab9-bc2b-fcf0-290a1108be7d
 ---
 
-# Grant read or modify access to all data assets in a resource group or subscription using Data owner policies (preview) | Microsoft Learn
+# Grant read or modify access to all data assets in a resource group or subscription using Data owner policies (preview)
 
 Important
 

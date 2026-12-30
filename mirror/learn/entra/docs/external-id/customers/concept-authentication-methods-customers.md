@@ -1,48 +1,11 @@
 ---
-layout: Conceptual
 title: Identity Providers - Microsoft Entra External ID | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/external-id/customers/concept-authentication-methods-customers
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://aka.ms/microsoftentraexternalid
-author: csmulligan
-ms.author: cmulligan
-ms.service: entra-external-id
-ms.subservice: external
-manager: dougeby
 description: Explore identity providers in Microsoft Entra External ID, including email, social accounts, and federation, to plan customer sign-up and sign-in.
-ms.topic: concept-article
-ms.date: 2026-11-12T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: it-pro, seo-july-2024, msecd-doc-authoring-1030
-locale: en-us
-document_id: 45318478-94cf-144d-0dd7-d0bb70decf55
-document_version_independent_id: 4670d777-eb43-0fe7-dff2-d9a2542ba362
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/external-id/customers/concept-authentication-methods-customers.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: external-id/customers/concept-authentication-methods-customers
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/external-id/customers/concept-authentication-methods-customers.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c77bc83e-f0b0-4b63-836e-6630e606bf7c
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1433a524-c01f-4b87-beab-670c040dea4f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b1cfdec6-b0c3-4209-818c-736879856e0e
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/b98eda1f-6af8-444f-bbfb-7f2366948cbc
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/312f1f05-a431-4193-8a4d-e6245d5966de
-- https://authoring-docs-microsoft.poolparty.biz/devrel/2d0723c1-cf38-4c30-ab3d-5df787b33270
+canonicalUrl: https://learn.microsoft.com/en-us/entra/external-id/customers/concept-authentication-methods-customers
 platformId: dae0d244-56c1-5f7b-ecca-6880b0bdc8dd
 ---
 
-# Identity Providers - Microsoft Entra External ID | Microsoft Learn
+# Identity Providers - Microsoft Entra External ID
 
 Tip
 
@@ -50,7 +13,7 @@ This article applies to External ID in external tenants. For information about w
 
 Microsoft Entra External ID supports several identity providers for your customer-facing apps.
 
-**Applies to external tenants:** Feature support varies by authentication approach and API or SDK version. Compare Microsoft-hosted authentication, Embedded native authentication, and Bring Your Own UX (BYO UX) in the [authentication approach overview](concept-choose-authentication-approach). Check feature availability in the [authentication support matrix](concept-supported-features-customers#authentication-approach-supportability).
+**Applies to external tenants:** Compare Microsoft-hosted authentication, Embedded native authentication, and Bring Your Own UX (BYO UX) in the [authentication approach overview](concept-choose-authentication-approach). Check feature availability in the [authentication support matrix](concept-supported-features-customers#authentication-approach-supportability).
 
 Customers can create a local account with an email address and a password or one-time passcode (OTP). They can also use an external identity provider (IdP), such as Facebook, Google, Apple, or another Microsoft Entra ID tenant. For custom providers, configure OpenID Connect (OIDC), Security Assertion Markup Language (SAML), or WS-Federation (WS-Fed). During sign-up, Microsoft Entra External ID creates a user object in your directory with the collected identity information.
 
@@ -60,13 +23,9 @@ This article describes the identity providers that are available for primary aut
 
 Configure identity providers in your external tenant. Confirm sign-up, sign-in, and recovery availability for each required method in the [methods and journeys comparison](concept-supported-features-customers#methods-and-journeys-by-approach). Review [Choose an authentication approach](concept-choose-authentication-approach) for architectural guidance and [Supported features](concept-supported-features-customers) for tenant capabilities.
 
-Important
-
-The Native Authentication API V2 is in preview. The [Native Authentication API V1](../../identity-platform/reference-native-authentication-api-v1) remains generally available. See the [Supplemental Terms of Use for Microsoft Azure Previews](https://azure.microsoft.com/support/legal/preview-supplemental-terms/) for legal terms that apply to preview features.
-
 For integration guidance, see the [Native Authentication API reference](../../identity-platform/reference-native-authentication), [platform-specific SDK guidance](../../identity-platform/concept-native-authentication#how-to-use-native-authentication), or [Bring Your Own UX requirements](concept-choose-authentication-approach#when-to-use-bring-your-own-ux).
 
-The provider-specific page interactions below describe Microsoft-hosted authentication. Configuring a provider in your tenant doesn't make it available through every Native Authentication API or SDK contract; verify the selected integration in the comparison.
+The provider-specific page interactions below describe Microsoft-hosted authentication. Check the comparison to see which providers your authentication approach supports.
 
 ## Email and password sign-in
 

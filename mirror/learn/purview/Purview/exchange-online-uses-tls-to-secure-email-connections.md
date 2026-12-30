@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: How Exchange Online uses TLS to secure email connections | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/exchange-online-uses-tls-to-secure-email-connections
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2023-11-24T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-encryption
-search.appverid:
-- MET150
-- MOE150
-ms.assetid: 4cde0cda-3430-4dc0-b489-f2c0736c929f
-ms.collection:
-- purview-compliance
 description: Learn how Exchange Online and Microsoft 365 use Transport Layer Security (TLS) and Forward Secrecy (FS) to secure email communications.
-locale: en-us
-document_id: fa5d23b6-1110-83af-b2e4-b86dc6483ebf
-document_version_independent_id: fa5d23b6-1110-83af-b2e4-b86dc6483ebf
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/exchange-online-uses-tls-to-secure-email-connections.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: exchange-online-uses-tls-to-secure-email-connections
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/exchange-online-uses-tls-to-secure-email-connections.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cf9b82c5-b6dc-45f3-b005-b1bc5fc03bea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0c85d34e-bfd2-4466-957c-f0b61e9692df
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
+canonicalUrl: https://learn.microsoft.com/en-us/purview/exchange-online-uses-tls-to-secure-email-connections
 platformId: 7350ae17-2533-78f1-fadd-3859c4156c0a
 ---
 
-# How Exchange Online uses TLS to secure email connections | Microsoft Learn
+# How Exchange Online uses TLS to secure email connections
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

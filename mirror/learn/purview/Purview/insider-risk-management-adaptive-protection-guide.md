@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Adaptive Protection configuration guide | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-adaptive-protection-guide
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about recommendations to configure Adaptive Protection with Insider Risk Management and Data Loss Prevention (DLP).
-keywords: Microsoft 365, Microsoft Purview, insider risk, risk management, compliance, Conditional Access, DLP, data lifecycle management
-ms.service: purview
-ms.subservice: purview-adaptive-protection
-ms.topic: article
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2024-10-16T00:00:00.0000000Z
-audience: itpro
-ms.collection:
-- purview-compliance
-ms.custom: admindeeplinkCOMPLIANCE
-locale: en-us
-document_id: c7d2a7ab-0d04-f2c9-c40c-8555f6fe3438
-document_version_independent_id: c7d2a7ab-0d04-f2c9-c40c-8555f6fe3438
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/insider-risk-management-adaptive-protection-guide.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: insider-risk-management-adaptive-protection-guide
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/insider-risk-management-adaptive-protection-guide.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-- https://authoring-docs-microsoft.poolparty.biz/devrel/a3955c7b-f5ee-420d-aff5-d7119738f38b
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b31948f4-2f38-404b-ac93-c3c8c5b3ae33
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
+canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-adaptive-protection-guide
 platformId: f3b57de5-f1b4-a171-33ef-518d21497c04
 ---
 
-# Adaptive Protection configuration guide | Microsoft Learn
+# Adaptive Protection configuration guide
 
 Important
 

@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Use record versioning in SharePoint or OneDrive | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/record-versioning
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.date: 2024-03-26T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-records-management
-ms.collection:
-- purview-compliance
-- SPO_Content
-search.appverid:
-- MOE150
-- MET150
 description: Learn about records to help you implement a records management solution in Microsoft 365.
-ms.custom: sfi-image-nochange
-locale: en-us
-document_id: ee69f33b-a703-9675-5281-8305ec389d09
-document_version_independent_id: ee69f33b-a703-9675-5281-8305ec389d09
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/record-versioning.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: record-versioning
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/record-versioning.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7428317a-e6c2-4461-ad3e-8a8ad3608734
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e4f59707-f107-48f2-8d75-0afd91868cd7
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/record-versioning
 platformId: 6c3507a7-573f-491d-0659-b32474d9b4ce
 ---
 
-# Use record versioning in SharePoint or OneDrive | Microsoft Learn
+# Use record versioning in SharePoint or OneDrive
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

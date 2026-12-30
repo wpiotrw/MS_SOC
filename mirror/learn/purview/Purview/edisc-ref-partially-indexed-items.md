@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Partially indexed items in eDiscovery | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-ref-partially-indexed-items
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about unindexed items in Exchange and SharePoint that you can include in searches in eDiscovery.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-23T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- SPO160
-- MOE150
-- MET150
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1015
-locale: en-us
-document_id: d2abe153-1557-84dd-4a43-fe31ae6e7f08
-document_version_independent_id: d2abe153-1557-84dd-4a43-fe31ae6e7f08
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/edisc-ref-partially-indexed-items.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: edisc-ref-partially-indexed-items
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/edisc-ref-partially-indexed-items.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-ref-partially-indexed-items
 platformId: 017f88db-2088-84b5-284b-46c1fe336d55
 ---
 
-# Partially indexed items in eDiscovery | Microsoft Learn
+# Partially indexed items in eDiscovery
 
 When you select **Include partially indexed items**, eDiscovery searches automatically include partially indexed items in the estimated search results. Partially indexed items are Exchange mailbox items and documents on SharePoint and OneDrive sites that weren't completely indexed for search. In Exchange, a partially indexed item typically contains a file (of a file type that can't be indexed) attached to an email message.
 

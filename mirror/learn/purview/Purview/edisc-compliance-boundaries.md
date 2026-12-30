@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Set up compliance boundaries in eDiscovery | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-compliance-boundaries
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to set up compliance boundaries that control which content locations eDiscovery managers can search in Microsoft Purview eDiscovery.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-09-19T00:00:00.0000000Z
-audience: Admin
-ms.topic: install-set-up-deploy
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1028
-locale: en-us
-document_id: 54c43527-0541-0e4d-21b9-214fa99b5d4f
-document_version_independent_id: 54c43527-0541-0e4d-21b9-214fa99b5d4f
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/edisc-compliance-boundaries.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: edisc-compliance-boundaries
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/edisc-compliance-boundaries.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-compliance-boundaries
 platformId: 55feb23c-dd4a-eaf4-aab3-1a6afd7af9e2
 ---
 
-# Set up compliance boundaries in eDiscovery | Microsoft Learn
+# Set up compliance boundaries in eDiscovery
 
 Compliance boundaries create logical boundaries within an organization that control the user content locations, such as mailboxes, OneDrive accounts, and SharePoint sites, that eDiscovery managers can search. Compliance boundaries also apply to searches in [Data Security Investigations](data-security-investigations). Compliance boundaries control who can access eDiscovery cases used to manage the legal, human resources, or other investigations within your organization. Compliance boundaries control search scope within eDiscovery and DSI only. They don't restrict access in other Microsoft Purview or Defender solutions.
 

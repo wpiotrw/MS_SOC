@@ -1,59 +1,11 @@
 ---
-layout: Conceptual
 title: Troubleshoot AzCopy in eDiscovery (Premium) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-troubleshooting-azcopy
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Troubleshoot errors for Azure AzCopy when loading non-Office 365 data for error remediation in eDiscovery (Premium).
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2024-10-31T00:00:00.0000000Z
-ROBOTS: NOINDEX, NOFOLLOW
-audience: Admin
-ms.topic: troubleshooting
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-ms.custom:
-- seo-marvel-mar2020
-- seo-marvel-apr2020
-locale: en-us
-document_id: 7f2124b1-7542-9ed7-74a3-f3b63d8fe1f5
-document_version_independent_id: 7f2124b1-7542-9ed7-74a3-f3b63d8fe1f5
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ediscovery-troubleshooting-azcopy.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ediscovery-troubleshooting-azcopy
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ediscovery-troubleshooting-azcopy.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-troubleshooting-azcopy
 platformId: ca943ddb-7675-4178-8986-37b237d90083
 ---
 
-# Troubleshoot AzCopy in eDiscovery (Premium) | Microsoft Learn
+# Troubleshoot AzCopy in eDiscovery (Premium)
 
 Caution
 

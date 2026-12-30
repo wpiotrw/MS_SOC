@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: The Advanced Security Information Model (ASIM) Web Session normalization schema reference | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/sentinel/normalization-schema-web
-author: EdB-MSFT
-ms.author: edbaynash
-breadcrumb_path: breadcrumb/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/423/microsoft-sentinel/
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-learn_banner_products:
-- azure
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure
-ms.suite: office
-adobe-target: true
-ms.service: microsoft-sentinel
-ms.subservice: sentinel-siem
-search.appverid: met150
-ms.reviewer: ofshezaf
 description: This article displays the Microsoft Sentinel Web Session normalization schema.
-services: sentinel
-cloud: na
-ms.topic: reference
-ms.date: 2026-09-18T00:00:00.0000000Z
-locale: en-us
-document_id: aa468ce0-4158-3ff1-69c6-6141134fe962
-document_version_independent_id: de6421e3-cfbc-f4c6-e663-e34caaff4874
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/sentinel/normalization-schema-web.md
-site_name: Docs
-depot_name: Azure.sentinel-azure
-page_type: conceptual
-toc_rel: toc.json
-asset_id: sentinel/normalization-schema-web
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: sentinel/normalization-schema-web.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68cb9039-df60-49b0-8ef8-89ad96497f63
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8a94907f-2511-4271-b5ca-ec7f2e75067c
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/725b6df3-93e8-472d-834e-e7e0d2953d35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bffa8e88-f633-409d-a24d-083bdbc68872
+canonicalUrl: https://learn.microsoft.com/en-us/azure/sentinel/normalization-schema-web
 platformId: 4ec4df4f-3aa4-4b99-c110-8da4947ac60a
 ---
 
-# The Advanced Security Information Model (ASIM) Web Session normalization schema reference | Microsoft Learn
+# The Advanced Security Information Model (ASIM) Web Session normalization schema reference
 
 The Web Session normalization schema is used to describe an IP network activity. For example, IP network activities are reported by web servers, web proxies, and web security gateways.
 

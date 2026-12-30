@@ -1,76 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Connect your domain by adding DNS records - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/get-help-with-domains/create-dns-records-at-any-dns-hosting-provider?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- CSH
-ms.author: frankroj
-author: frankroj
-manager: dansimp
-ms.date: 2026-04-23T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: m365-core
-ms.subservice: domains
-ms.localizationpriority: high
-ms.collection:
-- Tier2
-- scotvorg
-- highpri
-- M365-subscription-management
-- Adm_O365
-- Adm_TOC
-- Adm_O365_Setup
-- operations-pod
-search.appverid:
-- MET150
+title: Connect your domain by adding DNS records | Microsoft Learn
 description: Learn how to connect your custom domain to Microsoft 365 by verifying domain ownership and adding DNS records at your registrar. Set up email and other services today.
-ms.custom:
-- VSBFY23
-- okr_smb
-- AdminSurgePortfolio
-- AdminTemplateSet
-- business_assist
-- admindeeplinkMAC
-- domains
-locale: en-us
-document_id: 79508a4d-72a2-b4fa-8846-4e60f18a7f86
-document_version_independent_id: 79508a4d-72a2-b4fa-8846-4e60f18a7f86
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/get-help-with-domains/create-dns-records-at-any-dns-hosting-provider.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/get-help-with-domains/create-dns-records-at-any-dns-hosting-provider
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/domains/create-dns-records-at-any-dns-hosting-provider?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/get-help-with-domains/create-dns-records-at-any-dns-hosting-provider.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-platformId: 71b20fa4-20f1-fbb1-2dda-7eefd5db38f8
+platformId: 4bf05a7b-6a09-63a2-67a5-d270a4063708
 ---
 
-# Connect your domain by adding DNS records - Microsoft 365 admin | Microsoft Learn
+# Connect your domain by adding DNS records
 
 If you purchased a domain from a non-Microsoft registrar, you can connect it to Microsoft 365 by updating the DNS records at your registrar. After you add DNS records at your registrar, your domain stays registered with the registrar that you purchased the domain from. However, Microsoft 365 can use the domain for its various services such as your domain email addresses.
 
@@ -82,7 +20,7 @@ If you don't add a custom domain to Microsoft 365, your organization can instead
 
 If you want to change the email domain of existing user accounts, follow the steps described in [Change your email address to use your custom domain using the Microsoft 365 admin center](/en-us/microsoft-365/admin/email/change-email-address#change-your-email-address-to-use-your-custom-domain-using-the-microsoft-365-admin-center).
 
-For more information on domains, see [Domains FAQ](../setup/domains-faq).
+For more information on domains, see [Domains FAQ](domains-faq).
 
 ## Registrars and Domain Connect
 
@@ -97,21 +35,21 @@ To find your registrar, see [Find your domain registrar](find-your-domain-regist
 
 For instructions on how to manually add DNS records at specific registrars, see the following articles:
 
-- [Connect your DNS records at IONOS to Microsoft 365](../dns/create-dns-records-at-ionos-com).
-- [Connect your DNS records at 123-reg.co.uk to Microsoft 365](../dns/create-dns-records-at-123-reg-co-uk).
-- [Connect your DNS records at Amazon Web Services (AWS) to Microsoft 365](../dns/create-dns-records-at-aws).
-- [Connect your DNS records at Cloudflare to Microsoft 365](../dns/create-dns-records-at-cloudflare).
-- [Connect your DNS records at GoDaddy to Microsoft 365](../dns/create-dns-records-at-godaddy).
-- [Connect your DNS records at Namecheap to Microsoft 365](../dns/create-dns-records-at-namecheap).
-- [Connect your DNS records at Network Solutions to Microsoft 365](../dns/create-dns-records-at-network-solutions).
-- [Connect your DNS records at OVH to Microsoft 365](../dns/create-dns-records-at-ovh).
-- [Connect your DNS records at web.com to Microsoft 365](../dns/create-dns-records-at-web-com).
-- [Connect your DNS records at Wix to Microsoft 365](../dns/create-dns-records-at-wix).
-- [Create DNS records for Microsoft using Windows-based DNS](../dns/create-dns-records-using-windows-based-dns).
+- [Connect your DNS records at IONOS to Microsoft 365](create-dns-records-at-ionos-com).
+- [Connect your DNS records at 123-reg.co.uk to Microsoft 365](create-dns-records-at-123-reg-co-uk).
+- [Connect your DNS records at Amazon Web Services (AWS) to Microsoft 365](create-dns-records-at-aws).
+- [Connect your DNS records at Cloudflare to Microsoft 365](create-dns-records-at-cloudflare).
+- [Connect your DNS records at GoDaddy to Microsoft 365](create-dns-records-at-godaddy).
+- [Connect your DNS records at Namecheap to Microsoft 365](create-dns-records-at-namecheap).
+- [Connect your DNS records at Network Solutions to Microsoft 365](create-dns-records-at-network-solutions).
+- [Connect your DNS records at OVH to Microsoft 365](create-dns-records-at-ovh).
+- [Connect your DNS records at web.com to Microsoft 365](create-dns-records-at-web-com).
+- [Connect your DNS records at Wix to Microsoft 365](create-dns-records-at-wix).
+- [Create DNS records for Microsoft using Windows-based DNS](create-dns-records-using-windows-based-dns).
 
 ## Step 1: Add a domain and verify domain ownership
 
-First, add a custom domain to Microsoft 365 and verify domain ownership. For detailed instructions on how to add a custom domain to Microsoft 365, see [Add a domain to Microsoft 365](../setup/add-domain#add-a-domain).
+First, add a custom domain to Microsoft 365 and verify domain ownership. For detailed instructions on how to add a custom domain to Microsoft 365, see [Add a domain to Microsoft 365](add-domain#add-a-domain).
 
 ## Step 2: Connect to Microsoft services by adding DNS records
 
@@ -125,7 +63,7 @@ Important
 
 Before you begin, add users and set up mailboxes in Microsoft 365 for all email users on your domain. Add users before updating an MX record for Microsoft 365 to ensure that email continues to work without interruption as the email moves from the previous email provider to Microsoft 365.
 
-When you update your domain's MX record, all new email for anyone who uses your domain is sent to Microsoft 365. Any existing email stays at your previous email host, unless you decide to [migrate email and contacts to Microsoft 365](../setup/migrate-email-and-contacts-admin).
+When you update your domain's MX record, all new email for anyone who uses your domain is sent to Microsoft 365. Any existing email stays at your previous email host, unless you decide to [migrate email and contacts to Microsoft 365](https://support.microsoft.com/office/365-2c37f0b7-2915-423c-b35e-9e03267f23dc).
 
 To add the DNS records needed for Microsoft 365 email services, select the tab based on your registrar's support for **Domain Connect**:
 
@@ -355,8 +293,8 @@ Sender Policy Framework, better known as SPF, helps prevent email spam. SPF is d
 
 Although SPF is designed to help prevent spoofing, some spoofing techniques bypass SPF. To protect against these threats, after setting up the SPF record, also set up DomainKeys Identified Mail (DKIM) and Domain-based Message Authentication, Reporting, and Conformance (DMARC) for Microsoft 365. For more information on DKIM and DMARC, see the following two articles:
 
-- [Use DKIM to validate outbound email sent from your domain in Microsoft 365](../../security/office-365-security/email-authentication-dkim-configure).
-- [Use DMARC to validate email in Microsoft 365](../../security/office-365-security/email-authentication-dmarc-configure).
+- [Use DKIM to validate outbound email sent from your domain in Microsoft 365](/en-us/defender-office-365/email-authentication-dkim-configure).
+- [Use DMARC to validate email in Microsoft 365](/en-us/defender-office-365/email-authentication-dmarc-configure).
 
 To set up DKIM for use with Microsoft 365 email services, see Add an MX record and DNS records for email (Outlook, Exchange Online) in this article.
 

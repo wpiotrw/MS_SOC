@@ -1,51 +1,11 @@
 ---
-layout: Conceptual
 title: Configure BYOK (bring your own key) for the Azure Rights Management service root key | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/rights-management-byok
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-ms.reviewer: tommoser
-manager: laurawi
-ms.date: 2026-08-26T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-encryption
-ms.collection:
-- purview-compliance
 description: Configure BYOK ("bring your own key") when you've decided to use your own root key for the Azure Rights Management encryption service from Microsoft Purview Information.
-ms.custom: sfi-image-nochange
-locale: en-us
-document_id: bfa6ced8-6fcd-f22e-3394-57e17f9a740e
-document_version_independent_id: bfa6ced8-6fcd-f22e-3394-57e17f9a740e
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/rights-management-byok.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: rights-management-byok
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/rights-management-byok.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f488294d-f483-456e-94e3-755f933b811b
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/02662057-0b9b-40f4-a3c7-537125b6d283
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/rights-management-byok
 platformId: 84591ce0-b20d-ba09-8bc6-e81115023845
 ---
 
-# Configure BYOK (bring your own key) for the Azure Rights Management service root key | Microsoft Learn
+# Configure BYOK (bring your own key) for the Azure Rights Management service root key
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

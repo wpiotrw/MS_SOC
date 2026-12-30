@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Set up a connector to archive SQL data in Microsoft 365 | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/archive-17a-4-sql-database-data
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to set up and use a 17a-4 SQL DataParser connector to import and archive SQL data in Microsoft 365.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-19T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-connectors
-ms.collection:
-- purview-compliance
-- data-connectors
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: 217d7682-477b-5f8d-a5e9-d331e5e8241a
-document_version_independent_id: 217d7682-477b-5f8d-a5e9-d331e5e8241a
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/archive-17a-4-sql-database-data.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: archive-17a-4-sql-database-data
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/archive-17a-4-sql-database-data.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cbe4ca68-43ac-4375-aba5-5945a6394c20
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ced846cc-6a3c-4c8f-9dfb-3de0e90e2742
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/archive-17a-4-sql-database-data
 platformId: b6648c2d-5ced-fea2-7b37-e11e000a512b
 ---
 
-# Set up a connector to archive SQL data in Microsoft 365 | Microsoft Learn
+# Set up a connector to archive SQL data in Microsoft 365
 
 Use the [SQL DataParser](https://www.17a-4.com/sql-dataparser/) from 17a-4 LLC to import and archive data from a SQL database. The connector stores that data in user mailboxes in your Microsoft 365 organization. The DataParser captures items from the SQL source and converts them to an email message format. It then imports those items to Microsoft 365.
 

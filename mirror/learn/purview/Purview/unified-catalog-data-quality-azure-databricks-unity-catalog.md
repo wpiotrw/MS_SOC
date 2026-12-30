@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Data Quality for Azure Databricks Unity Catalog in Microsoft Purview Unified Catalog | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/unified-catalog-data-quality-azure-databricks-unity-catalog
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: mannan
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-governance
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Set up Azure Databricks Unity Catalog for data quality scanning in Microsoft Purview, including Data Map scan configuration and connection setup.
-locale: en-us
-document_id: 88e9647a-e5c4-ae40-1bb2-6dd0e472bed1
-document_version_independent_id: 88e9647a-e5c4-ae40-1bb2-6dd0e472bed1
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/unified-catalog-data-quality-azure-databricks-unity-catalog.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: unified-catalog-data-quality-azure-databricks-unity-catalog
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/unified-catalog-data-quality-azure-databricks-unity-catalog.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/545d40c6-c50c-444b-b422-1c707eeab28e
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b908d601-32e8-445a-b044-a507b5d1689e
+canonicalUrl: https://learn.microsoft.com/en-us/purview/unified-catalog-data-quality-azure-databricks-unity-catalog
 platformId: 32afd03b-2a03-8b3d-a5fa-2aea9c5044a7
 ---
 
-# Data Quality for Azure Databricks Unity Catalog in Microsoft Purview Unified Catalog | Microsoft Learn
+# Data Quality for Azure Databricks Unity Catalog in Microsoft Purview Unified Catalog
 
 Important
 
@@ -80,13 +37,17 @@ For detailed setup instructions, see [Set up and manage Unity Catalog](/en-us/az
 
 ## Supported Unity Catalog assets
 
-When you scan Azure Databricks Unity Catalog, Microsoft Purview supports the following assets:
+When you scan Azure Databricks Unity Catalog in Data Map, Microsoft Purview supports metadata discovery for the following assets:
 
 - Metastore
 - Catalogs
 - Schemas
 - Tables including the columns
 - Views including the columns
+
+Important
+
+Support for discovering Azure Databricks Unity Catalog views and their columns in Data Map does not imply support for data quality assessment. Azure Databricks views aren't supported for DQ-only tables in Microsoft Purview. Creating a view that filters out NULL values is therefore not a supported workaround for uniqueness assessment in this scenario.
 
 When you set up a scan, you can choose to scan the entire Unity Catalog or scope the scan to a subset of catalogs.
 

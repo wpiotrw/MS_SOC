@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Domains in Microsoft Purview Data Map | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-map-domains
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: blessonj
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-map
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Understand domains and how you can use them to organize Microsoft Purview Data Map and your data governance efforts.
-locale: en-us
-document_id: 6560029b-d435-351f-1ef6-eb1c91e3721a
-document_version_independent_id: 6560029b-d435-351f-1ef6-eb1c91e3721a
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-map-domains.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-map-domains
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-map-domains.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-map-domains
 platformId: 7b164825-c80e-9317-04b4-892ab4531540
 ---
 
-# Domains in Microsoft Purview Data Map | Microsoft Learn
+# Domains in Microsoft Purview Data Map
 
 Important
 

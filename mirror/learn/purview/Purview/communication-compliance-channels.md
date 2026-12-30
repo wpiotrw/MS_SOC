@@ -1,59 +1,11 @@
 ---
-layout: Conceptual
 title: Detect channel signals with Communication Compliance | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/communication-compliance-channels
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn more about detecting channel signals with Communication Compliance.
-keywords: Microsoft 365, Microsoft Purview, compliance, Communication Compliance
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-08-28T00:00:00.0000000Z
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-communication-compliance
-ms.collection:
-- purview-compliance
-- microsoft-365-copilot
-search.appverid:
-- MET150
-- MOE150
-locale: en-us
-document_id: 2a2e470e-c6cb-81cd-42a9-cf4da613eea5
-document_version_independent_id: 2a2e470e-c6cb-81cd-42a9-cf4da613eea5
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/communication-compliance-channels.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: communication-compliance-channels
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/communication-compliance-channels.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-2PlusCloud:
-- Azure
-- M365
-__autotagging_hash:
-- 12E31829D0D72BA8DD4905361217955C21A2805D849738D6715B933B1601DE4F
+canonicalUrl: https://learn.microsoft.com/en-us/purview/communication-compliance-channels
 platformId: afee7312-1a46-9f2d-737a-d0d94e568697
 ---
 
-# Detect channel signals with Communication Compliance | Microsoft Learn
+# Detect channel signals with Communication Compliance
 
 Important
 

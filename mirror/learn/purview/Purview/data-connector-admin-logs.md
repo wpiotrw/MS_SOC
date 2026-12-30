@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: View admin logs for data connectors | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-connector-admin-logs
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to access and view admin logs for data connectors to get status information for the data imported by the connector.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2024-03-26T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-connectors
-ms.collection:
-- purview-compliance
-- data-connectors
-search.appverid:
-- MOE150
-- MET150
-ai-usage: ai-assisted
-ms.custom: sfi-image-nochange
-locale: en-us
-document_id: cc438406-f659-f981-eb0c-0d97f0a2cfd2
-document_version_independent_id: cc438406-f659-f981-eb0c-0d97f0a2cfd2
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-connector-admin-logs.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-connector-admin-logs
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-connector-admin-logs.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/07bb3e10-d135-43ff-bc8b-360497cb39fa
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/12e559b9-eaf6-4aee-9af7-62334e15f863
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-connector-admin-logs
 platformId: 6026989a-3373-58f3-62f7-df45bcee0549
 ---
 
-# View admin logs for data connectors | Microsoft Learn
+# View admin logs for data connectors
 
 After you create a data connector to import non-Microsoft data to Microsoft Purview, you can monitor the daily import status of the connector by downloading the admin logs for the data connector.
 

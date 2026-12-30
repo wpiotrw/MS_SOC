@@ -1,58 +1,11 @@
 ---
-layout: Conceptual
 title: Customer Lockbox requests | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/customer-lockbox-requests
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-02-03T00:00:00.0000000Z
-ms.update-cycle: 180-days
-audience: Admin
-ms.topic: troubleshooting
-ms.service: purview
-ms.collection:
-- M365-subscription-management
-- Adm_O365
-- m365copilot
-- magic-ai-copilot
-search.appverid:
-- BCS160
-- MET150
-- MOE150
-ms.custom:
-- admindeeplinkMAC
-- sfi-ga-nochange
-- sfi-image-nochange
 description: Learn about Customer Lockbox requests that allow you to control how a Microsoft support engineer can access your data when you encounter an issue.
-locale: en-us
-document_id: ef2443c2-9c5f-bf1e-ea00-23e4b5cde92d
-document_version_independent_id: ef2443c2-9c5f-bf1e-ea00-23e4b5cde92d
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/customer-lockbox-requests.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: customer-lockbox-requests
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/customer-lockbox-requests.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/customer-lockbox-requests
 platformId: c139068b-91d5-965c-8c2a-82aa92d25115
 ---
 
-# Customer Lockbox requests | Microsoft Learn
+# Customer Lockbox requests
 
 This article provides deployment and configuration guidance for Customer Lockbox. Customer Lockbox supports requests to access data in Exchange Online, SharePoint, OneDrive, Teams, and Windows 365. Additionally, all Microsoft 365 Copilot interactions are covered by Customer Lockbox through the support available for Exchange Online. To recommend support for other services, submit a request at [Feedback Portal](https://feedbackportal.microsoft.com).
 

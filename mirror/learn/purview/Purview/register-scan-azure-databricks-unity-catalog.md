@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Connect to and manage Azure Databricks Unity Catalog in Microsoft Purview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-azure-databricks-unity-catalog
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: pragyarathi
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-map
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Learn how to use Microsoft Purview to scan and manage your Azure Databricks Unity Catalog.
-ms.custom: sfi-image-nochange, msecd-doc-authoring-1030
-locale: en-us
-document_id: 4b5f81de-b1bf-3528-f216-17a1acf8571f
-document_version_independent_id: 4b5f81de-b1bf-3528-f216-17a1acf8571f
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/register-scan-azure-databricks-unity-catalog.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: register-scan-azure-databricks-unity-catalog
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/register-scan-azure-databricks-unity-catalog.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/545d40c6-c50c-444b-b422-1c707eeab28e
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b908d601-32e8-445a-b044-a507b5d1689e
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-azure-databricks-unity-catalog
 platformId: dad34276-c59a-d3eb-720e-14b2bc6f0c55
 ---
 
-# Connect to and manage Azure Databricks Unity Catalog in Microsoft Purview | Microsoft Learn
+# Connect to and manage Azure Databricks Unity Catalog in Microsoft Purview
 
 Important
 

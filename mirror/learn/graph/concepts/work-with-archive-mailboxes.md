@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: Use mailbox import and export APIs with archive mailboxes (preview) - Microsoft Graph | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/graph/work-with-archive-mailboxes
-feedback_system: Standard
-feedback_product_url: https://developer.microsoft.com/graph/support
-breadcrumb_path: /graph/concepts/breadcrumb/toc.json
-author: Mekaus
-ms.author: MSGraphDocsVteam
-uhfHeaderId: MSDocsHeader-MSGraph
-ms.suite: microsoft-graph
-ms.subservice: outlook
-toc_preview: true
-recommendations: false
-ms.service: microsoft-graph
-ms.topic: how-to
 description: Learn how to discover an archive mailbox, manage its folders, and export and import archive mailbox items by using Microsoft Graph.
-ms.localizationpriority: medium
-ms.date: 2026-10-30T00:00:00.0000000Z
-ms.custom: msecd-doc-authoring-1032
-ai-usage: ai-generated
-locale: en-us
-document_id: d8b3670e-8b6b-0035-4a23-412384d310f4
-document_version_independent_id: d8b3670e-8b6b-0035-4a23-412384d310f4
-original_content_git_url: https://github.com/microsoftgraph/microsoft-graph-docs/blob/live/concepts/work-with-archive-mailboxes.md
-site_name: Docs
-depot_name: MSDN.microsoft-graph-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: work-with-archive-mailboxes
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: concepts/work-with-archive-mailboxes.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5fc61396-d075-4560-aece-fdbda73d243f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/aebdc4a3-c54b-4eea-94e3-663d5e166f57
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ad9437c1-8cda-4537-ad69-b4b263652e13
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1baec8e6-ab38-4b56-bb59-f6282d94f311
+canonicalUrl: https://learn.microsoft.com/en-us/graph/work-with-archive-mailboxes
 platformId: 38424198-797a-62f7-a6f1-5db069b1afa5
 ---
 
-# Use mailbox import and export APIs with archive mailboxes (preview) - Microsoft Graph | Microsoft Learn
+# Use mailbox import and export APIs with archive mailboxes (preview) - Microsoft Graph
 
 Use the Microsoft Graph beta mailbox import and export APIs to find an Exchange archive mailbox, manage its folders, and import or export items.
 
@@ -536,6 +498,10 @@ Prefer: odata.track-changes
 ```
 
 ## Common questions
+
+### Are immutable IDs supported in archive mailboxes?
+
+No. Immutable IDs remain unchanged when items move between folders within the same mailbox, but change when items move across mailboxes. Archived items can move internally between the main and auxiliary archive mailboxes. As a result, immutable IDs can't provide stable identifiers for archive content.
 
 ### Do I need to discover all auxiliary archive mailboxes?
 

@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Zoom connector setup for Microsoft Purview Compliance Manager | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/compliance-manager-connectors-zoom
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2025-02-25T00:00:00.0000000Z
-audience: Admin
-ms.topic: install-set-up-deploy
-ms.service: purview
-ms.subservice: purview-compliance-manager
-ms.collection:
-- purview-compliance
-- m365solution-compliancemanager
-- m365initiative-compliance
-search.appverid:
-- MOE150
-- MET150
 description: Configure settings in your Zoom accounts in order to activate connectors for Microsoft Purview Compliance Manager.
-locale: en-us
-document_id: 00494569-9379-7f12-7dcc-15a7daf09244
-document_version_independent_id: 00494569-9379-7f12-7dcc-15a7daf09244
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/compliance-manager-connectors-zoom.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: compliance-manager-connectors-zoom
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/compliance-manager-connectors-zoom.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/eab1aabc-e18c-405b-ac29-e35eb0b15e3b
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/574d2eb1-e22a-49c0-b4eb-64e86dbeee6b
+canonicalUrl: https://learn.microsoft.com/en-us/purview/compliance-manager-connectors-zoom
 platformId: f0204173-242c-0b77-cd26-5fd65af43834
 ---
 
-# Zoom connector setup for Microsoft Purview Compliance Manager | Microsoft Learn
+# Zoom connector setup for Microsoft Purview Compliance Manager
 
 Follow the instructions on this page to enable the connection between your Zoom account and the Compliance Manager connector for Zoom.
 

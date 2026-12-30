@@ -1,45 +1,11 @@
 ---
-layout: Conceptual
 title: Workflows in Microsoft Purview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/concept-workflow
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: This article describes workflows in Microsoft Purview, the roles they play, and who can create and manage them.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: nayenama
-ms.service: purview
-ms.subservice: purview-data-map-classic
-ms.topic: article
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: template-concept, msecd-doc-authoring-1030
-locale: en-us
-document_id: e7dd1fed-e67f-80b2-2348-cdac31743285
-document_version_independent_id: e7dd1fed-e67f-80b2-2348-cdac31743285
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/legacy/concept-workflow.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: legacy/concept-workflow
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/legacy/concept-workflow.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/concept-workflow
 platformId: d59887ba-9b52-261b-1704-da1ce5371cef
 ---
 
-# Workflows in Microsoft Purview | Microsoft Learn
+# Workflows in Microsoft Purview
 
 Important
 

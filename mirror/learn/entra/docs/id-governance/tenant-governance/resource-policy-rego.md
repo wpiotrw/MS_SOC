@@ -1,47 +1,11 @@
 ---
-layout: Conceptual
 title: Author Microsoft Entra resource policies with Rego (preview) - Microsoft Entra ID Governance | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/id-governance/tenant-governance/resource-policy-rego
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-author: OWinfreyATL
-ms.author: owinfrey
-ms.service: entra-id-governance
-manager: dougeby
 description: Learn the Rego structure, normalized request input, applicability rules, parameters, and Microsoft Graph read functions used by resource policies.
-ms.topic: concept-article
-ms.date: 2026-11-19T00:00:00.0000000Z
-ai-usage: ai-generated
-ms.custom: msecd-doc-authoring-1030
-locale: en-us
-document_id: 3932a5c8-2c57-a6c2-dad2-7c2848812c60
-document_version_independent_id: 3932a5c8-2c57-a6c2-dad2-7c2848812c60
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/id-governance/tenant-governance/resource-policy-rego.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: id-governance/tenant-governance/resource-policy-rego
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/id-governance/tenant-governance/resource-policy-rego.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/540ac133-a371-4dbb-8f94-28d6cc77a70b
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5fc61396-d075-4560-aece-fdbda73d243f
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c6f99e62-1cf6-4b71-af9b-649b05f80cce
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/60bfc045-f127-4841-9d00-ea35495a5800
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ad9437c1-8cda-4537-ad69-b4b263652e13
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3f56b378-07a9-4fa1-afe8-9889fdc77628
+canonicalUrl: https://learn.microsoft.com/en-us/entra/id-governance/tenant-governance/resource-policy-rego
 platformId: 9905f387-4885-3b66-9fde-b4282f1dfcc6
 ---
 
-# Author Microsoft Entra resource policies with Rego (preview) - Microsoft Entra ID Governance | Microsoft Learn
+# Author Microsoft Entra resource policies with Rego (preview) - Microsoft Entra ID Governance
 
 Use [Rego](https://www.openpolicyagent.org/docs/policy-language) to author a custom Microsoft Entra resource policy when a built-in policy doesn't meet your requirements. Rego evaluates structured data against declarative rules. Resource policy uses those rules to identify noncompliant Microsoft Graph requests.
 
@@ -154,7 +118,9 @@ The `deny` rule can return a Boolean or an object with a Boolean `result` and a 
 
 The rule doesn't determine whether the request is blocked. The assignment's `enforcementMode` controls that behavior. See [How resource policy evaluation works](resource-policy-evaluation).
 
-Write reasons that explain how to correct the request. Don't include sensitive resource data or credentials in reason text.
+Note
+
+Write reasons that explain how to correct the request. Don't include sensitive resource data or credentials in reason text: it's returned to users when a policy blocks a request and included in the policy details of evaluation log events, subject to logging limits.
 
 ## Normalized request input
 
@@ -330,7 +296,12 @@ Note
 
 This fragment focuses on fetching and processing a collection. It assumes applicability is already restricted to owner-reference deletion and that the required normalized request keys are present. Policy metadata, applicability rules, and additional input and response checks aren't shown. It doesn't follow paged results or provide an atomic guarantee against concurrent owner changes.
 
-Additional reads increase latency and consume Microsoft Graph request capacity. Request only the properties you need, prefer a specific resource to a collection, and don't rely on paging. Keep calls within the [additional-read limits](resource-policy-service-limits#additional-read-limits).
+**Additional read considerations**
+
+- Live reads of entities or entity collections require `$select` with explicit properties when the entity type has selectable properties. Wildcards aren't supported. Direct property and `/$ref` requests don't require a root `$select`. Expanded entities also require explicit selections, except for count-only expansions. Simulated fetch responses don't enforce these requirements.
+- Additional reads increase latency and consume Microsoft Graph request capacity. Request only the properties you need, prefer a specific resource to a collection, and don't rely on paging. Keep calls within the [additional-read limits](resource-policy-service-limits#additional-read-limits).
+- The [privileged-read application](resource-policy-privileged-read-app) can access data that the request caller can't. A policy can expose that data in its results, such as denial reasons. Grant the application only the read permissions your policies need, and don't include sensitive data in reasons.
+- To use [evaluatePolicy](/en-us/graph/api/resourcepolicyroot-evaluatepolicy?view=graph-rest-beta&amp;preserve-view=true) with live `fetchAsPolicy()` reads, the calling app needs `ResourcePolicyDefinition.ReadWrite.All` in addition to `ResourcePolicyEvaluation.Read.All`. For delegated access, the signed-in user also needs the [Resource Policy Administrator](../../identity/role-based-access-control/permissions-reference#resource-policy-administrator) or [Global Administrator](../../identity/role-based-access-control/permissions-reference#global-administrator) role. The additional permission and roles aren't required for simulated fetch responses.
 
 ## Test before assignment
 

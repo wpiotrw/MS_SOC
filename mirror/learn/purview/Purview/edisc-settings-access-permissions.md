@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about access and permission settings in eDiscovery cases | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-settings-access-permissions
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about access and permission settings in eDiscovery cases.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-09-18T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-locale: en-us
-document_id: 3310d81f-87b3-21b3-8575-f22c6ccbd860
-document_version_independent_id: 3310d81f-87b3-21b3-8575-f22c6ccbd860
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/edisc-settings-access-permissions.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: edisc-settings-access-permissions
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/edisc-settings-access-permissions.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/03921bea-3752-4ddc-98c2-5aa70db91565
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/09911d3e-3eb9-4c8d-ab86-ce80d8d36bbd
+canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-settings-access-permissions
 platformId: c1cde7d0-c12e-65d1-c132-9b3616128ab4
 ---
 
-# Learn about access and permission settings in eDiscovery cases | Microsoft Learn
+# Learn about access and permission settings in eDiscovery cases
 
 Access and permission settings in eDiscovery let you add or remove users to a case, manage role group membership for a case, and add people outside your organization as guest users for a case.
 

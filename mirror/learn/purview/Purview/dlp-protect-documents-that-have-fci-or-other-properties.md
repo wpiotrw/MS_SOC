@@ -1,50 +1,11 @@
 ---
-layout: Conceptual
 title: Create a DLP policy to protect documents | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-protect-documents-that-have-fci-or-other-properties
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-05-12T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-search.appverid:
-- MET150
-ms.collection:
-- purview-compliance
-ms.custom:
-- seo-marvel-apr2020
-- admindeeplinkMAC
-- admindeeplinkSPO
 description: Learn how to use a data loss prevention (DLP) policy to protect documents that have properties from a third-party system.
-ROBOTS: NOINDEX
-locale: en-us
-document_id: fdd31cd1-9e14-1b61-86a2-6c4dbeae22d9
-document_version_independent_id: fdd31cd1-9e14-1b61-86a2-6c4dbeae22d9
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-protect-documents-that-have-fci-or-other-properties.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-protect-documents-that-have-fci-or-other-properties
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-protect-documents-that-have-fci-or-other-properties.md
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-protect-documents-that-have-fci-or-other-properties
 platformId: b291beb6-0f56-835a-1e69-89a20ddfa451
 ---
 
-# Create a DLP policy to protect documents | Microsoft Learn
+# Create a DLP policy to protect documents
 
 Microsoft Purview Data Loss Prevention (DLP) policies can use classification properties or item properties to identify sensitive items. For example you can use:
 

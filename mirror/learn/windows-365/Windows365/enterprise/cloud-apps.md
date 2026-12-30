@@ -1,40 +1,11 @@
 ---
-layout: Conceptual
 title: Windows 365 Cloud Apps | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/windows-365/enterprise/cloud-apps
-breadcrumb_path: /windows-365/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedbackportal.microsoft.com/feedback/forum/6ab53114-95ab-ec11-9840-000d3a1c7d74
-uhfHeaderId: MSDocsHeader-Windows365
 description: Learn about Windows 365 Cloud Apps.
-author: serenaz
-ms.author: sezhen
-ms.service: windows-365
-ms.topic: concept-article
-ms.date: 2026-10-15T00:00:00.0000000Z
-locale: en-us
-document_id: 78025fdd-95e0-e8ca-3e98-ec4d961ebe11
-document_version_independent_id: 78025fdd-95e0-e8ca-3e98-ec4d961ebe11
-original_content_git_url: https://github.com/MicrosoftDocs/windows-cloud-pr/blob/live/Windows365/enterprise/cloud-apps.md
-site_name: Docs
-depot_name: Learn.Windows365
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: enterprise/cloud-apps
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Windows365/enterprise/cloud-apps.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/72cb4d1c-66f7-4281-99d5-e04a64d084fc
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d9ebaec0-4879-449e-9781-0afdce99fe0a
+canonicalUrl: https://learn.microsoft.com/en-us/windows-365/enterprise/cloud-apps
 platformId: 516d66ee-7808-8fb2-e7e8-99d27c7b2451
 ---
 
-# Windows 365 Cloud Apps | Microsoft Learn
+# Windows 365 Cloud Apps
 
 Windows 365 Cloud Apps allow administrators to give users secure access to individual apps hosted on a Cloud PC, without requiring a dedicated Cloud PC for every user. Windows 365 Cloud Apps run on Windows 365 Flex Cloud PCs in Shared mode, so [Windows 365 Flex licenses](/en-us/windows-365/enterprise/windows-365-flex-license) are required to use Cloud Apps.
 
@@ -92,7 +63,7 @@ To delete Cloud Apps, you need to delete the Cloud App provisioning policy assig
 
 Since Cloud Apps run on [Windows 365 Flex Cloud PCs in Shared mode](/en-us/windows-365/enterprise/introduction-windows-365-flex), the same management and end-user experiences that apply to Windows 365 Flex shared Cloud PCs also apply to Cloud Apps. For example:
 
-- The maximum number of active Windows 365 Cloud App sessions for a provisioning policy is equal to the number of Windows 365 Flex licenses that you assign to that specific policy. You can monitor concurrency in the [Connected Windows 365 Flex Cloud PCs report](/en-us/windows-365/enterprise/report-connected-windows-365-flex-cloud-pcs).
+- The number of concurrent Windows 365 Cloud App sessions supported by a provisioning policy depends on the number of fully provisioned Flex Cloud PCs in shared mode available in that policy. Each Cloud PC supports one connected user at a time and requires a Windows 365 Flex license. To access a Cloud App, a user must have an available Cloud PC associated with their Cloud Apps assignment. Cloud PCs in other provisioning policies that the user cannot access are not available for their sessions, even when those Cloud PCs are idle. You can monitor concurrent usage with the [Connected Windows 365 Flex Cloud PCs report](/en-us/windows-365/enterprise/report-connected-windows-365-flex-cloud-pcs).
 - All settings applied to the underlying Windows 365 Flex Cloud PCs, such as [redirections](/en-us/windows-365/enterprise/manage-rdp-device-redirections) or [idle timeout settings](/en-us/windows-365/enterprise/windows-365-flex-cloud-pc-session-time-limits), also apply to Cloud Apps.
 
 ## Connect to Cloud Apps

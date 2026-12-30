@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Review Microsoft Teams content in a review set in eDiscovery | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-review-set-teams-data
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Choose how you group and view Microsoft Teams content in an eDiscovery review set.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2025-06-20T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-ms.custom: sfi-image-nochange
-locale: en-us
-document_id: c6154103-35ba-5c74-80f8-a4e3fef66014
-document_version_independent_id: c6154103-35ba-5c74-80f8-a4e3fef66014
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/edisc-review-set-teams-data.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: edisc-review-set-teams-data
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/edisc-review-set-teams-data.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
+canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-review-set-teams-data
 platformId: fcdfda84-42ec-417e-2ab8-59d50d775527
 ---
 
-# Review Microsoft Teams content in a review set in eDiscovery | Microsoft Learn
+# Review Microsoft Teams content in a review set in eDiscovery
 
 After you add Microsoft Teams content to a review set, review the content for its relevance to your investigation and remove any irrelevant content. To review Teams content, you need to understand how eDiscovery processes Teams meeting, chat conversations, and attachments when adding them to a review set. The following processing of Teams content takes place:
 

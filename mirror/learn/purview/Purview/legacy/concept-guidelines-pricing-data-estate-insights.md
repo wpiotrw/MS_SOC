@@ -1,45 +1,11 @@
 ---
-layout: Conceptual
 title: Pricing guidelines for the classic Data Estate Insights | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/concept-guidelines-pricing-data-estate-insights
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: This article provides a guideline to understand pricing for the classic Data Estate Insights components of Microsoft Purview in the classic Microsoft Purview governance portal.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: suvirdi
-ms.service: purview
-ms.subservice: purview-data-governance-classic
-ms.topic: article
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: ignite-fall-2021, msecd-doc-authoring-1030
-locale: en-us
-document_id: 20b42134-e78b-dc9a-b03e-cf095f450775
-document_version_independent_id: 20b42134-e78b-dc9a-b03e-cf095f450775
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/legacy/concept-guidelines-pricing-data-estate-insights.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: legacy/concept-guidelines-pricing-data-estate-insights
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/legacy/concept-guidelines-pricing-data-estate-insights.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/concept-guidelines-pricing-data-estate-insights
 platformId: 80dc4f4a-127e-f454-eac9-1b81f8e60e85
 ---
 
-# Pricing guidelines for the classic Data Estate Insights | Microsoft Learn
+# Pricing guidelines for the classic Data Estate Insights
 
 Important
 

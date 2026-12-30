@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Document metadata fields in eDiscovery | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-ref-document-metadata-fields
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: This article defines the metadata fields for documents in Microsoft Purview eDiscovery.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-04-02T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-ai-usage: ai-assisted
-locale: en-us
-document_id: 91d686f9-8a92-1720-c311-cefd0c0e49af
-document_version_independent_id: 91d686f9-8a92-1720-c311-cefd0c0e49af
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/edisc-ref-document-metadata-fields.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: edisc-ref-document-metadata-fields
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/edisc-ref-document-metadata-fields.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-ref-document-metadata-fields
 platformId: 580f1212-7980-68bd-b2e1-a166ae10df7b
 ---
 
-# Document metadata fields in eDiscovery | Microsoft Learn
+# Document metadata fields in eDiscovery
 
 The following table lists the metadata fields for documents in [Microsoft Purview eDiscovery](edisc). For more information about searchable properties when searching Microsoft 365 content locations when you're collecting data for an eDiscovery case, see [Create a search query for a case in eDiscovery](edisc-search-query).
 

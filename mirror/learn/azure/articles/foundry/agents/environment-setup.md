@@ -1,62 +1,11 @@
 ---
-layout: Conceptual
 title: Set up your environment for Foundry Agent Service - Microsoft Foundry | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/agents/environment-setup
-breadcrumb_path: ../../breadcrumb/azure-ai/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/133/azure
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure-ai-foundry
-ms.suite: office
-author: sdgilley
-learn_banner_products:
-- azure
-manager: mcleans
-ms.author: sgilley
-ms.collection: ce-skilling-ai-copilot
-ms.update-cycle: 90-days
-ms.service: microsoft-foundry
 description: Learn how to set up your Foundry Agent Service environment, choose between basic and standard setup, and configure the required Azure resources and roles.
-ms.reviewer: fosteramanda
-ms.subservice: foundry-agent-service
-ms.topic: how-to
-ms.date: 2026-11-15T00:00:00.0000000Z
-ms.custom:
-- azure-ai-agents
-- classic-and-new
-- doc-kit-assisted
-ai-usage: ai-assisted
-locale: en-us
-document_id: 5663f66c-0b3a-de3f-7fa5-ff0dae019fa7
-document_version_independent_id: c7be3659-d028-97dc-3eae-00c5f4b0ee4b
-original_content_git_url: https://github.com/MicrosoftDocs/azure-ai-docs-pr/blob/live/articles/foundry/agents/environment-setup.md
-site_name: Docs
-depot_name: Learn.azure-ai
-page_type: conceptual
-toc_rel: ../toc.json
-asset_id: foundry/agents/environment-setup
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/foundry/agents/environment-setup.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/64b65f6c-101f-411a-9b83-9f577fab52d0
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/fbc448d8-f51b-49e6-a28d-b0ed67a9b6ee
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1a667fd1-8145-4b11-af0f-9f5de205a6e5
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/a2d547e1-b5e2-4f22-ada5-397b95fd90be
+canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/agents/environment-setup
 platformId: ae120f0c-d094-4676-97b3-cbf0232d0a0f
 ---
 
-# Set up your environment for Foundry Agent Service - Microsoft Foundry | Microsoft Learn
+# Set up your environment for Foundry Agent Service - Microsoft Foundry
 
 In this article, you deploy the infrastructure needed to create agents with Foundry Agent Service. After completing this setup, you can create and configure agents using either the SDK of your choice or the Foundry portal.
 
@@ -100,46 +49,47 @@ To get started, you need a Microsoft Foundry resource and a Foundry project. Age
 
 ### Choose your setup
 
-Agent Service offers three environment configuration modes to suit different needs:
+Basic and standard setup differ in who owns the Agent Service data resources.
 
-- **Basic Setup**:
+- **Basic setup**: Microsoft provides and manages the Agent Service data resources, such as storage for conversations, files, and vector stores. Choose basic setup to get started quickly when you don't need to own or directly administer those resources.
+- **Standard setup**: You provide your own Azure Storage, Azure Cosmos DB, and Foundry IQ (Azure AI Search) resources. Choose standard setup when you need direct control of these resources, such as customer-managed keys (CMK) and storage-level governance.
 
-    This setup is compatible with OpenAI Assistants and manages agent states using the platform's built-in storage. It includes the same tools and capabilities as the Assistants API, with added support for non-OpenAI models and tools such as Foundry IQ, and Bing.
-- **Standard Setup**:
+Your environment involves three separate choices:
 
-    Includes everything in the basic setup and fine-grained control over your data by allowing you to use your own Azure resources. All customer data—including files, threads, and vector stores—are stored in your own Azure resources, giving you full ownership and control.
-- **Standard Setup with Bring Your Own (BYO) Virtual Network**:
+- **Agent type** (prompt or hosted): whether you define the agent through prompts and tool configuration or bring your own code.
+- **Setup** (basic or standard): who owns the Agent Service data resources.
+- **Networking**: how access is isolated.
 
-    Includes everything in the Standard Setup, with the added ability to operate entirely within your own virtual network. This setup supports Bring Your Own Virtual Network (BYO virtual network), allowing for strict control over data movement and helping prevent data exfiltration by keeping traffic confined to your network environment.
-
-Important
-
-**Standard setups require you to Bring Your Own (BYO) resources so that all agent data stays in your Azure tenant.**
-
-BYO resources include: Azure Storage, Foundry IQ, and Azure Cosmos DB.
-
-All data processed by Foundry Agent Service is automatically stored at rest in these resources, helping you meet compliance requirements and enterprise security standards.
-
-### Compare setup options
+Both setups support private endpoints and virtual network isolation, so a bring-your-own (BYO) virtual network requirement alone doesn't require standard setup. Basic setup with a virtual network works when Microsoft-managed storage is acceptable. For more information, see [Networking options for Foundry Agent Service](concepts/networking-options).
 
 Note
 
-Private Network Isolation in the following table refers to Secured Agent outbound communication. Bring your own (BYO) virtual network works with both setups. With basic setup, your agents use platform-managed data resources ([`11-private-network-basic-vnet`](https://github.com/microsoft-foundry/foundry-samples/tree/main/infrastructure/infrastructure-setup-bicep/11-private-network-basic-vnet)). With standard setup, your agents use your own data resources ([`15-private-network-standard-agent-setup`](https://github.com/microsoft-foundry/foundry-samples/tree/main/infrastructure/infrastructure-setup-bicep/15-private-network-standard-agent-setup)). For more information, see [Networking options for Foundry Agent Service](concepts/networking-options#bring-your-own-virtual-network-requirements).
+Individual agent capabilities can have additional storage behavior and limits. For example, hosted agents have runtime and durable-state storage with their own storage semantics.
 
-Inbound secured communication can be applied to all of setups below, by adding a private endpoint and disabling the inbound public access for your Foundry Account.
+For details, see [Where Agent Service stores your data](concepts/limits-quotas-regions#where-agent-service-stores-your-data), [Session storage](concepts/hosted-agents#session-storage), and [Durable state store for hosted agents](concepts/agent-state-store).
 
-| Use Cases | Basic Setup | Standard Setup with Public Networking | Standard Setup with Private Networking |
-| --- | --- | --- | --- |
-| Get started quickly without managing resources | ✅ |  |  |
-| All conversation history, file, and vector stores are stored in your own resources |  | ✅ | ✅ |
-| Support for Customer Managed Keys (CMK) |  | ✅ | ✅ |
-| Private Network Isolation (Bring your own virtual network) | ✅ (with platform-managed data resources) |  | ✅ |
+### Compare setup options
+
+| Capability | Basic | Standard |
+| --- | --- | --- |
+| Agent Service data resources | Microsoft-managed | Customer-owned |
+| Private endpoint or virtual network isolation | Yes | Yes |
+| Customer-managed keys for eligible Agent Service data | No | Yes (on your resources) |
+| Direct administration of storage | No | Yes |
+
+Common private networking templates include:
+
+- Basic setup with a private endpoint for inbound access only (agent egress stays public): [`10-private-network-basic`](https://github.com/microsoft-foundry/foundry-samples/tree/main/infrastructure/infrastructure-setup-bicep/10-private-network-basic)
+- Basic setup with a BYO virtual network: [`11-private-network-basic-vnet`](https://github.com/microsoft-foundry/foundry-samples/tree/main/infrastructure/infrastructure-setup-bicep/11-private-network-basic-vnet)
+- Standard setup with a BYO virtual network: [`15-private-network-standard-agent-setup`](https://github.com/microsoft-foundry/foundry-samples/tree/main/infrastructure/infrastructure-setup-bicep/15-private-network-standard-agent-setup)
+
+For all options, including a managed virtual network, see [Networking options by scenario](concepts/networking-options#networking-options-by-scenario). For requirements, see [Bring-your-own virtual network requirements](concepts/networking-options#bring-your-own-virtual-network-requirements).
 
 ### Deployment options
 
-To customize these templates, see [use your own resources](how-to/use-your-own-resources).
+To customize the basic or standard setup templates, see [Use your own resources](how-to/use-your-own-resources).
 
-If you want support for Private Network Isolation, see [network-secured setup](how-to/virtual-networks) for more information on how to bring your own virtual network.
+To add network isolation to either setup, see [Networking options for Foundry Agent Service](concepts/networking-options). For standard setup with a BYO virtual network, see [Set up private networking](how-to/virtual-networks).
 
 | Description and Autodeploy | Diagram (click to zoom in) |
 | --- | --- |

@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Revoke email encrypted by Advanced Message Encryption | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/revoke-ome-encrypted-mail
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-encryption
-ms.date: 2026-06-26T00:00:00.0000000Z
-ms.collection:
-- purview-compliance
-search.appverid:
-- MET150
 description: As an administrator and as a message sender, you can revoke certain emails that were encrypted with Microsoft Purview Advanced Message Encryption.
-ms.custom: sfi-ga-nochange, msecd-doc-authoring-1014
-ai-usage: ai-assisted
-locale: en-us
-document_id: 9a1ee0c9-ed28-cb9d-3b74-583ca0dee4a9
-document_version_independent_id: 9a1ee0c9-ed28-cb9d-3b74-583ca0dee4a9
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/revoke-ome-encrypted-mail.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: revoke-ome-encrypted-mail
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/revoke-ome-encrypted-mail.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/3e34b70d-bca0-4369-a01b-71d1edfd427b
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8ca32b3f-fa14-46df-b09a-9c4a591d6396
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
+canonicalUrl: https://learn.microsoft.com/en-us/purview/revoke-ome-encrypted-mail
 platformId: 40f6d439-293b-c5b5-8e5c-9ce48883a140
 ---
 
-# Revoke email encrypted by Advanced Message Encryption | Microsoft Learn
+# Revoke email encrypted by Advanced Message Encryption
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

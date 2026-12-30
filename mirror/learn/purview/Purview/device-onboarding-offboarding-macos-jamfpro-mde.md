@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Onboard and offboard macOS devices into Purview solutions using Jamf Pro for Microsoft Defender for Endpoint customers | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/device-onboarding-offboarding-macos-jamfpro-mde
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords: NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2024-06-26T00:00:00.0000000Z
-audience: ITPro
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-device-onboarding
-ms.collection:
-- purview-compliance
-search.appverid:
-- MET150
 description: Learn how to onboard and offboard macOS devices into Microsoft Purview solutions using Jamf Pro for Microsoft Defender for Endpoint customers
-locale: en-us
-document_id: 67f74048-da00-ac3e-14d0-8e74bbaabe2b
-document_version_independent_id: 67f74048-da00-ac3e-14d0-8e74bbaabe2b
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/device-onboarding-offboarding-macos-jamfpro-mde.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: device-onboarding-offboarding-macos-jamfpro-mde
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/device-onboarding-offboarding-macos-jamfpro-mde.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8b9ae643-2e85-42b8-beb2-eef4bae8c4bc
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/e047e27d-b5f3-43a8-b4b0-4f6dca95e7c9
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-2PlusCloud:
-- Power
-- Azure
-- M365
+canonicalUrl: https://learn.microsoft.com/en-us/purview/device-onboarding-offboarding-macos-jamfpro-mde
 platformId: 7b3e4721-b4df-5e8d-45ea-457a0a237875
 ---
 
-# Onboard and offboard macOS devices into Purview solutions using Jamf Pro for Microsoft Defender for Endpoint customers | Microsoft Learn
+# Onboard and offboard macOS devices into Purview solutions using Jamf Pro for Microsoft Defender for Endpoint customers
 
 You can use Jamf Pro to onboard macOS devices into Microsoft Purview solutions.
 

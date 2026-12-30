@@ -1,61 +1,11 @@
 ---
-layout: Conceptual
 title: Get started with Insider Risk Management | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-configure
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Configure Insider Risk Management in your organization.
-keywords: Microsoft 365, Microsoft Purview, insider risk, risk management, compliance
-ms.service: purview
-ms.subservice: purview-insider-risk-management
-ms.topic: get-started
-f1.keywords:
-- NOCSH
-ms.author: joibarr
-author: k-reagle
-manager: laurawi
-ms.date: 2026-11-13T00:00:00.0000000Z
-audience: itpro
-ms.collection:
-- highpri
-- purview-compliance
-- m365solution-insiderrisk
-- m365initiative-compliance
-- highpri
-ms.custom:
-- admindeeplinkCOMPLIANCE
-- sfi-ga-nochange
-- msecd-doc-authoring-1032
-ai-usage: ai-assisted
-locale: en-us
-document_id: 9ae0ab35-8913-1821-5588-6481b8303445
-document_version_independent_id: 9ae0ab35-8913-1821-5588-6481b8303445
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/insider-risk-management-configure.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: insider-risk-management-configure
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/insider-risk-management-configure.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-configure
 platformId: 66f7c5b0-e0e8-3df7-7fa0-d61dc8477d47
 ---
 
-# Get started with Insider Risk Management | Microsoft Learn
+# Get started with Insider Risk Management
 
 Important
 
@@ -409,6 +359,8 @@ To create a custom trigger or indicator for a non-Microsoft workload, see [Custo
     Important
 
     If you're unable to select a listed indicator or sequence, it's because they aren't currently enabled for your organization. To make them available to select and assign to the policy, select the **Turn on indicators** prompt.
+
+    **Select all non-Microsoft 365 triggers** might still appear selected. The selected parent checkbox doesn't enable the unavailable individual triggers. If no individual non-Microsoft 365 triggers are selected, the policy is created without those triggers configured.
 
     If you select other policy templates, custom triggering events aren't supported. The built-in policy triggering events apply. Skip to Step 15 without defining policy attributes.
 13. If you select the *Data leaks by risky users* or *Security policy violations by risky users* templates, you see options on the **Triggers for this policy** page for integration with Communication Compliance and HR data connector events. You can assign risk scores when users send messages that contain potentially threatening, harassing, or discriminatory language or bring users into the policy scope after risky user events are reported in your HR system. If you select the **Risk triggers from Communication Compliance (preview)** option, you can accept the default Communication Compliance policy (automatically created), choose a previously created policy scope for this trigger, or create another scoped policy. If you select **HR data connector events**, you must configure an HR data connector for your organization.

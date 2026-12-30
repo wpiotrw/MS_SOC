@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Increase the Recoverable Items quota for mailboxes on hold | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-increase-the-recoverable-quota-for-mailboxes-on-hold
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Enable the archive mailbox and turn on auto-expanding archiving to increase the size of the Recoverable Items folder for a mailbox in Microsoft 365.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2024-10-31T00:00:00.0000000Z
-ROBOTS: NOINDEX, NOFOLLOW
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-locale: en-us
-document_id: 9b2ef6b7-c6cf-6331-7999-c3aeb0fdeee0
-document_version_independent_id: 9b2ef6b7-c6cf-6331-7999-c3aeb0fdeee0
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ediscovery-increase-the-recoverable-quota-for-mailboxes-on-hold.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ediscovery-increase-the-recoverable-quota-for-mailboxes-on-hold
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ediscovery-increase-the-recoverable-quota-for-mailboxes-on-hold.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cf9b82c5-b6dc-45f3-b005-b1bc5fc03bea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0c85d34e-bfd2-4466-957c-f0b61e9692df
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-increase-the-recoverable-quota-for-mailboxes-on-hold
 platformId: de611cef-6a85-3d10-c9e1-4f5d7276a896
 ---
 
-# Increase the Recoverable Items quota for mailboxes on hold | Microsoft Learn
+# Increase the Recoverable Items quota for mailboxes on hold
 
 Caution
 

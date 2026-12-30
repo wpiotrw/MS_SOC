@@ -1,60 +1,11 @@
 ---
-layout: Conceptual
 title: Manage holds in eDiscovery (Premium) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-managing-holds
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to place holds on custodians and their data sources to preserve relevant content for your eDiscovery (Premium) case.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2024-10-31T00:00:00.0000000Z
-ROBOTS: NOINDEX, NOFOLLOW
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- highpri
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-ms.custom:
-- seo-marvel-mar2020
-- admindeeplinkMAC
-locale: en-us
-document_id: 206603ce-6495-2af5-edd8-4e6c7b7802e9
-document_version_independent_id: 206603ce-6495-2af5-edd8-4e6c7b7802e9
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ediscovery-managing-holds.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ediscovery-managing-holds
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ediscovery-managing-holds.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-managing-holds
 platformId: 0b3b2b80-3266-b94f-1c7e-a1965d272528
 ---
 
-# Manage holds in eDiscovery (Premium) | Microsoft Learn
+# Manage holds in eDiscovery (Premium)
 
 Caution
 

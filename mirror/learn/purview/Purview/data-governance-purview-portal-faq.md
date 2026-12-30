@@ -1,66 +1,11 @@
 ---
-layout: FAQ
 title: Frequently asked questions for data governance in the new Microsoft Purview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-governance-purview-portal-faq
-summary: >
-  <div class="IMPORTANT">
-
-  <p>Important</p>
-
-  <p><strong>Retirement of Microsoft Purview data governance capabilities only</strong></p>
-
-  <p>Microsoft Purview Unified Catalog and classic Microsoft Purview data governance capabilities (formerly Azure Purview) are being retired. <strong>Microsoft Purview as a whole is not being retired. Microsoft Purview data security and compliance capabilities are not affected by this announcement, and Microsoft will continue investing in them.</strong></p>
-
-  <p>Microsoft is consolidating its <strong>data governance</strong> capabilities in Microsoft Fabric. New Microsoft Purview data governance accounts can no longer be created, and existing data governance capabilities will remain in maintenance mode through November 12, 2027.</p>
-
-  <p>For retirement timelines, transition guidance, and recommended next steps, see the <a href="https://aka.ms/DG-Deprecation">Microsoft Purview data governance retirement announcement</a>.</p>
-
-  </div>
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: jife
-audience: Admin
-ms.topic: faq
-ms.service: purview
-ms.subservice: purview-data-governance
-ms.collection: M365-security-compliance
-search.appverid:
-- MOE150
-- MET150
 description: Get answers to common questions about data governance in the new Microsoft Purview portal or upgrading an existing account to the new experience.
-locale: en-us
-document_id: 9c062307-ba27-2bbf-6baa-bdde4e8b93e3
-document_version_independent_id: 9c062307-ba27-2bbf-6baa-bdde4e8b93e3
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-governance-purview-portal-faq.yml
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: faq
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-governance-purview-portal-faq
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-governance-purview-portal-faq.yml
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-governance-purview-portal-faq
 platformId: 5c140e45-7365-c3cd-6b04-5528c3574577
 ---
 
-# Frequently asked questions for data governance in the new Microsoft Purview | Microsoft Learn
+# Frequently asked questions for data governance in the new Microsoft Purview
 
 Important
 

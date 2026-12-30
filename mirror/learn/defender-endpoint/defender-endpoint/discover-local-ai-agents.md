@@ -1,47 +1,11 @@
 ---
-layout: Conceptual
 title: Discover local AI agents with Microsoft Defender for Endpoint - Microsoft Defender for Endpoint | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-endpoint/discover-local-ai-agents
-author: lwainstein
-ms.author: lwainstein
-breadcrumb_path: /defender-endpoint/breadcrumb/toc.json
-feedback_system: Standard
-permissioned-type: public
-feedback_product_url: https://techcommunity.microsoft.com/t5/security-compliance-and-identity/ct-p/MicrosoftSecurityandCompliance
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
 description: Learn how to discover, view, and investigate local AI agents on Windows and macOS devices by using Microsoft Defender.
-ms.service: defender-endpoint
-ms.topic: how-to
-ms.custom: msecd-doc-authoring-1030
-ms.date: 2026-11-02T00:00:00.0000000Z
-ai-usage: ai-assisted
-locale: en-us
-document_id: 3ab263d3-69ba-bccb-3caf-8a3d135be6b6
-document_version_independent_id: 3ab263d3-69ba-bccb-3caf-8a3d135be6b6
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-endpoint/discover-local-ai-agents.md
-site_name: Docs
-depot_name: Learn.defender-endpoint
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: discover-local-ai-agents
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-endpoint/discover-local-ai-agents.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8b9ae643-2e85-42b8-beb2-eef4bae8c4bc
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c671beaa-a830-4c9f-aceb-97379ee031ca
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/e047e27d-b5f3-43a8-b4b0-4f6dca95e7c9
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8921374c-4dbe-4ed0-b011-a39e18bfbd98
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
+canonicalUrl: https://learn.microsoft.com/en-us/defender-endpoint/discover-local-ai-agents
 platformId: 02bd370a-d6ee-28a3-0704-0b8885819855
 ---
 
-# Discover local AI agents with Microsoft Defender for Endpoint - Microsoft Defender for Endpoint | Microsoft Learn
+# Discover local AI agents with Microsoft Defender for Endpoint - Microsoft Defender for Endpoint
 
 Microsoft Defender discovers supported AI agents and their MCP servers on onboarded devices. It surfaces these agents in the AI agent inventory and advanced hunting. To learn how discovery works, see the [discovery overview](local-agent-discovery-overview). For agent and MCP coverage by operating system, see the [support matrix](ai-agent-support-matrix).
 
@@ -56,13 +20,14 @@ Before you can discover local AI agents on endpoints, make sure you meet the fol
 - Your environment is in the commercial cloud. Sovereign and national clouds aren't supported.
 - Your organization has a Microsoft Defender for Endpoint Plan 2 license. For more information, see Licensing.
 - Your devices are [onboarded to Microsoft Defender for Endpoint](onboard-configure).
-- Your devices run a supported version of Windows or macOS and meet the minimum Defender version requirements in the following table.
+- Your devices run a supported version of Windows, macOS, or Linux, or a supported Windows Subsystem for Linux (WSL) environment. Local AI agent discovery on Linux and WSL is in preview. On Linux, MCP server configuration discovery requires devices to be in the Insiders-Slow update channel.
 - Microsoft Defender Antivirus is running in active mode on your devices, with real-time protection enabled, except for the Windows and macOS VS Code extension inventory entries described in the following note.
 
 | Operating system | Minimum Defender version |
 | --- | --- |
-| Windows | Microsoft Defender Antivirus platform version `4.18.26090.9` (2609) or later. |
+| Windows | Microsoft Defender Antivirus platform version `4.18.26090.9` (2609) or later. Microsoft Entra Agent ID for discovered agents (preview) has additional requirements. |
 | macOS | Microsoft Defender for Endpoint version `101.26072.0017` or later. |
+| Linux (Preview) | Microsoft Defender for Endpoint version `101.26102.0001` or later. |
 
 Note
 
@@ -72,15 +37,26 @@ Keep Defender and its security intelligence up to date. On Windows, install curr
 
 You don't need additional deployment, configuration, or scripts beyond the device onboarding requirements. If the device meets all of the prerequisites, agent discovery begins automatically.
 
+### Microsoft Entra Agent ID for discovered agents (preview)
+
+In addition to the discovery prerequisites, Microsoft Entra Agent ID for discovered agents requires:
+
+| Requirement | Details |
+| --- | --- |
+| Operating system | Windows 11 with [KB5132061](https://support.microsoft.com/en-us/servicing/os/windows-11/2026/11/kb5132061-windows-11-24h2-25h2-26h2-security-update) or a later cumulative update: version 26H2, build `26300.9974` or later; version 25H2, build `26200.9974` or later; or version 24H2 (Enterprise and Education), build `26100.9974` or later. |
+
+These additional requirements apply to the Agent ID preview, not to basic agent discovery. For supported scenarios and limitations, see [Integration with Microsoft Entra Agent ID](/en-us/defender-xdr/security-for-ai/defender-security-for-ai#integration-with-microsoft-entra-agent-id).
+
 ### Licensing
 
-Microsoft Defender for Endpoint Plan 2 is the minimum license for local AI agent discovery. Security posture capabilities for the agents that Defender discovers require another license, as described in the following table.
+Microsoft Defender for Endpoint Plan 2 is the minimum license for local AI agent discovery. Security posture capabilities and Microsoft Entra Agent ID for discovered agents require additional licenses, as described in the following table.
 
 | Capability | Required license |
 | --- | --- |
 | Discover local AI agents and view them in the AI agent inventory, including the agent details, the device and account, and the configured MCP servers | Microsoft Defender for Endpoint Plan 2 |
 | Query local AI agents in advanced hunting, including the `AgentsInfo` table | Microsoft Defender for Endpoint Plan 2 |
 | View the risk level, risk indicators, and security recommendations for discovered local AI agents | Microsoft 365 E7, or Microsoft Agent 365 together with Microsoft Defender for Endpoint Plan 2 |
+| Microsoft Entra Agent ID for discovered agents (preview) | Microsoft 365 E7, or Microsoft Agent 365 together with Microsoft 365 E5 |
 
 Microsoft 365 E5 and Microsoft 365 E7 both include Microsoft Defender for Endpoint Plan 2. If your organization has Microsoft Defender for Endpoint Plan 2 without Microsoft 365 E7 or Microsoft Agent 365, you can discover local AI agents, view the inventory, and query agents in advanced hunting, but the risk level, risk indicators, and security recommendations aren't available.
 

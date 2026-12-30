@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Discover and govern Azure SQL database in Microsoft Purview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-azure-sql-database
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: athenadsouza
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-map
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Learn how to register, authenticate with, and interact with an Azure SQL database in Microsoft Purview.
-ms.custom: sfi-image-nochange, msecd-doc-authoring-1030
-locale: en-us
-document_id: 9f660a0b-a260-4076-bd66-b758a914fad5
-document_version_independent_id: 9f660a0b-a260-4076-bd66-b758a914fad5
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/register-scan-azure-sql-database.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: register-scan-azure-sql-database
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/register-scan-azure-sql-database.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/6ab7faaf-d791-4a26-96a2-3b11738538e7
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/302e28b0-1f09-4811-9a9b-2a72e0770581
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-azure-sql-database
 platformId: 98c83759-b0c1-d535-043c-6ac06ec2cbd6
 ---
 
-# Discover and govern Azure SQL database in Microsoft Purview | Microsoft Learn
+# Discover and govern Azure SQL database in Microsoft Purview
 
 Important
 
@@ -405,7 +360,7 @@ After you run a scan, you can use the run history to manage it:
 
 1. Under **Recent scans**, select a scan.
 
-    ![Screenshot that shows the selection of a recently completed scan.](media/register-scan-azure-sql-database/register-scan-azure-sql-db-manage scan.png)
+    ![Screenshot that shows the selection of a recently completed scan.](media/register-scan-azure-sql-database/register-scan-azure-sql-db-manage%20scan.png)
 2. In the run history, you have options for running the scan again, editing it, or deleting it.
 
     ![Screenshot that shows options for running, editing, and deleting a scan.](media/register-scan-azure-sql-database/register-scan-azure-sql-db-manage-scan-options.png)

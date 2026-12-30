@@ -1,66 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about sensitivity labels | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sensitivity-labels
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.update-cycle: 180-days
-ms.date: 2026-10-29T00:00:00.0000000Z
-ai-usage: ai-assisted
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-information-protection
-ms.collection:
-- purview-compliance
-- highpri
-- SPO_Content
-- m365solution-mip
-- m365initiative-compliance
-- m365copilot
-- msec-ai-copilot
-search.appverid:
-- MOE150
-- MET150
 description: Learn how sensitivity labels from Microsoft Purview Information Protection can protect your organization's sensitive content, wherever it's stored.
-ms.custom:
-- seo-marvel-apr2020
-- seo-marvel-jun2020
-- msecd-doc-authoring-1030
-locale: en-us
-document_id: a046ef0e-0423-6221-d8f6-0c987ffda66c
-document_version_independent_id: a046ef0e-0423-6221-d8f6-0c987ffda66c
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sensitivity-labels.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sensitivity-labels
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sensitivity-labels.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sensitivity-labels
 platformId: 43dba79e-079c-1f7e-91fa-75b8bf1ea874
 ---
 
-# Learn about sensitivity labels | Microsoft Learn
+# Learn about sensitivity labels
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

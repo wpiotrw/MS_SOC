@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Partially indexed items in Data Security Investigations | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-investigations-ref-partially-indexed-items
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Understand partially indexed items in Data Security Investigations, including causes, file types, and how to analyze them effectively.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-02-18T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-data-security-investigations
-ms.collection:
-- purview-compliance
-- data-security-investigations
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-locale: en-us
-document_id: 565f788b-9a07-303c-1193-8fbc4c435b25
-document_version_independent_id: 565f788b-9a07-303c-1193-8fbc4c435b25
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-security-investigations-ref-partially-indexed-items.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-security-investigations-ref-partially-indexed-items
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-security-investigations-ref-partially-indexed-items.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-investigations-ref-partially-indexed-items
 platformId: 51a13d82-e2d4-19a1-7730-db628965d597
 ---
 
-# Partially indexed items in Data Security Investigations | Microsoft Learn
+# Partially indexed items in Data Security Investigations
 
 Data Security Investigations searches automatically include partially indexed items in the estimated search results. Partially indexed items are Exchange mailbox items and documents on SharePoint and OneDrive sites that aren't completely indexed for search. In Exchange, a partially indexed item typically contains a file (of a file type that can't be indexed) attached to an email message.
 

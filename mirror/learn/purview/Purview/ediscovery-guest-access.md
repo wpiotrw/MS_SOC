@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Guest access in eDiscovery (Premium) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-guest-access
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about guest access in eDiscovery (Premium).
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: swethaiyer
-ms.date: 2024-10-31T00:00:00.0000000Z
-ROBOTS: NOINDEX, NOFOLLOW
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-locale: en-us
-document_id: b10e799a-b8bd-c6c9-7acc-1b0767f751b5
-document_version_independent_id: b10e799a-b8bd-c6c9-7acc-1b0767f751b5
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ediscovery-guest-access.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ediscovery-guest-access
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ediscovery-guest-access.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1433a524-c01f-4b87-beab-670c040dea4f
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/312f1f05-a431-4193-8a4d-e6245d5966de
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-guest-access
 platformId: c6443440-04e5-ae68-5a41-bde258a14ec7
 ---
 
-# Guest access in eDiscovery (Premium) | Microsoft Learn
+# Guest access in eDiscovery (Premium)
 
 Caution
 

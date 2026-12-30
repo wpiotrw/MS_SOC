@@ -1,47 +1,11 @@
 ---
-layout: Conceptual
 title: Connect to and manage Azure Database for MySQL | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-azure-mysql-database
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: This guide describes how to connect to Azure Database for MySQL in Microsoft Purview, and use Microsoft Purview's features to scan and manage your Azure Database for MySQL source.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: shjia
-ms.service: purview
-ms.subservice: purview-data-map
-ms.topic: how-to
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: template-how-to, ignite-fall-2021, fasttrack-edit, msecd-doc-authoring-1030
-locale: en-us
-document_id: d315acda-ad26-665f-d6de-c39e58b2ed8c
-document_version_independent_id: d315acda-ad26-665f-d6de-c39e58b2ed8c
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/register-scan-azure-mysql-database.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: register-scan-azure-mysql-database
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/register-scan-azure-mysql-database.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/4c3c562b-e580-487f-8ab7-ed723105d8cf
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/c5148132-a95f-467e-b31c-8786a8264397
+canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-azure-mysql-database
 platformId: 2991c127-341a-96c8-4958-55d1b3cc32fc
 ---
 
-# Connect to and manage Azure Database for MySQL | Microsoft Learn
+# Connect to and manage Azure Database for MySQL
 
 Important
 

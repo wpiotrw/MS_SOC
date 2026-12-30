@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: Azure Cosmos DB account access key entity definition | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-azure-cosmos-db-account-access-key
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-02-06T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sit-definitions
-ms.collection:
-- purview-compliance
-recommendations: false
 description: Azure Cosmos DB account access key sensitive information type entity definition.
-locale: en-us
-document_id: 9395b4f8-05f5-78e2-4a33-d2179998cda0
-document_version_independent_id: 9395b4f8-05f5-78e2-4a33-d2179998cda0
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-defn-azure-cosmos-db-account-access-key.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-defn-azure-cosmos-db-account-access-key
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-defn-azure-cosmos-db-account-access-key.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cd668c2f-f5b3-4573-8ad1-019570e3e2db
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cc82e69d-afbe-4554-9f4c-6705fc860c42
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-azure-cosmos-db-account-access-key
 platformId: f6f60151-e1ca-dd7f-3c44-01f86bd1fe8f
 ---
 
-# Azure Cosmos DB account access key entity definition | Microsoft Learn
+# Azure Cosmos DB account access key entity definition
 
 This SIT is also included in the [All credentials](sit-defn-all-creds) bundled SIT.
 

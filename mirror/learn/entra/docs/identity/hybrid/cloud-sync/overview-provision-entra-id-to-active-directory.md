@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: Provision Microsoft Entra ID objects to AD - Microsoft Entra ID | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/overview-provision-entra-id-to-active-directory
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedback.azure.com/d365community/forum/22920db1-ad25-ec11-b6e6-000d3a4f0789
-author: dhanyahk
-ms.author: dhanyahk
-ms.service: entra-id
-manager: teeearls
 description: Learn how Microsoft Entra Cloud Sync provisions users, groups, and memberships from Microsoft Entra ID to Active Directory and review supported scenarios.
-ms.reviewer: marshmacy
-ms.subservice: hybrid-cloud-sync
-ms.topic: concept-article
-ms.date: 2026-08-10T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1023
-locale: en-us
-document_id: 1c8bf20d-a9b4-a4ab-3a6f-86fa156b788b
-document_version_independent_id: 1c8bf20d-a9b4-a4ab-3a6f-86fa156b788b
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/identity/hybrid/cloud-sync/overview-provision-entra-id-to-active-directory.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: identity/hybrid/cloud-sync/overview-provision-entra-id-to-active-directory
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/identity/hybrid/cloud-sync/overview-provision-entra-id-to-active-directory.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b1cfdec6-b0c3-4209-818c-736879856e0e
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1433a524-c01f-4b87-beab-670c040dea4f
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/37da4cc9-0cfc-42a9-ba5e-805706b01ef8
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/2d0723c1-cf38-4c30-ab3d-5df787b33270
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/312f1f05-a431-4193-8a4d-e6245d5966de
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3661fb96-d414-4a4e-b7ad-9370637790dd
+canonicalUrl: https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/overview-provision-entra-id-to-active-directory
 platformId: 065d1231-9c02-d4d3-26cd-d1d8888e809f
 ---
 
-# Provision Microsoft Entra ID objects to AD - Microsoft Entra ID | Microsoft Learn
+# Provision Microsoft Entra ID objects to AD - Microsoft Entra ID
 
 Microsoft Entra Cloud Sync can provision **users, groups, and group memberships** from Microsoft Entra ID to on-premises Active Directory Domain Services (AD DS). This lets you manage the identity lifecycle from the cloud, using [Microsoft Entra ID Governance](/en-us/entra/id-governance/identity-governance-overview), while maintaining uninterrupted access to applications that still depend on Active Directory (AD). It builds on [Microsoft Entra Cloud Sync](what-is-cloud-sync) and complements the [user](/en-us/entra/identity/hybrid/user-source-of-authority-overview) and [group](/en-us/entra/identity/hybrid/concept-source-of-authority-overview) Source of Authority (SOA) capabilities.
 
@@ -71,9 +33,13 @@ Microsoft Entra ID is the source of authority. The Microsoft Entra provisioning 
 3. Changes are sent to the on-premises Cloud Sync provisioning agent.
 4. The agent provisions user and group objects into the target Active Directory domain.
 
-Note
+Self-service password reset (SSPR) handles password writeback for supported resets and changes in Microsoft Entra ID, separately from Cloud Sync provisioning. UPAD supports voluntary password changes and forced password changes after a reset, as specified in the password writeback guide. It supports applications that authenticate against AD with a password, such as applications that perform a Lightweight Directory Access Protocol (LDAP) bind. For UPAD-specific behavior, prerequisites, and validation, see [Password writeback for cloud-managed users](how-to-configure-password-writeback). To enable it, follow the [common password writeback procedure](../../authentication/tutorial-enable-cloud-sync-sspr-writeback#enable-password-writeback-in-sspr).
 
-**Password writeback** (synchronizing password changes from Microsoft Entra ID to AD) isn't available.
+If you use staged rollout for cloud authentication, check [password writeback support during staged rollout](how-provisioning-to-active-directory-works#password-writeback).
+
+Important
+
+In the current UPAD experience, users who are provisioned to AD and can't access on-premises resources that require their AD password need to complete a supported password reset or change. With password writeback enabled, the operation writes the new password from Microsoft Entra ID to the provisioned AD account. Users then retry access with the new password. Provisioning alone doesn't synchronize passwords. For validation and troubleshooting, see [UPAD password writeback validation](how-to-configure-password-writeback#validate-password-writeback).
 
 For a detailed explanation of how the sync engine matches, provisions, and deletes objects, see [How provisioning to Active Directory works](how-provisioning-to-active-directory-works). To choose between provisioning groups only, users only, or both, see [Deployment options](concept-deployment-options-provision-to-active-directory).
 
@@ -89,7 +55,8 @@ For a detailed explanation of how the sync engine matches, provisions, and delet
 | Guest (B2B) user provisioning | External users can be provisioned into AD. |
 | Security group provisioning | Security groups from Microsoft Entra ID are provisioned into AD. |
 | Group membership (cloud + synced users) | Groups support both cloud-only and synced user members. |
-| Attribute updates (Entra ID → AD) | Attribute changes in Microsoft Entra ID flow to AD. |
+| Attribute updates (Microsoft Entra ID → AD) | Attribute changes in Microsoft Entra ID flow to AD. |
+| Password writeback | With password writeback enabled, supported password resets and changes in Microsoft Entra ID are written back to the provisioned AD account. Forced password changes are supported after a reset, as specified in the [password operation support matrix](../../authentication/tutorial-enable-cloud-sync-sspr-writeback#password-operation-support-matrix). See [Configure password writeback](../../authentication/tutorial-enable-cloud-sync-sspr-writeback#enable-password-writeback-in-sspr). |
 | Directory extension attributes | Directory extensions tied to user and group accounts flow through to AD. See [Use directory extensions](tutorial-directory-extension-group-provisioning). |
 | Provisioning logs and auditing | Logs are available for validation and troubleshooting. |
 
@@ -110,6 +77,7 @@ Provisioning to AD is the mechanism that supports several Source of Authority (S
 | Move group management to the cloud but keep AD access | Govern access with Microsoft Entra ID Governance; AD DS minimization | [Convert Group SOA to the cloud](../concept-source-of-authority-overview) |
 | Move user management to the cloud but keep AD access | Minimize AD users and govern the user lifecycle | [Transfer user SOA to the cloud](../user-source-of-authority-overview) |
 | Keep Kerberos app access after transferring user SOA | Provision users to AD; use passwordless (Windows Hello for Business / Cloud Kerberos Trust) | [Transfer user SOA to the cloud](../user-source-of-authority-overview) |
+| Keep access to LDAP applications that require an AD password | Provision users to AD and enable password writeback | [Configure password writeback](../../authentication/tutorial-enable-cloud-sync-sspr-writeback#enable-password-writeback-in-sspr) |
 | Lock down provisioned groups so only the cloud can change them | AD group enforcement | [Configure AD user and group enforcement](how-to-active-directory-object-enforcement#mark-groups-for-enforcement) |
 | Lock down provisioned users so only the cloud can change them | AD user enforcement | [Configure AD user and group enforcement](how-to-active-directory-object-enforcement#mark-users-for-enforcement) |
 
@@ -123,7 +91,6 @@ The following scenarios aren't supported:
 - Provisioning **custom security attributes (CSA)** to AD.
 - Provisioning **Exchange attributes** to AD. Because user SOA is in the cloud, Exchange-related information isn't needed in AD. For managing Exchange recipients without an on-premises Exchange Server, see [Decommission the last Exchange Server after transferring SOA to cloud](/en-us/exchange/hybrid-deployment/decommission-last-exchange-server) and [Manage recipients in Exchange hybrid environments using management tools](/en-us/exchange/manage-hybrid-exchange-recipients-with-management-tools).
 - **Mail-enabled groups and distribution groups.** Only security groups are supported.
-- **Password writeback**, which applications that collect a user's password need, isn't supported. This includes applications that authenticate users by performing an LDAP bind with the user's password. Cloud-managed users have no AD DS password to present, so use passwordless authentication for applications that support Kerberos instead. For more information, see [How cloud-managed users sign in to the application](tutorial-users-groups-provisioning-walkthrough#how-cloud-managed-users-sign-in-to-the-application).
 - Complex **multi-domain hybrid identity architectures**. Provisioning to AD is designed for single-domain identity continuity.
 
 ## License requirements

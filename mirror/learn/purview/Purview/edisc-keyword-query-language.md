@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Use Keyword Query Language to create search queries in eDiscovery | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-keyword-query-language
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about using Keyword Query Language to create search queries in eDiscovery in the Microsoft Purview portal.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2025-03-11T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-locale: en-us
-document_id: 866b4d1f-f77f-b28f-0a11-2d51f4c103ea
-document_version_independent_id: 866b4d1f-f77f-b28f-0a11-2d51f4c103ea
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/edisc-keyword-query-language.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: edisc-keyword-query-language
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/edisc-keyword-query-language.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c6f99e62-1cf6-4b71-af9b-649b05f80cce
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3f56b378-07a9-4fa1-afe8-9889fdc77628
+canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-keyword-query-language
 platformId: 68e5e6d7-a87b-37ad-ae43-25ecf07611f3
 ---
 
-# Use Keyword Query Language to create search queries in eDiscovery | Microsoft Learn
+# Use Keyword Query Language to create search queries in eDiscovery
 
 The Keyword Query Language (KeyQL) query condition option provides feedback and guidance when you build [search](edisc-search-query) and [hold policy](edisc-hold-create) queries in eDiscovery. When you enter queries in the editor, it autocompletes supported searchable properties and conditions. It also provides lists of supported values for standard properties and conditions. For example, if you specify the `kind` email property in your query, the editor presents a list of supported values that you can select.
 

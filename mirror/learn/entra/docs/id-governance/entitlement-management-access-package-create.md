@@ -1,43 +1,11 @@
 ---
-layout: Conceptual
 title: Create an access package in entitlement management - Microsoft Entra ID Governance | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-access-package-create
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-author: OWinfreyATL
-ms.author: owinfrey
-ms.service: entra-id-governance
-manager: dougeby
 description: Learn how to create an access package of resources that you want to share in Microsoft Entra entitlement management.
-ms.subservice: entitlement-management
-ms.topic: how-to
-ms.custom: msecd-doc-authoring-1032
-ms.date: 2024-08-25T00:00:00.0000000Z
-locale: en-us
-document_id: 066dbfa5-08ba-8b7a-845b-854c873362b6
-document_version_independent_id: 97d7f2b3-904a-574f-3732-9f6851291890
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/id-governance/entitlement-management-access-package-create.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: id-governance/entitlement-management-access-package-create
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/id-governance/entitlement-management-access-package-create.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
+canonicalUrl: https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-access-package-create
 platformId: 4418da3b-0479-5a67-7637-7b0c77aa6d8b
 ---
 
-# Create an access package in entitlement management - Microsoft Entra ID Governance | Microsoft Learn
+# Create an access package in entitlement management - Microsoft Entra ID Governance
 
 An access package enables you to do a one-time setup of resources and policies that automatically administers access for the life of the access package. This article describes how to create an access package.
 
@@ -116,7 +84,7 @@ If you're not sure which resource roles to include, you can skip adding them whi
     ![Screenshot that shows resource role selection for a new access package.](media/entitlement-management-access-package-create/resource-roles-role.png)
 
     For SharePoint Online sites with a large number of roles, use the search box to find the role you want to add to the access package. Search returns matching SharePoint roles even when all available roles aren't initially displayed in the list.
-4. For [groups managed by Privileged Identity Management](privileged-identity-management/groups-discover-groups), both active and eligible roles are available as options. ![Screenshot of available roles to be assigned to PIM for groups resource in an access package.](media/entitlement-management-access-package-create/pim-for-groups-roles.png)
+4. For [groups enabled in Privileged Identity Management (PIM)](privileged-identity-management/concept-pim-for-groups#groups-enabled-in-privileged-identity-management), both active and eligible memberships/ownerships are available as options. The group must be enabled in PIM before you add eligible roles to an access package. ![Screenshot of available roles to be assigned to PIM for groups resource in an access package.](media/entitlement-management-access-package-create/pim-for-groups-roles.png)
 5. For [assigning Microsoft Entra roles](entitlement-management-roles), both active and eligible member assignments are available as options.
 6. For [including API permissions](entitlement-management-access-package-resources#add-an-api-permission) as a resource role of an access package for service principals or agent IDs, select one or more API permissions from the list. API permissions can be either delegated or application permissions, depending on whether the agent is working alongside the user or operating autonomously on its own. ![Screenshot of adding API permissions as resource roles to an access package.](media/entitlement-management-access-package-create/api-permissions-roles.png)
 7. Select **Next: Requests**.
@@ -216,6 +184,8 @@ In the **Approval** section, you specify whether an approval is required when id
 - An approver can be a manager, a sponsor of a user, an internal sponsor, or an external sponsor, depending on access governance for the policy.
 - Approval from every selected approver isn't required for single-stage or two-stage approval.
 - The approval decision is based on whichever approver reviews the request first.
+
+You can also select **Catalog owner**, **Access package manager**, or **Access package assignment manager** as an approver (preview). These options route requests to users assigned the selected role in the access package's catalog. For more information about these catalog-specific roles, see [Delegation and roles in entitlement management](entitlement-management-delegate#entitlement-management-roles).
 
 For a demonstration of how to add approvers to a request policy, watch the following video:
 

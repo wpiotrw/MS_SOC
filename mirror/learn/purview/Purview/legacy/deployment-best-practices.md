@@ -1,42 +1,11 @@
 ---
-layout: Conceptual
 title: Deployment best practices for Microsoft Purview (formerly Azure Purview) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/deployment-best-practices
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: This article provides best practices for deploying Microsoft Purview (formerly Azure Purview) in your data estate. The Microsoft Purview Data Map and governance portal enable any user to register, discover, understand, and consume data sources.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: sandeepshah
-ms.service: purview
-ms.subservice: purview-data-governance-classic
-ms.topic: best-practice
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-ROBOTS: NOINDEX
-locale: en-us
-document_id: 1d31c66a-0c77-1de3-de5a-5ddaae0d851c
-document_version_independent_id: 1d31c66a-0c77-1de3-de5a-5ddaae0d851c
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/legacy/deployment-best-practices.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: legacy/deployment-best-practices
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/legacy/deployment-best-practices.md
+canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/deployment-best-practices
 platformId: 16736ca2-3237-6a02-b1fe-e0bf0768f595
 ---
 
-# Deployment best practices for Microsoft Purview (formerly Azure Purview) | Microsoft Learn
+# Deployment best practices for Microsoft Purview (formerly Azure Purview)
 
 Important
 

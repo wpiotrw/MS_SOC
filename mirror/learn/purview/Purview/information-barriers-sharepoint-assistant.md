@@ -1,63 +1,11 @@
 ---
-layout: Conceptual
 title: Information Barriers compliance assistant (preview) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/information-barriers-sharepoint-assistant
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about the Information Barriers compliance assistant.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-03-30T00:00:00.0000000Z
-audience: Admin
-f1.keywords:
-- CSH
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-information-barriers
-search.appverid:
-- SPO160
-- BSA160
-- GSP150
-- MET150
-ms.collection:
-- purview-compliance
-- M365-collaboration
-ai-usage: ai-assisted
-locale: en-us
-document_id: 074a0502-8f79-c093-140c-4da5c88a0923
-document_version_independent_id: 074a0502-8f79-c093-140c-4da5c88a0923
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/information-barriers-sharepoint-assistant.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: information-barriers-sharepoint-assistant
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/information-barriers-sharepoint-assistant.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-2PlusCloud:
-- Azure
-- M365
-__autotagging_hash:
-- 57DFE987CE44D31CB0A9C046E19B09A31593B1E2B43BFE5CC1CAB17A81DAFC4E
+canonicalUrl: https://learn.microsoft.com/en-us/purview/information-barriers-sharepoint-assistant
 platformId: 2bca5cc4-20cf-83fb-be0f-e4effaea040c
 ---
 
-# Information Barriers compliance assistant (preview) | Microsoft Learn
+# Information Barriers compliance assistant (preview)
 
 This article explains how to enable the Information Barriers (IB) compliance assistant for group-connected SharePoint sites. These sites are sites that don't have an associated team in Microsoft Teams. When you enable the IB compliance assistant, it automatically removes users who don't match the segments specified on this site to ensure group membership honors configured IB policies. This configuration helps ensure your organization remains compliant with standards, policies, and compliance regulations.
 

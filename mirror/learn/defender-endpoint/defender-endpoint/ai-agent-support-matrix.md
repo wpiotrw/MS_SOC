@@ -1,47 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Defender for Endpoint AI agent support matrix - Microsoft Defender for Endpoint | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-endpoint/ai-agent-support-matrix
-author: j0shbregman
-ms.author: joshbregman
-breadcrumb_path: /defender-endpoint/breadcrumb/toc.json
-feedback_system: Standard
-permissioned-type: public
-feedback_product_url: https://techcommunity.microsoft.com/t5/security-compliance-and-identity/ct-p/MicrosoftSecurityandCompliance
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
 description: Learn which local AI agents, MCP server configurations, and runtime protection methods Microsoft Defender for Endpoint supports.
-ms.service: defender-endpoint
-ms.topic: concept-article
-ms.custom: msecd-doc-authoring-1030
-ms.date: 2026-11-12T00:00:00.0000000Z
-ai-usage: ai-generated
-locale: en-us
-document_id: abe9e026-5716-699f-a004-f1f31a28907b
-document_version_independent_id: abe9e026-5716-699f-a004-f1f31a28907b
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-endpoint/ai-agent-support-matrix.md
-site_name: Docs
-depot_name: Learn.defender-endpoint
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ai-agent-support-matrix
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-endpoint/ai-agent-support-matrix.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8b9ae643-2e85-42b8-beb2-eef4bae8c4bc
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c671beaa-a830-4c9f-aceb-97379ee031ca
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/e047e27d-b5f3-43a8-b4b0-4f6dca95e7c9
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8921374c-4dbe-4ed0-b011-a39e18bfbd98
+canonicalUrl: https://learn.microsoft.com/en-us/defender-endpoint/ai-agent-support-matrix
 platformId: fbba1eb6-4eb3-53ec-5a39-1699f4762ddc
 ---
 
-# Microsoft Defender for Endpoint AI agent support matrix - Microsoft Defender for Endpoint | Microsoft Learn
+# Microsoft Defender for Endpoint AI agent support matrix - Microsoft Defender for Endpoint
 
 The Microsoft Defender for Endpoint AI agent support matrix identifies the local AI agents and related scenarios that Defender supports for discovery and runtime protection. Discovery support and runtime protection support are listed separately because they have different operating system and integration requirements.
 
@@ -49,7 +13,9 @@ Only supported combinations appear in the matrix. If a combination isn't listed,
 
 ## AI agent discovery support
 
-Local AI agent discovery is generally available on supported Windows and macOS devices, except for the preview scenarios identified in this section. For minimum Defender versions and other requirements, see [Discover local AI agents](discover-local-ai-agents#prerequisites).
+Local AI agent discovery is generally available on supported Windows and macOS devices, except for the preview scenarios identified in this section. Discovery on Linux and Windows Subsystem for Linux (WSL) is available in preview.
+
+For minimum Defender versions and other requirements, see [Discover local AI agents](discover-local-ai-agents#prerequisites).
 
 AI agent discovery identifies local AI agents and their configured Model Context Protocol (MCP) servers on onboarded devices. The `Name` values in these tables correspond to the `Name` column in the [`AgentsInfo`](/en-us/defender-xdr/advanced-hunting-agentsinfo-table) advanced hunting table. The `Vendor` values correspond to `RawAgentInfo.localAgentMetadata.vendor`.
 
@@ -65,8 +31,6 @@ Note
 
 For runtime protection support, see AI agent runtime protection support.
 
-^1^ The marked VS Code extensions on **Windows and macOS** use the onboarded Defender for Endpoint client for **agent inventory discovery**. The client must be running and reporting. It periodically collects installed extension data; the extension doesn't need to run, and antivirus active mode isn't required for this inventory collection. **MCP server configuration discovery** still requires antivirus active mode and real-time protection. This footnote doesn't indicate runtime protection support or change the preview status shown in the tables.
-
 ### Windows
 
 | `Name` | `Vendor` | Discovers agent | Discovers MCP |
@@ -81,9 +45,9 @@ For runtime protection support, see AI agent runtime protection support.
 | Claude Code | Anthropic | ✓ | ✓ |
 | Claude Desktop | Anthropic | ✓ | ✓ |
 | Clawpilot | Microsoft | ✓ | - |
-| Cline CLI | Cline | ✓ | - |
-| CoCo CLI | Snowflake | ✓ | - |
-| CoCo Desktop | Snowflake | ✓ | - |
+| Cline CLI | Cline | ✓ | ✓ |
+| CoCo CLI | Snowflake | ✓ | ✓ |
+| CoCo Desktop | Snowflake | ✓ | ✓ |
 | Codex CLI | OpenAI | ✓ | ✓ |
 | Codex Desktop | OpenAI | ✓ | ✓ |
 | Cursor | Anysphere | ✓ | ✓ |
@@ -99,54 +63,102 @@ For runtime protection support, see AI agent runtime protection support.
 | Goose CLI | Agentic AI Foundation | ✓ | - |
 | Goose Desktop | Agentic AI Foundation | ✓ | - |
 | Grok Bot | SpaceXAI | ✓ | - |
-| Grok Build | SpaceXAI | ✓ | - |
-| Hermes Agent | Nous Research | ✓ | - |
+| Grok Build | SpaceXAI | ✓ | ✓ |
+| Hermes Agent | Nous Research | ✓ | ✓ |
 | Junie CLI | JetBrains | ✓ | ✓ |
-| Kilo CLI | Kilo Code | ✓ | - |
-| Kimi Code CLI | Moonshot AI | ✓ | - |
+| Kilo CLI | Kilo Code | ✓ | ✓ |
+| Kimi Code CLI | Moonshot AI | ✓ | ✓ |
 | Kimi Work | Moonshot AI | ✓ | - |
 | Kiro CLI | Amazon | ✓ | ✓ |
 | Kiro IDE | Amazon | ✓ | ✓ |
-| LM Studio | Element Labs | ✓ | - |
-| LM Studio Bionic | Element Labs | ✓ | - |
+| LM Studio | Element Labs | ✓ | ✓ |
+| LM Studio Bionic | Element Labs | ✓ | ✓ |
 | Microsoft Scout | Microsoft | ✓ | - |
 | Nanobot | Claw | ✓ | - |
 | Oh My Pi | Stencil | ✓ | - |
 | Ollama Desktop | Ollama | ✓ | - |
 | OpenClaw | OpenClaw Foundation | ✓ | ✓ |
 | OpenCode | Anomaly | ✓ | ✓ |
+| Osaurus | Osaurus | ✓ | - |
 | Perplexity Desktop | Perplexity | ✓ | - |
 | Pi Coder | Earendil Works | ✓ | - |
 | Poe Desktop | Quora | ✓ | - |
 | QClaw | Tencent | ✓ | - |
-| Qwen Code | Alibaba Cloud | ✓ | - |
-| Qwen Code Desktop | Alibaba Cloud | ✓ | - |
+| Qwen Code | Alibaba Cloud | ✓ | ✓ |
+| Qwen Code Desktop | Alibaba Cloud | ✓ | ✓ |
 | Qwen Studio | Alibaba Cloud | ✓ | - |
 | Replit Agent | Replit | ✓ | - |
-| Trae IDE | ByteDance | ✓ | - |
-| VS Code AI Foundry Extension | Microsoft | ✓^1^ | - |
-| VS Code Windows AI Studio Extension | Microsoft | ✓^1^ | ✓ |
-| VSCode Claude Code Extension | Anthropic | ✓^1^ | ✓ |
-| VSCode Cline Extension | Cline | ✓^1^ | ✓ |
-| VSCode Codex Extension | OpenAI | ✓^1^ | ✓ |
-| VSCode Gemini Code Assist Extension | Google | ✓^1^ | ✓ |
-| VSCode GitHub Copilot Extension | GitHub | ✓^1^ | ✓ |
-| VSCode Kimi Code Extension | Moonshot AI | ✓^1^ | - |
-| VSCode Roo Code Extension | Roo Code | ✓^1^ | ✓ |
+| Trae IDE | ByteDance | ✓ | ✓ |
+| Unsloth Desktop | Unsloth AI | ✓ | - |
+| VS Code AI Foundry Extension | Microsoft | ✓^1,2^ | - |
+| VS Code Windows AI Studio Extension | Microsoft | ✓^1,2^ | ✓ |
+| VSCode Claude Code Extension | Anthropic | ✓^1,2^ | ✓ |
+| VSCode Cline Extension | Cline | ✓^1,2^ | ✓ |
+| VSCode Codex Extension | OpenAI | ✓^1,2^ | ✓ |
+| VSCode Gemini Code Assist Extension | Google | ✓^1,2^ | ✓ |
+| VSCode GitHub Copilot Extension | GitHub | ✓^1,2^ | ✓ |
+| VSCode Kimi Code Extension | Moonshot AI | ✓^1,2^ | ✓ |
+| VSCode Roo Code Extension | Roo Code | ✓^1,2^ | ✓ |
 | Warp | Warp | ✓ | ✓ |
 | Windsurf | Cognition | ✓ | ✓ |
 | ZCode | Z.ai | ✓ | - |
 | ZeroClaw | Claw | ✓ | ✓ |
 
-#### Windows Subsystem for Linux (preview)
+^1^ The marked VS Code extensions on **Windows and macOS** use the onboarded Defender for Endpoint client for **agent inventory discovery**. The client must be running and reporting. It periodically collects installed extension data; the extension doesn't need to run, and antivirus active mode isn't required for this inventory collection. **MCP server configuration discovery** still requires antivirus active mode and real-time protection. This footnote doesn't indicate runtime protection support or change the preview status shown in the tables.
 
-The following local AI agents are supported when they run in Windows Subsystem for Linux (WSL). WSL support doesn't indicate support for native Linux endpoints.
+^2^ Microsoft Entra Agent ID tagging isn't supported for VS Code extensions or agents running in WSL. Agent discovery is still supported as shown in the tables. For details, see [Integration with Microsoft Entra Agent ID](/en-us/defender-xdr/security-for-ai/defender-security-for-ai#integration-with-microsoft-entra-agent-id).
 
-| `Name` | `Vendor` | Discovers agent | Discovers MCP |
-| --- | --- | --- | --- |
-| Claude Code | Anthropic | ✓ | - |
-| Codex CLI | OpenAI | ✓ | - |
-| GitHub Copilot CLI | GitHub | ✓ | - |
+### Windows Subsystem for Linux (WSL) (preview)
+
+Microsoft Defender for Endpoint supports discovery of the following local AI agents running in supported Windows Subsystem for Linux (WSL) environments. MCP server discovery isn't currently supported on WSL.
+
+| Name | Discovers Agent | Discovers MCP |
+| --- | --- | --- |
+| Amp CLI | ✓^2^ | - |
+| Antigravity CLI | ✓^2^ | - |
+| Antigravity Desktop | ✓^2^ | - |
+| Antigravity IDE | ✓^2^ | - |
+| Buzz | ✓^2^ | - |
+| ChatGPT Desktop | ✓^2^ | - |
+| Claude Code | ✓^2^ | - |
+| Claude Desktop | ✓^2^ | - |
+| Cline CLI | ✓^2^ | - |
+| CoCo CLI | ✓^2^ | - |
+| Codex CLI | ✓^2^ | - |
+| Cursor | ✓^2^ | - |
+| DeepSeek Harness | ✓^2^ | - |
+| Devin CLI | ✓^2^ | - |
+| Devin Desktop | ✓^2^ | - |
+| Gemini CLI | ✓^2^ | - |
+| GitHub Copilot App | ✓^2^ | - |
+| GitHub Copilot CLI | ✓^2^ | - |
+| Goose CLI | ✓^2^ | - |
+| Goose Desktop | ✓^2^ | - |
+| Grok Bot | ✓^2^ | - |
+| Grok Build | ✓^2^ | - |
+| Hermes Agent | ✓^2^ | - |
+| Junie CLI | ✓^2^ | - |
+| Kilo CLI | ✓^2^ | - |
+| Kimi Code CLI | ✓^2^ | - |
+| Kiro CLI | ✓^2^ | - |
+| Kiro IDE | ✓^2^ | - |
+| LM Studio | ✓^2^ | - |
+| Nanobot | ✓^2^ | - |
+| Oh My Pi | ✓^2^ | - |
+| Ollama Desktop | ✓^2^ | - |
+| OpenClaw | ✓^2^ | - |
+| OpenCode | ✓^2^ | - |
+| Pi Coder | ✓^2^ | - |
+| Qwen Code | ✓^2^ | - |
+| Qwen Code Desktop | ✓^2^ | - |
+| Trae IDE | ✓^2^ | - |
+| VSCode GitHub Copilot Extension | ✓^2^ | - |
+| Warp | ✓^2^ | - |
+| Windsurf | ✓^2^ | - |
+| ZCode | ✓^2^ | - |
+| ZeroClaw | ✓^2^ | - |
+
+^2^ Microsoft Entra Agent ID tagging isn't supported for VS Code extensions or agents running in WSL. Agent discovery is still supported as shown in the tables. For details, see [Integration with Microsoft Entra Agent ID](/en-us/defender-xdr/security-for-ai/defender-security-for-ai#integration-with-microsoft-entra-agent-id).
 
 ### macOS
 
@@ -202,17 +214,77 @@ A checkmark in **Preview** means discovery of that agent is in preview.
 | Qwen Code | Alibaba Cloud | ✓ | - | - |
 | Qwen Studio | Alibaba Cloud | ✓ | - | - |
 | Trae IDE | ByteDance | ✓ | - | - |
-| VSCode Claude Code Extension | Anthropic | ✓^1^ | ✓ | ✓ |
-| VSCode Cline Extension | Cline | ✓^1^ | ✓ | ✓ |
-| VSCode Codex Extension | OpenAI | ✓^1^ | ✓ | ✓ |
-| VSCode Gemini Code Assist Extension | Google | ✓^1^ | ✓ | ✓ |
-| VSCode GitHub Copilot Extension | GitHub | ✓^1^ | ✓ | ✓ |
-| VSCode Kimi Code Extension | Moonshot AI | ✓^1^ | - | ✓ |
-| VSCode Roo Code Extension | Roo Code | ✓^1^ | - | ✓ |
+| VSCode Claude Code Extension | Anthropic | ✓^1,2^ | ✓ | ✓ |
+| VSCode Cline Extension | Cline | ✓^1,2^ | ✓ | ✓ |
+| VSCode Codex Extension | OpenAI | ✓^1,2^ | ✓ | ✓ |
+| VSCode Gemini Code Assist Extension | Google | ✓^1,2^ | ✓ | ✓ |
+| VSCode GitHub Copilot Extension | GitHub | ✓^1,2^ | ✓ | ✓ |
+| VSCode Kimi Code Extension | Moonshot AI | ✓^1,2^ | - | ✓ |
+| VSCode Roo Code Extension | Roo Code | ✓^1,2^ | ✓ | ✓ |
 | Warp | Warp | ✓ | ✓ | - |
 | Windsurf | Cognition | ✓ | ✓ | - |
 | ZCode | Z.ai | ✓ | - | - |
 | ZeroClaw | Claw | ✓ | - | - |
+
+^1^ The marked VS Code extensions on **Windows and macOS** use the onboarded Defender for Endpoint client for **agent inventory discovery**. The client must be running and reporting. It periodically collects installed extension data; the extension doesn't need to run, and antivirus active mode isn't required for this inventory collection. **MCP server configuration discovery** still requires antivirus active mode and real-time protection. This footnote doesn't indicate runtime protection support or change the preview status shown in the tables.
+
+^2^ Microsoft Entra Agent ID tagging isn't supported for VS Code extensions or agents running in WSL. Agent discovery is still supported as shown in the tables. For details, see [Integration with Microsoft Entra Agent ID](/en-us/defender-xdr/security-for-ai/defender-security-for-ai#integration-with-microsoft-entra-agent-id).
+
+### Linux (preview)
+
+Microsoft Defender for Endpoint supports discovery of the local AI agents listed in the following table on supported Linux devices.
+
+MCP server configuration discovery is supported for a subset of these agents, as indicated in the Discovers MCP column.
+
+Note
+
+MCP server configuration discovery on Linux requires devices to be in the Insiders-Slow update channel. Discovery is limited to supported MCP server configuration paths within user home directories. Custom MCP configuration paths aren't currently supported.
+
+| Name | Discovers Agent | Discovers MCP |
+| --- | --- | --- |
+| Amp CLI | ✓ | - |
+| Antigravity CLI | ✓ | - |
+| Antigravity Desktop | ✓ | - |
+| Antigravity IDE | ✓ | - |
+| Buzz | ✓ | - |
+| ChatGPT Desktop | ✓ | - |
+| Claude Code | ✓ | ✓ |
+| Claude Desktop | ✓ | ✓ |
+| Cline CLI | ✓ | - |
+| CoCo CLI | ✓ | - |
+| Codex CLI | ✓ | ✓ |
+| Cursor | ✓ | ✓ |
+| DeepSeek Harness | ✓ | - |
+| Devin CLI | ✓ | ✓ |
+| Devin Desktop | ✓ | ✓ |
+| Gemini CLI | ✓ | ✓ |
+| GitHub Copilot App | ✓ | ✓ |
+| GitHub Copilot CLI | ✓ | ✓ |
+| Goose CLI | ✓ | - |
+| Goose Desktop | ✓ | - |
+| Grok Bot | ✓ | - |
+| Grok Build | ✓ | - |
+| Hermes Agent | ✓ | - |
+| Junie CLI | ✓ | - |
+| Kilo CLI | ✓ | - |
+| Kimi Code CLI | ✓ | - |
+| Kiro CLI | ✓ | - |
+| Kiro IDE | ✓ | - |
+| LM Studio | ✓ | - |
+| Nanobot | ✓ | - |
+| Oh My Pi | ✓ | ✓ |
+| Ollama Desktop | ✓ | - |
+| OpenClaw | ✓ | ✓ |
+| OpenCode | ✓ | ✓ |
+| Pi Coder | ✓ | ✓ |
+| Qwen Code | ✓ | - |
+| Qwen Code Desktop | ✓ | - |
+| Trae IDE | ✓ | - |
+| VSCode GitHub Copilot Extension | ✓ | ✓ |
+| Warp | ✓ | - |
+| Windsurf | ✓ | ✓ |
+| ZCode | ✓ | - |
+| ZeroClaw | ✓ | - |
 
 ## AI agent runtime protection support
 

@@ -1,48 +1,11 @@
 ---
-layout: Conceptual
 title: Use Microsoft Purview to manage data security & compliance for Entra-registered AI apps | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ai-entra-registered
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-ms.author: v-reezaali
-author: ReezaAli149
-manager: laurawi
-ms.reviewer: arpitha-dhanapathi
-ms.service: purview
-ms.update-cycle: 180-days
-ms.date: 2026-05-01T00:00:00.0000000Z
-audience: Admin
-ms.topic: concept-article
-ms.collection:
-- highpri
-- m365copilot
-- msec-ai-copilot
 description: Use Microsoft Purview to help you protect and manage data security and compliance protections for Entra-registered AI apps.
-locale: en-us
-document_id: 4a58c51d-1a0b-1327-bb5b-4f3b2924e7c3
-document_version_independent_id: 4a58c51d-1a0b-1327-bb5b-4f3b2924e7c3
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ai-entra-registered.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ai-entra-registered
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ai-entra-registered.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ai-entra-registered
 platformId: e29f14bd-06a3-3a2f-006f-113fe8ff2c49
 ---
 
-# Use Microsoft Purview to manage data security & compliance for Entra-registered AI apps | Microsoft Learn
+# Use Microsoft Purview to manage data security & compliance for Entra-registered AI apps
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

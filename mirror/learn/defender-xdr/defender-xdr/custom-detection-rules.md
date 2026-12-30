@@ -1,59 +1,11 @@
 ---
-layout: Conceptual
 title: Create custom detection rules in Microsoft Defender XDR - Microsoft Defender XDR | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-xdr/custom-detection-rules
-author: poliveria
-ms.author: pauloliveria
-breadcrumb_path: /defender-xdr/breadcrumb/toc.json
-permissioned-type: public
-feedback_system: Standard
-feedback_product_url: https://techcommunity.microsoft.com/t5/microsoft-365-defender/bd-p/MicrosoftThreatProtection
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
 description: Learn how to create custom detection rules based on advanced hunting queries to proactively monitor events and take automated response actions.
-search.appverid: met150
-ms.service: defender-xdr
-ms.subservice: adv-hunting
-ms.localizationpriority: medium
-ms.collection:
-- m365-security
-- m365initiative-m365-defender
-- tier2
-ms.custom:
-- msecd-doc-authoring-1014
-- sfi-ga-nochange
-- cx-ti
-- cx-ah
-- sfi-image-nochange
-ms.topic: how-to
-ms.date: 2026-11-15T00:00:00.0000000Z
-ai-usage: ai-assisted
-locale: en-us
-document_id: 889233db-f43a-794c-5a31-24ee96a226be
-document_version_independent_id: 889233db-f43a-794c-5a31-24ee96a226be
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-xdr/custom-detection-rules.md
-site_name: Docs
-depot_name: MSDN.defender-xdr
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: custom-detection-rules
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-xdr/custom-detection-rules.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8a94907f-2511-4271-b5ca-ec7f2e75067c
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c671beaa-a830-4c9f-aceb-97379ee031ca
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1577a46d-8446-40bd-bfae-0578362f4d94
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bffa8e88-f633-409d-a24d-083bdbc68872
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8921374c-4dbe-4ed0-b011-a39e18bfbd98
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/cdf3f22d-5420-4d59-a2bf-66d6b3d9c828
+canonicalUrl: https://learn.microsoft.com/en-us/defender-xdr/custom-detection-rules
 platformId: 07966987-9838-b2f6-59e1-a5ccbc17abd4
 ---
 
-# Create custom detection rules in Microsoft Defender XDR - Microsoft Defender XDR | Microsoft Learn
+# Create custom detection rules in Microsoft Defender XDR - Microsoft Defender XDR
 
 Custom detection rules are [advanced hunting](advanced-hunting-overview) queries you design and tweak to proactively monitor various events and system states, including suspected breach activity and misconfigured endpoints. You can set them to run at regular intervals, generating alerts and taking response actions whenever there are matches.
 
@@ -453,6 +405,8 @@ Microsoft Defender correlation activities can link other alerts or merge existin
 
 In **Automated actions**, if your custom detection rule uses Defender data, it can automatically take actions on devices, files, users, or emails that the query returns.
 
+You can also configure protection actions to trigger attack disruption, predictive shielding, or both. You can configure protection actions and remediation actions on the same rule.
+
 [![Screenshot that shows actions for custom detections in the Microsoft Defender portal.](media/custom-detection-rules/ah-custom-actions.png)](media/custom-detection-rules/ah-custom-actions.png#lightbox)
 
 #### Actions on devices
@@ -503,6 +457,41 @@ For more information on user actions, see [Remediation actions in Microsoft Defe
 
 The columns `NetworkMessageId` and `RecipientEmailAddress` must be present in the output results of the query to apply actions to email messages.
 
+#### Configure protection actions
+
+Note
+
+Protection actions for custom detections are in preview.
+
+Protection-enabled custom detections let you use your own detection logic to trigger attack disruption or predictive shielding, even when Defender hasn't independently identified an active attack. Defender evaluates the attack context and determines whether a suitable protection action is available. An alert doesn't guarantee that an action occurs.
+
+Custom detections, attack disruption, and shielding have distinct roles:
+
+- **Custom detection** identifies compromised assets by using your detection logic.
+- **Attack Disruption**, when enabled, contains the compromised assets identified by your rule.
+- **Shielding**, when enabled, applies suitable predictive shielding controls to related assets in your environment. These include connected devices that the attacker could reach next. Protection isn't limited to the compromised assets returned by your query.
+
+Important
+
+Enable protection only for detections that identify compromised assets with high confidence. Attack disruption can automatically contain the assets identified by your rule and affect connectivity.
+
+To enable protection, you need permissions to create or edit custom detections and configure their actions. Your permissions must include access to all devices required by the rule's scope.
+
+To configure protection for a new or existing custom detection:
+
+1. Create a detection rule, or [edit an existing rule](custom-detection-manage#view-rule-details-modify-rule-and-run-rule).
+2. Configure the query and alert settings, including mapping the impacted asset to its ID.
+3. In **Automated actions**, enable **Attack Disruption**, **Shielding**, or both.
+4. Set the rule scope to **All devices**.
+5. Review the configuration and save the rule.
+
+When you select **Shielding**, Defender can apply multiple types of [predictive shielding actions](shield-predict-threats#predictive-shielding-actions), based on the attack context. For example, [Application Attack Path Shielding](/en-us/defender-endpoint/respond-machine-alerts#automatically-apply-app-exposure-shielding-predictive-shielding) protects connected devices with exploitable vulnerabilities. It blocks the compromised source device from communicating with a specific vulnerable process on a network-reachable target device. Defender takes custom vulnerabilities into account alongside the Common Vulnerabilities and Exposures (CVEs) it already supports.
+
+Protection-enabled rules have the following restrictions:
+
+- Protection-enabled detections require **All devices** scope; you can't restrict them to specific device groups.
+- Each protection action targets a single asset. Shielding can protect a different device from the one that triggered the detection, such as a vulnerable device that the attacker could reach next.
+
 ### 6. Set the rule scope
 
 In **Scope**, specify which devices the rule covers. The scope influences rules that check devices and doesn't affect rules that check only mailboxes and user accounts or identities.
@@ -512,7 +501,7 @@ When setting the scope, select:
 - All devices
 - Specific device groups
 
-The rule queries data only from devices in the scope. It takes actions only on those devices.
+The rule queries data only from devices in the scope. Remediation actions target only those devices. Rules with protection actions require **All devices** scope, and shielding can target a different device from the one that triggered the detection.
 
 Note
 

@@ -1,63 +1,11 @@
 ---
-layout: Conceptual
 title: Customize an archive and deletion policy (MRM) for mailboxes | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/set-up-an-archive-and-deletion-policy-for-mailboxes
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.reviewer: brenle
-ms.date: 2024-12-03T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-exchange-legacy
-ms.collection:
-- purview-compliance
-search.appverid:
-- MOE150
-- MED150
-- MBS150
-- BCS160
-- MET150
-ms.assetid: ec3587e4-7b4a-40fb-8fb8-8aa05aeae2ce
-ms.custom:
-- seo-marvel-apr2020
-- admindeeplinkEXCHANGE
-- sfi-ga-nochange
 description: How to create a custom messaging records management (MRM) archiving and deletion policy to automatically move items to a user's archive mailbox.
-locale: en-us
-document_id: 53bf9168-b379-6ef5-4e53-2ada5e1250a9
-document_version_independent_id: 53bf9168-b379-6ef5-4e53-2ada5e1250a9
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/set-up-an-archive-and-deletion-policy-for-mailboxes.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: set-up-an-archive-and-deletion-policy-for-mailboxes
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/set-up-an-archive-and-deletion-policy-for-mailboxes.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cf9b82c5-b6dc-45f3-b005-b1bc5fc03bea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0c85d34e-bfd2-4466-957c-f0b61e9692df
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/set-up-an-archive-and-deletion-policy-for-mailboxes
 platformId: a68bc39a-ef8e-f14b-0817-13197ea4e2d9
 ---
 
-# Customize an archive and deletion policy (MRM) for mailboxes | Microsoft Learn
+# Customize an archive and deletion policy (MRM) for mailboxes
 
 To retain and delete emails, we recommend you use [Microsoft 365 retention policies and retention labels](retention) rather than the older messaging records management (MRM) from Exchange Online. However, a valid reason to still use this older feature is to automatically move emails from a user's primary mailbox to their [archive mailbox](archive-mailboxes). You might also need to use MRM to apply retention and deletion settings to specific folders in the mailbox, rather than the entire mailbox.
 

@@ -1,50 +1,11 @@
 ---
-layout: Conceptual
 title: Sensitive Information Types supported by Microsoft Purview Information Protection scanner | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/deploy-scanner-supported-sits
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords: 
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2024-07-01T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-information-protection
-ms.collection:
-- purview-compliance
 description: Learn which sensitive information types are supported by the on-premises scanner from Microsoft Purview Information Protection.
-locale: en-us
-document_id: 7847746f-6f5e-dea1-afb4-9444399e9ac6
-document_version_independent_id: 7847746f-6f5e-dea1-afb4-9444399e9ac6
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/deploy-scanner-supported-sits.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: deploy-scanner-supported-sits
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/deploy-scanner-supported-sits.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/a9a12e3a-5d9d-4197-ad96-b826bc774b60
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/6dfd60ec-b0d6-48ef-9c74-057162ea03fb
+canonicalUrl: https://learn.microsoft.com/en-us/purview/deploy-scanner-supported-sits
 platformId: 06b9d894-9a17-24fa-ef34-282c21c6af8f
 ---
 
-# Sensitive Information Types supported by Microsoft Purview Information Protection scanner | Microsoft Learn
+# Sensitive Information Types supported by Microsoft Purview Information Protection scanner
 
 The Microsoft Purview Information Protection scanner supports the following sensitive information types (SITs).
 

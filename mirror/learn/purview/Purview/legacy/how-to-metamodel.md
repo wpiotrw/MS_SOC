@@ -1,45 +1,11 @@
 ---
-layout: Conceptual
 title: Manage assets and asset types with metamodel | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-metamodel
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Manage asset types with Microsoft Purview metamodel.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: evwhite
-ms.service: purview
-ms.subservice: purview-data-map-classic
-ms.topic: how-to
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: template-how-to-pattern, msecd-doc-authoring-1030
-locale: en-us
-document_id: 02831929-997f-828b-46bd-4458881f5aaf
-document_version_independent_id: 02831929-997f-828b-46bd-4458881f5aaf
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/legacy/how-to-metamodel.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: legacy/how-to-metamodel
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/legacy/how-to-metamodel.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-metamodel
 platformId: c0190176-b0a4-ba2c-389e-abfdc6196172
 ---
 
-# Manage assets and asset types with metamodel | Microsoft Learn
+# Manage assets and asset types with metamodel
 
 Important
 

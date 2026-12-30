@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Import custodians to an eDiscovery (Premium) case | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-bulk-add-custodians
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Use the bulk-import tool to quickly add multiple custodians and their associated data sources to a case in Microsoft Purview eDiscovery (Premium).
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2024-10-31T00:00:00.0000000Z
-ROBOTS: NOINDEX, NOFOLLOW
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-ms.custom: sfi-image-nochange
-locale: en-us
-document_id: 0056badf-abe0-2fe9-de63-619424e38005
-document_version_independent_id: 0056badf-abe0-2fe9-de63-619424e38005
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ediscovery-bulk-add-custodians.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ediscovery-bulk-add-custodians
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ediscovery-bulk-add-custodians.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-bulk-add-custodians
 platformId: cfa9b74f-6bdc-9bb4-ff7a-93305e26c193
 ---
 
-# Import custodians to an eDiscovery (Premium) case | Microsoft Learn
+# Import custodians to an eDiscovery (Premium) case
 
 Caution
 

@@ -1,53 +1,15 @@
 ---
-layout: Conceptual
 title: Conditional Access app control known limitations - Microsoft Defender for Cloud Apps | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/caac-known-issues
-feedback_system: Standard
-feedback_product_url: https://docs.microsoft.com/cloud-app-security/support-and-ts
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
-breadcrumb_path: /defender-cloud-apps/breadcrumb/toc.json
-author: noa-cafri-microsoft
-ms.author: noacafri
-ms.collection: M365-security-compliance
-ms.service: defender-for-cloud-apps
-ms.suite: ems
 description: Learn about known limitations for working with Conditional Access app control in Microsoft Defender for Cloud Apps.
-ms.date: 2026-10-14T00:00:00.0000000Z
-ms.topic: how-to
-ms.reviewer: AmitMishaeli
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-locale: en-us
-document_id: 81db79b3-9a9b-e0eb-bdb1-bc97c64a0de1
-document_version_independent_id: 81db79b3-9a9b-e0eb-bdb1-bc97c64a0de1
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-for-cloud-apps/caac-known-issues.md
-site_name: Docs
-depot_name: Learn.defender-cloud-apps
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: caac-known-issues
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-for-cloud-apps/caac-known-issues.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5287f575-02f0-405f-92b7-800456526b0c
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://authoring-docs-microsoft.poolparty.biz/devrel/06e86142-34c2-4b94-ab9c-9477c21f7152
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
+canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/caac-known-issues
 platformId: 9e0fda27-87df-f894-c0ad-cd7f65820b61
 ---
 
-# Conditional Access app control known limitations - Microsoft Defender for Cloud Apps | Microsoft Learn
+# Conditional Access app control known limitations - Microsoft Defender for Cloud Apps
 
 ## Overview
 
-This article lists known limits for Conditional Access app control in Microsoft Defender for Cloud Apps. These limits cover file size, content inspection, encrypted files, IPv6 support, reverse proxy sessions, and Microsoft Edge in-browser protection. Review this page when you set up policies or fix unexpected behavior.
+This article lists known limits for Conditional Access app control for SaaS security in Microsoft Defender. These limits cover file size, content inspection, encrypted files, IPv6 support, reverse proxy sessions, and Microsoft Edge in-browser protection. Review this page when you set up policies or fix unexpected behavior.
 
 To learn more about security limitations, contact our support team.
 
@@ -107,7 +69,7 @@ The following built-in app, context loss, and file upload limitations apply only
 
 ### Built-in app and browser plug-in limitations
 
-Conditional Access app control in Defender for Cloud Apps modifies underlying application code. It doesn't currently support built-in apps or browser extensions.
+Conditional Access app control in Defender modifies underlying application code. It doesn't currently support built-in apps or browser extensions.
 
 As an administrator, you might want to define default system behavior for when a policy can't be enforced. You can choose to either allow access or totally block it.
 
@@ -144,7 +106,7 @@ The following table lists example results when you define the **Block upload of 
 
 ### Teams add-ins launched from proxied Google Workspace sessions
 
-When you use Defender for Cloud Apps session control with Google Workspace, launching Microsoft Teams or Teams-integrated functionality from within a proxied Gmail session might not be supported. Certain third-party and nested application authentication flows use separate authentication contexts that can't be maintained through the session proxy. In these scenarios, the Teams experience might bypass the proxied session or fail to load as expected. This behavior is by design and is a known limitation of the current architecture.
+When you use Defender session control with Google Workspace, launching Microsoft Teams or Teams-integrated functionality from within a proxied Gmail session might not be supported. Certain third-party and nested application authentication flows use separate authentication contexts that can't be maintained through the session proxy. In these scenarios, the Teams experience might bypass the proxied session or fail to load as expected. This behavior is by design and is a known limitation of the current architecture.
 
 To work around this limitation, access Microsoft Teams directly rather than launching it from within the proxied Google Workspace session.
 
@@ -182,7 +144,7 @@ When a session policy is enforced using Microsoft Edge in-browser protection and
 
 Example Scenario:
 
-A user was originally assigned a CA policy for Salesforce along with a Defender for Cloud Apps session policy to block file downloads. As a result, downloads were blocked when the user accessed Salesforce in Microsoft Edge.
+A user was originally assigned a CA policy for Salesforce along with a Defender session policy to block file downloads. As a result, downloads were blocked when the user accessed Salesforce in Microsoft Edge.
 
 Although the admin later removed the CA policy, the user still experiences the download block in Microsoft Edge due to cached policy data.
 

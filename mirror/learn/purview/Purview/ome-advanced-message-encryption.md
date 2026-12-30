@@ -1,51 +1,11 @@
 ---
-layout: Conceptual
 title: Advanced Message Encryption | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ome-advanced-message-encryption
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-audience: Admin
-ms.topic: overview
-ms.service: purview
-ms.subservice: purview-encryption
-ms.date: 2023-09-08T00:00:00.0000000Z
-ms.collection:
-- purview-compliance
-search.appverid:
-- MET150
 description: Advanced Message Encryption helps organizations meet their compliance obligations by enabling admins to do even more with protected messages.
-locale: en-us
-document_id: 6af32817-e1df-736f-86af-71470bddbb18
-document_version_independent_id: 6af32817-e1df-736f-86af-71470bddbb18
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ome-advanced-message-encryption.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ome-advanced-message-encryption
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ome-advanced-message-encryption.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/6ab06385-661e-4214-8870-bbe4071c960d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/131ba09e-4280-4ae7-8622-1f9f1c0daad1
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ome-advanced-message-encryption
 platformId: c86cb119-e052-49fe-a7f2-a00134e5d21d
 ---
 
-# Advanced Message Encryption | Microsoft Learn
+# Advanced Message Encryption
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

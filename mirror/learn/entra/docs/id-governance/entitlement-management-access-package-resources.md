@@ -1,42 +1,11 @@
 ---
-layout: Conceptual
 title: Change resource roles for an access package in entitlement management - Microsoft Entra ID Governance | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-access-package-resources
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-author: OWinfreyATL
-ms.author: owinfrey
-ms.service: entra-id-governance
-manager: dougeby
 description: Learn how to change the resource roles for an existing access package in entitlement management.
-ms.subservice: entitlement-management
-ms.topic: how-to
-ms.date: 2025-06-25T00:00:00.0000000Z
-locale: en-us
-document_id: f925338f-e219-4fae-3ef7-460bcfc40d4e
-document_version_independent_id: 4b2d9db3-90a2-e4d1-282f-44ebce285412
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/id-governance/entitlement-management-access-package-resources.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: id-governance/entitlement-management-access-package-resources
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/id-governance/entitlement-management-access-package-resources.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
+canonicalUrl: https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-access-package-resources
 platformId: 9140a52b-ae4f-15f8-a27b-1af63d2d2b10
 ---
 
-# Change resource roles for an access package in entitlement management - Microsoft Entra ID Governance | Microsoft Learn
+# Change resource roles for an access package in entitlement management - Microsoft Entra ID Governance
 
 As an access package manager, you can change the resources in an access package at any time without worrying about provisioning the user's access to the new resources, or removing their access from the previous resources. This article describes how to change the resource roles for an existing access package.
 
@@ -110,7 +79,7 @@ You need to be a Global Administrator or a Privileged Role Administrator with Ca
 5. Select **Add resource roles** to open the Add resource roles to access package page.
 
     ![Access package - Add resource roles](media/entitlement-management-access-package-resources/resource-roles-add.png)
-6. Depending on whether you want to add a membership of a group or team, access to an application, SharePoint site, Microsoft Entra role (Preview), API permission, or SAP IAG access right (Preview), perform the steps in one of the following resource role sections.
+6. Depending on whether you want to add a membership of a group or team, access to an application, SharePoint site, Microsoft Entra role (Preview), API permission, or SAP IAG access right, perform the steps in one of the following resource role sections.
 
 ## Add a group or team resource role
 
@@ -125,6 +94,12 @@ You can select any [Microsoft Entra security group or Microsoft 365 Group](/en-u
 - Microsoft Entra ID can't change the membership of a group that was synchronized from Windows Server Active Directory using Microsoft Entra Connect, or that was created in Exchange Online as a distribution group. If you plan to manage access to applications that use AD security groups, see [how to set up group writeback with entitlement management](entitlement-management-group-writeback).
 - Dynamic membership groups can't be updated by adding or removing a member, so they aren't suitable for use with entitlement management.
 - Microsoft 365 groups have additional constraints, described in the [overview of Microsoft 365 Groups for administrators](/en-us/microsoft-365/admin/create-groups/office-365-groups), including a limit of 100 owners per group, limits on how many members can access Group conversations concurrently, and 7,000 groups per member.
+
+Important
+
+Microsoft 365 group hidden membership settings don't hide related access package records in entitlement management. Applications granted the administrator-consented `EntitlementManagement.Read.All` application permission can read access package resource roles and assignments, including assignee details. Correlating these records might reveal hidden group membership for access delivered through an access package, without permission to read hidden membership directly.
+
+Access package assignments aren't an authoritative or complete group membership list and don't necessarily indicate access to every resource. Grant entitlement management read permissions only to trusted applications authorized to access this potentially sensitive information.
 
 For more information, see [Compare groups](/en-us/office365/admin/create-groups/compare-groups) and [Microsoft 365 Groups and Microsoft Teams](/en-us/microsoftteams/office-365-groups).
 
@@ -142,7 +117,7 @@ For more information, see [Compare groups](/en-us/office365/admin/create-groups/
     | Distribution | Used for sending notifications to a group of people. |
     | Microsoft 365 | Microsoft 365 Group that isn't Teams-enabled. Used for collaboration between identities, both inside and outside your company. |
     | Team | Microsoft 365 Group that is Teams-enabled. Used for collaboration between identities, both inside and outside your company. |
-4. In the **Role** list, select the role you want to assign. If the [group is managed by Privileged Identity Management](privileged-identity-management/groups-discover-groups), eligible memberships such as **Eligible Owner** and **Eligible Member** are also options that can be selected.
+4. In the **Role** list, select the role you want to assign. For [groups enabled in Privileged Identity Management (PIM)](privileged-identity-management/concept-pim-for-groups#groups-enabled-in-privileged-identity-management), eligible memberships/ownerships such as **Eligible Owner** and **Eligible Member** are also options that can be selected. The group must be enabled in PIM before you add these roles.
 
     You typically select the Member role. If you select the Owner role, then identities become an owner of the group, which allows those identities to add or remove other members or owners.
 
@@ -153,7 +128,7 @@ For more information, see [Compare groups](/en-us/office365/admin/create-groups/
 
 Note
 
-If an Access Package expiration period exceeds the "*Expire eligible assignments after*" policy setting in the PIM managed group, it can cause discrepancies between Entitlement Management and Privileged Identity Management, leading to identities losing access while EM shows they're still assigned. For more information, see: [Using groups managed by Privileged Identity Management with access packages reference](entitlement-management-access-package-pim-reference).
+If an Access Package expiration period exceeds the "*Expire eligible assignments after*" setting in the group's PIM policy, it can cause discrepancies between Entitlement Management and Privileged Identity Management, leading to identities losing access while EM shows they're still assigned. For more information, see: [Using eligible group memberships/ownerships with Privileged Identity Management in access packages](entitlement-management-access-package-pim-reference).
 
 ## Add an application resource role
 
@@ -263,7 +238,7 @@ Note
 
 Because of the autonomous nature of agents and the potential risks they pose, certain high-risk Microsoft Graph API permissions are explicitly blocked for agents to prevent misuse or unintended access to sensitive data. The permissions listed in [Microsoft Graph permissions blocked for agents](/en-us/graph/api/resources/agentid-platform-overview?view=graph-rest-beta&amp;preserve-view=true#microsoft-graph-permissions-blocked-for-agents) can't be assigned to agent identities.
 
-## Add a SAP IAG access right (Preview)
+## Add a SAP IAG access right
 
 Once you have [integrated with SAP IAG](entitlement-management-sap-integration) and added SAP IAG as a resource to a catalog, then you can select the SAP IAG access rights to include in an access package.
 

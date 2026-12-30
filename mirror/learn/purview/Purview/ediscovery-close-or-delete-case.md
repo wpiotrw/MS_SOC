@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Close or delete an eDiscovery (Premium) case | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-close-or-delete-case
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn what happens when an investigation or legal case supported by a Microsoft Purview eDiscovery (Premium) case is closed or deleted.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2024-10-31T00:00:00.0000000Z
-ROBOTS: NOINDEX, NOFOLLOW
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-ms.custom: seo-marvel-mar2020
-locale: en-us
-document_id: c1e0276a-c2b7-7777-54be-9d0dbf97b867
-document_version_independent_id: c1e0276a-c2b7-7777-54be-9d0dbf97b867
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ediscovery-close-or-delete-case.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ediscovery-close-or-delete-case
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ediscovery-close-or-delete-case.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-close-or-delete-case
 platformId: a5284fd9-91d0-66d2-31d6-ea99666d2c93
 ---
 
-# Close or delete an eDiscovery (Premium) case | Microsoft Learn
+# Close or delete an eDiscovery (Premium) case
 
 Caution
 

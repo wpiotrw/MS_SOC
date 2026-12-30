@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about the default DLP policy for Microsoft 365 Copilot location | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-microsoft365-copilot-location-default-policy
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-03-11T00:00:00.0000000Z
-audience: ITPro
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- purview-compliance
-ms.custom: admindeeplinkCOMPLIANCE
-search.appverid:
-- MET150
 description: Learn about the default data loss prevention policy for Microsoft 365 Copilot location
-locale: en-us
-document_id: 8bacea0a-4339-dcf1-1be4-6ed8a5af6829
-document_version_independent_id: 8bacea0a-4339-dcf1-1be4-6ed8a5af6829
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-microsoft365-copilot-location-default-policy.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-microsoft365-copilot-location-default-policy
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-microsoft365-copilot-location-default-policy.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0fc65d4-7c73-4029-a261-7f99ff744363
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/b2daec57-5914-4967-8ed3-1d444897ba59
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-microsoft365-copilot-location-default-policy
 platformId: 71fbebbb-8b74-6a76-f83a-5d437aa856dd
 ---
 
-# Learn about the default DLP policy for Microsoft 365 Copilot location | Microsoft Learn
+# Learn about the default DLP policy for Microsoft 365 Copilot location
 
 To help you get started with Microsoft Purview data loss prevention (DLP) for the Microsoft 365 Copilot location, Microsoft created a default DLP policy called **Default DLP policy - Protect sensitive M365 Copilot interactions**. The policy is referenced in the **Safeguard sensitive data in Copilot interactions** banner.
 

@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Considerations for deploying Microsoft Purview Data Security Posture Management (DSPM) for AI | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dspm-for-ai-considerations
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.reviewer: helenachen-microsoft
-ms.service: purview
-ms.subservice: purview-data-security-posture-management
-ms.date: 2026-05-01T00:00:00.0000000Z
-ms.update-cycle: 180-days
-audience: Admin
-ms.topic: reference
-ms.collection:
-- highpri
-- m365copilot
-- msec-ai-copilot
 description: Learn about deployment details for Microsoft Purview Data Security Posture Management for AI.
-locale: en-us
-document_id: 7045f0c5-f018-9560-8696-c1a79dc3fcc8
-document_version_independent_id: 7045f0c5-f018-9560-8696-c1a79dc3fcc8
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dspm-for-ai-considerations.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dspm-for-ai-considerations
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dspm-for-ai-considerations.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5287f575-02f0-405f-92b7-800456526b0c
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
-- https://authoring-docs-microsoft.poolparty.biz/devrel/06e86142-34c2-4b94-ab9c-9477c21f7152
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dspm-for-ai-considerations
 platformId: e77a62c7-d28d-2378-e0e1-4d0d88a897e0
 ---
 
-# Considerations for deploying Microsoft Purview Data Security Posture Management (DSPM) for AI | Microsoft Learn
+# Considerations for deploying Microsoft Purview Data Security Posture Management (DSPM) for AI
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

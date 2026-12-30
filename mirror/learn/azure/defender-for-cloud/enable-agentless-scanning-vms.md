@@ -1,48 +1,11 @@
 ---
-layout: Conceptual
 title: Enable Agentless Machine Scanning - Microsoft Defender for Cloud | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/defender-for-cloud/enable-agentless-scanning-vms
-breadcrumb_path: /azure/breadcrumb/defender-for-cloud/toc.json
-feedback_help_link_url: https://techcommunity.microsoft.com/t5/microsoft-defender-for-cloud/bd-p/MicrosoftDefenderCloud
-feedback_help_link_type: ask-the-community
-permissioned-type: public
-feedback_product_url: ''
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
-adobe-target: true
-author: noa-cafri-microsoft
-ms.author: noacafri
-ms.service: defender-for-cloud
 description: Learn what agentless scanning covers, review supported Azure, AWS, and GCP machines, and enable scanning in Microsoft Defender for Cloud.
-ms.topic: how-to
-ms.date: 2026-08-24T00:00:00.0000000Z
-ms.custom: sfi-image-nochange, msecd-doc-authoring-1013
-ai-usage: ai-assisted
-locale: en-us
-document_id: 5fea564e-2239-57ef-2ce0-ef3d69832c1d
-document_version_independent_id: 36575e3d-7705-ef4c-1ecb-ce495492a619
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-for-cloud/enable-agentless-scanning-vms.md
-site_name: Docs
-depot_name: Learn.defender-for-cloud
-page_type: conceptual
-toc_rel: toc.json
-feedback_system: None
-asset_id: defender-for-cloud/enable-agentless-scanning-vms
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-for-cloud/enable-agentless-scanning-vms.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c671beaa-a830-4c9f-aceb-97379ee031ca
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8e3fdb08-a059-4277-98f6-c0e21e940707
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8921374c-4dbe-4ed0-b011-a39e18bfbd98
-- https://authoring-docs-microsoft.poolparty.biz/devrel/88291526-9c74-4f87-878c-de0a82134421
+canonicalUrl: https://learn.microsoft.com/en-us/azure/defender-for-cloud/enable-agentless-scanning-vms
 platformId: 47f722bb-754b-8eb9-0ed1-46f6d81a3011
 ---
 
-# Enable Agentless Machine Scanning - Microsoft Defender for Cloud | Microsoft Learn
+# Enable Agentless Machine Scanning - Microsoft Defender for Cloud
 
 Agentless machine scanning helps you discover vulnerabilities, secrets, malware signals, and software inventory for cloud machines without deploying endpoint agents. In Microsoft Defender for Cloud, this capability runs through your cloud connectors so security teams can scale coverage with low operational overhead and minimal performance impact.
 
@@ -90,8 +53,9 @@ Agentless scanning supports Azure standard VMs and virtual machine scale sets th
 | Combined size of the operating system disk and all data disks is 4 TB or less | The operating system disk and supported data disks can be scanned. |
 | Combined size of the operating system disk and all data disks exceeds 4 TB | Only the operating system disk is scanned, and only when that disk is less than 4 TB. Data disks aren't scanned. |
 | The VM has 14 disks or fewer | The VM is within the supported disk-count limit. VMs with more than 14 disks aren't supported. |
-| Disks use platform-managed keys | Supported. |
-| Managed disks use customer-managed keys | Supported after you grant the additional Key Vault permissions described in Azure VMs with customer-managed keys. |
+| Disks use only platform-managed keys | Supported. |
+| Managed disks use only customer-managed keys | Supported after you grant the additional Key Vault permissions described in Azure VMs with customer-managed keys. |
+| Managed disks use double encryption at rest with both platform-managed and customer-managed keys | Not supported, even if you grant the additional Key Vault permissions. |
 
 Caution
 
@@ -167,6 +131,7 @@ Agentless scanning doesn't support the following configurations.
 | Category | Unsupported configuration | Coverage consequence |
 | --- | --- | --- |
 | Azure disk type | `UltraSSD_LRS`, `PremiumV2_LRS`, or Azure Kubernetes Service (AKS) ephemeral OS disks | If any disk attached to the VM uses one of these disk types, the VM isn't scanned. |
+| Azure disk encryption | [Double encryption at rest](/en-us/azure/virtual-machines/disk-encryption#double-encryption-at-rest) with both platform-managed and customer-managed keys | If the OS disk or a data disk selected for scanning uses double encryption, the VM isn't scanned. |
 | Resource type | Databricks VMs | The VM isn't supported for agentless scanning. |
 | File system | UFS (Unix File System), ReFS (Resilient File System), or ZFS (ZFS Member) | If any disk uses one of these file systems, the VM isn't scanned. |
 | RAID or block-storage format | OracleASM (Oracle Automatic Storage Management), DRBD (Distributed Replicated Block Device), or `Linux_Raid_Member` | If any disk uses one of these formats, the VM isn't scanned. |

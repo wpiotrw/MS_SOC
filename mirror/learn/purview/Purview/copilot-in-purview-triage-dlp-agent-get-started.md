@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Get started with the Microsoft Purview Triage Agent in Data Loss Prevention | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/copilot-in-purview-triage-dlp-agent-get-started
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: tracyp
-author: MSFTTracyP
-manager: laurawi
-ms.date: 2026-06-25T00:00:00.0000000Z
-audience: ITPro
-ms.topic: how-to
-ms.service: purview
-ms.collection:
-- purview-compliance
-- m365solution-mip
-- m365initiative-compliance
-ms.custom: admindeeplinkCOMPLIANCE
-search.appverid:
-- MET150
 description: Prepare for and deploy the Microsoft Purview triage agent in Microsoft Purview Data Loss Prevention.
-locale: en-us
-document_id: 6838720c-2ccd-ea0a-2c34-bd93547374f0
-document_version_independent_id: 6838720c-2ccd-ea0a-2c34-bd93547374f0
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/copilot-in-purview-triage-dlp-agent-get-started.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: copilot-in-purview-triage-dlp-agent-get-started
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/copilot-in-purview-triage-dlp-agent-get-started.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
+canonicalUrl: https://learn.microsoft.com/en-us/purview/copilot-in-purview-triage-dlp-agent-get-started
 platformId: 01fdf031-9d02-e2fd-e166-a9669af3f6bf
 ---
 
-# Get started with the Microsoft Purview Triage Agent in Data Loss Prevention | Microsoft Learn
+# Get started with the Microsoft Purview Triage Agent in Data Loss Prevention
 
 Use these steps to deploy the Microsoft Purview triage agent in Data Loss Prevention (DLP) in both the Microsoft Purview and Microsoft Defender XDR portals.
 

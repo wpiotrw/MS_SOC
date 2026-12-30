@@ -1,47 +1,11 @@
 ---
-layout: Conceptual
 title: What's new in Azure Virtual Desktop? - Azure - Azure Virtual Desktop | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/virtual-desktop/whats-new
-uhfHeaderId: azure
-breadcrumb_path: /azure/virtual-desktop/breadcrumb/toc.json
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-feedback_product_url: https://techcommunity.microsoft.com/t5/azure-virtual-desktop/idb-p/AzureVirtualDesktop
-author: hinallur
-manager: eliotgra
-ms.author: hinallur
-ms.service: azure-virtual-desktop
 description: Learn about new features and product updates for Azure Virtual Desktop.
-ms.topic: release-notes
-ms.custom: references_regions
-ms.date: 2026-12-01T00:00:00.0000000Z
-locale: en-us
-document_id: 179e0581-18c2-c983-1490-bcdcb19c3d66
-document_version_independent_id: 179e0581-18c2-c983-1490-bcdcb19c3d66
-original_content_git_url: https://github.com/MicrosoftDocs/windows-cloud-pr/blob/live/virtual-desktop/whats-new.md
-site_name: Docs
-depot_name: Learn.azure-virtual-desktop
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: whats-new
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: virtual-desktop/whats-new.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7814ca69-56be-4667-8a46-86327796c328
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f15dfcd0-2664-48ba-bb88-f1f86eadbfd1
+canonicalUrl: https://learn.microsoft.com/en-us/azure/virtual-desktop/whats-new
 platformId: 9093e3e1-d6a4-d879-b9aa-248c8195a044
 ---
 
-# What's new in Azure Virtual Desktop? - Azure - Azure Virtual Desktop | Microsoft Learn
+# What's new in Azure Virtual Desktop? - Azure - Azure Virtual Desktop
 
 Important
 
@@ -61,6 +25,24 @@ Make sure to check back here often to keep up with new updates.
 Tip
 
 See [What's new in documentation](whats-new-documentation), where we highlight new and updated articles for Azure Virtual Desktop.
+
+## December 2026
+
+Here's what changed in December 2026:
+
+### Azure Virtual Desktop portal defaults to regional deployment scope
+
+We are beginning a phased rollout of an update to the Azure Virtual Desktop portal experience for new host pool creation. For the 23 Azure regions that support both geographical and regional deployment scopes, Regional will be the default deployment scope selected when creating a new host pool in the Azure portal. Administrators can continue to select Geographical deployment scope when needed. This change updates the default portal selection only and does not affect existing host pools. The change will be rolled out gradually and is expected to be available to all customers by the end of January 2027.
+
+For more information, see [Expanding regional host pools in Azure Virtual Desktop and the path forward](https://techcommunity.microsoft.com/blog/azurevirtualdesktopblog/expanding-regional-host-pools-in-azure-virtual-desktop-and-the-path-forward/4574201).
+
+### Modern Auto-Reconnect is now generally available
+
+Modern Auto-Reconnect is now generally available for Azure Virtual Desktop. When a temporary network interruption occurs, the session stays active on the session host and the client shows a lightweight **Connection paused** notification instead of a blocking reconnect screen. Powered by Direct Stream Multipath, the session resumes as soon as a network path becomes available, so users keep their open applications and in-progress work without signing in again.
+
+The phased rollout that began in August 2026 is complete. No additional configuration is required. Users need Windows App for Windows version 2.0.1314.0 or later.
+
+For more information, see [Session Auto-Reconnect in Azure Virtual Desktop](fast-reconnect).
 
 ## November 2026
 

@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Export documents to an organization Azure Storage account | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-download-export-jobs
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Export documents in a review set to an Azure Storage account and then use Azure Storage Explorer to download them to a local computer.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-03-23T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-ms.custom: seo-marvel-mar2020
-locale: en-us
-document_id: b6e6f742-a083-f75f-0c60-e1cb0a960608
-document_version_independent_id: b6e6f742-a083-f75f-0c60-e1cb0a960608
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ediscovery-download-export-jobs.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ediscovery-download-export-jobs
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ediscovery-download-export-jobs.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/a9a12e3a-5d9d-4197-ad96-b826bc774b60
-- https://authoring-docs-microsoft.poolparty.biz/devrel/766f70ec-319f-4c35-872d-89afd8c4d224
-- https://authoring-docs-microsoft.poolparty.biz/devrel/de8ce683-cbe1-461b-bae7-77db0888ec6d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/6dfd60ec-b0d6-48ef-9c74-057162ea03fb
-- https://authoring-docs-microsoft.poolparty.biz/devrel/66c6e6fb-a5a6-4608-a629-b6e94e89ef4d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/a06cf482-4ca9-4582-a142-bcf842258d42
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-download-export-jobs
 platformId: 5e7dc6fc-64a0-fcfe-921a-57b46516876f
 ---
 
-# Export documents to an organization Azure Storage account | Microsoft Learn
+# Export documents to an organization Azure Storage account
 
 When you export documents from a review set in an eDiscovery (Premium) case, you have the option to export them to an Azure Storage account managed by your organization. If you use this option, the documents are uploaded to your Azure Storage location. After they're exported, you can access the documents (and download them to a local computer or other location) by using the Azure Storage Explorer.
 

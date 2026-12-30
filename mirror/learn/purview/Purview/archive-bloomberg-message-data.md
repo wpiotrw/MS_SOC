@@ -1,51 +1,11 @@
 ---
-layout: Conceptual
 title: Set up a connector to archive Bloomberg Message data | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/archive-bloomberg-message-data
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Administrators can set up a data connector to import and archive data from the Bloomberg Message email tool in Microsoft 365. This lets you archive data from third-party data sources in Microsoft 365 so you can use compliance features such as legal hold, eDiscovery, and retention policies to manage your organization's third-party data.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-03-30T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-connectors
-ms.collection:
-- purview-compliance
-- data-connectors
-ai-usage: ai-assisted
-locale: en-us
-document_id: e65a6ee3-1c6c-47ba-afd1-ec022cc4c76c
-document_version_independent_id: e65a6ee3-1c6c-47ba-afd1-ec022cc4c76c
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/archive-bloomberg-message-data.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: archive-bloomberg-message-data
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/archive-bloomberg-message-data.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/archive-bloomberg-message-data
 platformId: 884c69e4-7b38-dd7f-44c6-7f431844f22b
 ---
 
-# Set up a connector to archive Bloomberg Message data | Microsoft Learn
+# Set up a connector to archive Bloomberg Message data
 
 Use a data connector to import and archive financial services email data from the [Bloomberg Message](https://www.bloomberg.com/professional/products/bloomberg-terminal/collaboration-tools/) collaboration tool. After you set up and configure a connector, it connects to your organization's Bloomberg secure FTP (SFTP) site once every day, and imports email items to mailboxes in Microsoft 365.
 

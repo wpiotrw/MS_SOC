@@ -1,56 +1,17 @@
 ---
-layout: Conceptual
 title: Configure home network support for Microsoft Entra Private Access - Global Secure Access | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-configure-home-network-support
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-author: HULKsmashGithub
-ms.author: jayrusso
-ms.service: global-secure-access
-manager: dougeby
 description: Learn how to configure home network support so users can access local resources while Microsoft Entra Private Access remains enabled.
-ms.topic: how-to
-ms.date: 2026-10-13T00:00:00.0000000Z
-ms.subservice: entra-private-access
-ms.reviewer: katabish
-ai-usage: ai-assisted
-locale: en-us
-document_id: 5e8aef2a-b5df-550e-f4e8-367894b19302
-document_version_independent_id: 5e8aef2a-b5df-550e-f4e8-367894b19302
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/global-secure-access/how-to-configure-home-network-support.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: global-secure-access/how-to-configure-home-network-support
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/global-secure-access/how-to-configure-home-network-support.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d5321f31-a36c-484d-a808-69f9088f4f84
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57eae307-c3a1-4cac-b645-1a899934bac8
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/6032d191-3b2e-4df1-9108-c955546973aa
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ee561821-1ac7-45a8-9409-6ba5eb7a5b97
+canonicalUrl: https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-configure-home-network-support
 platformId: 8aa3c225-53ac-936a-119b-ae948cea57b0
 ---
 
-# Configure home network support for Microsoft Entra Private Access - Global Secure Access | Microsoft Learn
+# Configure home network support for Microsoft Entra Private Access - Global Secure Access
 
 Home network support in Microsoft Entra Private Access helps users connect to resources on their directly connected local network while Private Access remains enabled. For example, users can connect to a home printer, router, wireless display adapter, or locally hosted virtual machine without disconnecting the Global Secure Access client.
 
 This capability is useful when a Private Access application segment overlaps the user's local subnet. An organization might configure a broad private IP range, such as `10.0.0.0/8` or `192.168.0.0/16`, while a user's home network uses an address within the same range. Without home network support, the Global Secure Access client can acquire traffic intended for the local resource and route it through Private Access, breaking local access.
 
 When **Prefer Local Network** is enabled, the client identifies the directly connected local subnet and sends matching traffic directly to the local network.
-
-Note
-
-Home network support is currently in preview. This information relates to a prerelease product that might be substantially modified before release. Microsoft makes no warranties, expressed or implied, with respect to the information provided here. For more information, see the [Microsoft Entra preview terms](https://azure.microsoft.com/support/legal/preview-supplemental-terms/).
 
 ## Prerequisites
 

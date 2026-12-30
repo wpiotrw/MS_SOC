@@ -1,61 +1,11 @@
 ---
-layout: Conceptual
 title: Create a prompt agent with Microsoft Foundry Toolkit for Visual Studio Code - Microsoft Foundry | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/how-to/develop/create-prompt-agent-visual-studio-code
-breadcrumb_path: ../../../breadcrumb/azure-ai/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/133/azure
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure-ai-foundry
-ms.suite: office
-author: qubitron
-learn_banner_products:
-- azure
-manager: mcleans
-ms.author: dantaylo
-ms.collection: ce-skilling-ai-copilot
-ms.update-cycle: 90-days
-ms.service: microsoft-foundry
 description: Create, test, and version prompt agents with Agent Builder in Microsoft Foundry Toolkit. Add tools, review conversations, evaluate, and generate client code.
-ms.subservice: foundry-agent-service
-content_well_notification:
-- AI-contribution
-ai-usage: ai-assisted
-ms.topic: how-to
-ms.date: 2026-09-10T00:00:00.0000000Z
-ms.reviewer: erichen
-ms.custom: doc-kit-assisted
-locale: en-us
-document_id: eefc324f-53a4-c0b3-7531-4eb6823682c1
-document_version_independent_id: 5a49544f-fced-8614-ef61-00c89653cdc8
-original_content_git_url: https://github.com/MicrosoftDocs/azure-ai-docs-pr/blob/live/articles/foundry/how-to/develop/create-prompt-agent-visual-studio-code.md
-site_name: Docs
-depot_name: Learn.azure-ai
-page_type: conceptual
-toc_rel: ../../toc.json
-asset_id: foundry/how-to/develop/create-prompt-agent-visual-studio-code
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/foundry/how-to/develop/create-prompt-agent-visual-studio-code.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/de19c5b8-e208-412e-9238-db3f631dea5b
-- https://authoring-docs-microsoft.poolparty.biz/devrel/64b65f6c-101f-411a-9b83-9f577fab52d0
-- https://authoring-docs-microsoft.poolparty.biz/devrel/911a44a7-2f6c-477c-810f-dc8b7d425cce
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ea7bf5d6-7154-4ba9-8ebc-59117ccacd49
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1a667fd1-8145-4b11-af0f-9f5de205a6e5
-- https://authoring-docs-microsoft.poolparty.biz/devrel/14f2b9d5-6f06-45a8-ac5f-313eaa351153
+canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/how-to/develop/create-prompt-agent-visual-studio-code
 platformId: 05dcbd6d-3ff4-71c4-5c67-06ff7574c6f7
 ---
 
-# Create a prompt agent with Microsoft Foundry Toolkit for Visual Studio Code - Microsoft Foundry | Microsoft Learn
+# Create a prompt agent with Microsoft Foundry Toolkit for Visual Studio Code - Microsoft Foundry
 
 Use Agent Builder in Microsoft Foundry Toolkit for Visual Studio Code to configure a prompt agent's model, instructions, and tools. Test the agent in the playground, save changes as versions, and generate client code to call it from an application.
 
@@ -75,7 +25,7 @@ Start with a model and instructions, then save and test the agent before adding 
 
 1. In the **Foundry Toolkit** view, select **Developer Tools** &gt; **Build** &gt; **Create Agent**.
 2. Select **Build an agent** to open Agent Builder.
-3. Under **Basic Information**, enter an **Agent name**. Start and end the name with a letter or number. You can use hyphens between them.
+3. Under **Basic Information**, enter an **Agent name**. Start and end the name with a letter or number. You can use hyphens between them. The name can be up to 63 characters.
 4. Select a Foundry-hosted model from **Model**. Use **Browse models** if you need to add a model.
 5. In **Instructions**, describe the task, required behavior, and expected response. For example, ask the agent to summarize a software issue by identifying the reported problem, reproduction steps, and expected behavior. Tell it to ask for missing information instead of inventing details.
 6. Select **Save to Foundry**.
@@ -137,13 +87,13 @@ To review the tool-call approval settings for an MCP tool, open its options and 
 
 Approval settings don't grant access to the underlying service. For service permissions, see [Agent identity concepts](../../agents/concepts/agent-identity).
 
-## Use a toolbox (preview)
+## Use a toolbox
 
 A [toolbox](../../agents/concepts/toolbox-overview) groups reusable tools behind a managed MCP endpoint. Skills and tool search are preview features.
 
 Note
 
-Toolbox integration in prompt agents is in preview and off by default. In Visual Studio Code settings, enable `windowsaistudio.enableToolboxInPromptAgent` to show toolbox attachment controls.
+Toolbox attachment controls are off by default. In Visual Studio Code settings, enable `windowsaistudio.enableToolboxInPromptAgent` to show toolbox attachment controls.
 
 An agent uses either a toolbox or individual Foundry tools. Attaching a toolbox replaces its individual tools. With a toolbox attached, **Add tools** adds tools inside that toolbox.
 

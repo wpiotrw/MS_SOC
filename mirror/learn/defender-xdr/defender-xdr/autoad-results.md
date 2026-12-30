@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Details and Results of an Automatic Attack Disruption Action - Microsoft Defender XDR | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-xdr/autoad-results
-author: guywi-ms
-ms.author: guywild
-breadcrumb_path: /defender-xdr/breadcrumb/toc.json
-permissioned-type: public
-feedback_system: Standard
-feedback_product_url: https://techcommunity.microsoft.com/t5/microsoft-365-defender/bd-p/MicrosoftThreatProtection
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
 description: Learn how to review automatic attack disruption results in Microsoft Defender XDR, including the summary card, Activities tab, Action center, and advanced hunting queries.
-ms.service: defender-xdr
-ms.localizationpriority: medium
-ms.date: 2026-05-13T00:00:00.0000000Z
-ms.collection:
-- m365-security
-- tier2
-ms.topic: article
-ms.custom:
-- autoir
-- admindeeplinkDEFENDER
-- msecd-doc-authoring-1012
-ai-usage: ai-assisted
-ms.reviewer: evaldm, isco
-locale: en-us
-document_id: 42131a1f-00c7-b9c9-30fd-0ad8caaecc6c
-document_version_independent_id: 42131a1f-00c7-b9c9-30fd-0ad8caaecc6c
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-xdr/autoad-results.md
-site_name: Docs
-depot_name: MSDN.defender-xdr
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: autoad-results
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-xdr/autoad-results.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1577a46d-8446-40bd-bfae-0578362f4d94
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c671beaa-a830-4c9f-aceb-97379ee031ca
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/cdf3f22d-5420-4d59-a2bf-66d6b3d9c828
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8921374c-4dbe-4ed0-b011-a39e18bfbd98
+canonicalUrl: https://learn.microsoft.com/en-us/defender-xdr/autoad-results
 platformId: c417438d-0490-0b7e-d3fb-a0db743f9e25
 ---
 
-# Details and Results of an Automatic Attack Disruption Action - Microsoft Defender XDR | Microsoft Learn
+# Details and Results of an Automatic Attack Disruption Action - Microsoft Defender XDR
 
 When automatic attack disruption triggers in Microsoft Defender XDR, you can view the risk details and containment status of compromised assets on the incident page. The page provides the full attack story and the current status of associated assets.
 
@@ -80,6 +38,8 @@ To review the summary card:
     - A summary of the automatic actions taken as part of this incident.
     - **View activities** — navigates to the **Activities** tab where you can see all automated actions.
     - **View related assets** — lists the assets (endpoints, accounts, mailboxes, applications) where automated actions were applied.
+
+When the [App compromise](automatic-attack-disruption#app-compromise) action succeeds, Defender disables the application's service principal in Microsoft Entra ID. To review the application's permissions and activity, [investigate the non-human identity](investigate-non-human-identities#investigate-identity-details).
 
 ## Track the actions in the Action center
 
@@ -123,7 +83,7 @@ This view provides unique data on the activity and policy status in the selected
 
 ## Track the actions in advanced hunting
 
-Use specific queries in [advanced hunting](advanced-hunting-overview) to track device containment, user containment, and user account disable actions.
+Use [advanced hunting](advanced-hunting-overview) to track automatic attack disruption actions and their results. The `DisruptionAndResponseEvents` table records the outcome of each action request (Preview), such as device containment, user containment and user account disable. The queries in the following sections show the activity that was blocked as a result of these actions.
 
 ### Containment-related events in advanced hunting
 
@@ -170,23 +130,41 @@ The preceding query was adapted from a [Microsoft Defender for Identity - Attack
 
 ### Query the DisruptionAndResponseEvents table
 
-For a broader, organization-wide view of all attack disruption actions, use the **DisruptionAndResponseEvents** table in [Advanced Hunting](advanced-hunting-overview). This table provides a unified view of the same automatic actions visible in the Activities tab, but across your entire organization rather than a single incident.
+For an organization-wide view of automatic attack disruption actions, use the [DisruptionAndResponseEvents](advanced-hunting-disruptionandresponseevents-table) table in advanced hunting. Each action request records its outcome and the alert that triggered it (Preview).
 
-```Kusto
+The following query lists recent action requests and their outcomes:
+
+```kusto
 DisruptionAndResponseEvents
 | where Timestamp > ago(30d)
-| project Timestamp, ActionType, AttackDisruptionCategory, DeviceName, AccountUpn, RemoteIP
+| where ReportType in ("ActionRequestSucceeded", "ActionRequestFailed", "ActionRequestSkipped")
+| project Timestamp, ActionType, ReportType, DeviceName, AccountObjectId, ApplicationId, ServicePrincipalObjectId, IpAddress, FailureReason, AlertId
 | order by Timestamp desc
 ```
 
-To scope the query to a specific incident, add a filter for the incident ID:
+To see every action that a specific alert triggered, filter on the alert ID. You can find the alert ID on the alert page, or in the `AlertInfo` table:
 
-```Kusto
+```kusto
+let targetAlertId = "<alert-id>";
 DisruptionAndResponseEvents
 | where Timestamp > ago(30d)
-| where IncidentId == <incident-id>
-| project Timestamp, ActionType, AttackDisruptionCategory, DeviceName, AccountUpn
-| order by Timestamp desc
+| where AlertId == targetAlertId
+| join kind=leftouter (
+    AlertInfo
+    | where AlertId == targetAlertId
+    | summarize arg_max(Timestamp, Title, Severity) by AlertId
+    | project AlertId, AlertTitle = Title, AlertSeverity = Severity
+    ) on AlertId
+| project Timestamp, AlertTitle, AlertSeverity, ActionType, ReportType, DeviceName, AccountObjectId, FailureReason
+| order by Timestamp asc
 ```
 
-For more information about the DisruptionAndResponseEvents table schema, see [DisruptionAndResponseEvents table](advanced-hunting-disruptionandresponseevents-table).
+To find actions that didn't complete, and why:
+
+```kusto
+DisruptionAndResponseEvents
+| where Timestamp > ago(30d)
+| where ReportType in ("ActionRequestFailed", "ActionRequestSkipped")
+| summarize Count = count() by ActionType, FailureReason
+| order by Count desc
+```

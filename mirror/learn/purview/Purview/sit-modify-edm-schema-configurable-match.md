@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Modify Exact Data Match schema for configurable matching | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-modify-edm-schema-configurable-match
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-sensitive-information-types
-ms.date: 2026-06-26T00:00:00.0000000Z
-ms.collection:
-- purview-compliance
-search.appverid:
-- MOE150
-- MET150
 description: Learn how to modify an EDM schema to use configurable matching.
-ms.custom: seo-marvel-apr2020, msecd-doc-authoring-1014
-ai-usage: ai-assisted
-locale: en-us
-document_id: 927d11e5-a60c-fc21-ddd6-95377e0ed98a
-document_version_independent_id: 927d11e5-a60c-fc21-ddd6-95377e0ed98a
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-modify-edm-schema-configurable-match.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-modify-edm-schema-configurable-match
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-modify-edm-schema-configurable-match.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-modify-edm-schema-configurable-match
 platformId: 0c0b8b21-6666-d8cb-bb55-5392b0395c40
 ---
 
-# Modify Exact Data Match schema for configurable matching | Microsoft Learn
+# Modify Exact Data Match schema for configurable matching
 
 This article walks administrators through modifying an existing Exact Data Match (EDM) schema to enable configurable matching using PowerShell. By adding the `caseInsensitive` and `ignoredDelimiters` flags to your schema, you can allow Microsoft Purview to match sensitive data while ignoring case differences and specified delimiter characters.
 

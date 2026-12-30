@@ -1,48 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Defender for Endpoint release notes - Microsoft Defender for Endpoint | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint-releases
-author: Vjindal
-ms.author: vjindal
-breadcrumb_path: /defender-endpoint/breadcrumb/toc.json
-feedback_system: Standard
-permissioned-type: public
-feedback_product_url: https://techcommunity.microsoft.com/t5/security-compliance-and-identity/ct-p/MicrosoftSecurityandCompliance
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
 description: Find release details for Microsoft Defender for Endpoint on Windows, macOS, Linux, Android, and iOS from the past six months.
-ms.topic: whats-new
-ms.service: defender-endpoint
-ms.reviewer: noamhadash,  yongrhee
-ms.localizationpriority: medium
-ms.date: 2026-12-04T00:00:00.0000000Z
-ai-usage: ai-assisted
-locale: en-us
-document_id: a82695da-2a19-ab7b-fd85-324ba1ae897f
-document_version_independent_id: a82695da-2a19-ab7b-fd85-324ba1ae897f
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-endpoint/microsoft-defender-endpoint-releases.md
-site_name: Docs
-depot_name: Learn.defender-endpoint
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: microsoft-defender-endpoint-releases
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-endpoint/microsoft-defender-endpoint-releases.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8b9ae643-2e85-42b8-beb2-eef4bae8c4bc
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/19ec6774-09b8-473e-a17e-b17b518bbad7
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/e047e27d-b5f3-43a8-b4b0-4f6dca95e7c9
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ade36b61-c646-4bd8-87ee-f3a843461962
+canonicalUrl: https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint-releases
 platformId: 489b2a93-728e-0a40-5b05-d494dd07e66f
 ---
 
-# Microsoft Defender for Endpoint release notes - Microsoft Defender for Endpoint | Microsoft Learn
+# Microsoft Defender for Endpoint release notes - Microsoft Defender for Endpoint
 
 Find release details for Microsoft Defender for Endpoint on Windows, macOS, Linux, Android, and iOS from the past six months.
 
@@ -58,6 +21,8 @@ This table includes supported releases for all supported platforms in the past s
 
 | OS | Build | Month released | Details | Learn more |
 | --- | --- | --- | --- | --- |
+| Windows Antivirus | Platform 4.18.26110.10 / Engine 1.1.26110.12 | November 2026 | - Platform: 4.18.26110.10- Engine: 1.1.26110.12- Security intelligence: 1.469.1.0 | Release details and updates |
+| Android | 1.0.9603.0104 | Dec 2026 | - Build: 1.0.9603.0104- Release: Dec 9, 2026 | Release details and updates |
 | macOS | 101.26102.0009 | December 2026 | - Release version: 20.126102.9.0- Engine version: 1.1.26100.9000- Signature version: 1.463.291.0 | Release details and updates |
 | Linux | 101.26102.0001 | December 2026 | - Release version: 30.126102.0001.0- Engine version: 1.1.26100.2000- Signature version: 1.461.37.0 | Release details and updates |
 | iOS | 1.1.83250101 | Nov 2026 | - Build: 1.1.83250101- Release: Nov 30, 2026 | Release details and updates |
@@ -714,7 +679,6 @@ To check your client expiration date, run the following command:
 | Network Visibility | Outbound connection events now include the destination domain name in the `RemoteUrl` column of the `DeviceNetworkEvents` table in advanced hunting. |
 | Vulnerability management | Defender for Endpoint now detects Magento Open Source installations on Linux devices. |
 | Security | Tamper protection in audit mode is now generally available (GA). Starting with this release, audit mode will be enabled by default, with a gradual rollout beginning in early December 2026. |
-| Platform support | Added support for Fedora 45 (x64 and ARM64). |
 | Bug fix | Fixed an issue where an interrupted package upgrade on Debian could uninstall Defender for Endpoint. |
 | General | Reliability and quality improvements. |
 
@@ -1076,13 +1040,27 @@ Fixed in platform version 101.26052.0011 and later. FIPS-enabled RHEL 8/9 device
 
 See the full list of [Android UX improvements](android-new-ux).
 
+### Android | Dec 2026 | Platform: 1.0.9603.0104
+
+#### Release details
+
+| Platform version | Release Date |
+| --- | --- |
+| 1.0.9603.0104 | Dec 9, 2026 |
+
+#### Enhancements and features
+
+| Feature Area | Update Summary |
+| --- | --- |
+| Bug fix | 1. Fixed trusted Wi-Fi/certificate management when location permission is not granted. 2. Fixed incorrect “device at risk” notifications for optional permissions. 3. Fixed Wi-Fi details to show the current network (SSID/BSSID) when internet is unavailable. 4. Fixed an issue that caused repeated sign-in prompts in Microsoft Defender on Android. 5. Fixed an issue where malware scanning could remain stuck at 0%, preventing scan progress. |
+
 ### Android | Nov 2026 | Platform: 1.0.9511.0102
 
 #### Release details
 
 | Platform version | Release Date |
 | --- | --- |
-| Android | Nov 13, 2026 |
+| 1.0.9511.0102 | Nov 13, 2026 |
 
 #### Enhancements and features
 
@@ -1097,7 +1075,7 @@ See the full list of [Android UX improvements](android-new-ux).
 
 | Platform version | Release Date |
 | --- | --- |
-| Android | Oct 30, 2026 |
+| 1.0.9428.0102 | Oct 30, 2026 |
 
 #### Enhancements and features
 
@@ -1711,6 +1689,37 @@ For the latest UX improvements, see [iOS UX improvements](ios-new-ux).
 ## Microsoft Defender Antivirus releases
 
 For more information about Microsoft Defender Antivirus updates, see [Microsoft Defender Antivirus security intelligence product updates and support](microsoft-defender-antivirus-updates).
+
+### Windows Antivirus | November 2026 | Platform 4.18.26110.10 | Engine 1.1.26110.12
+
+#### Release details
+
+| Component | Version | Date |
+| --- | --- | --- |
+| Platform | 4.18.26110.10 | December 14, 2026 |
+| Engine | 1.1.26110.12 | December 27, 2026 |
+| Security intelligence^1^ | 1.469.1.0 | December 27, 2026 |
+| Support phase | Security and Critical Updates | - |
+
+^1^The security intelligence version listed here is relevant to the listed engine release. Newer versions of security intelligence are released regularly. For more information, see [Security intelligence updates for Microsoft Defender Antivirus and other Microsoft anti-malware](https://www.microsoft.com/wdsi/defenderupdates).
+
+#### Enhancements and features
+
+- Corrected catch-up scan logic when full catch-up scans are disabled but quick catch-up scans remain enabled.
+- Fixed valid certificate allow indicator failures after certificate-authority renewal.
+- Added an administrator-configurable approval requirement for unblocking attack surface reduction warnings.
+- Added a config (`AttackSurfaceReductionRequireAdminToUnblock`) so that standard users can unblock Attack Surface Reduction warn detections. The default remains administrator privilege.
+- Addressed excessive synchronous AMSI cloud queries amplified by engine network-resource plugin.
+- Fixed antivirus exclusions disappearing temporarily after security intelligence updates on managed devices.
+- Reduced incorrect blocking when controlled folder access evaluates applications during early startup.
+- Fixed Troubleshooting Mode daily limits failing to reset after the system clock moved backward.
+- Improved Device Control policy retention and recovery during Group Policy refreshes.
+- Fixed oversized network notifications causing repeated processing retries.
+- Corrected ASR Warn-mode unblock failures after over-the-shoulder UAC elevation using administrator credentials.
+- Fixed missing AI protection action details in the portal that prevented the ability to distinguish audit from block.
+- Fixed Defender Antivirus configuration-service fallback connecting outside the organization’s configured geography.
+- Device Control now enforces [documented XML policy](device-control-configure#define-device-control-groups-in-group-policy) root elements (`PolicyGroups` and `PolicyRules`); customers using incorrectly formatted policies should update their configurations.
+- Fixed an issue that prevented DLP policies from blocking paste actions in Chrome when Defender was in passive mode.
 
 ### Windows Antivirus | October 2026 | Platform 4.18.26100.4 | Engine 1.1.26100.4
 

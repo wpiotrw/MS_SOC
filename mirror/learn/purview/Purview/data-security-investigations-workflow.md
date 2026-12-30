@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about the Data Security Investigations workflow | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-investigations-workflow
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Discover how the Data Security Investigations workflow helps you identify, investigate, and mitigate data security incidents efficiently using AI tools.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-22T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-data-security-investigations
-ms.collection:
-- purview-compliance
-- data-security-investigations
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-locale: en-us
-document_id: fab02f49-4400-fe9b-240f-f6631f6cac3f
-document_version_independent_id: fab02f49-4400-fe9b-240f-f6631f6cac3f
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-security-investigations-workflow.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-security-investigations-workflow
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-security-investigations-workflow.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1577a46d-8446-40bd-bfae-0578362f4d94
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/cdf3f22d-5420-4d59-a2bf-66d6b3d9c828
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-investigations-workflow
 platformId: a27c1ef0-9490-893e-dc50-8b4471bce11e
 ---
 
-# Learn about the Data Security Investigations workflow | Microsoft Learn
+# Learn about the Data Security Investigations workflow
 
 The Data Security Investigations workflow helps you quickly identify, investigate, and take action on data associated with security and data breach incidents. This workflow isn't a linear process. It includes significant iteration requirements for several of the steps to fine tune searches, evidence gathering, classification, and investigation by using AI and activities.
 

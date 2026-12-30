@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Glossary of terms for Microsoft Purview Compliance Manager | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/compliance-manager-glossary
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2025-02-04T00:00:00.0000000Z
-audience: Admin
-ms.topic: glossary
-ms.service: purview
-ms.subservice: purview-compliance-manager
-ms.collection:
-- purview-compliance
-- m365solution-compliancemanager
-- m365initiative-compliance
-search.appverid:
-- MOE150
-- MET150
 description: Get definitions of key terms used in Microsoft Purview Compliance Manager.
-locale: en-us
-document_id: 383ef286-7e21-f960-0873-3174c28ce5cd
-document_version_independent_id: 383ef286-7e21-f960-0873-3174c28ce5cd
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/compliance-manager-glossary.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: compliance-manager-glossary
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/compliance-manager-glossary.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/eab1aabc-e18c-405b-ac29-e35eb0b15e3b
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/574d2eb1-e22a-49c0-b4eb-64e86dbeee6b
+canonicalUrl: https://learn.microsoft.com/en-us/purview/compliance-manager-glossary
 platformId: 67f868be-aa7e-4263-834b-e8375de00bf6
 ---
 
-# Glossary of terms for Microsoft Purview Compliance Manager | Microsoft Learn
+# Glossary of terms for Microsoft Purview Compliance Manager
 
 This glossary provides a brief description of important terms and concepts in the context of Microsoft Purview Compliance Manager. This glossary can help you learn and use the solution tools and features quickly and effectively.
 

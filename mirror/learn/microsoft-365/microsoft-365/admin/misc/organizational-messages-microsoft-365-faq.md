@@ -1,72 +1,14 @@
 ---
-layout: FAQ
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
 title: Organizational messages in Microsoft 365 FAQ | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/misc/organizational-messages-microsoft-365-faq?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-summary: >
-  <p>This article provides answers to frequently asked questions that administrator might have about organizational messages in Microsoft 365. For more information about organizational messages in Microsoft 365, see <a href="organizational-messages-microsoft-365">Organizational messages in the Microsoft 365 admin center</a>.</p>
-feedback_system: Standard
-feedback_product_url: https://support.microsoft.com/help/4021566/windows-10-send-feedback-to-microsoft-with-feedback-hub-app
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: true
-uhfHeaderId: MSDocsHeader-M365-IT
 description: Find answers to common questions about organizational messages in Microsoft 365, including message delivery, permissions, localization, and more.
-ms.date: 2026-04-01T00:00:00.0000000Z
-f1.keywords:
-- NOCSH
-ms.author: kwekua
-author: kwekuako
-manager: scotv
-audience: Admin
-ms.topic: faq
-ms.service: microsoft-365-business
-ms.localizationpriority: medium
-ms.collection:
-- Tier2
-- scotvorg
-- M365-subscription-management
-- Adm_O365
-- Adm_TOC
-- operations-pod
-ms.custom: campaignIDs-batch2
-search.appverid:
-- MET150
-- MOE150
-locale: en-us
-document_id: 3d4f2038-c190-e0a7-97ba-b6d4be739a05
-document_version_independent_id: 3d4f2038-c190-e0a7-97ba-b6d4be739a05
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/misc/organizational-messages-microsoft-365-faq.yml
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: faq
-toc_rel: ../toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/misc/organizational-messages-microsoft-365-faq
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/misc/organizational-messages-microsoft-365-faq?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/misc/organizational-messages-microsoft-365-faq.yml
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f
 platformId: a7609388-7656-48da-ef45-3cedf5d97c8a
 ---
 
-# Organizational messages in Microsoft 365 FAQ | Microsoft Learn
+# Organizational messages in Microsoft 365 FAQ
 
 This article provides answers to frequently asked questions that administrator might have about organizational messages in Microsoft 365. For more information about organizational messages in Microsoft 365, see [Organizational messages in the Microsoft 365 admin center](organizational-messages-microsoft-365).
 

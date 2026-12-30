@@ -1,60 +1,11 @@
 ---
-layout: Conceptual
 title: 'Quickstart: Optimize a hosted agent - Microsoft Foundry | Microsoft Learn'
-canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-optimize-hosted-agent
-breadcrumb_path: ../../../breadcrumb/azure-ai/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/133/azure
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure-ai-foundry
-ms.suite: office
-zone_pivot_group_filename: zone-pivots/azure-ai/zone-pivot-groups.json
-author: sdgilley
-learn_banner_products:
-- azure
-manager: mcleans
-ms.author: sgilley
-ms.collection: ce-skilling-ai-copilot
-ms.update-cycle: 90-days
-ms.service: microsoft-foundry
 description: Deploy and optimize a hosted agent by using the Azure Developer CLI, Python SDK, VS Code, or the Microsoft Foundry Skill.
-ms.date: 2026-11-10T00:00:00.0000000Z
-ms.topic: quickstart
-ms.subservice: foundry-agent-service
-ms.custom: mode-other, dev-focus, doc-kit-assisted
-ai-usage: ai-assisted
-zone_pivot_groups: hosted-agent-optimize-quickstart-method
-locale: en-us
-document_id: c0ecfd40-cd48-ea7e-b458-95b9fc9b77af
-document_version_independent_id: 1f79dfab-59c8-52b6-c2bb-474438fc7d2c
-original_content_git_url: https://github.com/MicrosoftDocs/azure-ai-docs-pr/blob/live/articles/foundry/agents/quickstarts/quickstart-optimize-hosted-agent.md
-site_name: Docs
-depot_name: Learn.azure-ai
-page_type: conceptual
-toc_rel: ../../toc.json
-asset_id: foundry/agents/quickstarts/quickstart-optimize-hosted-agent
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/foundry/agents/quickstarts/quickstart-optimize-hosted-agent.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/64b65f6c-101f-411a-9b83-9f577fab52d0
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/911a44a7-2f6c-477c-810f-dc8b7d425cce
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1a667fd1-8145-4b11-af0f-9f5de205a6e5
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/14f2b9d5-6f06-45a8-ac5f-313eaa351153
+canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-optimize-hosted-agent
 platformId: c997525c-f713-939d-fe74-b3c4d0ec7a94
 ---
 
-# Quickstart: Optimize a hosted agent - Microsoft Foundry | Microsoft Learn
+# Quickstart: Optimize a hosted agent - Microsoft Foundry
 
 In this quickstart, you deploy the optimization sample agent, run the agent optimizer to improve its instructions, deploy the winning candidate, and verify the result with an independent evaluation.
 
@@ -102,7 +53,7 @@ Before you begin, you need:
 - The Python packages used in this path:
 
     ```bash
-    pip install "azure-ai-projects>=2.5.0" azure-ai-agentserver-optimization python-dotenv
+    pip install "azure-ai-projects>=2.8.0" azure-ai-agentserver-optimization python-dotenv
     ```
 - An existing Foundry project that already contains the hosted agent, registered dataset, and evaluator you want to use for optimization.
 
@@ -115,7 +66,7 @@ Before you begin, you need:
 - The .NET packages used in this path.
 
     ```dotnetcli
-    dotnet add package Azure.AI.Projects --prerelease
+    dotnet add package Azure.AI.Projects
     dotnet add package Azure.Identity
     ```
 - An existing Foundry project that already contains the hosted agent, registered dataset, and evaluator you want to use for optimization.
@@ -222,7 +173,7 @@ azd auth login
 azd provision
 ```
 
-Provisioning takes approximately two minutes and creates a Foundry account, project, Azure Container Registry, and model deployments.
+Provisioning takes about two minutes and creates a Foundry account, project, and model deployments. The sample uses code deployment, so provisioning doesn't create an Azure Container Registry.
 
 Deploy the agent:
 
@@ -382,7 +333,7 @@ azd ai agent optimize apply --candidate <candidate-id>
 azd deploy
 ```
 
-The `apply` command downloads the optimized configuration into `.agent_configs/<candidate_id>/`, adds `OPTIMIZATION_CANDIDATE_ID` to your `azure.yaml` service environment, and prints a diff of the instructions. The `deploy` command pushes the optimized agent live using code deploy.
+The `apply` command downloads the optimized configuration into `.agent_configs/<candidate_id>/`, adds `OPTIMIZATION_LOCAL_DIR` and `OPTIMIZATION_CANDIDATE_ID` to your `azure.yaml` service environment, and prints a diff of the instructions. The `deploy` command pushes the optimized agent live using code deploy.
 
 Note
 
@@ -447,7 +398,7 @@ Run the script from this same working folder so `load_dotenv()` can load the `.e
 
 Use the exact project endpoint from your Foundry project's **Overview** page. The Python script sends its first request immediately. If `FOUNDRY_PROJECT_ENDPOINT` is only a placeholder or points to the wrong project, the run fails with `ResourceNotFound: The project does not exist`.
 
-Set `EVAL_MODEL` and `OPTIMIZATION_MODEL` to deployment names that already exist in your Foundry project, not just model family names. For example, if your project deployment is named `gpt-4.1-mini` or `DeepSeek-V3.2`, use that exact deployment name in `.env`.
+Set `EVAL_MODEL` and `OPTIMIZATION_MODEL` to deployment names that already exist in your Foundry project, not just model family names. For example, if your evaluation deployment is named `gpt-4.1-mini` and your optimization deployment is named `gpt-5.1`, use those exact deployment names in `.env`. The optimizer doesn't accept older model families, such as `gpt-4o` and `gpt-4.1`, as the optimization model.
 
 ### 2. Run the optimization job
 
@@ -461,7 +412,7 @@ DESCRIPTION:
     optimization API, poll the job to completion, and list its candidates.
 
 USAGE:
-    python optimize_hosted_agent_v3.py
+    python optimize_hosted_agent.py
 
     Before running the sample:
 
@@ -717,108 +668,103 @@ OPTIMIZATION_MODEL=<your-optimization-model-deployment-name>
 
 Use the exact project endpoint from your Foundry project's **Overview** page.
 
-Set `EVAL_MODEL` and `OPTIMIZATION_MODEL` to deployment names that already exist in your Foundry project, not just model family names. The optimization model must be a reasoning model that the optimizer supports. If you pick an unsupported deployment, the service returns an error that lists the allowed models.
+Set `EVAL_MODEL` and `OPTIMIZATION_MODEL` to deployment names that already exist in your Foundry project, not just model family names. The optimization model must be a reasoning model that the optimizer supports. If you pick an unsupported deployment, job creation fails with a `400` error that names the model and the reason, such as `Model '<model>' is blocked by the optimization reasoning-quality policy.`
 
 ### 2. Run the optimization job
 
-Replace `Program.cs` with the following code.
-
-Agent optimization requires the `AgentsOptimization=V2Preview` feature header on every request. The `FoundryFeaturesPolicy` class in this example adds that header to every request the client sends:
+Replace `Program.cs` with the following code:
 
 ```csharp
-using System.ClientModel.Primitives;
 using Azure.AI.Projects;
 using Azure.AI.Projects.Agents;
 using Azure.Identity;
 
-#pragma warning disable AAIP001
+// Job creation uses a long-running operation API that's marked as experimental.
+#pragma warning disable SCME0006
 
-// Adds the feature header that agent optimization requires.
-public sealed class FoundryFeaturesPolicy(string features) : PipelinePolicy
+var endpoint = Environment.GetEnvironmentVariable("FOUNDRY_PROJECT_ENDPOINT")!;
+var agentName = Environment.GetEnvironmentVariable("FOUNDRY_AGENT_NAME")!;
+var datasetName = Environment.GetEnvironmentVariable("DATASET_NAME")!;
+var datasetVersion = Environment.GetEnvironmentVariable("DATASET_VERSION") ?? "1";
+var evaluatorName = Environment.GetEnvironmentVariable("EVALUATOR_NAME") ?? "builtin.task_adherence";
+var evalModel = Environment.GetEnvironmentVariable("EVAL_MODEL")!;
+var optimizationModel = Environment.GetEnvironmentVariable("OPTIMIZATION_MODEL")!;
+
+AIProjectClient projectClient = new(new Uri(endpoint), new DefaultAzureCredential());
+AgentOptimizationJobs optimizationJobs = projectClient.AgentAdministrationClient.GetAgentOptimizationJobs();
+AgentOptimizationJobCandidates optimizationCandidates = projectClient.AgentAdministrationClient.GetAgentOptimizationJobCandidates();
+
+AgentOptimizationConfiguration configuration = new(
+    evaluationConfiguration: new(
+        trainingSet: new AgentOptimizationTargetCompletionEvaluationSet(
+            new AgentOptimizationTargetCompletionDatasetReferenceDataSource(datasetName, datasetVersion)),
+        evaluators: [new AgentOptimizationEvaluator(evaluatorName)],
+        evaluationModel: new(evalModel)),
+    candidateSearchConfiguration: new()
+    {
+        MaxCandidates = 2,
+    },
+    agentOptimizationSpace: new()
+    {
+        TargetAttributes = { TargetAttribute.Instructions },
+    })
 {
-    public override void Process(PipelineMessage message, IReadOnlyList<PipelinePolicy> pipeline, int index)
+    // The optimizer needs at least one optimizable target, such as the
+    // baseline system prompt, the tool definitions, or skills.
+    // Replace this prompt with your hosted agent's current instructions.
+    BaselineAgentConfiguration = new()
     {
-        message.Request.Headers.Set("Foundry-Features", features);
-        ProcessNext(message, pipeline, index);
-    }
+        SystemPrompt = "You are a helpful assistant that answers user requests accurately and concisely.",
+    },
+};
 
-    public override ValueTask ProcessAsync(PipelineMessage message, IReadOnlyList<PipelinePolicy> pipeline, int index)
-    {
-        message.Request.Headers.Set("Foundry-Features", features);
-        return ProcessNextAsync(message, pipeline, index);
-    }
+AgentOptimizationJob job = new(
+    optimizationModelConfiguration: new(optimizationModel),
+    optimizationConfiguration: configuration)
+{
+    TargetConfiguration = new AgentOptimizationFoundryAgentTargetConfiguration(agentName),
+};
+
+// Submit the job without waiting for it to finish, and then poll its status.
+var operation = optimizationJobs.Create(waitUntilCompleted: false, job: job);
+AgentOptimizationJob current = AgentOptimizationJob.FromClientResult(operation.UpdateStatus());
+Console.WriteLine($"Optimization job started: {current.Id}");
+
+while (current.Status != AgentsJobStatus.Succeeded
+    && current.Status != AgentsJobStatus.Failed
+    && current.Status != AgentsJobStatus.Cancelled)
+{
+    Thread.Sleep(TimeSpan.FromSeconds(20));
+    current = optimizationJobs.Get(current.Id);
+    Console.WriteLine($"\tstatus=`{current.Status}`");
 }
 
-public static class Program
+Console.WriteLine($"Final status: {current.Status}");
+
+foreach (string warning in current.Warnings)
 {
-    public static void Main()
-    {
-        var endpoint = Environment.GetEnvironmentVariable("FOUNDRY_PROJECT_ENDPOINT")!;
-        var agentName = Environment.GetEnvironmentVariable("FOUNDRY_AGENT_NAME")!;
-        var datasetName = Environment.GetEnvironmentVariable("DATASET_NAME")!;
-        var datasetVersion = Environment.GetEnvironmentVariable("DATASET_VERSION") ?? "1";
-        var evaluatorName = Environment.GetEnvironmentVariable("EVALUATOR_NAME") ?? "builtin.task_adherence";
-        var evalModel = Environment.GetEnvironmentVariable("EVAL_MODEL")!;
-        var optimizationModel = Environment.GetEnvironmentVariable("OPTIMIZATION_MODEL")!;
+    Console.WriteLine($"[WARNING] {warning}");
+}
 
-        var options = new AIProjectClientOptions();
-        options.AddPolicy(new FoundryFeaturesPolicy("AgentsOptimization=V2Preview"), PipelinePosition.PerCall);
+if (current.Status != AgentsJobStatus.Succeeded)
+{
+    throw new InvalidOperationException($"Optimization job `{current.Id}` ended with status `{current.Status}`.");
+}
 
-        AIProjectClient projectClient = new(new Uri(endpoint), new DefaultAzureCredential(), options);
-        AgentOptimizationJobs optimizationJobs = projectClient.AgentAdministrationClient.GetAgentOptimizationJobs();
+AgentOptimizationResultCandidateSummary? summary = current.Result?.CandidateSummary;
+if (summary is not null)
+{
+    Console.WriteLine($"Baseline candidate: {summary.BaselineId}");
+    Console.WriteLine($"Best candidate: {summary.BestId}");
+}
 
-        OptimizationJob job = new()
-        {
-            Inputs = new OptimizationJobInputs(
-                new OptimizationAgentIdentifier(agentName),
-                new OptimizationReferenceDatasetInput(datasetName) { Version = datasetVersion },
-                new[] { new OptimizationEvaluatorRef(evaluatorName) })
-            {
-                Options = new OptimizationOptions
-                {
-                    MaxCandidates = 2,
-                    EvalModel = evalModel,
-                    OptimizationModel = optimizationModel,
-                    // The optimizer needs at least one optimizable target, such as the
-                    // baseline system prompt, the tool definitions, or skills.
-                    OptimizationConfig =
-                    {
-                        ["system_prompt"] = BinaryData.FromObjectAsJson(
-                            "You are a helpful assistant that answers user requests accurately and concisely."),
-                    },
-                },
-            },
-        };
-
-        OptimizationJob created = optimizationJobs.Create(job);
-        Console.WriteLine($"Optimization job started: {created.Id}");
-
-        OptimizationJob current = created;
-        while (current.Status != AgentsJobStatus.Succeeded
-            && current.Status != AgentsJobStatus.Failed
-            && current.Status != AgentsJobStatus.Cancelled)
-        {
-            Thread.Sleep(TimeSpan.FromSeconds(20));
-            current = optimizationJobs.Get(created.Id);
-            Console.WriteLine($"\tstatus=`{current.Status}`");
-        }
-
-        Console.WriteLine($"Final status: {current.Status}");
-
-        if (current.Result is not null)
-        {
-            Console.WriteLine($"Baseline candidate: {current.Result.Baseline}");
-            Console.WriteLine($"Best candidate: {current.Result.Best}");
-
-            foreach (OptimizationCandidate candidate in current.Result.Candidates)
-            {
-                Console.WriteLine(
-                    $"{candidate.Name}: candidate_id={candidate.CandidateId}, " +
-                    $"avg_score={candidate.AvgScore:F4}, " +
-                    $"avg_tokens={candidate.AvgTokens:F0}");
-            }
-        }
-    }
+foreach (AgentOptimizationCandidate candidate in optimizationCandidates.GetCandidates(current.Id))
+{
+    Console.WriteLine(
+        $"{candidate.Name}: candidate_id={candidate.CandidateId}, " +
+        $"status={candidate.Status}, " +
+        $"score={candidate.Evaluation?.Score:F4}, " +
+        $"avg_tokens={candidate.Evaluation?.AvgTokens:F0}");
 }
 ```
 
@@ -831,13 +777,13 @@ dotnet run
 When the job succeeds, the app prints the winning candidate and its `candidate_id`:
 
 ```output
-Optimization job started: opt_<job-id>
+Optimization job started: <job-id>
         status=`in_progress`
         status=`succeeded`
 Final status: succeeded
-Baseline candidate: cand_opt_<job-id>_0000
-Best candidate: cand_opt_<job-id>_0000
-baseline: candidate_id=cand_opt_<job-id>_0000, avg_score=1.0000, avg_tokens=0
+Baseline candidate: <baseline-candidate-id>
+Best candidate: <best-candidate-id>
+<candidate-name>: candidate_id=<candidate-id>, status=completed, score=<score>, avg_tokens=<average-tokens>
 ```
 
 Unlike `azd ai agent optimize`, the .NET SDK flow doesn't create a local `.agent_configs/baseline/metadata.yaml` file. The optimization job metadata stays in the returned job object and in the Foundry service response, including the baseline candidate, best candidate, and scored candidate list.
@@ -999,8 +945,7 @@ Tip
 | Python script fails with `KeyError: 'DATASET_NAME'` or another missing variable | The script didn't load your `.env` file, or the variable is missing | Run the script from the same folder as `.env`, or export the required values in your shell before running `python optimize_hosted_agent.py`. |
 | Python script fails with `ResourceNotFound: The project does not exist` | `FOUNDRY_PROJECT_ENDPOINT` doesn't point to an existing Foundry project | Copy the project endpoint from the Foundry project's **Overview** page and update `FOUNDRY_PROJECT_ENDPOINT` in `.env`. |
 | Python script fails with `Optimization model deployment '<name>' not found` | `OPTIMIZATION_MODEL` is not the name of a deployed model in your Foundry project | Use the exact deployment name from **Build** &gt; **Deployments**, such as an existing `gpt-5` family or DeepSeek deployment in your project. |
-| The job request fails with `evaluators is required and cannot be empty` | The `Foundry-Features` header is missing from the request | Add the `AgentsOptimization=V2Preview` header, as the `FoundryFeaturesPolicy` class in the C# path shows. |
-| The job fails with `No optimizable element found for the hosted agent` | The request doesn't include an optimizable target | Supply at least one target in `optimization_config`, such as the baseline `system_prompt`, the tool definitions, or skills. |
+| The job fails with `No optimizable element found for the hosted agent` | The request doesn't include an optimizable target | Supply at least one target in the baseline agent configuration (`baseline_agent_configuration` in the Python SDK, `BaselineAgentConfiguration` in the .NET SDK), such as the baseline `system_prompt`, the tool definitions, or skills. |
 | The job fails with `AllEvaluatorsFailedError` | The evaluator is misconfigured, so every row fails to score | Open the evaluation run link in the error, and confirm the evaluator scores your agent's responses. Start with a built-in evaluator such as `builtin.task_adherence`. |
 | The **Optimize** section doesn't appear for a hosted agent | Foundry Toolkit is older than version 1.6.4, or the selected agent isn't a deployed hosted agent | Update [Foundry Toolkit](https://aka.ms/foundrytk), reload Visual Studio Code, and reopen the deployed agent from the **Agents** tab. |
 | GitHub Copilot Chat doesn't open after you select the workspace | GitHub Copilot isn't installed, isn't available for your account, or agent mode is disabled | Set up [GitHub Copilot in Visual Studio Code](https://code.visualstudio.com/docs/copilot/setup), enable agent mode, and then select **New Optimization** again. |
@@ -1009,6 +954,7 @@ Tip
 | Coding agent stops before applying or deploying a candidate | The Agent Optimizer skill requires review before source changes and deployment | Review the candidate scores and local diff, then explicitly approve the apply or deployment step. |
 | Optimization score is 0 or very low | Evaluation has many errored rows | Open the **Eval** link in the results. Fix response generation or evaluator errors, then rerun. |
 | `azd provision` fails with quota error | Subscription lacks capacity | Try a different region or request a quota increase. |
+| An optimization request fails with `400`, error code `region_not_supported`, and `Agent Optimizer is not supported in region` | The agent optimizer isn't available in your project's region, or it isn't enabled for your subscription in that region | Confirm that your project is in a [region where hosted-agent optimization is available](../concepts/agent-optimizer-overview#limitations-and-availability). Then confirm that your subscription is on the allow list for the agent optimizer in that region. To request access, contact your Microsoft representative. |
 
 ## What you learned
 

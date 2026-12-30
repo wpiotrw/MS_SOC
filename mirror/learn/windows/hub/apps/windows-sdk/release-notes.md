@@ -1,56 +1,161 @@
 ---
-layout: Conceptual
 title: What's new in Windows SDK - Windows apps | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/windows/apps/windows-sdk/release-notes
-ms.service: windows-app-sdk
-recommendations: true
-ROBOTS: INDEX, FOLLOW
-author: GrantMeStrength
-ms.author: jken
-Search.Product: eADQiWindows 10XVcnh
-uhfHeaderId: MSDocsHeader-WinDevCenter
-breadcrumb_path: /windows/breadcrumbs/toc.json
-feedback_product_url: https://www.microsoft.com/en-us/windowsinsider/feedbackhub/fb
-feedback_system: OpenSource
-ms.subservice: apps
-ms.update-cycle: 365-days
 description: Provides information about release notes for the Windows SDK.
-ms.topic: release-notes
-ms.date: 2026-10-22T00:00:00.0000000Z
-keywords: windows win32, windows app development, Windows SDK, Windows Platform SDK, windows 11
-ms.localizationpriority: medium
-locale: en-us
-document_id: 5f340a10-3b13-2f9f-a6d3-c7d7f12bb30f
-document_version_independent_id: 5f340a10-3b13-2f9f-a6d3-c7d7f12bb30f
-original_content_git_url: https://github.com/MicrosoftDocs/windows-dev-docs-pr/blob/live/hub/apps/windows-sdk/release-notes.md
-site_name: Docs
-depot_name: MSDN.windows-uwp-hub
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/MSDN.windows-uwp-hub/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: apps/windows-sdk/release-notes
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: hub/apps/windows-sdk/release-notes.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d60601b9-cd69-41ec-9f65-f97ad6558d0f
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f253a353-6715-4532-9f09-079221557251
+canonicalUrl: https://learn.microsoft.com/en-us/windows/apps/windows-sdk/release-notes
 platformId: b8fe4c56-6940-2d68-4785-9bf76c314645
 ---
 
-# What's new in Windows SDK - Windows apps | Microsoft Learn
+# What's new in Windows SDK - Windows apps
 
 In a new or existing Windows app, you can get the Windows SDK in several ways: install it from the installer or ISO, in the Visual Studio 2022 Installer, or by downloading the NuGet package. You can update the SDK by manually installing the new build, updating in Visual Studio or update the Nuget package
 
 For the the latest builds, see [Downloads for the Windows SDK](downloads).
 
 ## 28000 versions
+
+## Build 10.0.28000.3231
+
+Released: **October, 2026**
+
+WinRT API additions and updates
+
+> 
+> **Windows.AI.IsolationSession.Preview**:  New namespace:
+> 
+> - `IsoSessionOps`, `IsoSessionProcess`, `IsoSessionProcessOptions`: New isolation session operation and process types
+> - `IsoSessionResult`, `IsoSessionProcessResult`, `IsoSessionUserResult`: New isolation session result types
+> - `IsoSessionError`, `IsoSessionFeature`: New isolation session error and feature types
+> 
+> 
+> **Windows.ApplicationModel.Overlay**:  New:
+> 
+> - `OverlayApp.OverlayAppEnabled`: Static property that gets or sets whether the overlay app is enabled
+> 
+> 
+> Updated:
+> 
+> - `IOverlayAppStatics`: The interface ID changed with the addition of `OverlayAppEnabled`
+> 
+> 
+> **Windows.Graphics.DirectX**:  New:
+> 
+> - `DirectXColorSpace.RgbFullG10NoneP2020`, `DirectXColorSpace.RgbFullG22ExtNoneP709`, `DirectXColorSpace.RgbFullG22NoneP3`: New color space values
+> 
+
+Win32 API additions and updates
+
+> 
+> **Power Management (WinBase.h)** New:
+> 
+> - `GetSystemPowerStatus2`: Gets the system power status, including the energy saver status
+> - `SYSTEM_POWER_STATUS2`: Structure returned by `GetSystemPowerStatus2`
+> - `SYSTEM_ENERGY_SAVER_STATUS`: Enumeration describing the energy saver state (`UNKNOWN`, `OFF`, `STANDARD`, `HIGH_SAVINGS`)
+> 
+> 
+> **Process Creation (WinBase.h)** New:
+> 
+> - `PROC_THREAD_ATTRIBUTE_SECURITY_ENVIRONMENT`: Process attribute for the security environment
+> 
+> 
+> **Security and Identity (winnt.h)** New:
+> 
+> - `TokenAgentId`: New `TOKEN_INFORMATION_CLASS` value
+> 
+> 
+> **User Profiles (UserEnv.h)** New:
+> 
+> - `PT_COMPOSABLE_AGENT`, `PT_SHELL_AGENT`: Profile types for isolation-session agents
+> 
+> 
+> **Remote Desktop Services (WtsApi32.h)** New:
+> 
+> - `WTSUserSid`: New `WTS_INFO_CLASS` value
+> 
+> 
+> New (experimental):
+> 
+> - `EXPERIMENTAL_WTSCreateHeadlessSession`, `EXPERIMENTAL_WTSStopHeadlessSession`: Create and stop a headless session
+> - `EXPERIMENTAL_HEADLESS_SESSION_PARAMS`, `EXPERIMENTAL_WTS_HEADLESS_SESSION_KIND`: Parameters and session kind (`Utility` or `Full`) for a headless session
+> - `EXPERIMENTAL_HEADLESS_SESSION_PARAMS_V1_SIZE`, `EXPERIMENTAL_HEADLESS_PARENT_SESSION_CALLER`, `EXPERIMENTAL_HEADLESS_PARENT_SESSION_CONSOLE`: Size and parent session constants
+> 
+> 
+> **Battery (batclass.h / poclass.h)** New battery charge limit support:
+> 
+> - `BATTERY_CHARGE_LIMIT_DATA`, `BATTERY_CHARGE_LIMIT_CONTROL`, `BATTERY_CHARGE_LIMIT_STATUS_FLAGS`, `BATTERY_CHARGE_LIMIT_CAPABILITY_FLAGS`: Charge limit data, control, status, and capability structures for battery miniport drivers
+> - `BCLASS_QUERY_CHARGE_LIMIT_DATA`, `BCLASS_SET_CHARGE_LIMIT_CONTROL`: Miniport callbacks to query and set the charge limit
+> - `BATTERY_MINIPORT_INFO_V1_3`, `BATTERY_CLASS_MINOR_VERSION_3`: Miniport info version 1.3 with charge limit callbacks
+> - `BATTERY_CLASS_DRIVER_CAPABILITIES`: New `ChargeLimitingV2` capability bit
+> - `BATTERY_QUERY_CHARGE_LIMIT_DATA`, `BATTERY_QUERY_CHARGE_LIMIT_DATA_LEVEL`, `BATTERY_CHARGE_LIMIT_INFORMATION`, `BATTERY_CHARGE_LIMIT_STATUS`, `BATTERY_SET_CHARGE_LIMIT_CONTROL_BUFFER`: Structures for querying and setting the charge limit
+> - `BATTERY_INFO_CAPABILITY_CHARGE_LIMIT_*` and `BATTERY_INFO_STATUS_CHARGE_LIMIT_*`: Charge limit capability and status flags
+> 
+> 
+> **DirectX Kernel (d3dkmthk.h / d3dukmdt.h)** New:
+> 
+> - `D3DKMT_SETCONTEXTQOSOVERRIDE`, `D3DKMT_SETCONTEXTQOSOVERRIDE_FLAGS`, `PFND3DKMT_SETCONTEXTQOSOVERRIDE`: Override the quality of service (QoS) for a GPU context
+> - `D3DKMT_GETCONTEXTQOS`, `D3DKMT_GETCONTEXTQOS_FLAGS`, `PFND3DKMT_GETCONTEXTQOS`: Get the effective QoS for a GPU context
+> - `D3DDDI_QOS`: Enumeration of context QoS levels (`HIGH`, `MEDIUM`, `LOW`, `ECO`, `UTILITY`)
+> - `DXGK_FEATURE_ENGINE_PPM_SETTINGS_INTERFACE_V1`: Feature interface table for the engine PPM settings feature
+> - `DXGK_DRIVER_FEATURE_ENGINE_PPM_SETTINGS`, `DXGK_FEATURE_ENGINE_PPM_SETTINGS`: Engine PPM settings feature IDs
+> 
+> 
+> **DirectX Graphics Infrastructure (dxgicommon.h)** New:
+> 
+> - `DXGI_COLOR_SPACE_RGB_FULL_G22EXT_NONE_P709`, `DXGI_COLOR_SPACE_RGB_FULL_G22_NONE_P3`: New color space values
+> 
+> 
+> **Storage (ntddstor.h / winioctl.h)** New:
+> 
+> - `StorageDeviceDependentDeviceAttributesProperty`: New `STORAGE_PROPERTY_ID` value
+> - `StorageIceTypeReserved`: New `STORAGE_ICE_TYPE` value
+> 
+> 
+> **Video (ntddvdeo.h)** New:
+> 
+> - `VideoDxgkEnableRecalc`, `VideoDxgkDisableRecalc`: New `VIDEO_WIN32K_CALLBACKS_PARAMS_TYPE` values
+> 
+> 
+> **Resource Hub (reshub.h)** Updated:
+> 
+> - `RESOURCE_HUB_STRING_PRINTF`, `RESOURCE_HUB_UNICODE_STRING_PRINTF`: The format string parameter is now `NTSTRSAFE_PCWSTR`
+> 
+> 
+> **WinSQLite (winsqlite3.h / winsqlite3ext.h)** SQLite version update from 3.51.1 to 3.53.4:
+> 
+> - `sqlite3_carray_bind_v2`: Binds an array value to a parameter, with an extra argument passed to the destructor
+> - `sqlite3_str_truncate`, `sqlite3_str_free`: New dynamic string functions
+> - `sqlite3changegroup_config`, `SQLITE_CHANGEGROUP_CONFIG_PATCHSET`: Configure a changegroup
+> - `sqlite3changegroup_change_begin`, `sqlite3changegroup_change_int64`, `sqlite3changegroup_change_null`, `sqlite3changegroup_change_double`, `sqlite3changegroup_change_text`, `sqlite3changegroup_change_blob`, `sqlite3changegroup_change_finish`: Build a change directly in a changegroup
+> - `SQLITE_DBCONFIG_FP_DIGITS`, `SQLITE_LIMIT_PARSER_DEPTH`, `SQLITE_PREPARE_FROM_DDL`, `SQLITE_UTF8_ZT`, `SQLITE_CHANGESETAPPLY_NOUPDATELOOP`, `SQLITE_TESTCTRL_ATOF`: New constants
+> - `sqlite3_carray_bind`, `sqlite3_carray_bind_v2`, `sqlite3_str_truncate`, `sqlite3_str_free`: Added to the extension API in winsqlite3ext.h
+> 
+> 
+> **Status and Error Codes (ntstatus.h / winerror.h)** New:
+> 
+> - `STATUS_FVE_HARDWARE_ACCELERATION_VERIFICATION_FAILED`, `FVE_E_HARDWARE_ACCELERATION_VERIFICATION_FAILED`: BitLocker couldn't use crypto hardware acceleration because of verification errors
+> 
+> 
+> **New headers**
+> 
+> - `i3c.h`: I3C protocol types and definitions
+> - `wini3c.h`: User-mode APIs for discovering and communicating with I3C targets
+> - `processmodel.h`: APIs for creating, querying, and managing process security environments and learning-mode traces
+> - `isosessioncore.h`: Isolation session core definitions
+> 
+
+COM API updates
+
+> 
+> **Direct3D 12 (d3d12.idl)** New:
+> 
+> - `ID3D12ResourceOpaqueTextureLayout`: Interface for querying the row-major layout of an opaque texture resource
+> - `ID3D12ResourceOpaqueTextureLayout::GetOpaqueTextureRowMajorLayoutInfo`: Gets the row-major layout info for a range of subresources
+> - `D3D12_OPAQUE_TEXTURE_ROW_MAJOR_LAYOUT_INFO`: Structure that describes whether a subresource is row-major, plus its offset, row pitch, width, and height
+> 
+> 
+> **DirectX Graphics Infrastructure (dxgicommon.idl)** New:
+> 
+> - `DXGI_COLOR_SPACE_RGB_FULL_G22EXT_NONE_P709`, `DXGI_COLOR_SPACE_RGB_FULL_G22_NONE_P3`: New color space values
+> 
 
 ## Build 10.0.28000.2957
 

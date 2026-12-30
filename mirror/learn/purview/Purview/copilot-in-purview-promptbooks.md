@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Copilot in Microsoft Purview prompts and promptbooks | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/copilot-in-purview-promptbooks
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: tracyp
-author: MSFTTracyP
-manager: laurawi
-ms.date: 2026-02-24T00:00:00.0000000Z
-ms.update-cycle: 180-days
-audience: ITPro
-ms.topic: article
-ms.service: purview
-ms.collection:
-- highpri
-- purview-compliance
-- magic-ai-copilot
-search.appverid:
-- MET150
 description: Learn how to use prompts in Microsoft Security Copilot to gain insights into your Microsoft Purview data.
-locale: en-us
-document_id: d8cdd680-088d-3103-0617-19caf5abb180
-document_version_independent_id: d8cdd680-088d-3103-0617-19caf5abb180
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/copilot-in-purview-promptbooks.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: copilot-in-purview-promptbooks
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/copilot-in-purview-promptbooks.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/03921bea-3752-4ddc-98c2-5aa70db91565
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/09911d3e-3eb9-4c8d-ab86-ce80d8d36bbd
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
+canonicalUrl: https://learn.microsoft.com/en-us/purview/copilot-in-purview-promptbooks
 platformId: c9cc1f6a-56d2-ce3a-c2c1-70c455ff9ae7
 ---
 
-# Microsoft Copilot in Microsoft Purview prompts and promptbooks | Microsoft Learn
+# Microsoft Copilot in Microsoft Purview prompts and promptbooks
 
 Microsoft Security Copilot is a [stand-alone](/en-us/security-copilot/experiences-security-copilot#standalone-and-embedded-experiences) chat-based experience that helps you get insights from your security data and make connections between datapoints. You interact with the stand-alone experience by entering [prompts](/en-us/security-copilot/prompting-security-copilot), and Security Copilot returns results. This article focuses on the stand-alone experience and how to use it to get insights from your Microsoft Purview data.
 

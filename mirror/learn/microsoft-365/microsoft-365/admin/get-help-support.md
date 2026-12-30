@@ -1,76 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Get support - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/get-help-support?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- NOCSH
-ms.author: frankroj
-author: frankroj
-manager: dansimp
-audience: Admin
-ms.topic: how-to
-ms.service: microsoft-365-business
-ms.localizationpriority: high
-ms.collection:
-- Tier1
-- scotvorg
-- highpri
-- Adm_O365
-- Adm_TOC
-- ContentEnagagementFY25
-- operations-pod
-ms.custom:
-- VSBFY23
-- AdminSurgePortfolio
-- adminvideo
-- AdminTemplateSet
-- admindeeplinkMAC
-search.appverid:
-- BCS160
-- MET150
-- MOE150
+title: Get support for Microsoft 365 for business - Microsoft 365 admin | Microsoft Learn
 description: Learn how to get online or phone support for your Microsoft 365 for business subscription. You must be an admin for a business subscription to get support.
-ms.date: 2026-01-26T00:00:00.0000000Z
-locale: en-us
-document_id: f065d0d8-9047-2f9f-38cd-7a990c470b51
-document_version_independent_id: 2f157d24-6c30-42f0-92a4-77927cf70abe
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/get-help-support.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/get-help-support
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/get-help-support?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/get-help-support.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f
 platformId: d8a16139-ec6e-af6c-46ed-b36ea31347d9
 ---
 
-# Get support - Microsoft 365 admin | Microsoft Learn
+# Get support for Microsoft 365 for business - Microsoft 365 admin
 
 ::: moniker range="o365-worldwide"
 
@@ -86,23 +24,40 @@ Need to speak to someone right away? Admins have your account details ready when
 
 Important
 
-You must be an admin for a business subscription to use these support methods. [Find out more about admin roles for the Microsoft 365 admin center](add-users/about-admin-roles). If you're not a business admin, use [this support page](https://support.microsoft.com/contactus).
+You must be an admin for a business subscription to use these support methods. [Find out more about admin roles for the Microsoft 365 admin center](/en-us/microsoft-365/admin-center/about-admin-roles). If you're not a business admin, use [this support page](https://support.microsoft.com/contactus).
 
 Start by [checking the current health of your services](../enterprise/view-service-health). You can view detailed information about current and past issues on the [Service health dashboard](https://go.microsoft.com/fwlink/p/?linkid=842900). If you're experiencing an issue that isn't listed, you can get support in one of the following ways:
 
 ## Online support
 
-Save time by starting your service request online. We can help you find a solution or connect you to technical support.
+Do more with Copilot for Microsoft Support Portals. Leverage our newest support experience to find solutions and diagnostics for Self-Help to speed to resolution. While we diagnose your issue, we are also identifying the optimal path and resources in Technical Support to connect you.
 
 Important
 
-You must have at least one subscription bought through Microsoft to access Microsoft support. If you bought all your subscriptions through a partner, contact your partner for support.
+You must have at least one subscription purchased through Microsoft to access Microsoft support. If you purchased all your subscriptions through a partner, contact your partner for support.
 
 1. Go to the admin center at [https://admin.cloud.microsoft](https://go.microsoft.com/fwlink/p/?linkid=2024339). If you get a message that says you don't have permission to access this page or perform this action, you aren't an admin. For more information, see [Who has admin permissions in my business?](admin-overview/admin-center-overview#who-has-admin-permissions-in-my-business).
 2. On the bottom right side of the page, select **Help & support**.
-3. On the Support Assistant page, type your message or question into the text box. You will get a set of results to your question or message.
-4. If the results don't help, select the **Contact Support (headset)** icon at the top of the page or bottom left on the page.
-5. Choose your contact method, phone or email. Add and confirm your contact details and select **Contact me**. The expected wait time is indicated in the **Contact support** pane.
+
+    ![Screenshot of the Help &amp; support button in the Microsoft 365 admin center.](media/get-help-support/helpandsupportbutton.png)
+3. Or, on the top right, select the Question Mark for **Help**
+
+    ![Screenshot of the Help question mark at the top of the Microsoft 365 admin center.](media/get-help-support/help-question-mark.png)
+4. Using natural language, describe your issue or question. Explain to the Support Assistant what product you are using, any errors received, and the symptom.
+
+    ![Screenshot of the Support Assistant with an error message typed into the text box.](media/get-help-support/support-assistant-describe-issue.png)
+5. Leverage Auto-Suggest to more precisely communicate your reason for engaging Support.
+
+    ![Screenshot of suggested phrasings that appear as you type in the Support Assistant.](media/get-help-support/support-assistant-auto-suggest.png)
+6. See Solutions or Run Diagnostics
+
+    ![Screenshot of step-by-step solutions returned by the Support Assistant.](media/get-help-support/support-assistant-solutions.png)
+7. While you engage with the Support Assistant, we are mapping your support needs to the correct support path. Select **Create a Ticket** to connect with Technical Support.
+
+    ![Screenshot of the Create a ticket button in the Support Assistant.](media/get-help-support/support-assistant-create-ticket.png)
+8. We will prefill your case form with the necessary details, show you options to connect with Technical support and get you on your way! Track your ticket the same way you always have:
+
+    - Select **Support History** in Support Assistant or **View Service Requests** in the portal.
 
 Note
 
@@ -231,7 +186,7 @@ Call support. If you encounter any problem with online request, phone support is
 
 People with administrator roles are the only ones in the customer's organization authorized to access the Admin section of the Microsoft 365 operated by 21Vianet portal and to communicate directly with 21Vianet about Microsoft 365 service requests.
 
-With Microsoft 365, you can designate several types of administrators who serve different functions. This service description uses the generic title administrator to refer to all categories of administrators. For more information about the types of administrator roles, see [Assign admin roles in Microsoft 365 for business](add-users/assign-admin-roles).
+With Microsoft 365, you can designate several types of administrators who serve different functions. This service description uses the generic title administrator to refer to all categories of administrators. For more information about the types of administrator roles, see [Assign admin roles in Microsoft 365 for business](/en-us/microsoft-365/identity/assign-admin-roles).
 
 The administrator is:
 

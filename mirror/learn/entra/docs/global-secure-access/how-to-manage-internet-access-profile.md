@@ -1,50 +1,15 @@
 ---
-layout: Conceptual
 title: How to manage the Internet Access profile - Global Secure Access | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-manage-internet-access-profile
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-author: HULKsmashGithub
-ms.author: jayrusso
-ms.service: global-secure-access
-manager: dougeby
 description: Learn how to manage the Internet Access traffic forwarding profile for Microsoft Entra Internet Access.
-ms.topic: how-to
-ms.date: 2026-10-27T00:00:00.0000000Z
-ms.subservice: entra-internet-access
-ms.reviewer: katabish
-ai-usage: ai-assisted
-locale: en-us
-document_id: 57c35445-1a97-3d3c-3771-112982fe8320
-document_version_independent_id: 57c35445-1a97-3d3c-3771-112982fe8320
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/global-secure-access/how-to-manage-internet-access-profile.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: global-secure-access/how-to-manage-internet-access-profile
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/global-secure-access/how-to-manage-internet-access-profile.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/05a837ba-792f-460a-9e68-3842c0ffd1c0
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/6640a16a-1cc5-458f-8945-86702f70af60
+canonicalUrl: https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-manage-internet-access-profile
 platformId: ee71955d-85f0-6363-3200-782e2e5ad60c
 ---
 
-# How to manage the Internet Access profile - Global Secure Access | Microsoft Learn
+# How to manage the Internet Access profile - Global Secure Access
 
 ## Overview
 
-The Internet Access traffic forwarding profile routes internet traffic through the Global Secure Access client and remote networks. Enabling this traffic forwarding profile allows users to connect to the internet in a controlled and secure way. You can configure which traffic to include or exclude from Global Secure Access based on IP addresses, IP address ranges, IP subnets, and Fully Qualified Domain Names (FQDNs). You can also deploy Global Secure Access side by side with another Secure Web Gateway (SWG) vendor by using the **Custom Acquire** policy to selectively acquire specific traffic, or the **Agentic Acquire** policy to acquire traffic from local AI agents (such as GitHub Copilot CLI or Claude CLI), while using other vendors for rest of the internet.
+The Internet Access traffic forwarding profile routes internet traffic through the Global Secure Access client and remote networks. Enabling this traffic forwarding profile allows users to connect to the internet in a controlled and secure way. You can configure which traffic to include or exclude from Global Secure Access based on IP addresses, IP address ranges, IP subnets, and Fully Qualified Domain Names (FQDNs). You can also deploy Global Secure Access side by side with another Secure Web Gateway (SWG) vendor by using the **Custom Acquire** policy to selectively acquire specific traffic, or by setting the profile's **Source matching conditions** to **Agents** to acquire traffic from local AI agents only, while using other vendors for the rest of the internet.
 
 ## Prerequisites
 
@@ -55,7 +20,7 @@ To enable the Internet Access forwarding profile for your tenant, you must have:
 
 ## Internet Access traffic forwarding profile policies
 
-View the policies that relate to the Internet Access traffic forwarding profile. There are six policies in total. To view them:
+View the policies that relate to the Internet Access traffic forwarding profile. To view them:
 
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
 2. Browse to **Global Secure Access** &gt; **Connect** &gt; **Traffic forwarding**.
@@ -68,7 +33,8 @@ The Internet Access policies include:
 - **Microsoft Traffic Bypass** Contains predefined Microsoft endpoints that are explicitly excluded from the Internet traffic profile and are instead acquired using Microsoft traffic profile. You can't change rules in this policy.
 - **Custom Acquire** Contains user-defined traffic/endpoints that are explicitly *acquired* by the Internet traffic profile. Unlike the **Default Acquire** policy, which is limited to ports 80 and 443 over TCP, Custom Acquire lets you selectively acquire traffic for specific IP addresses, IP address ranges, IP subnets, and Fully Qualified Domain Names (FQDNs) on any ports and protocol (TCP or UDP) you specify. This lets you deploy Global Secure Access side by side with another Secure Web Gateway (SWG) vendor: Global Secure Access acquires the traffic you specify (for example, `chat.com`), while the other vendor covers the rest of your internet traffic.
 - **Default Acquire** Contains predefined traffic that gets acquired by the Internet traffic profile. This includes internet traffic on ports 80, 443 over TCP. The policy takes lowest precedence after all bypass and custom acquire rules are evaluated. You can't change rules in this policy.
-- **Agentic Acquire** A special policy that signals the Global Secure Access client to acquire all web traffic that originates from local AI agents running on the device, such as GitHub Copilot CLI, Claude CLI, and similar local agents. Enable it to deploy Global Secure Access for agentic (AI agent) protection side by side with another SWG vendor that covers user traffic. You can't change rules in this policy.
+
+To acquire traffic from local AI agents only, configure **Source matching conditions** on the profile's **Basics** page. For more information, see How to enable agentic acquire policy.
 
 ## Apply security policies to acquired traffic
 
@@ -80,7 +46,7 @@ For example, a cloud firewall rule for UDP traffic doesn't cause the **Default A
 
 Choose the configuration steps for your traffic source:
 
-- [Configure cloud firewall for Global Secure Access clients (preview)](how-to-configure-cloud-firewall-clients).
+- [Configure cloud firewall for Global Secure Access clients](how-to-configure-cloud-firewall-clients).
 - [Configure cloud firewall for remote networks](how-to-configure-cloud-firewall).
 
 For broader acquisition, see Acquire traffic with wildcard destinations.
@@ -140,21 +106,30 @@ The `0.0.0.0/0` destination covers IPv4, not IPv6. You can restrict the port ran
 
 Important
 
-QUIC acquisition and blocking through cloud firewall are supported in the preview, but end-to-end QUIC forwarding isn't supported. An Allow rule for UDP port 443 doesn't enable supported end-to-end QUIC connectivity.
+Cloud firewall supports QUIC traffic acquisition and blocking. However, known client issues can affect QUIC connectivity on some platforms, so connections might succeed or fail depending on the client platform and application, even when a firewall rule allows UDP port 443. Browsers and other HTTP applications that support fallback can use HTTP/2 or HTTP/1.1 over TCP when QUIC fails. Applications without a fallback mechanism might lose connectivity. Cloud firewall is generally available on Windows, iOS, and Android, and remains in preview on macOS.
 
 Acquisition wildcard syntax doesn't define firewall-rule FQDN matching behavior. For firewall configuration and the specific-port acquisition example, see [Configure cloud firewall for Global Secure Access clients](how-to-configure-cloud-firewall-clients).
 
 ## How to enable agentic acquire policy
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
+Use the Internet Access profile's source matching conditions to forward traffic from local AI agents, such as GitHub Copilot CLI or Claude Code, to Global Secure Access while another SWG vendor handles user traffic.
+
+For the current list of supported local agent types by operating system, see the [Microsoft Defender for Endpoint AI agent support matrix](/en-us/defender-endpoint/ai-agent-support-matrix#ai-agent-discovery-support).
+
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](reference-role-based-permissions#global-secure-access-administrator).
 2. Browse to **Global Secure Access** &gt; **Connect** &gt; **Traffic forwarding**.
-3. In the Internet Access traffic forwarding profile area, in the **Internet Access policies** section, select the **View** link.
-4. For first time setup, click the **Create Agentic Acquire** button to create the policy. If policy is already created, use the toggle to enable it. Click **OK** when prompted.
-5. Disable the **Custom Acquire** and **Default Acquire** policy using the toggles next to them. Click **OK** when prompted.
+3. Select the **Internet traffic forwarding profile**.
+4. On the **Basics** page, set **Status** to **Enable**.
+5. Under **Source matching conditions**, select **Agents** (**Match traffic from local agents only**).
+
+    [![Screenshot of the Internet traffic forwarding profile Basics page showing the Any and Agents source matching options.](media/how-to-manage-internet-access-profile/source-matching-conditions.png)](media/how-to-manage-internet-access-profile/source-matching-conditions.png#lightbox)
+6. Select **Save**.
+
+The **Agents** option limits acquisition to traffic from local agents. The **Any** option (**Match traffic from all sources**) doesn't restrict acquisition by source. Acquisition rules still determine which destinations, ports, and protocols the profile acquires.
 
 Note
 
-Agentic Acquire is only supported on Windows and Mac platforms. Minimum required client version for Windows is **2.31.125** and for Mac is **1.1.26030604**.
+Agentic acquire is supported only on Windows and macOS. For Windows, use the recommended Global Secure Access client version **2.35.136** or later. The minimum required client version for macOS is **1.1.26030604**.
 
 ## User and group assignments
 

@@ -1,49 +1,13 @@
 ---
-layout: Conceptual
 title: Extend governance to endpoint remediation - Microsoft Defender for Cloud Apps | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/tutorial-flow
-feedback_system: Standard
-feedback_product_url: https://docs.microsoft.com/cloud-app-security/support-and-ts
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
-breadcrumb_path: /defender-cloud-apps/breadcrumb/toc.json
-author: noa-cafri-microsoft
-ms.author: noacafri
-ms.collection: M365-security-compliance
-ms.service: defender-for-cloud-apps
-ms.suite: ems
 description: This tutorial describes the process to configure Microsoft Defender for Cloud Apps policy alerts to trigger Microsoft Power Automate workflows to run Microsoft Defender for Endpoint remediation actions.
-ms.date: 2023-01-29T00:00:00.0000000Z
-ms.topic: tutorial
-ms.custom: sfi-image-nochange
-locale: en-us
-document_id: f912fadc-e3c0-f55a-46e1-df34dd70908e
-document_version_independent_id: f912fadc-e3c0-f55a-46e1-df34dd70908e
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-for-cloud-apps/tutorial-flow.md
-site_name: Docs
-depot_name: Learn.defender-cloud-apps
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: tutorial-flow
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-for-cloud-apps/tutorial-flow.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1ae5c491-970a-4062-8301-6336e69f9026
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8e3fdb08-a059-4277-98f6-c0e21e940707
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8b9ae643-2e85-42b8-beb2-eef4bae8c4bc
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f2c3e52e-3667-4e8a-bf11-20b9eaccdc8c
-- https://authoring-docs-microsoft.poolparty.biz/devrel/88291526-9c74-4f87-878c-de0a82134421
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/e047e27d-b5f3-43a8-b4b0-4f6dca95e7c9
+canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/tutorial-flow
 platformId: 92c735af-442c-8f19-4eb1-08ee53c0980d
 ---
 
-# Extend governance to endpoint remediation - Microsoft Defender for Cloud Apps | Microsoft Learn
+# Extend governance to endpoint remediation - Microsoft Defender for Cloud Apps
 
-Defender for Cloud Apps provides predefined governance options for policies, such as suspend a user or make a file private. Using the native integration with Microsoft Power Automate, you can use a large ecosystem of software as a service (SaaS) connectors to build workflows to automate processes including remediation.
+Microsoft Defender provides SaaS security capabilities with predefined governance options for policies, such as suspend a user or make a file private. Using the native integration with Microsoft Power Automate, you can use a large ecosystem of software as a service (SaaS) connectors to build workflows to automate processes including remediation.
 
 For example, when detecting a possible malware threat, you can use workflows to start Microsoft Defender for Endpoint remediation actions such as running an antivirus scan or isolating an endpoint.
 
@@ -66,7 +30,7 @@ If you don't have a Power Automate plan, [sign up for a free trial account](http
 - You must have a valid Microsoft Defender for Endpoint plan
 - The Power Automate environment must be Microsoft Entra ID synced, Defender for Endpoint monitored, and domain-joined
 
-## Phase 1: Generate a Defender for Cloud Apps API token
+## Phase 1: Generate a Microsoft Defender for Cloud Apps API token
 
 Note
 
@@ -131,4 +95,4 @@ If you have previously created a flow using a Microsoft Entra connector, Power A
 
 Now every alert raised for this policy will initiate the flow to run the antivirus scan.
 
-You can use the steps in this tutorial to create a wide range of workflow-based actions to extend Defender for Cloud Apps remediation capabilities, including other Defender for Endpoint actions. To see a list of predefined Defender for Cloud Apps workflows, in Power Automate, [search for "Defender for Cloud Apps"](https://go.microsoft.com/fwlink/?linkid=2102574).
+You can use the steps in this tutorial to create a wide range of workflow-based actions to extend Defender remediation capabilities, including other Defender for Endpoint actions. To see a list of predefined Defender workflows, in Power Automate, [search for "Defender for Cloud Apps"](https://go.microsoft.com/fwlink/?linkid=2102574).

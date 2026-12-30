@@ -1,48 +1,11 @@
 ---
-layout: Conceptual
 title: About document fingerprinting | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-document-fingerprinting
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-03-31T00:00:00.0000000Z
-audience: ITPro
-ms.topic: article
-search.appverid: MET150
-ms.service: purview
-ms.subservice: purview-sensitive-information-types
-ms.collection:
-- purview-compliance
 description: Document fingerprinting makes it easier for you to protect information by identifying standard forms that are used by your organization. This article describes the concepts behind document fingerprinting and how to create one by using PowerShell.
-locale: en-us
-document_id: 5fc7a49d-4b0a-52db-99be-cc9c3edc72c9
-document_version_independent_id: 5fc7a49d-4b0a-52db-99be-cc9c3edc72c9
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-document-fingerprinting.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-document-fingerprinting
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-document-fingerprinting.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/97159432-14a9-4307-a469-d2f2c75f0e33
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/50565c62-5f6b-4687-be38-323113c72c2e
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-document-fingerprinting
 platformId: 13713ee8-dbf0-7339-5a87-93e4a99816ca
 ---
 
-# About document fingerprinting | Microsoft Learn
+# About document fingerprinting
 
 Document fingerprinting is a Microsoft Purview feature that takes a standard form that you provide and creates a sensitive information type (SIT) based on that form. Document fingerprinting makes it easier for you to protect sensitive information by identifying standard forms that are used throughout your organization. This article describes the concepts behind document fingerprinting and how to create a document fingerprint using the user interface or using PowerShell.
 

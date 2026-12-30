@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Use a PowerShell script to search the audit log | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/audit-log-search-script
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to use a PowerShell script with the Search-UnifiedAuditLog cmdlet to retrieve and export audit logs in Exchange Online. Optimize your investigations today.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-19T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-audit
-ms.collection:
-- purview-compliance
-- audit
-search.appverid:
-- MOE150
-- MET150
-ms.custom: seo-marvel-apr2020, admindeeplinkEXCHANGE, msecd-doc-authoring-1014
-ai-usage: ai-assisted
-locale: en-us
-document_id: 96a7dd5e-c11d-be02-8d07-1f24561a511b
-document_version_independent_id: 96a7dd5e-c11d-be02-8d07-1f24561a511b
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/audit-log-search-script.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: audit-log-search-script
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/audit-log-search-script.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cf9b82c5-b6dc-45f3-b005-b1bc5fc03bea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0c85d34e-bfd2-4466-957c-f0b61e9692df
+canonicalUrl: https://learn.microsoft.com/en-us/purview/audit-log-search-script
 platformId: 60087075-92ae-2783-22d7-53206223b177
 ---
 
-# Use a PowerShell script to search the audit log | Microsoft Learn
+# Use a PowerShell script to search the audit log
 
 Security, compliance, and auditing are top priorities for IT administrators. Microsoft 365 has several built-in capabilities to help organizations manage security, compliance, and auditing. In particular, unified audit logging can help you investigate security incidents and compliance issues. You can retrieve audit logs by using the following methods:
 

@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Connect to Azure Cosmos DB for SQL API in Microsoft Purview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-azure-cosmos-database
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: chigupta
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-map
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Understand the process to register an Azure Cosmos DB instance in Microsoft Purview, including instructions to authenticate and interact with the Azure Cosmos DB database.
-ms.custom: sfi-image-nochange, msecd-doc-authoring-1030
-locale: en-us
-document_id: b7b09dc8-2e11-b9fc-155b-bb97761799de
-document_version_independent_id: b7b09dc8-2e11-b9fc-155b-bb97761799de
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/register-scan-azure-cosmos-database.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: register-scan-azure-cosmos-database
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/register-scan-azure-cosmos-database.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cd668c2f-f5b3-4573-8ad1-019570e3e2db
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cc82e69d-afbe-4554-9f4c-6705fc860c42
+canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-azure-cosmos-database
 platformId: c64099db-c923-83cb-eb9a-cb253e45b115
 ---
 
-# Connect to Azure Cosmos DB for SQL API in Microsoft Purview | Microsoft Learn
+# Connect to Azure Cosmos DB for SQL API in Microsoft Purview
 
 Important
 

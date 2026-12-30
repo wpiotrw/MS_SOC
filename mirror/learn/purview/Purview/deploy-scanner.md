@@ -1,48 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about the Microsoft Purview Information Protection scanner | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/deploy-scanner
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords: 
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-11-30T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-information-protection
-ms.collection:
-- purview-compliance
 description: Learn how the on-premises scanner from Microsoft Purview Information Protection can discover, classify, and protect files on data stores.
-locale: en-us
-document_id: a5758ae1-09dc-5f79-6b8b-7a3705ec83a6
-document_version_independent_id: a5758ae1-09dc-5f79-6b8b-7a3705ec83a6
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/deploy-scanner.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: deploy-scanner
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/deploy-scanner.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/deploy-scanner
 platformId: c4710845-2163-a414-7084-65ee027f935c
 ---
 
-# Learn about the Microsoft Purview Information Protection scanner | Microsoft Learn
+# Learn about the Microsoft Purview Information Protection scanner
 
 Note
 

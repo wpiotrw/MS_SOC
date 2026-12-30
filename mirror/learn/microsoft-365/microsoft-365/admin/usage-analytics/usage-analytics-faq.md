@@ -1,70 +1,14 @@
 ---
-layout: FAQ
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
 title: Microsoft 365 usage analytics overview FAQ | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/usage-analytics/usage-analytics-faq?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-summary: >
-  <p>This article provides answers to frequently asked questions that administrators might have about Microsoft 365 usage analytics. For more information about Microsoft 365 usage analytics, see <a href="usage-analytics">Microsoft 365 usage analytics overview</a>.</p>
-feedback_system: Standard
-feedback_product_url: https://support.microsoft.com/help/4021566/windows-10-send-feedback-to-microsoft-with-feedback-hub-app
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: true
-uhfHeaderId: MSDocsHeader-M365-IT
 description: Find answers to common questions about Microsoft 365 usage analytics, including data collection, reporting, permissions, and more.
-ms.date: 2026-03-13T00:00:00.0000000Z
-f1.keywords:
-- NOCSH
-ms.author: dansimp
-author: Dansimp
-manager: dansimp
-audience: Admin
-ms.topic: faq
-ms.service: microsoft-365-business
-ms.localizationpriority: medium
-ms.collection:
-- Tier2
-- scotvorg
-- M365-subscription-management
-- Adm_O365
-- Adm_TOC
-- operations-pod
-ms.custom: campaignIDs-batch2
-search.appverid:
-- MET150
-- MOE150
-locale: en-us
-document_id: df5dc596-0b03-54b3-8164-535cd2e72151
-document_version_independent_id: df5dc596-0b03-54b3-8164-535cd2e72151
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/usage-analytics/usage-analytics-faq.yml
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: faq
-toc_rel: ../toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/usage-analytics/usage-analytics-faq
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/usage-analytics/usage-analytics-faq?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/usage-analytics/usage-analytics-faq.yml
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d3197845-b4ce-44c6-a237-cd4be160e76c
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/aea905fb-0a9d-4d46-b30f-e9cbaf772d1b
 platformId: ccfb5c41-4f10-972d-2608-b960ed9fabf7
 ---
 
-# Microsoft 365 usage analytics overview FAQ | Microsoft Learn
+# Microsoft 365 usage analytics overview FAQ
 
 This article provides answers to frequently asked questions that administrators might have about Microsoft 365 usage analytics. For more information about Microsoft 365 usage analytics, see [Microsoft 365 usage analytics overview](usage-analytics).
 
@@ -85,7 +29,7 @@ You must have one of the following roles to connect to the template app:
 - **Report reader**.
 - **Usage Summary Reports Reader**.
 
-For more information, see [About admin roles](../add-users/about-admin-roles).
+For more information, see [About admin roles](/en-us/microsoft-365/admin-center/about-admin-roles).
 
 Note
 

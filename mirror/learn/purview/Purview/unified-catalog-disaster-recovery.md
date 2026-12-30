@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Disaster Recovery for Microsoft Purview Unified Catalog | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/unified-catalog-disaster-recovery
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: sidontha
-ms.date: 2026-10-13T00:00:00.0000000Z
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-governance
-ms.custom: msecd-doc-authoring-1030
-ms.localizationpriority: medium
-ms.collection:
-- tier2
-search.appverid:
-- MET150
-- MOE150
 description: Learn how to configure a disaster recovery (BCDR) environment for Microsoft Purview Unified Catalog using manual methods and the governance REST APIs.
-ai-usage: ai-assisted
-locale: en-us
-document_id: e8417816-d82f-e8a6-e81a-6ee4c5c339de
-document_version_independent_id: e8417816-d82f-e8a6-e81a-6ee4c5c339de
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/unified-catalog-disaster-recovery.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: unified-catalog-disaster-recovery
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/unified-catalog-disaster-recovery.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
+canonicalUrl: https://learn.microsoft.com/en-us/purview/unified-catalog-disaster-recovery
 platformId: 33e15ad6-a188-1abf-6eef-508073fb8c9c
 ---
 
-# Disaster Recovery for Microsoft Purview Unified Catalog | Microsoft Learn
+# Disaster Recovery for Microsoft Purview Unified Catalog
 
 Important
 

@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Tag documents in a review set | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-tagging-documents
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Tagging documents in a review set helps remove unnecessary content and identify relevant content in an eDiscovery (Premium) case.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2024-10-31T00:00:00.0000000Z
-ROBOTS: NOINDEX, NOFOLLOW
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-ms.custom: seo-marvel-mar2020
-locale: en-us
-document_id: 82a80ed2-bc38-b0bc-77cb-834254ea2010
-document_version_independent_id: 82a80ed2-bc38-b0bc-77cb-834254ea2010
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ediscovery-tagging-documents.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ediscovery-tagging-documents
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ediscovery-tagging-documents.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-tagging-documents
 platformId: 6691f6f9-8b96-c83e-632d-ab587fd4c9e9
 ---
 
-# Tag documents in a review set | Microsoft Learn
+# Tag documents in a review set
 
 Caution
 

@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: Delegation and roles in entitlement management - Microsoft Entra ID Governance | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-delegate
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-author: OWinfreyATL
-ms.author: owinfrey
-ms.service: entra-id-governance
-manager: dougeby
 description: Learn how to delegate access governance from IT administrators to department managers and project managers so that they can manage access themselves.
-editor: markwahl-msft
-ms.subservice: entitlement-management
-ms.topic: concept-article
-ms.date: 2024-02-20T00:00:00.0000000Z
-ms.reviewer: mwahl
-ms.custom: sfi-ga-nochange
-locale: en-us
-document_id: e42fb095-d0d2-bcc8-9048-615027626c22
-document_version_independent_id: 54e26c06-0d56-b390-b257-82d584506bd2
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/id-governance/entitlement-management-delegate.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: id-governance/entitlement-management-delegate
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/id-governance/entitlement-management-delegate.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c0439c36-80e3-415f-8e4c-6951e3f1b136
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57eae307-c3a1-4cac-b645-1a899934bac8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1433a524-c01f-4b87-beab-670c040dea4f
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/2812d699-d85f-4a7f-839d-44e218b35d24
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ee561821-1ac7-45a8-9409-6ba5eb7a5b97
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/312f1f05-a431-4193-8a4d-e6245d5966de
+canonicalUrl: https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-delegate
 platformId: 0f17dfda-c29a-d745-5957-05910f65c77b
 ---
 
-# Delegation and roles in entitlement management - Microsoft Entra ID Governance | Microsoft Learn
+# Delegation and roles in entitlement management - Microsoft Entra ID Governance
 
 In Microsoft Entra ID, you can use role models to manage access at scale through identity governance.
 
@@ -108,6 +70,8 @@ Entitlement management has the following roles that are defined for each particu
 | Catalog reader | `44272f93-9762-48e8-af59-1b5351b1d6b3` | View existing access packages within a catalog. |
 | Access package manager | `7f480852-ebdc-47d4-87de-0d8498384a83` | Create new access packages from existing resources in catalog, and edit and manage all existing access packages within the catalog. |
 | Access package assignment manager | `e2182095-804a-4656-ae11-64734e9b7ae5` | For existing access packages in the catalog, can assign users and remove users. Cannot create or edit access packages themselves. |
+
+You can select **Catalog owner**, **Access package manager**, or **Access package assignment manager** as an approver in an access package policy (preview). Requests are routed to users assigned the selected role in that catalog. See [Change approval settings for an access package](entitlement-management-access-package-approval-policy#approval).
 
 Also, the chosen approver and a requestor of an access package have rights, although they're not roles.
 

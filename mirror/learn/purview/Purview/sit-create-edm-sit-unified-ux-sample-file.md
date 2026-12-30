@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Create EDM SIT sample file (New experience) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-create-edm-sit-unified-ux-sample-file
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-sensitive-information-types
-ms.date: 2026-06-26T00:00:00.0000000Z
-ms.collection:
-- purview-compliance
-search.appverid:
-- MOE150
-- MET150
 description: Learn how to create the sample file to use in the new exact data match experience.
-ms.custom: seo-marvel-apr2020, msecd-doc-authoring-1014
-ai-usage: ai-assisted
-locale: en-us
-document_id: c80a52d7-bb14-20a6-ebb0-2c9a25e5aa24
-document_version_independent_id: c80a52d7-bb14-20a6-ebb0-2c9a25e5aa24
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-create-edm-sit-unified-ux-sample-file.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-create-edm-sit-unified-ux-sample-file
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-create-edm-sit-unified-ux-sample-file.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-create-edm-sit-unified-ux-sample-file
 platformId: 102bc33f-9ccf-c0c5-0461-c9540cc4144d
 ---
 
-# Create EDM SIT sample file (New experience) | Microsoft Learn
+# Create EDM SIT sample file (New experience)
 
 Creating and making an exact data match (EDM) based sensitive information type (SIT) available is a multi-phase process. EDM-based SITs can be used in Microsoft Purview data loss prevention policies, eDiscovery, and certain content governance tasks.
 

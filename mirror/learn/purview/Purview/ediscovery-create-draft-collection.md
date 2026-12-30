@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Create a collection estimate | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-create-draft-collection
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: A collection estimate is an eDiscovery search of custodial and non-custodial data sources in an eDiscovery (Premium) case that returns a search estimate that matches the search query of the collection. You can review search statistics, preview a sampling of items, and revise and rerun the collection before you commit the results to a review set.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-ms.reviewer: nickrob
-ms.date: 2024-10-31T00:00:00.0000000Z
-ROBOTS: NOINDEX, NOFOLLOW
-manager: laurawi
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-ms.custom: sfi-image-nochange
-locale: en-us
-document_id: 65779060-0af3-3058-c5de-b1bdbb596d97
-document_version_independent_id: 65779060-0af3-3058-c5de-b1bdbb596d97
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ediscovery-create-draft-collection.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ediscovery-create-draft-collection
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ediscovery-create-draft-collection.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-create-draft-collection
 platformId: 9964ba47-41c8-6cf3-3881-b923bada8120
 ---
 
-# Create a collection estimate | Microsoft Learn
+# Create a collection estimate
 
 Caution
 

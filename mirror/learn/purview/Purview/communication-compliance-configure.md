@@ -1,58 +1,11 @@
 ---
-layout: Conceptual
 title: Get started with Communication Compliance | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/communication-compliance-configure
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Set up Communication Compliance policies to configure user communications for review.
-keywords: Microsoft 365, Microsoft Purview, compliance, Communication Compliance
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-08-14T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-communication-compliance
-ms.collection:
-- highpri
-- purview-compliance
-- m365solution-insiderrisk
-- m365initiative-compliance
-- highpri
-ms.custom: admindeeplinkCOMPLIANCE
-search.appverid:
-- MET150
-- MOE150
-locale: en-us
-document_id: 1459622d-0480-363d-5d4b-10ffce67558a
-document_version_independent_id: 1459622d-0480-363d-5d4b-10ffce67558a
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/communication-compliance-configure.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: communication-compliance-configure
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/communication-compliance-configure.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/communication-compliance-configure
 platformId: 2847aca0-8f9b-9820-4656-14b41be1116e
 ---
 
-# Get started with Communication Compliance | Microsoft Learn
+# Get started with Communication Compliance
 
 Important
 

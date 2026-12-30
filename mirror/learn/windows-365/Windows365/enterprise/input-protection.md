@@ -1,47 +1,11 @@
 ---
-layout: Conceptual
 title: Input Protection (preview) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/windows-365/enterprise/input-protection
-breadcrumb_path: /windows-365/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedbackportal.microsoft.com/feedback/forum/6ab53114-95ab-ec11-9840-000d3a1c7d74
-uhfHeaderId: MSDocsHeader-Windows365
 description: Input Protection secures keyboard input for Windows 365 Cloud PCs and Azure Virtual Desktop by encrypting keystrokes at the kernel level to protect against keylogger malware.
-ai-usage: ai-assisted
-author: Fragnightmist
-ms.author: ryclar
-manager: pratikshah
-ms.service: windows-365
-ms.topic: how-to
-ms.date: 2026-11-12T00:00:00.0000000Z
-ms.subservice: windows-365-enterprise
-locale: en-us
-document_id: 90ee0215-42d8-e93c-05d1-64b0844036a7
-document_version_independent_id: 90ee0215-42d8-e93c-05d1-64b0844036a7
-original_content_git_url: https://github.com/MicrosoftDocs/windows-cloud-pr/blob/live/Windows365/enterprise/input-protection.md
-site_name: Docs
-depot_name: Learn.Windows365
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: enterprise/input-protection
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Windows365/enterprise/input-protection.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/72cb4d1c-66f7-4281-99d5-e04a64d084fc
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7814ca69-56be-4667-8a46-86327796c328
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57eae307-c3a1-4cac-b645-1a899934bac8
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d9ebaec0-4879-449e-9781-0afdce99fe0a
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f15dfcd0-2664-48ba-bb88-f1f86eadbfd1
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ee561821-1ac7-45a8-9409-6ba5eb7a5b97
+canonicalUrl: https://learn.microsoft.com/en-us/windows-365/enterprise/input-protection
 platformId: 2cec60ce-d2a8-266e-88da-c7f9fada7f97
 ---
 
-# Input Protection (preview) | Microsoft Learn
+# Input Protection (preview)
 
 Important
 
@@ -135,10 +99,11 @@ If you previously enabled this feature by using the registry key `fWCIOKeyboardI
 2. Navigate to **Devices** &gt; **Windows 365** &gt; **Settings** &gt; **Create** &gt; **Remote Connection Experience (preview)**.
 
     ![Screenshot showing Win365 RDP Properties Remote Connection Experience.](media/windows-cloud-input-protection/win365-rdp-properties-remote-connection-experience.png)
-3. Create a Remote Connection Experience object and navigate to **Configuration Settings** to enable **input protection**.
+3. In **Configuration settings**, select **Enable** for **input protection**.
 
     ![Screenshot showing Win365 RDP Properties Input Protection setting.](media/windows-cloud-input-protection/win-365-rdp-properties-input-protection.png)
-4. After you create the Remote Connection Experience object and select **Enable** for **input protection**, the setting takes effect. 2.In the Assignments section select an Entra group containing the Cloud PC, not the user.
+4. In **Assignments**, select **Add groups**, and then select a Microsoft Entra device group that contains the Cloud PCs you want to protect. Target Cloud PC devices, not users.
+5. On the **Review + save** page, select **Create**. The setting applies the next time a user connects to a targeted Cloud PC.
 
     To disable input protection, remove or unassign the Remote Connection Experience setting from the target Cloud PCs.
 

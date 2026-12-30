@@ -1,69 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
 title: Accept an email invitation to a Microsoft 365 for business subscription (User) - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/simplified-signup/user-invite-business-standard?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- NOCSH
-ms.author: kwekua
-author: kwekuako
-manager: scotv
-ms.date: 2026-03-27T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: microsoft-365-business
-ms.localizationpriority: medium
-ms.collection:
-- Tier1
-- scotvorg
-- highpri
-- Adm_TOC
-- operations-pod
-ms.custom:
-- VSBFY23
-- AdminSurgePortfolio
 description: Accept invite to join a Microsoft 365 for business organization
-locale: en-us
-document_id: 802f8f8a-3df9-99c9-9fae-c6584365e01b
-document_version_independent_id: fb50b383-cb50-b95c-f815-f67adf9edfaa
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/simplified-signup/user-invite-business-standard.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/simplified-signup/user-invite-business-standard
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/simplified-signup/user-invite-business-standard?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/simplified-signup/user-invite-business-standard.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/82f69bd7-5cb0-4163-9fd6-9103bb1a8352
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/3e34b70d-bca0-4369-a01b-71d1edfd427b
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f003597a-dab2-429a-8639-1d2acd9c0371
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8ca32b3f-fa14-46df-b09a-9c4a591d6396
 platformId: ff5d242e-9ed5-32aa-8907-9235274f1fba
 ---
 
-# Accept an email invitation to a Microsoft 365 for business subscription (User) - Microsoft 365 admin | Microsoft Learn
+# Accept an email invitation to a Microsoft 365 for business subscription (User) - Microsoft 365 admin
 
 Check out all of our small business content on [Small business help & learning](https://go.microsoft.com/fwlink/?linkid=2224585).
 
@@ -75,7 +20,7 @@ When you're already using Microsoft 365 Business with a Gmail, Outlook, Yahoo (o
 
 ![Screenshot: Accept email invite for new business email account.](../../media/ssu-accept-invite-upgrade.png)
 
-If you're an admin of an organization where users are still using Gmail, Outlook, Yahoo, or similar email addresses, and you're looking how to set up branded email, see the article [Add a domain to Microsoft 365](../setup/add-domain).
+If you're an admin of an organization where users are still using Gmail, Outlook, Yahoo, or similar email addresses, and you're looking how to set up branded email, see the article [Add a domain to Microsoft 365](/en-us/microsoft-365/domains/add-domain).
 
 Important
 

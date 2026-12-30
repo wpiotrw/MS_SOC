@@ -1,58 +1,11 @@
 ---
-layout: Conceptual
 title: Agent optimizer in Foundry Agent Service overview - Microsoft Foundry | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-optimizer-overview
-breadcrumb_path: ../../../breadcrumb/azure-ai/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/133/azure
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure-ai-foundry
-ms.suite: office
-author: sdgilley
-learn_banner_products:
-- azure
-manager: mcleans
-ms.author: sgilley
-ms.collection: ce-skilling-ai-copilot
-ms.update-cycle: 90-days
-ms.service: microsoft-foundry
 description: Improve prompt and hosted agents by evaluating behavior and generating better instructions, skills, tools, and model configurations.
-ms.date: 2026-11-10T00:00:00.0000000Z
-ms.topic: overview
-ms.subservice: foundry-agent-service
-ms.custom: references_regions, doc-kit-assisted
-ai-usage: ai-assisted
-locale: en-us
-document_id: ad1e1bb0-c5b3-6678-aed8-9cd1b9bdbec7
-document_version_independent_id: 0d99aafb-2542-3ad9-c99a-881abc35d984
-original_content_git_url: https://github.com/MicrosoftDocs/azure-ai-docs-pr/blob/live/articles/foundry/agents/concepts/agent-optimizer-overview.md
-site_name: Docs
-depot_name: Learn.azure-ai
-page_type: conceptual
-toc_rel: ../../toc.json
-asset_id: foundry/agents/concepts/agent-optimizer-overview
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/foundry/agents/concepts/agent-optimizer-overview.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/fbc448d8-f51b-49e6-a28d-b0ed67a9b6ee
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/0850fefd-e402-4507-ae98-46cfdfc2e16c
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/a2d547e1-b5e2-4f22-ada5-397b95fd90be
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/6ecf98a5-97c7-4249-b209-a9d9e42633a0
+canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-optimizer-overview
 platformId: 09413729-da64-3ba0-2d5b-80560eb908cd
 ---
 
-# Agent optimizer in Foundry Agent Service overview - Microsoft Foundry | Microsoft Learn
+# Agent optimizer in Foundry Agent Service overview - Microsoft Foundry
 
 The agent optimizer in Foundry Agent Service automatically improves prompt agents and hosted agents by evaluating their behavior and generating better configurations. Depending on the agent type, these configurations can include improved instructions, skills, tool descriptions, and model selection.
 
@@ -131,7 +84,7 @@ Skill optimization learns from recorded agent conversations to create skills or 
 
 ## Optimization targets
 
-An optimization *target* is a specific aspect of your agent's configuration that the optimizer can improve. Available targets depend on the agent type. For hosted agents, the optimizer automatically activates applicable targets from the baseline configuration and `eval.yaml` settings.
+An optimization *target* is a specific aspect of your agent's configuration that the optimizer can improve. Available targets depend on the agent type. For hosted agents, the optimizer automatically activates applicable targets from the baseline configuration and the optimization request settings.
 
 The following table describes evaluation-driven configuration targets. Skill optimization uses the separate workflow described earlier.
 
@@ -140,7 +93,7 @@ The following table describes evaluation-driven configuration targets. Skill opt
 | **Instruction tuning** | Rewrites and refines the system prompt to score higher. | Uses the selected prompt-agent version as the baseline. | Activates when the baseline has an `instructions.md` file. |
 | **Skill improvement** | Refines the body of each reusable skill while keeping its purpose intact. | Not supported. | Activates when the baseline has a `skills/` directory with `SKILL.md` files. |
 | **Tool optimization** | Improves function-calling tool and parameter descriptions so the model calls tools more accurately. It doesn't change types, defaults, or required fields. | Available for function-calling tools. Because the client executes these tools, tool execution isn't evaluated during optimization. | Activates when the baseline has a `tools.json` file. Only function-calling tools are supported. |
-| **Model selection** | Evaluates the agent across multiple model deployments to find the best quality-to-cost trade-off. | Select candidate models in the optimization wizard. | Add candidate deployments to `model_search_space` in `eval.yaml`. |
+| **Model selection** | Evaluates the agent across multiple model deployments to find the best quality-to-cost trade-off. | Select candidate models in the optimization wizard. | Add candidate deployments to `optimization_configuration.agent_optimization_space.model_search_space` in the optimization request file. |
 
 For hosted-agent baseline inputs, see [Make your agent optimizer-ready](../how-to/make-agent-optimizer-ready). To run and configure hosted-agent targets, see [Optimize agent instructions, skills, tools, and models](../how-to/optimize-agent-targets).
 
@@ -150,12 +103,12 @@ The agent optimizer uses two models during an optimization run. Both must be dep
 
 | Model | Hosted-agent config key | Hosted-agent CLI flag | Role | Supported models |
 | --- | --- | --- | --- | --- |
-| **Eval model** | `eval_model` | `--eval-model` | Scores agent responses against criteria in the dataset | Any chat-completion model (for example, `gpt-4.1-mini`) |
-| **Optimization model** | `optimization_model` | `--optimize-model` | Generates candidate configurations (instructions, skills, tools, model selection) | `gpt-5`, `gpt-5.1`, `gpt-5.2`, `gpt-5.4`, `gpt-5.5`, `DeepSeek-V4-Pro`, `DeepSeek-V-3.2` |
+| **Eval model** | `optimization_configuration.evaluation_configuration.evaluation_model.model` | `--eval-model` | Scores agent responses against criteria in the dataset | Any chat-completion model (for example, `gpt-4.1-mini`) |
+| **Optimization model** | `optimization_model_configuration.model` | `--optimize-model` | Generates candidate configurations (instructions, skills, tools, model selection) | `gpt-5`, `gpt-5.1`, `gpt-5.2`, `gpt-5.4`, `gpt-5.5`, `DeepSeek-V4-Pro`, `DeepSeek-V3.2` |
 
 The eval model runs once for each evaluator, task, and candidate evaluation. It reads the agent's response and each criterion, then returns a binary score. The optimization model analyzes baseline results and generates improved candidates across the configured targets, including instructions, skills, tools, and models. Because it reasons over the full dataset, a more capable optimization model typically produces better candidates.
 
-For prompt agents, select the eval model and candidate models in the optimization wizard. For hosted agents, specify the models in `eval.yaml` or with CLI flags. The `optimization_model` setting is required for hosted-agent runs. For configuration steps, see [Choose the eval and optimization models](../how-to/optimize-agent-targets#choose-the-eval-and-optimization-models).
+For prompt agents, select the eval model and candidate models in the optimization wizard. For hosted agents, specify the models with CLI flags or in an optimization request file that you pass with `--config`. The optimization model is required for hosted-agent runs. The Azure Developer CLI doesn't accept the older `eval.yaml` format. Run `azd ai agent optimize --help` for the current flags. The request file is YAML or JSON and uses the keys in the preceding table.
 
 ## Understand optimization results
 

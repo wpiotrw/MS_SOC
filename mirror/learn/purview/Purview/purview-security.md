@@ -1,51 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Purview data security solutions | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/purview-security
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Use this article to learn more about Microsoft Purview data security solutions.
-keywords: Microsoft 365, Microsoft Purview, security, solutions
-f1.keywords:
-- NOCSH
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.date: 2026-05-01T00:00:00.0000000Z
-audience: ITPro
-ms.topic: overview
-ms.service: purview
-search.appverid:
-- MET150
-ms.collection:
-- purview-compliance
-- essentials-get-started
-- essentials-security
-locale: en-us
-document_id: 0e514ca3-644a-ec04-eedb-e101f8b1ede8
-document_version_independent_id: 0e514ca3-644a-ec04-eedb-e101f8b1ede8
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/purview-security.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: purview-security
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/purview-security.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/purview-security
 platformId: f86c35ae-bcc4-1472-09e8-12c0da210002
 ---
 
-# Microsoft Purview data security solutions | Microsoft Learn
+# Microsoft Purview data security solutions
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

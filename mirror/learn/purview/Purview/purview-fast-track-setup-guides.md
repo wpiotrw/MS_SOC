@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Purview setup guides | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/purview-fast-track-setup-guides
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Provides descriptions and links to Microsoft Purview FastTrack setup guides.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-04-01T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.collection: purview-compliance
-search.appverid:
-- MET150
-f1.keywords: NOCSH
-ai-usage: ai-assisted
-locale: en-us
-document_id: 81368afc-3e08-1fa1-5c4d-cadf6294596b
-document_version_independent_id: 81368afc-3e08-1fa1-5c4d-cadf6294596b
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/purview-fast-track-setup-guides.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: purview-fast-track-setup-guides
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/purview-fast-track-setup-guides.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/a3955c7b-f5ee-420d-aff5-d7119738f38b
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b31948f4-2f38-404b-ac93-c3c8c5b3ae33
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/purview-fast-track-setup-guides
 platformId: 90cccbea-e17d-0fc8-87de-8a5d35ab37f2
 ---
 
-# Microsoft Purview setup guides | Microsoft Learn
+# Microsoft Purview setup guides
 
 Microsoft Purview setup guides offer a guided experience for planning and deploying data security and compliance solutions in your organization.
 

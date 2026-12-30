@@ -1,82 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
 title: Set up Microsoft 365 Business Basic - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/setup/setup-business-basic?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- NOCSH
-ms.author: kwekua
-author: kwekuako
-manager: scotv
-ms.date: 2026-04-27T00:00:00.0000000Z
-audience: Admin
-ms.topic: install-set-up-deploy
-ms.service: microsoft-365-business
-ms.localizationpriority: medium
-ms.collection:
-- Tier2
-- scotvorg
-- highpri
-- M365-subscription-management
-- Adm_O365
-- Adm_TOC
-- Adm_O365_Setup
-- TRN_SMB
-- must-keep
-- operations-pod
-ms.custom:
-- VSBFY23
-- TRN_M365B
-- OKR_SMB_Videos
-- AdminSurgePortfolio
-- AdminTemplateSet
-- admindeeplinkMAC
-search.appverid:
-- MET150
-- MOE150
-- BEA160
 description: Learn how to activate your Microsoft 365 Business Basic subscription and complete initial setup.
-locale: en-us
-document_id: e02778ad-5605-79c6-87e4-d20d6e6f80fa
-document_version_independent_id: e334b397-2787-bb72-ae2c-6fabc94403eb
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/setup/setup-business-basic.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/setup/setup-business-basic
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/setup/setup-business-basic?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/setup/setup-business-basic.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/82f69bd7-5cb0-4163-9fd6-9103bb1a8352
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f003597a-dab2-429a-8639-1d2acd9c0371
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
 platformId: 7efe1691-33a2-fdde-2527-d5326c4d7764
 ---
 
-# Set up Microsoft 365 Business Basic - Microsoft 365 admin | Microsoft Learn
+# Set up Microsoft 365 Business Basic - Microsoft 365 admin
 
 For more small business content, see [Small business help & learning](https://go.microsoft.com/fwlink/?linkid=2224585).
 
@@ -107,7 +39,7 @@ When you purchase Microsoft 365 Business Basic, you can use a domain you own or 
     Important
 
     If you purchase a domain during sign-up, you don't see the **Add a domain** step. Instead, go to Add users.
-4. Follow the steps in the wizard to [Add DNS records to connect your domain](../get-help-with-domains/create-dns-records-at-any-dns-hosting-provider) that verifies you own the domain. If you know your domain host, see also [Add a domain to Microsoft 365](/en-us/microsoft-365/admin/setup/add-domain).
+4. Follow the steps in the wizard to [Add DNS records to connect your domain](/en-us/microsoft-365/domains/create-dns-records-at-any-dns-hosting-provider) that verifies you own the domain. If you know your domain host, see also [Add a domain to Microsoft 365](/en-us/microsoft-365/domains/add-domain).
 
     If your hosting provider is GoDaddy or another host that is enabled with [domain connect](/en-us/office365/admin/get-help-with-domains/domain-connect), the process is easy and you're automatically asked to sign in and let Microsoft authenticate on your behalf.
 
@@ -115,7 +47,7 @@ When you purchase Microsoft 365 Business Basic, you can use a domain you own or 
 
 ## Add users and assign licenses
 
-You can add users in the wizard, but you can also [add users later](../add-users/add-users) in the admin center.
+You can add users in the wizard, but you can also [add users later](/en-us/microsoft-365/identity/add-users) in the admin center.
 
 Any users you add in the wizard automatically get assigned a Microsoft 365 Business Basic license.
 
@@ -145,7 +77,7 @@ To set up services, you have to update some records at your DNS host or domain r
 ## Steps: Set up business email with a new domain
 
 1. From the **How you'll sign in** page on the Microsoft 365 Business Standard sign up, choose **Create a new business email account (advanced)**.
-2. Follow the steps to buy a new domain and enter the domain name you want to use (like contoso.com). After you complete buying your domain, you can [add users and licenses](../add-users/add-users) and install your Microsoft 365 productivity apps in the admin center.
+2. Follow the steps to buy a new domain and enter the domain name you want to use (like contoso.com). After you complete buying your domain, you can [add users and licenses](/en-us/microsoft-365/identity/add-users) and install your Microsoft 365 productivity apps in the admin center.
 
 ## Finish setting up
 

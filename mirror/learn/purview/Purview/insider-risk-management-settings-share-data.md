@@ -1,58 +1,11 @@
 ---
-layout: Conceptual
 title: Share Insider Risk Management data with other solutions | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-settings-share-data
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to export Insider Risk Management alert information to SIEM solutions or share Insider Risk Management user risk levels with Microsoft Defender XDR and DLP alerts.
-keywords: Microsoft 365, Microsoft Purview, Microsoft Defender XDR, insider risk, risk management, compliance, DLP, data loss prevention
-ms.service: purview
-ms.subservice: purview-insider-risk-management
-ms.topic: how-to
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-22T00:00:00.0000000Z
-audience: itpro
-ms.collection:
-- highpri
-- purview-compliance
-- m365solution-insiderrisk
-- m365initiative-compliance
-- highpri
-ms.custom: admindeeplinkCOMPLIANCE, msecd-doc-authoring-1014
-ai-usage: ai-assisted
-locale: en-us
-document_id: f328a855-c27a-c319-7cab-9d07be668ea9
-document_version_independent_id: f328a855-c27a-c319-7cab-9d07be668ea9
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/insider-risk-management-settings-share-data.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: insider-risk-management-settings-share-data
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/insider-risk-management-settings-share-data.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/6ab06385-661e-4214-8870-bbe4071c960d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1577a46d-8446-40bd-bfae-0578362f4d94
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/131ba09e-4280-4ae7-8622-1f9f1c0daad1
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/cdf3f22d-5420-4d59-a2bf-66d6b3d9c828
+canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-settings-share-data
 platformId: f68b2f3e-fc07-0fea-5bb1-bc1d43c9a99f
 ---
 
-# Share Insider Risk Management data with other solutions | Microsoft Learn
+# Share Insider Risk Management data with other solutions
 
 Important
 

@@ -1,55 +1,13 @@
 ---
-layout: Conceptual
-monikers:
-- graph-rest-beta
-defaultMoniker: graph-rest-beta
-versioningType: Ranged
 title: 'fileStorageContainer: transferPrincipalOwnership - Microsoft Graph beta | Microsoft Learn'
-canonicalUrl: https://learn.microsoft.com/en-us/graph/api/filestoragecontainer-transferprincipalownership?view=graph-rest-beta
-config_moniker_range: graph-rest-beta
-feedback_system: Standard
-feedback_product_url: https://developer.microsoft.com/graph/support
-author: anjkumari
-ms.author: MSGraphDocsVteam
-ms.suite: microsoft-graph
-ms.subservice: onedrive
-uhfHeaderId: MSDocsHeader-MSGraph
-toc_preview: true
-recommendations: false
-breadcrumb_path: /graph/ref-breadcrumb/toc.json
-ms.service: microsoft-graph
-ms.topic: reference
 description: Transfer the principal ownership of a user-owned fileStorageContainer from one user to another.
-ms.date: 2026-06-22T00:00:00.0000000Z
-ms.localizationpriority: medium
-doc_type: apiPageType
-locale: en-us
-document_id: acd86cfe-2fcf-67ac-1349-37dc76359cd1
-document_version_independent_id: d271bba7-e336-b665-ee21-27c7b217441b
-original_content_git_url: https://github.com/microsoftgraph/microsoft-graph-docs/blob/live/api-reference/beta/api/filestoragecontainer-transferprincipalownership.md
-default_moniker: graph-rest-beta
-site_name: Docs
-depot_name: MSDN.microsoft-graph-ref
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: api/filestoragecontainer-transferprincipalownership
-moniker_range_name: e91460ef4e2d3d4ee85e2756c1c65925
+canonicalUrl: https://learn.microsoft.com/en-us/graph/api/filestoragecontainer-transferprincipalownership?view=graph-rest-beta
 monikers:
 - graph-rest-beta
-item_type: Content
-source_path: api-reference/beta/api/filestoragecontainer-transferprincipalownership.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5fc61396-d075-4560-aece-fdbda73d243f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ad9437c1-8cda-4537-ad69-b4b263652e13
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
 platformId: b9642c53-db03-11ae-f912-fec7a1fcc6a3
 ---
 
-# fileStorageContainer: transferPrincipalOwnership - Microsoft Graph beta | Microsoft Learn
+# fileStorageContainer: transferPrincipalOwnership - Microsoft Graph beta
 
 Namespace: microsoft.graph
 
@@ -61,13 +19,11 @@ Transfer the principal ownership of a user-owned [fileStorageContainer](resource
 
 This action is restricted to enterprise (non-MSA) tenants and user-owned containers only. The caller must be a tenant administrator with either the Global Administrator or SharePoint Embedded Administrator role.
 
-## API availability
-
 This API is available in the following [national cloud deployments](/en-us/graph/deployments).
 
 | Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |
 | --- | --- | --- | --- |
-| ✅ | ❌ | ❌ | ❌ |
+| ✅ | ✅ | ✅ | ✅ |
 
 ## Permissions
 
@@ -144,7 +100,19 @@ using Microsoft.Graph.Beta.Storage.FileStorage.Containers.Item.TransferPrincipal
 using Microsoft.Graph.Beta.Models;
 
 var requestBody = new TransferPrincipalOwnershipPostRequestBody
-{TransferTo = new IdentitySet{	User = new Identity	{		AdditionalData = new Dictionary<string, object>		{			{				"userPrincipalName" , "newowner@contoso.com"			},		},	},},
+{
+	TransferTo = new IdentitySet
+	{
+		User = new Identity
+		{
+			AdditionalData = new Dictionary<string, object>
+			{
+				{
+					"userPrincipalName" , "newowner@contoso.com"
+				},
+			},
+		},
+	},
 };
 
 // To initialize your graphClient, see https://learn.microsoft.com/en-us/graph/sdks/create-client?from=snippets&tabs=csharp
@@ -164,13 +132,19 @@ For details about how to [add the SDK](/en-us/graph/sdks/sdk-installation) to yo
 // Code snippets are only available for the latest major version. Current major version is $v0.*
 
 // Dependencies
-import (  "context"  msgraphsdk "github.com/microsoftgraph/msgraph-beta-sdk-go"  graphstorage "github.com/microsoftgraph/msgraph-beta-sdk-go/storage"  graphmodels "github.com/microsoftgraph/msgraph-beta-sdk-go/models"  //other-imports
+import (
+	  "context"
+	  msgraphsdk "github.com/microsoftgraph/msgraph-beta-sdk-go"
+	  graphstorage "github.com/microsoftgraph/msgraph-beta-sdk-go/storage"
+	  graphmodels "github.com/microsoftgraph/msgraph-beta-sdk-go/models"
+	  //other-imports
 )
 
 requestBody := graphstorage.NewTransferPrincipalOwnershipPostRequestBody()
 transferTo := graphmodels.NewIdentitySet()
 user := graphmodels.NewIdentity()
-additionalData := map[string]interface{}{"userPrincipalName" : "newowner@contoso.com", 
+additionalData := map[string]interface{}{
+	"userPrincipalName" : "newowner@contoso.com", 
 }
 user.SetAdditionalData(additionalData)
 transferTo.SetUser(user)
@@ -215,7 +189,8 @@ For details about how to [add the SDK](/en-us/graph/sdks/sdk-installation) to yo
 # [JavaScript](#tab/javascript)
 ```javascript
 
-const options = {authProvider,
+const options = {
+	authProvider,
 };
 
 const client = Client.init(options);
@@ -228,7 +203,9 @@ const transferPrincipalOwnership = {
   }
 };
 
-await client.api('/storage/fileStorage/containers/b!ISJs1WRro0y0EWgkUYcktDa0mE8zSlFEqFzqRn70Zwp1CEtDEBZgQICPkRbil_5Z/transferPrincipalOwnership').version('beta').post(transferPrincipalOwnership);
+await client.api('/storage/fileStorage/containers/b!ISJs1WRro0y0EWgkUYcktDa0mE8zSlFEqFzqRn70Zwp1CEtDEBZgQICPkRbil_5Z/transferPrincipalOwnership')
+	.version('beta')
+	.post(transferPrincipalOwnership);
 
 ```
 
@@ -252,7 +229,8 @@ $graphServiceClient = new GraphServiceClient($tokenRequestContext, $scopes);
 $requestBody = new TransferPrincipalOwnershipPostRequestBody();
 $transferTo = new IdentitySet();
 $transferToUser = new Identity();
-$additionalData = ['userPrincipalName' => 'newowner@contoso.com',
+$additionalData = [
+	'userPrincipalName' => 'newowner@contoso.com',
 ];
 $transferToUser->setAdditionalData($additionalData);
 $transferTo->setUser($transferToUser);
@@ -277,7 +255,14 @@ from msgraph_beta.generated.storage.filestorage.containers.item.transfer_princip
 from msgraph_beta.generated.models.identity_set import IdentitySet
 from msgraph_beta.generated.models.identity import Identity
 # To initialize your graph_client, see https://learn.microsoft.com/en-us/graph/sdks/create-client?from=snippets&tabs=python
-request_body = TransferPrincipalOwnershipPostRequestBody(transfer_to = IdentitySet(	user = Identity(		additional_data = {				"user_principal_name" : "newowner@contoso.com",		}	),),
+request_body = TransferPrincipalOwnershipPostRequestBody(
+	transfer_to = IdentitySet(
+		user = Identity(
+			additional_data = {
+					"user_principal_name" : "newowner@contoso.com",
+			}
+		),
+	),
 )
 
 await graph_client.storage.file_storage.containers.by_file_storage_container_id('fileStorageContainer-id').transfer_principal_ownership.post(request_body)

@@ -1,59 +1,11 @@
 ---
-layout: Conceptual
 title: Load non-Microsoft 365 data into a review set | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-load-non-office-365-data-into-a-review-set
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to import non-Microsoft 365 data to a review set for analysis in an eDiscovery (Premium) case.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2024-10-31T00:00:00.0000000Z
-ROBOTS: NOINDEX, NOFOLLOW
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-ms.custom:
-- seo-marvel-apr2020
-- sfi-image-nochange
-locale: en-us
-document_id: 3dcb3f4f-7260-42ac-7a62-5e750ba88564
-document_version_independent_id: 3dcb3f4f-7260-42ac-7a62-5e750ba88564
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ediscovery-load-non-office-365-data-into-a-review-set.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ediscovery-load-non-office-365-data-into-a-review-set
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ediscovery-load-non-office-365-data-into-a-review-set.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/6ab06385-661e-4214-8870-bbe4071c960d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/131ba09e-4280-4ae7-8622-1f9f1c0daad1
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-load-non-office-365-data-into-a-review-set
 platformId: 8ec01324-fdcf-6aea-1576-94ff59c5a527
 ---
 
-# Load non-Microsoft 365 data into a review set | Microsoft Learn
+# Load non-Microsoft 365 data into a review set
 
 Caution
 

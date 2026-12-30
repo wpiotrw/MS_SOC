@@ -1,47 +1,11 @@
 ---
-layout: Conceptual
 title: Connect to and manage PostgreSQL | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-postgresql
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: This guide describes how to connect to PostgreSQL in Microsoft Purview, and use Microsoft Purview's features to scan and manage your PostgreSQL source.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: chigupta
-ms.service: purview
-ms.subservice: purview-data-map
-ms.topic: concept-article
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: template-how-to, msecd-doc-authoring-1030
-locale: en-us
-document_id: d7ed1630-07da-8ea7-8d2f-a23a6176af21
-document_version_independent_id: d7ed1630-07da-8ea7-8d2f-a23a6176af21
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/register-scan-postgresql.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: register-scan-postgresql
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/register-scan-postgresql.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/982661b3-cc41-45b1-b21d-18b4b6937344
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/bbee35d0-ba85-4062-b9c2-388c328eb4fa
+canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-postgresql
 platformId: 005b781d-051c-0be9-3ecc-ace72a7c290a
 ---
 
-# Connect to and manage PostgreSQL | Microsoft Learn
+# Connect to and manage PostgreSQL
 
 Important
 

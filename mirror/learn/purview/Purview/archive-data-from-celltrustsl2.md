@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Archive data from the CellTrust SL2 platform to Microsoft 365 | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/archive-data-from-celltrustsl2
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to set up and use a CellTrust SL2 data connector to import and archive mobile communications data.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-19T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-connectors
-ms.collection:
-- purview-compliance
-- data-connectors
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: f7a5b494-589c-17f0-dd61-029409a8a1b8
-document_version_independent_id: f7a5b494-589c-17f0-dd61-029409a8a1b8
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/archive-data-from-celltrustsl2.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: archive-data-from-celltrustsl2
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/archive-data-from-celltrustsl2.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/archive-data-from-celltrustsl2
 platformId: b53f221e-5412-a88c-36c3-043f71057f5e
 ---
 
-# Archive data from the CellTrust SL2 platform to Microsoft 365 | Microsoft Learn
+# Archive data from the CellTrust SL2 platform to Microsoft 365
 
 CellTrust SL2 captures mobile communications data and integrates with the leading archiving technologies to meet the electronic discovery requirements for regulations such as FINRA, HIPAA, FOIA, and TCPA. The SL2 Data Connector imports mobile communication items to Microsoft 365. This article describes the process for integrating SL2 with Microsoft 365 by using the CellTrust SL2 Data Connector for archiving. To complete this process, you need a subscription to the CellTrust SL2 service and familiarity with the SL2 architecture. For information about CellTrust SL2, see https://www.celltrust.com.
 

@@ -1,42 +1,11 @@
 ---
-layout: Conceptual
 title: Create and manage downloadable access review history report - Microsoft Entra ID Governance | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-downloadable-review-history
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-author: OWinfreyATL
-ms.author: owinfrey
-ms.service: entra-id-governance
-manager: dougeby
 description: Using Microsoft Entra access reviews, you can download a review history for access reviews in your organization.
-ms.subservice: access-reviews
-ms.topic: how-to
-ms.date: 2026-03-12T00:00:00.0000000Z
-locale: en-us
-document_id: 706805d0-10bf-a3aa-5c86-b3099dd8af3b
-document_version_independent_id: 54485263-aebd-fed6-820c-3f4824742a6a
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/id-governance/access-reviews-downloadable-review-history.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: id-governance/access-reviews-downloadable-review-history
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/id-governance/access-reviews-downloadable-review-history.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
+canonicalUrl: https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-downloadable-review-history
 platformId: 81d53938-0e6f-968b-35c0-1e0b2ab3ef34
 ---
 
-# Create and manage downloadable access review history report - Microsoft Entra ID Governance | Microsoft Learn
+# Create and manage downloadable access review history report - Microsoft Entra ID Governance
 
 With access reviews, you can create a downloadable review history to help your organization gain more insight. The report pulls the decisions taken by reviewers when a report is created. These reports can be constructed to include specific access reviews, for a specific time frame, and can be filtered to include different review types and review results.
 
@@ -60,6 +29,10 @@ Review history and request review history are available for any user if they're 
 ## How to download review history reports
 
 Once a review history report is created, you can download it. All reports that are created are available for download for 30 days in CSV format.
+
+Note
+
+Access review data is retained for a rolling 12-month period. Data older than 12 months is unavailable.
 
 1. Select **Review History** under **Identity Governance**. All review history reports that you created are available.
 2. Select the report you wish to download.

@@ -1,50 +1,11 @@
 ---
-layout: Conceptual
 title: Disabling TLS 1.0 and 1.1 for Microsoft 365 | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/tls-1.0-and-1.1-deprecation-for-office-365
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Describes TLS 1.0 and 1.1 deprecation and disablement for Microsoft 365.
-author: k-reagle
-manager: laurawi
-search.appverid:
-- MET150
-audience: ITPro
-ms.service: purview
-ms.subservice: purview-encryption
-ms.topic: article
-ms.author: kreagle
-ms.reviewer: pefrem
-ms.date: 2025-01-16T00:00:00.0000000Z
-locale: en-us
-document_id: 113c6c28-4535-8bbf-9992-136ed2889829
-document_version_independent_id: 113c6c28-4535-8bbf-9992-136ed2889829
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/tls-1.0-and-1.1-deprecation-for-office-365.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: tls-1.0-and-1.1-deprecation-for-office-365
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/tls-1.0-and-1.1-deprecation-for-office-365.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/6ab06385-661e-4214-8870-bbe4071c960d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/131ba09e-4280-4ae7-8622-1f9f1c0daad1
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
+canonicalUrl: https://learn.microsoft.com/en-us/purview/tls-1.0-and-1.1-deprecation-for-office-365
 platformId: 57860e84-d006-2eb1-7f11-3d8b79ce8d2e
 ---
 
-# Disabling TLS 1.0 and 1.1 for Microsoft 365 | Microsoft Learn
+# Disabling TLS 1.0 and 1.1 for Microsoft 365
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

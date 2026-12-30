@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Discover and govern Azure Data Lake Storage (ADLS) Gen2 in Microsoft Purview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-adls-gen2
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: chigupta
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-map
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Understand the process to register an Azure Data Lake Storage Gen2 data source in Microsoft Purview, with instructions to authenticate and interact with the Azure Data Lake Storage Gen2 source.
-ms.custom: sfi-image-nochange, msecd-doc-authoring-1030
-locale: en-us
-document_id: c0948062-c921-c19d-b804-dd878ed0ffb5
-document_version_independent_id: c0948062-c921-c19d-b804-dd878ed0ffb5
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/register-scan-adls-gen2.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: register-scan-adls-gen2
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/register-scan-adls-gen2.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5c1f3bfc-fced-4ad1-b4e6-b7200832734d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5017978e-5a12-4c31-bdfd-1880eb1a780b
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
+canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-adls-gen2
 platformId: be9555b3-c5c0-1a81-030e-da93cf2345ec
 ---
 
-# Discover and govern Azure Data Lake Storage (ADLS) Gen2 in Microsoft Purview | Microsoft Learn
+# Discover and govern Azure Data Lake Storage (ADLS) Gen2 in Microsoft Purview
 
 Important
 
@@ -310,7 +265,7 @@ You need to be an owner of the subscription to be able to add a service principa
     ![Scan rule set file types](media/register-scan-adls-gen2/register-adls-gen2-file-types.png)
 4. You can select the **classification rules** to be included in the scan rule
 
-    ![Scan rule set classification rules](media/register-scan-adls-gen2/register-adls-gen2-classification rules.png)
+    ![Scan rule set classification rules](media/register-scan-adls-gen2/register-adls-gen2-classification%20rules.png)
 
     ![Scan rule set selection](media/register-scan-adls-gen2/register-adls-gen2-select-scan-rule-set.png)
 5. Choose your scan trigger. You can set up a schedule or run the scan once.

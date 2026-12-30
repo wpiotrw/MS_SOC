@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Search for Data Products in Unified Catalog | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/unified-catalog-data-products-search
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: sidontha
-ms.date: 2026-10-13T00:00:00.0000000Z
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-governance
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
 description: Learn how to search for data products and view data assets in Microsoft Purview Unified Catalog.
-locale: en-us
-document_id: 60aa2fe0-a0b7-90f0-bba9-d96046ce3e8e
-document_version_independent_id: 60aa2fe0-a0b7-90f0-bba9-d96046ce3e8e
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/unified-catalog-data-products-search.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: unified-catalog-data-products-search
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/unified-catalog-data-products-search.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c6f99e62-1cf6-4b71-af9b-649b05f80cce
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3f56b378-07a9-4fa1-afe8-9889fdc77628
+canonicalUrl: https://learn.microsoft.com/en-us/purview/unified-catalog-data-products-search
 platformId: 381cdd53-6f66-25e2-3a00-4bce39d781a5
 ---
 
-# Search for Data Products in Unified Catalog | Microsoft Learn
+# Search for Data Products in Unified Catalog
 
 Important
 

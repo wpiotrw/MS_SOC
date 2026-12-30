@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Document metadata fields in eDiscovery (Premium) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-document-metadata-fields
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: This article defines the metadata fields for documents in a review set in a case in Microsoft Purview eDiscovery (Premium).
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2024-10-31T00:00:00.0000000Z
-ROBOTS: NOINDEX, NOFOLLOW
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-locale: en-us
-document_id: a18373d7-7544-a944-9916-69458ce76a55
-document_version_independent_id: a18373d7-7544-a944-9916-69458ce76a55
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ediscovery-document-metadata-fields.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ediscovery-document-metadata-fields
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ediscovery-document-metadata-fields.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-document-metadata-fields
 platformId: abb73757-c929-27c5-b2be-7ee4defcc89b
 ---
 
-# Document metadata fields in eDiscovery (Premium) | Microsoft Learn
+# Document metadata fields in eDiscovery (Premium)
 
 Caution
 
@@ -156,7 +111,7 @@ The **Keywords** field in [review set search](ediscovery-review-set-search) uses
 | Marked as representative | MarkAsRepresentative | *Not exported* | One document from each set of exact duplicates is marked as representatives. |
 | Meeting End Date | MeetingEndDate | Meeting\_end\_date | Meeting end date for meetings. |
 | Meeting Start Date | MeetingStartDate | Meeting\_start\_date | Meeting start date for meetings. |
-| Message kind | MessageKind | Message\_kind | The type of message to search for. Possible values: * contacts docs email externaldata faxes im journals meetings microsoftteams * (returns items from chats, meetings, and calls in Microsoft Teams) *notes posts rssfeeds tasks voicemail* |
+| Message kind | MessageKind | Message\_kind | The type of message to search for. Possible values:  *contacts docs email externaldata faxes im journals meetings microsoftteams*  (returns items from chats, meetings, and calls in Microsoft Teams) *notes posts rssfeeds tasks voicemail* |
 | Modern Attachment Parent ID | *Not searchable* | ModernAttachment\_ParentId | The Immutable ID of the document's parent. |
 | Native Extension | NativeExtension | Native\_extension | Native extension of the item. |
 | Native file name | NativeFileName | Native\_file\_name | Native file name of the item. |

@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Connect to and manage Azure Machine Learning in Microsoft Purview (preview) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-azure-machine-learning
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: chigupta
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-map
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Learn how to connect to Azure Machine Learning in Microsoft Purview.
-locale: en-us
-document_id: 78f189bc-169f-0a7d-c6c6-3fe44b63f29f
-document_version_independent_id: 78f189bc-169f-0a7d-c6c6-3fe44b63f29f
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/register-scan-azure-machine-learning.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: register-scan-azure-machine-learning
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/register-scan-azure-machine-learning.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d6f38669-3d05-40f2-afd8-e49f7dd20884
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/55265cca-de9b-48dc-a77a-9047cc39a575
+canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-azure-machine-learning
 platformId: af14a16b-a649-819f-c58b-fb24f333b269
 ---
 
-# Connect to and manage Azure Machine Learning in Microsoft Purview (preview) | Microsoft Learn
+# Connect to and manage Azure Machine Learning in Microsoft Purview (preview)
 
 Important
 

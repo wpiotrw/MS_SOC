@@ -1,59 +1,11 @@
 ---
-layout: Conceptual
 title: Customer-Managed Key Encryption in Microsoft Foundry - Microsoft Foundry | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/concepts/customer-managed-keys
-breadcrumb_path: ../../breadcrumb/azure-ai/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/133/azure
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure-ai-foundry
-ms.suite: office
-author: nicholasdbrady
-learn_banner_products:
-- azure
-manager: mcleans
-ms.author: nbrady
-ms.collection: ce-skilling-ai-copilot
-ms.update-cycle: 90-days
-ms.service: microsoft-foundry
 description: Learn how customer-managed keys (CMKs) encrypt your data in Microsoft Foundry, which capabilities and compute layers they cover, and the effect of key revocation.
-ms.reviewer: jeffhollan
-ms.date: 2026-11-05T00:00:00.0000000Z
-ms.topic: concept-article
-ms.custom:
-- doc-kit-assisted
-ai-usage: ai-assisted
-locale: en-us
-document_id: 52bce9d1-a43c-2cbd-3ec6-510bb5d3cd61
-document_version_independent_id: 490e9e67-0f17-5412-c658-52cb41f44558
-original_content_git_url: https://github.com/MicrosoftDocs/azure-ai-docs-pr/blob/live/articles/foundry/concepts/customer-managed-keys.md
-site_name: Docs
-depot_name: Learn.azure-ai
-page_type: conceptual
-toc_rel: ../toc.json
-asset_id: foundry/concepts/customer-managed-keys
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/foundry/concepts/customer-managed-keys.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/de19c5b8-e208-412e-9238-db3f631dea5b
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/fa88989d-b398-4478-9276-6b1e19a7d989
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ea7bf5d6-7154-4ba9-8ebc-59117ccacd49
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/86bf2595-d1af-4c01-997c-dd0058879d0c
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/concepts/customer-managed-keys
 platformId: 34f36788-a09d-5881-5260-09ef1d495371
 ---
 
-# Customer-Managed Key Encryption in Microsoft Foundry - Microsoft Foundry | Microsoft Learn
+# Customer-Managed Key Encryption in Microsoft Foundry - Microsoft Foundry
 
 Microsoft Foundry automatically encrypts your data when it persists to the cloud. To add an extra layer of control, Foundry supports customer-managed keys (CMKs) that use keys stored in Azure Key Vault or Azure Managed HSM. CMKs provide an extra encryption layer that gives you control over key lifecycle operations such as rotation, revocation, and auditing.
 
@@ -92,7 +44,7 @@ Depending on your Foundry resource configuration, the service might store servic
 | --- | --- | --- | --- |
 | Responses API | ✅ Supported | **N/A** (no bring-your-own storage support) | CMK protects eligible prompts, message history, and related content in service-managed storage when configured for the applicable resource. See Responses API service-managed storage. |
 | Prompt Agents | ❌ Not supported | ✅ Supported | Basic setup uses Microsoft-managed keys. For CMK, use bring-your-own resources and configure CMK separately on Azure Cosmos DB, Storage, and Foundry IQ. |
-| Hosted Agents | ❌ Not supported | ◐ Partial | Basic setup uses Microsoft-managed keys. For CMK, use bring-your-own resources and configure CMK separately on Azure Cosmos DB, Storage, and Foundry IQ. Hosted-agent sandbox compute is ephemeral, but each session has a persistent $HOME filesystem. $HOME is backed by platform-managed storage, and isn't encrypted using CMK, and can't currently be disabled. For more information, see: CMK coverage across the compute stack. |
+| Hosted Agents | ❌ Not supported | ◐ Partial | Basic setup uses Microsoft-managed keys. For CMK, use bring-your-own resources and configure CMK separately on Azure Cosmos DB, Storage, and Foundry IQ. With fully managed hosting, hosted-agent sandbox compute is ephemeral, but each session has a persistent $HOME filesystem unless the agent version uses [memory snapshots](../agents/how-to/use-hosted-agent-memory-snapshots) (preview). $HOME and memory snapshots are stored on platform-managed storage and aren't encrypted using CMK. For agent versions that don't use memory snapshots, $HOME can't currently be disabled. For hosted agents on your own AKS cluster (preview), session storage and CMK coverage differ. See [Feature availability and limitations (preview)](../agents/concepts/hosted-agent-own-aks-feature-availability#supported-with-differences). For more information, see: CMK coverage across the compute stack. |
 | Fine-tuning | ✅ Supported | **N/A** (no bring-your-own storage support) | Uploaded files and trained fine-tuned models are CMK-encrypted on Microsoft-managed storage accounts. Trained models are logically isolated by their Azure subscription. Model weights are CMK-unwrapped to instantiate model deployments. For details about the compute stack and training runtime, see CMK coverage across the compute stack. |
 | Batch jobs | ✅ Supported | ✅ Supported | Uploaded files are CMK-encrypted at rest on Microsoft-managed storage accounts. During the scoring job, this storage account is virtually mounted on the compute nodes for processing. For details about the compute stack used for batch job execution, see CMK coverage across the compute stack. |
 | Evaluations | ✅ Supported | ✅ Supported | Evaluation assets and uploaded files stored by Foundry are CMK-protected. For details about the compute stack used for evaluation jobs, see CMK coverage across the compute stack. |
@@ -102,6 +54,7 @@ Depending on your Foundry resource configuration, the service might store servic
 | Content Understanding | **N/A** | ✅ Supported | Bring your own storage is required to use the Content Understanding capability. |
 | OpenAI Assistants (deprecated) | ❌ Not supported | **N/A** | This feature is deprecated and didn't support CMK in preview. |
 | Connected services, including Foundry IQ, Azure Logic Apps, and Azure Functions | **N/A** | **N/A** | Configure encryption keys separately from your Foundry resource. Every connected resource follows its own lifecycle for encryption management. |
+| Hosted Agents on your own AKS (preview) | Not applicable | ✅ Supported | Basic setup uses Microsoft-managed keys; with BYO AKS, you configure CMK directly on the customer-managed resources you bring. Configure [CMK for node VM disks](/en-us/azure/aks/azure-disk-customer-managed-keys) and [KMS etcd encryption](/en-us/azure/aks/kms-data-encryption) on AKS, and [Storage CMK](/en-us/azure/storage/common/customer-managed-keys-overview) on the `$HOME` session-snapshot storage account. For other agent data, [use bring-your-own resources](../agents/how-to/use-your-own-resources) and configure CMK separately on Azure Cosmos DB, Storage, and Foundry IQ. |
 
 ## Responses API service-managed storage
 
@@ -131,7 +84,7 @@ As a result, CMK coverage focuses on protecting customer data that's persisted i
 | Fine-tuning model hosting infrastructure | Model-serving clusters, containers, endpoint infrastructure | Yes | CMKs protect files and model artifacts at rest in storage. During deployment, model weights are unwrapped and loaded into Microsoft-managed serving infrastructure for inference, and then removed when the deployment is deleted. | ◐ Partial |
 | Managed compute model hosting infrastructure | Model-serving clusters, containers, endpoint infrastructure | Yes | Model weights are stored in Foundry-managed storage and instantiated into memory when model-serving instances are provisioned. The in-memory copies are transient and tied to the lifecycle of the serving infrastructure. Compute cache isn't encrypted and is tied to the node lifecycle. | ◐ Partial |
 | Inference and agent execution runtime | Prompt execution, token generation, tool calls, runtime memory, temporary execution state, caches | Partial | Stateless in the context of inference request processing. Workloads run in logically isolated environments associated with a Foundry resource and aren't used as durable storage locations. Agent response outputs, such as conversations, can be CMK-encrypted at rest if you bring your own storage. | ◐ Partial (when you bring your own storage) |
-| Hosted agent execution runtime | Per-session sandbox root disk, `$HOME` data volume, session state | Partial | Each compute node has an ephemeral root disk for the sandbox, which lasts up to 24 hours, and a `$HOME` data volume backed up by Microsoft-managed storage. The lifetime of `$HOME` is tied to the session: the platform deletes the sandbox after the idle timeout but retains `$HOME` state for 30 days unless you delete the session. CMK and bring-your-own storage aren't currently supported, and `$HOME` folder can't be disabled. | ❌ No |
+| Hosted agent execution runtime | Per-session sandbox root disk, `$HOME` data volume, session state | Partial | With fully managed hosting, each compute node has an ephemeral root disk for the sandbox, which lasts up to 24 hours, and a `$HOME` data volume backed up by Microsoft-managed storage. The lifetime of `$HOME` is tied to the session: the platform deletes the sandbox after the idle timeout but retains `$HOME` state until the session has been inactive for 30 days, unless you delete the session first. Agent versions that use memory snapshots (preview) don't get a persistent `$HOME`, and their snapshots are also stored on platform-managed storage. CMK and bring-your-own storage aren't currently supported for `$HOME` or memory snapshots, and `$HOME` can't be disabled for agent versions that don't use memory snapshots. For hosted agents on your own AKS cluster (preview), session storage and CMK coverage differ. See [Feature availability and limitations (preview)](../agents/concepts/hosted-agent-own-aks-feature-availability#supported-with-differences). | ❌ No |
 | Fine-tuning training runtime | Fine-tuning compute, GPUs, temporary working directories | Yes | Training data is encrypted with CMK while stored in Foundry-managed storage. During training, data is mounted from CMK-protected Azure Storage, and checkpoints and final model artifacts are written back to CMK-protected storage. Training creates temporary, job-local working files and caches that aren't CMK-encrypted and remain only for the duration of the job. | ◐ Partial |
 
 ## Data retention and deletion

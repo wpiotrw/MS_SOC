@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Increase the Recoverable Items quota for mailboxes on hold in eDiscovery | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-hold-increase-recoverable-item-quota
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Enable the archive mailbox and turn on auto-expanding archiving to increase the size of the Recoverable Items folder for a mailbox.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-10-15T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-locale: en-us
-document_id: e10c0bb6-fc65-9014-29be-55d6cf7ef585
-document_version_independent_id: e10c0bb6-fc65-9014-29be-55d6cf7ef585
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/edisc-hold-increase-recoverable-item-quota.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: edisc-hold-increase-recoverable-item-quota
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/edisc-hold-increase-recoverable-item-quota.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cf9b82c5-b6dc-45f3-b005-b1bc5fc03bea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/5cf46315-b33f-4e99-8224-a1592697eff9
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0c85d34e-bfd2-4466-957c-f0b61e9692df
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/715d24c3-3683-4219-82c5-1e3c813fb7fc
+canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-hold-increase-recoverable-item-quota
 platformId: 4ae9d9a1-b591-75c9-768b-3c1a62d5fe44
 ---
 
-# Increase the Recoverable Items quota for mailboxes on hold in eDiscovery | Microsoft Learn
+# Increase the Recoverable Items quota for mailboxes on hold in eDiscovery
 
 The default Exchange retention policy—named *Default MRM Policy*—that automatically applied to new mailboxes in Exchange Online contains a retention tag named Recoverable Items 14 days move to archive. This retention tag moves items from the Recoverable Items folder in the user's primary mailbox to the Recoverable Items folder in the user's archive mailbox after the 14-day retention period expires for an item.
 

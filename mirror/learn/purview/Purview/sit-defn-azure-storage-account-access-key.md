@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: Azure storage account access key entity definition | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-azure-storage-account-access-key
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-05-29T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sit-definitions
-ms.collection:
-- purview-compliance
-recommendations: false
 description: Azure storage account access key sensitive information type entity definition.
-locale: en-us
-document_id: 780ffd01-036d-5e3e-aba2-c22707982231
-document_version_independent_id: 780ffd01-036d-5e3e-aba2-c22707982231
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-defn-azure-storage-account-access-key.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-defn-azure-storage-account-access-key
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-defn-azure-storage-account-access-key.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/a9a12e3a-5d9d-4197-ad96-b826bc774b60
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/6dfd60ec-b0d6-48ef-9c74-057162ea03fb
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-azure-storage-account-access-key
 platformId: ba93fbbf-83ef-03b4-3386-8f16beb5c5cd
 ---
 
-# Azure storage account access key entity definition | Microsoft Learn
+# Azure storage account access key entity definition
 
 This SIT is also included in the [All credentials](sit-defn-all-creds) bundled SIT.
 

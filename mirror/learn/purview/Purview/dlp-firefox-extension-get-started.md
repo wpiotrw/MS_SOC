@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Get started with the Microsoft Purview extension for Firefox | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-firefox-extension-get-started
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-26T00:00:00.0000000Z
-audience: ITPro
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- purview-compliance
-- m365solution-mip
-- m365initiative-compliance
-ms.custom: msecd-doc-authoring-1014, admindeeplinkCOMPLIANCE, sfi-ga-nochange
-search.appverid:
-- MET150
 description: Prepare for and deploy the Microsoft Purview extension for Firefox.
-ai-usage: ai-assisted
-locale: en-us
-document_id: 2d25e189-18ac-5552-2757-721f496b4bb4
-document_version_independent_id: 2d25e189-18ac-5552-2757-721f496b4bb4
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-firefox-extension-get-started.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-firefox-extension-get-started
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-firefox-extension-get-started.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/a72e95ff-4b4f-4cc1-90c6-7dcba67ff05f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e0ffb20c-01c6-407b-a9bd-29111652a1dc
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/24dc3ccd-591a-4415-a1fe-8759afafcb12
-- https://authoring-docs-microsoft.poolparty.biz/devrel/3904bce4-d817-48cf-85fd-b6146fca83b7
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-firefox-extension-get-started
 platformId: 305c3e0c-6356-d2a1-9e2c-d56fa6474f4a
 ---
 
-# Get started with the Microsoft Purview extension for Firefox | Microsoft Learn
+# Get started with the Microsoft Purview extension for Firefox
 
 Use these procedures to roll out the Microsoft Purview extension for Firefox.
 

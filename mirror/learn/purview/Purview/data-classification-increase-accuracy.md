@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Increase Classifier Accuracy | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-classification-increase-accuracy
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-26T00:00:00.0000000Z
-audience: ITPro
-ms.topic: how-to
-ms.service: purview
-ms.collection:
-- purview-compliance
-search.appverid:
-- MET150
 description: Review classifier matches, mark items as Match or Not a match, and submit feedback to tune sensitive information types and trainable classifiers.
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: c6b3446f-fefa-09e0-fbed-4ea207e3e1b6
-document_version_independent_id: c6b3446f-fefa-09e0-fbed-4ea207e3e1b6
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-classification-increase-accuracy.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-classification-increase-accuracy
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-classification-increase-accuracy.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7428317a-e6c2-4461-ad3e-8a8ad3608734
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e4f59707-f107-48f2-8d75-0afd91868cd7
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-classification-increase-accuracy
 platformId: f216e9cb-d2a9-32da-17a2-785efa0d2462
 ---
 
-# Increase Classifier Accuracy | Microsoft Learn
+# Increase Classifier Accuracy
 
 Classifiers, such as [sensitive information types](sit-sensitive-information-type-learn-about) (SIT) and [trainable classifiers](trainable-classifiers-learn-about), are used in various types of policies to identify sensitive information. Like most such models, sometimes they identify an item as being sensitive that isn't. Or, they may not identify an item as being sensitive when it actually is. These are called false positives and false negatives.
 

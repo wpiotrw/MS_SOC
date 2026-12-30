@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Configure intelligent detections in Insider Risk Management | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-settings-intelligent-detections
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Configure intelligent detections in Microsoft Purview Insider Risk Management to tune unusual download scoring, adjust alert severity distribution, import Defender for Endpoint alerts, and manage unallowed and third-party domains.
-keywords: Microsoft 365, Microsoft Purview, insider risk, risk management, compliance
-ms.service: purview
-ms.subservice: purview-insider-risk-management
-ms.topic: how-to
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-25T00:00:00.0000000Z
-audience: itpro
-ms.collection:
-- highpri
-- purview-compliance
-- m365solution-insiderrisk
-- m365initiative-compliance
-- highpri
-ms.custom: admindeeplinkCOMPLIANCE, msecd-doc-authoring-1014
-ai-usage: ai-assisted
-locale: en-us
-document_id: 179b8e10-635c-eea3-a29c-8a903b93934a
-document_version_independent_id: 179b8e10-635c-eea3-a29c-8a903b93934a
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/insider-risk-management-settings-intelligent-detections.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: insider-risk-management-settings-intelligent-detections
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/insider-risk-management-settings-intelligent-detections.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8b9ae643-2e85-42b8-beb2-eef4bae8c4bc
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/e047e27d-b5f3-43a8-b4b0-4f6dca95e7c9
+canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-settings-intelligent-detections
 platformId: 7438ad29-ef70-8bde-9136-675ed5765ba5
 ---
 
-# Configure intelligent detections in Insider Risk Management | Microsoft Learn
+# Configure intelligent detections in Insider Risk Management
 
 Important
 

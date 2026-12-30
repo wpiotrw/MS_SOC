@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Billing in Microsoft Purview Data Governance | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-governance-billing
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: jife
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-governance
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Learn how billing works for Microsoft Purview data governance solutions, including Unified Catalog.
-locale: en-us
-document_id: e14bfa35-5e2a-d4c7-a159-176610b35b56
-document_version_independent_id: e14bfa35-5e2a-d4c7-a159-176610b35b56
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-governance-billing.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-governance-billing
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-governance-billing.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-governance-billing
 platformId: c92b8549-3c9d-a8df-c9ab-b06166516c89
 ---
 
-# Billing in Microsoft Purview Data Governance | Microsoft Learn
+# Billing in Microsoft Purview Data Governance
 
 Important
 

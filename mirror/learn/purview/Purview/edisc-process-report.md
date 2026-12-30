@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Process reports in eDiscovery | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-process-report
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to interpret process reports in Microsoft Purview eDiscovery to understand search results, export outcomes, hold status, and item-level details.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-04-01T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-locale: en-us
-document_id: 62736332-2b4f-70ea-2da9-f208d2c9742a
-document_version_independent_id: 62736332-2b4f-70ea-2da9-f208d2c9742a
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/edisc-process-report.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: edisc-process-report
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/edisc-process-report.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-process-report
 platformId: bbe1babd-4579-175c-b3ff-8a40d485cc06
 ---
 
-# Process reports in eDiscovery | Microsoft Learn
+# Process reports in eDiscovery
 
 Every process in Microsoft Purview eDiscovery generates a downloadable process report that contains detailed information about what happened during the process. This article provides scenario-based guidance for interpreting report data in depth. Use it to understand unexpected item counts, identify location errors, see how settings affected results, and know what to look for in reports when investigating specific outcomes.
 

@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: Self-service policies for Azure SQL Database (preview) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-policies-self-service-azure-sql-db
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Step-by-step guide on how self-service policy is created for Azure SQL Database through Microsoft Purview access policies.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: blessonj
-ms.service: purview
-ms.subservice: purview-data-governance-classic
-ms.topic: how-to
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: references_regions, event-tier1-build-2022, msecd-doc-authoring-1030
-locale: en-us
-document_id: c52bd831-9aae-9bfe-83e7-d434fe5ebb57
-document_version_independent_id: c52bd831-9aae-9bfe-83e7-d434fe5ebb57
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/legacy/how-to-policies-self-service-azure-sql-db.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: legacy/how-to-policies-self-service-azure-sql-db
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/legacy/how-to-policies-self-service-azure-sql-db.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/6ab7faaf-d791-4a26-96a2-3b11738538e7
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/302e28b0-1f09-4811-9a9b-2a72e0770581
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
+canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-policies-self-service-azure-sql-db
 platformId: 3ffd6c71-805b-9d99-32f9-66f146818524
 ---
 
-# Self-service policies for Azure SQL Database (preview) | Microsoft Learn
+# Self-service policies for Azure SQL Database (preview)
 
 Important
 

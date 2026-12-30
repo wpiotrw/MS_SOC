@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Manage domains and collections in Data Map (classic) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-map-collections-manage-classic
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: blessonj
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-map
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: This article explains how to create and manage collections within the classic Microsoft Purview Data Map.
-ms.custom: sfi-image-nochange, msecd-doc-authoring-1030
-locale: en-us
-document_id: e476ebab-bce0-1f50-f99c-7fab3a63aa4d
-document_version_independent_id: e476ebab-bce0-1f50-f99c-7fab3a63aa4d
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-map-collections-manage-classic.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-map-collections-manage-classic
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-map-collections-manage-classic.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-map-collections-manage-classic
 platformId: 64b2172f-26b9-4b53-fdef-f71955463788
 ---
 
-# Manage domains and collections in Data Map (classic) | Microsoft Learn
+# Manage domains and collections in Data Map (classic)
 
 Important
 

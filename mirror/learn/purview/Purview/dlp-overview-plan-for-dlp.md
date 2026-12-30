@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Plan for data loss prevention | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-overview-plan-for-dlp
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-26T00:00:00.0000000Z
-audience: ITPro
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- highpri
-- purview-compliance
-search.appverid:
-- MET150
 description: Overview of the planning process for data loss prevention
-locale: en-us
-document_id: 90873903-b972-fb8d-6d3c-7410ec54f452
-document_version_independent_id: 90873903-b972-fb8d-6d3c-7410ec54f452
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-overview-plan-for-dlp.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-overview-plan-for-dlp
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-overview-plan-for-dlp.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/03921bea-3752-4ddc-98c2-5aa70db91565
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/09911d3e-3eb9-4c8d-ab86-ce80d8d36bbd
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-overview-plan-for-dlp
 platformId: 57c5b657-bfc2-8fca-83dc-705983d95bef
 ---
 
-# Plan for data loss prevention | Microsoft Learn
+# Plan for data loss prevention
 
 Every organization plans for and implements data loss prevention (DLP) differently. Why? Because every organization's business needs, goals, resources, and situation are unique. However, there are elements that are common to all successful DLP implementations. This article presents the best practices for planning a DLP deployment.
 

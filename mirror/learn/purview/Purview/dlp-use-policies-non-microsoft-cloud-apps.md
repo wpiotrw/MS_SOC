@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Use DLP policies for non-Microsoft cloud apps | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-use-policies-non-microsoft-cloud-apps
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: renukhar
-author: Renukhar
-manager: laurawi
-ms.date: 2026-06-26T00:00:00.0000000Z
-audience: ITPro
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- purview-compliance
-- SPO_Content
-search.appverid:
-- MET150
-ms.custom: msecd-doc-authoring-1014, seo-marvel-apr2020, sfi-ga-nochange
 description: Learn how to scope Microsoft Purview DLP policies to non-Microsoft cloud app instances to monitor, detect, and protect sensitive items shared via connected apps like Box, Dropbox, and Google Workspace.
-ai-usage: ai-assisted
-locale: en-us
-document_id: 469a4bd8-af10-82bf-c9d2-51cf66705af3
-document_version_independent_id: 469a4bd8-af10-82bf-c9d2-51cf66705af3
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-use-policies-non-microsoft-cloud-apps.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-use-policies-non-microsoft-cloud-apps
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-use-policies-non-microsoft-cloud-apps.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1e69816a-aaaa-474e-a36f-3ec7790fadc3
-- https://authoring-docs-microsoft.poolparty.biz/devrel/07bb3e10-d135-43ff-bc8b-360497cb39fa
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ae012320-d2b3-47d8-abdc-898a64d069a9
-- https://authoring-docs-microsoft.poolparty.biz/devrel/12e559b9-eaf6-4aee-9af7-62334e15f863
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-use-policies-non-microsoft-cloud-apps
 platformId: 881c9f55-0105-dafa-da0e-2eb988d04776
 ---
 
-# Use DLP policies for non-Microsoft cloud apps | Microsoft Learn
+# Use DLP policies for non-Microsoft cloud apps
 
 Important
 

@@ -1,76 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
 title: Set up Microsoft 365 Business Standard with your domain - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/setup/setup-business-standard?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- NOCSH
-ms.author: kwekua
-author: kwekuako
-manager: scotv
-ms.date: 2026-03-27T00:00:00.0000000Z
-audience: Admin
-ms.topic: install-set-up-deploy
-ms.service: microsoft-365-business
-ms.localizationpriority: high
-ms.collection:
-- Tier1
-- scotvorg
-- highpri
-- M365-subscription-management
-- Adm_O365
-- Adm_TOC
-- Adm_O365_Setup
-- TRN_SMB
-- operations-pod
-ms.custom:
-- VSBFY23
-- TRN_M365B
-- OKR_SMB_Videos
-- AdminSurgePortfolio
-- AdminTemplateSet
-- admindeeplinkMAC
-- admindeeplinkEXCHANGE
 description: Set up Microsoft 365 Business Standard with a domain you own or buy a new one during sign-up. Follow these steps to get business email running quickly.
-locale: en-us
-document_id: fc903dd4-94b0-1461-d9a4-5b457d5ac3b6
-document_version_independent_id: 7a8eff98-2ba7-81f7-2a3d-71bdd7e1994a
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/setup/setup-business-standard.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/setup/setup-business-standard
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/setup/setup-business-standard?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/setup/setup-business-standard.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/82f69bd7-5cb0-4163-9fd6-9103bb1a8352
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f003597a-dab2-429a-8639-1d2acd9c0371
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
 platformId: c101e071-c121-14e7-96ef-c49780cad1dd
 ---
 
-# Set up Microsoft 365 Business Standard with your domain - Microsoft 365 admin | Microsoft Learn
+# Set up Microsoft 365 Business Standard with your domain - Microsoft 365 admin
 
 When you purchase Microsoft 365 Business Standard, you can add a domain. The domain can be one you already own or a new one that you purchase. For more information about signing up for Microsoft 365 Business Standard, see [Sign up for Microsoft 365 Business Standard](../simplified-signup/signup-business-standard). This article explains how to set up your Microsoft 365 Business Standard subscription with a domain. By the end of this article, your domain will be connected and users can send and receive business email.
 
@@ -86,7 +24,7 @@ To add, modify, or remove domains, you must be a [Domain Name Administrator](/en
 
 Important
 
-The person who signs up for Microsoft 365 for business automatically becomes the technical administrator of the organization. You can add other administrators later to help manage your Microsoft 365 services. For more information, see [Assign admin roles](../add-users/assign-admin-roles).
+The person who signs up for Microsoft 365 for business automatically becomes the technical administrator of the organization. You can add other administrators later to help manage your Microsoft 365 services. For more information, see [Assign admin roles](/en-us/microsoft-365/identity/assign-admin-roles).
 
 ## Watch: Add an existing domain to your Microsoft 365 Business Standard subscription
 
@@ -95,11 +33,11 @@ The person who signs up for Microsoft 365 for business automatically becomes the
 ## Add an existing domain to your Microsoft 365 Business Standard subscription
 
 1. If you don't have a Microsoft 365 Business Standard subscription yet, sign up for one by following the steps in [Sign up for Microsoft 365 Business Standard](../simplified-signup/signup-business-standard).
-2. Once you're signed up for Microsoft 365 Business Standard, follow the steps in the article [Add a custom domain to Microsoft 365](add-domain) to add a domain to your account. These steps also guide you through the process of connecting your domain to Microsoft 365 by adding the necessary DNS records.
+2. Once you're signed up for Microsoft 365 Business Standard, follow the steps in the article [Add a custom domain to Microsoft 365](/en-us/microsoft-365/domains/add-domain) to add a domain to your account. These steps also guide you through the process of connecting your domain to Microsoft 365 by adding the necessary DNS records.
 
 ## Add users and assign licenses
 
-Assigning licenses to your users gives them access to the services included in your subscription. After you add your domain, you can add users and assign licenses to them through the [Microsoft 365 admin center](https://go.microsoft.com/fwlink/p/?linkid=2024339). To add users and assign licenses, follow the steps in [Add users and assign licenses](../add-users/add-users).
+Assigning licenses to your users gives them access to the services included in your subscription. After you add your domain, you can add users and assign licenses to them through the [Microsoft 365 admin center](https://go.microsoft.com/fwlink/p/?linkid=2024339). To add users and assign licenses, follow the steps in [Add users and assign licenses](/en-us/microsoft-365/identity/add-users).
 
 If your subscription already has existing users, make sure that licenses are also assigned to them.
 

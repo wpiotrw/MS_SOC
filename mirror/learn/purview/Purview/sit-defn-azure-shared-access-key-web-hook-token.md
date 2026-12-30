@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: Azure Shared Access key / Web Hook token signature entity definition | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-azure-shared-access-key-web-hook-token
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-05-29T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sit-definitions
-ms.collection:
-- purview-compliance
-recommendations: false
 description: Azure Shared Access key / Web Hook token sensitive information type entity definition.
-locale: en-us
-document_id: 8aa1acab-7eb0-674b-1f88-2232192c6895
-document_version_independent_id: 8aa1acab-7eb0-674b-1f88-2232192c6895
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-defn-azure-shared-access-key-web-hook-token.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-defn-azure-shared-access-key-web-hook-token
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-defn-azure-shared-access-key-web-hook-token.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-azure-shared-access-key-web-hook-token
 platformId: f68440e7-4158-c71e-d42f-6c0cd11e42be
 ---
 
-# Azure Shared Access key / Web Hook token signature entity definition | Microsoft Learn
+# Azure Shared Access key / Web Hook token signature entity definition
 
 This SIT is also included in the [All credentials](sit-defn-all-creds) bundled SIT.
 

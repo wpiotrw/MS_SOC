@@ -1,59 +1,11 @@
 ---
-layout: Conceptual
 title: Use sharing auditing in the audit log | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/audit-log-sharing
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to use sharing auditing in the Microsoft 365 audit log to track and manage resources shared with external users. Improve security and compliance today.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-19T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-audit
-search.appverid:
-- SPO160
-- MOE150
-- BCS160
-- MET150
-ms.collection:
-- purview-compliance
-- audit
-ms.custom: seo-marvel-apr2020, msecd-doc-authoring-1014
-ai-usage: ai-assisted
-locale: en-us
-document_id: bb197b28-0954-6930-39c3-47aa829f28a3
-document_version_independent_id: bb197b28-0954-6930-39c3-47aa829f28a3
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/audit-log-sharing.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: audit-log-sharing
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/audit-log-sharing.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f9be14f8-8c50-42e5-902f-9be1b3f4de11
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ffd919fc-9768-405d-a372-71b0f52e07cb
+canonicalUrl: https://learn.microsoft.com/en-us/purview/audit-log-sharing
 platformId: 5c6a7162-df19-9d43-c84c-3189393a58ce
 ---
 
-# Use sharing auditing in the audit log | Microsoft Learn
+# Use sharing auditing in the audit log
 
 Sharing is a key activity in SharePoint Online and OneDrive for Business, and organizations widely use it. Administrators can use sharing auditing in the audit log to determine how sharing is used in their organization.
 

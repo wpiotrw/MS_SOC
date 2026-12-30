@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Review activities with the Insider Risk Management audit log | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-audit-log
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about the Insider Risk Management audit log in Microsoft Purview
-keywords: Microsoft 365, Microsoft Purview, insider risk, risk management, compliance
-ms.service: purview
-ms.subservice: purview-insider-risk-management
-ms.topic: article
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-02-18T00:00:00.0000000Z
-audience: itpro
-ms.collection:
-- purview-compliance
-ms.custom: sfi-image-nochange
-locale: en-us
-document_id: 9374b65d-927f-64ee-2600-a8551f333895
-document_version_independent_id: 9374b65d-927f-64ee-2600-a8551f333895
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/insider-risk-management-audit-log.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: insider-risk-management-audit-log
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/insider-risk-management-audit-log.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/03921bea-3752-4ddc-98c2-5aa70db91565
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/09911d3e-3eb9-4c8d-ab86-ce80d8d36bbd
+canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-audit-log
 platformId: c0b8556d-6bf1-4f46-a540-4e7ac5fb5d2d
 ---
 
-# Review activities with the Insider Risk Management audit log | Microsoft Learn
+# Review activities with the Insider Risk Management audit log
 
 Important
 
@@ -84,7 +42,7 @@ Get started with Microsoft Security Copilot to explore new ways to work smarter 
 
 ## View activity in the insider risk audit log
 
-To view feature activity detected for Insider Risk Management, go to the **Insider risk audit log** link in the top-right area of any Insider Risk Management tab. By default, you see the following information displayed for Insider Risk Management activities:
+To view feature activity detected for Insider Risk Management, go to the **Insider risk audit log** link in the left area of any Insider Risk Management tab. By default, you see the following information displayed for Insider Risk Management activities:
 
 - **Activity:** A description of the identified risk activity taken within the Insider Risk Management solution by a user.
 - **Category:** The area or item where the identified risk activity was performed. For example, you see *Policies* as the category when policy change activities were performed.

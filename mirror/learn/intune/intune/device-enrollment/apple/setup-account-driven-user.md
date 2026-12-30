@@ -1,44 +1,11 @@
 ---
-layout: Conceptual
 title: Set up Account Driven Apple User Enrollment - Microsoft Intune | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/intune/device-enrollment/apple/setup-account-driven-user
-author: rishitasarin-ms
-ms.author: rishitasarin
-breadcrumb_path: /intune/breadcrumb/toc.json
-uhfHeaderId: MSDocsHeader-Intune
-feedback_system: Standard
-ms.service: microsoft-intune
-ms.collection:
-- M365-identity-device-management
-ms.subservice: enrollment
 description: Set up account driven Apple User Enrollment for personal devices enrolling in Microsoft Intune. A user initiates enrollment by signing in to their work account.
-ms.date: 2026-10-27T00:00:00.0000000Z
-ms.topic: how-to
-locale: en-us
-document_id: 1f8b72f3-eaa9-89fb-d7af-4abc41da0e21
-document_version_independent_id: 1f8b72f3-eaa9-89fb-d7af-4abc41da0e21
-original_content_git_url: https://github.com/MicrosoftDocs/memdocs-pr/blob/live/intune/device-enrollment/apple/setup-account-driven-user.md
-site_name: Docs
-depot_name: MSDN.memdocs
-page_type: conceptual
-toc_rel: ../../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/MSDN.memdocs/{branchName}{pdfName}
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: device-enrollment/apple/setup-account-driven-user
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: intune/device-enrollment/apple/setup-account-driven-user.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/a72e95ff-4b4f-4cc1-90c6-7dcba67ff05f
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/24dc3ccd-591a-4415-a1fe-8759afafcb12
+canonicalUrl: https://learn.microsoft.com/en-us/intune/device-enrollment/apple/setup-account-driven-user
 platformId: 925725f0-f333-2712-abde-419226e46547
 ---
 
-# Set up Account Driven Apple User Enrollment - Microsoft Intune | Microsoft Learn
+# Set up Account Driven Apple User Enrollment - Microsoft Intune
 
 Set up account driven Apple User Enrollment for personal devices enrolling in Microsoft Intune. Account driven user enrollment provides a faster and more user-friendly enrollment experience than [user enrollment with Company Portal](setup-user-company-portal).
 
@@ -169,6 +136,10 @@ Create an enrollment profile for devices enrolling by using account driven user 
 To initiate device enrollment on a personal device, the device owner must go to the **Settings** app and sign in with their work or school account. If they attempt to sign in to an app with their work or school account, the app alerts them to the enrollment requirement and tells them how to proceed.
 
 This section describes the enrollment steps for device users. We recommend using this information in your organization's device onboarding documentation or for troubleshooting and support.
+
+Important
+
+In iOS/iPadOS 27.2, Apple introduced a **Remove Existing App** screen that can appear during account driven user enrollment when Microsoft Authenticator is already installed. Tell users to select **Skip**, not **Remove App**, to keep their existing Authenticator app and account information. Removing the app can delete stored accounts and multifactor authentication (MFA) information and disrupt sign-in. Include this guidance in your onboarding documentation and notify your help desk.
 
 1. Open the **Settings** app on your device.
 2. Select **General**.

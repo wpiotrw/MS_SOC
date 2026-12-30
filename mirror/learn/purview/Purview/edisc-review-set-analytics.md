@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Analyze data in a review set in eDiscovery | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-review-set-analytics
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about the tools available to analyze documents and email in review sets in Microsoft Purview eDiscovery.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-29T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: 7ad139ee-acea-9c30-fb4c-46eb2dc33e0b
-document_version_independent_id: 7ad139ee-acea-9c30-fb4c-46eb2dc33e0b
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/edisc-review-set-analytics.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: edisc-review-set-analytics
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/edisc-review-set-analytics.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/03921bea-3752-4ddc-98c2-5aa70db91565
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/09911d3e-3eb9-4c8d-ab86-ce80d8d36bbd
+canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-review-set-analytics
 platformId: aabbf6ab-19f0-41aa-9c01-858b79459de8
 ---
 
-# Analyze data in a review set in eDiscovery | Microsoft Learn
+# Analyze data in a review set in eDiscovery
 
 When you collect a large number of documents, it can be difficult to review them all. eDiscovery provides tools to analyze the documents so you can reduce the number of documents to review without losing any information. eDiscovery analysis tools also help you organize the documents in a coherent manner. For more information about these capabilities, see:
 
@@ -92,7 +46,7 @@ To apply the **For Review - Unique items only (preview)** filter query to a revi
 
 Here's the syntax for the **For Review - Unique items only (preview)** filter query in Keyword Query Language (KeyQL) format:
 
-`(((FileClass=“Email”) AND (IsInclusive=“True”) AND (MarkAsRepresentative=“Unique”)) OR ((FileClass=“Attachment”) AND (MarkAsRepresentative=“Unique”)) OR ((FileClass=“Document”) AND (MarkAsRepresentative=“Unique”)) OR ((FileClass=“Conversations”) AND (MarkAsRepresentative=“Unique”)) OR ((FileClass=“Attachment” OR FileClass=“Conversations” OR FileClass=“Document” OR FileClass=“Email”) AND  isempty (MarkAsRepresentative)))`
+`(((FileClass=“Email”) AND (IsInclusive=“True”) AND (MarkAsRepresentative=“Unique”)) OR ((FileClass=“Attachment”) AND (MarkAsRepresentative=“Unique”)) OR ((FileClass=“Document”) AND (MarkAsRepresentative=“Unique”)) OR ((FileClass=“Conversations”) AND (MarkAsRepresentative=“Unique”)) OR ((FileClass=“Attachment” OR FileClass=“Conversations” OR FileClass=“Document” OR FileClass=“Email”) AND  isempty (MarkAsRepresentative)))`
 
 The following list describes the result of the For Review - Unique items only (preview) filter query in terms of what content is displayed after you apply it to the review set.
 

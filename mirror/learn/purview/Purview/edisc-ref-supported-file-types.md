@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Supported file types in eDiscovery | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-ref-supported-file-types
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: A list of supported file types in eDiscovery.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-29T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-ms.custom: seo-marvel-apr2020
-ai-usage: ai-assisted
-locale: en-us
-document_id: ee2c7b9a-11fe-67ce-9ac1-ef6492bf3301
-document_version_independent_id: ee2c7b9a-11fe-67ce-9ac1-ef6492bf3301
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/edisc-ref-supported-file-types.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: edisc-ref-supported-file-types
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/edisc-ref-supported-file-types.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/03921bea-3752-4ddc-98c2-5aa70db91565
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/09911d3e-3eb9-4c8d-ab86-ce80d8d36bbd
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-ref-supported-file-types
 platformId: ba8e43b4-0539-e63a-b362-6acb06cb0424
 ---
 
-# Supported file types in eDiscovery | Microsoft Learn
+# Supported file types in eDiscovery
 
 Microsoft Purview eDiscovery supports many file types at many different levels. The following tables list the currently supported file types.
 

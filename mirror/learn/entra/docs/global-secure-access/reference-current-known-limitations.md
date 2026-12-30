@@ -1,46 +1,11 @@
 ---
-layout: Conceptual
 title: Known Limitations for Global Secure Access - Global Secure Access | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/global-secure-access/reference-current-known-limitations
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-author: HULKsmashGithub
-ms.author: jayrusso
-ms.service: global-secure-access
-manager: dougeby
-ms.reviewer: teresayao
 description: Discover the known limitations of Global Secure Access, including platform-specific issues and mitigations, to ensure seamless deployment and management.
-ms.topic: reference
-ms.date: 2026-11-30T00:00:00.0000000Z
-ms.custom: agent-id-ignite, msecd-doc-authoring-1032
-ai-usage: ai-assisted
-locale: en-us
-document_id: e758a748-e50a-4dfa-fe24-1df98b45181e
-document_version_independent_id: e758a748-e50a-4dfa-fe24-1df98b45181e
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/global-secure-access/reference-current-known-limitations.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: global-secure-access/reference-current-known-limitations
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/global-secure-access/reference-current-known-limitations.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
+canonicalUrl: https://learn.microsoft.com/en-us/entra/global-secure-access/reference-current-known-limitations
 platformId: 95530fa4-fc86-b6cc-a246-3a0109f514db
 ---
 
-# Known Limitations for Global Secure Access - Global Secure Access | Microsoft Learn
+# Known Limitations for Global Secure Access - Global Secure Access
 
 Global Secure Access is the unifying term used for both Microsoft Entra Internet Access and Microsoft Entra Private Access.
 
@@ -196,6 +161,50 @@ Important
 
 If the Global Secure Access client is behind an outbound proxy, configure the PAC file exclusions as described previously to bypass the proxy for Global Secure Access traffic.
 
+#### Use the client in networks that route internet traffic through an explicit proxy
+
+The Global Secure Access client services connect to the Global Secure Access cloud service on their own, independently of the PAC file and the user's proxy settings. They use these connections to enroll the device certificate, retrieve the forwarding profile, and establish the tunnel to the edge.
+
+In networks where outbound internet traffic goes through an explicit proxy, choose one of the following options so that the client services can reach the cloud service:
+
+- **Allow direct connections (recommended)**: Allow client devices to connect directly to the Global Secure Access cloud service on TCP port `443`.
+- **Route the client services through the proxy**: Set proxy environment variables for the client services, as described in the rest of this section.
+
+Each Windows service reads environment variables from the `Environment` value (type `REG_MULTI_SZ`) under its service registry key. To route the client services through the proxy, run the following commands in an elevated PowerShell session. Replace `http://10.1.0.10:8080` with the address of your proxy:
+
+```powershell
+$proxy = 'http://10.1.0.10:8080'
+$vars = @("HTTPS_PROXY=$proxy", "HTTP_PROXY=$proxy", "GRPC_PROXY=$proxy")
+$services = 'GlobalSecureAccessEngineService',
+            'GlobalSecureAccessTunnelingService',
+            'GlobalSecureAccessForwardingProfileService'
+foreach ($svc in $services) {
+    New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\$svc" `
+        -Name Environment -PropertyType MultiString -Value $vars -Force | Out-Null
+}
+Restart-Service $services -Force
+```
+
+In the client's operational event log, event ID 213 (certificate enrolled) and event ID 142 (gRPC connection succeeded) confirm that the client services reach the cloud service through the proxy.
+
+When the device connects to a network that allows direct connections, delete the `Environment` value from each service key and restart the services to return to the default behavior:
+
+```powershell
+$services = 'GlobalSecureAccessEngineService',
+            'GlobalSecureAccessTunnelingService',
+            'GlobalSecureAccessForwardingProfileService'
+foreach ($svc in $services) {
+    Remove-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\$svc" -Name Environment -ErrorAction SilentlyContinue
+}
+Restart-Service $services -Force
+```
+
+Note
+
+- These settings apply to the connections that the client services make. The client continues to acquire user traffic based on the forwarding profile. Keep the PAC file exclusions described in the previous section so that this traffic, including the Microsoft Entra sign-in traffic used by universal tenant restrictions, goes directly to the client.
+- Configure the proxy to allow `CONNECT` to the Global Secure Access cloud service on TCP port `443` and to pass this traffic through without TLS inspection.
+- The settings apply on all networks. For devices that move between networks, use the commands in this section to switch between proxy and direct connections.
+
 #### Packet injection
 
 The client only tunnels traffic sent using sockets. It doesn't tunnel traffic injected to the network stack using a driver (for example, some of the traffic generated by Network Mapper (Nmap)). Injected packets go directly to the network.
@@ -204,15 +213,15 @@ The client only tunnels traffic sent using sockets. It doesn't tunnel traffic in
 
 The Global Secure Access client doesn't support concurrent sessions on the same machine. This limitation applies to Remote Desktop Protocol (RDP) servers and Virtual Desktop Infrastructure (VDI) solutions like Azure Virtual Desktop (AVD) that are configured for multi-session.
 
-#### QUIC not supported for Internet Access
+#### QUIC connectivity for Internet Access
 
-End-to-end QUIC forwarding isn't supported in Internet Access. Cloud firewall for clients supports QUIC acquisition and blocking in preview.
+Cloud firewall is generally available for the Windows client and supports QUIC traffic acquisition and blocking. However, known client issues can affect QUIC connectivity, so connections might succeed or fail depending on the application, even when a firewall rule allows UDP port `443`. Browsers and other HTTP applications that support fallback can use HTTP/2 or HTTP/1.1 over TCP when QUIC fails. Applications without a fallback mechanism might lose connectivity.
 
 Tip
 
 QUIC is currently supported in Private Access and Microsoft 365 workloads.
 
-Keep QUIC enabled in browsers. Use **Custom Acquire** to acquire UDP traffic on destination port `443` for the intended destinations, and use cloud firewall to block that traffic. Apply the firewall policy through the security profile for the intended users. Applications that support fallback can then use HTTPS over TCP. **Default Acquire** on TCP port `443` doesn't acquire UDP port `443`, and an **Allow** rule doesn't enable supported end-to-end QUIC forwarding. For configuration and verification steps, see [Control QUIC traffic on UDP port 443](how-to-configure-cloud-firewall-clients#control-quic-traffic-on-udp-port-443).
+Keep QUIC enabled in browsers. To prevent QUIC connections from bypassing Internet Access inspection, use **Custom Acquire** to acquire UDP traffic on destination port `443` for the intended destinations, and use cloud firewall to block that traffic. Apply the firewall policy through the security profile for the intended users. Applications that support fallback can then use HTTPS over TCP. **Default Acquire** on TCP port `443` doesn't acquire UDP port `443`. For configuration and verification steps, see [Control QUIC traffic on UDP port 443](how-to-configure-cloud-firewall-clients#control-quic-traffic-on-udp-port-443).
 
 #### WSL 2 connectivity
 
@@ -245,15 +254,15 @@ For Office 365 and Microsoft Entra to detect the device's true source IP, consid
 - The Global Secure Access client doesn't support network **shared** mode because it might block the network traffic of the virtual machine.
 - If the network is in **shared** mode, you can install the Global Secure Access client on a virtual machine running macOS, as long as the client isn't also installed on the host machine.
 
-#### QUIC not supported for Internet Access
+#### QUIC connectivity for Internet Access
 
-End-to-end QUIC forwarding isn't supported in Internet Access. Cloud firewall for clients supports QUIC acquisition and blocking in preview.
+Cloud firewall for the macOS client remains in preview and supports QUIC traffic acquisition and blocking. However, known client issues can affect QUIC connectivity, so connections might succeed or fail depending on the application, even when a firewall rule allows UDP port `443`. Browsers and other HTTP applications that support fallback can use HTTP/2 or HTTP/1.1 over TCP when QUIC fails. Applications without a fallback mechanism might lose connectivity.
 
 Tip
 
 QUIC is currently supported in Private Access and Microsoft 365 workloads.
 
-Keep QUIC enabled in browsers. Use **Custom Acquire** to acquire UDP traffic on destination port `443` for the intended destinations, and use cloud firewall to block that traffic. Apply the firewall policy through the security profile for the intended users. Applications that support fallback can then use HTTPS over TCP. **Default Acquire** on TCP port `443` doesn't acquire UDP port `443`, and an **Allow** rule doesn't enable supported end-to-end QUIC forwarding. For configuration and verification steps, see [Control QUIC traffic on UDP port 443](how-to-configure-cloud-firewall-clients#control-quic-traffic-on-udp-port-443).
+Keep QUIC enabled in browsers. To prevent QUIC connections from bypassing Internet Access inspection, use **Custom Acquire** to acquire UDP traffic on destination port `443` for the intended destinations, and use cloud firewall to block that traffic. Apply the firewall policy through the security profile for the intended users. Applications that support fallback can then use HTTPS over TCP. **Default Acquire** on TCP port `443` doesn't acquire UDP port `443`. For configuration and verification steps, see [Control QUIC traffic on UDP port 443](how-to-configure-cloud-firewall-clients#control-quic-traffic-on-udp-port-443).
 
 # [Android client](#tab/android-client)
 Known limitations for the Global Secure Access client for Android include:

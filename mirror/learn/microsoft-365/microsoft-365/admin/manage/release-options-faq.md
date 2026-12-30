@@ -1,64 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Frequently asked questions about modern release options for Microsoft 365 - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/release-options-faq?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-ms.author: mabond
-author: mkbond007
-manager: dansimp
-ms.date: 2026-11-16T00:00:00.0000000Z
-ms.reviewer: gsaini
-audience: Admin
-ms.topic: how-to
-ms.service: m365-core
-ms.subservice: change-management
-ms.localizationpriority: medium
-ms.collection:
-- Tier2
-- M365-subscription-management
-- Adm_O365
-- Adm_TOC
-- change-management
-ms.custom: 
-search.appverid: MET150
+title: Frequently asked questions about modern release options for Microsoft 365 | Microsoft Learn
 description: Find answers to frequently asked questions about release options for Microsoft 365 services.
-locale: en-us
-document_id: dbfc0771-ac51-6cb8-cf3a-70576977d0a1
-document_version_independent_id: dbfc0771-ac51-6cb8-cf3a-70576977d0a1
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/manage/release-options-faq.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/manage/release-options-faq
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/change-management/release-options-faq?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/manage/release-options-faq.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
 platformId: f5530b66-3a7a-ab5c-2aa3-d86b14c52df2
 ---
 
-# Frequently asked questions about modern release options for Microsoft 365 - Microsoft 365 admin | Microsoft Learn
+# Frequently asked questions about modern release options for Microsoft 365
 
 This article provides answers to frequently asked questions that IT admins might have about release options in Microsoft 365. For more information about modern release options in Microsoft 365, see [Modern change management for Microsoft 365 - Overview](plan-for-change-management) and [Configure modern release options](configure-release-options).
 
@@ -154,11 +104,15 @@ No. This change only applies to Microsoft 365 release preferences. Microsoft 365
 
 ## What's happening to Targeted release?
 
-In November 2026, commercial clouds can no longer add, remove, or modify Targeted release assignments. In January 2027, Targeted release will be retired and no longer available to use. However, commercial clouds can view existing Targeted release users via the unified release experience and admins can configure Frontier, Standard release, and Deferred release all in one place. Government clouds can continue to add, remove, or modify Targeted release assignments until its retirement.
+| Timeline | Event |
+| --- | --- |
+| Nov 2026 | - Commercial clouds can't add, remove, or modify Targeted release assignments- Commercial clouds can view existing Targeted release users and configure Standard release, Deferred release, and opt users into Frontier via the unified release experience in the Microsoft 365 admin center |
+| Jan 2027 | - Targeted release retires for commercial clouds- Government clouds can't add, remove, or modify Targeted release assignments |
+| February 2027 | - Targeted release retires for government clouds- Government clouds can configure Standard release and Deferred release via the unified release experience in the Microsoft 365 admin center |
 
 If you're currently using Targeted release, you can continue to do so until its retirement. We recommend configuring release preferences for Frontier, Standard release, and Deferred release audiences to align with the new release model as Microsoft begins delivering an increasing number of major features through it over time. Use the [Message center](message-center) to keep up with new products and services using this audience-based release model. For more information about the retirement of Targeted release, see [Plan for the retirement of Targeted release](targeted-release-retirement).
 
-For more information about Standard release and Deferred release, see [Configure standard release and deferred release](configure-release-options). For more information about the Frontier program, see [Get started with the Microsoft Frontier program](get-started-frontier).
+For more information about Standard release and Deferred release, see [Configure standard release and deferred release](configure-release-options). For more information about Frontier, see [Get started with the Microsoft Frontier program](get-started-frontier).
 
 ## If my organization only has a subset of users in Targeted release, how should I align with the new release model of with Standard release and Deferred release?
 
@@ -178,11 +132,11 @@ No, Microsoft won't automatically modify your release preference settings.
 
 ## How long will users continue receiving Targeted release features?
 
-Users and tenants currently assigned to Targeted release continue to receive eligible Targeted Release features until Targeted release is retired in January 2027.
+Users and tenants in commercial clouds currently assigned to Targeted release continue to receive eligible Targeted Release features until Targeted release is retired in January 2027. Government clouds will continue
 
 ## Can I add or remove users from Targeted release after November 2026?
 
-No. In November 2026, administrators can no longer add users to, remove users from, or modify Targeted release assignments. Organizations should review their Targeted release users and release preferences before enrollment changes before this date. Admins can view existing Targeted release users from the unified release experience in the Microsoft 365 admin center.
+No. Since November 2026, admins of commercial clouds can no longer add users to, remove users from, or modify Targeted release assignments. In January 2027, this restriction applies to government clouds as well. Organizations should review their Targeted release users and release preferences before enrollment changes before this date. Admins can view existing Targeted release users from the unified release experience in the Microsoft 365 admin center.
 
 ## Does the retirement of Targeted release affect existing Microsoft 365 functionality?
 

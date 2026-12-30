@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Entra Built-in Roles - Microsoft Entra ID | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedback.azure.com/d365community/forum/22920db1-ad25-ec11-b6e6-000d3a4f0789
-author: rolyon
-ms.author: rolyon
-ms.service: entra-id
-ms.subservice: role-based-access-control
-manager: pmwongera
 description: Learn what each Microsoft Entra built-in role can do, from Global Administrator to Reports Reader. Find role descriptions, permissions, and template IDs.
-ms.topic: reference
-ms.date: 2026-11-03T00:00:00.0000000Z
-ms.reviewer: abhijeetsinha
-ms.custom: generated, it-pro, fasttrack-edit, has-azure-ad-ps-ref, azure-ad-ref-level-one-done, sfi-ga-nochange
-ai-usage: ai-assisted
-locale: en-us
-document_id: 0767aac4-fcd9-eaac-2c30-8f17d8eadd92
-document_version_independent_id: a380a828-03f9-e037-3a62-e4165fda7cb6
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/identity/role-based-access-control/permissions-reference.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: identity/role-based-access-control/permissions-reference
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/identity/role-based-access-control/permissions-reference.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f
+canonicalUrl: https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference
 platformId: e3a98497-07e6-1d61-15de-e5faae141606
 ---
 
-# Microsoft Entra Built-in Roles - Microsoft Entra ID | Microsoft Learn
+# Microsoft Entra Built-in Roles - Microsoft Entra ID
 
 In Microsoft Entra ID, if another administrator or nonadministrator needs to manage Microsoft Entra resources, you assign them a Microsoft Entra role that provides the permissions they need. For example, you can assign roles to allow adding or changing users, resetting user passwords, managing user licenses, or managing domain names.
 
@@ -3117,6 +3079,10 @@ This is a [privileged role](privileged-roles-permissions). Users with this role 
 | microsoft.directory/resourceNamespaces/resourceActions/authenticationContext/update | Update Conditional Access authentication context of Microsoft 365 role-based access control (RBAC) resource actions[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
 | microsoft.directory/servicePrincipals/policies/update | Update policies of service principals |
 | microsoft.directory/signInReports/allProperties/read | Read all properties on sign-in reports, including privileged properties |
+| microsoft.directory/users/disable | Disable users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/users/enable | Enable users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/users/invalidateAllRefreshTokens | Force sign-out by invalidating user refresh tokens[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/users/password/update | Reset passwords for all users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
 | microsoft.networkAccess/allEntities/allProperties/allTasks | Manage all aspects of Microsoft Entra Network Access |
 | microsoft.office365.protectionCenter/allEntities/basic/update | Update basic properties of all resources in the Security and Compliance centers |
 | microsoft.office365.protectionCenter/allEntities/standard/read | Read standard properties of all resources in the Security and Compliance centers |
@@ -3970,6 +3936,8 @@ The following roles should not be used. They have been deprecated and will be re
 - Device Users
 - Email Verified User Creator
 - Mailbox Administrator
+- Modern Commerce Administrator
+- Modern Commerce User
 - Workplace Device Join
 
 ## Roles not shown in the portal
@@ -3985,7 +3953,8 @@ Not every role returned by PowerShell or Microsoft Graph API is visible in Micro
 | Directory Synchronization Accounts | Not shown because it shouldn't be used | Directory Synchronization Accounts documentation |
 | Guest User | Not shown because it can't be used | NA |
 | Microsoft 365 Support Engineer | Not shown because it shouldn't be used | Microsoft 365 Support Engineer documentation |
-| Modern Commerce Administrator | Not shown because it can't be used | Modern Commerce Administrator |
+| Modern Commerce Administrator | Deprecated | Modern Commerce Administrator |
+| Modern Commerce User | Deprecated | Modern Commerce User |
 | Partner Tier 1 Support | Not shown because it shouldn't be used | Partner Tier1 Support documentation |
 | Partner Tier 2 Support | Not shown because it shouldn't be used | Partner Tier2 Support documentation |
 | Restricted Guest User | Not shown because it can't be used | NA |
@@ -4038,7 +4007,9 @@ Do not use - not intended for general use.
 
 Template ID: d24aef57-1500-4070-84db-2666f29cf966
 
-Don't use. This role isn't returned by PowerShell or the Microsoft Graph API. It's automatically assigned from Commerce, and isn't intended or supported for any other use.
+This role has been deprecated and can't be assigned.
+
+Removing this role assignment from a user has no impact. For general information about identifying and managing Microsoft Entra role assignments, see [Assign Microsoft Entra roles](manage-roles-portal) and [List unifiedRoleAssignments](/en-us/graph/api/rbacapplication-list-roleassignments). To remove an assignment by its assignment ID, see [Remove-MgRoleManagementDirectoryRoleAssignment](/en-us/powershell/module/microsoft.graph.identity.governance/remove-mgrolemanagementdirectoryroleassignment) or [Delete unifiedRoleAssignment](/en-us/graph/api/unifiedroleassignment-delete).
 
 The Modern Commerce Administrator role gives certain users permission to access Microsoft 365 admin center and see the left navigation entries for **Home**, **Billing**, and **Support**. The content available in these areas is controlled by [commerce-specific roles](/en-us/azure/cost-management-billing/manage/understand-mca-roles) assigned to users to manage products that they bought for themselves or your organization. This might include tasks like paying bills, or for access to billing accounts and billing profiles.
 
@@ -4059,3 +4030,9 @@ If the Modern Commerce Administrator role is unassigned from a user, they lose a
 | microsoft.commerce.volumeLicenseServiceCenter/allEntities/allTasks | Manage all aspects of Volume Licensing Service Center |
 | microsoft.office365.supportTickets/allEntities/allTasks | Create and manage Microsoft 365 service requests |
 | microsoft.office365.webPortal/allEntities/basic/read | Read basic properties on all resources in the Microsoft 365 admin center |
+
+### Modern Commerce User
+
+This role has been deprecated by the Commerce team and shouldn't be assigned.
+
+Removing this role assignment from a user has no impact. For general information about identifying and managing Microsoft Entra role assignments, see [Assign Microsoft Entra roles](manage-roles-portal) and [List unifiedRoleAssignments](/en-us/graph/api/rbacapplication-list-roleassignments). To remove an assignment by its assignment ID, see [Remove-MgRoleManagementDirectoryRoleAssignment](/en-us/powershell/module/microsoft.graph.identity.governance/remove-mgrolemanagementdirectoryroleassignment) or [Delete unifiedRoleAssignment](/en-us/graph/api/unifiedroleassignment-delete).

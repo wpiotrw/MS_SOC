@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Configure search permissions filtering in eDiscovery | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-search-permission-filtering
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Use search permissions filtering in eDiscovery to let eDiscovery managers search only a subset of mailboxes and sites in your organization.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-29T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: e80c0355-b4f2-d774-f202-a8aac1ddf26a
-document_version_independent_id: e80c0355-b4f2-d774-f202-a8aac1ddf26a
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/edisc-search-permission-filtering.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: edisc-search-permission-filtering
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/edisc-search-permission-filtering.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-search-permission-filtering
 platformId: 7ac9da79-8f24-96ae-fbdc-b6beadf1509e
 ---
 
-# Configure search permissions filtering in eDiscovery | Microsoft Learn
+# Configure search permissions filtering in eDiscovery
 
 Use search permissions filtering to let an eDiscovery manager search only a subset of mailboxes and sites in your organization. You can also use permissions filtering to let that same eDiscovery manager search only for mailbox or site content that meets a specific search criteria.
 

@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Data lineage in classic Microsoft Purview Data Catalog | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-gov-classic-lineage
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: nidought
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-governance
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Learn about the concepts for data lineage in Microsoft Purview using the classic Data Catalog.
-locale: en-us
-document_id: 08a5245a-41e3-2d7d-92c4-8c129eca64db
-document_version_independent_id: 08a5245a-41e3-2d7d-92c4-8c129eca64db
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-gov-classic-lineage.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-gov-classic-lineage
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-gov-classic-lineage.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/3f837592-9b7c-422c-82fa-3523042264d7
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f37b967c-efb8-47e1-9b0d-0ab7670e3db4
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-gov-classic-lineage
 platformId: 81a63622-af25-0de4-100f-6169e5cf65a3
 ---
 
-# Data lineage in classic Microsoft Purview Data Catalog | Microsoft Learn
+# Data lineage in classic Microsoft Purview Data Catalog
 
 Important
 

@@ -1,51 +1,11 @@
 ---
-layout: Conceptual
 title: Privacy in Microsoft Purview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/purview-privacy
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how Microsoft Purview addresses privacy requirements, including data types collected, retention policies, data residency, and data subject request handling.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-04T00:00:00.0000000Z
-audience: Admin
-ms.topic: reference
-ms.service: purview
-search.appverid:
-- MET150
-ms.collection:
-- purview-compliance
-- essentials-privacy
-- essentials-overview
-ai-usage: ai-assisted
-locale: en-us
-document_id: 24b2ace4-ca01-6846-12d7-96cdff68bb98
-document_version_independent_id: 24b2ace4-ca01-6846-12d7-96cdff68bb98
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/purview-privacy.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: purview-privacy
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/purview-privacy.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
+canonicalUrl: https://learn.microsoft.com/en-us/purview/purview-privacy
 platformId: ea9c8e12-d04e-faf5-4b0f-f15193a3fca6
 ---
 
-# Privacy in Microsoft Purview | Microsoft Learn
+# Privacy in Microsoft Purview
 
 Microsoft is committed to providing the information you need to manage privacy concerns in Microsoft Purview. All aspects of Microsoft Purview adhere to Microsoft's privacy governance model, which includes controls on data minimization, retention and deletion, location and transfer, sharing, and more.
 

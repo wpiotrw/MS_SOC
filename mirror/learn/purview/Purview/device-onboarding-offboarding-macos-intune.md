@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Onboard and offboard macOS devices into Microsoft Purview solutions using Microsoft Intune | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/device-onboarding-offboarding-macos-intune
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords: NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2024-06-26T00:00:00.0000000Z
-audience: ITPro
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-device-onboarding
-ms.collection:
-- purview-compliance
-search.appverid:
-- MET150
 description: Learn how to onboard and offboard macOS devices into Microsoft Purview solutions using Microsoft Intune
-locale: en-us
-document_id: 9e7f5109-87c7-ed10-c699-22d2d3850ef6
-document_version_independent_id: 9e7f5109-87c7-ed10-c699-22d2d3850ef6
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/device-onboarding-offboarding-macos-intune.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: device-onboarding-offboarding-macos-intune
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/device-onboarding-offboarding-macos-intune.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/a72e95ff-4b4f-4cc1-90c6-7dcba67ff05f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8b9ae643-2e85-42b8-beb2-eef4bae8c4bc
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/24dc3ccd-591a-4415-a1fe-8759afafcb12
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/e047e27d-b5f3-43a8-b4b0-4f6dca95e7c9
+canonicalUrl: https://learn.microsoft.com/en-us/purview/device-onboarding-offboarding-macos-intune
 platformId: 899cea45-1a43-3920-aa84-177c022e7ed4
 ---
 
-# Onboard and offboard macOS devices into Microsoft Purview solutions using Microsoft Intune | Microsoft Learn
+# Onboard and offboard macOS devices into Microsoft Purview solutions using Microsoft Intune
 
 You can use Microsoft Intune to onboard macOS devices into Microsoft Purview solutions.
 

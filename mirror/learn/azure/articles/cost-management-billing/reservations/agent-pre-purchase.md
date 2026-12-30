@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Agent Prepurchase Plan - Microsoft Cost Management | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/agent-pre-purchase
-breadcrumb_path: /azure/bread/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/118/azure-cost-management/
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/f54500da-fd24-ec11-b6e6-000d3a4f07b8
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure
-ms.suite: office
-adobe-target: true
-learn_banner_products:
-- azure
 description: Learn about Microsoft Agent Prepurchase Plan in Azure reservations.
-author: pri-mittal
-ms.reviewer: primittal
-ms.service: cost-management-billing
-ms.subservice: reservations
-ms.topic: how-to
-ms.date: 2026-12-02T00:00:00.0000000Z
-ms.author: primittal
-locale: en-us
-document_id: eaa37d0e-57fb-d5c7-f570-440f92f9d7dc
-document_version_independent_id: 0d048c84-6216-7c7c-e43c-94243d6ea83c
-original_content_git_url: https://github.com/MicrosoftDocs/azure-docs-pr/blob/live/articles/cost-management-billing/reservations/agent-pre-purchase.md
-site_name: Docs
-depot_name: Azure.azure-documents
-page_type: conceptual
-toc_rel: toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/Azure.azure-documents/{branchName}{pdfName}
-asset_id: cost-management-billing/reservations/agent-pre-purchase
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/cost-management-billing/reservations/agent-pre-purchase.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/96407ebd-b9e6-40db-9488-063e1af76a01
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/de19c5b8-e208-412e-9238-db3f631dea5b
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8af61fb5-33c5-4523-b00a-7a42d7bbe9cd
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ea7bf5d6-7154-4ba9-8ebc-59117ccacd49
+canonicalUrl: https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/agent-pre-purchase
 platformId: 6bba820a-12ec-6677-3d80-682ffabe7e24
 ---
 
-# Microsoft Agent Prepurchase Plan - Microsoft Cost Management | Microsoft Learn
+# Microsoft Agent Prepurchase Plan - Microsoft Cost Management
 
 Important
 
@@ -58,7 +13,7 @@ Important
 
 Starting January 1, 2027, new purchases of Microsoft Agent pre-purchase plans will be available only through eligible Enterprise Agreements (EA). New purchases through Microsoft Customer Agreement for enterprise (MCA-E), Cloud Solution Provider (CSP) partners, and direct online channels will no longer be available.
 
-Renewals of existing pre-purchase plan commitments will no longer be supported through any channel, including EA, starting January 1, 2027. Built-in tiered volume discounts will no longer apply to new purchases.
+Plans purchased on or after January 1, 2027, are eligible for renewal. Plans purchased before that date aren't eligible for renewal.
 
 Existing pre-purchase plan commitments remain valid through their terms. You can continue using your remaining balance until your plan expires. Any unused balance at expiration is forfeited.
 

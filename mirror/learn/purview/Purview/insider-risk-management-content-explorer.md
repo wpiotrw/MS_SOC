@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Review data with the Insider Risk Management content explorer | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-content-explorer
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about Insider Risk Management Content explorer in Microsoft Purview
-keywords: Microsoft 365, Microsoft Purview, insider risk, risk management, compliance
-ms.service: purview
-ms.subservice: purview-insider-risk-management
-ms.topic: article
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-02-18T00:00:00.0000000Z
-audience: itpro
-ms.collection:
-- purview-compliance
-locale: en-us
-document_id: 499f7385-de62-867d-49fb-e98ae17931db
-document_version_independent_id: 499f7385-de62-867d-49fb-e98ae17931db
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/insider-risk-management-content-explorer.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: insider-risk-management-content-explorer
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/insider-risk-management-content-explorer.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
+canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-content-explorer
 platformId: c0616a5d-93c3-ed59-247b-c464e17c3b45
 ---
 
-# Review data with the Insider Risk Management content explorer | Microsoft Learn
+# Review data with the Insider Risk Management content explorer
 
 Important
 

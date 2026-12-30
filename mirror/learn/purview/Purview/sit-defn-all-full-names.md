@@ -1,51 +1,11 @@
 ---
-layout: Conceptual
 title: All full names entity definition | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-all-full-names
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2023-09-13T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sit-definitions
-ms.collection:
-- purview-compliance
-recommendations: false
 description: All full names sensitive information type entity definition.
-locale: en-us
-document_id: cea8be78-ff85-495f-bbd5-687b03e56cd0
-document_version_independent_id: cea8be78-ff85-495f-bbd5-687b03e56cd0
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-defn-all-full-names.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-defn-all-full-names
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-defn-all-full-names.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/97159432-14a9-4307-a469-d2f2c75f0e33
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/50565c62-5f6b-4687-be38-323113c72c2e
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-all-full-names
 platformId: 4241a118-d1e5-2555-ae32-1bfd10eb3f32
 ---
 
-# All full names entity definition | Microsoft Learn
+# All full names entity definition
 
 All full names is a bundled named entity. It detects full names for people from all supported countries/regions, which include Australia, China, Japan, U.S., and countries/regions in the EU. Use this SIT to detect all possible matches of full names.
 

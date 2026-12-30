@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Review risk examinations in Data Security Investigations | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-investigations-risks
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Discover how to review risk examinations in Data Security Investigations. Analyze data, understand risk scores, and take action to secure your organization.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-11T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-data-security-investigations
-ms.collection:
-- purview-compliance
-- data-security-investigations
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-locale: en-us
-document_id: d8a919bb-37af-af7c-a0d9-e1ecd342b423
-document_version_independent_id: d8a919bb-37af-af7c-a0d9-e1ecd342b423
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-security-investigations-risks.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-security-investigations-risks
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-security-investigations-risks.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-investigations-risks
 platformId: 4da127bf-ae52-31b6-a88a-084f2db2b08a
 ---
 
-# Review risk examinations in Data Security Investigations | Microsoft Learn
+# Review risk examinations in Data Security Investigations
 
 By examining impacted data for security risks, you can find network risks or data that presents continued security risks in your organization. Risk examinations provide reasoning for risk scores and recommended mitigation steps for each item so you can take the appropriate mitigation steps. Data Security Investigations summarizes scores and explanations for the [risk focus areas](data-security-investigations-ai#examination).
 

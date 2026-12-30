@@ -1,67 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
 title: Sign up for Microsoft 365 Business Standard - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/simplified-signup/signup-business-standard?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- NOCSH
-ms.author: kwekua
-author: kwekuako
-manager: scotv
-ms.date: 2026-06-12T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: microsoft-365-business
-ms.localizationpriority: medium
-ms.collection:
-- Tier1
-- scotvorg
-- highpri
-- Adm_TOC
-- operations-pod
-ms.custom:
-- AdminSurgePortfolio
-- VSBFY23
 description: Learn how to sign up for Microsoft 365 Business Standard. Follow steps to choose the right plan, create your account, and set up your organization.
-locale: en-us
-document_id: 5c85a3fa-6b46-d441-17a0-a5d1f249e05f
-document_version_independent_id: bfa64c29-3d44-bf5c-2b21-899f2b54269f
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/simplified-signup/signup-business-standard.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/simplified-signup/signup-business-standard
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/simplified-signup/signup-business-standard?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/simplified-signup/signup-business-standard.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/82f69bd7-5cb0-4163-9fd6-9103bb1a8352
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f003597a-dab2-429a-8639-1d2acd9c0371
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
 platformId: 09ef562a-758d-c48b-a076-0aaaecb23659
 ---
 
-# Sign up for Microsoft 365 Business Standard - Microsoft 365 admin | Microsoft Learn
+# Sign up for Microsoft 365 Business Standard - Microsoft 365 admin
 
 Use this article to purchase Microsoft 365 Business Standard and complete the initial setup for your organization. Choose the plan that fits your needs and finish setup in just a few steps.
 
@@ -104,7 +51,7 @@ As Microsoft 365 evolves, changes, and new features are introduced, the sign-up 
 
         Important
 
-        The person that signs up for Microsoft 365 for business automatically becomes the technical administrator of the organization. You can add other administrators later to help manage your Microsoft 365 services. For more information, see [Assign admin roles](../add-users/assign-admin-roles).
+        The person that signs up for Microsoft 365 for business automatically becomes the technical administrator of the organization. You can add other administrators later to help manage your Microsoft 365 services. For more information, see [Assign admin roles](/en-us/microsoft-365/identity/assign-admin-roles).
 5. At the **Tell us about yourself** page, enter your information, and then select **Next**.
 
     The information you enter is used to create your Microsoft 365 for business account. The company name you enter is the name that appears in the Microsoft 365 admin center.
@@ -151,7 +98,7 @@ Note
 If you have a Microsoft Customer Agreement (MCA) billing account type with Microsoft, you automatically receive a product called **Microsoft Entra ID Free**. This product improves your tenant management and security by tracking new tenants created with the same billing account. There's no charge for this product and there's no other action you need to take. To learn more about this product, see the following articles:
 
 - [Microsoft Entra ID Free](/en-us/azure/cost-management-billing/manage/microsoft-entra-id-free).
-- [Find out what type of billing account you have](../../commerce/manage-billing-accounts#view-my-billing-accounts).
+- [Find out what type of billing account you have](/en-us/microsoft-365/commerce/manage-billing-accounts#view-my-billing-accounts).
 
 ### Option 1: Simplified Sign-up
 
@@ -193,7 +140,7 @@ With option 2, you create a new custom business domain or attach an existing cus
 To add a domain and create a business email account, see the following articles:
 
 - [Set up Microsoft 365 Business Standard](../setup/setup-business-standard).
-- [Add a domain to Microsoft 365](../setup/add-domain).
+- [Add a domain to Microsoft 365](/en-us/microsoft-365/domains/add-domain).
 
 ## Microsoft 365 Business Standard Frequently asked questions (FAQ)
 

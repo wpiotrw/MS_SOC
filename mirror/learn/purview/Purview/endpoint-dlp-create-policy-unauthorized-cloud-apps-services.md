@@ -1,59 +1,11 @@
 ---
-layout: Conceptual
 title: Help prevent sharing of sensitive items with unauthorized cloud apps and services | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/endpoint-dlp-create-policy-unauthorized-cloud-apps-services
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-26T00:00:00.0000000Z
-audience: ITPro
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- highpri
-- tier1
-- M365-security-compliance
-- m365solution-mip
-- m365initiative-compliance
-ms.custom: admindeeplinkCOMPLIANCE, msecd-doc-authoring-1014
-search.appverid:
-- MET150
 description: DLP policy creation scenario to help prevent sharing of sensitive items with unauthorized cloud apps and services.
-ai-usage: ai-assisted
-locale: en-us
-document_id: 09beb9cf-3f9c-2c19-c109-99de77aeefd8
-document_version_independent_id: 09beb9cf-3f9c-2c19-c109-99de77aeefd8
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/endpoint-dlp-create-policy-unauthorized-cloud-apps-services.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: endpoint-dlp-create-policy-unauthorized-cloud-apps-services
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/endpoint-dlp-create-policy-unauthorized-cloud-apps-services.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/486161dc-fa28-4625-9b1c-1a21d690bc8d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5287f575-02f0-405f-92b7-800456526b0c
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5dd28c86-729c-4723-ab5a-57e26fcec2a8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/06e86142-34c2-4b94-ab9c-9477c21f7152
+canonicalUrl: https://learn.microsoft.com/en-us/purview/endpoint-dlp-create-policy-unauthorized-cloud-apps-services
 platformId: 19fe9984-2851-f15f-0c64-8faa9068028c
 ---
 
-# Help prevent sharing of sensitive items with unauthorized cloud apps and services | Microsoft Learn
+# Help prevent sharing of sensitive items with unauthorized cloud apps and services
 
 This scenario demonstrates how to restrict unintentional sharing of sensitive information to unapproved cloud applications and services using Microsoft Purview DLP. By defining **sensitive service domains** and enforcing controls through supported browsers, organizations can monitor and guide how sensitive data is uploaded or accessed.
 

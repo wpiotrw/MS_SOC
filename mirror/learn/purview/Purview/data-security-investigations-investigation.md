@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Create an investigation in Data Security Investigations | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-investigations-investigation
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to create and manage investigations in Data Security Investigations. Discover methods, AI context, and integration options to streamline your analysis.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-22T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-data-security-investigations
-ms.collection:
-- purview-compliance
-- data-security-investigations
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-locale: en-us
-document_id: 7d80e4e1-2666-fc22-75d3-2e6c491919a8
-document_version_independent_id: 7d80e4e1-2666-fc22-75d3-2e6c491919a8
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-security-investigations-investigation.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-security-investigations-investigation
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-security-investigations-investigation.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1577a46d-8446-40bd-bfae-0578362f4d94
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c6f99e62-1cf6-4b71-af9b-649b05f80cce
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/cdf3f22d-5420-4d59-a2bf-66d6b3d9c828
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3f56b378-07a9-4fa1-afe8-9889fdc77628
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-investigations-investigation
 platformId: 87a2163f-2bcb-6cff-0cef-3fc4f0d3d5ea
 ---
 
-# Create an investigation in Data Security Investigations | Microsoft Learn
+# Create an investigation in Data Security Investigations
 
 After configuring [billing and usage options](data-security-investigations-billing) for Data Security Investigations and [assigning permissions to analysts](data-security-investigations-permissions) in your organization that manage investigations, create and manage an investigation for collection and analysis activities.
 

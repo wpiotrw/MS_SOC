@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about archive mailboxes for Microsoft Purview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/archive-mailboxes
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.date: 2026-10-14T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-mailboxes
-ms.collection:
-- purview-compliance
 description: Learn about archive mailboxes to provide extra mailbox storage for users.
-locale: en-us
-document_id: 77ed15f2-2f58-8b89-4ac3-3723f7283f76
-document_version_independent_id: 77ed15f2-2f58-8b89-4ac3-3723f7283f76
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/archive-mailboxes.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: archive-mailboxes
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/archive-mailboxes.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/3e34b70d-bca0-4369-a01b-71d1edfd427b
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8ca32b3f-fa14-46df-b09a-9c4a591d6396
+canonicalUrl: https://learn.microsoft.com/en-us/purview/archive-mailboxes
 platformId: 034e300a-dc37-091a-bcbc-1bbf58e29831
 ---
 
-# Learn about archive mailboxes for Microsoft Purview | Microsoft Learn
+# Learn about archive mailboxes for Microsoft Purview
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

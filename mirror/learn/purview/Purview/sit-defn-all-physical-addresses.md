@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: All Physical Addresses entity definition | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-all-physical-addresses
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2023-09-13T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sit-definitions
-ms.collection:
-- purview-compliance
-recommendations: false
 description: All Physical Addresses sensitive information type entity definition.
-locale: en-us
-document_id: 722fae21-a152-7a32-f341-1d3e3155226f
-document_version_independent_id: 722fae21-a152-7a32-f341-1d3e3155226f
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-defn-all-physical-addresses.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-defn-all-physical-addresses
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-defn-all-physical-addresses.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-all-physical-addresses
 platformId: ffdb8bbb-2a3f-3d96-37a2-d84f8234ff68
 ---
 
-# All Physical Addresses entity definition | Microsoft Learn
+# All Physical Addresses entity definition
 
 All physical addresses are a bundled entity SIT, which detects patterns related to physical addresses from all supported countries/regions.
 

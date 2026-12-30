@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: SharePoint and OneDrive insights report (preview) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/information-barriers-insights-report
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Use the insights report to get information about Information Barriers usage in your organization.
-keywords: Microsoft 365, Microsoft Purview, compliance, Information Barriers
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-03-30T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-information-barriers
-ms.collection:
-- purview-compliance
-- m365solution-mip
-- m365initiative-compliance
-f1.keywords:
-- NOCSH
-ms.custom:
-- seo-marvel-apr2020
-- sfi-ga-nochange
-ai-usage: ai-assisted
-locale: en-us
-document_id: d927d078-2e7b-287b-d583-7ef18b92f21e
-document_version_independent_id: d927d078-2e7b-287b-d583-7ef18b92f21e
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/information-barriers-insights-report.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: information-barriers-insights-report
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/information-barriers-insights-report.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7428317a-e6c2-4461-ad3e-8a8ad3608734
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e4f59707-f107-48f2-8d75-0afd91868cd7
+canonicalUrl: https://learn.microsoft.com/en-us/purview/information-barriers-insights-report
 platformId: 3051d910-471c-ba49-d06b-d241d089a1ba
 ---
 
-# SharePoint and OneDrive insights report (preview) | Microsoft Learn
+# SharePoint and OneDrive insights report (preview)
 
 The insights report in [Information Barriers (IB)](information-barriers) helps you identify and discover usage patterns across SharePoint sites and OneDrive accounts in your organization. As an administrator, you can use PowerShell to create and view reports that identify top sites and their modes, so you can apply suitable controls for the sites.
 

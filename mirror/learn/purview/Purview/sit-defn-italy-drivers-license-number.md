@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: Italy drivers license number entity definition | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-italy-drivers-license-number
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2023-09-13T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sit-definitions
-ms.collection:
-- purview-compliance
-recommendations: false
 description: Italy driver's license number sensitive information type entity definition.
-locale: en-us
-document_id: aa07dc12-041c-ec6a-aa92-59c0fe250023
-document_version_independent_id: aa07dc12-041c-ec6a-aa92-59c0fe250023
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-defn-italy-drivers-license-number.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-defn-italy-drivers-license-number
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-defn-italy-drivers-license-number.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8b896464-3b7d-4e1f-84b0-9bb45aeb5f64
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b1d2d671-9549-46e8-918c-24349120dbf5
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-italy-drivers-license-number
 platformId: 914b6a82-39e9-7253-260c-eccd15bc95a0
 ---
 
-# Italy drivers license number entity definition | Microsoft Learn
+# Italy drivers license number entity definition
 
 This entity is included in the EU Driver's License Number sensitive information type. It's also available as a stand-alone sensitive information type entity.
 

@@ -1,58 +1,11 @@
 ---
-layout: Conceptual
 title: Enable Network Security for Azure Storage Blob Connectors | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/sentinel/enable-storage-network-security
-author: EdB-MSFT
-ms.author: edbaynash
-breadcrumb_path: breadcrumb/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/423/microsoft-sentinel/
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-learn_banner_products:
-- azure
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure
-ms.suite: office
-adobe-target: true
-ms.service: microsoft-sentinel
-ms.subservice: sentinel-siem
-search.appverid: met150
 description: Learn how to enable network security for Azure Storage connector resources. Follow step-by-step instructions to secure your storage accounts with Network Security Perimeters.
-ms.reviewer: krishsa
-ms.date: 2026-07-01T00:00:00.0000000Z
-ms.topic: how-to
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1016
-locale: en-us
-document_id: 138afdf3-528a-a250-ff20-01445726651a
-document_version_independent_id: d3d8f93b-bff3-effd-9bc1-405af4c90dce
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/sentinel/enable-storage-network-security.md
-site_name: Docs
-depot_name: Azure.sentinel-azure
-page_type: conceptual
-toc_rel: toc.json
-asset_id: sentinel/enable-storage-network-security
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: sentinel/enable-storage-network-security.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/467aaae1-e916-4fcd-a463-5b27f9d4745c
-- https://authoring-docs-microsoft.poolparty.biz/devrel/de8ce683-cbe1-461b-bae7-77db0888ec6d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fbd4eef5-2258-406b-95d3-2c68fa333b20
-- https://authoring-docs-microsoft.poolparty.biz/devrel/a06cf482-4ca9-4582-a142-bcf842258d42
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
+canonicalUrl: https://learn.microsoft.com/en-us/azure/sentinel/enable-storage-network-security
 platformId: 4bf87bae-2b9e-106c-cd5c-b1983ea909f1
 ---
 
-# Enable Network Security for Azure Storage Blob Connectors | Microsoft Learn
+# Enable Network Security for Azure Storage Blob Connectors
 
 ## Overview
 

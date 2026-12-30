@@ -1,51 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Entra client secret entity definition | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-azure-ad-client-secret
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-02-06T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sit-definitions
-ms.collection:
-- purview-compliance
-recommendations: false
 description: Microsoft Entra client secret sensitive information type entity definition.
-locale: en-us
-document_id: 0993b8e4-6d4b-88a7-c891-17180ae4d212
-document_version_independent_id: 0993b8e4-6d4b-88a7-c891-17180ae4d212
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-defn-azure-ad-client-secret.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-defn-azure-ad-client-secret
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-defn-azure-ad-client-secret.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57eae307-c3a1-4cac-b645-1a899934bac8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1433a524-c01f-4b87-beab-670c040dea4f
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ee561821-1ac7-45a8-9409-6ba5eb7a5b97
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/312f1f05-a431-4193-8a4d-e6245d5966de
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-azure-ad-client-secret
 platformId: 21c5ce31-c147-8e1e-7b7a-11104bcad277
 ---
 
-# Microsoft Entra client secret entity definition | Microsoft Learn
+# Microsoft Entra client secret entity definition
 
 This SIT is also included in the [All credentials](sit-defn-all-creds) bundled SIT.
 

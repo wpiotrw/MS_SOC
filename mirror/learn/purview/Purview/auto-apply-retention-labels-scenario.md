@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Auto-Apply Retention Labels in SharePoint | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/auto-apply-retention-labels-scenario
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: TracyP
-author: MSFTTracyP
-ms.reviewer: kyracatwork
-manager: laurawi
-ms.date: 2024-12-03T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-records-management
-ms.collection:
-- purview-compliance
-- SPO_Content
-ms.custom:
-- admindeeplinkCOMPLIANCE
-- admindeeplinkSPO
-search.appverid:
-- MOE150
-- MET150
 description: Learn how to auto-apply retention labels in SharePoint using metadata classification and event-based retention to manage the document lifecycle.
-locale: en-us
-document_id: 0c7a4de5-b126-5975-6342-146cc605a67d
-document_version_independent_id: 0c7a4de5-b126-5975-6342-146cc605a67d
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/auto-apply-retention-labels-scenario.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: auto-apply-retention-labels-scenario
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/auto-apply-retention-labels-scenario.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/auto-apply-retention-labels-scenario
 platformId: 4c479611-876f-a225-be87-ab7d163f5c3f
 ---
 
-# Auto-Apply Retention Labels in SharePoint | Microsoft Learn
+# Auto-Apply Retention Labels in SharePoint
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

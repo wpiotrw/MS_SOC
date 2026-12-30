@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: What's new in Microsoft Sentinel | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/sentinel/whats-new
-author: oshezaf
-ms.author: ofshezaf
-breadcrumb_path: breadcrumb/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/423/microsoft-sentinel/
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-learn_banner_products:
-- azure
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure
-ms.suite: office
-adobe-target: true
-ms.service: microsoft-sentinel
-ms.subservice: sentinel-siem
-search.appverid: met150
 description: Learn about the latest new features and announcement in Microsoft Sentinel from the past few months.
-ms.topic: concept-article
-ms.date: 2026-11-16T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom:
-- build-2025
-- msecd-doc-authoring-1015
-locale: en-us
-document_id: a0ce42b6-085c-9cd1-42f9-dd7efd93ab03
-document_version_independent_id: 2e80dc9f-5f0b-0ce0-5556-cab6577d9a72
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/sentinel/whats-new.md
-site_name: Docs
-depot_name: Azure.sentinel-azure
-page_type: conceptual
-toc_rel: toc.json
-asset_id: sentinel/whats-new
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: sentinel/whats-new.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8a94907f-2511-4271-b5ca-ec7f2e75067c
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bffa8e88-f633-409d-a24d-083bdbc68872
+canonicalUrl: https://learn.microsoft.com/en-us/azure/sentinel/whats-new
 platformId: 80749d36-49ff-af3f-ba1b-9619ec434ed9
 ---
 
-# What's new in Microsoft Sentinel | Microsoft Learn
+# What's new in Microsoft Sentinel
 
 This article lists recent features added for Microsoft Sentinel, and new features in related services that provide an enhanced user experience in Microsoft Sentinel. For new features related to unified security operations in the Defender portal, see [What's new in Microsoft Defender XDR](/en-us/defender-xdr/whats-new).
 
@@ -58,6 +14,19 @@ The listed features were released in the last six months. For information about 
 Note
 
 For information about feature availability in US Government clouds, see the Microsoft Sentinel tables in [Cloud feature availability for US Government customers](/en-us/azure/security/fundamentals/feature-availability).
+
+## December 2026
+
+- Export Lower Defender data costs recommendations to Excel
+- Stop duplicate ingestion one Defender XDR table at a time
+
+### Export Lower Defender data costs recommendations to Excel
+
+You can now download your **Lower Defender data costs** recommendations as one Excel file. The file lists each analytics rule, workbook, and Logic App playbook that uses a Microsoft Defender XDR table, with its migration status and the reason a rule can't migrate yet. Use it to plan the work for multiple tables and workspaces and to track your progress. For more information, see [Export your recommendations to Excel](transition-soc-optimization-recommendations#export-your-recommendations-to-excel).
+
+### Stop duplicate ingestion one Defender XDR table at a time
+
+You can now stop streaming a single Microsoft Defender XDR table to Log Analytics from the table's retention settings, as soon as the content that uses that table is updated. You no longer need to wait until the content for every table is ready. The data stays available in Advanced Hunting for its included retention period. For more information, see [Stop duplicate ingestion for one Defender XDR table](manage-table-tiers-retention-isoc#stop-streaming-for-a-table).
 
 ## November 2026
 

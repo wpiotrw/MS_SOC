@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Free trial of Microsoft Purview Compliance Manager premium assessments | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/purview-compliance-manager-assessments-trial
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2024-09-04T00:00:00.0000000Z
-audience: Admin
-ms.topic: get-started
-ms.service: purview
-ms.subservice: purview-compliance-trials
-ms.collection:
-- purview-compliance
-- highpri
-search.appverid:
-- MOE150
-- MET150
 description: Learn how to join the Microsoft Purview Compliance Manager premium assessments free trial. Choose from over 300 templates for governmental regulations and industry standards with built-in control mapping to create the right assessments for your organization.
-ms.custom: sfi-ga-nochange
-locale: en-us
-document_id: 3fa33e1d-a45b-e70e-2548-17501476a93b
-document_version_independent_id: 3fa33e1d-a45b-e70e-2548-17501476a93b
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/purview-compliance-manager-assessments-trial.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: purview-compliance-manager-assessments-trial
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/purview-compliance-manager-assessments-trial.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/eab1aabc-e18c-405b-ac29-e35eb0b15e3b
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/574d2eb1-e22a-49c0-b4eb-64e86dbeee6b
+canonicalUrl: https://learn.microsoft.com/en-us/purview/purview-compliance-manager-assessments-trial
 platformId: 0ab38d5b-34ff-c208-46ff-ec35a37884d8
 ---
 
-# Free trial of Microsoft Purview Compliance Manager premium assessments | Microsoft Learn
+# Free trial of Microsoft Purview Compliance Manager premium assessments
 
 Compliance Manager helps you automatically assess and manage compliance across your multicloud environment. The assessments you build are based on templates that correspond to governmental regulations and industry standards around the world.
 

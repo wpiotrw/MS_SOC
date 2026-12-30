@@ -1,76 +1,14 @@
 ---
-layout: FAQ
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
 title: Centralized deployment FAQ | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/centralized-deployment-faq?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-summary: >
-  <p>Centralized deployment is a way for a Microsoft 365 admin to deploy Office Add-ins (Word, Excel, PowerPoint, and Outlook) to users and groups within an organization, provided the organization meets all requirements for using centralized deployment as outlined in this article. However, note that the <a href="test-and-deploy-microsoft-365-apps">integrated apps portal</a> is the recommended and most feature-rich way for most customers to centrally deploy Office add-ins to users and groups within your organization. But add-ins can also be centrally deployed through the <strong>Add-in</strong> page of the Microsoft 365 admin center.</p>
-feedback_system: Standard
-feedback_product_url: https://support.microsoft.com/help/4021566/windows-10-send-feedback-to-microsoft-with-feedback-hub-app
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: true
-uhfHeaderId: MSDocsHeader-M365-IT
-ms.date: 2026-02-25T00:00:00.0000000Z
-f1.keywords:
-- NOCSH
-ms.author: kwekua
-author: kwekuako
-manager: scotv
-audience: Admin
-ms.topic: faq
-ms.service: microsoft-365-business
-ms.localizationpriority: medium
-ms.collection:
-- Tier2
-- scotvorg
-- M365-subscription-management
-- Adm_O365
-- Adm_NonTOC
-- Adm_TOC
-- operations-pod
-ms.custom:
-- AdminSurgePortfolio
-- integrated-apps
-search.appverid:
-- BCS160
-- MET150
-- MOE150
 description: Review the answers to frequent questions about centralized deployment from the Microsoft 365 admin center.
-locale: en-us
-document_id: 32aaf301-bc79-ea37-f3fd-94ae9e9ab02f
-document_version_independent_id: 7482cca5-faac-3276-8481-e6323cafef31
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/manage/centralized-deployment-FAQ.yml
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: faq
-toc_rel: ../toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/manage/centralized-deployment-faq
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/centralized-deployment-faq?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/manage/centralized-deployment-FAQ.yml
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/3e34b70d-bca0-4369-a01b-71d1edfd427b
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8ca32b3f-fa14-46df-b09a-9c4a591d6396
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f
 platformId: cc57d07d-b9d1-9afe-606d-084e9f6e1897
 ---
 
-# Centralized deployment FAQ | Microsoft Learn
+# Centralized deployment FAQ
 
 Centralized deployment is a way for a Microsoft 365 admin to deploy Office Add-ins (Word, Excel, PowerPoint, and Outlook) to users and groups within an organization, provided the organization meets all requirements for using centralized deployment as outlined in this article. However, note that the [integrated apps portal](test-and-deploy-microsoft-365-apps) is the recommended and most feature-rich way for most customers to centrally deploy Office add-ins to users and groups within your organization. But add-ins can also be centrally deployed through the **Add-in** page of the Microsoft 365 admin center.
 
@@ -149,7 +87,7 @@ Global Admin is the recommended role with complete access to the add-in manageme
 
 Your subscription comes with a set of admin roles that you can assign to other users in your organization. Each admin role maps to common business functions and gives people in your organization permissions to perform specific tasks in the Microsoft 365 admin center.
 
-For more information, see [Assign admin roles](../add-users/assign-admin-roles?view=o365-worldwide).
+For more information, see [Assign admin roles](/en-us/microsoft-365/identity/assign-admin-roles?view=o365-worldwide).
 
 ## How many add-ins can I deploy?
 

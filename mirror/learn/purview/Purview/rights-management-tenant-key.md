@@ -1,50 +1,11 @@
 ---
-layout: Conceptual
 title: Manage the root key for your tenant's Azure Rights Management service | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/rights-management-tenant-key
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-ms.reviewer: tommoser
-manager: laurawi
-ms.date: 2026-06-26T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-encryption
-ms.collection:
-- purview-compliance
 description: Understand the options for the root key for the Azure Rights Management encryption service from Microsoft Purview Information Protection, and whether you need to "bring your own key" (BYOK) or use Double Key Encryption (DKE) to comply with specific regulations.
-ms.custom: sfi-ga-nochange, msecd-doc-authoring-1014
-ai-usage: ai-assisted
-locale: en-us
-document_id: 931766ce-20c2-da4b-2cbe-4347500be460
-document_version_independent_id: 931766ce-20c2-da4b-2cbe-4347500be460
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/rights-management-tenant-key.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: rights-management-tenant-key
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/rights-management-tenant-key.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/rights-management-tenant-key
 platformId: c6f7baf2-87c2-abac-ab4c-1ddc849e518d
 ---
 
-# Manage the root key for your tenant's Azure Rights Management service | Microsoft Learn
+# Manage the root key for your tenant's Azure Rights Management service
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

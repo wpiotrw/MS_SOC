@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Purview Compliance Manager alerts and alert policies | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/compliance-manager-alert-policies
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2024-10-15T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-compliance-manager
-ms.collection:
-- purview-compliance
-- m365solution-compliancemanager
-- m365initiative-compliance
-ms.custom:
-- admindeeplinkCOMPLIANCE
-- sfi-ga-blocked
-search.appverid:
-- MOE150
-- MET150
 description: Learn how to create alerts for activities in Microsoft Purview Compliance Manager that can impact your compliance score.
-locale: en-us
-document_id: 732a3703-521f-c490-bb62-8f3ad1055fac
-document_version_independent_id: 732a3703-521f-c490-bb62-8f3ad1055fac
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/compliance-manager-alert-policies.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: compliance-manager-alert-policies
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/compliance-manager-alert-policies.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/eab1aabc-e18c-405b-ac29-e35eb0b15e3b
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/574d2eb1-e22a-49c0-b4eb-64e86dbeee6b
+canonicalUrl: https://learn.microsoft.com/en-us/purview/compliance-manager-alert-policies
 platformId: 4e7e8c5e-6220-01c8-6d87-d1e1f3f4f0b7
 ---
 
-# Microsoft Purview Compliance Manager alerts and alert policies | Microsoft Learn
+# Microsoft Purview Compliance Manager alerts and alert policies
 
 ## Overview
 

@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Troubleshoot Azure Arc resource bridge issues - Azure Arc | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/azure-arc/resource-bridge/troubleshoot-resource-bridge
-breadcrumb_path: ../../breadcrumb/azure-management/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/146/azure-arc/
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/5c778dec-0625-ec11-b6e6-000d3a4f0858
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure
-ms.suite: office
-author: davidsmatlak
-learn_banner_products:
-- azure
-ms.author: memccror
-ms.service: azure-arc
 description: This article tells how to troubleshoot and resolve issues with the Azure Arc resource bridge when trying to deploy or connect to the service.
-ms.date: 2026-09-09T00:00:00.0000000Z
-ms.topic: troubleshooting
-locale: en-us
-document_id: d1d97c58-abfc-640b-1335-d4ce5109c38c
-document_version_independent_id: 26d3ea9c-8ad7-a728-c157-029d8fa675a1
-original_content_git_url: https://github.com/MicrosoftDocs/azure-management-docs-pr/blob/live/articles/azure-arc/resource-bridge/troubleshoot-resource-bridge.md
-site_name: Docs
-depot_name: Learn.azure-management
-page_type: conceptual
-toc_rel: ../toc.json
-asset_id: azure-arc/resource-bridge/troubleshoot-resource-bridge
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/azure-arc/resource-bridge/troubleshoot-resource-bridge.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/089c8ba6-d135-43ff-bfaf-b8197fb72fb9
-- https://authoring-docs-microsoft.poolparty.biz/devrel/beac614b-f66d-40ed-a947-3996de709333
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/289b8734-3abd-4162-bc19-e661c3f4c940
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/32516e21-6665-416f-be21-413febe47d91
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9da05372-4706-43ec-a899-f436adab380d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/6a94795e-9024-410d-b38e-b67941440893
+canonicalUrl: https://learn.microsoft.com/en-us/azure/azure-arc/resource-bridge/troubleshoot-resource-bridge
 platformId: a7e02f40-2048-4fa2-6f40-96e2c0672b83
 ---
 
-# Troubleshoot Azure Arc resource bridge issues - Azure Arc | Microsoft Learn
+# Troubleshoot Azure Arc resource bridge issues - Azure Arc
 
 This article provides information on troubleshooting and resolving issues that can occur while attempting to deploy, use, or remove the Azure Arc resource bridge. The resource bridge is a packaged virtual machine that hosts a *management* Kubernetes cluster. For general information, see [Azure Arc resource bridge overview](overview).
 
@@ -65,10 +24,10 @@ If you can't collect logs, the management machine most likely can't reach the Ap
 
 You can collect the Arc resource bridge logs by passing either the appliance VM IP or the kubeconfig in the logs command.
 
-To collect Arc resource bridge logs on VMware by using the appliance VM IP address:
+Example of collecting logs via appliance VM IP:
 
 ```azurecli
-az arcappliance logs vmware \
+az arcappliance logs <private cloud type> \
   --ip <appliance VM IP> \
   --username <vSphere username> \
   --password <vSphere password> \
@@ -76,7 +35,9 @@ az arcappliance logs vmware \
   --out-dir <path to output directory>
 ```
 
-To collect Arc Resource Bridge logs for Azure Local, see [Collect logs](/en-us/azure/azure-local/manage/collect-logs).
+Note
+
+Replace `<private cloud type>` with your applicable Arc private cloud type: vmware, scvmm, or hci. HCI is used for Azure Local.
 
 If you're unsure of your appliance VM IP, use the kubeconfig. Retrieve the kubeconfig by running the [get-credentials command](/en-us/cli/azure/arcappliance) and then run the logs command.
 
@@ -223,7 +184,7 @@ This error typically indicates that the deployment process stalled while waiting
 When you deploy Arc resource bridge, you might see this error:
 
 ```output
-Deployment of the Arc resource bridge appliance VM timed out. Please collect logs with _az arcappliance logs_ and create a support ticket for help. To troubleshoot the error, refer to aka.ms/arc-rb-error   { _errorCode_: _ContextError_, _errorResponse_: _{\n\_message\_: \_Context timed out during phase _WaitingForProviderSpecifics_\_\n}_, _errorMetadata_: { _errorCategory_: __, _errorAdditionalInfos_: null } }
+Deployment of the Arc resource bridge appliance VM timed out. Please collect logs with _az arcappliance logs_ and create a support ticket for help. To troubleshoot the error, refer to aka.ms/arc-rb-error   { _errorCode_: _ContextError_, _errorResponse_: _{\n\_message\_: \_Context timed out during phase _WaitingForProviderSpecifics_\_\n}_, _errorMetadata_: { _errorCategory_: __, _errorAdditionalInfos_: null } }
 ```
 
 This error indicates that the deployment process stalled while waiting for provider-specific pods like vSphere to become ready and eventually timed out. The issue is often related to a variable in the environment or network or storage configuration. In most cases, the required connections are closing, and you can't make progress downloading container images.

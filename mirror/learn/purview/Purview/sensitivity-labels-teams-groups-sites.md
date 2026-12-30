@@ -1,58 +1,11 @@
 ---
-layout: Conceptual
 title: Use sensitivity labels to protect collaborative workspaces (groups and sites) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sensitivity-labels-teams-groups-sites
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.date: 2026-05-07T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-information-protection
-ms.collection:
-- purview-compliance
-- SPO_Content
-ms.custom:
-- admindeeplinkSPO
-- no-azure-ad-ps-ref
-- sfi-ga-blocked
-- sfi-image-nochange
-search.appverid:
-- MOE150
-- MET150
 description: Use sensitivity labels to protect collaborative workspaces that include SharePoint and Teams sites, Microsoft 365 groups, Viva Engage communities, and Loop workspaces.
-locale: en-us
-document_id: 7f95a739-c527-1c8b-6ea5-b3ab01be617d
-document_version_independent_id: 7f95a739-c527-1c8b-6ea5-b3ab01be617d
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sensitivity-labels-teams-groups-sites.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sensitivity-labels-teams-groups-sites
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sensitivity-labels-teams-groups-sites.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sensitivity-labels-teams-groups-sites
 platformId: e7fb04ce-0c23-bde8-8476-25f14e5abb9a
 ---
 
-# Use sensitivity labels to protect collaborative workspaces (groups and sites) | Microsoft Learn
+# Use sensitivity labels to protect collaborative workspaces (groups and sites)
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

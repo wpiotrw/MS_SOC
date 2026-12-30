@@ -1,0 +1,431 @@
+---
+title: Azure Disk Encryption scenarios on Linux VMs - Azure Virtual Machines | Microsoft Learn
+description: This article provides instructions on enabling Microsoft Azure Disk Encryption for Linux VMs for various scenarios.
+canonicalUrl: https://learn.microsoft.com/en-us/azure/virtual-machines/linux/disk-encryption-linux
+platformId: a472e76c-6d28-7ed2-bb6a-fcdfef1dc635
+---
+
+# Azure Disk Encryption scenarios on Linux VMs - Azure Virtual Machines
+
+Important
+
+Azure Disk Encryption is scheduled for retirement on **September 15, 2028**. Until that date, you can continue to use Azure Disk Encryption without disruption. On September 15, 2028, ADE-enabled workloads will continue to run, but encrypted disks will fail to unlock after VM reboots, resulting in service disruption.
+
+Also, Azure Disk Encryption (ADE) has **no planned support for post-quantum cryptography (PQC)**.
+
+Use [encryption at host](/en-us/azure/virtual-machines/disk-encryption) for new VMs, or consider [Confidential VM sizes with OS disk encryption](/en-us/azure/confidential-computing/confidential-vm-overview#confidential-os-disk-encryption) for confidential computing workloads. All ADE-enabled VMs (including backups) must migrate to encryption at host before the retirement date to avoid service disruption. If you require PQC protection and use customer-managed keys with encryption at host, validate your key configuration against your specific PQC requirements. For more information, see [Migrate from Azure Disk Encryption to encryption at host](/en-us/azure/virtual-machines/disk-encryption-migrate).
+
+**Applies to:** ✔️ Linux VMs ✔️ Flexible scale sets
+
+Azure Disk Encryption for Linux virtual machines (VMs) uses the DM-Crypt feature of Linux to provide full disk encryption of the OS disk and data disks. Additionally, it encrypts the temporary disk when using the EncryptFormatAll feature.
+
+Azure Disk Encryption is [integrated with Azure Key Vault](disk-encryption-key-vault) to help you control and manage the disk encryption keys and secrets. For an overview of the service, see [Azure Disk Encryption for Linux VMs](disk-encryption-overview).
+
+## Prerequisites
+
+You can apply disk encryption only to virtual machines of [supported VM sizes and operating systems](disk-encryption-overview#supported-vms-and-operating-systems). You must also meet the following prerequisites:
+
+- [Requirements for VMs](disk-encryption-overview#supported-vms-and-operating-systems)
+- [Networking requirements](disk-encryption-overview#networking-requirements)
+- [Encryption key storage requirements](disk-encryption-overview#encryption-key-storage-requirements)
+
+In all cases, take a [snapshot](snapshot-copy-managed-disk), create a backup, or both before disks are encrypted. Backups ensure that a recovery option is possible if an unexpected failure occurs during encryption. VMs with managed disks require a backup before encryption occurs. Once a backup is made, you can use the [Set-AzVMDiskEncryptionExtension cmdlet](/en-us/powershell/module/az.compute/set-azvmdiskencryptionextension) to encrypt managed disks by specifying the -skipVmBackup parameter. For more information about how to back up and restore encrypted VMs, see the [Azure Backup](/en-us/azure/backup/backup-azure-vms-encryption) article.
+
+## Restrictions
+
+If you previously used Azure Disk Encryption with Microsoft Entra ID to encrypt a virtual machine, you must continue to use this option to encrypt your virtual machine. See [Azure Disk Encryption with Microsoft Entra ID (previous release)](disk-encryption-overview-aad) for details.
+
+When encrypting Linux OS volumes, the VM is unavailable. Avoid SSH sign-ins while the encryption is in progress to prevent problems that block any open files that need to be accessed during the encryption process. To check progress, use the [Get-AzVMDiskEncryptionStatus](/en-us/powershell/module/az.compute/get-azvmdiskencryptionstatus) PowerShell cmdlet or the [vm encryption show](/en-us/cli/azure/vm/encryption#az-vm-encryption-show) CLI command. You can expect this process to take a few hours for a 30-GB OS volume, plus extra time for encrypting data volumes. Data volume encryption time is proportional to the size and quantity of the data volumes unless the `encrypt format all` option is used.
+
+Disabling encryption on Linux VMs is only supported for data volumes. Disabling encryption isn't supported on data or OS volumes if the OS volume is encrypted.
+
+Azure Disk Encryption doesn't work for the following Linux scenarios, features, and technology:
+
+- Encrypting basic tier VM or VMs created through the classic VM creation method.
+- Encrypting v6 series VMs with temporary disks (Ddsv6, Dldsv6, Edsv6, Dadsv6, Daldsv6, Eadsv6, Dpdsv6, Dpldsv6, Epdsv6, or Endsv6). For more information, see the individual pages for each of these VM sizes listed on [Sizes for virtual machines in Azure](../sizes/overview)
+- Encrypting V7 series and newer VM sizes.
+- Disabling encryption on an OS drive or data drive of a Linux VM when the OS drive is encrypted.
+- Encrypting the OS drive for Linux Virtual Machine Scale Sets.
+- Encrypting custom images on Linux VMs.
+- Integration with an on-premises key management system.
+- Azure Files (shared file system).
+- Network File System (NFS).
+- Dynamic volumes.
+- Ephemeral OS disks.
+- Encryption of shared/distributed file systems like (but not limited to): DFS, GFS, DRDB, and CephFS.
+- Moving an encrypted VM to another subscription or region.
+- Creating an image or snapshot of an encrypted VM and using it to deploy more VMs.
+- Kernel Crash Dump (kdump).
+- Oracle ACFS (ASM Cluster File System).
+- NVMe disks such as those on [High performance computing VM sizes](../sizes-hpc) or [Storage optimized VM sizes](../sizes-storage).
+- A VM with "nested mount points," which are multiple mount points in a single path (such as "/1stmountpoint/data/2ndmountpoint").
+- A VM with a data drive mounted on top of an OS folder.
+- A VM on which a root (OS disk) logical volume is extended using a data disk.
+- Resizing of the OS disk.
+- 'L' family storage optimized VM size series.
+- M-series VMs with Write Accelerator disks.
+- Applying ADE to a VM that has disks encrypted with [Encryption at Host](../disk-encryption#encryption-at-host---end-to-end-encryption-for-your-vm-data) or [server-side encryption with customer-managed keys](../disk-encryption) (SSE + CMK). Applying SSE + CMK to a data disk or adding a data disk with SSE + CMK configured to a VM encrypted with ADE is an unsupported scenario as well.
+- Migrating a VM that is encrypted with ADE, or was **ever** encrypted with ADE, to [Encryption at Host](../disk-encryption#encryption-at-host---end-to-end-encryption-for-your-vm-data) or [server-side encryption with customer-managed keys](../disk-encryption).
+- Encrypting VMs in failover clusters.
+- Encryption of [Azure Ultra Disks](../disks-enable-ultra-ssd).
+- Encryption of [Premium SSD v2 disks](../disks-types#premium-ssd-v2-limitations).
+- Encryption of VMs in subscriptions that have the [Secrets should have the specified maximum validity period](https://portal.azure.com/#view/Microsoft_Azure_Policy/PolicyDetailBlade/definitionId/%2Fproviders%2FMicrosoft.Authorization%2FpolicyDefinitions%2F342e8053-e12e-4c44-be01-c3c2f318400f) policy enabled with the [DENY effect](/en-us/azure/governance/policy/concepts/effects).
+
+## Install tools and connect to Azure
+
+You can enable and manage Azure Disk Encryption through the [Azure CLI](/en-us/cli/azure) and [Azure PowerShell](/en-us/powershell/azure/new-azureps-module-az). To do so, you must install the tools locally and connect to your Azure subscription.
+
+# [Azure CLI](#tab/azcliazure)
+The [Azure CLI 2.0](/en-us/cli/azure) is a command-line tool for managing Azure resources. The CLI is designed to flexibly query data, support long-running operations as non-blocking processes, and make scripting easy. You can install it locally by following the steps in [Install the Azure CLI](/en-us/cli/azure/install-azure-cli).
+
+To [Sign in to your Azure account with the Azure CLI](/en-us/cli/azure/authenticate-azure-cli), use the [az login](/en-us/cli/azure/reference-index#az-login) command.
+
+```azurecli
+az login
+```
+
+If you want to select a tenant to sign in under, use:
+
+```azurecli
+az login --tenant <tenant>
+```
+
+If you have multiple subscriptions and want to specify a specific one, get your subscription list with [az account list](/en-us/cli/azure/account#az-account-list) and specify with [az account set](/en-us/cli/azure/account#az-account-set).
+
+```azurecli
+az account list
+az account set --subscription "<subscription name or ID>"
+```
+
+For more information, see [Get started with Azure CLI 2.0](/en-us/cli/azure/get-started-with-azure-cli).
+
+# [Azure PowerShell](#tab/powershellazure)
+The [Azure PowerShell az module](/en-us/powershell/azure/new-azureps-module-az) provides a set of cmdlets that use the [Azure Resource Manager](/en-us/azure/azure-resource-manager/management/overview) model for managing your Azure resources. You can use it in your browser with [Azure Cloud Shell](/en-us/azure/cloud-shell/overview), or you can install it on your local machine by using the instructions in [Install the Azure PowerShell module](/en-us/powershell/azure/install-azure-powershell).
+
+If you already installed it locally, make sure you use the latest version of Azure PowerShell SDK version to configure Azure Disk Encryption. Download the latest version of [Azure PowerShell release](https://github.com/Azure/azure-powershell/releases).
+
+To [Sign in to your Azure account with Azure PowerShell](/en-us/powershell/azure/authenticate-azureps), use the [Connect-AzAccount](/en-us/powershell/module/az.accounts/connect-azaccount) cmdlet.
+
+```powershell
+Connect-AzAccount
+```
+
+If you have multiple subscriptions and want to specify one, use the [Get-AzSubscription](/en-us/powershell/module/Az.Accounts/Get-AzSubscription) cmdlet to list them, followed by the [Set-AzContext](/en-us/powershell/module/az.accounts/set-azcontext) cmdlet:
+
+```powershell
+Set-AzContext -Subscription <SubscriptionId>
+```
+
+Running the [Get-AzContext](/en-us/powershell/module/Az.Accounts/Get-AzContext) cmdlet verifies that the correct subscription is selected.
+
+To confirm the Azure Disk Encryption cmdlets are installed, use the [Get-command](/en-us/powershell/module/microsoft.powershell.core/get-command) cmdlet:
+
+```powershell
+Get-command *diskencryption*
+```
+
+For more information, see [Getting started with Azure PowerShell](/en-us/powershell/azure/get-started-azureps).
+
+---
+
+## Enable encryption on an existing or running Linux VM
+
+In this scenario, you can enable encryption by using the Resource Manager template, PowerShell cmdlets, or CLI commands. If you need schema information for the virtual machine extension, see the [Azure Disk Encryption for Linux extension](../extensions/azure-disk-enc-linux) article.
+
+Important
+
+Take a snapshot or back up a managed disk-based VM instance outside of and before you enable Azure Disk Encryption. You can take a snapshot of the managed disk from the portal or use [Azure Backup](/en-us/azure/backup/backup-azure-vms-encryption). Backups ensure that a recovery option is possible if an unexpected failure occurs during encryption. After you make a backup, use the Set-AzVMDiskEncryptionExtension cmdlet to encrypt managed disks by specifying the -skipVmBackup parameter. The Set-AzVMDiskEncryptionExtension command fails against managed disk-based VMs until you make a backup and specify this parameter.
+
+Encrypting or disabling encryption might cause the VM to reboot.
+
+To disable the encryption, see Disable encryption and remove the encryption extension.
+
+# [Using Azure CLI](#tab/enableadecli)
+You can enable disk encryption on your encrypted VHD by installing and using the [Azure CLI](/en-us/cli/azure/) command-line tool. You can use it in your browser with [Azure Cloud Shell](/en-us/azure/cloud-shell/overview), or you can install it on your local machine and use it in any PowerShell session. To enable encryption on existing or running Linux VMs in Azure, use the following CLI commands:
+
+Use the [az vm encryption enable](/en-us/cli/azure/vm/encryption#az-vm-encryption-show) command to enable encryption on a running virtual machine in Azure.
+
+- **Encrypt a running VM:**
+
+    ```azurecli
+    az vm encryption enable --resource-group "MyVirtualMachineResourceGroup" --name "MySecureVM" --disk-encryption-keyvault "MySecureVault" --volume-type [All|OS|Data]
+    ```
+- **Encrypt a running VM by using KEK:**
+
+    ```azurecli
+    az vm encryption enable --resource-group "MyVirtualMachineResourceGroup" --name "MySecureVM" --disk-encryption-keyvault  "MySecureVault" --key-encryption-key "MyKEK_URI" --key-encryption-keyvault "MySecureVaultContainingTheKEK" --volume-type [All|OS|Data]
+    ```
+
+    Note
+
+    The syntax for the value of disk-encryption-keyvault parameter is the full identifier string: /subscriptions/[subscription-id-guid]/resourceGroups/[resource-group-name]/providers/Microsoft.KeyVault/vaults/[keyvault-name] The syntax for the value of the key-encryption-key parameter is the full URI to the KEK as in: https://[keyvault-name].vault.azure.net/keys/[kekname]/[kek-unique-id]
+- **Verify the disks are encrypted:** To check on the encryption status of a VM, use the [az vm encryption show](/en-us/cli/azure/vm/encryption#az-vm-encryption-show) command.
+
+    ```azurecli
+    az vm encryption show --name "MySecureVM" --resource-group "MyVirtualMachineResourceGroup"
+    ```
+
+To disable the encryption, see Disable encryption and remove the encryption extension.
+
+# [Using PowerShell](#tab/enableadeps)
+Use the [Set-AzVMDiskEncryptionExtension](/en-us/powershell/module/az.compute/set-azvmdiskencryptionextension) cmdlet to enable encryption on a running virtual machine in Azure. Before encrypting the disks, take a [snapshot](snapshot-copy-managed-disk) and back up the VM by using [Azure Backup](/en-us/azure/backup/backup-azure-vms-encryption). The PowerShell scripts to encrypt a running Linux VM already specify the `-skipVmBackup` parameter.
+
+- **Encrypt a running VM:** The following script initializes your variables and runs the Set-AzVMDiskEncryptionExtension cmdlet. The resource group, VM, and key vault, were created as prerequisites. Replace MyVirtualMachineResourceGroup, MySecureVM, and MySecureVault with your values. Modify the -VolumeType parameter to specify which disks you're encrypting.
+
+    ```azurepowershell
+     $KVRGname = 'MyKeyVaultResourceGroup';
+     $VMRGName = 'MyVirtualMachineResourceGroup';
+     $vmName = 'MySecureVM';
+     $KeyVaultName = 'MySecureVault';
+     $KeyVault = Get-AzKeyVault -VaultName $KeyVaultName -ResourceGroupName $KVRGname;
+     $diskEncryptionKeyVaultUrl = $KeyVault.VaultUri;
+     $KeyVaultResourceId = $KeyVault.ResourceId;
+     $sequenceVersion = [Guid]::NewGuid();
+    
+     Set-AzVMDiskEncryptionExtension -ResourceGroupName $VMRGName -VMName $vmName -DiskEncryptionKeyVaultUrl $diskEncryptionKeyVaultUrl -DiskEncryptionKeyVaultId $KeyVaultResourceId -VolumeType '[All|OS|Data]' -SequenceVersion $sequenceVersion -skipVmBackup;
+    ```
+- **Encrypt a running VM by using KEK:** You might need to add the `-VolumeType` parameter if you're encrypting data disks and not the OS disk.
+
+    ```azurepowershell
+     $KVRGname = 'MyKeyVaultResourceGroup';
+     $VMRGName = 'MyVirtualMachineResourceGroup';
+     $vmName = 'MyExtraSecureVM';
+     $KeyVaultName = 'MySecureVault';
+     $keyEncryptionKeyName = 'MyKeyEncryptionKey';
+     $KeyVault = Get-AzKeyVault -VaultName $KeyVaultName -ResourceGroupName $KVRGname;
+     $diskEncryptionKeyVaultUrl = $KeyVault.VaultUri;
+     $KeyVaultResourceId = $KeyVault.ResourceId;
+     $keyEncryptionKeyUrl = (Get-AzKeyVaultKey -VaultName $KeyVaultName -Name $keyEncryptionKeyName).Key.kid;
+     $sequenceVersion = [Guid]::NewGuid();
+    
+     Set-AzVMDiskEncryptionExtension -ResourceGroupName $VMRGName -VMName $vmName -DiskEncryptionKeyVaultUrl $diskEncryptionKeyVaultUrl -DiskEncryptionKeyVaultId $KeyVaultResourceId -KeyEncryptionKeyUrl $keyEncryptionKeyUrl -KeyEncryptionKeyVaultId $KeyVaultResourceId -VolumeType '[All|OS|Data]' -SequenceVersion $sequenceVersion -skipVmBackup;
+    ```
+
+    Note
+
+    The syntax for the value of disk-encryption-keyvault parameter is the full identifier string: /subscriptions/[subscription-id-guid]/resourceGroups/[resource-group-name]/providers/Microsoft.KeyVault/vaults/[keyvault-name] The syntax for the value of the key-encryption-key parameter is the full URI to the KEK as in: https://[keyvault-name].vault.azure.net/keys/[kekname]/[kek-unique-id]
+- **Verify the disks are encrypted:** To check on the encryption status of a VM, use the [Get-AzVmDiskEncryptionStatus](/en-us/powershell/module/az.compute/get-azvmdiskencryptionstatus) cmdlet.
+
+    ```azurepowershell
+    Get-AzVmDiskEncryptionStatus -ResourceGroupName 'MyVirtualMachineResourceGroup' -VMName 'MySecureVM'
+    ```
+
+To disable the encryption, see Disable encryption and remove the encryption extension.
+
+# [Using a Resource Manager template](#tab/enableadearm)
+You can enable disk encryption on an existing or running Linux VM in Azure by using the [Resource Manager template](https://github.com/Azure/azure-quickstart-templates/tree/master/quickstarts/microsoft.compute/encrypt-running-linux-vm-without-aad).
+
+1. Select **Deploy to Azure** on the Azure quickstart template.
+2. Select the subscription, resource group, resource group location, parameters, legal terms, and agreement. Select **Create** to enable encryption on the existing or running VM.
+
+The following table lists Resource Manager template parameters for existing or running VMs:
+
+| Parameter | Description |
+| --- | --- |
+| vmName | Name of the VM to run the encryption operation. |
+| keyVaultName | Name of the key vault that the encryption key should be uploaded to. You can get it by using the cmdlet `(Get-AzKeyVault -ResourceGroupName <MyKeyVaultResourceGroupName>). Vaultname` or the Azure CLI command `az keyvault list --resource-group "MyKeyVaultResourceGroupName"`. |
+| keyVaultResourceGroup | Name of the resource group that contains the key vault. |
+| keyEncryptionKeyURL | URL of the key encryption key that's used to encrypt the encryption key. This parameter is optional if you select **nokek** in the UseExistingKek drop-down list. If you select **kek** in the UseExistingKek drop-down list, you must enter the *keyEncryptionKeyURL* value. |
+| volumeType | Type of volume that the encryption operation is performed on. Valid values are *OS*, *Data*, and *All*. |
+| forceUpdateTag | Pass in a unique value like a GUID every time the operation needs to be force run. |
+| location | Location for all resources. |
+
+For more information about configuring the Linux VM disk encryption template, see [Azure Disk Encryption for Linux](../extensions/azure-disk-enc-linux).
+
+To disable the encryption, see Disable encryption and remove the encryption extension.
+
+---
+
+## Use EncryptFormatAll feature for data disks on Linux VMs
+
+The **EncryptFormatAll** parameter reduces the time for Linux data disks to be encrypted. Partitions meeting certain criteria are formatted, along with their current file systems, then remounted back to where they were before command execution. If you wish to exclude a data disk that meets the criteria, you can unmount it before running the command.
+
+When you run this command, Azure Disk Encryption formats any drives that were previously mounted and starts the encryption layer on top of the now empty drive. When you select this option, Azure Disk Encryption also encrypts the temporary disk attached to the VM. If the temporary disk is reset, Azure Disk Encryption reformats and re-encrypts the VM's temporary disk at the next opportunity. After the resource disk is encrypted, the [Microsoft Azure Linux Agent](../extensions/agent-linux) can't manage the resource disk and enable the swap file, but you can manually configure the swap file.
+
+Warning
+
+Don't use EncryptFormatAll when needed data exists on a VM's data volumes. You can exclude disks from encryption by unmounting them. Try the EncryptFormatAll parameter on a test VM first to understand the feature parameter and its implications before you try it on the production VM. The EncryptFormatAll option formats the data disk and all the data on it is lost. Before proceeding, verify that disks you want to exclude are properly unmounted.  If you're setting this parameter while updating encryption settings, it might lead to a reboot before the actual encryption. In this case, you should remove the disk you don't want formatted from the fstab file. Similarly, you should add the partition you want encrypt-formatted to the fstab file before initiating the encryption operation.
+
+### EncryptFormatAll criteria
+
+The parameter goes through all partitions and encrypts them as long as they meet **all** of the criteria below:
+
+- Is not a root/OS/boot partition
+- Is not already encrypted
+- Is not a BEK volume
+- Is not a RAID volume
+- Is not an LVM volume
+- Is mounted
+
+Encrypt the disks that compose the RAID or LVM volume rather than the RAID or LVM volume.
+
+# [Use the EncryptFormatAll parameter with Azure CLI](#tab/efacli)
+Use the [az vm encryption enable](/en-us/cli/azure/vm/encryption#az-vm-encryption-enable) command to enable encryption on a running virtual machine in Azure.
+
+- **Encrypt a running VM by using EncryptFormatAll:**
+
+    ```azurecli
+    az vm encryption enable --resource-group "MyVirtualMachineResourceGroup" --name "MySecureVM" --disk-encryption-keyvault "MySecureVault" --volume-type "data" --encrypt-format-all
+    ```
+
+# [Use the EncryptFormatAll parameter with a PowerShell cmdlet](#tab/efaps)
+Use the [Set-AzVMDiskEncryptionExtension](/en-us/powershell/module/az.compute/set-azvmdiskencryptionextension) cmdlet with the EncryptFormatAll parameter.
+
+**Encrypt a running VM by using EncryptFormatAll:** As an example, the following script initializes your variables and runs the Set-AzVMDiskEncryptionExtension cmdlet with the EncryptFormatAll parameter. The resource group, VM, and key vault are prerequisites. Replace `MyVirtualMachineResourceGroup`, `MySecureVM`, and `MySecureVault` with your values.
+
+```azurepowershell
+$KVRGname = 'MyKeyVaultResourceGroup';
+$VMRGName = 'MyVirtualMachineResourceGroup';
+$vmName = 'MySecureVM';
+$KeyVaultName = 'MySecureVault';
+$KeyVault = Get-AzKeyVault -VaultName $KeyVaultName -ResourceGroupName $KVRGname;
+$diskEncryptionKeyVaultUrl = $KeyVault.VaultUri;
+$KeyVaultResourceId = $KeyVault.ResourceId;
+
+Set-AzVMDiskEncryptionExtension -ResourceGroupName $VMRGName -VMName $vmName -DiskEncryptionKeyVaultUrl $diskEncryptionKeyVaultUrl -DiskEncryptionKeyVaultId $KeyVaultResourceId -VolumeType "data" -EncryptFormatAll
+```
+
+---
+
+### Use the EncryptFormatAll parameter with Logical Volume Manager (LVM)
+
+We recommend an LVM-on-crypt setup. For detailed instructions about the LVM on crypt configuration, see [Configure LVM and RAID on ADE encrypted devices](/en-us/azure/virtual-machines/linux/how-to-configure-lvm-raid-on-crypt).
+
+## New VMs created from customer-encrypted VHD and encryption keys
+
+In this scenario, you can enable encryption by using PowerShell cmdlets or CLI commands.
+
+Use the instructions in the Azure Disk Encryption sample scripts to prepare pre-encrypted images for Azure. After the image is created, you can use the steps in the next section to create an encrypted Azure VM.
+
+- [Prepare a pre-encrypted Linux VHD](disk-encryption-sample-scripts#prepare-a-pre-encrypted-linux-vhd)
+
+Important
+
+Take a snapshot or back up a managed disk-based VM instance outside of and before you enable Azure Disk Encryption. You can take a snapshot of the managed disk from the portal, or you can use [Azure Backup](/en-us/azure/backup/backup-azure-vms-encryption). Backups ensure that a recovery option is possible if an unexpected failure occurs during encryption. After you make a backup, use the Set-AzVMDiskEncryptionExtension cmdlet to encrypt managed disks by specifying the `-skipVmBackup` parameter. The Set-AzVMDiskEncryptionExtension command fails against managed disk-based VMs until you make a backup and specify this parameter.
+
+Encrypting or disabling encryption might cause the VM to reboot.
+
+### Use Azure PowerShell to encrypt VMs with pre-encrypted VHDs
+
+You can enable disk encryption on your encrypted VHD by using the PowerShell cmdlet [Set-AzVMOSDisk](/en-us/powershell/module/Az.Compute/Set-AzVMOSDisk#examples). This example gives you some common parameters.
+
+```azurepowershell
+$VirtualMachine = New-AzVMConfig -VMName "MySecureVM" -VMSize "Standard_A1"
+$VirtualMachine = Set-AzVMOSDisk -VM $VirtualMachine -Name "SecureOSDisk" -VhdUri "os.vhd" Caching ReadWrite -Linux -CreateOption "Attach" -DiskEncryptionKeyUrl "https://mytestvault.vault.azure.net/secrets/Test1/514ceb769c984379a7e0230bddaaaaaa" -DiskEncryptionKeyVaultId "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myresourcegroup/providers/Microsoft.KeyVault/vaults/mytestvault"
+New-AzVM -VM $VirtualMachine -ResourceGroupName "MyVirtualMachineResourceGroup"
+```
+
+## Enable encryption on a newly added data disk
+
+You can add a new data disk using [az vm disk attach](add-disk), or [through the Azure portal](/en-us/azure/virtual-machines/linux/attach-disk-portal). Before you can encrypt, you need to mount the newly attached data disk first. You must request encryption of the data drive because the drive isn't usable while encryption is in progress.
+
+# [Using Azure CLI](#tab/adedatacli)
+If the VM was previously encrypted with "All", then the `--volume-type` parameter should remain "All". All includes both OS and data disks. If the VM was previously encrypted with a volume type of "OS", then change the `--volume-type` parameter to "All" so that both the OS and the new data disk are included. If the VM was encrypted with only the volume type of "Data", then it can remain "Data" as demonstrated in the following example. Adding and attaching a new data disk to a VM isn't sufficient preparation for encryption. You must also format and properly mount the newly attached disk within the VM before enabling encryption. On Linux, you must mount the disk in `/etc/fstab` with a [persistent block device name](/en-us/troubleshoot/azure/virtual-machines/troubleshoot-device-names-problems).
+
+In contrast to PowerShell syntax, the CLI doesn't require you to provide a unique sequence version when enabling encryption. The CLI automatically generates and uses its own unique sequence version value.
+
+- **Encrypt data volumes of a running VM:**
+
+    ```azurecli
+    az vm encryption enable --resource-group "MyVirtualMachineResourceGroup" --name "MySecureVM" --disk-encryption-keyvault "MySecureVault" --volume-type "Data"
+    ```
+- **Encrypt data volumes of a running VM by using KEK:**
+
+    ```azurecli
+    az vm encryption enable --resource-group "MyVirtualMachineResourceGroup" --name "MySecureVM" --disk-encryption-keyvault  "MySecureVault" --key-encryption-key "MyKEK_URI" --key-encryption-keyvault "MySecureVaultContainingTheKEK" --volume-type "Data"
+    ```
+
+# [Using Azure PowerShell](#tab/adedataps)
+When you use PowerShell to encrypt a new disk for Linux, specify a new sequence version. The sequence version must be unique. The following script generates a GUID for the sequence version. Before you encrypt disks, take a [snapshot](snapshot-copy-managed-disk) and back up the VM by using [Azure Backup](/en-us/azure/backup/backup-azure-vms-encryption). The PowerShell scripts to encrypt a newly added data disk already specify the `-skipVmBackup` parameter.
+
+- **Encrypt data volumes of a running VM:** The following script initializes your variables and runs the Set-AzVMDiskEncryptionExtension cmdlet. Create the resource group, VM, and key vault as prerequisites before running the script. Replace MyVirtualMachineResourceGroup, MySecureVM, and MySecureVault with your values. Acceptable values for the -VolumeType parameter are All, OS, and Data. If the VM was previously encrypted with a volume type of "OS" or "All", then the -VolumeType parameter should be changed to "All" so that both the OS and the new data disk are included.
+
+    ```azurepowershell
+    $KVRGname = 'MyKeyVaultResourceGroup';
+    $VMRGName = 'MyVirtualMachineResourceGroup';
+    $vmName = 'MySecureVM';
+    $KeyVaultName = 'MySecureVault';
+    $KeyVault = Get-AzKeyVault -VaultName $KeyVaultName -ResourceGroupName $KVRGname;
+    $diskEncryptionKeyVaultUrl = $KeyVault.VaultUri;
+    $KeyVaultResourceId = $KeyVault.ResourceId;
+    $sequenceVersion = [Guid]::NewGuid();
+    
+    Set-AzVMDiskEncryptionExtension -ResourceGroupName $VMRGName -VMName $vmName -DiskEncryptionKeyVaultUrl $diskEncryptionKeyVaultUrl -DiskEncryptionKeyVaultId $KeyVaultResourceId -VolumeType 'data' –SequenceVersion $sequenceVersion -skipVmBackup;
+    ```
+- **Encrypt data volumes of a running VM by using KEK:** Acceptable values for the `-VolumeType` parameter are `All`, `OS`, and `Data`. If the VM was previously encrypted with a volume type of `OS` or `All`, change the `-VolumeType` parameter to `All` so that both the OS and the new data disk are included.
+
+    ```azurepowershell
+     $KVRGname = 'MyKeyVaultResourceGroup';
+     $VMRGName = 'MyVirtualMachineResourceGroup';
+     $vmName = 'MyExtraSecureVM';
+     $KeyVaultName = 'MySecureVault';
+     $keyEncryptionKeyName = 'MyKeyEncryptionKey';
+     $KeyVault = Get-AzKeyVault -VaultName $KeyVaultName -ResourceGroupName $KVRGname;
+     $diskEncryptionKeyVaultUrl = $KeyVault.VaultUri;
+     $KeyVaultResourceId = $KeyVault.ResourceId;
+     $keyEncryptionKeyUrl = (Get-AzKeyVaultKey -VaultName $KeyVaultName -Name $keyEncryptionKeyName).Key.kid;
+     $sequenceVersion = [Guid]::NewGuid();
+    
+     Set-AzVMDiskEncryptionExtension -ResourceGroupName $VMRGName -VMName $vmName -DiskEncryptionKeyVaultUrl $diskEncryptionKeyVaultUrl -DiskEncryptionKeyVaultId $KeyVaultResourceId -KeyEncryptionKeyUrl $keyEncryptionKeyUrl -KeyEncryptionKeyVaultId $KeyVaultResourceId -VolumeType 'data' –SequenceVersion $sequenceVersion -skipVmBackup;
+    ```
+
+    Note
+
+    The syntax for the value of disk-encryption-keyvault parameter is the full identifier string: /subscriptions/[subscription-id-guid]/resourceGroups/[KVresource-group-name]/providers/Microsoft.KeyVault/vaults/[keyvault-name] The syntax for the value of the key-encryption-key parameter is the full URI to the KEK as in: https://[keyvault-name].vault.azure.net/keys/[kekname]/[kek-unique-id]
+
+---
+
+## Disable encryption and remove the encryption extension
+
+You can disable Azure Disk Encryption, and you can remove the Azure Disk Encryption extension. Disabling and removing are two distinct operations.
+
+To remove ADE, first disable encryption and then remove the extension. If you remove the encryption extension without disabling ADE, the disks remain encrypted. If you disable encryption **after** removing the extension, the extension is reinstalled (to perform the decrypt operation) and must be removed a second time.
+
+Warning
+
+You can't disable encryption if the OS disk is encrypted. (OS disks are encrypted when the original encryption operation specifies `volumeType=ALL` or `volumeType=OS`.)
+
+Disabling encryption works only when data disks are encrypted but the OS disk isn't.
+
+### Disable encryption
+
+You can disable encryption by using Azure PowerShell, the Azure CLI, or with a Resource Manager template. Disabling encryption doesn't remove the extension (see Remove the encryption extension).
+
+- **Disable disk encryption with Azure PowerShell:** To disable the encryption, use the [Disable-AzVMDiskEncryption](/en-us/powershell/module/az.compute/disable-azvmdiskencryption) cmdlet.
+
+    ```azurepowershell
+    Disable-AzVMDiskEncryption -ResourceGroupName "MyVirtualMachineResourceGroup" -VMName "MySecureVM" -VolumeType "data"
+    ```
+- **Disable encryption with the Azure CLI:** To disable encryption, use the [az vm encryption disable](/en-us/cli/azure/vm/encryption#az-vm-encryption-disable) command.
+
+    ```azurecli
+    az vm encryption disable --name "MySecureVM" --resource-group "MyVirtualMachineResourceGroup" --volume-type "data"
+    ```
+- **Disable encryption with a Resource Manager template:**
+
+    1. Select **Deploy to Azure** from the [Disable disk encryption on running Linux VM](https://github.com/Azure/azure-quickstart-templates/tree/master/quickstarts/microsoft.compute/decrypt-running-linux-vm-without-aad) template.
+    2. Select the subscription, resource group, location, VM, volume type, legal terms, and agreement.
+    3. Select **Purchase** to disable disk encryption on a running Linux VM.
+
+Warning
+
+After decryption starts, don't interfere with the process.
+
+To check the progress of decryption, use the [Get-AzVMDiskEncryptionStatus](/en-us/powershell/module/az.compute/get-azvmdiskencryptionstatus) PowerShell cmdlet or the [az vm encryption show](/en-us/cli/azure/vm/encryption#az-vm-encryption-show) CLI command. After the decryption process is complete, you can remove the encryption extension.
+
+### Remove the encryption extension
+
+If you want to decrypt your disks and remove the encryption extension, you must disable encryption **before** removing the extension; see disable encryption.
+
+Use Azure PowerShell or the Azure CLI to remove the encryption extension.
+
+- **Remove the encryption extension with Azure PowerShell:** Use the [Remove-AzVMDiskEncryptionExtension](/en-us/powershell/module/az.compute/remove-azvmdiskencryptionextension) cmdlet.
+
+    ```azurepowershell
+    Remove-AzVMDiskEncryptionExtension -ResourceGroupName "MyVirtualMachineResourceGroup" -VMName "MySecureVM"
+    ```
+- **Remove the encryption extension with the Azure CLI:** Use the [az vm extension delete](/en-us/cli/azure/vm/extension#az-vm-extension-delete) command.
+
+    ```azurecli
+    az vm extension delete -g "MyVirtualMachineResourceGroup" --vm-name "MySecureVM" -n "AzureDiskEncryptionForLinux"
+    ```

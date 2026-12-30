@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Group and view documents in a review set in eDiscovery (Premium) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-view-documents-in-review-set
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Choose how you group and view content in eDiscovery (Premium) review sets, including specialized viewers to examine details about individual items.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2024-10-31T00:00:00.0000000Z
-ROBOTS: NOINDEX, NOFOLLOW
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-ms.custom: seo-marvel-mar2020
-locale: en-us
-document_id: 704023c7-0616-2188-4077-3e06e0ddb9a5
-document_version_independent_id: 704023c7-0616-2188-4077-3e06e0ddb9a5
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ediscovery-view-documents-in-review-set.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ediscovery-view-documents-in-review-set
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ediscovery-view-documents-in-review-set.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-view-documents-in-review-set
 platformId: 02e6f0a0-88b4-e69d-39b2-a2b3c36fc94c
 ---
 
-# Group and view documents in a review set in eDiscovery (Premium) | Microsoft Learn
+# Group and view documents in a review set in eDiscovery (Premium)
 
 Caution
 

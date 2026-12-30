@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Customize a built-in sensitive information type | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-customize-a-built-in-sensitive-information-type
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-26T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-sensitive-information-types
-ms.collection:
-- purview-compliance
-search.appverid:
-- MOE150
-- MET150
-ms.custom: seo-marvel-apr2020, msecd-doc-authoring-1014
 description: Learn how to customize a built-in sensitive information type by modifying its XML rule package to better match your organization's detection needs.
-ai-usage: ai-assisted
-locale: en-us
-document_id: 08e57959-d08f-f5ba-9048-036b501d9627
-document_version_independent_id: 08e57959-d08f-f5ba-9048-036b501d9627
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-customize-a-built-in-sensitive-information-type.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-customize-a-built-in-sensitive-information-type
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-customize-a-built-in-sensitive-information-type.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-customize-a-built-in-sensitive-information-type
 platformId: 64abbc34-9543-e282-2753-674659642b77
 ---
 
-# Customize a built-in sensitive information type | Microsoft Learn
+# Customize a built-in sensitive information type
 
 When looking for sensitive information in content, you need to describe that information in what's called a *rule*. Microsoft Purview Data Loss Prevention (DLP) includes rules for the most common sensitive information types (SITs). You can use these rules right away. To use them, you must include them in a policy. You can adjust these built-in rules to meet your organization's specific needs by creating a custom sensitive information type. This topic shows you how to customize the XML file that contains the existing rule collection so you can detect a wider range of potential credit card information.
 

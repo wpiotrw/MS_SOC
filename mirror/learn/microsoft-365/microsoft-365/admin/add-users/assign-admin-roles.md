@@ -1,83 +1,22 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Assign admin roles in the Microsoft 365 admin center - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/assign-admin-roles?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
+title: Assign admin roles in the Microsoft 365 admin center | Microsoft Learn
 description: Learn how to assign administrator roles to a user or multiple users in your organization so that they can perform specific tasks in the Microsoft 365 admin center.
-customer intent: As an admin, I want to assign specific roles to users so that they can perform designated tasks in the Microsoft 365 admin center.
-f1.keywords:
-- NOCSH
-ms.author: heidip
-author: MicrosoftHeidi
-manager: dansimp
-ms.date: 2026-01-06T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: m365-core
-ms.subservice: identity
-ms.localizationpriority: medium
-ms.collection:
-- Tier1
-- scotvorg
-- M365-subscription-management
-- Adm_O365
-- Adm_TOC
-ms.custom:
-- MSStore_Link
-- okr_smb
-- TRN_M365B
-- OKR_SMB_Videos
-- AdminSurgePortfolio
-- AdminTemplateSet
-- adminvideo
-- user-accounts
-locale: en-us
-document_id: 2d29992b-3923-dee5-80ce-d2f6d742a22d
-document_version_independent_id: 69b84bff-490f-7e75-51fd-b1f0e77dc247
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/add-users/assign-admin-roles.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/add-users/assign-admin-roles
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/identity/assign-admin-roles?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/add-users/assign-admin-roles.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-platformId: 00ab3b2b-2355-876c-661e-c17144cfba79
+platformId: 086eb8ea-08f3-84bb-ce64-75493d42d5bf
 ---
 
-# Assign admin roles in the Microsoft 365 admin center - Microsoft 365 admin | Microsoft Learn
+# Assign admin roles in the Microsoft 365 admin center
 
-A Microsoft 365 subscription comes with a set of administrator roles that you can assign to users in your organization by using the [Microsoft 365 admin center](https://admin.microsoft.com). Each administrator role maps to common business functions and gives people in your organization permissions to do specific tasks in the admin centers. For more information, see [About administrator roles](about-admin-roles).
+A Microsoft 365 subscription comes with a set of administrator roles that you can assign to users in your organization by using the [Microsoft 365 admin center](https://admin.microsoft.com). Each administrator role maps to common business functions and gives people in your organization permissions to do specific tasks in the admin centers. For more information, see [About administrator roles](../admin-center/about-admin-roles).
 
 Important
 
 If you're the one who purchased your organization's Microsoft 365 for business subscription, you're the [Global Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#global-administrator) by default. This role gives you unlimited control over the products in your subscriptions and access to most data. The Global Administrator role is a highly privileged role. As a best practice, make sure to limit the number of people in your organization who have the Global Administrator role assigned.
 
-When you add new users, if you don't assign them an administrator role, they're assigned a user role. Users don't have administrator privileges to any of the Microsoft admin centers. Remember also to [assign licenses](../manage/assign-licenses-to-users) when you add new users.
+When you add new users, if you don't assign them an administrator role, they're assigned a user role. Users don't have administrator privileges to any of the Microsoft admin centers. Remember also to [assign licenses](/en-us/microsoft-365/admin/manage/assign-licenses-to-users) when you add new users.
 
 If you need help with administrative tasks, you can assign an administrator role to a trusted user. In keeping with [best practices](/en-us/entra/identity/role-based-access-control/best-practices), assign the role that's needed to complete specific tasks. For example, if you need someone to help reset user passwords, assign them the [Password Administrator role](/en-us/entra/identity/role-based-access-control/permissions-reference#password-administrator) and not the Global Administrator role.
 
@@ -132,7 +71,7 @@ When you sign up for Microsoft 365 for business for your organization, you're au
 
 ## Assign administrator roles to multiple users
 
-If you know PowerShell, see [Assign roles to user accounts with PowerShell](../../enterprise/assign-roles-to-user-accounts-with-microsoft-365-powershell). It's ideal for assigning roles to hundreds of users.
+If you know PowerShell, see [Assign roles to user accounts with PowerShell](assign-roles-to-user-accounts-with-microsoft-365-powershell). It's ideal for assigning roles to hundreds of users.
 
 Use the following instructions to assign roles to tens of users.
 
@@ -140,7 +79,7 @@ Use the following instructions to assign roles to tens of users.
 
 You can export the administrator list and search and filter by role.
 
-![Screenshot: Export your list of administrator roles, search for roles and filter by role.](../../media/export-search-filter-roles.jpg)
+![Screenshot: Export your list of administrator roles, search for roles and filter by role.](media/assign-admin-roles/export-search-filter-roles.jpg)
 
 - Use **Export admin list** to get a full list of all the administrator users in your organization. The list is stored in an Excel .csv file.
 - Use **Search** to search for an administrator role and see your users who are assigned to that role.
@@ -163,4 +102,4 @@ In the admin center:
 
 - Select up to three roles and choose **Compare roles** to see the permissions each role has.
 
-![A figure that shows a comparison of administrator roles.](../../media/compare-roles-list.png)
+![A figure that shows a comparison of administrator roles.](media/assign-admin-roles/compare-roles-list.png)

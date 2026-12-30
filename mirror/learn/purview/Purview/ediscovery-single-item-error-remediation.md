@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Single item error remediation | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-single-item-error-remediation
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: You can fix a processing error in a document in a review set in eDiscovery (Premium) without having to follow the bulk error remediation process.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2024-10-31T00:00:00.0000000Z
-ROBOTS: NOINDEX, NOFOLLOW
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-ms.custom: sfi-image-nochange
-locale: en-us
-document_id: a87177b9-ac49-a333-6b46-c49737485406
-document_version_independent_id: a87177b9-ac49-a333-6b46-c49737485406
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ediscovery-single-item-error-remediation.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ediscovery-single-item-error-remediation
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ediscovery-single-item-error-remediation.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-single-item-error-remediation
 platformId: 17d1f719-f07f-b085-1cad-51bcbad98f7c
 ---
 
-# Single item error remediation | Microsoft Learn
+# Single item error remediation
 
 Caution
 

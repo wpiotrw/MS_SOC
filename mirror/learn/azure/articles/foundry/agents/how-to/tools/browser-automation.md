@@ -1,61 +1,11 @@
 ---
-layout: Conceptual
 title: Automate browser tasks with Foundry agents - Microsoft Foundry | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/browser-automation
-breadcrumb_path: ../../../../breadcrumb/azure-ai/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/133/azure
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure-ai-foundry
-ms.suite: office
-author: sdgilley
-learn_banner_products:
-- azure
-manager: mcleans
-ms.author: sgilley
-ms.collection: ce-skilling-ai-copilot
-ms.update-cycle: 90-days
-ms.service: microsoft-foundry
 description: Automate web browsing tasks with the Browser automation tool in Microsoft Foundry agents. Create isolated Playwright sessions for navigation and form filling.
-services: cognitive-services
-ms.subservice: foundry-agent-service
-ms.topic: how-to
-ms.date: 2026-10-29T00:00:00.0000000Z
-reviewer: lindazqli
-ms.reviewer: zhuoqunli
-ms.custom: azure-ai-agents, dev-focus, pilot-ai-workflow-jan-2026, doc-kit-assisted
-ai-usage: ai-assisted
-locale: en-us
-document_id: 109d955c-c481-1456-c22b-bca982183ee8
-document_version_independent_id: bd02d1c9-6ec5-2f8b-786e-632b0645a21b
-original_content_git_url: https://github.com/MicrosoftDocs/azure-ai-docs-pr/blob/live/articles/foundry/agents/how-to/tools/browser-automation.md
-site_name: Docs
-depot_name: Learn.azure-ai
-page_type: conceptual
-toc_rel: ../../../toc.json
-asset_id: foundry/agents/how-to/tools/browser-automation
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/foundry/agents/how-to/tools/browser-automation.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43093068-2dda-408b-b3fe-dfd705c84f78
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/97159432-14a9-4307-a469-d2f2c75f0e33
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e453d60d-ba7e-43bc-8028-ec38e6b62512
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://authoring-docs-microsoft.poolparty.biz/devrel/50565c62-5f6b-4687-be38-323113c72c2e
+canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/browser-automation
 platformId: 56e49b87-e066-9ae8-6684-8c2261a9b726
 ---
 
-# Automate browser tasks with Foundry agents - Microsoft Foundry | Microsoft Learn
+# Automate browser tasks with Foundry agents - Microsoft Foundry
 
 Browser automation tool is a generally available (GA) service that lets Microsoft Foundry agents navigate websites, read information, and interact with web applications through a managed remote browser. Powered by Azure Playwright Workspaces, it gives secure, reliable, and isolated browser sessions as part of its managed browser infrastructure. The service is scalable with concurrent browser sessions to meet your agentic needs.
 
@@ -170,7 +120,7 @@ For your first run:
 2. **Add:** Add Browser automation tool to your agent.
 3. **Run:** Submit a task, watch in Live View, and verify the result.
 
-Follow the [quickstart](browser-automation-prompt-agent-quickstart) for setup and a runnable example.
+For setup and a runnable example, follow the quickstart for your agent type: [prompt agent](browser-automation-prompt-agent-quickstart), [prompt agent with the Copilot harness](browser-automation-copilot-harness-quickstart), or [hosted agent](browser-automation-hosted-agent-quickstart).
 
 ## Supported scenarios and limitations
 

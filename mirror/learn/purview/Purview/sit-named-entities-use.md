@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Use named entities in DLP policies | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-named-entities-use
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-26T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-sensitive-information-types
-ms.collection:
-- purview-compliance
 description: Apply named entities in Microsoft Purview DLP policies to improve detection of sensitive data such as person names and physical addresses. Includes prerequisites, supported locations, and best practices.
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: b5fb27a4-8219-8ce6-1a35-210e64fa3a8b
-document_version_independent_id: b5fb27a4-8219-8ce6-1a35-210e64fa3a8b
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-named-entities-use.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-named-entities-use
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-named-entities-use.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1e69816a-aaaa-474e-a36f-3ec7790fadc3
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ae012320-d2b3-47d8-abdc-898a64d069a9
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-named-entities-use
 platformId: 8948b9d3-a1ed-c0bd-a693-c0c225a7b8ef
 ---
 
-# Use named entities in DLP policies | Microsoft Learn
+# Use named entities in DLP policies
 
 Read through [Named entities in sensitive information types](sit-named-entities-learn) before you start to use named entity SITs.
 

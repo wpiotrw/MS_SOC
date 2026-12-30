@@ -1,59 +1,13 @@
 ---
-layout: Conceptual
-monikers:
-- graph-rest-1.0
-defaultMoniker: graph-rest-1.0
-versioningType: Ranged
 title: user resource type - Microsoft Graph v1.0 | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/graph/api/resources/user?view=graph-rest-1.0
-config_moniker_range: '>= graph-rest-1.0'
-feedback_system: Standard
-feedback_product_url: https://developer.microsoft.com/graph/support
-author: yyuank
-ms.author: MSGraphDocsVteam
-ms.suite: microsoft-graph
-ms.subservice: entra-users
-uhfHeaderId: MSDocsHeader-MSGraph
-toc_preview: true
-recommendations: false
-breadcrumb_path: /graph/ref-breadcrumb/toc.json
-ms.service: microsoft-graph
-ms.topic: reference
 description: Represents a Microsoft Entra user account. Inherits from directoryObject.
-ms.reviewer: iamut
-ms.localizationpriority: high
-doc_type: resourcePageType
-ms.date: 2026-11-02T00:00:00.0000000Z
-ms.custom: sfi-ga-blocked
-locale: en-us
-document_id: 71215894-d1c8-8d36-9dbb-adb35cfbc5f9
-document_version_independent_id: 34e2e6e4-578a-9309-ebcf-94b640dc4e4c
-original_content_git_url: https://github.com/microsoftgraph/microsoft-graph-docs/blob/live/api-reference/v1.0/resources/user.md
-default_moniker: graph-rest-1.0
-site_name: Docs
-depot_name: MSDN.microsoft-graph-ref
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: api/resources/user
-moniker_range_name: 107bf06837724705de50667b407c0197
+canonicalUrl: https://learn.microsoft.com/en-us/graph/api/resources/user?view=graph-rest-1.0
 monikers:
 - graph-rest-1.0
-item_type: Content
-source_path: api-reference/v1.0/resources/user.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5fc61396-d075-4560-aece-fdbda73d243f
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57eae307-c3a1-4cac-b645-1a899934bac8
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ad9437c1-8cda-4537-ad69-b4b263652e13
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ee561821-1ac7-45a8-9409-6ba5eb7a5b97
 platformId: 30eaedf7-34ae-3902-a5c5-5d3456ba1c36
 ---
 
-# user resource type - Microsoft Graph v1.0 | Microsoft Learn
+# user resource type - Microsoft Graph v1.0
 
 Namespace: microsoft.graph
 
@@ -262,16 +216,16 @@ Specific usage of `$filter` and the `$search` query parameter is supported only 
 | mobilePhone | String | The primary cellular telephone number for the user. Read-only for users synced from the on-premises directory. Maximum length is 64 characters. Returned by default. Supports `$filter` (`eq`, `ne`, `not`, `ge`, `le`, `in`, `startsWith`, and `eq` on `null` values) and `$search`. This property is subject to [sensitive action restrictions](/en-us/graph/api/resources/users#sensitive-actions); only specific privileged administrator roles can update it. |
 | mySite | String | The URL for the user's site. Requires `$select` to retrieve. |
 | officeLocation | String | The office location in the user's place of business. Returned by default. Supports `$filter` (`eq`, `ne`, `not`, `ge`, `le`, `in`, `startsWith`, and `eq` on `null` values). |
-| onPremisesDistinguishedName | String | Contains the on-premises Active Directory `distinguished name` or `DN`. The property is only populated for customers who are synchronizing their on-premises directory to Microsoft Entra ID via Microsoft Entra Connect. Read-only. Requires `$select` to retrieve. |
-| onPremisesDomainName | String | Contains the on-premises `domainFQDN`, also called dnsDomainName synchronized from the on-premises directory. The property is only populated for customers who are synchronizing their on-premises directory to Microsoft Entra ID via Microsoft Entra Connect. Read-only. Requires `$select` to retrieve. |
+| onPremisesDistinguishedName | String | Contains the on-premises Active Directory `distinguished name` or `DN`. |
+| onPremisesDomainName | String | Contains the on-premises **domainFQDN**, also called **dnsDomainName** synchronized from the on-premises directory. |
 | onPremisesExtensionAttributes | [onPremisesExtensionAttributes](onpremisesextensionattributes) | Contains extensionAttributes1-15 for the user. These extension attributes are also known as Exchange custom attributes 1-15. Each attribute can store up to 1024 characters. - For an **onPremisesSyncEnabled** user, the source of authority for this set of properties is the on-premises and is read-only.<br>- For a cloud-only user (where **onPremisesSyncEnabled** is `false`), these properties can be set during the creation or update of a user object.<br>- For a cloud-only user previously synced from on-premises Active Directory, these properties are read-only in Microsoft Graph but can be fully managed through the Exchange Admin Center or the Exchange Online V2 module in PowerShell.<br> Requires `$select` to retrieve. Supports `$filter` (`eq`, `ne`, `not`, `in`). |
 | onPremisesImmutableId | String | This property is used to associate an on-premises Active Directory user account to their Microsoft Entra user object. This property must be specified when creating a new user account in the Graph if you're using a federated domain for the user's **userPrincipalName** (UPN) property. **NOTE:** The **$** and **\_** characters can't be used when specifying this property. Requires `$select` to retrieve. Supports `$filter` (`eq`, `ne`, `not`, `ge`, `le`, `in`). This property is subject to [sensitive action restrictions](/en-us/graph/api/resources/users#sensitive-actions); only specific privileged administrator roles can update it. |
 | onPremisesLastSyncDateTime | DateTimeOffset | Indicates the last time at which the object was synced with the on-premises directory; for example: `2013-02-16T03:04:54Z`. The Timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2014 is `2014-01-01T00:00:00Z`. Read-only. Requires `$select` to retrieve. Supports `$filter` (`eq`, `ne`, `not`, `ge`, `le`, `in`). |
 | onPremisesProvisioningErrors | [onPremisesProvisioningError](onpremisesprovisioningerror) collection | Errors when using Microsoft synchronization product during provisioning. Requires `$select` to retrieve. Supports `$filter` (`eq`, `not`, `ge`, `le`). |
-| onPremisesSamAccountName | String | Contains the on-premises `samAccountName` synchronized from the on-premises directory. The property is only populated for customers who are synchronizing their on-premises directory to Microsoft Entra ID via Microsoft Entra Connect. Read-only. Requires `$select` to retrieve. Supports `$filter` (`eq`, `ne`, `not`, `ge`, `le`, `in`, `startsWith`). |
-| onPremisesSecurityIdentifier | String | Contains the on-premises security identifier (SID) for the user that was synchronized from on-premises to the cloud. Read-only. Requires `$select` to retrieve. Supports `$filter` (`eq` including on `null` values). |
+| onPremisesSamAccountName | String | Contains the on-premises `sAMAccountName` synchronized from the on-premises directory.  Supports `$filter` (`eq`, `ne`, `not`, `ge`, `le`, `in`, `startsWith`). |
+| onPremisesSecurityIdentifier | String | Contains the on-premises security identifier (SID) for the user synchronized from on-premises to the cloud. Must be in the format of SID, such as "S-1-5-21-1180699209-877415012-3182824384-1006". Supports `$filter` (`eq` including on `null` values). |
 | onPremisesSyncEnabled | Boolean | `true` if this user object is currently being synced from an on-premises Active Directory (AD); otherwise the user isn't being synced and can be managed in Microsoft Entra ID. Read-only. Requires `$select` to retrieve. Supports `$filter` (`eq`, `ne`, `not`, `in`, and `eq` on `null` values). |
-| onPremisesUserPrincipalName | String | Contains the on-premises `userPrincipalName` synchronized from the on-premises directory. The property is only populated for customers who are synchronizing their on-premises directory to Microsoft Entra ID via Microsoft Entra Connect. Read-only. Requires `$select` to retrieve. Supports `$filter` (`eq`, `ne`, `not`, `ge`, `le`, `in`, `startsWith`). |
+| onPremisesUserPrincipalName | String | Contains the on-premises `userPrincipalName` synchronized from the on-premises directory. Supports `$filter` (`eq`, `ne`, `not`, `ge`, `le`, `in`, `startsWith`). |
 | otherMails | String collection | A list of other email addresses for the user; for example: `["bob@contoso.com", "Robert@fabrikam.com"]`. Can store up to 250 values, each with a limit of 250 characters. NOTE: This property can't contain accent characters. Requires `$select` to retrieve. Supports `$filter` (`eq`, `not`, `ge`, `le`, `in`, `startsWith`, `endsWith`, `/$count eq 0`, `/$count ne 0`). This property is subject to [sensitive action restrictions](/en-us/graph/api/resources/users#sensitive-actions); only specific privileged administrator roles can update it. |
 | passwordPolicies | String | Specifies password policies for the user. This value is an enumeration with one possible value being `DisableStrongPassword`, which allows weaker passwords than the default policy to be specified. `DisablePasswordExpiration` can also be specified. The two might be specified together; for example: `DisablePasswordExpiration, DisableStrongPassword`. Requires `$select` to retrieve. For more information on the default password policies, see [Microsoft Entra password policies](/en-us/azure/active-directory/authentication/concept-sspr-policy#password-policies-that-only-apply-to-cloud-user-accounts). Supports `$filter` (`ne`, `not`, and `eq` on `null` values). |
 | passwordProfile | [passwordProfile](passwordprofile) | Specifies the password profile for the user. The profile contains the user's password. This property is required when a user is created. The password in the profile must satisfy minimum requirements as specified by the **passwordPolicies** property. By default, a strong password is required. Requires `$select` to retrieve. Supports `$filter` (`eq`, `ne`, `not`, `in`, and `eq` on `null` values). To update this property: - *User-PasswordProfile.ReadWrite.All* is the least privileged permission to update this property.<br>- In delegated scenarios, the *User Administrator*[Microsoft Entra role](/en-us/entra/identity/role-based-access-control/permissions-reference?toc=%2Fgraph%2Ftoc.json) is the least privileged admin role supported to update this property for nonadmin users. *Privileged Authentication Administrator* is the least privileged role that's allowed to update this property for *all* administrators in the tenant. In general, the signed-in user must have a higher privileged administrator role as indicated in [Who can reset passwords](users#who-can-reset-passwords).<br>- In app-only scenarios, the calling app must be assigned a supported permission *and* at least the *User Administrator*[Microsoft Entra role](/en-us/entra/identity/role-based-access-control/permissions-reference?toc=%2Fgraph%2Ftoc.json). This property is also subject to [sensitive action restrictions](/en-us/graph/api/resources/users#sensitive-actions). |
@@ -398,7 +352,7 @@ For example: Cameron is the administrator of a directory for an elementary schoo
 | planner | [plannerUser](planneruser) | Entry-point to the Planner resource that might exist for a user. Read-only. |
 | registeredDevices | [directoryObject](directoryobject) collection | Devices that are registered for the user. Read-only. Nullable. Supports `$expand` and returns up to 100 objects. |
 | solutions | [userSolutionRoot](usersolutionroot) | The identifier that relates the user to the working time schedule triggers. Read-Only. Nullable |
-| sponsorOf | [directoryObject](directoryobject) collection | Directory objects that this user sponsors, such as guest users, agent users, agent blueprints, agent blueprint principals, and agent identities. If the user is a member of a group that's a sponsor, the objects sponsored by that group are also included. Read-only. Nullable. Supports `$filter`, `$count`, `$select`, `$expand`, `$top`, and `$skip`. |
+| sponsorOf | [directoryObject](directoryobject) collection | Directory objects that this user sponsors, such as guest users, agent users, agent blueprints, agent blueprint principals, and agent identities. If the user is a member of a group that's a sponsor, the objects sponsored by that group are also included. Read-only. Nullable. Supports `$filter`, `$count`, `$select`, `$expand`, and `$top`. |
 | sponsors | [directoryObject](directoryobject) collection | The users and groups responsible for this guest's privileges in the tenant and keeping the guest's information and access updated. (HTTP Methods: GET, POST, DELETE.). Supports `$expand`. |
 | teamwork | [userTeamwork](userteamwork) | A container for Microsoft Teams features available for the user. Read-only. Nullable. |
 | todo | [todo](todo) | Represents the To Do services available to a user. |

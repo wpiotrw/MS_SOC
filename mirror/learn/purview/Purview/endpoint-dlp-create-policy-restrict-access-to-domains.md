@@ -1,59 +1,11 @@
 ---
-layout: Conceptual
 title: Help prevent risky user activity by monitoring or restricting access to sensitive service domains | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/endpoint-dlp-create-policy-restrict-access-to-domains
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-26T00:00:00.0000000Z
-audience: ITPro
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- highpri
-- tier1
-- M365-security-compliance
-- m365solution-mip
-- m365initiative-compliance
-ms.custom: admindeeplinkCOMPLIANCE, msecd-doc-authoring-1014
-search.appverid:
-- MET150
 description: DLP policy creation scenario to prevent risky user activity by monitoring or restricting access to sensitive service domains.
-ai-usage: ai-assisted
-locale: en-us
-document_id: 6ee6f0f4-ad2c-6bf8-5df2-8e2a237f1769
-document_version_independent_id: 6ee6f0f4-ad2c-6bf8-5df2-8e2a237f1769
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/endpoint-dlp-create-policy-restrict-access-to-domains.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: endpoint-dlp-create-policy-restrict-access-to-domains
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/endpoint-dlp-create-policy-restrict-access-to-domains.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/07bb3e10-d135-43ff-bc8b-360497cb39fa
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5287f575-02f0-405f-92b7-800456526b0c
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/12e559b9-eaf6-4aee-9af7-62334e15f863
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/06e86142-34c2-4b94-ab9c-9477c21f7152
+canonicalUrl: https://learn.microsoft.com/en-us/purview/endpoint-dlp-create-policy-restrict-access-to-domains
 platformId: 43da2ff2-5ffc-3445-f221-50f6058ba66f
 ---
 
-# Help prevent risky user activity by monitoring or restricting access to sensitive service domains | Microsoft Learn
+# Help prevent risky user activity by monitoring or restricting access to sensitive service domains
 
 ## Overview
 

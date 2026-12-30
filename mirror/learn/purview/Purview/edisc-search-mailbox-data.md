@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Find and delete email messages in eDiscovery | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-search-mailbox-data
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Use eDiscovery and PowerShell to search for and delete email messages in your organization.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-19T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: 4f28c70b-b6c9-192f-dc1c-ac39e0088c05
-document_version_independent_id: 4f28c70b-b6c9-192f-dc1c-ac39e0088c05
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/edisc-search-mailbox-data.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: edisc-search-mailbox-data
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/edisc-search-mailbox-data.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-search-mailbox-data
 platformId: aa91d713-3850-f6bb-11d6-8bfc5a99f01b
 ---
 
-# Find and delete email messages in eDiscovery | Microsoft Learn
+# Find and delete email messages in eDiscovery
 
 Tip
 

@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Identify who modified mailbox rules | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/audit-log-identify-mailbox-rules
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Discover how to track mailbox rule changes in Exchange Online. Use audit logs and PowerShell commands to find who created, modified, or deleted rules.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-19T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-audit
-ms.collection:
-- purview-compliance
-- audit
-search.appverid:
-- MOE150
-- MET150
-ms.custom: seo-marvel-apr2020, admindeeplinkEXCHANGE, msecd-doc-authoring-1014
-ai-usage: ai-assisted
-locale: en-us
-document_id: 9acc1189-b309-5297-796c-13e622483611
-document_version_independent_id: 9acc1189-b309-5297-796c-13e622483611
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/audit-log-identify-mailbox-rules.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: audit-log-identify-mailbox-rules
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/audit-log-identify-mailbox-rules.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cf9b82c5-b6dc-45f3-b005-b1bc5fc03bea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0c85d34e-bfd2-4466-957c-f0b61e9692df
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/audit-log-identify-mailbox-rules
 platformId: 74e074a8-fa93-2892-eaea-8abb83760a55
 ---
 
-# Identify who modified mailbox rules | Microsoft Learn
+# Identify who modified mailbox rules
 
 This guide explains how to investigate changes to mailbox rules in Exchange Online, including how to view a mailbox's current inbox and forwarding rules and how to search the Microsoft Purview audit log to identify who created, modified, or deleted those rules.
 

@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Set up Double Key Encryption (DKE) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/double-key-encryption-setup
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Complete these tasks to deploy Microsoft Purview Double Key Encryption to secure your most sensitive data.
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-07-23T00:00:00.0000000Z
-ms.topic: install-set-up-deploy
-ms.service: purview
-ms.subservice: purview-encryption
-audience: Admin
-ms.reviewer: esaggese
-ms.collection:
-- purview-compliance
-ms.custom:
-- admindeeplinkCOMPLIANCE
-- sfi-ropc-nochange
-locale: en-us
-document_id: 116dec79-2492-65cf-8e5b-9918bb2a1efe
-document_version_independent_id: 116dec79-2492-65cf-8e5b-9918bb2a1efe
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/double-key-encryption-setup.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: double-key-encryption-setup
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/double-key-encryption-setup.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/911a44a7-2f6c-477c-810f-dc8b7d425cce
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9bdc1705-9b40-49d6-8377-caa0b71fda66
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/14f2b9d5-6f06-45a8-ac5f-313eaa351153
-- https://authoring-docs-microsoft.poolparty.biz/devrel/686ed158-d915-41e9-9760-efa46ba88f6d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
+canonicalUrl: https://learn.microsoft.com/en-us/purview/double-key-encryption-setup
 platformId: 6d099ff6-fd9f-f005-cf2d-675f368d111f
 ---
 
-# Set up Double Key Encryption (DKE) | Microsoft Learn
+# Set up Double Key Encryption (DKE)
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

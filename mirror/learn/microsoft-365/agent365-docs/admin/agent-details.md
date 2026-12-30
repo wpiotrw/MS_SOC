@@ -1,71 +1,17 @@
 ---
-layout: Conceptual
 title: Understand agent details in Microsoft 365 admin center | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-details
-breadcrumb_path: ../breadcrumb/agent365/toc.json
-uhfHeaderId: MSDocsHeader-Agent365
-feedback_system: Standard
-permissioned-type: public
-ms.service: agent-365
-hideScope: false
-ms.custom:
-- AdminSurgePortfolio
-- AdminTemplateSet
-ms.subservice: admin
 description: Understand agent details in Microsoft 365 admin center.
-f1.keywords:
-- NOCSH
-ms.author: trsinha
-author: mduelae
-manager: tapanm
-ms.date: 2026-10-20T00:00:00.0000000Z
-ms.update-cycle: 180-days
-audience: Admin
-ms.topic: concept-article
-ms.localizationpriority: medium
-ms.collection:
-- Tier2
-- scotvorg
-- M365-subscription-management
-- Adm_O365
-- Adm_TOC
-- m365copilot
-- magic-ai-copilot
-- operations-pod
-search.appverid:
-- BCS160
-- MET150
-- MOE150
-locale: en-us
-document_id: 5505d07a-8867-21d7-c7a0-0bfce2fa4029
-document_version_independent_id: 5505d07a-8867-21d7-c7a0-0bfce2fa4029
-original_content_git_url: https://github.com/MicrosoftDocs/agent365-docs-pr/blob/live/agent365-docs/admin/agent-details.md
-site_name: Docs
-depot_name: Learn.agent365
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/agent-details
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: agent365-docs/admin/agent-details.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-details
 platformId: e756ee09-1f2c-d2a7-37fe-fda0322f971f
 ---
 
-# Understand agent details in Microsoft 365 admin center | Microsoft Learn
+# Understand agent details in Microsoft 365 admin center
 
-You can view and manage agent details for each agent listed in the agent registry within [Microsoft 365 admin center](https://admin.microsoft.com/). When you select an agent from the list, you can view these details in a fly-out pane. The **Details** pane provides information and actions, as well as additional information provided within tabs. Each tab provides capabilities and details specifically for the selected agent. Many of the tabs are standard to all agents, but some tabs are provided based on an agent's capabilities. For example, if an agent is designed to provide information and answers from other agents, the **Connected Agents** tab is provided. In addition to providing information about an agent in the details fly-out pane, you can also select specific actions for the agent, such as **Install**, **Block**, **Uninstall**, and **Pin for users**.
+You can view and manage agent details for each agent listed in the agent registry within the [Microsoft 365 admin center](https://admin.microsoft.com/). When you select an agent from the list, you can view these details in a fly-out pane. The **Details** pane provides information and actions, as well as additional information provided within tabs. Each tab provides capabilities and details specifically for the selected agent. Many of the tabs are standard to all agents, but some tabs are provided based on an agent's capabilities. For example, if an agent is designed to provide information and answers from other agents, the **Connected Agents** tab is provided. In addition to providing information about an agent in the details fly-out pane, you can also select specific actions for the agent, such as **Install**, **Block**, **Uninstall**, and **Pin for users**.
 
 [![Screenshot of the details for a specific agent.](media/agents/agent-details-02.png)](media/agents/agent-details-02.png#lightbox)
+
+You can also open agent details from [Agent Map](agent-map). To visualize an agent's observed interactions with users, tools, and other agents, see [Single Agent Map (preview)](agent-map#single-agent-map-preview).
 
 ## View agent details
 
@@ -103,7 +49,7 @@ Admins manage the tags available in your organization from **Agent settings**. I
 
 ### Tabs provided within agent details
 
-The information, actions, and tabs provided in the agent details fly-out pane are based on agent capabilities.
+The information, actions, and tabs provided in the agent details pane are based on agent capabilities.
 
 Note
 
@@ -115,7 +61,7 @@ The following table provides agent tabs based on agent capability:
 | --- | --- |
 | **Details** | This tab provides a description, instructions, status, and other general details about the agent. |
 | **Users** | This tab allows you to view and select the allowed users for the agent. You can select users that have the agent preinstalled and users that have the agent available to install. |
-| **Data & Tools** | This tab provides details about Microsoft Purview protections, such as capabilities, knowledge sources, and tools available to the agent. Also, it provides Microsoft Entra protection details, such as Agent User ID and Agent ID. |
+| **Data & tools** | This tab provides details about Microsoft Purview protections, such as capabilities, knowledge sources, and tools available to the agent. Also, it provides Microsoft Entra protection details, such as Agent User ID and Agent ID. |
 | **Security** | This tab provides details about monitoring agent activity, protecting sensitive data, and evaluating compliance gaps. |
 | **Permissions** | This tab allows you to review and grant permission to data the agent can access and perform actions on. For more information, see Agent permissions. |
 | **Certification** | This tab gives you a single place to review the trust and attestation signals that are available for the selected agent before you deploy the agent across your organization. For more information, see Agent certification. |
@@ -191,18 +137,27 @@ Admins with the **AI Administrator** or **Global Administrator** role have full 
 
 ### View data and tools of an agent
 
-To access the **Data and tools** tab for an agent, use the following steps:
+To access the **Data & tools** tab for an agent, use the following steps:
 
 1. Select an agent from the Agent Registry list within [Microsoft 365 admin center](https://admin.microsoft.com).
 2. In the agent details pane, select the **Data & tools** tab.
 
-The **Data & tools** tab is read-only and shows metadata reported by the agent platform. To change an agent's data sources or tools, the agent developer must update the agent configuration in the authoring platform, such as Copilot Studio, or Foundry.
+The **Data & tools** tab is read-only and shows metadata reported by the agent platform. To change an agent's data sources or tools, the agent developer must update the agent configuration in the authoring platform, such as Copilot Studio or Foundry.
 
 Some agents might have an empty **Data & tools** tab. This condition occurs based on the following conditions:
 
 - The agent developer didn't configure knowledge sources or tools for the agent.
 - The agent type doesn't support these metadata fields.
 - The agent's metadata isn't yet synced to Microsoft 365 admin center.
+
+### Understand data sources
+
+Tables on the **Data & tools** and **Connected Agents** tabs can include information from two sources:
+
+- **Agent definition:** Shows what the agent is configured to use, including connections to other agents. A configured connection doesn't mean the agent used it.
+- **Agent events:** Shows what the agent actually used, as reported through Agent 365 observability data during the selected reporting period.
+
+Observed activity depends on available Agent 365 observability data. Not all agents report the same information. The data reflects the selected reporting period rather than an agent's complete history. Unlike these tables, [Single Agent Map](agent-map#what-data-appears-in-the-map) shows only observed activity.
 
 ### Agent capabilities
 
@@ -225,7 +180,7 @@ The capabilities shown depend on the permissions you configure for the agent and
 
 ### Agent knowledge sources
 
-The **Knowledge sources** section provides data sources and URLs that the agent uses to answer questions accurately. These knowledge sources are the external or internal references the agent draws from when responding to user queries.
+The **Knowledge sources** section lists data sources and URLs that the agent uses to answer questions. These knowledge sources are the external or internal references the agent uses when responding to user queries.
 
 The following table provides knowledge sources and examples that you can include with the agent:
 
@@ -240,9 +195,20 @@ Note
 
 Review knowledge source URLs to verify the agent is only referencing approved, trusted sources. Unfamiliar or external URLs might indicate the agent has access to data outside your organization's boundaries.
 
+The **Knowledge** table shows knowledge declared in the agent definition. Depending on the agent's configuration, resources can include Word documents, Excel documents, and websites.
+
+| Column | Description |
+| --- | --- |
+| Name | Name of the knowledge resource. Select a linked resource name to open it. |
+| Sensitivity | Document sensitivity label, when available. |
+
+Sensitivity labels don't apply to every resource type, such as websites.
+
+You can open linked documents only if you already have permission to access them. Seeing a document in the **Knowledge** table doesn't grant access to its contents.
+
 ### Agent tools
 
-The **Tools** section within the **Data & Tools** tab shows the processes, connectors, and actions that the agent uses to handle requests. Tools show what the agent can do, not just what it can read.
+The **Tools** section within the **Data & tools** tab shows the processes, connectors, and actions that the agent can use to handle requests. Tools show what the agent can do, not just what it can read.
 
 The following table lists tool types and examples that you can include with the agent:
 
@@ -364,7 +330,7 @@ You can find the details of all types of permissions in the **Permissions** tab 
 
 ## Agent certification
 
-The **Certification** tab in the agent's details pane in the Microsoft 365 admin center gives you a single place to review the trust and attestation signals that are available for the selected agent before you deploy the agent across your organization. For Microsoft-built agents and agents from external publishers, this tab surfaces the publisher attestation provided by the agent's developer, along with any Microsoft 365 Certification status that's earned through Microsoft's app certification program. Publisher attestation captures the developer's self-reported information about how the agent handles data, security, and compliance. Microsoft 365 Certification reflects an independent security and compliance assessment that's valid for 12 months and helps confirm that the agent meets Microsoft's standards for handling tenant data. By reviewing the **Certification** tab alongside the **Overview**, **Data & tools**, and **Security** tabs, you can make an informed governance decision for the agent, where you can approve, deploy, block, or remove the agent. Your decision may largely be based on who built the agent, what it has been validated against, and the level of trust the publisher has documented.
+The **Certification** tab in the agent's details pane in the Microsoft 365 admin center gives you a single place to review the trust and attestation signals that are available for the selected agent before you deploy the agent across your organization. For Microsoft-built agents and agents from external publishers, this tab surfaces the publisher attestation provided by the agent's developer, along with any Microsoft 365 Certification status that's earned through Microsoft's app certification program. Publisher attestation captures the developer's self-reported information about how the agent handles data, security, and compliance. Microsoft 365 Certification reflects an independent security and compliance assessment that's valid for 12 months and helps confirm that the agent meets Microsoft's standards for handling tenant data. By reviewing the **Certification** tab alongside the **Overview**, **Data & tools**, and **Security** tabs, you can make an informed governance decision for the agent, where you can approve, deploy, block, or remove the agent. Your decision may largely be based on who built the agent, what it was validated against, and the level of trust the publisher documented.
 
 ## Agent activity
 
@@ -426,22 +392,42 @@ Selecting a row opens that instance's details. Based on your assigned role, such
 
 For more information about agent instances, see [Manage agent instances in Microsoft 365 admin center](manage-agent-instances).
 
-## Connected agents
+## Connected Agents
 
-The **Connected Agents** tab allows you to connect the selected agent with other agents. When users use the selected agent, they can get more information and answers from the connected agents. You can connect up to 10 agents to the selected agent, excluding those added by the agent's maker. Depending on how the agent maker connected the agents, you might be able to remove them.
+Use the **Connected Agents** tab to connect the selected agent with other agents. When users use the selected agent, they can get more information and answers from the connected agents. You can connect up to 10 agents to the selected agent, excluding those added by the agent's maker. Depending on how the agent maker connected the agents, you might be able to remove them.
 
 Important
 
 You must ensure the connected agents are available to everyone who needs access.
 
-The **Connected agents** tab provides a table of agents that are currently connected.
+Through [Microsoft Frontier Public Preview](../frontier), the **Connected Agents** tab shows configured connections from the agent definition and observed agent-to-agent calls reported through agent events. For the distinction between configured connections and observed use, see Understand data sources. To visualize observed connections, see [Single Agent Map (preview)](agent-map#single-agent-map-preview).
+
+[![Screenshot of the Connected Agents tab showing sources, status, calls made, calls received, exceptions, and last-call dates.](media/agents/agent-details-connected-agents.png)](media/agents/agent-details-connected-agents.png#lightbox)
+
+| Column | Description |
+| --- | --- |
+| Agent | Name of the connected agent. |
+| Source | Whether the connection comes from the agent definition or agent events. |
+| Status | Status of the connected agent. |
+| Calls made | Number of calls the selected agent made to the connected agent during the selected reporting period. |
+| Calls received | Number of calls the selected agent received from the connected agent during the selected reporting period. |
+| Exceptions | Number of reported errors from outgoing calls made by the selected agent. This count doesn't include errors from incoming calls. |
+| Last call | Date of the most recent reported call. |
+
+For example, when Agent A calls Agent B, Agent A has made a call and Agent B has received a call.
+
+Important
+
+An instrumented agent can report calling another agent that isn't instrumented. The relationship might appear when you view the reporting agent but not when you view the other agent. For example, a call from instrumented Agent A to noninstrumented Agent B might appear in Agent A's connections but not in Agent B's connections.
+
+The absence of an observed connection doesn't necessarily mean two agents didn't communicate. It might mean the required observability data isn't available.
 
 ### Add a connected agent
 
 To add a connected agent in the Agent Registry list in [Microsoft 365 admin center](https://admin.microsoft.com):
 
 1. Select an agent from the **Registry** list. The agent details are displayed.
-2. Select the **Connected agents** tab.
+2. Select the **Connected Agents** tab.
 3. Select **Connect agents**.
 4. Use the search box to add the name of the agent to connect.
 5. Select the check box next to the agent.
@@ -549,7 +535,7 @@ For **Researcher with Computer Use** onboarding instructions, see the following 
 
 **Researcher with Computer Use** is a powerful extension that builds on the capabilities of the Researcher agent. By using Computer Use, the Researcher agent can securely interact with public, gated, and interactive web content through a virtual computer. By using this method, users can uncover deeper insights, take action, and generate richer reports grounded in both their work data and the web. For more information, see [Use Researcher with Computer use in Microsoft Copilot](https://support.microsoft.com/topic/1f274537-6648-46e8-8264-052a49b92af4).
 
-[![Screenshot of Researcher with Computer Use.](media/agents/researcher.png)](media/agents/get-started.png#lightbox)
+[![Screenshot of Researcher with Computer Use.](media/agents/researcher.png)](media/agents/researcher.png#lightbox)
 
 ##### Configure admin settings for Researcher agent with Computer Use
 
@@ -559,7 +545,7 @@ To configure admin settings for **Researcher agent with Computer Use**, follow t
 2. In the left navigation pane, select **Researcher under Agents**, and check if there's another tab for **Computer Use**.
 3. Customize users that have access to **Researcher with Computer Use**.
 
-    [![Screenshot of the Researcher for Computer Use page.](media/agents/researcher-step-2.png)](media/knowledge-agent-idea.png#lightbox)
+    [![Screenshot of the Researcher for Computer Use page.](media/agents/researcher-step-2.png)](media/agents/researcher-step-2.png#lightbox)
 
     - There are three options for configuring who has access to the experience:
 
@@ -567,16 +553,16 @@ To configure admin settings for **Researcher agent with Computer Use**, follow t
         2. Allow specific users or groups only.
         3. No users in your organization.
 
-    [![Screenshot of the Computer Use option.](media/agents/researcher-step-3-a.png)](media/knowledge-agent-idea.png#lightbox)
+    [![Screenshot of the Computer Use option.](media/agents/researcher-step-3-a.png)](media/agents/researcher-step-3-a.png#lightbox)
 
     - For users that have this option disabled, the **Computer Use** option is grayed out.
 
-    [![Screenshot of the Computer Use option greyed out.](media/agents/researcher-step-3-b.png)](media/knowledge-agent-idea.png#lightbox)
+    [![Screenshot of the Computer Use option greyed out.](media/agents/researcher-step-3-b.png)](media/agents/researcher-step-3-b.png#lightbox)
 4. Configure Work access for **Researcher with Computer Use**:
 
     - The **Work** option lets users turn on **Work** in the **Sources** menu, so the Researcher agent can use a user's work content with Computer Use. For example, emails, chats, and files.
-    - When admins enable this option, users must still manually turn on Work access. [![Screenshot of the Work option.](media/agents/researcher-step-4-a.png)](media/knowledge-agent-idea.png#lightbox)
-    - When disabled, the **Work** source appears grayed out and isn't selectable. [![Screenshot of the Work option greyed out.](media/agents/researcher-step-4-b.png)](media/knowledge-agent-idea.png#lightbox)
+    - When admins enable this option, users must still manually turn on Work access. [![Screenshot of the Work option.](media/agents/researcher-step-4-a.png)](media/agents/researcher-step-4-a.png#lightbox)
+    - When disabled, the **Work** source appears grayed out and isn't selectable. [![Screenshot of the Work option greyed out.](media/agents/researcher-step-4-b.png)](media/agents/researcher-step-4-b.png#lightbox)
 5. Select which websites are allowed for **Computer Use**:
 
     - There are three options for configuring websites the virtual device can access:

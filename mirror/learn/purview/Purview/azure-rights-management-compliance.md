@@ -1,50 +1,11 @@
 ---
-layout: Conceptual
 title: Compliance & information for the Azure Rights Management service | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/azure-rights-management-compliance
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-ms.reviewer: tommoser
-manager: laurawi
-ms.date: 2026-06-22T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-encryption
-ms.collection:
-- purview-compliance
 description: Supporting information that includes legal, compliance, and SLAs for the Azure Rights Management encryption  service from Microsoft Purview Information Protection.
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: c5e24708-301a-cd9b-635c-5f188e15414c
-document_version_independent_id: c5e24708-301a-cd9b-635c-5f188e15414c
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/azure-rights-management-compliance.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: azure-rights-management-compliance
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/azure-rights-management-compliance.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/azure-rights-management-compliance
 platformId: 283db508-8a25-069e-64ad-4c276f566bcd
 ---
 
-# Compliance & information for the Azure Rights Management service | Microsoft Learn
+# Compliance & information for the Azure Rights Management service
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

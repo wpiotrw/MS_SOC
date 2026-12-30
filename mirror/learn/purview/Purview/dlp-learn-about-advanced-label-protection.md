@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about advanced label based protection | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-learn-about-advanced-label-protection
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-07-15T00:00:00.0000000Z
-audience: ITPro
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- highpri
-- purview-compliance
-search.appverid:
-- MET150
 description: Learn how to protect your files with encryption without slowing down workflow.
-locale: en-us
-document_id: f2b79cb2-cb1e-e044-b6d3-96ba4c0cf6b6
-document_version_independent_id: f2b79cb2-cb1e-e044-b6d3-96ba4c0cf6b6
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-learn-about-advanced-label-protection.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-learn-about-advanced-label-protection
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-learn-about-advanced-label-protection.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/07bb3e10-d135-43ff-bc8b-360497cb39fa
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/12e559b9-eaf6-4aee-9af7-62334e15f863
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-learn-about-advanced-label-protection
 platformId: d32d663b-197d-6492-e7aa-62d1b310696f
 ---
 
-# Learn about advanced label based protection | Microsoft Learn
+# Learn about advanced label based protection
 
 This setting enhances productivity for users that label and encrypt file types other than those for Office and PDF by using the [Microsoft Purview Information Protection client](information-protection-client). Typical examples of file types other than Office and PDF include .txt, .jpg, .csv, and files from third-party applications.
 

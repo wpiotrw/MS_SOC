@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Communication Compliance | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/communication-compliance-solution-overview
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to configure Communication Compliance in Microsoft Purview.
-keywords: Microsoft 365, insider risk, compliance
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-communication-compliance
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2023-11-01T00:00:00.0000000Z
-audience: itpro
-ms.collection:
-- purview-compliance
-- m365solution-insiderrisk
-- m365initiative-compliance
-- m365solution-scenario
-- highpri
-- microsoft-365-copilot
-locale: en-us
-document_id: 350686ad-2e96-a138-71c4-8822050aa9d2
-document_version_independent_id: 350686ad-2e96-a138-71c4-8822050aa9d2
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/communication-compliance-solution-overview.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: communication-compliance-solution-overview
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/communication-compliance-solution-overview.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d6f38669-3d05-40f2-afd8-e49f7dd20884
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
-- https://authoring-docs-microsoft.poolparty.biz/devrel/55265cca-de9b-48dc-a77a-9047cc39a575
+canonicalUrl: https://learn.microsoft.com/en-us/purview/communication-compliance-solution-overview
 platformId: 9bb39a77-6c24-abf1-c770-625dbb0c01e4
 ---
 
-# Communication Compliance | Microsoft Learn
+# Communication Compliance
 
 Important
 

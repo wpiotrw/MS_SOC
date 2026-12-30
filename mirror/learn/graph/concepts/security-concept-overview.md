@@ -1,46 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Graph security API overview - Microsoft Graph | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/graph/security-concept-overview
-feedback_system: Standard
-feedback_product_url: https://developer.microsoft.com/graph/support
-breadcrumb_path: /graph/concepts/breadcrumb/toc.json
-author: preetikr
-ms.author: MSGraphDocsVteam
-uhfHeaderId: MSDocsHeader-MSGraph
-ms.suite: microsoft-graph
-ms.subservice: security
-toc_preview: true
-recommendations: false
-ms.service: microsoft-graph
-ms.topic: concept-article
 description: Use the Microsoft Graph security API to connect Microsoft security products, services, and partners to streamline security operations and improve response capabilities.
-ms.localizationpriority: high
-ms.custom: scenarios:getting-started
-ms.date: 2024-11-07T00:00:00.0000000Z
-locale: en-us
-document_id: 37523f8b-0e66-4805-0fec-786505bc4917
-document_version_independent_id: 3628a8a4-4c7d-608b-fe04-d4a9e4bb5468
-original_content_git_url: https://github.com/microsoftgraph/microsoft-graph-docs/blob/live/concepts/security-concept-overview.md
-site_name: Docs
-depot_name: MSDN.microsoft-graph-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: security-concept-overview
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: concepts/security-concept-overview.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5fc61396-d075-4560-aece-fdbda73d243f
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ad9437c1-8cda-4537-ad69-b4b263652e13
+canonicalUrl: https://learn.microsoft.com/en-us/graph/security-concept-overview
 platformId: a95b21b5-a726-1766-8b48-341c06a79660
 ---
 
-# Microsoft Graph security API overview - Microsoft Graph | Microsoft Learn
+# Microsoft Graph security API overview - Microsoft Graph
 
 You can use the Microsoft Graph security API to connect Microsoft security products, services, and partners to streamline security operations and improve threat protection, detection, and response capabilities.
 
@@ -87,6 +52,12 @@ Dive deep into related security-relevant inventory (like users, hosts, and apps)
 ### Automate security workflows and reporting
 
 Automate security management, monitoring, and investigations to improve operational efficiencies-and response times. Get deeper insights and context by integrating Microsoft Graph security into your reports and dashboards.
+
+Use [security automation rules (preview)](/en-us/graph/api/resources/security-automation-rules-overview?view=graph-rest-beta&amp;preserve-view=true) to define what happens when an alert is created or a case is created or updated.
+
+Use [security automation integrations (preview)](/en-us/graph/api/resources/security-automation-integrations-overview?view=graph-rest-beta&amp;preserve-view=true) to configure connections to external services, such as ticketing systems.
+
+Use [security automation playbooks (preview)](/en-us/graph/api/resources/security-automation-playbooks-overview?view=graph-rest-beta&amp;preserve-view=true) to run investigation scripts against alerts or cases and check whether each execution succeeded.
 
 ### Get deep insights to train security solutions
 

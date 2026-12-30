@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Create provisioning policies for Windows 365 | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/windows-365/enterprise/create-provisioning-policy
-breadcrumb_path: /windows-365/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedbackportal.microsoft.com/feedback/forum/6ab53114-95ab-ec11-9840-000d3a1c7d74
-uhfHeaderId: MSDocsHeader-Windows365
 description: Learn how to create provisioning policies for Windows 365.
-keywords: 
-author: ErikjeMS
-ms.author: scottduf
-manager: scottduf
-ms.date: 2026-10-15T00:00:00.0000000Z
-ms.topic: how-to
-ms.service: windows-365
-ms.subservice: windows-365-enterprise
-ms.localizationpriority: high
-ms.assetid: 
-ms.reviewer: sezhen
-ms.suite: ems
-search.appverid: MET150
-ms.custom: intune-azure; get-started
-ms.collection:
-- M365-identity-device-management
-- tier2
-- essentials-manage
-locale: en-us
-document_id: 34eb1b03-5e4e-b511-4542-ce1dff71d3cc
-document_version_independent_id: 34eb1b03-5e4e-b511-4542-ce1dff71d3cc
-original_content_git_url: https://github.com/MicrosoftDocs/windows-cloud-pr/blob/live/Windows365/enterprise/create-provisioning-policy.md
-site_name: Docs
-depot_name: Learn.Windows365
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: enterprise/create-provisioning-policy
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Windows365/enterprise/create-provisioning-policy.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/72cb4d1c-66f7-4281-99d5-e04a64d084fc
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d9ebaec0-4879-449e-9781-0afdce99fe0a
+canonicalUrl: https://learn.microsoft.com/en-us/windows-365/enterprise/create-provisioning-policy
 platformId: 90c2b7e6-518a-5814-ab1b-ad92cd04dba3
 ---
 
-# Create provisioning policies for Windows 365 | Microsoft Learn
+# Create provisioning policies for Windows 365
 
 Cloud PCs are created and assigned to users based on provisioning policies. These policies hold key provisioning rules and settings that let the Windows 365 service set up and configure the right Cloud PCs for your users. After provisioning policies are created and assigned to the Microsoft Entra user security groups or Microsoft 365 Groups, the Windows 365 service:
 
@@ -187,6 +145,13 @@ For Windows 365 Flex in Shared mode, the ANC must be in the same region.
 
         1. Choose **Select one** &gt; select a size under **Available sizes** &gt; **Select**.
         2. Type in a **Friendly name** &gt; select a **Cloud PC number** &gt; **Next**. The **Friendly name** shows up in the end user's Windows app.
+
+    Tip
+
+    For Windows 365 Flex assignments, choose names that help distinguish groups:
+
+    - **Dedicated**: **Assignment name** labels the group's reserved concurrent sessions. For details, see [Concurrency management](introduction-windows-365-flex#concurrency-management).
+    - **Shared**: **Friendly name** is shown to users in Windows App. Choose a name that users can recognize.
 2. Select **Next**.
 
 ## Review and create

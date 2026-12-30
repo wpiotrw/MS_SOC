@@ -1,73 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
 title: Manage Office Scripts settings - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-office-scripts-settings?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- NOCSH
-ms.author: kwekua
-author: kwekuako
-manager: scotv
-ms.date: 2025-10-10T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: microsoft-365-business
-ms.localizationpriority: medium
-ms.collection:
-- Tier2
-- scotvorg
-- M365-subscription-management
-- Adm_O365
-- Adm_TOC
-- operations-pod
-ms.custom:
-- AdminSurgePortfolio
-- AdminTemplateSet
-- admindeeplinkMAC
-- tenant
-search.appverid: MET150
 description: Learn how to manage Office Scripts settings for users in your organization.
-locale: en-us
-document_id: 3a5bcf4d-f5ce-d4d7-5ac8-c26d34a0c4b4
-document_version_independent_id: 14b25292-216b-d4be-32e9-616dddd2aad4
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/manage/manage-office-scripts-settings.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/manage/manage-office-scripts-settings
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-office-scripts-settings?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/manage/manage-office-scripts-settings.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/60932d05-feee-4685-a73b-595e25dd9318
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1ae5c491-970a-4062-8301-6336e69f9026
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/c43bb58b-1190-419b-8d18-e6052371b599
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f2c3e52e-3667-4e8a-bf11-20b9eaccdc8c
 platformId: 3a8b0640-ad81-d192-7363-1f20f76c51dd
 ---
 
-# Manage Office Scripts settings - Microsoft 365 admin | Microsoft Learn
+# Manage Office Scripts settings - Microsoft 365 admin
 
 [Office Scripts](/en-us/office/dev/scripts) allows users to automate tasks by recording, editing, and running scripts in Excel. Office Scripts works with Power Automate, and users run scripts on workbooks by using the Excel Online (Business) connector. Microsoft 365 admins can manage Office Scripts settings from the Microsoft 365 admin center.
 
@@ -77,7 +18,7 @@ We're moving the management of Office Scripts admin controls from the Microsoft 
 
 Note
 
-To manage Office Scripts settings, you must be at least an Office Apps admin. For more information, see [About admin roles](../add-users/about-admin-roles).
+To manage Office Scripts settings, you must be at least an Office Apps admin. For more information, see [About admin roles](/en-us/microsoft-365/admin-center/about-admin-roles).
 
 ## Manage availability of Office Scripts and sharing of scripts
 
@@ -94,7 +35,7 @@ To manage Office Scripts settings, you must be at least an Office Apps admin. Fo
         - Security group
         - Mail-enabled security group
 
-        To learn more about the different types of groups, see [Compare groups](../create-groups/compare-groups).
+        To learn more about the different types of groups, see [Compare groups](/en-us/microsoft-365/identity/compare-groups).
 5. To allow users with access to Office Scripts to share their scripts with others in your organization, select **Let users with access to Office Scripts share their scripts with others in the organization**. Sharing scripts outside of an organization isn't allowed.
 
     Note
@@ -110,7 +51,7 @@ To manage Office Scripts settings, you must be at least an Office Apps admin. Fo
         - Security group
         - Mail-enabled security group
 
-        To learn more about the different types of groups, see [Compare groups](../create-groups/compare-groups).
+        To learn more about the different types of groups, see [Compare groups](/en-us/microsoft-365/identity/compare-groups).
 7. To allow users to run their Office Scripts inside Power Automate flows, select **Let users with access to Office Scripts run their scripts with Power Automate**. This allows users to add flow steps with the [Excel Online (Business) connector](/en-us/connectors/excelonlinebusiness)**Run script** option.
 
     - To allow all users with access to Office Scripts to use their scripts in flows, leave **Everyone** (the default) selected.
@@ -121,7 +62,7 @@ To manage Office Scripts settings, you must be at least an Office Apps admin. Fo
         - Security group
         - Mail-enabled security group
 
-        To learn more about the different types of groups, see [Compare groups](../create-groups/compare-groups).
+        To learn more about the different types of groups, see [Compare groups](/en-us/microsoft-365/identity/compare-groups).
     - To learn more about using Office Scripts with Power Automate, see [Run Office Scripts with Power Automate](/en-us/office/dev/scripts/develop/power-automate-integration).
 8. Select **Save**.
 

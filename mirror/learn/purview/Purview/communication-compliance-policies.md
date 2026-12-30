@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Manage Communication Compliance policies | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/communication-compliance-policies
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Create and manage Communication Compliance policies in Microsoft Purview to detect inappropriate content, regulatory violations, and risky communications.
-keywords: Microsoft 365, Microsoft Purview, compliance, Communication Compliance
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-22T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-communication-compliance
-ms.collection:
-- purview-compliance
-- microsoft-365-copilot
-search.appverid:
-- MET150
-- MOE150
-ms.custom: sfi-ga-nochange, msecd-doc-authoring-1014
-ai-usage: ai-assisted
-locale: en-us
-document_id: 17b76c97-5ec1-6dee-1a00-6798f0220bfc
-document_version_independent_id: 17b76c97-5ec1-6dee-1a00-6798f0220bfc
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/communication-compliance-policies.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: communication-compliance-policies
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/communication-compliance-policies.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/e4f48d48-dfb7-4973-a019-e504674667cb
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/495840e0-c52f-49d2-a584-185aefeb98c7
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/communication-compliance-policies
 platformId: 2f5e7e34-0e92-cb58-1187-697c09b185d7
 ---
 
-# Manage Communication Compliance policies | Microsoft Learn
+# Manage Communication Compliance policies
 
 Important
 

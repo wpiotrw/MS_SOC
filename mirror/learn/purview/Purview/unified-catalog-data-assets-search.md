@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Search for and Manage Data Assets in Unified Catalog | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/unified-catalog-data-assets-search
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: sidontha
-ms.date: 2026-10-13T00:00:00.0000000Z
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-governance
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
 description: Understand how to browse and search for data assets in Microsoft Purview Unified Catalog.
-locale: en-us
-document_id: dfa280b5-c9a2-889b-677e-cde210a1f505
-document_version_independent_id: dfa280b5-c9a2-889b-677e-cde210a1f505
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/unified-catalog-data-assets-search.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: unified-catalog-data-assets-search
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/unified-catalog-data-assets-search.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/unified-catalog-data-assets-search
 platformId: cd30af3c-35df-7b94-8e4c-a38baab5ce96
 ---
 
-# Search for and Manage Data Assets in Unified Catalog | Microsoft Learn
+# Search for and Manage Data Assets in Unified Catalog
 
 Important
 

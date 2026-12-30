@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Take response actions on a device in Microsoft Defender for Endpoint - Microsoft Defender for Endpoint | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts
-author: limwainstein
-ms.author: lwainstein
-breadcrumb_path: /defender-endpoint/breadcrumb/toc.json
-feedback_system: Standard
-permissioned-type: public
-feedback_product_url: https://techcommunity.microsoft.com/t5/security-compliance-and-identity/ct-p/MicrosoftSecurityandCompliance
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
 description: Respond to attacks on a device in Microsoft Defender for Endpoint by isolating it, collecting an investigation package, running a scan, or restricting apps.
-ms.service: defender-endpoint
-ms.localizationpriority: medium
-ms.date: 2026-07-23T00:00:00.0000000Z
-ms.collection:
-- m365-security
-- tier2
-- mde-edr
-ms.topic: how-to
-ms.subservice: edr
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1016
-locale: en-us
-document_id: b1f34a64-3009-5ec1-6d42-6067776b4136
-document_version_independent_id: b1f34a64-3009-5ec1-6d42-6067776b4136
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-endpoint/respond-machine-alerts.md
-site_name: Docs
-depot_name: Learn.defender-endpoint
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: respond-machine-alerts
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-endpoint/respond-machine-alerts.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8b9ae643-2e85-42b8-beb2-eef4bae8c4bc
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c671beaa-a830-4c9f-aceb-97379ee031ca
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e0ffb20c-01c6-407b-a9bd-29111652a1dc
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/e047e27d-b5f3-43a8-b4b0-4f6dca95e7c9
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8921374c-4dbe-4ed0-b011-a39e18bfbd98
-- https://authoring-docs-microsoft.poolparty.biz/devrel/3904bce4-d817-48cf-85fd-b6146fca83b7
+canonicalUrl: https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts
 platformId: 1bbcd1d3-21f7-241e-b156-58e4a4516e02
 ---
 
-# Take response actions on a device in Microsoft Defender for Endpoint - Microsoft Defender for Endpoint | Microsoft Learn
+# Take response actions on a device in Microsoft Defender for Endpoint - Microsoft Defender for Endpoint
 
 Important
 
@@ -263,7 +221,7 @@ Depending on the severity of the attack and the sensitivity of the device, you m
 - Exclusions, such as e-mail, messaging application, and other applications for both macOS and Linux isolation aren't supported.
 - An isolated device is removed from isolation when an administrator modifies or adds a new `iptable` rule to the isolated device.
 - Isolating a server running on Microsoft Hyper-V blocks network traffic to all child virtual machines of the server.
-- Device isolation is automatically lifted after seven days.
+- Device isolation is automatically lifted after seven days only when the isolation was triggered by automatic attack disruption.
 
 The device isolation feature disconnects the compromised device from the network while retaining connectivity to the Defender for Endpoint service, which continues to monitor the device. On Windows 10, version 1709 or later, you can use selective isolation for more control over the network isolation level. You can also choose to enable Outlook and Microsoft Teams connectivity.
 
@@ -290,7 +248,7 @@ When a device in your organization might be compromised, Microsoft Defender for 
 
 Note
 
-Automatic device isolation works only on end-user workstations that are onboarded and managed by Microsoft Defender for Endpoint.
+Automatic attack disruption normally isolates only end-user workstations that are onboarded to and managed by Microsoft Defender for Endpoint. Defender might also isolate servers to stop the attacker's progress, but only if it determines that a compromise involves an agentic offensive framework (AOF).
 
 To manually isolate a device, see Isolate devices from the network.
 
@@ -462,10 +420,6 @@ You can stop containing a device at any time.
 
 ## Contain IP addresses of undiscovered devices
 
-Important
-
-Some information in this article relates to prereleased product, which might be substantially modified before it's commercially released. Microsoft makes no warranties, express or implied, with respect to the information provided here.
-
 Defender for Endpoint can also contain IP addresses linked to devices that are undiscovered or not onboarded. Containing an IP address stops attackers from spreading attacks to other devices. When an IP address is contained, all onboarded devices block incoming and outgoing traffic with devices that use that IP address.
 
 Note
@@ -543,23 +497,39 @@ In addition, you can expand the investigation by using advanced hunting. Look fo
 
 [![Screenshot of advanced hunting for user contain events.](/en-us/defender/media/defender-endpoint/user-contain-advanced-hunting.png)](/en-us/defender/media/defender-endpoint/user-contain-advanced-hunting.png#lightbox)
 
-## GPO hardening - predictive shielding (Preview)
+## GPO hardening
 
-The [predictive shielding](/en-us/defender-xdr/shield-predict-threats) (Preview) feature lets Defender for Endpoint apply the GPO hardening action. GPO hardening temporarily blocks new Group Policy Object policies on high-risk devices. This helps prevent compromise by limiting changes to key settings.
+Defender for Endpoint applies GPO hardening as part of [predictive shielding](/en-us/defender-xdr/shield-predict-threats). GPO hardening temporarily blocks new Group Policy Object policies on high-risk devices. This helps prevent compromise by limiting changes to key settings.
 
 To get better results from predictive shielding, use the Microsoft Defender for Identity sensor. For more information, see [Enrich predictive shielding with Microsoft Defender for Identity](/en-us/defender-xdr/shield-predict-threats-manage#enrich-predictive-shielding-data).
 
 After the action is applied, you can view its impact in the incident graph, track it in the Action center, and investigate with advanced hunting. For more information, see [Manage predictive shielding actions](/en-us/defender-xdr/shield-predict-threats-manage).
 
-## Safeboot hardening - predictive shielding (Preview)
+## Safeboot hardening
 
-As part of the [predictive shielding](/en-us/defender-xdr/shield-predict-threats) (Preview) feature, Defender for Endpoint automatically applies the Safeboot hardening action. Safeboot hardening helps protect devices from being compromised by enforcing stricter boot settings on devices that are predicted to be at high risk of compromise.
+Defender for Endpoint automatically applies Safeboot hardening as part of [predictive shielding](/en-us/defender-xdr/shield-predict-threats). Safeboot hardening helps protect devices from being compromised by enforcing stricter boot settings on devices that are predicted to be at high risk of compromise.
 
 To enrich predictive shielding actions, we recommend you use the Microsoft Defender for Identity sensor in your environment. For more information, see [Enrich predictive shielding with Microsoft Defender for Identity](/en-us/defender-xdr/shield-predict-threats-manage#enrich-predictive-shielding-data).
 
 After the action is applied, you can view the action impact in the incident graph, track the actions in the Action center, and investigate further using advanced hunting. For more information, see [Manage predictive shielding actions](/en-us/defender-xdr/shield-predict-threats-manage).
 
 To view the current status of the Safeboot hardening action and other actions, see [Track the action status in the Activities tab (Preview)](/en-us/defender-xdr/autoad-results#track-the-action-status-in-the-activities-tab-preview).
+
+## Remote Registry Hardening
+
+When [predictive shielding](/en-us/defender-xdr/shield-predict-threats) identifies a Windows device at risk of credential theft, Defender for Endpoint can block a remote computer from saving that device's registry hives. The policy protects the predicted target, which might be a different device from the one that triggered the alert.
+
+The action restricts remote registry save operations. It doesn't disable the Remote Registry service or change local registry operations.
+
+To review the triggering alert and the devices affected by a shielding action, see [Manage predictive shielding](/en-us/defender-xdr/shield-predict-threats-manage#review-predictive-shielding-details-and-results).
+
+## Application Attack Path Shielding - predictive shielding (Preview)
+
+As part of the [predictive shielding](/en-us/defender-xdr/shield-predict-threats) (Preview) feature, Defender for Endpoint automatically applies Application Attack Path Shielding. The action blocks communication from a compromised device to a specific vulnerable process on a network-reachable target. It protects against exploitation of critical or custom vulnerabilities while leaving other connections unaffected.
+
+After the action is applied, you can view its impact in the incident graph and track it in the Action center. You can also investigate with advanced hunting. For more information, see [Manage predictive shielding actions](/en-us/defender-xdr/shield-predict-threats-manage).
+
+To view the current status of Application Attack Path Shielding and other actions, see [Track the action status in the Activities tab (Preview)](/en-us/defender-xdr/autoad-results#track-the-action-status-in-the-activities-tab-preview).
 
 ## Consult a threat expert
 

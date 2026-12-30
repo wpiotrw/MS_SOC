@@ -1,45 +1,11 @@
 ---
-layout: Conceptual
 title: How to build custom lineage in Microsoft Purview using REST APIs | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-purview-custom-lineage-api-user-guide
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: This article provides the steps to create custom lineage entries in Microsoft Purview with the REST APIs. You can use this guide to build custom lineage with the REST APIs, add new information, or stitch together existing lineage entries.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: jife
-ms.service: purview
-ms.subservice: purview-data-governance-classic
-ms.topic: how-to
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-locale: en-us
-document_id: 5adc2312-0d89-d7d6-66c1-66e66f6fbcff
-document_version_independent_id: 5adc2312-0d89-d7d6-66c1-66e66f6fbcff
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/legacy/how-to-purview-custom-lineage-api-user-guide.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: legacy/how-to-purview-custom-lineage-api-user-guide
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/legacy/how-to-purview-custom-lineage-api-user-guide.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-purview-custom-lineage-api-user-guide
 platformId: 592ba069-b7a6-c652-68ff-80166a774220
 ---
 
-# How to build custom lineage in Microsoft Purview using REST APIs | Microsoft Learn
+# How to build custom lineage in Microsoft Purview using REST APIs
 
 Important
 

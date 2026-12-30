@@ -1,47 +1,11 @@
 ---
-layout: Conceptual
 title: Classic Microsoft Purview governance solutions | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/governance-solutions-overview
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Overview of classic governance solutions in Microsoft Purview and how they work together to manage your on-premises, multicloud, and software-as-a-service data.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: jife
-ms.service: purview
-ms.subservice: purview-data-governance-classic
-ms.custom: event-tier1-build-2022, msecd-doc-authoring-1030
-ms.topic: overview
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.collection:
-- essentials-get-started
-locale: en-us
-document_id: 75942c89-4e88-eab2-df14-cf41548d2fc9
-document_version_independent_id: 75942c89-4e88-eab2-df14-cf41548d2fc9
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/legacy/governance-solutions-overview.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: legacy/governance-solutions-overview
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/legacy/governance-solutions-overview.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/governance-solutions-overview
 platformId: 4500002f-f6a8-0553-cdad-5bbda3c61c8b
 ---
 
-# Classic Microsoft Purview governance solutions | Microsoft Learn
+# Classic Microsoft Purview governance solutions
 
 Important
 

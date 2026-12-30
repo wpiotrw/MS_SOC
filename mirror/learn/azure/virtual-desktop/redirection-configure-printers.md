@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Configure printer redirection over Direct Stream - Azure Virtual Desktop | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/virtual-desktop/redirection-configure-printers
-uhfHeaderId: azure
-breadcrumb_path: /azure/virtual-desktop/breadcrumb/toc.json
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-zone_pivot_group_filename: virtual-desktop/zone-pivot-groups.json
-feedback_product_url: https://techcommunity.microsoft.com/t5/azure-virtual-desktop/idb-p/AzureVirtualDesktop
-author: jordanmarchese
-manager: eliotgra
-ms.author: jordanm
-ms.service: azure-virtual-desktop
 description: Learn how to redirect printers from a local device to a remote session over Direct Stream. It applies to Azure Virtual Desktop, Windows 365, and Microsoft Dev Box.
-ms.topic: how-to
-zone_pivot_groups: rdp-products-features
-ms.date: 2026-08-11T00:00:00.0000000Z
-locale: en-us
-document_id: 965c5ad6-4bb8-1c35-6ea2-7a9da3fa6ed3
-document_version_independent_id: 965c5ad6-4bb8-1c35-6ea2-7a9da3fa6ed3
-original_content_git_url: https://github.com/MicrosoftDocs/windows-cloud-pr/blob/live/virtual-desktop/redirection-configure-printers.md
-site_name: Docs
-depot_name: Learn.azure-virtual-desktop
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: redirection-configure-printers
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: virtual-desktop/redirection-configure-printers.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/72cb4d1c-66f7-4281-99d5-e04a64d084fc
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7814ca69-56be-4667-8a46-86327796c328
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d9ebaec0-4879-449e-9781-0afdce99fe0a
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f15dfcd0-2664-48ba-bb88-f1f86eadbfd1
+canonicalUrl: https://learn.microsoft.com/en-us/azure/virtual-desktop/redirection-configure-printers
 platformId: 1185aed1-3f4a-bace-9b74-b97f11e48ccd
 ---
 
-# Configure printer redirection over Direct Stream - Azure Virtual Desktop | Microsoft Learn
+# Configure printer redirection over Direct Stream - Azure Virtual Desktop
 
 Important
 
@@ -72,7 +31,7 @@ For Azure Virtual Desktop, we recommend you enable printer redirection on your s
 
 Printer redirection uses high-level redirection and doesn't require drivers to be installed on a Cloud PC. The **Remote Desktop Easy Print** driver is used automatically on a Cloud PC. The driver for the printer must be installed on the local device for redirection to work correctly.
 
-For Windows 365, you can configure your Cloud PCs using Microsoft Intune or Group Policy.
+For Windows 365, you can configure printer redirection using Windows 365 settings (preview). Cloud PC policies configured using the Microsoft Intune settings catalog or Group Policy also apply.
 
 ::: zone-end
 
@@ -104,6 +63,7 @@ Before you can configure printer redirection, you need:
 ::: zone pivot="windows-365"
 
 - An existing Cloud PC.
+- To use Windows 365 settings, access to the preview and permission to manage Remote Connection Experience policies. See [Redirections](/en-us/windows-365/enterprise/configure-redirections).
 
 ::: zone-end
 
@@ -144,13 +104,17 @@ Take care when configuring redirection settings as the most restrictive setting 
 
 ::: zone pivot="windows-365"
 
-Configuration of a Cloud PC governs the ability to redirect printers from a local device to a remote session, and is set using Microsoft Intune or Group Policy.
+Windows 365 settings and Cloud PC policies govern printer redirection from the local device to the remote session. You can configure a connection-level choice in a Remote Connection Experience policy and configure Cloud PC restrictions using the Microsoft Intune settings catalog or Group Policy.
 
 The default configuration is:
 
 - **Windows operating system**: Printer redirection isn't blocked.
 - **Windows 365**: Printer redirection is disabled from the local device to a remote session for newly provisioned and reprovisioned Cloud PCs.
 - **Resultant default behavior**: Printer redirection is disabled from the local device to a remote session for newly provisioned and reprovisioned Cloud PCs.
+
+Important
+
+Allowing printer redirection in Windows 365 settings doesn't override a Cloud PC or local-device policy that blocks it. If **Do not allow client printer redirection** is enabled on the Cloud PC, printer redirection remains blocked.
 
 ::: zone-end
 
@@ -163,6 +127,28 @@ The default configuration is:
 - **Windows operating system**: Printer redirection isn't blocked.
 - **Microsoft Dev Box**: All printers are redirected from the local device to a remote session and the default printer on the local device is the default printer in the remote session.
 - **Resultant default behavior**: All printers are redirected from the local device to a remote session and the default printer on the local device is the default printer in the remote session.
+
+::: zone-end
+
+::: zone pivot="windows-365"
+
+### Configure printer redirection using Windows 365 settings (preview)
+
+Use the **Printer redirection** setting in a Remote Connection Experience policy to control whether locally available printers are redirected to the Cloud PC.
+
+1. In the [Microsoft Intune admin center](https://go.microsoft.com/fwlink/?linkid=2109431), go to **Devices** &gt; **Cloud PC Settings**.
+2. Create a **Remote Connection Experience** policy, or edit the settings of an existing policy. For the complete policy creation and assignment procedure, see [Remote Connection Experience](/en-us/windows-365/enterprise/remote-connection-experience#add-a-new-setting).
+3. On **Configuration settings**, expand **Device redirections**. For **Printer redirection**, select an option:
+
+    | Option | Behavior |
+    | --- | --- |
+    | **Printers on local computer are not available in remote session** | Block printer redirection. |
+    | **Printers on local computer are available in remote session** | Allow redirection of printers available on the local device, subject to client support and other applicable restrictions. |
+    | **Not configured (Default)** | Don't specify a printer redirection choice in this policy. This option isn't an explicit allow or block setting. |
+4. Complete the policy configuration, assign it to the intended Cloud PC devices, and save it.
+5. After the policy applies, disconnect and reconnect to the Cloud PC. Follow Test printer redirection to verify that redirected printers are available and can print. If you block redirection, verify that local printers aren't redirected.
+
+This setting doesn't select individual printers. Keep the local printer drivers installed; normal high-level printer redirection uses **Remote Desktop Easy Print** in the Cloud PC. For authentication-context options, use the separate [context-based redirection](/en-us/windows-365/enterprise/context-based-redirections) guidance.
 
 ::: zone-end
 

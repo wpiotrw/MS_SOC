@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Get started with data loss prevention analytics | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-analytics-get-started
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-26T00:00:00.0000000Z
-audience: ITPro
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- purview-compliance
-- m365solution-mip
-- m365initiative-compliance
-- highpri
-ms.custom: msecd-doc-authoring-1014, admindeeplinkCOMPLIANCE, sfi-ga-nochange
-search.appverid:
-- MET150
 description: This article describes the prerequisites and configuration for the Microsoft Purview Data Loss Prevention analytics.
-ai-usage: ai-assisted
-locale: en-us
-document_id: 0345e995-5f65-8466-476a-d0381d89943c
-document_version_independent_id: 0345e995-5f65-8466-476a-d0381d89943c
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-analytics-get-started.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-analytics-get-started
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-analytics-get-started.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/03921bea-3752-4ddc-98c2-5aa70db91565
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/09911d3e-3eb9-4c8d-ab86-ce80d8d36bbd
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-analytics-get-started
 platformId: 5596ee83-9a49-fd3c-6e45-569fcda54254
 ---
 
-# Get started with data loss prevention analytics | Microsoft Learn
+# Get started with data loss prevention analytics
 
 Microsoft Purview data loss prevention (DLP) analytics helps customers understand top data protection risks, blind spots, and policy and posture improvement opportunities in their organization. It can help you investigate these risks using intelligent Purview features, and mitigate them in a few simple steps.
 

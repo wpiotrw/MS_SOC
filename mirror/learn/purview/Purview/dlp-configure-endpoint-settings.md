@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Configure endpoint DLP settings | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-configure-endpoint-settings
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-26T00:00:00.0000000Z
-audience: ITPro
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- purview-compliance
-- SPO_Content
-search.appverid:
-- MET150
 description: Learn how to configure endpoint data loss prevention (DLP) central settings.
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: 58920eb4-84a8-98ea-247f-e69bae847c25
-document_version_independent_id: 58920eb4-84a8-98ea-247f-e69bae847c25
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-configure-endpoint-settings.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-interactive_type: powershell
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-configure-endpoint-settings
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-configure-endpoint-settings.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e0ffb20c-01c6-407b-a9bd-29111652a1dc
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/3904bce4-d817-48cf-85fd-b6146fca83b7
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-configure-endpoint-settings
 platformId: ddeb3ebf-1e58-0034-b4a5-7b38fe78106d
 ---
 
-# Configure endpoint DLP settings | Microsoft Learn
+# Configure endpoint DLP settings
 
 Centrally configured settings control many aspects of endpoint data loss prevention (DLP) behavior. These settings apply to all DLP policies for devices. Use these settings to control the following behaviors:
 

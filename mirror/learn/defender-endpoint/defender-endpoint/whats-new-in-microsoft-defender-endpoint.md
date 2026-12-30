@@ -1,51 +1,11 @@
 ---
-layout: Conceptual
 title: New features in Microsoft Defender for Endpoint - Microsoft Defender for Endpoint | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-endpoint/whats-new-in-microsoft-defender-endpoint
-author: yaronyahav-ms
-ms.author: yaronyahav
-breadcrumb_path: /defender-endpoint/breadcrumb/toc.json
-feedback_system: Standard
-permissioned-type: public
-feedback_product_url: https://techcommunity.microsoft.com/t5/security-compliance-and-identity/ct-p/MicrosoftSecurityandCompliance
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
 description: This article describes new features available in Microsoft Defender for Endpoint, including both Windows and cross-platform updates.
-ms.topic: whats-new
-ms.service: defender-endpoint
-ms.reviewer: noamhadash,  yongrhee
-ms.localizationpriority: medium
-ms.date: 2026-12-04T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.collection:
-- m365-security
-- tier1
-locale: en-us
-document_id: 52a7c5ba-6ac6-be33-7daf-fde380aba328
-document_version_independent_id: 52a7c5ba-6ac6-be33-7daf-fde380aba328
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-endpoint/whats-new-in-microsoft-defender-endpoint.md
-site_name: Docs
-depot_name: Learn.defender-endpoint
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: whats-new-in-microsoft-defender-endpoint
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-endpoint/whats-new-in-microsoft-defender-endpoint.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8b9ae643-2e85-42b8-beb2-eef4bae8c4bc
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c671beaa-a830-4c9f-aceb-97379ee031ca
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/e047e27d-b5f3-43a8-b4b0-4f6dca95e7c9
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8921374c-4dbe-4ed0-b011-a39e18bfbd98
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
+canonicalUrl: https://learn.microsoft.com/en-us/defender-endpoint/whats-new-in-microsoft-defender-endpoint
 platformId: 53b2af8b-65e4-503a-c3f9-fc8305f396d4
 ---
 
-# New features in Microsoft Defender for Endpoint - Microsoft Defender for Endpoint | Microsoft Learn
+# New features in Microsoft Defender for Endpoint - Microsoft Defender for Endpoint
 
 This article describes Microsoft Defender for Endpoint features that are in preview or generally available (GA), released in the past six months.
 
@@ -57,6 +17,9 @@ Learn more about [Preview features](/en-us/defender-xdr/preview).
 
 | Type | Feature | Preview/GA | Description |
 | --- | --- | --- | --- |
+| Feature | [Remote Registry Hardening](respond-machine-alerts#remote-registry-hardening) | Preview | Predictive shielding can now block remote registry save operations on Windows devices at risk of credential theft. Local registry operations aren't affected. |
+| Feature | [New network protection feature for Microsoft Defender for Endpoint on Linux](network-protection-linux) | Preview | The new network protection feature on Linux provides out-of-the-box visibility into outbound network connections and DNS activity, including the process behind each one, with minimal resource impact. Suspicious activity, such as command-and-control (C2) communication and data exfiltration, is now surfaced as alerts and incidents, enabling security teams to respond to attacks quickly. With advanced hunting, you can also trace past connections to malicious IPs and domains to understand the full scope of an attack.**Available in Defender for Endpoint on Linux version 101.26072.0004 and above in the Insiders-Slow channel. With the introduction of the new network protection capabilities, the legacy network protection feature for Linux (preview) will no longer be supported starting with version 101.27012.\*.** For details, see [Deprecation of the legacy network protection feature](network-protection-linux#deprecation-of-the-legacy-network-protection-feature). |
+| Feature | [Local AI agent discovery on Linux and WSL](local-agent-discovery-overview) | Preview | Discover supported local AI agents and their configured MCP servers on onboarded Linux, and investigate them in the AI agent inventory and advanced hunting. Linux requires Microsoft Defender version 101.26102.0001 or later. MCP server configuration discovery on Linux requires devices to be in the Insiders-Slow update channel. MCP server configuration discovery isn't currently supported on WSL. See the [discovery prerequisites](discover-local-ai-agents#prerequisites) and [support matrix](ai-agent-support-matrix). |
 | Release - macOS | Build 101.26102.0009 | GA | Release version 20.126102.9.0 released: See [enhancements and features for this release](microsoft-defender-endpoint-releases#macos--december-2026--101261020009). |
 | Feature | Microsoft Defender support for Linux Desktops | GA | **Microsoft Defender for Endpoint now extends support to Linux desktops .** All Linux distributions currently supported on servers are also supported on Linux desktops. Deployment methods and security capabilities remain consistent across both Linux servers and desktops. For details on licensing and supported distributions, see [prerequisites for Microsoft Defender on Linux](mde-linux-prerequisites#license-requirements)**Available in Microsoft Defender for Endpoint on Linux version 101.26102.0001 and above** |
 | Feature | [Tamper protection in audit mode for Linux](tamper-protection-linux-audit-mode) | GA | Detects and alerts on unauthorized modifications to Defender configurations, files, directories, processes, and services, including attempts by root users. Tampering activity is surfaced through alerts, the device timeline, and Advanced Hunting without blocking the activity.**Available in Microsoft Defender for Endpoint on Linux version 101.26102.0001 and later. Tamper protection in audit mode will be enabled by default, with a gradual rollout beginning in early December 2026.** |
@@ -76,6 +39,7 @@ Learn more about [Preview features](/en-us/defender-xdr/preview).
 
 | Type | Feature | Preview/GA | Description |
 | --- | --- | --- | --- |
+| Feature | [Contain IP addresses of undiscovered devices](respond-machine-alerts#contain-ip-addresses-of-undiscovered-devices) | GA | IP containment (Contain IP) is now generally available. As part of automatic attack disruption, Defender for Endpoint contains IP addresses associated with devices that are undiscovered or not onboarded. Onboarded devices block incoming and outgoing traffic with the contained IP address to help prevent attackers from spreading attacks to other devices. |
 | Feature | [Local AI agent discovery on Windows and macOS](local-agent-discovery-overview) | GA | Discover supported local AI agents and their configured MCP servers on onboarded Windows and macOS devices, and investigate them in the AI agent inventory and advanced hunting. Windows requires Microsoft Defender Antivirus platform version 4.18.26090.9 (2609) or later. macOS requires Microsoft Defender for Endpoint version 101.26072.0017 or later. Discovery in WSL remains in preview. See the [discovery prerequisites](discover-local-ai-agents#prerequisites) and [support matrix](ai-agent-support-matrix). |
 | Feature | [Antivirus audit mode for Linux](linux-preferences#antivirus-antimalware-and-edr-settings-in-defender-for-endpoint-on-linux) | GA | Provides real-time malware detection and alerting without automatically quarantining files or terminating processes. This enables organizations to evaluate Defender detection efficacy and performance on sensitive workloads before enabling enforcement.**Available in Microsoft Defender for Endpoint on Linux version 101.26062.0007 or later.** |
 | Release - macOS | Build 101.26092.0009 | GA | Release version 20.126092.9.0 released: See [enhancements and features for this release](microsoft-defender-endpoint-releases#macos--october-2026--101260920009). |

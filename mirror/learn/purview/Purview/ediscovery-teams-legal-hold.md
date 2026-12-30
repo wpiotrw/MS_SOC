@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Place a Microsoft Teams user or team on legal hold | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-teams-legal-hold
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn to place a Microsoft Teams user or team on legal hold using the Microsoft Purview portal and learn what needs a legal hold based on data requirements.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-ediscovery
-audience: admin
-ms.collection:
-- purview-compliance
-- M365-collaboration
-- ediscovery
-ms.reviewer: anwara
-ms.date: 2024-10-31T00:00:00.0000000Z
-ROBOTS: NOINDEX, NOFOLLOW
-search.appverid: MET150
-f1.keywords:
-- NOCSH
-locale: en-us
-document_id: affefcd9-9dab-6f96-92be-310aefaff342
-document_version_independent_id: affefcd9-9dab-6f96-92be-310aefaff342
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ediscovery-teams-legal-hold.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ediscovery-teams-legal-hold
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ediscovery-teams-legal-hold.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-teams-legal-hold
 platformId: 0828ef55-5207-5e58-91dd-350cf92781a5
 ---
 
-# Place a Microsoft Teams user or team on legal hold | Microsoft Learn
+# Place a Microsoft Teams user or team on legal hold
 
 Caution
 

@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Advanced hunting overview in Microsoft Defender - Microsoft Defender XDR | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-overview
-author: poliveria
-ms.author: pauloliveria
-breadcrumb_path: /defender-xdr/breadcrumb/toc.json
-permissioned-type: public
-feedback_system: Standard
-feedback_product_url: https://techcommunity.microsoft.com/t5/microsoft-365-defender/bd-p/MicrosoftThreatProtection
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
 description: Learn about advanced hunting queries in Microsoft Defender and how to use them to proactively find threats and weaknesses in your network.
-ms.service: defender-xdr
-ms.localizationpriority: medium
-ms.collection:
-- m365-security
-- m365initiative-m365-defender
-- tier1
-ms.custom:
-- cx-ti
-- cx-ah
-- seo-marvel-apr2020
-- msecd-doc-authoring-1030
-ms.topic: overview
-ms.date: 2026-11-09T00:00:00.0000000Z
-ai-usage: ai-assisted
-locale: en-us
-document_id: 24fc4809-527a-f593-b08e-7e5c3ce3a137
-document_version_independent_id: 24fc4809-527a-f593-b08e-7e5c3ce3a137
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-xdr/advanced-hunting-overview.md
-site_name: Docs
-depot_name: MSDN.defender-xdr
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: advanced-hunting-overview
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-xdr/advanced-hunting-overview.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c671beaa-a830-4c9f-aceb-97379ee031ca
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8a94907f-2511-4271-b5ca-ec7f2e75067c
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8921374c-4dbe-4ed0-b011-a39e18bfbd98
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bffa8e88-f633-409d-a24d-083bdbc68872
+canonicalUrl: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-overview
 platformId: 7b9bc1d5-b45e-e7a1-b631-ac2cbe525251
 ---
 
-# Advanced hunting overview in Microsoft Defender - Microsoft Defender XDR | Microsoft Learn
+# Advanced hunting overview in Microsoft Defender - Microsoft Defender XDR
 
 Advanced hunting is a query-based threat hunting tool that you use to explore up to 30 days of raw Defender data, or up to 90 days of supported data with an eligible Integrated Security Operations Center (ISOC) license. When you onboard a Microsoft Sentinel workspace, you can also query analytics-tier data according to the retention configured for the workspace. You can proactively inspect events in your network to locate threat indicators and entities. The flexible access to data enables unconstrained hunting for both known and potential threats.
 
@@ -59,6 +14,8 @@ Advanced hunting supports two modes: guided and advanced. Use [guided mode](adva
 **To start hunting, see [Choose between guided and advanced modes to hunt in the Microsoft Defender portal](advanced-hunting-modes).**
 
 You can use the same threat hunting queries to build custom detection rules. These rules run automatically to check for and then respond to suspected breach activity, misconfigured machines, and other findings.
+
+You can also [create custom vulnerability rules](create-custom-vulnerability-rules) (Preview) to identify vulnerable devices and processes. Defender can use the identified vulnerabilities for [predictive shielding](shield-predict-threats) during an active attack.
 
 Advanced hunting supports queries that check a broader data set coming from:
 

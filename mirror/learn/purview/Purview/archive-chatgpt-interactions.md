@@ -1,47 +1,11 @@
 ---
-layout: Conceptual
 title: Connect to and manage ChatGPT Enterprise AI interactions in Microsoft Purview (preview) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/archive-chatgpt-interactions
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to register ChatGPT Enterprise workspaces as a data source in Microsoft Purview to discover and govern AI interactions across your organization.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-10-13T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-map
-ms.collection:
-- purview-compliance
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-locale: en-us
-document_id: afd71880-25c4-b6f2-e50e-6bf365b713ac
-document_version_independent_id: afd71880-25c4-b6f2-e50e-6bf365b713ac
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/archive-chatgpt-interactions.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: archive-chatgpt-interactions
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/archive-chatgpt-interactions.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/archive-chatgpt-interactions
 platformId: 15ee698e-eaa1-4c79-d89c-c9f6a14085e0
 ---
 
-# Connect to and manage ChatGPT Enterprise AI interactions in Microsoft Purview (preview) | Microsoft Learn
+# Connect to and manage ChatGPT Enterprise AI interactions in Microsoft Purview (preview)
 
 Important
 

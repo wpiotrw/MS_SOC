@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Automatically apply a sensitivity label to Microsoft 365 data | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/apply-sensitivity-label-automatically
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: v-reezaali
-author: ReezaAli149
-manager: laurawi
-audience: Admin
-ms.service: purview
-ms.subservice: purview-information-protection
-ms.date: 2026-12-01T00:00:00.0000000Z
-ms.collection:
-- purview-compliance
-ms.topic: article
-ms.custom:
-- admindeeplinkMAC
-- sfi-ga-nochange
-- msecd-doc-authoring-1030
-ai-usage: ai-assisted
-search.appverid:
-- MOE150
-- MET150
 description: When you create a sensitivity label, you can automatically assign a label to data stored in Microsoft 365, or you can prompt users to select the label that you recommend.
-locale: en-us
-document_id: d7ac1791-f1d7-f2f3-2218-65ba0ec9ab16
-document_version_independent_id: d7ac1791-f1d7-f2f3-2218-65ba0ec9ab16
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/apply-sensitivity-label-automatically.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: apply-sensitivity-label-automatically
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/apply-sensitivity-label-automatically.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7428317a-e6c2-4461-ad3e-8a8ad3608734
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e4f59707-f107-48f2-8d75-0afd91868cd7
+canonicalUrl: https://learn.microsoft.com/en-us/purview/apply-sensitivity-label-automatically
 platformId: 764d8ea0-012f-aef1-8f86-096674cdc62d
 ---
 
-# Automatically apply a sensitivity label to Microsoft 365 data | Microsoft Learn
+# Automatically apply a sensitivity label to Microsoft 365 data
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

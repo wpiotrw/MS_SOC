@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Resource sets in Microsoft Purview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-map-resource-sets
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: blessonj
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-map
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Learn what resource sets are and how they're created in Microsoft Purview.
-locale: en-us
-document_id: d6be13b6-2fa7-bd18-3242-81e8afad7ee9
-document_version_independent_id: d6be13b6-2fa7-bd18-3242-81e8afad7ee9
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-map-resource-sets.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-map-resource-sets
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-map-resource-sets.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-map-resource-sets
 platformId: 643d1c0b-4769-b49f-4efa-e8eb8ef2ff67
 ---
 
-# Resource sets in Microsoft Purview | Microsoft Learn
+# Resource sets in Microsoft Purview
 
 Important
 

@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Health Management Actions (Preview) Page in Unified Catalog | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/unified-catalog-data-health-management-actions-page
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: mannan
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-governance
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Learn how to understand and manage data health from the Actions (preview) page in Microsoft Purview Unified Catalog.
-locale: en-us
-document_id: d374e5e3-40bc-aa5c-3b8b-85319082d32b
-document_version_independent_id: d374e5e3-40bc-aa5c-3b8b-85319082d32b
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/unified-catalog-data-health-management-actions-page.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: unified-catalog-data-health-management-actions-page
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/unified-catalog-data-health-management-actions-page.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/unified-catalog-data-health-management-actions-page
 platformId: a92e5c0e-3dad-3432-eb4e-38c8476e42c5
 ---
 
-# Health Management Actions (Preview) Page in Unified Catalog | Microsoft Learn
+# Health Management Actions (Preview) Page in Unified Catalog
 
 Important
 

@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Assign permissions in Data Security Investigations | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-investigations-permissions
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Assign permissions in Data Security Investigations to enable access to Microsoft Purview features. Learn how to configure roles and role groups effectively.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-04-22T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-data-security-investigations
-ms.collection:
-- purview-compliance
-- data-security-investigations
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-ms.custom: sfi-ga-nochange
-locale: en-us
-document_id: 4d548790-2bdd-40a8-c17a-9cd3ee49dada
-document_version_independent_id: 4d548790-2bdd-40a8-c17a-9cd3ee49dada
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-security-investigations-permissions.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-security-investigations-permissions
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-security-investigations-permissions.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-investigations-permissions
 platformId: b6aaa7e2-ae45-4450-6276-cff496e9aa19
 ---
 
-# Assign permissions in Data Security Investigations | Microsoft Learn
+# Assign permissions in Data Security Investigations
 
 To enable users to access Data Security Investigations capabilities and features in the Microsoft Purview portal, assign users the appropriate permissions.
 

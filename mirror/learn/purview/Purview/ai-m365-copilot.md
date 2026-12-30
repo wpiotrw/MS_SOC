@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Use Microsoft Purview to manage data security & compliance for Microsoft 365 Copilot & Microsoft 365 Copilot Chat | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ai-m365-copilot
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.reviewer: yibingchen
-ms.service: purview
-ms.update-cycle: 180-days
-ms.date: 2026-05-01T00:00:00.0000000Z
-audience: Admin
-ms.topic: concept-article
-ms.collection:
-- highpri
-- m365copilot
-- msec-ai-copilot
 description: Use Microsoft Purview to help you protect and manage data security and compliance protections for Microsoft 365 Copilot & Microsoft 365 Copilot Chat.
-locale: en-us
-document_id: 2f0cd5f8-4da1-cdd4-449a-2a1eeaba9a15
-document_version_independent_id: 2f0cd5f8-4da1-cdd4-449a-2a1eeaba9a15
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ai-m365-copilot.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ai-m365-copilot
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ai-m365-copilot.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0fc65d4-7c73-4029-a261-7f99ff744363
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/b2daec57-5914-4967-8ed3-1d444897ba59
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ai-m365-copilot
 platformId: 0ec75a2a-5854-9a63-a4a8-fabff15d15c7
 ---
 
-# Use Microsoft Purview to manage data security & compliance for Microsoft 365 Copilot & Microsoft 365 Copilot Chat | Microsoft Learn
+# Use Microsoft Purview to manage data security & compliance for Microsoft 365 Copilot & Microsoft 365 Copilot Chat
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

@@ -1,44 +1,11 @@
 ---
-layout: Conceptual
 title: View provisioning policies for Windows 365 | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/windows-365/enterprise/view-provisioning-policy
-breadcrumb_path: /windows-365/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedbackportal.microsoft.com/feedback/forum/6ab53114-95ab-ec11-9840-000d3a1c7d74
-uhfHeaderId: MSDocsHeader-Windows365
 description: Learn what configurations and actions are available when you view Windows 365 provisioning policies.
-keywords: 
-author: sezhen
-ms.author: sezhen
-ms.date: 2026-06-29T00:00:00.0000000Z
-ms.topic: how-to
-ms.service: windows-365
-ms.subservice: windows-365-enterprise
-ms.localizationpriority: high
-ms.assetid: 
-locale: en-us
-document_id: 3d6e6c1d-80ea-974d-cf0f-912f5ce15e73
-document_version_independent_id: 3d6e6c1d-80ea-974d-cf0f-912f5ce15e73
-original_content_git_url: https://github.com/MicrosoftDocs/windows-cloud-pr/blob/live/Windows365/enterprise/view-provisioning-policy.md
-site_name: Docs
-depot_name: Learn.Windows365
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: enterprise/view-provisioning-policy
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Windows365/enterprise/view-provisioning-policy.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/72cb4d1c-66f7-4281-99d5-e04a64d084fc
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d9ebaec0-4879-449e-9781-0afdce99fe0a
+canonicalUrl: https://learn.microsoft.com/en-us/windows-365/enterprise/view-provisioning-policy
 platformId: b15dc8c0-27fc-26b1-c6d6-88bde3689098
 ---
 
-# View provisioning policies for Windows 365 | Microsoft Learn
+# View provisioning policies for Windows 365
 
 To view a Windows 365 provisioning policy, in the [Microsoft Intune admin center](https://go.microsoft.com/fwlink/?linkid=2109431) &gt; **Devices** &gt; **Provision Cloud PCs**, select a provisioning policy.
 

@@ -1,46 +1,11 @@
 ---
-layout: Conceptual
 title: Configure Transport Layer Security Inspection Policies - Global Secure Access | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-transport-layer-security
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-author: HULKsmashGithub
-ms.author: jayrusso
-ms.service: global-secure-access
-manager: dougeby
 description: Learn how to configure a Transport Layer Security inspection policy and assign it to users in your organization.
-ms.topic: how-to
-ms.reviewer: teresayao
-ms.date: 2026-08-28T00:00:00.0000000Z
-locale: en-us
-document_id: 6f217ae5-d8dc-2e54-9922-2b09d3180636
-document_version_independent_id: 6f217ae5-d8dc-2e54-9922-2b09d3180636
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/global-secure-access/how-to-transport-layer-security.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: global-secure-access/how-to-transport-layer-security
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/global-secure-access/how-to-transport-layer-security.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57eae307-c3a1-4cac-b645-1a899934bac8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/05a837ba-792f-460a-9e68-3842c0ffd1c0
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ee561821-1ac7-45a8-9409-6ba5eb7a5b97
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/6640a16a-1cc5-458f-8945-86702f70af60
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
+canonicalUrl: https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-transport-layer-security
 platformId: dfb49189-0304-9a1e-c015-8ae1c6cdd64f
 ---
 
-# Configure Transport Layer Security Inspection Policies - Global Secure Access | Microsoft Learn
+# Configure Transport Layer Security Inspection Policies - Global Secure Access
 
 Transport Layer Security (TLS) inspection in Microsoft Entra Internet Access lets you decrypt and inspect encrypted traffic at service edge locations. This feature lets Global Secure Access apply advanced security controls like threat detection, content filtering, and granular access policies. These access policies help protect against threats that might be hidden in encrypted communications. This article explains how to create a context-aware Transport Layer Security inspection policy and assign it to users in your organization.
 
@@ -99,7 +64,7 @@ To test the configuration:
 2. Set up the Global Secure Access client:
 
     - Disable secure DNS and built-in DNS.
-    - Block QUIC traffic from your device. QUIC isn't supported in Microsoft Entra Internet Access. Most websites support fallback to TCP when QUIC can't be established. For an improved user experience, deploy a Windows Firewall rule that blocks outbound UDP 443: `New-NetFirewallRule -DisplayName "Block QUIC" -Direction Outbound -Action Block -Protocol UDP -RemotePort 443`.
+    - Acquire and block QUIC traffic with cloud firewall because TLS inspection doesn't inspect QUIC. HTTP applications that support fallback can use HTTP/2 or HTTP/1.1 over TCP; applications without fallback might lose connectivity. Known client issues can also cause QUIC failures on some platforms even when traffic is allowed, but don't rely on these failures to enforce inspection. See [Control QUIC traffic on UDP port 443](how-to-configure-cloud-firewall-clients#control-quic-traffic-on-udp-port-443).
     - Make sure Internet Access Traffic Forwarding is enabled.
 3. Open a browser on a client device and test various websites. Inspect the certificate information and confirm the Global Secure Access certificate. ![Screenshot of the Certificate Viewer with the Global Secure Access certificate highlighted.](media/how-to-transport-layer-security/certificate-viewer.png)
 

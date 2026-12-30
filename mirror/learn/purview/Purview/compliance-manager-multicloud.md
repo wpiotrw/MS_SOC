@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Multicloud support in Microsoft Purview Compliance Manager | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/compliance-manager-multicloud
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2025-02-24T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-compliance-manager
-ms.collection:
-- purview-compliance
-- m365solution-compliancemanager
-- m365initiative-compliance
-search.appverid:
-- MOE150
-- MET150
 description: Learn how Microsoft Purview Compliance Manager provides multicloud support so you can track and manage compliance for your organization's cloud services.
-locale: en-us
-document_id: e7c95686-1d12-a75a-92bc-a969c06d6e73
-document_version_independent_id: e7c95686-1d12-a75a-92bc-a969c06d6e73
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/compliance-manager-multicloud.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: compliance-manager-multicloud
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/compliance-manager-multicloud.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/eab1aabc-e18c-405b-ac29-e35eb0b15e3b
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/574d2eb1-e22a-49c0-b4eb-64e86dbeee6b
+canonicalUrl: https://learn.microsoft.com/en-us/purview/compliance-manager-multicloud
 platformId: 66324c91-1468-40e4-5800-fa9e28935ece
 ---
 
-# Multicloud support in Microsoft Purview Compliance Manager | Microsoft Learn
+# Multicloud support in Microsoft Purview Compliance Manager
 
 **In this article:** Learn how Compliance Manager helps you automatically assess and manage compliance across your multicloud environment.
 

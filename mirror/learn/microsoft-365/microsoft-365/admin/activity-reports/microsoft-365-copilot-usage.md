@@ -1,70 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
 title: Microsoft Copilot Usage Report - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-ms.author: dansimp
-author: Dansimp
-manager: dansimp
-ms.reviewer: kols
-audience: Admin
-ms.topic: concept-article
-ms.service: microsoft-copilot
-ms.update-cycle: 180-days
-ms.localizationpriority: medium
-ms.collection:
-- M365-subscription-management
-- Adm_O365
-- m365copilot
-- magic-ai-copilot
-ms.custom:
-- campaignIDs-batch1
-- GAUpdates
-search.appverid:
-- BCS160
-- MST160
-- MET150
-- MOE150
-ai-usage: ai-assisted
 description: The Microsoft Copilot usage report helps admins measure user adoption, prompt activity, and agent engagement. Explore key metrics and insights today.
-ms.date: 2026-07-14T00:00:00.0000000Z
-locale: en-us
-document_id: 3a319e42-09b0-2774-66de-ac6b2de894f8
-document_version_independent_id: 3a319e42-09b0-2774-66de-ac6b2de894f8
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/activity-reports/microsoft-365-copilot-usage
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/activity-reports/microsoft-365-copilot-usage.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
 platformId: d3d688f2-7d6a-e315-3dd7-7979a384c2e2
 ---
 
-# Microsoft Copilot Usage Report - Microsoft 365 admin | Microsoft Learn
+# Microsoft Copilot Usage Report - Microsoft 365 admin
 
 The Microsoft Copilot usage report provides a summary of how users adopt, retain, and engage with Microsoft Copilot and its associated enabled apps. For Copilot activity on a given day, the report typically becomes available within 48 hours of the end of that day (in UTC).
 
@@ -166,8 +110,6 @@ In the **Adoption** section, you might see a recommendation card:
 
 To learn more about using organizational messages for Microsoft Copilot, see [Drive adoption with Microsoft Copilot Usage report's Organizational Messages feature](/en-us/microsoft-365/copilot/track-copilot-adoption).
 
-You can export the report data into an Excel .csv file by selecting the ellipses and then **Export** in the top corner of the chart.
-
 You can view a table list to show each Microsoft Copilot enabled user's last activity date among Microsoft Copilot apps.
 
 [![Screenshot showing the activity for the Microsoft Copilot usage report.](../../media/copilot-usage-last-activity.png)](../../media/copilot-usage-last-activity.png#lightbox)
@@ -176,7 +118,24 @@ To add or remove columns from the report, select **Choose columns**.
 
 [![Screenshot showing the columns you can select for the Microsoft Copilot usage report.](../../media/copilot-usage-chat-columns.png)](../../media/copilot-usage-chat-columns.png#lightbox)
 
-To export the report data into an Excel .csv file, select **Export**. This action exports the usage data of all users and enables you to do simple sorting, filtering, and searching for further analysis.
+## Export report data
+
+You can export chart data and user-level data to .csv files that you can open in Excel.
+
+### Export chart data
+
+You can export the report data into an Excel .csv file by selecting the ellipses and then **Export** in the top corner of the chart.
+
+### Export user-level data
+
+To export report data to a .csv file that you can open in Excel, select **Export**. In the **Export** pane, choose one of the following options:
+
+- **All data** (default): Exports usage data for all users.
+- **By day**: Opens a calendar where you can select one date in the seven-day window that ends on the report refresh date, including the refresh date itself. Dates outside this window can't be selected. **Export** is unavailable until you select a date.
+
+Select **Export** to download the data as a CSV file.
+
+[![Screenshot of Copilot usage details export options with By day selected and a calendar for choosing a date.](../../media/copilot-chat-export-by-day.png)](../../media/copilot-chat-export-by-day.png#lightbox)
 
 To ensure data quality, the system performs daily data validation checks for the past three days and fills any gaps it detects. You might notice differences in historical data during the process.
 

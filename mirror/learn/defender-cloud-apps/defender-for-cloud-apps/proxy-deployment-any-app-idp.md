@@ -1,53 +1,15 @@
 ---
-layout: Conceptual
 title: Onboard non-Microsoft IdP custom apps for Conditional Access app control - Microsoft Defender for Cloud Apps | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/proxy-deployment-any-app-idp
-feedback_system: Standard
-feedback_product_url: https://docs.microsoft.com/cloud-app-security/support-and-ts
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
-breadcrumb_path: /defender-cloud-apps/breadcrumb/toc.json
-author: noa-cafri-microsoft
-ms.author: noacafri
-ms.collection: M365-security-compliance
-ms.service: defender-for-cloud-apps
-ms.suite: ems
 description: Learn how to deploy Conditional Access app control with Microsoft Defender for Cloud Apps, for custom apps with a non-Microsoft IdP.
-ms.date: 2026-07-03T00:00:00.0000000Z
-ms.topic: how-to
-ms.reviewer: AmitMishaeli
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1016
-locale: en-us
-document_id: d655a920-b8d0-f54b-72cb-ae88f7f05845
-document_version_independent_id: d655a920-b8d0-f54b-72cb-ae88f7f05845
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-for-cloud-apps/proxy-deployment-any-app-idp.md
-site_name: Docs
-depot_name: Learn.defender-cloud-apps
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: proxy-deployment-any-app-idp
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-for-cloud-apps/proxy-deployment-any-app-idp.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8e3fdb08-a059-4277-98f6-c0e21e940707
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1e69816a-aaaa-474e-a36f-3ec7790fadc3
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://authoring-docs-microsoft.poolparty.biz/devrel/88291526-9c74-4f87-878c-de0a82134421
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ae012320-d2b3-47d8-abdc-898a64d069a9
+canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/proxy-deployment-any-app-idp
 platformId: 42f6d849-45c4-a77f-af58-fc4c333df5a1
 ---
 
-# Onboard non-Microsoft IdP custom apps for Conditional Access app control - Microsoft Defender for Cloud Apps | Microsoft Learn
+# Onboard non-Microsoft IdP custom apps for Conditional Access app control - Microsoft Defender for Cloud Apps
 
-Access and session controls in Microsoft Defender for Cloud apps work with both catalog and custom apps. While Microsoft Entra ID apps are automatically onboarded to use Conditional Access app control, if you're working with a non-Microsoft IdP, you'll need to onboard your app manually.
+Access and session controls in Microsoft Defender work with both catalog and custom apps. While Microsoft Entra ID apps are automatically onboarded to use Conditional Access app control, if you're working with a non-Microsoft IdP, you'll need to onboard your app manually.
 
-This section explains how to configure your IdP to work with Defender for Cloud Apps and how to manually onboard each custom app. In contrast, [catalog apps from a non-Microsoft IdP](proxy-deployment-featured-idp) are automatically onboarded when you configure the integration between your IdP and Defender for Cloud Apps.
+This section explains how to configure your IdP to work with Defender and how to manually onboard each custom app. In contrast, [catalog apps from a non-Microsoft IdP](proxy-deployment-featured-idp) are automatically onboarded when you configure the integration between your IdP and Defender.
 
 ## Prerequisites
 
@@ -69,9 +31,9 @@ Add the admins who will onboard and maintain your apps for Conditional Access ap
 
 For more information, see [Diagnose and troubleshoot with the Admin View toolbar](troubleshooting-proxy#diagnose-and-troubleshoot-with-the-admin-view-toolbar).
 
-## Configure your IdP to work with Defender for Cloud Apps
+## Configure your IdP to work with SaaS security in Microsoft Defender
 
-The following procedure describes how to route app sessions from other IdP solutions to Defender for Cloud Apps.
+The following procedure describes how to route app sessions from other IdP solutions to Defender.
 
 Tip
 
@@ -101,7 +63,7 @@ The following articles provide detailed examples of this procedure:
     The steps required may differ, depending on your IdP. We recommend that you perform the external configuration as described for the following reasons:
 
     - Some identity providers do not allow you to change the SAML attributes or URL properties of a gallery / catalog app.
-    - When you configure a custom app, you can test the app with Defender for Cloud Apps access and session controls, without changing your organization's existing configured behavior.
+    - When you configure a custom app, you can test the app with Defender access and session controls, without changing your organization's existing configured behavior.
 
     Copy your app's single sign-on configuration information. You enter these values when configuring your IdP's custom app settings in step 8 of this procedure. When you're finished, select **Next** to continue.
 6. Continuing on the **IDENTITY PROVIDER** page of the wizard, either upload a metadata file from your IdP or enter app data manually.
@@ -130,11 +92,11 @@ The following articles provide detailed examples of this procedure:
     4. Make sure to save your changes.
 11. In the wizard, select **Finish** to complete the configuration.
 
-After saving your app's single-sign on settings with the values customized by Defender for Cloud Apps, all associated sign-in requests to the app are routed though Defender for Cloud Apps and Conditional Access app control.
+After saving your app's single-sign on settings with the values customized by Defender, all associated sign-in requests to the app are routed though Defender and Conditional Access app control.
 
 Note
 
-The Defender for Cloud Apps SAML certificate is valid for 1 year. After it expires, you'll need to generate a new one.
+The Defender SAML certificate is valid for 1 year. After it expires, you'll need to generate a new one.
 
 ## Onboard your app for Conditional Access app control
 

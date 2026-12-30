@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Transfer Azure product billing ownership to a Microsoft Customer Agreement - Microsoft Cost Management | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/mca-request-billing-ownership
-breadcrumb_path: /azure/bread/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/118/azure-cost-management/
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/ebeaa30a-2425-ec11-b6e6-000d3a4f0f84
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure
-ms.suite: office
-adobe-target: true
-learn_banner_products:
-- azure
 description: Learn how to transfer billing ownership of Azure subscriptions, reservations, and savings plans.
-ms.topic: how-to
-ms.date: 2026-10-30T00:00:00.0000000Z
-author: ChrisLodwig
-ms.author: clodwig
-ms.reviewer: clodwig
-ms.service: cost-management-billing
-ms.subservice: billing
-ms.custom: sfi-image-nochange
-service.tree.id: b69a7832-2929-4f60-bf9d-c6784a865ed8
-locale: en-us
-document_id: 3da55773-b402-6079-d8e2-76eb3b4f25e0
-document_version_independent_id: 4b6ec90e-b9c4-f586-11cf-f5ab2f562266
-original_content_git_url: https://github.com/MicrosoftDocs/azure-docs-pr/blob/live/articles/cost-management-billing/manage/mca-request-billing-ownership.md
-site_name: Docs
-depot_name: Azure.azure-documents
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/Azure.azure-documents/{branchName}{pdfName}
-asset_id: cost-management-billing/manage/mca-request-billing-ownership
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/cost-management-billing/manage/mca-request-billing-ownership.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/mca-request-billing-ownership
 platformId: b78bfa3f-ae9c-7987-0808-81f112762b51
 ---
 
-# Transfer Azure product billing ownership to a Microsoft Customer Agreement - Microsoft Cost Management | Microsoft Learn
+# Transfer Azure product billing ownership to a Microsoft Customer Agreement - Microsoft Cost Management
 
 This article helps you transfer billing ownership for your Azure products (subscriptions, reservations, and savings plans) to a Microsoft Customer Agreement when:
 
@@ -227,24 +184,6 @@ You can request billing ownership of products for the following subscription typ
 ¹ Any credit available on the subscription won't be available in the new account after the transfer.
 
 ² Only supported for products in accounts that are created during sign-up on the Azure website.
-
-## Troubleshooting
-
-Use the following troubleshooting information if you're having trouble transferring subscriptions.
-
-### Original Azure subscription billing owner leaves your organization
-
-It's possible that the original billing account owner who created an Azure account and an Azure subscription leaves your organization. If that situation happens, then their user identity is no longer in the organization's Microsoft Entra ID. Then the Azure subscription doesn't have a billing owner. This situation prevents anyone from performing billing operations to the account, including viewing and paying bills. The subscription could go into a past-due state. Eventually, the subscription could get disabled because of nonpayment. Ultimately, the subscription could get deleted, affecting every service that runs on the subscription.
-
-When a subscription no longer has a valid billing account owner, Azure sends an email to other billing account owners and subscription owners informing them of the situation and providing a link to accept billing ownership of the subscription. Any of these users can select the link to accept billing ownership. For more information about billing roles, see [Billing roles](understand-mca-roles) and [Azure roles, Microsoft Entra roles, and classic subscription administrator roles](../../role-based-access-control/rbac-and-directory-admin-roles).
-
-Here's an example of what the email looks like.
-
-[![Screenshot showing an example email to accept billing ownership.](media/mca-request-billing-ownership/orphaned-subscription-email.png)](media/mca-request-billing-ownership/orphaned-subscription-email.png#lightbox)
-
-Additionally, Azure shows a banner in the subscription details window in the Azure portal for billing owners and subscription owners. Select the link in the banner to accept billing ownership.
-
-[![Screenshot showing an example of a subscription without a valid billing owner.](media/mca-request-billing-ownership/orphaned-subscription-example.png)](media/mca-request-billing-ownership/orphaned-subscription-example.png#lightbox)
 
 ## Check for access
 

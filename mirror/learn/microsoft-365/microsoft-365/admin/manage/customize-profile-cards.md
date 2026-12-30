@@ -1,63 +1,20 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
 title: customize-profile-cards - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/customize-profile-cards?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
 description: Informative article on how admins can enable additional properties in profile cards and impact of this
-author: SuryaLashmiS
-ms.author: srinivasansu
-ms.service: microsoft-365-admin
-ms.topic: article
-ms.date: 2026-08-07T00:00:00.0000000Z
-manager: scotv
-ms.custom: user-accounts
-locale: en-us
-document_id: aa68b19d-5caf-b718-1464-6b66b87b1583
-document_version_independent_id: aa68b19d-5caf-b718-1464-6b66b87b1583
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/manage/customize-profile-cards.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/manage/customize-profile-cards
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/customize-profile-cards?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/manage/customize-profile-cards.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f
 platformId: 3e5bbdcb-1f54-2590-2c5e-4fd64b51b126
 ---
 
-# customize-profile-cards - Microsoft 365 admin | Microsoft Learn
+# customize-profile-cards - Microsoft 365 admin
 
 [Profile cards](https://support.microsoft.com/en-us/office/profile-cards-in-microsoft-365-e80f931f-5fc4-4a59-ba6e-c1e35a85b501) in Microsoft 365 show key information about an organization's employees. As an admin, you can use the Microsoft 365 admin center to add certain properties to your organization's profile cards. These settings are configured under [People settings](/en-us/microsoft-365/admin/manage/people-settings-in-microsoft-365-admin-center) section in your admin dashboard.
 
 ## Before you begin
 
-You must be a Global Administrator or a People Administrator to do the tasks in this article. For more information, see [About admin roles](../add-users/about-admin-roles).
+You must be a Global Administrator or a People Administrator to do the tasks in this article. For more information, see [About admin roles](/en-us/microsoft-365/admin-center/about-admin-roles).
 
 ## Properties in profile cards
 

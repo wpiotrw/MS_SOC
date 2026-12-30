@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Data loss prevention policy tip reference for SharePoint in Microsoft 365 and OneDrive for work or school web client | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-spo-odbweb-policy-tips
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-03-31T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- purview-compliance
-recommendations: false
 description: DLP policy tip reference for SharePoint in Microsoft 365 and OneDrive for work or school web client.
-locale: en-us
-document_id: 227424be-645d-c16a-5b4f-1949b2846d77
-document_version_independent_id: 227424be-645d-c16a-5b4f-1949b2846d77
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-spo-odbweb-policy-tips.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-spo-odbweb-policy-tips
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-spo-odbweb-policy-tips.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7428317a-e6c2-4461-ad3e-8a8ad3608734
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e4f59707-f107-48f2-8d75-0afd91868cd7
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-spo-odbweb-policy-tips
 platformId: 7412f6af-735d-d6a5-8383-67a71d091f2a
 ---
 
-# Data loss prevention policy tip reference for SharePoint in Microsoft 365 and OneDrive for work or school web client | Microsoft Learn
+# Data loss prevention policy tip reference for SharePoint in Microsoft 365 and OneDrive for work or school web client
 
 Tip
 

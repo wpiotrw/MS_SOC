@@ -1,48 +1,11 @@
 ---
-layout: Conceptual
 title: Default user permissions - Microsoft Entra | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/fundamentals/users-default-permissions
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-author: kenwith
-ms.author: kenwith
-ms.service: entra
-ms.subservice: fundamentals
-manager: dougeby
 description: Compare the default user permissions available in Microsoft Entra ID and learn how to restrict access.
-ms.topic: concept-article
-ms.date: 2026-06-18T00:00:00.0000000Z
-ms.reviewer: vincesm
-ms.custom: sfi-ga-nochange, sfi-image-nochange
-locale: en-us
-document_id: 510faed7-b79d-b8ec-f32f-e64d8773a30c
-document_version_independent_id: 522e7e2e-ea93-5249-5e6f-5c984f1b6277
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/fundamentals/users-default-permissions.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: fundamentals/users-default-permissions
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/fundamentals/users-default-permissions.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57eae307-c3a1-4cac-b645-1a899934bac8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1433a524-c01f-4b87-beab-670c040dea4f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ee561821-1ac7-45a8-9409-6ba5eb7a5b97
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/312f1f05-a431-4193-8a4d-e6245d5966de
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
+canonicalUrl: https://learn.microsoft.com/en-us/entra/fundamentals/users-default-permissions
 platformId: 4d489c83-a429-1cae-f363-0705fb00d1e2
 ---
 
-# Default user permissions - Microsoft Entra | Microsoft Learn
+# Default user permissions - Microsoft Entra
 
 ## Overview
 
@@ -54,7 +17,7 @@ This article describes those default permissions and compares the member and gue
 
 The set of default permissions depends on whether the user is a native member of the tenant (member user) or is brought over from another directory, such as a business-to-business (B2B) collaboration guest (guest user). For more information about adding guest users, see [What is Microsoft Entra B2B collaboration?](../external-id/what-is-b2b). Here are the capabilities of the default permissions:
 
-- *Member users* can register applications, manage their own profile photo and mobile phone number, change their own password, and invite B2B guests. These users can also read all directory information (with a few exceptions).
+- *Member users* can register applications, create agent blueprints, manage their own profile photo and mobile phone number, change their own password, and invite B2B guests. These users can also read all directory information (with a few exceptions).
 - *Guest users* have restricted directory permissions. They can manage their own profile, change their own password, and retrieve some information about other users, groups, and apps. However, they can't read all directory information.
 
     For example, guest users can't enumerate the list of all users, groups, and other directory objects. Guests can be added to administrator roles, which grant them full read and write permissions. Guests can also invite other guests when [Guest invite settings](../external-id/external-collaboration-settings-configure#to-configure-guest-invite-settings) allow it.
@@ -70,7 +33,7 @@ As Intune employs its own RBAC system to manage access to device management feat
 | Users and contacts | - Enumerate the list of all users and contacts<br>- Read all public properties of users and contacts<br>- Invite guests<br>- Change their own password<br>- Manage their own mobile phone number<br>- Manage their own photo<br>- Invalidate their own refresh tokens | - Read their own properties<br>- Read display name, email, sign-in name, photo, user principal name, and user type properties of other users and contacts<br>- Invite other guests if allowed by Guest invite settings<br>- Change their own password<br>- Search for another user by object ID (if allowed)<br>- Read manager and direct report information of other users | - Read their own properties<br>- Invite other guests if allowed by Guest invite settings<br>- Change their own password<br>- Manage their own mobile phone number |
 | Groups | - Create security groups<br>- Create Microsoft 365 groups<br>- Enumerate the list of all groups<br>- Read all properties of groups<br>- Read nonhidden group membership<br>- Read hidden Microsoft 365 group membership for joined groups<br>- Manage properties, ownership, and membership of groups that the user owns<br>- Add guests to owned groups<br>- Manage group membership settings<br>- Delete owned groups<br>- Restore owned Microsoft 365 groups | - Read properties of nonhidden groups, including active and eligible membership and ownership (even nonjoined groups)<br>- Read hidden Microsoft 365 group membership for joined groups<br>- Search for groups by display name or object ID (if allowed) | - Read object ID for joined groups<br>- Read membership and ownership of joined groups in some Microsoft 365 apps (if allowed) |
 | Applications | - Register (create) new applications<br>- Enumerate the list of all applications<br>- Read properties of registered and enterprise applications<br>- Manage application properties, assignments, and credentials for owned applications<br>- Create or delete application passwords for users<br>- Delete owned applications<br>- Restore owned applications<br>- List permissions granted to applications | - Read properties of registered and enterprise applications<br>- List permissions granted to applications | - Read properties of registered and enterprise applications<br>- List permissions granted to applications |
-| Agents | - Enumerate the list of all blueprints, blueprint principals, and agent identities<br>- Read properties of blueprints, blueprint principals, and agent identities<br>- Manage properties, assignments, and credentials for owned blueprints, blueprint principals, and agent identities<br>- Delete owned blueprints, blueprint principals, and agent identities<br>- Delete and update sponsors of blueprints, blueprint principals, and agent identities when listed as a sponsor<br>- List permissions granted to blueprint principals and agent identities<br>- Create blueprint principals and agent identities when owner of the blueprint<br>- Create agent identities when owner of the blueprint principal | None | None |
+| Agents | - Create agent blueprints (if allowed by the **Users can create agent blueprints** setting)<br>- Enumerate the list of all blueprints, blueprint principals, and agent identities<br>- Read properties of blueprints, blueprint principals, and agent identities<br>- Manage properties, assignments, and credentials for owned blueprints, blueprint principals, and agent identities<br>- Delete owned blueprints, blueprint principals, and agent identities<br>- Delete and update sponsors of blueprints, blueprint principals, and agent identities when listed as a sponsor<br>- List permissions granted to blueprint principals and agent identities<br>- Create blueprint principals and agent identities when owner of the blueprint<br>- Create agent identities when owner of the blueprint principal | None | None |
 | Devices | - Enumerate the list of all devices<br>- Read all properties of devices<br>- Manage all properties of owned devices | No permissions | No permissions |
 | Organization | - Read all company information<br>- Read all domains<br>- Read configuration of certificate-based authentication<br>- Read all partner contracts<br>- Read multitenant organization basic details and active tenants<br>- Read tenant-wide directory settings (the directorySetting and groupSetting objects in Microsoft Graph) when the calling app has been granted the Directory.Read.All or Directory.ReadWrite.All delegated permission | - Read company display name<br>- Read all domains<br>- Read configuration of certificate-based authentication | - Read company display name<br>- Read all domains |
 | Roles and scopes | - Read all administrative roles and memberships<br>- Read all properties and membership of administrative units | No permissions | No permissions |
@@ -95,6 +58,7 @@ The **Restrict access to Microsoft Entra administration portal** setting limits 
 | Permission | Setting explanation |
 | --- | --- |
 | **Register applications** | Setting this option to **No** prevents users from creating application registrations. You can then grant the ability back to specific individuals, by adding them to the application developer role. |
+| **Create agent blueprints** | Setting this option to **No** prevents users from creating agent identity blueprints. Administrators and users assigned the [Agent ID Developer](../identity/role-based-access-control/permissions-reference#agent-id-developer) role can still create blueprints. This setting is independent of **Register applications**, so review both. It doesn't affect existing blueprints or the creation of agent identities from blueprints a user already owns. To learn more, see [Restrict who can create applications and agents](../identity/role-based-access-control/delegate-app-roles#to-disable-the-default-ability-to-create-new-agents-agent-identity-blueprints). |
 | **Allow users to connect work or school account with LinkedIn** | Setting this option to **No** prevents users from connecting their work or school account with their LinkedIn account. For more information, see [LinkedIn account connections data sharing and consent](../identity/users/linkedin-user-consent). |
 | **Create security groups** | Setting this option to **No** prevents users from creating security groups. Those users assigned at least the User Administrator role can still create security groups. To learn how, see [Microsoft Entra cmdlets for configuring group settings](../identity/users/groups-settings-cmdlets). |
 | **Create Microsoft 365 groups** | Setting this option to **No** prevents users from creating Microsoft 365 groups. Setting this option to **Some** allows a set of users to create Microsoft 365 groups. Anyone assigned at least the [User Administrator](../identity/role-based-access-control/permissions-reference#user-administrator) role can still create Microsoft 365 groups. To learn how, see [Microsoft Entra cmdlets for configuring group settings](../identity/users/groups-settings-cmdlets). |
@@ -133,6 +97,12 @@ An owner can also add or remove other owners. Unlike those users assigned at lea
 When a user adds a new enterprise application, they're automatically added as an owner. As an owner, they can manage the tenant-specific configuration of the application, such as the SSO configuration, provisioning, and user assignments.
 
 An owner can also add or remove other owners. Unlike those users assigned at least the Application Administrator role, owners can manage only the applications that they own.
+
+### Agent identity blueprint owner permissions
+
+An owner of an agent identity blueprint can manage all properties of that blueprint, including its authentication settings, requested and exposed permissions, and credentials (client secrets, certificates, and federated identity credentials).
+
+An owner can also add or remove other owners. Unlike those users assigned the [Agent ID Administrator](../identity/role-based-access-control/permissions-reference#agent-id-administrator) role, owners can manage only the blueprints that they own.
 
 ### Group owner permissions
 
@@ -189,6 +159,23 @@ Users can perform the following actions on owned enterprise applications. An ent
 | microsoft.directory/servicePrincipals/synchronizationJobs/manage | Start, restart, and pause application provisioning synchronization jobs |
 | microsoft.directory/servicePrincipals/synchronizationSchema/manage | Create and manage application provisioning synchronization jobs and schema |
 | microsoft.directory/servicePrincipals/synchronization/standard/read | Read provisioning settings associated with your service principal |
+
+#### Owned agent identity blueprints
+
+Users can perform the following actions on owned agent identity blueprints:
+
+| **Action** | **Description** |
+| --- | --- |
+| microsoft.directory/agentIdentityBlueprints/allProperties/update | Update all properties of agent identity blueprints, including credentials. |
+| microsoft.directory/agentIdentityBlueprints/appRoles/update | Update app roles on agent identity blueprints. |
+| microsoft.directory/agentIdentityBlueprints/audience/update | Update the audience of agent identity blueprints. |
+| microsoft.directory/agentIdentityBlueprints/authentication/update | Update authentication settings on agent identity blueprints. |
+| microsoft.directory/agentIdentityBlueprints/basic/update | Update basic properties on agent identity blueprints. |
+| microsoft.directory/agentIdentityBlueprints/credentials/update | Update credentials on agent identity blueprints, including client secrets, certificates, and federated identity credentials. |
+| microsoft.directory/agentIdentityBlueprints/delete | Delete agent identity blueprints. |
+| microsoft.directory/agentIdentityBlueprints/owners/update | Update owners on agent identity blueprints. |
+| microsoft.directory/agentIdentityBlueprints/permissions/update | Update exposed permissions and required permissions on agent identity blueprints. |
+| microsoft.directory/agentIdentityBlueprints/tag/update | Update tags of agent identity blueprints. |
 
 #### Owned devices
 

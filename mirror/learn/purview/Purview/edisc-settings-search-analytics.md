@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about search and analytics settings in eDiscovery cases | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-settings-search-analytics
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about search and analytics settings in eDiscovery cases.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-04-09T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-locale: en-us
-document_id: b743f148-fd04-fa9e-83d7-b6dd140975ed
-document_version_independent_id: b743f148-fd04-fa9e-83d7-b6dd140975ed
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/edisc-settings-search-analytics.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: edisc-settings-search-analytics
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/edisc-settings-search-analytics.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-settings-search-analytics
 platformId: f3bebb7a-c181-5765-e827-0ccd66cbcb74
 ---
 
-# Learn about search and analytics settings in eDiscovery cases | Microsoft Learn
+# Learn about search and analytics settings in eDiscovery cases
 
 You can configure settings for each eDiscovery case to control the following functionality:
 

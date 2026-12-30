@@ -1,56 +1,17 @@
 ---
-layout: Conceptual
 title: Migrate Embedded native authentication from V1 to V2 - Microsoft identity platform | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/identity-platform/how-to-migrate-native-authentication-v1-v2
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: /entra/identity-platform/developer-support-help-options
-author: cilwerner
-ms.author: cwerner
-ms.service: identity-platform
 description: Update a V1 integration for response-driven Embedded native authentication, including SDK interfaces, authorization, attributes, errors, and tokens.
-ms.topic: how-to
-ms.date: 2026-11-17T00:00:00.0000000Z
-ms.custom: msecd-doc-authoring-1030
-ai-usage: ai-generated
-locale: en-us
-document_id: 61509562-dcdb-3274-b9c7-58f7accc175c
-document_version_independent_id: 61509562-dcdb-3274-b9c7-58f7accc175c
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/identity-platform/how-to-migrate-native-authentication-v1-v2.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: identity-platform/how-to-migrate-native-authentication-v1-v2
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/identity-platform/how-to-migrate-native-authentication-v1-v2.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5f286262-a4cb-47f4-92d3-dc24f172492b
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1e31b9be-b6e9-4221-a20b-d1460dbd5dfa
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1ae5c491-970a-4062-8301-6336e69f9026
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90571f66-8410-4272-8117-79ce87fc2dcc
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8d63a4c4-4889-43b4-a98e-8e50dbfdb083
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f2c3e52e-3667-4e8a-bf11-20b9eaccdc8c
+canonicalUrl: https://learn.microsoft.com/en-us/entra/identity-platform/how-to-migrate-native-authentication-v1-v2
 platformId: 2fa7398d-ae85-1347-ddfd-cb8f4a4eb15b
 ---
 
-# Migrate Embedded native authentication from V1 to V2 - Microsoft identity platform | Microsoft Learn
+# Migrate Embedded native authentication from V1 to V2 - Microsoft identity platform
 
 **Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
 
 **Authentication approach:** Embedded native authentication.
 
 The Native Authentication API uses service-provided states, actions, and links to drive authentication journeys in Microsoft Entra External ID. This guide helps you migrate an existing V1 integration to that response-driven contract. It covers direct HTTP integration and SDK compatibility. The V1 API reference and linked SDK library references remain available for existing integrations.
-
-Important
-
-The Native Authentication API V2 is in preview. The [Native Authentication API V1](reference-native-authentication-api-v1) remains generally available. See the [Supplemental Terms of Use for Microsoft Azure Previews](https://azure.microsoft.com/support/legal/preview-supplemental-terms/) for legal terms that apply to preview features.
 
 ## Prerequisites
 
@@ -64,7 +25,7 @@ The Native Authentication API V2 is in preview. The [Native Authentication API V
 Separate native HTTP calls from browser-delegated authentication before changing your app:
 
 1. Inventory calls to `/signup/v1.0/...`, `/resetpassword/v1.0/...`, `/oauth2/v2.0/initiate`, `/oauth2/v2.0/challenge`, `/oauth2/v2.0/introspect`, and V1 registration operations. Also inventory token requests using V1 grant types.
-2. If the app uses an SDK, identify its package version and native interfaces. Verify support for each required V2 scenario in that library's documentation. Use the direct API where a V2 wrapper contract is unavailable.
+2. If the app uses an SDK, identify its package version and native interfaces. Review the V2 entry points for your platform.
 3. Record the user flow, required attributes, API scopes, multifactor authentication (MFA) policies, registration requirements, browser fallback, and custom-header integrations that the app depends on.
 4. Compare those dependencies with the shared [method and journey matrix](../external-id/customers/concept-supported-features-customers#methods-and-journeys-by-approach). Choose the supported integration for each required capability before migrating it.
 
@@ -82,34 +43,35 @@ If you use a custom domain, apply it consistently to OAuth authorization start, 
     - **Android:** Set `authorities[0].type` to `CIAM` and `authorities[0].authority_url` to the full service authority.
     - **iOS and macOS:** Create `MSALCIAMAuthority` with the full URL and pass it to `MSALNativeAuthPublicClientApplicationConfig(clientId:authority:challengeTypes:)`. Don't use the `tenantSubdomain` convenience initializer, which constructs the default login host.
     - **JavaScript:** Set `auth.authority` to the full service authority and `auth.knownAuthorities` to an array containing only the verified hostname.
-3. For SDK browser calls, set the required `customAuth.authApiProxyUrl` string to the same full custom-domain authority and configure CORS at that edge. This route doesn't use an application proxy's local transport prefix. Apply the [shared proxy contract](concept-native-authentication-cors#proxy-contract) for origins, preflight, SDK headers, and success and error responses.
+3. For JavaScript SDK calls from browser applications, configure a CORS proxy to handle cross-origin requests. See [Native authentication CORS concepts](concept-native-authentication-cors) for requirements and proxy configuration guidance.
 4. For direct HTTP integration, resolve relative returned links against the service authority. Before sending credentials or continuation tokens, reject an unexpected hostname or tenant path. If your browser integration uses proxy transport mapping, apply it only after validating the service destination.
 
 CORS and proxy configuration apply to cross-origin browser calls from SPAs with Embedded native authentication and BYO UX websites. Android and iOS apps using native HTTP transports call their configured service authority directly and don't need a CORS proxy. For these non-browser clients, retain the SDK's documented authority configuration if you don't use a custom domain. Validate returned links against the configured authority in either case.
 
 ## SDK compatibility
 
-Use the following Microsoft Authentication Library (MSAL) versions or later for V1-to-V2 migration. See the linked SDK documentation for platform prerequisites and setup instructions.
+Use the latest stable release of the Microsoft Authentication Library (MSAL) for your platform. See the linked SDK documentation for platform prerequisites and setup instructions.
 
-| Platform | SDK and minimum version | V2 interface |
+| Platform | SDK requirements | V2 interface |
 | --- | --- | --- |
-| **Android** | [MSAL for Android](https://github.com/AzureAD/microsoft-authentication-library-for-android/) (`com.microsoft.identity.client:msal`) 8.7.0 or later. | `INativeAuthPublicClientApplication.signInV2`, `signUpV2`, and `resetPasswordV2`; unified `NativeAuthResultV2` results. |
-| **iOS and macOS** | [MSAL for iOS and macOS releases](https://github.com/AzureAD/microsoft-authentication-library-for-objc/releases) 2.18.1 or later. | `MSALNativeAuthPublicClientApplication` V2 entry points; scenario-specific parameter types, shared `MSALNativeAuthFlowDelegate`, and typed per-state delegates. |
-| **JavaScript and TypeScript** | [MSAL for JavaScript releases](https://github.com/AzureAD/microsoft-authentication-library-for-js/releases) (`@azure/msal-browser`) 5.29.1 or later. | `ICustomAuthPublicClientApplicationV2` with `signInV2`, `signUpV2`, and `resetPasswordV2`; use the matching V2 input, result, and state types. |
+| **Android** | Use the latest stable release of [MSAL for Android](https://github.com/AzureAD/microsoft-authentication-library-for-android/releases) (`com.microsoft.identity.client:msal`). | `INativeAuthPublicClientApplication.signInV2`, `signUpV2`, and `resetPasswordV2`; unified `NativeAuthResultV2` results. |
+| **iOS and macOS** | Use the latest stable release of [MSAL for iOS and macOS](https://github.com/AzureAD/microsoft-authentication-library-for-objc/releases). | `MSALNativeAuthPublicClientApplication` V2 entry points; scenario-specific parameter types, shared `MSALNativeAuthFlowDelegate`, and typed per-state delegates. |
+| **JavaScript and TypeScript** | [MSAL for JavaScript releases](https://github.com/AzureAD/microsoft-authentication-library-for-js/releases) (`@azure/msal-browser`). | `ICustomAuthPublicClientApplicationV2` with `signInV2`, `signUpV2`, and `resetPasswordV2`; use the matching V2 input, result, and state types. |
 
 Display only methods returned for the transaction. Use the shared [method and journey matrix](../external-id/customers/concept-supported-features-customers#methods-and-journeys-by-approach) for service capabilities, then check the selected SDK implementation:
 
 - **Android:** Email and SMS strong-auth registration, activation-code submission, and resend are implemented. Other enrollment channels aren't implemented.
 - **Apple:** Registration, verification, and MFA resend have implementations. Use the returned states to identify the methods available for the current transaction.
-- **JavaScript:** The V2 interfaces are experimental and aren't intended for production applications. The package implements method selection, MFA, registration, activation, and resend. Use each returned state to determine the next step.
+- **JavaScript:** The V2 SDK APIs in MSAL Browser support method selection, MFA, registration, activation, and resend. Use each returned state to determine the next step.
 
 ### Android migration
 
 Keep the existing client factory, but replace V1 parameter objects with `NativeAuthSignInParametersV2`, `NativeAuthSignUpParametersV2`, and `NativeAuthResetPasswordParametersV2`. Pass them to `signInV2`, `signUpV2`, and `resetPasswordV2`. Select V2 through these entry points, not a configuration flag.
 
-The [Android sample](https://github.com/Azure-Samples/ms-identity-ciam-native-auth-android-sample) demonstrates V1 and V2 journeys.
+For Kotlin examples, see [Use embedded native authentication V2 in an Android app](how-to-native-authentication-android). The [Android sample](https://github.com/Azure-Samples/ms-identity-ciam-native-auth-android-sample) demonstrates V1 and V2 journeys.
 
 - Dispatch `NativeAuthResultV2` after every entry point and continuation. Retain the returned `nextState`.
+- Handle `AuthMethodSelectionRequired` by showing the returned `authMethods` and passing the user's choice to `nextState.selectAuthMethod(method)`.
 - Classify rejected attributes with `NativeAuthErrorV2.isInvalidAttributes()` and retry `AttributesRequiredStateV2.submitAttributes(...)` on the retained state. Attribute-validation errors don't expose a new state.
 - Handle `NativeAuthResultV2.StrongAuthRegistrationRequired` with `nextState.selectAuthMethod(method, verificationContact)`. Handle `StrongAuthVerificationRequired` with `nextState.submitChallenge(code)` or `nextState.resendChallenge()`.
 - Handle `SignInAfterSignUpRequired` and `SignInAfterResetPasswordRequired` separately from `Complete`. Call `nextState.signIn()` when sign-in is wanted; only `Complete` represents token acquisition.
@@ -120,7 +82,7 @@ The [Android sample](https://github.com/Azure-Samples/ms-identity-ciam-native-au
 
 Use `MSALNativeAuthSignInParametersV2`, `MSALNativeAuthSignUpParametersV2`, and `MSALNativeAuthResetPasswordParametersV2` with their respective V2 entry points.
 
-The [iOS sample](https://github.com/Azure-Samples/ms-identity-ciam-native-auth-ios-sample) demonstrates V1 and V2 journeys. Follow the sample's setup instructions for its platform requirements.
+For Swift examples, see [Use embedded native authentication V2 in an iOS app](how-to-native-authentication-ios). The [iOS sample](https://github.com/Azure-Samples/ms-identity-ciam-native-auth-ios-sample) demonstrates V1 and V2 journeys. Follow the sample's setup instructions for its platform requirements.
 
 - Implement `MSALNativeAuthFlowDelegate` and each required per-state protocol. The callback handler needs to conform to the corresponding state protocol.
 - Handle `onFlowCompleted(result:scenario:)` and `onFlowError(error:scenario:)`. Missing state-protocol implementation produces `isNotImplemented`.
@@ -131,7 +93,7 @@ The [iOS sample](https://github.com/Azure-Samples/ms-identity-ciam-native-auth-i
 
 ### JavaScript migration
 
-The factory remains `CustomAuthPublicClientApplication.create(customAuthConfig)` and returns `ICustomAuthPublicClientApplicationV2`. The [unified JavaScript samples](https://github.com/Azure-Samples/ms-identity-ciam-native-javascript-samples) include a React Next.js sample that demonstrates the matching V2 interfaces.
+The factory remains `CustomAuthPublicClientApplication.create(customAuthConfig)` and returns `ICustomAuthPublicClientApplicationV2`. The [JavaScript SDK overview](concept-native-authentication-javascript-sdk) describes the shared state and error contract. The [unified JavaScript samples](https://github.com/Azure-Samples/ms-identity-ciam-native-javascript-samples/tree/c599ab8c02caa0e7fa63232b9745a6db598ca781/typescript/native-auth) demonstrate the matching V2 interfaces in React Next.js and Angular.
 
 - Replace V1 entry points with `signInV2`, `signUpV2`, and `resetPasswordV2`, passing the intended scopes and claims.
 - Check `result.isFailed()` before inspecting state. Then use `result.isState("stateName")` and retain `result.state`.
@@ -143,7 +105,7 @@ The factory remains `CustomAuthPublicClientApplication.create(customAuthConfig)`
 
 Follow the [React quickstart](quickstart-native-authentication#get-the-sample) to set up the sample, configure the custom-domain edge, and select V2. The sample uses the SDK's default scopes without custom claims; supply any required scopes and claims when starting your own journey.
 
-The SDK leaves absolute HAL links unchanged. Links for the configured custom-domain authority reach the same edge without local remapping. Preserve opaque links and follow the [service authority and proxy transport guidance](concept-native-authentication-cors#service-authority-and-proxy-transport), rather than repairing links to another authority.
+For browser integrations, the CORS proxy must accept tenant-prefixed service paths and preserve query strings. See [service authority and proxy transport](concept-native-authentication-cors#service-authority-and-proxy-transport).
 
 ### Plan the migration rollout
 
@@ -231,7 +193,7 @@ Recovery can also start within sign-in by following a password method's `recover
 
 V1 uses `mfa_required` and `registration_required` capability declarations and token suberrors. V2 uses returned methods and actions for additional authentication.
 
-The direct API supports inline email and SMS registration. The [enrollment contract](reference-native-authentication#authentication-method-enrollment) defines `enroll` and `activate`. Phone registration uses `type: phone` with an advertised `sms` channel; an existing SMS verification method uses `type: sms`. Follow the operations advertised for the transaction, and apply the platform-specific SDK limits in SDK compatibility.
+The direct API supports inline email and SMS registration. The [enrollment contract](reference-native-authentication#authentication-method-enrollment) defines `enroll` and `activate`. Phone registration uses `type: phone` with an advertised `sms` channel; an existing SMS verification method uses `type: sms`. Follow the operations advertised for the transaction. For registration and resend interfaces, see SDK compatibility.
 
 ## Replace token acquisition and failure handling
 

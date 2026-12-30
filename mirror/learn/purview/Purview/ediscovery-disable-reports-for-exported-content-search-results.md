@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Disable reports when you export Content Search results | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-disable-reports-for-exported-content-search-results
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Edit the Windows Registry on your local computer to disable reports when you export the results of a Content Search from the Microsoft Purview portal.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2024-10-31T00:00:00.0000000Z
-ROBOTS: NOINDEX, NOFOLLOW
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-search.appverid:
-- MOE150
-- MET150
-ms.custom:
-- seo-marvel-apr2020
-ms.collection:
-- purview-compliance
-- content-search
-locale: en-us
-document_id: 50ab929e-f2f4-d827-b67c-ac3043eb0d51
-document_version_independent_id: 50ab929e-f2f4-d827-b67c-ac3043eb0d51
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ediscovery-disable-reports-for-exported-content-search-results.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ediscovery-disable-reports-for-exported-content-search-results
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ediscovery-disable-reports-for-exported-content-search-results.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-disable-reports-for-exported-content-search-results
 platformId: bb22cc34-0c0a-2664-4f7c-1c672ee527e9
 ---
 
-# Disable reports when you export Content Search results | Microsoft Learn
+# Disable reports when you export Content Search results
 
 Important
 

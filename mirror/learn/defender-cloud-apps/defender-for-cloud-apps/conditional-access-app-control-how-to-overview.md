@@ -1,47 +1,13 @@
 ---
-layout: Conceptual
 title: Use Defender for Cloud Apps Conditional Access app control - Microsoft Defender for Cloud Apps | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/conditional-access-app-control-how-to-overview
-feedback_system: Standard
-feedback_product_url: https://docs.microsoft.com/cloud-app-security/support-and-ts
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
-breadcrumb_path: /defender-cloud-apps/breadcrumb/toc.json
-author: noa-cafri-microsoft
-ms.author: noacafri
-ms.collection: M365-security-compliance
-ms.service: defender-for-cloud-apps
-ms.suite: ems
 description: Learn how to use Microsoft Defender for Cloud Apps Conditional Access app control to create access and session policies for real-time monitoring and control over access to cloud apps.
-ms.date: 2026-07-03T00:00:00.0000000Z
-ms.topic: how-to
-ms.reviewer: AmitMishaeli
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1016
-locale: en-us
-document_id: 7ba661da-ab41-fab2-1706-c474eebd91bb
-document_version_independent_id: 7ba661da-ab41-fab2-1706-c474eebd91bb
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-for-cloud-apps/conditional-access-app-control-how-to-overview.md
-site_name: Docs
-depot_name: Learn.defender-cloud-apps
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: conditional-access-app-control-how-to-overview
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-for-cloud-apps/conditional-access-app-control-how-to-overview.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
+canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/conditional-access-app-control-how-to-overview
 platformId: 5289e07b-9489-aeda-634c-bc01278f9b02
 ---
 
-# Use Defender for Cloud Apps Conditional Access app control - Microsoft Defender for Cloud Apps | Microsoft Learn
+# Use Defender for Cloud Apps Conditional Access app control - Microsoft Defender for Cloud Apps
 
-Use Microsoft Defender for Cloud Apps Conditional Access app control to create access and session policies that monitor and control user access to cloud apps in real time. This guide walks through onboarding your apps, setting up a Conditional Access policy, and creating and testing your access and session policies. Before you begin, make sure you meet the prerequisites.
+Use Conditional Access app control, a SaaS security capability in Microsoft Defender, to create access and session policies that monitor and control user access to cloud apps in real time. This guide walks through onboarding your apps, setting up a Conditional Access policy, and creating and testing your access and session policies. Before you begin, make sure you meet the prerequisites.
 
 ## Conditional Access app control usage flow (Preview)
 
@@ -56,12 +22,12 @@ Before you start using Conditional Access app control, understand whether your a
 - **Microsoft Entra apps** are automatically onboarded for Conditional Access app control and are immediately available for you to use in your access and session policy conditions (Preview). Microsoft Entra apps can also be manually onboarded before you select them in your access and session policy conditions.
 - **Apps that use non-Microsoft IdPs** must be manually onboarded before you can select them in your access and session policy conditions.
 
-    - If you're working with a catalog app from a non-Microsoft IdP, configure the integration between your IdP and Defender for Cloud Apps to onboard all catalog apps. For more information, see [Onboard non-Microsoft IdP catalog apps for Conditional Access app control](proxy-deployment-featured-idp).
-    - If you're working with custom apps, you need to both configure the integration between your IdP and Defender for Cloud Apps, and also onboard each custom app. For more information, see [Onboard non-Microsoft IdP custom apps for Conditional Access app control](proxy-deployment-any-app-idp).
+    - If you're working with a catalog app from a non-Microsoft IdP, configure the integration between your IdP and Defender to onboard all catalog apps. For more information, see [Onboard non-Microsoft IdP catalog apps for Conditional Access app control](proxy-deployment-featured-idp).
+    - If you're working with custom apps, you need to both configure the integration between your IdP and Defender, and also onboard each custom app. For more information, see [Onboard non-Microsoft IdP custom apps for Conditional Access app control](proxy-deployment-any-app-idp).
 
 ### Sample procedures
 
-The following articles provide sample processes for configuring a non-Microsoft IdP to work with Defender for Cloud Apps:
+The following articles provide sample processes for configuring a non-Microsoft IdP to work with Defender:
 
 - [PingOne as your IdP](proxy-idp-pingone)
 - [Active Directory Federation Services (AD FS) as your IdP](proxy-idp-adfs)
@@ -88,8 +54,8 @@ After you've confirmed that your apps are onboarded, either automatically becaus
 
 For more information, see:
 
-- [Create a Defender for Cloud Apps access policy](access-policy-aad#create-a-defender-for-cloud-apps-access-policy)
-- [Create a Defender for Cloud Apps session policy](session-policy-aad#create-a-defender-for-cloud-apps-session-policy)
+- [Create a SaaS security access policy in Microsoft Defender](access-policy-aad#create-a-defender-for-cloud-apps-access-policy)
+- [Create a SaaS security session policy in Microsoft Defender](session-policy-aad#create-a-defender-for-cloud-apps-session-policy)
 
 ## Test your policies
 

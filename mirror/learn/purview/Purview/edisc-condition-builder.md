@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Use the condition builder to create search queries in eDiscovery | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-condition-builder
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about using the condition builder to create search queries in eDiscovery in the Microsoft Purview portal.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-19T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-ms.custom: sfi-image-nochange, msecd-doc-authoring-1014
-locale: en-us
-document_id: c32f70eb-f444-e239-7e9b-6a8b1a8928f1
-document_version_independent_id: c32f70eb-f444-e239-7e9b-6a8b1a8928f1
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/edisc-condition-builder.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: edisc-condition-builder
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/edisc-condition-builder.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-condition-builder
 platformId: e14d1c9b-7f4d-0c51-ca01-78d0568296a8
 ---
 
-# Use the condition builder to create search queries in eDiscovery | Microsoft Learn
+# Use the condition builder to create search queries in eDiscovery
 
 The condition builder provides an easy-to-use search experience when you build [search queries](edisc-search-query) in eDiscovery. Use the condition builder in search and [review sets](edisc-review-set-search) to construct simple and complex keyword queries, queries with operators (AND, OR), or both to help identify items in your organization.
 

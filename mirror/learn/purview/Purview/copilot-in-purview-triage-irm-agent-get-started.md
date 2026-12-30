@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Get started with the Microsoft Purview Triage Agent in Insider Risk Management | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/copilot-in-purview-triage-irm-agent-get-started
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-26T00:00:00.0000000Z
-audience: ITPro
-ms.topic: how-to
-ms.service: purview
-ms.collection:
-- purview-compliance
-- m365solution-mip
-- m365initiative-compliance
-ms.custom: admindeeplinkCOMPLIANCE, msecd-doc-authoring-1014
-search.appverid:
-- MET150
 description: Prepare for and deploy the Microsoft Purview triage agent in Insider Risk Management.
-ai-usage: ai-assisted
-locale: en-us
-document_id: a2cfa7a9-6cee-f570-13c1-81947a040da4
-document_version_independent_id: a2cfa7a9-6cee-f570-13c1-81947a040da4
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/copilot-in-purview-triage-irm-agent-get-started.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: copilot-in-purview-triage-irm-agent-get-started
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/copilot-in-purview-triage-irm-agent-get-started.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/03921bea-3752-4ddc-98c2-5aa70db91565
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/09911d3e-3eb9-4c8d-ab86-ce80d8d36bbd
+canonicalUrl: https://learn.microsoft.com/en-us/purview/copilot-in-purview-triage-irm-agent-get-started
 platformId: c54dbc93-5289-7fc1-dcca-3b1b9d0a7521
 ---
 
-# Get started with the Microsoft Purview Triage Agent in Insider Risk Management | Microsoft Learn
+# Get started with the Microsoft Purview Triage Agent in Insider Risk Management
 
 Use these steps to deploy the Microsoft Purview triage agent in Microsoft Purview Insider Risk Management. Before you begin, make sure you meet the licensing, permissions, and infrastructure prerequisites described in this article.
 

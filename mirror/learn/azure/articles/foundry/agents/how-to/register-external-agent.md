@@ -1,58 +1,11 @@
 ---
-layout: Conceptual
 title: Register external agents for observability and evaluation - Microsoft Foundry | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/register-external-agent
-breadcrumb_path: ../../../breadcrumb/azure-ai/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/133/azure
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure-ai-foundry
-ms.suite: office
-author: sdgilley
-learn_banner_products:
-- azure
-manager: mcleans
-ms.author: sgilley
-ms.collection: ce-skilling-ai-copilot
-ms.update-cycle: 90-days
-ms.service: microsoft-foundry
 description: Register third-party agents running on any host in Microsoft Foundry for tracing and evaluation, without migrating the runtime or provisioning an AI Gateway.
-ms.date: 2026-11-11T00:00:00.0000000Z
-ms.subservice: foundry-agent-service
-ms.topic: how-to
-ms.custom: doc-kit-assisted, dev-focus
-ai-usage: ai-assisted
-locale: en-us
-document_id: bd957f66-7226-296b-4431-8622bc02f067
-document_version_independent_id: 03e089ec-1126-8d14-5ab2-3fc69bb60816
-original_content_git_url: https://github.com/MicrosoftDocs/azure-ai-docs-pr/blob/live/articles/foundry/agents/how-to/register-external-agent.md
-site_name: Docs
-depot_name: Learn.azure-ai
-page_type: conceptual
-toc_rel: ../../toc.json
-asset_id: foundry/agents/how-to/register-external-agent
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/foundry/agents/how-to/register-external-agent.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/07bb3e10-d135-43ff-bc8b-360497cb39fa
-- https://authoring-docs-microsoft.poolparty.biz/devrel/64b65f6c-101f-411a-9b83-9f577fab52d0
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/de19c5b8-e208-412e-9238-db3f631dea5b
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/12e559b9-eaf6-4aee-9af7-62334e15f863
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1a667fd1-8145-4b11-af0f-9f5de205a6e5
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ea7bf5d6-7154-4ba9-8ebc-59117ccacd49
+canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/register-external-agent
 platformId: 13fff770-4f43-bf38-aa28-cfdc29c9fc8f
 ---
 
-# Register external agents for observability and evaluation - Microsoft Foundry | Microsoft Learn
+# Register external agents for observability and evaluation - Microsoft Foundry
 
 Important
 
@@ -479,7 +432,7 @@ For more troubleshooting guidance, see [Troubleshoot evaluation and observabilit
 If `create_version()` (Python) or `createVersion()` (JavaScript/TypeScript) fails, check the following items:
 
 - Your identity has the **Foundry User** role (or higher) on the project.
-- The agent name value uses only alphanumeric characters, hyphens, and underscores.
+- The agent name uses only letters, numbers, and hyphens (no underscores), starts and ends with a letter or number, and is at most 63 characters.
 - No existing agent with the same name and a different kind already exists. Use `project.agents.get()` to check.
 
 ## Current limitations

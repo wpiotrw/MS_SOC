@@ -1,72 +1,22 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Plan for the retirement of Targeted release in Microsoft 365 - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/targeted-release-retirement?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-ms.author: mabond
-author: mkbond007
-manager: dansimp
-ms.date: 2026-10-07T00:00:00.0000000Z
-ms.reviewer: sangar
-audience: Admin
-ms.topic: how-to
-ms.service: microsoft-365-business
-ms.localizationpriority: medium
-ms.collection:
-- Tier2
-- M365-subscription-management
-- Adm_O365
-- Adm_TOC
-- change-management
-ms.custom: 
-search.appverid: MET150
+title: Plan for the retirement of Targeted release in Microsoft 365 | Microsoft Learn
 description: Learn how to prepare your organization for the retirement of the Targeted release option for Microsoft 365 services in the Microsoft 365 admin center.
-ai-usage: ai-assisted
-locale: en-us
-document_id: 28c0271d-9ce6-e35b-9d8e-5312525918bd
-document_version_independent_id: 28c0271d-9ce6-e35b-9d8e-5312525918bd
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/manage/targeted-release-retirement.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/manage/targeted-release-retirement
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/change-management/targeted-release-retirement?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/manage/targeted-release-retirement.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f
 platformId: 2f2101fc-8df7-6b3f-15d3-bc18642947d6
 ---
 
-# Plan for the retirement of Targeted release in Microsoft 365 - Microsoft 365 admin | Microsoft Learn
+# Plan for the retirement of Targeted release in Microsoft 365
 
 Important
 
-In January 2027, Microsoft is retiring Targeted release for Microsoft 365 services as part of a broader effort to simplify how organizations manage Microsoft 365 feature releases.
+To simplify how organizations manage Microsoft 365 feature releases, Microsoft is retiring Targeted release for Microsoft 365 services in January 2027 for commercial clouds and February 2027 for government clouds.
 
-In November 2026, administrators can no longer add users to, remove users from, or modify Targeted release enrollment. Microsoft 365 feature updates that currently use Targeted release will transition to Frontier, Standard release, and Deferred release preferences. Users assigned to Targeted release will remain in Targeted release until its retirement. Users will then default to receiving features through their [modern release preferences](configure-release-options). Use the Message center to stay informed about updates delivered through the new audience-based release model.
+As of November 2026, admins in commercial clouds can no longer add users to, remove users from, or otherwise modify Targeted release enrollment. This enrollment restriction takes effect in government clouds in January 2027.
+
+Existing Targeted release enrollments remain in effect until retirement. Microsoft 365 feature updates that currently use Targeted release will transition to Frontier, Standard release, and Deferred release. After retirement, users will receive feature updates according to their configured release preferences. Use Message center to stay informed about upcoming feature releases and changes. For more information, see [Configure Standard and Deferred release](configure-release-options).
 
 Microsoft is retiring Targeted release for Microsoft 365 services as part of a broader effort to simplify how organizations manage Microsoft 365 feature releases by moving to our streamlined audience-based release model. If your organization is configured for Targeted release, review your release preferences before January 2027 to help ensure users continue receiving Microsoft 365 updates to align with your organization's change management, validation, and feature rollout strategy.
 
@@ -78,7 +28,7 @@ Our audience-based release model includes the following release options in the M
 
 After Targeted release is retired, manage general availability release timing through Standard release and Deferred release. Users who are opted in to Frontier receive eligible Microsoft 365 features before general availability. For features that aren't part of Frontier, the user's existing Standard release or Deferred release preference continues to determine when they receive features at GA.
 
-For more information about general availability release options, see [Configure Standard and Deferred release](configure-release-options). If you want to also receive early, pre-GA access to new features, you can opt in specific users or tenants to the [Frontier program](get-started-frontier).
+For more information about general availability release options, see [Configure Standard and Deferred release](configure-release-options). If you want to also receive preview, pre-GA access to new features, you can opt in specific users or tenants to the [Frontier program](get-started-frontier).
 
 ## Prepare for the change
 
@@ -90,25 +40,18 @@ If your organization doesn't use Targeted release, no immediate action is requir
 
 Important
 
-For customers in GCC, GCC High, and DoD environments, Standard release (general availability) remains the supported release option following the retirement of Targeted release. Currently, Deferred release and Frontier aren't available in government cloud environments. Check this article for future updates regarding availability.
+For customers in GCC, GCC High, and DoD environments, Standard release and Deferred release are the supported release options following the retirement of Targeted release. Currently, Frontier isn't available in government cloud environments. Check this article for future updates regarding availability.
 
 ### Key dates
 
-**Now**
+| Date | What's happening |
+| --- | --- |
+| Now | Review your organization's release preferences in the Microsoft 365 admin center ensure users currently enrolled in Targeted release continue receiving Microsoft 365 updates prior to its retirement. Assign users to Frontier, Standard release, or Deferred release, as applicable, based on your organization's change management strategy. See recommended actions. |
+| November 2026 | **Commercial clouds:**- Admins can no longer add, remove, or modify Targeted release assignments.- Admins can still view existing Targeted release assignments and configure Frontier, Standard release, and Deferred release preferences through the unified release experience. |
+| January 2027 | **Commercial clouds:**- Targeted release retires.- Existing Targeted release assignments no longer determine feature delivery for applicable Microsoft 365 services.- Users receive updates according to their configured release preferences.**Government clouds:**- Admins can no longer add, remove, or modify Targeted release assignments. |
+| February 2027 | **Government clouds:**- Targeted release retires.- Admins can configure Standard release and Deferred release preferences through the unified release experience in the Microsoft 365 admin center. |
 
-- In the Microsoft 365 admin center, review modern GA (Standard release and Deferred release) release preferences to help ensure users currently enrolled in Targeted release continue receiving Microsoft 365 updates after its retirement according to your organization's desired change management strategy.
-- Enroll users in Frontier, Standard release, Deferred release (if needed). See Recommended actions below.
-
-**November 2026**
-
-- Administrators can no longer add users to, remove users from, or modify Targeted release enrollment.
-- If you need to make any updates to modern release preferences, you can configure Frontier, Standard release, Deferred release preferences in one location using the new unified Release Preferences experience in the Microsoft 365 admin center.
-
-**January 2027**
-
-- Microsoft retires Targeted release for Microsoft 365 services.
-- Targeted Release user and tenant assignments are no longer used for Microsoft 365 feature delivery in applicable Microsoft 365 services.
-- Users previously assigned to Targeted release start to receive updates according to the modern release preferences (Frontier, Standard release, Deferred release).
+As of November 2026, release preferences for Frontier, Standard release, and Deferred release can be managed by admins of commercial clouds through the unified release preferences experience in the Microsoft 365 admin center. In February 2027, release preferences for Standard release and Deferred release can be managed by admins of goverment clouds through a similar unified release preferences experience. To maintain visibility over release settings prior to the retirement of Targeted release, admins for commericial or government clouds can view existing Targeted release enrollments in the unified release experience.
 
 ## Release preferences in Microsoft 365 admin center
 
@@ -133,5 +76,3 @@ Before November 2026, we recommend doing the following actions:
 5. **Notify** change management teams, support teams, security and compliance teams, pilot groups, and key IT stakeholders about the upcoming retirement.
 
 Completing these actions before November 2026 helps ensure a smooth transition and prevents disruption to existing validation, testing, and readiness processes.
-
-In November 2026, release preferences for Frontier, Standard release, and Deferred release can be managed through the unified release preferences experience in the Microsoft 365 admin center. The current experience for managing Standard release and Deferred release preferences will be retired when the unified release preferences experience becomes available. Additional details about related admin experience changes will be shared in Message center.

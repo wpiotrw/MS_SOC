@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Search the audit log for deleted mailbox items | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/audit-log-search-deleted-mailbox-items
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: This article explains how you can use the audit log to identify users that deleted email items from a mailbox in Exchange Online.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-19T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-audit
-ms.collection:
-- purview-compliance
-- audit
-search.appverid:
-- MOE150
-- MET150
-ms.custom: seo-marvel-apr2020, admindeeplinkEXCHANGE, msecd-doc-authoring-1014
-ai-usage: ai-assisted
-locale: en-us
-document_id: 368aea9e-1cf1-11b1-0f42-41242a5d8486
-document_version_independent_id: 368aea9e-1cf1-11b1-0f42-41242a5d8486
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/audit-log-search-deleted-mailbox-items.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: audit-log-search-deleted-mailbox-items
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/audit-log-search-deleted-mailbox-items.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cf9b82c5-b6dc-45f3-b005-b1bc5fc03bea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0c85d34e-bfd2-4466-957c-f0b61e9692df
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/audit-log-search-deleted-mailbox-items
 platformId: 47f72909-8efe-bb84-2b0c-1f903b784074
 ---
 
-# Search the audit log for deleted mailbox items | Microsoft Learn
+# Search the audit log for deleted mailbox items
 
 Use this article to investigate whether a user deleted email items from a mailbox in Exchange Online. It provides step-by-step guidance on checking audit settings, verifying permissions, reviewing retention policies, and searching audit logs in Microsoft Purview. By following the procedure in this article, you can determine if deletion activity occurred and confirm whether the audit data is still available.
 

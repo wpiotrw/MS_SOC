@@ -1,47 +1,11 @@
 ---
-layout: Conceptual
 title: How to request access to a data source in Microsoft Purview. | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-request-access
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: This article describes how a user can request access to a data source from within Microsoft Purview.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: sidontha nayenama
-ms.service: purview
-ms.subservice: purview-data-map-classic
-ms.topic: how-to
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: template-how-to, msecd-doc-authoring-1030
-locale: en-us
-document_id: 001449f2-75b7-4a89-74be-2f46672a606b
-document_version_independent_id: 001449f2-75b7-4a89-74be-2f46672a606b
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/legacy/how-to-request-access.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: legacy/how-to-request-access
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/legacy/how-to-request-access.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
+canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-request-access
 platformId: 000746c2-f644-10cc-ca97-57a36aa1aa75
 ---
 
-# How to request access to a data source in Microsoft Purview. | Microsoft Learn
+# How to request access to a data source in Microsoft Purview.
 
 Important
 

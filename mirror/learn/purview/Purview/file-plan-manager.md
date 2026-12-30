@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Use file plan to manage retention labels | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/file-plan-manager
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.date: 2024-12-03T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-records-management
-ms.collection:
-- purview-compliance
-ms.custom: admindeeplinkCOMPLIANCE
-search.appverid:
-- MOE150
-- MET150
-ms.assetid: af398293-c69d-465e-a249-d74561552d30
 description: File plan provides advanced management capabilities for retention labels.
-locale: en-us
-document_id: 7764a854-b0af-c941-e91a-420ae1c24bb5
-document_version_independent_id: 7764a854-b0af-c941-e91a-420ae1c24bb5
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/file-plan-manager.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: file-plan-manager
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/file-plan-manager.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/file-plan-manager
 platformId: 2c759ab8-144a-2460-c039-d0bf0a244e17
 ---
 
-# Use file plan to manage retention labels | Microsoft Learn
+# Use file plan to manage retention labels
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

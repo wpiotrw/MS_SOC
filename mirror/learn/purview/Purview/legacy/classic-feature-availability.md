@@ -1,45 +1,11 @@
 ---
-layout: Conceptual
 title: Feature availability for Microsoft Purview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/classic-feature-availability
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Feature availability Microsoft Purview across sovereign clouds.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: jife
-ms.service: purview
-ms.subservice: purview-data-governance-classic
-ms.topic: article
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: references_regions, msecd-doc-authoring-1030
-locale: en-us
-document_id: 253d444e-a3bb-10d9-f488-0a790197309c
-document_version_independent_id: 253d444e-a3bb-10d9-f488-0a790197309c
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/legacy/classic-feature-availability.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: legacy/classic-feature-availability
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/legacy/classic-feature-availability.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/classic-feature-availability
 platformId: de65c90e-67b5-06f6-a013-141dee68af37
 ---
 
-# Feature availability for Microsoft Purview | Microsoft Learn
+# Feature availability for Microsoft Purview
 
 Important
 

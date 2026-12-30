@@ -1,74 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
 title: Configure policies in Basic Mobility and Security - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/security-and-compliance/m365b-devices-basic-mobility-security-policies-configure?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- NOCSH
-ms.author: vpattnaik
-author: vpattnai
-manager: dansimp
-ms.date: 2025-08-14T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: m365-core
-ms.subservice: security
-ms.localizationpriority: medium
-ms.collection:
-- Tier3
-- scotvorg
-- M365-subscription-management
-- Adm_O365
-- Adm_TOC
-- basic-mobility-security
-- trust-pod
-ms.custom:
-- AdminSurgePortfolio
-- AdminTemplateSet
-- admindeeplinkEXCHANGE
-- basic-mobility-security
 description: Admins can learn how to create, view, modify, and delete policies in Basic Mobility and Security.
-locale: en-us
-document_id: 4b0f3df9-4ba5-f2d6-92ea-a2b356937418
-document_version_independent_id: 4b0f3df9-4ba5-f2d6-92ea-a2b356937418
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/security-and-compliance/m365b-devices-basic-mobility-security-policies-configure.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/security-and-compliance/m365b-devices-basic-mobility-security-policies-configure
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/security-and-compliance/m365b-devices-basic-mobility-security-policies-configure?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/security-and-compliance/m365b-devices-basic-mobility-security-policies-configure.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/5cf46315-b33f-4e99-8224-a1592697eff9
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/715d24c3-3683-4219-82c5-1e3c813fb7fc
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
 platformId: 61506a98-c2f2-b971-0eb7-d6a1e79923d3
 ---
 
-# Configure policies in Basic Mobility and Security - Microsoft 365 admin | Microsoft Learn
+# Configure policies in Basic Mobility and Security - Microsoft 365 admin
 
 After an admin sets up Basic Mobility and Security in the organization as described in [Set up Basic Mobility and Security in Microsoft 365 for business](m365b-devices-basic-mobility-security-set-up), an admin needs to configure policies that are applied to devices.
 
@@ -151,7 +91,7 @@ To create a policy, do the following steps.
 
         The following security group types are supported:
 
-        - **User groups**: To create user security groups in the Microsoft 365 admin center, see [Create, edit, or delete a security group](../email/create-edit-or-delete-a-security-group).
+        - **User groups**: To create user security groups in the Microsoft 365 admin center, see [Create, edit, or delete a security group](/en-us/microsoft-365/identity/create-edit-or-delete-a-security-group).
 
             Business Basic and Business Standard include Microsoft Entra Free, which supports creating **assigned user groups** (not dynamic user groups), although the built-in **All Users** dynamic user group is available. To create assigned user groups in the Microsoft Entra admin center, see [Create a basic group and add members](/en-us/entra/fundamentals/how-to-manage-groups#create-a-basic-group-and-add-members). Use the following settings:
 

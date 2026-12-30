@@ -1,54 +1,17 @@
 ---
-layout: Conceptual
 title: Use the local browser with Copilot Cowork | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/copilot/cowork/cowork-local-browser
-feedback_system: Standard
-uhfHeaderId: MSDocs-Header-Copilot
-breadcrumb_path: breadcrumb/copilot-cowork/toc.json
-permissioned-type: public
 description: Let Microsoft Copilot Cowork run browser tasks in your local Microsoft Edge, using your existing sign-ins and your organization's policies.
-ms.date: 2026-10-22T00:00:00.0000000Z
-ms.topic: how-to
-author: pratyusha1602
-manager: ankitdp
-ms.author: pravadha
-ms.reviewer: angieandrews
-ms.service: microsoft-365-copilot
-ms.subservice: cowork
-ai-usage: ai-assisted
-ms.collection: bap-ai-copilot
-locale: en-us
-document_id: 9a0c226b-82ff-d427-8505-d5822ca4e78d
-document_version_independent_id: 9a0c226b-82ff-d427-8505-d5822ca4e78d
-original_content_git_url: https://github.com/MicrosoftDocs/copilot-modes-pr/blob/live/articles/cowork/cowork-local-browser.md
-site_name: Docs
-depot_name: Learn.Copilot-Cowork
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: cowork-local-browser
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/cowork/cowork-local-browser.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5287f575-02f0-405f-92b7-800456526b0c
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/06e86142-34c2-4b94-ab9c-9477c21f7152
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
+canonicalUrl: https://learn.microsoft.com/en-us/copilot/cowork/cowork-local-browser
 platformId: 48aaad2f-2ee4-e9f0-f8d3-688744b070ea
 ---
 
-# Use the local browser with Copilot Cowork | Microsoft Learn
+# Use the local browser with Copilot Cowork
 
 Microsoft Copilot Cowork can complete browser automation for you in Microsoft Edge on your device, using the sites you're already signed in to. Cowork shows its work in a hidden Edge tab so you can stay in the conversation while it acts on your behalf. This article explains how browser use works, what you need to set up, and what to expect when Cowork hands the browser back to you.
 
 Note
 
-In GCC, local browsing is governed by the default-off **Local Browsing Allowed** policy. Enabling local browsing doesn't enable built-in web search, web page retrieval, or image search. Learn about government access and feature differences in [Cowork in GCC](cowork-government). The web address and admin click path below describe the worldwide experience.
+In GCC, local browsing is governed by the default-off **Local Browsing Allowed** policy. Enabling local browsing doesn't enable built-in web search, web page retrieval, or image search. Learn about government access and feature differences in [Use Copilot Cowork in Government Community Cloud (GCC)](cowork-government). The web address and admin click path in this article describe the worldwide experience.
 
 ## How browser use works
 
@@ -84,12 +47,12 @@ Browser tasks currently work only in Microsoft Edge. If you start Cowork from a 
 
 ## Turn on browser use in Edge
 
-If your admin hasn't configured the Edge browser-action policy, you can turn on browser use in Edge settings.
+If your admin didn't configure the Edge browser-action policy, you can turn on browser use in Edge settings.
 
 1. In Microsoft Edge, select **Settings** &gt; **Copilot and AI**.
 2. Under **Copilot browser access**, turn on **Allow Copilot to use your Edge browser**.
 
-If your admin hasn't configured the policy, you can turn the preference on or off yourself. If your admin manages it through an Edge policy, you can't change it yourself. Learn about policy behavior in [Control the Edge browser preference](cowork-manage-local-browser#control-the-edge-browser-preference).
+If your admin didn't configure the policy, you can turn the preference on or off yourself. If your admin manages it through an Edge policy, you can't change it yourself. Learn about policy behavior in [Control the Edge browser preference](cowork-manage-local-browser#control-the-edge-browser-preference).
 
 ## First-run consent
 
@@ -117,7 +80,7 @@ You don't need a special command to start a browser task. Ask Cowork to do somet
 
 The hidden tab stays out of your way during the task. Cowork shows it only when it needs to hand the browser back to you or when you select **Switch to tab**.
 
-## When Cowork hands the browser back to you
+## When Cowork returns the browser to you
 
 For most tasks, the Edge tab never appears. In a few cases, Cowork asks you to take over and shows the tab, including:
 
@@ -156,7 +119,7 @@ Learn more about tenant-level controls and audit logs in [Manage Cowork](cowork-
 
 ## Admin control
 
-Admins control tenant browser permission, which users and groups can use it, the Edge browser preference, and the sites Cowork can interact with. Learn about worldwide administration procedures and policy details in [Manage local browser use](cowork-manage-local-browser). Learn about government guidance in [Cowork in GCC](cowork-government).
+Admins control tenant browser permission, which users and groups can use it, the Edge browser preference, and the sites Cowork can interact with. Learn about worldwide administration procedures and policy details in [Manage local browser use](cowork-manage-local-browser). Learn about government tenant requirements in [Use Copilot Cowork in Government Community Cloud (GCC)](cowork-government).
 
 ## Related information
 

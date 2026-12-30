@@ -1,70 +1,11 @@
 ---
-layout: Conceptual
 title: Agent settings in Microsoft 365 admin center | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-settings
-breadcrumb_path: ../breadcrumb/agent365/toc.json
-uhfHeaderId: MSDocsHeader-Agent365
-feedback_system: Standard
-permissioned-type: public
-ms.service: agent-365
-hideScope: false
-ms.custom:
-- AdminSurgePortfolio
-- AdminTemplateSet
-ms.subservice: admin
 description: Agent settings in Microsoft 365 admin center.
-ai-usage: ai-assisted
-f1.keywords:
-- NOCSH
-ms.author: trsinha
-author: mduelae
-manager: tapanm
-ms.date: 2026-09-03T00:00:00.0000000Z
-ms.update-cycle: 180-days
-audience: Admin
-ms.topic: concept-article
-ms.localizationpriority: medium
-ms.collection:
-- Tier2
-- scotvorg
-- M365-subscription-management
-- Adm_O365
-- Adm_TOC
-- m365copilot
-- magic-ai-copilot
-- operations-pod
-search.appverid:
-- BCS160
-- MET150
-- MOE150
-locale: en-us
-document_id: fb964bd4-ba53-0f4a-75b1-dced459e6d86
-document_version_independent_id: fb964bd4-ba53-0f4a-75b1-dced459e6d86
-original_content_git_url: https://github.com/MicrosoftDocs/agent365-docs-pr/blob/live/agent365-docs/admin/agent-settings.md
-site_name: Docs
-depot_name: Learn.agent365
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/agent-settings
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: agent365-docs/admin/agent-settings.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/96407ebd-b9e6-40db-9488-063e1af76a01
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8af61fb5-33c5-4523-b00a-7a42d7bbe9cd
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-settings
 platformId: 67009cac-214c-46b2-19b9-c9bcb1dbcf96
 ---
 
-# Agent settings in Microsoft 365 admin center | Microsoft Learn
+# Agent settings in Microsoft 365 admin center
 
 The **Agent** settings page in [Microsoft 365 admin center](https://admin.microsoft.com/) provides centralized controls for managing AI agents across your organization. These settings help administrators enforce security, compliance, and governance standards while enabling flexibility for collaboration and productivity.
 
@@ -74,15 +15,12 @@ The **Agent settings** page includes the following configuration options:
 
 - **Agent management rules** - Set and run rules to manage or perform actions on agents.
 - **Agent and plugin access** - Specify which categories of AI agents and plugins are permitted for use within the organization.
-- **Security templates** - Create preset policies, rules, and allow lists for new AI agents to ensure consistency and compliance.
 - **Sharing** - Manage who can share AI agents within your organization and define the methods they can use to share them.
 - **User access** - Control which users or groups can interact with AI agents and plugins, aligning access with organizational roles and permissions.
 - **Agent feedback sharing** - Control whether agent usage feedback is shared with agent developers to help improve agent quality and reliability.
 - **Tags** - Manage the labels that admins and users apply to agents to organize and find them.
 
 These settings allow you to customize agent behavior, control access, and maintain compliance with enterprise standards.
-
-[![Screenshot of the Agent settings page in the Microsoft 365 admin center.](media/agents/agent-settings.png)](media/agents/agent-settings.png#lightbox)
 
 ## Agent management rules
 
@@ -103,7 +41,6 @@ Agent management rules currently support the following governance scenarios:
 - Install Microsoft agents
 - Reassign ownerless agents created with Agent Builder to manager
 - Block ownerless agents without usage
-- Apply a template to agents
 - Reject agent publish requests older than a specified number of days
 
 #### Install Microsoft agents
@@ -137,24 +74,6 @@ Admins can create a custom rule to block multiple ownerless agents that have no 
 
 [![Screenshot of rule details for blocking ownerless agents without usage in the Microsoft 365 admin center.](media/agents/block-ownerless-agents-without-usage.png)](media/agents/block-ownerless-agents-without-usage.png#lightbox)
 
-#### Apply a template
-
-Use the **Apply template** action in an agent management rule to apply security policies to existing agents. This action helps you apply policies at scale after agents are published instead of applying policies to each agent individually.
-
-[![Screenshot of rule details with Apply Template selected as the action in the Microsoft 365 admin center.](media/agents/apply-template-rule.png)](media/agents/apply-template-rule.png#lightbox)
-
-When you create the rule, define conditions that identify the agent instances you want to manage. The rule evaluates agents in the registry that have an agent identity. It doesn't apply to agent blueprints or AI teammates.
-
-To apply a template:
-
-1. In the Microsoft 365 admin center, go to **Agents** &gt; **Settings** &gt; **Agent management rules**, and then select **Add rule**.
-2. Select **Apply template** as the rule action.
-3. Define the applicable criteria that determine which agent instances the rule applies to.
-4. Choose a preexisting template, or select policies from the **Custom** section to create a custom configuration. Review the selected policies, and then save the rule.
-5. In the rule details pane, choose all agents or select a subset of agents from the list. Run the rule to apply the template.
-
-The **Apply template** action is a one-time bulk operation. It isn't a scheduled rule.
-
 #### Reject agent publish requests older than a specified number of days
 
 Admins can create a custom rule to reject multiple agent publish requests that are older than a specified number of days.
@@ -175,12 +94,6 @@ Tip
 
 - If you disable an option, agents and plugins of that type don't appear for users in the Agent store.
 - Users see agents and plugins built by Microsoft even if you disable the setting, but they can't install those agents and plugins.
-
-## Policy templates
-
-To enhance governance and security for agents, apply a template that includes predefined security policies.
-
-For more information about templates, see [Policy templates](policy-template).
 
 ## Sharing
 

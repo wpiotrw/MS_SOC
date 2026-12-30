@@ -1,47 +1,11 @@
 ---
-layout: Conceptual
 title: Connect to and manage Azure SQL Managed Instance | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-azure-sql-managed-instance
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: This guide describes how to connect to Azure SQL Managed Instance in Microsoft Purview, and how to use Microsoft Purview's features to scan and manage your Azure SQL Managed Instance source.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: shjia
-ms.service: purview
-ms.subservice: purview-data-map
-ms.topic: tutorial
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: template-how-to, ignite-fall-2021, msecd-doc-authoring-1030
-locale: en-us
-document_id: 308ca7da-7174-f911-fa30-5f1322a56a40
-document_version_independent_id: 308ca7da-7174-f911-fa30-5f1322a56a40
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/register-scan-azure-sql-managed-instance.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: register-scan-azure-sql-managed-instance
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/register-scan-azure-sql-managed-instance.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/768b4698-4866-4946-8059-08ef5f568fcb
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/48a90357-592c-4146-a92b-4c2dcc560cbf
+canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-azure-sql-managed-instance
 platformId: 04c22821-9259-ff1e-40ce-fd117638502f
 ---
 
-# Connect to and manage Azure SQL Managed Instance | Microsoft Learn
+# Connect to and manage Azure SQL Managed Instance
 
 Important
 

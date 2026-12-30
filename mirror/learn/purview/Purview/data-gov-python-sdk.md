@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: How to use Microsoft Purview Python SDK | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-gov-python-sdk
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: blessonj
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-map
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: This tutorial describes how to use the Microsoft Purview Python SDK to scan data and search the catalog.
-ms.custom: sfi-image-nochange, msecd-doc-authoring-1030
-locale: en-us
-document_id: ae4ec796-21a6-6dfb-5cb5-7b6da1944da4
-document_version_independent_id: ae4ec796-21a6-6dfb-5cb5-7b6da1944da4
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-gov-python-sdk.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-gov-python-sdk
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-gov-python-sdk.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-gov-python-sdk
 platformId: d63cd397-c7d1-de00-f067-9855c2e3f7f1
 ---
 
-# How to use Microsoft Purview Python SDK | Microsoft Learn
+# How to use Microsoft Purview Python SDK
 
 Important
 
@@ -378,28 +337,55 @@ rg_location = "<location of your resource group>"
 collection_name = "<name of your collection>"
 ds_name = "<friendly data source name>"
 
-def get_credentials():credentials = ClientSecretCredential(client_id=client_id, client_secret=client_secret, tenant_id=tenant_id)return credentials
+def get_credentials():
+	credentials = ClientSecretCredential(client_id=client_id, client_secret=client_secret, tenant_id=tenant_id)
+	return credentials
 
-def get_purview_client():credentials = get_credentials()client = PurviewScanningClient(endpoint=purview_scan_endpoint, credential=credentials, logging_enable=True)  return client
+def get_purview_client():
+	credentials = get_credentials()
+	client = PurviewScanningClient(endpoint=purview_scan_endpoint, credential=credentials, logging_enable=True)  
+	return client
 
-def get_admin_client():credentials = get_credentials()client = PurviewAccountClient(endpoint=purview_endpoint, credential=credentials, logging_enable=True)return client
+def get_admin_client():
+	credentials = get_credentials()
+	client = PurviewAccountClient(endpoint=purview_endpoint, credential=credentials, logging_enable=True)
+	return client
 
-try:admin_client = get_admin_client()
+try:
+	admin_client = get_admin_client()
 except ValueError as e:
         print(e)
 
 collection_list = admin_client.collections.list_collections()
-for collection in collection_list:if collection["friendlyName"].lower() == collection_name.lower():	collection_name = collection["name"]
+for collection in collection_list:
+	if collection["friendlyName"].lower() == collection_name.lower():
+		collection_name = collection["name"]
 
-body_input = {"kind": "AzureStorage","properties": {	"endpoint": f"https://{storage_name}.blob.core.windows.net/",	"resourceGroup": rg_name,	"location": rg_location,	"resourceName": storage_name,
- 		"resourceId": storage_id,	"collection": {		"type": "CollectionReference",		"referenceName": collection_name	},	"dataUseGovernance": "Disabled"}
+body_input = {
+	"kind": "AzureStorage",
+	"properties": {
+		"endpoint": f"https://{storage_name}.blob.core.windows.net/",
+		"resourceGroup": rg_name,
+		"location": rg_location,
+		"resourceName": storage_name,
+ 		"resourceId": storage_id,
+		"collection": {
+			"type": "CollectionReference",
+			"referenceName": collection_name
+		},
+		"dataUseGovernance": "Disabled"
+	}
 }
 
-try:client = get_purview_client()
+try:
+	client = get_purview_client()
 except ValueError as e:
         print(e)
 
-try:response = client.data_sources.create_or_update(ds_name, body=body_input)print(response)print(f"Data source {ds_name} successfully created or updated")
+try:
+	response = client.data_sources.create_or_update(ds_name, body=body_input)
+	print(response)
+	print(f"Data source {ds_name} successfully created or updated")
 except HttpResponseError as e:
     print(e)
 ```
@@ -521,32 +507,62 @@ client_secret = "<your client secret>"
 tenant_id = "<your tenant id>"
 collection_name = "<name of the collection where you will be creating the scan>"
 
-def get_credentials():credentials = ClientSecretCredential(client_id=client_id, client_secret=client_secret, tenant_id=tenant_id)return credentials
+def get_credentials():
+	credentials = ClientSecretCredential(client_id=client_id, client_secret=client_secret, tenant_id=tenant_id)
+	return credentials
 
-def get_purview_client():credentials = get_credentials()client = PurviewScanningClient(endpoint=purview_scan_endpoint, credential=credentials, logging_enable=True)  return client
+def get_purview_client():
+	credentials = get_credentials()
+	client = PurviewScanningClient(endpoint=purview_scan_endpoint, credential=credentials, logging_enable=True)  
+	return client
 
-def get_admin_client():credentials = get_credentials()client = PurviewAccountClient(endpoint=purview_endpoint, credential=credentials, logging_enable=True)return client
+def get_admin_client():
+	credentials = get_credentials()
+	client = PurviewAccountClient(endpoint=purview_endpoint, credential=credentials, logging_enable=True)
+	return client
 
-try:admin_client = get_admin_client()
+try:
+	admin_client = get_admin_client()
 except ValueError as e:
         print(e)
 
 collection_list = admin_client.collections.list_collections()
-for collection in collection_list:if collection["friendlyName"].lower() == collection_name.lower():	collection_name = collection["name"]
+for collection in collection_list:
+	if collection["friendlyName"].lower() == collection_name.lower():
+		collection_name = collection["name"]
 
-try:client = get_purview_client()
-except AzureError as e:print(e)
+try:
+	client = get_purview_client()
+except AzureError as e:
+	print(e)
 
-body_input = {"kind":"AzureStorageMsi","properties": { 	"scanRulesetName": "AzureStorage", 	"scanRulesetType": "System",	"collection": {		"type": "CollectionReference",		"referenceName": collection_name	}}
+body_input = {
+	"kind":"AzureStorageMsi",
+	"properties": { 
+		"scanRulesetName": "AzureStorage", 
+		"scanRulesetType": "System",
+		"collection": {
+			"type": "CollectionReference",
+			"referenceName": collection_name
+		}
+	}
 }
 
-try:response = client.scans.create_or_update(data_source_name=ds_name, scan_name=scan_name, body=body_input)print(response)print(f"Scan {scan_name} successfully created or updated")
-except HttpResponseError as e:print(e)
+try:
+	response = client.scans.create_or_update(data_source_name=ds_name, scan_name=scan_name, body=body_input)
+	print(response)
+	print(f"Scan {scan_name} successfully created or updated")
+except HttpResponseError as e:
+	print(e)
 
 run_id = uuid.uuid4() #unique id of the new scan
 
-try:response = client.scan_result.run_scan(data_source_name=ds_name, scan_name=scan_name, run_id=run_id)print(response)print(f"Scan {scan_name} successfully started")
-except HttpResponseError as e:print(e)
+try:
+	response = client.scan_result.run_scan(data_source_name=ds_name, scan_name=scan_name, run_id=run_id)
+	print(response)
+	print(f"Scan {scan_name} successfully started")
+except HttpResponseError as e:
+	print(e)
 ```
 
 ## Search catalog
@@ -618,18 +634,29 @@ tenant_id = "<your tenant id>"
 reference_name_purview = "<name of your Microsoft Purview account>"
 keywords = "<keywords you want to search for>"
 
-def get_credentials():credentials = ClientSecretCredential(client_id=client_id, client_secret=client_secret, tenant_id=tenant_id)return credentials
+def get_credentials():
+	credentials = ClientSecretCredential(client_id=client_id, client_secret=client_secret, tenant_id=tenant_id)
+	return credentials
 
-def get_catalog_client():credentials = get_credentials()client = PurviewCatalogClient(endpoint=purview_endpoint, credential=credentials, logging_enable=True)return client
+def get_catalog_client():
+	credentials = get_credentials()
+	client = PurviewCatalogClient(endpoint=purview_endpoint, credential=credentials, logging_enable=True)
+	return client
 
-body_input={"keywords": keywords
+body_input={
+	"keywords": keywords
 }
 
-try:catalog_client = get_catalog_client()
-except ValueError as e:print(e)
+try:
+	catalog_client = get_catalog_client()
+except ValueError as e:
+	print(e)
 
-try:response = catalog_client.discovery.query(search_request=body_input)print(response)
-except HttpResponseError as e:print(e)
+try:
+	response = catalog_client.discovery.query(search_request=body_input)
+	print(response)
+except HttpResponseError as e:
+	print(e)
 ```
 
 ## Delete a data source
@@ -690,13 +717,24 @@ tenant_id = "<your tenant id>"
 reference_name_purview = "<name of your Microsoft Purview account>"
 ds_name = "<name of the registered data source you want to delete>"
 
-def get_credentials():credentials = ClientSecretCredential(client_id=client_id, client_secret=client_secret, tenant_id=tenant_id)return credentials
+def get_credentials():
+	credentials = ClientSecretCredential(client_id=client_id, client_secret=client_secret, tenant_id=tenant_id)
+	return credentials
 
-def get_scanning_client():credentials = get_credentials()client = PurviewScanningClient(endpoint=f"https://{reference_name_purview}.scan.purview.azure.com", credential=credentials, logging_enable=True) return client
+def get_scanning_client():
+	credentials = get_credentials()
+	client = PurviewScanningClient(endpoint=f"https://{reference_name_purview}.scan.purview.azure.com", credential=credentials, logging_enable=True) 
+	return client
 
-try:client_scanning = get_scanning_client()
-except ValueError as e:print(e)  
+try:
+	client_scanning = get_scanning_client()
+except ValueError as e:
+	print(e)  
 
-try:response = client_scanning.data_sources.delete(ds_name)print(response)print(f"Data source {ds_name} successfully deleted")
-except HttpResponseError as e:print(e)
+try:
+	response = client_scanning.data_sources.delete(ds_name)
+	print(response)
+	print(f"Data source {ds_name} successfully deleted")
+except HttpResponseError as e:
+	print(e)
 ```

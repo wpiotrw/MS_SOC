@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Discover and govern Azure Blob Storage | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-azure-blob-storage-source
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: This article outlines the process to register an Azure Blob Storage data source in Microsoft Purview including instructions to authenticate and interact with the Azure Blob Storage Gen2 source
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: chigupta
-ms.service: purview
-ms.subservice: purview-data-map
-ms.topic: concept-article
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom:
-- template-how-to
-- ignite-fall-2021
-- references_regions
-- sfi-image-nochange
-- msecd-doc-authoring-1030
-locale: en-us
-document_id: abe9897d-f748-5c9a-e886-93acba39a3ba
-document_version_independent_id: abe9897d-f748-5c9a-e886-93acba39a3ba
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/register-scan-azure-blob-storage-source.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: register-scan-azure-blob-storage-source
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/register-scan-azure-blob-storage-source.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ea957f26-244e-4bd1-9b19-105f0a0a73d6
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/85dd85bb-c2e5-412e-96b2-f2765a3fe51c
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
+canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-azure-blob-storage-source
 platformId: 48ca97c6-b662-b36b-0267-520dfb505bbf
 ---
 
-# Discover and govern Azure Blob Storage | Microsoft Learn
+# Discover and govern Azure Blob Storage
 
 Important
 
@@ -282,7 +239,7 @@ Provide a **Name** for the scan, select the Azure IR or your Self-Hosted IR depe
     ![Scan rule set file types](media/register-scan-azure-blob-storage-source/register-blob-file-types.png)
 4. You can select the **classification rules** to be included in the scan rule
 
-    ![Scan rule set classification rules](media/register-scan-azure-blob-storage-source/register-blob-classification rules.png)
+    ![Scan rule set classification rules](media/register-scan-azure-blob-storage-source/register-blob-classification%20rules.png)
 
     ![Scan rule set selection](media/register-scan-azure-blob-storage-source/register-blob-select-scan-rule-set.png)
 5. Choose your scan trigger. You can set up a schedule or run the scan once.

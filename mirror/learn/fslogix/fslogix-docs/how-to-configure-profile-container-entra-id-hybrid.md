@@ -1,46 +1,11 @@
 ---
-layout: Conceptual
 title: Store FSLogix profile containers on Azure Files using Microsoft Entra ID - FSLogix | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/fslogix/how-to-configure-profile-container-entra-id-hybrid
-uhfHeaderId: MSDocsHeader-FSLogix
-breadcrumb_path: /fslogix/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://aka.ms/avdideas
-ms.service: fslogix
 description: Set up an FSLogix profile container on an Azure file share with your Microsoft Entra domain.
-author: sipastak
-zone_pivot_groups: fslogix-identity-types
-ms.topic: how-to
-ms.date: 2026-05-18T00:00:00.0000000Z
-ms.author: sipastak
-locale: en-us
-document_id: 85dfa3b6-b7f5-c747-a79f-1a85d3c64ff6
-document_version_independent_id: 85dfa3b6-b7f5-c747-a79f-1a85d3c64ff6
-original_content_git_url: https://github.com/MicrosoftDocs/fslogix-docs-pr/blob/live/fslogix-docs/how-to-configure-profile-container-entra-id-hybrid.md
-site_name: Docs
-depot_name: MSDN.fslogix-docs
-page_type: conceptual
-toc_rel: toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/MSDN.fslogix-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: how-to-configure-profile-container-entra-id-hybrid
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: fslogix-docs/how-to-configure-profile-container-entra-id-hybrid.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57ef615f-6bf1-4904-b6dc-96bb1d32c7e9
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1433a524-c01f-4b87-beab-670c040dea4f
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57eae307-c3a1-4cac-b645-1a899934bac8
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1aea571c-6f95-42f8-b87e-c4d3aaf4bd7d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/312f1f05-a431-4193-8a4d-e6245d5966de
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ee561821-1ac7-45a8-9409-6ba5eb7a5b97
+canonicalUrl: https://learn.microsoft.com/en-us/fslogix/how-to-configure-profile-container-entra-id-hybrid
 platformId: 776adfe3-ae6b-cb20-3a62-8824bb23c88f
 ---
 
-# Store FSLogix profile containers on Azure Files using Microsoft Entra ID - FSLogix | Microsoft Learn
+# Store FSLogix profile containers on Azure Files using Microsoft Entra ID - FSLogix
 
 Important
 
@@ -118,7 +83,7 @@ To store your FSLogix profiles on an Azure file share:
 
     1. [Grant admin consent to the new service principal](/en-us/azure/storage/files/storage-files-identity-auth-hybrid-identities-enable#grant-admin-consent-to-the-new-service-principal). This grants the permissions for users to request Entra ID tokens for the storage account.
     2. [Disable multifactor authentication on the storage account](/en-us/azure/storage/files/storage-files-identity-auth-hybrid-identities-enable#disable-multifactor-authentication-on-the-storage-account). This ensures the user can get the Entra ID token and Kerberos tickets while it happens silently during user logon, since there is no UX to perform step-up authentication.
-    3. [Add an app manifest tag to enable cloud-only groups support](/en-us/azure/storage/files/storage-files-identity-auth-hybrid-identities-enable#enable-cloud-only-groups-support-mandatory-for-cloud-only-identities). This ensures that Entra will include cloud-only Entra ID groups in the Kerberos ticket, instead of only on-premises groups. When complete, your app manifest should look like this with the `kdc_enable_cloud_group_sids` added in the **tags** portion of the app manifest: ![Screenshots that shows a manifest of an app registration, with the kdc_enable_cloud_group_sids tag added to the tags array.](media/app-manifest-enable-cloud-groups-tag.png)
+    3. [Add an app manifest tag to enable cloud-only groups support](/en-us/azure/storage/files/storage-files-identity-auth-hybrid-identities-enable#enable-cloud-only-groups-support-mandatory-for-cloud-only-identities). This ensures that Entra will include cloud-only Entra ID groups in the Kerberos ticket, instead of only on-premises groups. When complete, your app manifest should look like this with the `kdc_enable_cloud_group_sids` added in the **tags** portion of the app manifest: ![Screenshot that shows a manifest of an app registration, with the kdc_enable_cloud_group_sids tag added to the tags array.](media/app-manifest-enable-cloud-groups-tag.png)
 
 ::: zone-end
 

@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Create exact data match sensitive information type in the New Experience workflow | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-create-edm-sit-unified-ux-workflow
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-sensitive-information-types
-ms.date: 2026-06-26T00:00:00.0000000Z
-ms.collection:
-- purview-compliance
-search.appverid:
-- MOE150
-- MET150
 description: Get started creating exact data match based sensitive information types using the new experience.
-ms.custom: seo-marvel-apr2020, msecd-doc-authoring-1014
-ai-usage: ai-assisted
-locale: en-us
-document_id: 25026256-5ebf-2cb7-315b-4ad397d7f639
-document_version_independent_id: 25026256-5ebf-2cb7-315b-4ad397d7f639
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-create-edm-sit-unified-ux-workflow.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-create-edm-sit-unified-ux-workflow
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-create-edm-sit-unified-ux-workflow.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-create-edm-sit-unified-ux-workflow
 platformId: 749962b9-1d6c-ab8d-92c3-e088c45432d1
 ---
 
-# Create exact data match sensitive information type in the New Experience workflow | Microsoft Learn
+# Create exact data match sensitive information type in the New Experience workflow
 
 Creating and making an exact data match (EDM) based sensitive information type (SIT) available is a multi-phase process. EDM-based sensitive information types can be used in Microsoft Purview data loss prevention policies, eDiscovery, and certain content governance tasks. This article outlines the workflow and links to the procedures for each of the phases
 

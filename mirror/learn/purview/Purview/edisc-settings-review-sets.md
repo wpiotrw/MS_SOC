@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about review set settings in eDiscovery cases | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-settings-review-sets
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about review set settings in eDiscovery cases.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-04-01T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-locale: en-us
-document_id: be003104-d03d-dbb9-8d49-3964c38a8648
-document_version_independent_id: be003104-d03d-dbb9-8d49-3964c38a8648
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/edisc-settings-review-sets.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: edisc-settings-review-sets
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/edisc-settings-review-sets.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/03921bea-3752-4ddc-98c2-5aa70db91565
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/09911d3e-3eb9-4c8d-ab86-ce80d8d36bbd
+canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-settings-review-sets
 platformId: ad01e3d0-14e4-3c90-2808-281fa959e2d9
 ---
 
-# Learn about review set settings in eDiscovery cases | Microsoft Learn
+# Learn about review set settings in eDiscovery cases
 
 You can configure grouping settings for each Microsoft Purview eDiscovery case to control how the data in a review set is grouped and displayed. You can turn on the **Enable group** setting only for review sets in cases created in your organization after March 15, 2023.
 

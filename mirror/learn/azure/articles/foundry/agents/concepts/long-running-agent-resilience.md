@@ -1,58 +1,11 @@
 ---
-layout: Conceptual
 title: Resilience for long-running Microsoft Foundry hosted agents - Microsoft Foundry | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/long-running-agent-resilience
-breadcrumb_path: ../../../breadcrumb/azure-ai/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/133/azure
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure-ai-foundry
-ms.suite: office
-author: sdgilley
-learn_banner_products:
-- azure
-manager: mcleans
-ms.author: sgilley
-ms.collection: ce-skilling-ai-copilot
-ms.update-cycle: 90-days
-ms.service: microsoft-foundry
 description: Understand how Microsoft Foundry hosted agents preserve long-running work, recover after process interruptions, and replay streamed results.
-ms.manager: mcleans
-ms.reviewer: glennc
-ms.subservice: foundry-agent-service
-ms.topic: concept-article
-ms.date: 2026-10-14T00:00:00.0000000Z
-ms.custom: doc-kit-assisted
-ai-usage: ai-assisted
-locale: en-us
-document_id: 4e032941-f736-79ce-6f8c-90b644a20a29
-document_version_independent_id: 1c2a30f6-6ae0-c23e-e496-88b203f3af1b
-original_content_git_url: https://github.com/MicrosoftDocs/azure-ai-docs-pr/blob/live/articles/foundry/agents/concepts/long-running-agent-resilience.md
-site_name: Docs
-depot_name: Learn.azure-ai
-page_type: conceptual
-toc_rel: ../../toc.json
-asset_id: foundry/agents/concepts/long-running-agent-resilience
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/foundry/agents/concepts/long-running-agent-resilience.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/2d774b87-7dcb-40bf-a0b9-5a7a9efff0d1
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/de19c5b8-e208-412e-9238-db3f631dea5b
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/89dc5f37-0e4e-4b05-ad87-5fcd2b941a8a
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ea7bf5d6-7154-4ba9-8ebc-59117ccacd49
+canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/long-running-agent-resilience
 platformId: 1d033287-501c-ddb2-e845-9985be288181
 ---
 
-# Resilience for long-running Microsoft Foundry hosted agents - Microsoft Foundry | Microsoft Learn
+# Resilience for long-running Microsoft Foundry hosted agents - Microsoft Foundry
 
 Long-running hosted agents can keep working after the request that started them disconnects. They can also recover after their hosting process stops unexpectedly. Foundry Agent Service and the AgentServer SDKs provide durable work identity, persisted inputs, lease-based recovery, and stream replay. Your agent is still responsible for preserving meaningful progress and preventing duplicate side effects.
 
@@ -105,16 +58,16 @@ The runtime preserves execution metadata. Your application preserves domain prog
 | Durable work and input identities. | Stable identifiers that map to your job or conversation model. |
 | Input persistence before handler execution. | Inputs that fit the task payload limit, with large data stored externally. |
 | Lease-based process-loss detection and handler reentry. | A safe rerun path or a recovery branch that resumes from durable progress. |
-| Small durable metadata values. | Checkpoint references, idempotency keys, and side-effect watermarks. |
+| A durable state store for progress markers and checkpoints (`FoundryStateStore` in Python). | Checkpoint references, idempotency keys, and side-effect watermarks. |
 | Conversation locking and optional steering queues. | User-visible behavior for queued, rejected, interrupted, and canceled turns. |
 | Event retention and cursor-based replay. | Per-turn stream identities and reconnect-aware clients. |
 | Cleanup of terminal or expired runtime records. | Cleanup of external checkpoints, sessions, and application data. |
 
 ## Preserve agent progress
 
-Keep task metadata small. Use it as a checkpoint index, not as a checkpoint store.
+Keep progress markers small. Use them as a checkpoint index, not as a checkpoint store. See [Manage state for long-running agents](../how-to/manage-task-state).
 
-Good metadata values include:
+Good progress-marker values include:
 
 - An upstream framework session or checkpoint ID.
 - The last completed workflow phase.

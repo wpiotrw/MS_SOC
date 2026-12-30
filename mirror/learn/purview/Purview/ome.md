@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Purview Message Encryption | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ome
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-encryption
-ms.date: 2025-01-10T00:00:00.0000000Z
-search.appverid:
-- MET150
-ms.collection:
-- purview-compliance
-ms.custom:
-- seo-marvel-apr2020
 description: Learn how to send and receive encrypted email messages between people inside and outside your organization.
-locale: en-us
-document_id: be09a518-06e2-de7b-1279-196e7b5374dd
-document_version_independent_id: be09a518-06e2-de7b-1279-196e7b5374dd
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ome.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ome
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ome.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/3e34b70d-bca0-4369-a01b-71d1edfd427b
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8ca32b3f-fa14-46df-b09a-9c4a591d6396
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ome
 platformId: 3f7c3bf5-394c-6db3-70cc-db771b8be39d
 ---
 
-# Microsoft Purview Message Encryption | Microsoft Learn
+# Microsoft Purview Message Encryption
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

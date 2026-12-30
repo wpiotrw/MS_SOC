@@ -1,48 +1,11 @@
 ---
-layout: Conceptual
 title: Workflow connectors and actions | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-use-workflow-connectors
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: This article describes how to use connectors and actions in Microsoft Purview workflows.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: zeinam
-ms.service: purview
-ms.subservice: purview-data-map-classic
-ms.topic: how-to
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom:
-- template-how-to
-- sfi-image-nochange
-- msecd-doc-authoring-1030
-locale: en-us
-document_id: c5dec19e-ab35-beb5-b8f7-5e1e55f0baaa
-document_version_independent_id: c5dec19e-ab35-beb5-b8f7-5e1e55f0baaa
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/legacy/how-to-use-workflow-connectors.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: legacy/how-to-use-workflow-connectors
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/legacy/how-to-use-workflow-connectors.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-use-workflow-connectors
 platformId: 52d96893-e420-b94a-3dea-15c54011d9ab
 ---
 
-# Workflow connectors and actions | Microsoft Learn
+# Workflow connectors and actions
 
 Important
 

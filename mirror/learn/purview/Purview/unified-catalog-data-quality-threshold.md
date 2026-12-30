@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Data Quality Thresholds for data quality rules in Microsoft Purview Data Governance | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/unified-catalog-data-quality-threshold
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: mannan
-ms.date: 2026-10-13T00:00:00.0000000Z
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-governance
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
 description: Learn about data quality thresholds for data quality rules and data assets in Microsoft Purview Unified Catalog.
-locale: en-us
-document_id: 02f0189a-a448-343d-3230-f57f104703ba
-document_version_independent_id: 02f0189a-a448-343d-3230-f57f104703ba
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/unified-catalog-data-quality-threshold.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: unified-catalog-data-quality-threshold
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/unified-catalog-data-quality-threshold.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/unified-catalog-data-quality-threshold
 platformId: a2ed5839-dff3-c4c4-2bb8-06b2e7b992d1
 ---
 
-# Data Quality Thresholds for data quality rules in Microsoft Purview Data Governance | Microsoft Learn
+# Data Quality Thresholds for data quality rules in Microsoft Purview Data Governance
 
 Important
 

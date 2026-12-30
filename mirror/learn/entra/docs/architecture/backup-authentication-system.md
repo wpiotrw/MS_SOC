@@ -1,50 +1,11 @@
 ---
-layout: Conceptual
 title: Backup Authentication System for Microsoft Entra ID - Microsoft Entra | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/architecture/backup-authentication-system
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-author: janicericketts
-ms.author: jricketts
-ms.service: entra
-manager: dougeby
 description: Explore the resilience features of Microsoft Entra ID's backup authentication system, designed to maintain authentication availability for users and services.
-ms.topic: concept-article
-ms.date: 2025-07-22T00:00:00.0000000Z
-ms.reviewer: ludwignick
-ms.custom:
-- ai-gen-docs-bap
-- ai-gen-title
-- ai-seo-date:07/22/2025
-- ai-gen-description
-ms.subservice: architecture
-locale: en-us
-document_id: 8862ddb2-197d-bd85-f3aa-7e98514e8ff6
-document_version_independent_id: 58353073-c5bd-7e7d-6fbe-20119b300699
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/architecture/backup-authentication-system.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: architecture/backup-authentication-system
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/architecture/backup-authentication-system.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/aebdc4a3-c54b-4eea-94e3-663d5e166f57
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1baec8e6-ab38-4b56-bb59-f6282d94f311
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/entra/architecture/backup-authentication-system
 platformId: bab3313f-228a-9c8f-d9e4-de9b21f729ba
 ---
 
-# Backup Authentication System for Microsoft Entra ID - Microsoft Entra | Microsoft Learn
+# Backup Authentication System for Microsoft Entra ID - Microsoft Entra
 
 Organizations around the world depend on the high availability of Microsoft Entra authentication for users and services 24 hours a day, seven days a week. We promise a 99.99% service level availability for authentication, and we continuously seek to improve it by enhancing the resilience of our authentication service. To further improve resilience during outages, we implemented a backup system in 2021.
 
@@ -55,8 +16,10 @@ During an outage of the primary service, users are able to continue working with
 In addition to Microsoft applications, we support:
 
 - Native email clients on iOS and Android.
-- Software as a service (SaaS) applications available in the app gallery, like ADP, Atlassian, AWS, GoToMeeting, Kronos, Marketo, SAP, Trello, Workday, and more.
+- Software as a service (SaaS) applications available in the app gallery, like ADP, Atlassian, AWS, GoToMeeting, Kronos, Marketo, SAP, Trello, Salesforce, and more.
 - Selected line of business applications, based on their authentication patterns.
+
+Application support depends on the authentication flow, application configuration, and user prerequisites. An application name alone doesn't establish that every configuration is protected.
 
 Service to service authentication that relies on managed identities for Azure resources or are built on Azure services receive increased resilience from the backup authentication system.
 
@@ -68,14 +31,13 @@ The backup authentication system automatically provides incremental resilience t
 
 - Native applications using the Open Authorization (OAuth) 2.0 protocol to access resource applications, such as popular non-Microsoft e-mail and IM clients like: Apple Mail, Aqua Mail, Gmail, Samsung Email, and Spark.
 - Line of business web applications configured to authenticate with OpenID Connect using only ID tokens.
-- Web applications authenticating with the Security Assertion Markup Language (SAML) protocol, when configured for IDP-Initiated single sign-on (SSO) like: ADP, Atlassian Cloud, AWS, GoToMeeting, Kronos, Marketo, Palo Alto Networks, SAP Cloud Identity Services, Trello, Workday, and Zscaler.
+- Web applications that use Security Assertion Markup Language (SAML) 2.0 single sign-on (SSO) for both identity provider (IdP)-initiated and service provider (SP)-initiated flows, such as Salesforce, ServiceNow, and Atlassian. Protection requires assertion-only signing, unencrypted assertions, the default signing algorithm, and no mandatory signed AuthnRequest verification. For full details, see [SAML 2.0 application requirements](backup-authentication-system-apps#saml-20-single-sign-on-sso).
 
 ### Non-Microsoft application types that aren't protected
 
 The following auth patterns aren't currently supported:
 
-- Web applications that authenticate using OpenID Connect and request access tokens
-- Web applications that use the SAML protocol for authentication, when configured as SP-Initiated SSO
+- Web applications that authenticate using OpenID Connect and request access tokens.
 
 ## What makes a user supportable by the backup authentication system?
 
@@ -95,9 +57,10 @@ The backup authentication system relies on metadata from a prior authentication 
 
 Certain policies can't be evaluated in real-time by the backup authentication system and must rely on prior evaluations of these policies. Under outage conditions, the service uses a prior evaluation by default to maximize resilience. For example, access that is conditioned on a user having a particular role (like Application Administrator) continues during an outage based on the role the user had during that latest authentication. If the outage-only use of a previous evaluation needs to be restricted, tenant administrators can choose a strict evaluation of all Conditional Access policies, even under outage conditions, by disabling resilience defaults. This decision should be taken with care because disabling [resilience defaults](../identity/conditional-access/resilience-defaults) for a given policy disables those users from using backup authentication. Resilience defaults must be reenabled before an outage occurs for the backup system to provide resilience.
 
+With resilience defaults enabled, existing sessions can continue during an outage for up to the three-day backup window, even when a [sign-in frequency control](../identity/conditional-access/concept-conditional-access-session#sign-in-frequency) is configured. Sessions aren't extended if resilience defaults are disabled for the policy, or if other Conditional Access controls or backup authentication prerequisites prevent backup authentication from being used.
+
 Certain other types of policies don't support use of the backup authentication system. Use of the following policies reduce resilience:
 
-- Use of the [sign-in frequency control](../identity/conditional-access/concept-conditional-access-session#sign-in-frequency) as part of a Conditional Access policy.
 - Use of the [authentication methods policy](../identity/conditional-access/concept-conditional-access-grant#require-authentication-strength).
 - Use of classic Conditional Access policies (deprecated — classic policies stopped functioning after July 10, 2024).
 
@@ -111,7 +74,7 @@ To enhance its resilience posture, the backup authentication system can't perfor
 
 ## Workload identity resilience in the backup authentication system
 
-In addition to user authentication, the backup authentication system provides resilience for [managed identities](../identity/managed-identities-azure-resources/overview) and other key Azure infrastructure by offering a regionally isolated authentication service that is redundantly layered with the primary authentication service. This system enables the infrastructure authentication within an Azure region to be resilient to issues that might occur in another region or within the larger Microsoft Entra service. This system complements Azure's cross-region architecture. Building your own applications using MI and following Azure's best practices for resilience and availability ensures your applications are highly resilient. In addition to MI, this regionally resilient backup system protects key Azure infrastructure and services that keep the cloud functional.
+In addition to user authentication, the backup authentication system provides resilience for [managed identities](../identity/managed-identities-azure-resources/overview) and other key Azure infrastructure by offering a regionally isolated authentication service that is redundantly layered with the primary authentication service. This system enables the infrastructure authentication within an Azure region to be resilient to issues that might occur in another region or within the larger Microsoft Entra service. This system complements Azure's cross-region architecture. Building your own applications using MI and following Azure's [best practices for resilience and availability](/en-us/azure/well-architected/reliability/principles) ensures your applications are highly resilient. In addition to MI, this regionally resilient backup system protects key Azure infrastructure and services that keep the cloud functional.
 
 ### Summary of infrastructure authentication support
 
@@ -137,64 +100,64 @@ The backup authentication system is supported in all cloud environments except M
 
 | App Name | Protected | Why Not protected? |
 | --- | --- | --- |
-| ABBYY FlexiCapture 12 | No | SAML SP-initiated |
-| Adobe Experience Manager | No | SAML SP-initiated |
+| ABBYY FlexiCapture 12 | Yes \* | Protected |
+| Adobe Experience Manager | Yes \* | Protected |
 | Adobe Identity Management (OIDC) | No | OIDC with Access Token |
 | ADP | Yes | Protected |
-| Apple Business Manager | No | SAML SP-initiated |
+| Apple Business Manager | Yes \* | Protected |
 | Apple Internet Accounts | Yes | Protected |
 | Apple School Manager | No | OIDC with Access Token |
 | Aqua Mail | Yes | Protected |
 | Atlassian Cloud | Yes \* | Protected |
-| Blackboard Learn | No | SAML SP-initiated |
-| Box | No | SAML SP-initiated |
-| Brightspace by Desire2Learn | No | SAML SP-initiated |
-| Canvas | No | SAML SP-initiated |
-| Ceridian Dayforce HCM | No | SAML SP-initiated |
-| Cisco AnyConnect | No | SAML SP-initiated |
-| Cisco Webex | No | SAML SP-initiated |
-| Citrix ADC SAML Connector for Azure AD | No | SAML SP-initiated |
-| Clever | No | SAML SP-initiated |
+| Blackboard Learn | Yes \* | Protected |
+| Box | Yes \* | Protected |
+| Brightspace by Desire2Learn | Yes \* | Protected |
+| Canvas | Yes \* | Protected |
+| Ceridian Dayforce HCM | Yes \* | Protected |
+| Cisco AnyConnect | Yes \* | Protected |
+| Cisco Webex | Yes \* | Protected |
+| Citrix ADC SAML Connector for Azure AD | Yes \* | Protected |
+| Clever | Yes \* | Protected |
 | Cloud Drive Mapper | Yes | Protected |
-| Cornerstone Single Sign-on | No | SAML SP-initiated |
-| Docusign | No | SAML SP-initiated |
-| Druva | No | SAML SP-initiated |
-| F5 BIG-IP APM Azure AD integration | No | SAML SP-initiated |
-| FortiGate SSL VPN | No | SAML SP-initiated |
-| Freshworks | No | SAML SP-initiated |
+| Cornerstone Single Sign-on | Yes \* | Protected |
+| Docusign | Yes \* | Protected |
+| Druva | Yes \* | Protected |
+| F5 BIG-IP APM Azure AD integration | Yes \* | Protected |
+| FortiGate SSL VPN | Yes \* | Protected, though typical setups often use response signing or signing-algorithm overrides, which aren't protected |
+| Freshworks | Yes \* | Protected |
 | Gmail | Yes | Protected |
-| Google Cloud / G Suite Connector by Microsoft | No | SAML SP-initiated |
-| HubSpot Sales | No | SAML SP-initiated |
+| Google Cloud / G Suite Connector by Microsoft | Yes \* | Protected |
+| HubSpot Sales | Yes \* | Protected |
 | Kronos | Yes \* | Protected |
-| Madrasati App | No | SAML SP-initiated |
-| OpenAthens | No | SAML SP-initiated |
-| Oracle Fusion ERP | No | SAML SP-initiated |
-| Palo Alto Networks - GlobalProtect | No | SAML SP-initiated |
+| Madrasati App | Yes \* | Protected |
+| OpenAthens | Yes \* | Protected |
+| Oracle Fusion ERP | Yes \* | Protected |
+| Palo Alto Networks - GlobalProtect | Yes \* | Protected |
 | Polycom - Skype for Business Certified Phone | Yes | Protected |
-| Salesforce | No | SAML SP-initiated |
+| Salesforce | Yes \* | Protected |
 | Samsung Email | Yes | Protected |
-| SAP Cloud Platform Identity Authentication | No | SAML SP-initiated |
-| SAP Concur | Yes \* | SAML SP-initiated |
+| SAP Cloud Platform Identity Authentication | Yes \* | Protected |
+| SAP Concur | Yes \* | Protected |
 | SAP Concur Travel and Expense | Yes \* | Protected |
-| SAP Fiori | No | SAML SP-initiated |
-| SAP NetWeaver | No | SAML SP-initiated |
-| SAP SuccessFactors | No | SAML SP-initiated |
-| Service Now | No | SAML SP-initiated |
-| Slack | No | SAML SP-initiated |
-| Smartsheet | No | SAML SP-initiated |
+| SAP Fiori | Yes \* | Protected |
+| SAP NetWeaver | Yes \* | Protected |
+| SAP SuccessFactors | Yes \* | Protected |
+| Service Now | Yes \* | Protected |
+| Slack | Yes \* | Protected, though typical setups often use response signing or signing-algorithm overrides, which aren't protected |
+| Smartsheet | Yes \* | Protected |
 | Spark | Yes | Protected |
 | UKG pro | Yes \* | Protected |
 | VMware Boxer | Yes | Protected |
-| walkMe | No | SAML SP-initiated |
-| Workday | No | SAML SP-initiated |
-| Zoom | No | SAML SP-initiated |
+| walkMe | Yes \* | Protected |
+| Workday | Yes \* | Protected, though typical setups often use response signing or signing-algorithm overrides, which aren't protected |
+| Zoom | Yes \* | Protected |
 | Zscaler | Yes \* | Protected |
-| Zscaler Private Access (ZPA) | No | SAML SP-initiated |
-| Zscaler ZSCloud | No | SAML SP-initiated |
+| Zscaler Private Access (ZPA) | Yes \* | Protected |
+| Zscaler ZSCloud | Yes \* | Protected |
 
 Note
 
-\* Apps configured to authenticate with the SAML protocol are protected when using IDP-Initiated authentication. Service Provider (SP) initiated SAML configurations aren't supported
+\* SAML 2.0 applications can be protected for both SP-initiated and IdP-initiated sign-ins when they follow the configuration guidance in [Application requirements for the backup authentication system](backup-authentication-system-apps).
 
 ### Azure resources and their status
 

@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Set up a connector to archive Instant Bloomberg data | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/archive-instant-bloomberg-data
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how administrators can set up and use a data connector to import and archive data from the Instant Bloomberg chat tool into Microsoft 365.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-19T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-connectors
-search.appverid:
-- MET150
-ms.collection:
-- purview-compliance
-- data-connectors
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: 56a35b1c-a3e0-096b-1a41-8b6bb8195764
-document_version_independent_id: 56a35b1c-a3e0-096b-1a41-8b6bb8195764
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/archive-instant-bloomberg-data.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: archive-instant-bloomberg-data
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/archive-instant-bloomberg-data.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/archive-instant-bloomberg-data
 platformId: 842dd45f-a678-d9db-270e-f549f2333588
 ---
 
-# Set up a connector to archive Instant Bloomberg data | Microsoft Learn
+# Set up a connector to archive Instant Bloomberg data
 
 Use a connector to import and archive financial services chat data from the [Instant Bloomberg](https://www.bloomberg.com/professional/products/bloomberg-terminal/collaboration-tools/) collaboration tool. After you set up and configure a connector, it connects to your organization's Bloomberg secure FTP site (SFTP) once every day, converts the content of chat messages to an email message format, and then imports those items to mailboxes in Microsoft 365.
 

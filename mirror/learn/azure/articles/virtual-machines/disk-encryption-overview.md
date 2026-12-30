@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Overview of managed disk encryption options - Azure Virtual Machines | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview
-breadcrumb_path: ../breadcrumb/azure-compute/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/94/azure-virtual-machines/
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/ec2f1827-be25-ec11-b6e6-000d3a4f0f1c
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure
-ms.suite: office
-author: msmbaldwin
-learn_banner_products:
-- azure-virtual-machines
-manager: rayoflores
-ms.reviewer: wwilliams
-ms.author: mbaldwin
-ms.update-cycle: 365-days
-ms.service: azure-virtual-machines
 description: Compare Azure managed disk encryption options, including server-side encryption, encryption at host, Azure Disk Encryption, and confidential disk encryption.
-ms.date: 2026-09-11T00:00:00.0000000Z
-ms.topic: concept-article
-ms.subservice: security
-ms.custom: references_regions
-ai-usage: ai-assisted
-locale: en-us
-document_id: b964cc95-9074-55f1-c150-f74933aa9222
-document_version_independent_id: 90d48cea-1b05-d320-f939-179cd5e6b195
-original_content_git_url: https://github.com/MicrosoftDocs/azure-compute-docs-pr/blob/live/articles/virtual-machines/disk-encryption-overview.md
-site_name: Docs
-depot_name: Learn.azure-compute
-page_type: conceptual
-toc_rel: toc.json
-asset_id: virtual-machines/disk-encryption-overview
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/virtual-machines/disk-encryption-overview.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/837687b0-8846-4eb2-adb6-2b853e8c70c4
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8c797fa2-4419-46e7-a4e3-4c97d0a1f2a0
+canonicalUrl: https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview
 platformId: 2b56ffa3-95b9-5415-85fb-dfd956635f03
 ---
 
-# Overview of managed disk encryption options - Azure Virtual Machines | Microsoft Learn
+# Overview of managed disk encryption options - Azure Virtual Machines
 
 Several encryption types are available for your managed disks, including Azure Disk Encryption (ADE), server-side encryption (SSE), and encryption at host.
 
@@ -61,9 +18,9 @@ Several encryption types are available for your managed disks, including Azure D
 
     Azure Disk Encryption is scheduled for retirement on **September 15, 2028**. Until that date, you can continue to use Azure Disk Encryption without disruption. On September 15, 2028, ADE-enabled workloads will continue to run, but encrypted disks will fail to unlock after VM reboots, resulting in service disruption.
 
-    Use [encryption at host](/en-us/azure/virtual-machines/disk-encryption) for new VMs, or consider [Confidential VM sizes with OS disk encryption](/en-us/azure/confidential-computing/confidential-vm-overview#confidential-os-disk-encryption) for confidential computing workloads. All ADE-enabled VMs (including backups) must migrate to encryption at host before the retirement date to avoid service disruption. For more information, see [Migrate from Azure Disk Encryption to encryption at host](/en-us/azure/virtual-machines/disk-encryption-migrate).
+    Also, Azure Disk Encryption (ADE) has **no planned support for post-quantum cryptography (PQC)**.
 
-    Azure Disk Encryption (ADE) has no planned support for post-quantum cryptography (PQC). If you require PQC protection, plan to migrate from ADE rather than wait for a PQC upgrade. Before your PQC requirements take effect, migrate to a supported encryption and key-management configuration that you have validated against your specific PQC requirements. Complete your migration before ADE retires on September 15, 2028.
+    Use [encryption at host](/en-us/azure/virtual-machines/disk-encryption) for new VMs, or consider [Confidential VM sizes with OS disk encryption](/en-us/azure/confidential-computing/confidential-vm-overview#confidential-os-disk-encryption) for confidential computing workloads. All ADE-enabled VMs (including backups) must migrate to encryption at host before the retirement date to avoid service disruption. If you require PQC protection and use customer-managed keys with encryption at host, validate your key configuration against your specific PQC requirements. For more information, see [Migrate from Azure Disk Encryption to encryption at host](/en-us/azure/virtual-machines/disk-encryption-migrate).
 
 Encryption is part of a layered approach to security. Use it with other recommendations to secure virtual machines and their disks. For full details, see [Compute security recommendations](/en-us/azure/defender-for-cloud/recommendations-reference-compute) and [Restrict import/export access to managed disks](/en-us/azure/virtual-machines/disks-enable-private-links-for-import-export-portal).
 

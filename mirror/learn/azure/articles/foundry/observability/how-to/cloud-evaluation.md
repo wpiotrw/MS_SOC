@@ -1,68 +1,18 @@
 ---
-layout: Conceptual
 title: Introduction to cloud evaluation with Microsoft Foundry SDK - Microsoft Foundry | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/cloud-evaluation
-breadcrumb_path: ../../../breadcrumb/azure-ai/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/133/azure
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure-ai-foundry
-ms.suite: office
-author: sdgilley
-learn_banner_products:
-- azure
-manager: mcleans
-ms.author: sgilley
-ms.collection: ce-skilling-ai-copilot
-ms.update-cycle: 90-days
-ms.service: microsoft-foundry
 description: Set up the Microsoft Foundry SDK and choose a cloud evaluation workflow for datasets, targets, interactions, conversations, or synthetic data.
-ms.subservice: foundry-observability
-ms.custom:
-- classic-and-new
-- references_regions
-ms.topic: how-to
-ms.date: 2026-10-30T00:00:00.0000000Z
-ms.reviewer: dlozier
-ai-usage: ai-assisted
-locale: en-us
-document_id: 0afb084c-6c63-7308-3646-32345de3bf5c
-document_version_independent_id: 5ebc49c6-078c-ab36-b9b4-5bd0ac564d8f
-original_content_git_url: https://github.com/MicrosoftDocs/azure-ai-docs-pr/blob/live/articles/foundry/observability/how-to/cloud-evaluation.md
-site_name: Docs
-depot_name: Learn.azure-ai
-page_type: conceptual
-toc_rel: ../../toc.json
-asset_id: foundry/observability/how-to/cloud-evaluation
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/foundry/observability/how-to/cloud-evaluation.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/64b65f6c-101f-411a-9b83-9f577fab52d0
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/de19c5b8-e208-412e-9238-db3f631dea5b
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1a667fd1-8145-4b11-af0f-9f5de205a6e5
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ea7bf5d6-7154-4ba9-8ebc-59117ccacd49
+canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/cloud-evaluation
 platformId: f8e8a2e2-052d-de83-2f9e-51d7cdfc01d0
 ---
 
-# Introduction to cloud evaluation with Microsoft Foundry SDK - Microsoft Foundry | Microsoft Learn
+# Introduction to cloud evaluation with Microsoft Foundry SDK - Microsoft Foundry
 
 Use cloud evaluations to test generative AI applications at scale without managing local compute. This article sets up the shared SDK client and helps you choose a workflow for predeployment or production evaluation.
 
 ## Prerequisites
 
 - A [Foundry project](../../how-to/create-projects).
-- An Azure OpenAI deployment with a GPT model that supports chat completion, such as `gpt-5-mini`.
+- A model for AI-assisted evaluators. Use an Azure OpenAI deployment that supports chat completion, such as `gpt-5-mini`, or a supported [connected model](evaluate-admin-connected-models).
 - The **Foundry User** role on the Foundry project.
 
     Important
@@ -194,6 +144,8 @@ Reference: [AIProjectClient class](/en-us/javascript/api/@azure/ai-projects/aipr
 ---
 
 To use a connected model as a target, judge model, or conversation simulator, see [Use connected models in cloud evaluations](evaluate-admin-connected-models).
+
+First, [check that you can call the connected model through your project](evaluate-admin-connected-models#before-you-run-an-evaluation). If you use a reasoning model to score results, see [Use a reasoning judge](evaluate-admin-connected-models#use-a-reasoning-judge).
 
 ## Understand the evaluation workflow
 

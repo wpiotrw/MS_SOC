@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Create a predictive coding model in eDiscovery (Premium) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-predictive-coding-create-model
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to create a predictive coding model in eDiscovery (Premium). This is the first step in using the machine learning capabilities in eDiscovery (Premium) to help you identify relevant and nonrelevant content in a review set.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-ms.reviewer: jefwan
-ms.date: 2024-10-31T00:00:00.0000000Z
-ROBOTS: NOINDEX, NOFOLLOW
-manager: laurawi
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-search.appverid:
-- MET150
-ms.collection:
-- purview-compliance
-- ediscovery
-ms.custom: sfi-image-nochange
-locale: en-us
-document_id: c9473d47-7acd-07a2-8fd8-64dbce002b07
-document_version_independent_id: c9473d47-7acd-07a2-8fd8-64dbce002b07
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ediscovery-predictive-coding-create-model.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ediscovery-predictive-coding-create-model
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ediscovery-predictive-coding-create-model.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d6f38669-3d05-40f2-afd8-e49f7dd20884
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/55265cca-de9b-48dc-a77a-9047cc39a575
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-predictive-coding-create-model
 platformId: 8ca99887-99ff-09e8-a438-2e9704dd7e76
 ---
 
-# Create a predictive coding model in eDiscovery (Premium) | Microsoft Learn
+# Create a predictive coding model in eDiscovery (Premium)
 
 Caution
 

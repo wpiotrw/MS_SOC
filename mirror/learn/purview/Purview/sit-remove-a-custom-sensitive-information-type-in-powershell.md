@@ -1,51 +1,11 @@
 ---
-layout: Conceptual
 title: Remove a custom sensitive information type using PowerShell | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-remove-a-custom-sensitive-information-type-in-powershell
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-26T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-sensitive-information-types
-ms.collection:
-- purview-compliance
-search.appverid:
-- MOE150
-- MET150
 description: Remove a custom sensitive information type in Security & Compliance PowerShell by deleting it from a rule package or removing the entire package. Includes prerequisite checks to avoid breaking DLP policies or mail flow rules.
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: 1a81aa8f-99fb-6c27-e4ce-ea023053724b
-document_version_independent_id: 1a81aa8f-99fb-6c27-e4ce-ea023053724b
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-remove-a-custom-sensitive-information-type-in-powershell.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-remove-a-custom-sensitive-information-type-in-powershell
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-remove-a-custom-sensitive-information-type-in-powershell.md
-cmProducts: []
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f2c3e52e-3667-4e8a-bf11-20b9eaccdc8c
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-remove-a-custom-sensitive-information-type-in-powershell
 platformId: 68d23674-94d8-49db-cc55-eb6845797af6
 ---
 
-# Remove a custom sensitive information type using PowerShell | Microsoft Learn
+# Remove a custom sensitive information type using PowerShell
 
 In Security & Compliance PowerShell, there are two methods to remove custom sensitive information types:
 

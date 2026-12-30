@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about the Microsoft Purview extension for Chrome | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-chrome-learn-about
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-03-18T00:00:00.0000000Z
-audience: ITPro
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- purview-compliance
-- m365solution-mip
-- m365initiative-compliance
-- highpri
-search.appverid:
-- MET150
 description: The Microsoft Purview Extension extends monitoring and control of file activities and protective actions to the Google Chrome browser
-locale: en-us
-document_id: b3619998-c37c-66e2-ebe6-d028ff969519
-document_version_independent_id: b3619998-c37c-66e2-ebe6-d028ff969519
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-chrome-learn-about.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-chrome-learn-about
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-chrome-learn-about.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/07bb3e10-d135-43ff-bc8b-360497cb39fa
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e0ffb20c-01c6-407b-a9bd-29111652a1dc
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/12e559b9-eaf6-4aee-9af7-62334e15f863
-- https://authoring-docs-microsoft.poolparty.biz/devrel/3904bce4-d817-48cf-85fd-b6146fca83b7
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-chrome-learn-about
 platformId: 871c2808-e13b-3661-4f48-1bf3fd15f18f
 ---
 
-# Learn about the Microsoft Purview extension for Chrome | Microsoft Learn
+# Learn about the Microsoft Purview extension for Chrome
 
 [Endpoint data loss prevention (endpoint DLP)](endpoint-dlp-learn-about) extends the activity monitoring and protection capabilities of [Microsoft Purview Data Loss Prevention (DLP)](dlp-learn-about-dlp) to sensitive items on Windows 10/11 devices. Once you onboard devices into the Microsoft Purview solutions, information about what users are doing with sensitive items is made visible in [activity explorer](data-classification-activity-explorer). Then you can enforce protective actions on those items using [data loss prevention policies](dlp-learn-about-dlp).
 

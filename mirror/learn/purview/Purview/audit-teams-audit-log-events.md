@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Search the audit log for events in Microsoft Teams | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/audit-teams-audit-log-events
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to retrieve and analyze Microsoft Teams activity data using the audit log in the Microsoft Purview portal. Follow step-by-step instructions to get started.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.topic: article
-audience: Admin
-ms.service: purview
-ms.subservice: purview-audit
-ms.collection:
-- purview-compliance
-- M365-collaboration
-- audit
-f1.keywords:
-- NOCSH
-ms.reviewer: anwara
-ms.date: 2026-03-30T00:00:00.0000000Z
-search.appverid: MET150
-ai-usage: ai-assisted
-locale: en-us
-document_id: b867485c-019b-b051-1103-708a5b1c261b
-document_version_independent_id: b867485c-019b-b051-1103-708a5b1c261b
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/audit-teams-audit-log-events.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: audit-teams-audit-log-events
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/audit-teams-audit-log-events.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/audit-teams-audit-log-events
 platformId: 93e0d86b-e93a-694c-b77e-003725ee44b8
 ---
 
-# Search the audit log for events in Microsoft Teams | Microsoft Learn
+# Search the audit log for events in Microsoft Teams
 
 Important
 

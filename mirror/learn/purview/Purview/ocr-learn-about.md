@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about optical character recognition in Microsoft Purview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ocr-learn-about
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.date: 2026-04-30T00:00:00.0000000Z
-ms.custom:
-- msecd-doc-authoring-1012
-- sfi-ga-nochange
-ms.collection:
-- purview-compliance
-search.appverid:
-- MOE150
-- MET150
 description: Learn how optical character recognition (OCR) in Microsoft Purview scans images for sensitive information across Exchange, SharePoint, OneDrive, Teams, and devices.
-locale: en-us
-document_id: 50a1d913-5e05-7949-75c2-c3b8a41aba27
-document_version_independent_id: 50a1d913-5e05-7949-75c2-c3b8a41aba27
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ocr-learn-about.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ocr-learn-about
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ocr-learn-about.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ocr-learn-about
 platformId: 32484686-dfc1-d33f-69e3-918d2f51ba4e
 ---
 
-# Learn about optical character recognition in Microsoft Purview | Microsoft Learn
+# Learn about optical character recognition in Microsoft Purview
 
 By using optical character recognition (OCR) scanning, Microsoft Purview can scan images for sensitive information. OCR scanning is an optional feature that you must enable at the tenant level. After you enable it, select the locations where you want to scan images. You can scan images in Exchange, SharePoint, OneDrive, Teams, Windows, and macOS devices. When you configure the OCR settings, Microsoft Purview applies your existing policies for data loss prevention (DLP), records management, and insider risk management (IRM) to images and text-based content. For example, if you configure the DLP condition *content contains sensitive information* and include a data classifier such as the **Credit Card** sensitive information type (SIT), Microsoft Purview scans for credit card numbers in both text and images at all of the chosen locations.
 

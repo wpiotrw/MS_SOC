@@ -1,47 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Entra ID attestation for FIDO2 security key vendors - Microsoft Entra ID | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/identity/authentication/concept-fido2-hardware-vendor
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedback.azure.com/d365community/forum/22920db1-ad25-ec11-b6e6-000d3a4f0789
-author: Justinha
-ms.author: justinha
-ms.service: entra-id
-ms.subservice: authentication
-manager: dougeby
 description: Learn about requirements to prepare FIDO2 hardware for attestation with Microsoft Entra ID.
-ms.date: 2026-11-18T00:00:00.0000000Z
-ms.reviewer: kimhana
-ms.topic: concept-article
-locale: en-us
-document_id: f2494bd0-3d61-f686-8a8e-fbbee3ca8b38
-document_version_independent_id: cdb3d225-2df6-5766-b45d-f9ba5c7e19e1
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/identity/authentication/concept-fido2-hardware-vendor.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: identity/authentication/concept-fido2-hardware-vendor
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/identity/authentication/concept-fido2-hardware-vendor.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1433a524-c01f-4b87-beab-670c040dea4f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b1cfdec6-b0c3-4209-818c-736879856e0e
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/312f1f05-a431-4193-8a4d-e6245d5966de
-- https://authoring-docs-microsoft.poolparty.biz/devrel/2d0723c1-cf38-4c30-ab3d-5df787b33270
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
+canonicalUrl: https://learn.microsoft.com/en-us/entra/identity/authentication/concept-fido2-hardware-vendor
 platformId: a40aa995-f665-c93b-d51f-235672c550b9
 ---
 
-# Microsoft Entra ID attestation for FIDO2 security key vendors - Microsoft Entra ID | Microsoft Learn
+# Microsoft Entra ID attestation for FIDO2 security key vendors - Microsoft Entra ID
 
 Passkeys (FIDO2) enable phishing-resistant authentication. They can replace weak credentials with strong phishing-resistant public/private-key credentials that can't be reused, replayed, or shared across services. They can be stored securely on a device or synced across trusted devices through an encrypted cloud service.
 
@@ -83,7 +47,7 @@ Microsoft ingests the latest version of the FIDO Alliance MDS every month. There
 
 ## FIDO2 security keys eligible for attestation with Microsoft Entra ID
 
-The following table includes each FIDO2 security key model listed in MDS version 297 that's eligible for attestation with Microsoft Entra ID. For each model, the table shows its Authenticator Attestation Globally Unique Identifier (AAGUID) and feature capabilities.
+The following table includes each FIDO2 security key model listed in MDS version 302 that's eligible for attestation with Microsoft Entra ID. For each model, the table shows its Authenticator Attestation Globally Unique Identifier (AAGUID) and feature capabilities.
 
 | Description | AAGUID | Bio | USB | NFC | BLE |
 | --- | --- | --- | --- | --- | --- |
@@ -195,6 +159,7 @@ The following table includes each FIDO2 security key model listed in MDS version
 | ID-One Key | f2145e86-211e-4931-b874-e22bba7d01cc | ❌ | ✅ | ✅ | ❌ |
 | IDCore 3121 Fido | e86addcd-7711-47e5-b42a-c18257b0bf61 | ❌ | ❌ | ✅ | ❌ |
 | IDEMIA Access FIDO Smart Card | 6169eb16-f87a-42d8-978d-e1ac0c3f319f | ❌ | ❌ | ✅ | ❌ |
+| IDEMIA Cosmo FIDO R2 USB-C FIPS E | 23485084-2d0d-49e1-9b7d-b1a63cd8c891 | ❌ | ✅ | ✅ | ❌ |
 | IDEMIA ID-ONE Card | 8d1b1fcb-3c76-49a9-9129-5515b346aa02 | ❌ | ✅ | ✅ | ❌ |
 | IDEMIA SOLVO Fly 80 R3 FIDO Card c | dda9aa35-aaf1-4d3c-b6db-7902fd7dbbbf | ❌ | ❌ | ✅ | ❌ |
 | IDEMIA SOLVO Fly 80 R3 FIDO Card e | def8ab1a-9f91-44f1-a103-088d8dc7d681 | ❌ | ❌ | ✅ | ❌ |
@@ -235,6 +200,7 @@ The following table includes each FIDO2 security key model listed in MDS version
 | OneSpan FIDO Touch | 30b5035e-d297-4fc1-b00b-addc96ba6a97 | ❌ | ✅ | ❌ | ✅ |
 | OnlyKey Secp256R1 FIDO2 CTAP2 Authenticator | 998f358b-2dd2-4cbe-a43a-e8107438dfb3 | ❌ | ❌ | ❌ | ❌ |
 | OpenSK authenticator | 664d9f67-84a2-412a-9ff7-b4f7d8ee6d05 | ❌ | ✅ | ❌ | ❌ |
+| PalmFaith Scout FIDO2 Authenticator | efa165bc-fa36-4b4d-90e8-f8caeb88602c | ✅ | ✅ | ❌ | ❌ |
 | Pone Biometrics OFFPAD Authenticator | 69700f79-d1fb-472e-bd9b-a3a3b9a9eda0 | ✅ | ❌ | ❌ | ✅ |
 | Precision InnaIT Key FIDO 2 Level 2 certified | 88bbd2f0-342a-42e7-9729-dd158be5407a | ✅ | ✅ | ❌ | ❌ |
 | RSA Authenticator 4 for Android | 59f85fe7-faa5-4c92-9f52-697b9d4d5473 | ✅ | ❌ | ❌ | ❌ |
@@ -244,6 +210,7 @@ The following table includes each FIDO2 security key model listed in MDS version
 | SafeNet eToken Fusion | 74820b05-a6c9-40f9-8fb0-9f86aca93998 | ❌ | ✅ | ❌ | ❌ |
 | SafeNet eToken Fusion CC | 23786452-f02d-4344-87ed-aaf703726881 | ❌ | ✅ | ❌ | ❌ |
 | SafeNet eToken Fusion NFC 930C FIDO2.1 | 9152406a-de8e-46dd-8685-3875c067e486 | ❌ | ✅ | ✅ | ❌ |
+| SafeNet IDPrime CL FIDO2.1 - Desfire EV3C Enterprise Extended | 0b4f3699-4016-4fa5-8e32-9948e0dce59c | ❌ | ❌ | ✅ | ❌ |
 | SECORA ID Key S USB by Infineon Consumer Edition | 9a272558-5cfa-4424-be37-65509677b77d | ❌ | ❌ | ✅ | ❌ |
 | SECORA ID Key S USB by Infineon Enterprise Edition | 18852056-063b-4042-9814-7d0d383081f9 | ❌ | ❌ | ✅ | ❌ |
 | SECORA ID V2 by Infineon Consumer Edition | 55fd881f-40ba-4eaf-8435-42c5fed08b76 | ❌ | ❌ | ✅ | ❌ |
@@ -304,7 +271,7 @@ The following table includes each FIDO2 security key model listed in MDS version
 | VeriMark NFC+ USB-A Security Key | 76692dc1-c56a-48d9-8e7d-31b5ced430ac | ❌ | ✅ | ✅ | ❌ |
 | VeriMark NFC+ USB-C Security Key | ee7fa1e0-9539-432f-bd43-9c2fc6d4f311 | ❌ | ✅ | ✅ | ❌ |
 | VeriMark(TM) Guard 2.1 Fingerprint Security Key | 09619fbf-d75e-4a62-be1d-fe4d240864ae | ✅ | ✅ | ❌ | ❌ |
-| VeroCard FIDO2 Authenticator | 99ed6c29-4573-4847-816d-78ad8f1c75ef | ❌ | ❌ | ❌ | ✅ |
+| Keyek FIDO2 Authenticator | 99ed6c29-4573-4847-816d-78ad8f1c75ef | ❌ | ❌ | ❌ | ✅ |
 | VinCSS FIDO2 Authenticator | 5fdb81b8-53f0-4967-a881-f5ec26fe4d18 | ❌ | ❌ | ❌ | ❌ |
 | VinCSS FIDO2 Fingerprint | 9012593f-43e4-4461-a97a-d92777b55d74 | ✅ | ✅ | ✅ | ✅ |
 | WebComm OETHenticator | 6e34341a-88c7-483d-b777-a425c355be93 | ❌ | ✅ | ❌ | ❌ |

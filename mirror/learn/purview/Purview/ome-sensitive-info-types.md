@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Create a sensitive information type policy using Microsoft Purview Message Encryption | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ome-sensitive-info-types
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-26T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-encryption
-search.appverid:
-- MET150
-ms.collection:
-- purview-compliance
-- Strat_O365_Enterprise
 description: Learn how to create a sensitive information type policy for your organization using message encryption.
-ms.custom: msecd-doc-authoring-1014, seo-marvel-apr2020, admindeeplinkEXCHANGE, sfi-ga-nochange
-ai-usage: ai-assisted
-locale: en-us
-document_id: a9d6a0b5-4c39-a245-8319-627536beea39
-document_version_independent_id: a9d6a0b5-4c39-a245-8319-627536beea39
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ome-sensitive-info-types.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ome-sensitive-info-types
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ome-sensitive-info-types.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1ae5c491-970a-4062-8301-6336e69f9026
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f2c3e52e-3667-4e8a-bf11-20b9eaccdc8c
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ome-sensitive-info-types
 platformId: c36216dc-26e5-ff32-6692-4c25d3069f78
 ---
 
-# Create a sensitive information type policy using Microsoft Purview Message Encryption | Microsoft Learn
+# Create a sensitive information type policy using Microsoft Purview Message Encryption
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Preserve Bcc and expanded distribution group recipients for eDiscovery | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-hold-preserve-recipients
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to preserve mailbox Bcc and distribution group content to meet regulatory compliance and eDiscovery requirements.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-04-01T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-locale: en-us
-document_id: cb1918d7-2568-9300-c927-8960f03ec85e
-document_version_independent_id: cb1918d7-2568-9300-c927-8960f03ec85e
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/edisc-hold-preserve-recipients.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: edisc-hold-preserve-recipients
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/edisc-hold-preserve-recipients.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-hold-preserve-recipients
 platformId: 20fd6d4f-3ecb-aeed-3b27-6afbb9444ccd
 ---
 
-# Preserve Bcc and expanded distribution group recipients for eDiscovery | Microsoft Learn
+# Preserve Bcc and expanded distribution group recipients for eDiscovery
 
 By creating [litigation holds](/en-us/microsoft-365/admin/misc/create-litigation-hold-mac?toc=/purview/toc.json&amp;bc=/purview/breadcrumb/toc.json), [eDiscovery holds](edisc-hold-manage), and [retention policies](retention) in Microsoft Purview, you can preserve mailbox content to meet regulatory compliance and eDiscovery requirements. All messages include information about recipients directly addressed in the To and Cc fields by default. But your organization might require the ability to search for and reproduce details about all recipients of a message. This requirement includes:
 

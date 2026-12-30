@@ -1,50 +1,11 @@
 ---
-layout: Conceptual
 title: Track and revoke document access | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/track-and-revoke-admin
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords: 
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-22T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-encryption
-ms.collection:
-- purview-compliance
 description: Learn how administrators can track document access for protected documents, as well as revoke access if needed.
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: c48cc17d-071f-a2db-823d-b833ec6320ea
-document_version_independent_id: c48cc17d-071f-a2db-823d-b833ec6320ea
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/track-and-revoke-admin.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: track-and-revoke-admin
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/track-and-revoke-admin.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/19e6356c-ba1e-4d22-9557-6222c183f04d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/01e6eca5-e701-4cd9-a21f-56c9258f473e
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/track-and-revoke-admin
 platformId: 233943f2-8536-d9e3-3ff4-bfd76c2ae5ad
 ---
 
-# Track and revoke document access | Microsoft Learn
+# Track and revoke document access
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Use the query builder to create search queries | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-query-builder
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Use the query builder to narrow the scope of the search when searching for data using eDiscovery (Premium) in Microsoft Purview.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-ms.custom: seo-marvel-mar2020
-ms.date: 2024-10-31T00:00:00.0000000Z
-ROBOTS: NOINDEX, NOFOLLOW
-locale: en-us
-document_id: 90cb36be-6774-39f9-cc01-f8dbae563892
-document_version_independent_id: 90cb36be-6774-39f9-cc01-f8dbae563892
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ediscovery-query-builder.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ediscovery-query-builder
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ediscovery-query-builder.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-query-builder
 platformId: ffae2831-fdbb-8914-08cb-13030e6d40b5
 ---
 
-# Use the query builder to create search queries | Microsoft Learn
+# Use the query builder to create search queries
 
 Caution
 

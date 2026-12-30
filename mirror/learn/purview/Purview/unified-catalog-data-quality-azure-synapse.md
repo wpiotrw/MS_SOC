@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Data Quality for Azure Synapse in Unified Catalog | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/unified-catalog-data-quality-azure-synapse
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: mannan
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-governance
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Get step-by-step guidance to configure data quality scans for Microsoft Azure Synapse serverless and Azure Synapse data warehouse in Microsoft Purview Unified Catalog.
-locale: en-us
-document_id: 7a9d7803-9eb9-19fa-f153-5fd15ed2115d
-document_version_independent_id: 7a9d7803-9eb9-19fa-f153-5fd15ed2115d
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/unified-catalog-data-quality-azure-synapse.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: unified-catalog-data-quality-azure-synapse
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/unified-catalog-data-quality-azure-synapse.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bad69977-db6a-44f3-b752-d2bee7de49ca
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cbe4ca68-43ac-4375-aba5-5945a6394c20
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b31d7aff-61be-45e2-a324-a578cf0c3360
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ced846cc-6a3c-4c8f-9dfb-3de0e90e2742
+canonicalUrl: https://learn.microsoft.com/en-us/purview/unified-catalog-data-quality-azure-synapse
 platformId: d20d16dd-6e32-73df-c558-7c006e9b01fa
 ---
 
-# Data Quality for Azure Synapse in Unified Catalog | Microsoft Learn
+# Data Quality for Azure Synapse in Unified Catalog
 
 Important
 

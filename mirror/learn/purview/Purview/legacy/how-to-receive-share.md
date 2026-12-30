@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: How to receive shared data | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-receive-share
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to receive shared data from Azure Blob Storage and Azure Data Lake Storage using Microsoft Purview Data Sharing.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: sidontha
-ms.service: purview
-ms.subservice: purview-data-governance-classic
-ms.topic: how-to
-ms.custom:
-- references_regions
-- devx-track-azurepowershell
-- sfi-image-nochange
-- msecd-doc-authoring-1030
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-locale: en-us
-document_id: 2bee065f-a5f8-3a84-166c-c814ef7a0a23
-document_version_independent_id: 2bee065f-a5f8-3a84-166c-c814ef7a0a23
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/legacy/how-to-receive-share.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: legacy/how-to-receive-share
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/legacy/how-to-receive-share.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7cf8f81d-2989-4e5d-aa91-5191d10a3323
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1cb9c90f-9a3f-4389-8367-0a20c542621f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-receive-share
 platformId: aeb6ceb4-d365-b881-a39d-e1cb1a934ac2
 ---
 
-# How to receive shared data | Microsoft Learn
+# How to receive shared data
 
 Important
 

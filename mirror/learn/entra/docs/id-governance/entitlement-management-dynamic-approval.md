@@ -1,50 +1,17 @@
 ---
-layout: Conceptual
 title: Externally determine the approval requirements for an access package using custom extensions - Microsoft Entra ID Governance | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-dynamic-approval
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-author: OWinfreyATL
-ms.author: owinfrey
-ms.service: entra-id-governance
-manager: dougeby
 description: A how-to guide on dynamically determining the approval requirements for an access package externally using a custom extension.
-ms.subservice: entitlement-management
-ms.topic: how-to
-ms.date: 2026-11-24T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1032
-locale: en-us
-document_id: ace06300-ba01-5b4d-6ed6-619e86062c58
-document_version_independent_id: ace06300-ba01-5b4d-6ed6-619e86062c58
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/id-governance/entitlement-management-dynamic-approval.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: id-governance/entitlement-management-dynamic-approval
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/id-governance/entitlement-management-dynamic-approval.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e60d1924-c4ad-4104-bd1b-973758bbac7a
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/91d5f984-ee3d-43c4-9daf-bb09a6bc4e1a
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
+canonicalUrl: https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-dynamic-approval
 platformId: ad39037f-c30d-b0c6-9cef-9660d47c234a
 ---
 
-# Externally determine the approval requirements for an access package using custom extensions - Microsoft Entra ID Governance | Microsoft Learn
+# Externally determine the approval requirements for an access package using custom extensions - Microsoft Entra ID Governance
 
 In entitlement management, approvers for access package requests can either be directly assigned, or determined dynamically. Entitlement management natively supports dynamically determining approvers such as the requestors manager, their second-level manager, or a sponsor from a connected organization:
 
 [![Screenshot of native support of approvers in Entitlement management.](media/entitlement-management-dynamic-approval/native-support-diagram.png)](media/entitlement-management-dynamic-approval/native-support-diagram.png#lightbox)
+
+You can also select **Catalog owner**, **Access package manager**, or **Access package assignment manager** as a native approver option (preview). These options use role assignments in the access package's catalog and don't require a custom extension. See [Change approval settings for an access package](entitlement-management-access-package-approval-policy#approval).
 
 With the introduction of [custom extensions](entitlement-management-logic-apps-integration) calling out to [Azure Logic Apps](/en-us/azure/logic-apps/logic-apps-overview) you are now able to dynamically determine approval requirements for each access package assignment request based on your organizations specific business logic. The access package assignment request process will pause until your business logic hosted in Azure Logic Apps returns a [approval stage](/en-us/graph/api/resources/accesspackageapprovalstage) which will then be leveraged in the subsequent approval process via the [My Access portal](https://myaccess.microsoft.com). For example, if access requests must be approved by the department head of the person requesting an access package this feature allows you to query an external system, such as your human resources (HR) system, to on-the-fly look up the current department head and assign them as the approver for the given access request.
 

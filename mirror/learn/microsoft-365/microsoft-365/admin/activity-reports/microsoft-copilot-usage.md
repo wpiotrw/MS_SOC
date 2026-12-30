@@ -1,69 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
 title: Microsoft Copilot Chat Usage Report - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/microsoft-copilot-usage?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-ms.author: dansimp
-author: Dansimp
-manager: dansimp
-ms.reviewer: kols
-ms.update-cycle: 180-days
-audience: Admin
-ms.topic: concept-article
-ms.service: microsoft-copilot
-ms.localizationpriority: medium
-ms.collection:
-- M365-subscription-management
-- Adm_O365
-- m365copilot
-- magic-ai-copilot
-ms.custom:
-- GAUpdates
-search.appverid:
-- BCS160
-- MST160
-- MET150
-- MOE150
-ai-usage: ai-assisted
 description: The Microsoft Copilot Chat usage insights show active users, prompt counts, and app adoption across Teams, Outlook, and Microsoft Edge. Start tracking engagement now.
-ms.date: 2026-07-10T00:00:00.0000000Z
-locale: en-us
-document_id: c41ea213-f810-a449-4480-dcdb94b696ef
-document_version_independent_id: c41ea213-f810-a449-4480-dcdb94b696ef
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/activity-reports/microsoft-copilot-usage.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/activity-reports/microsoft-copilot-usage
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/microsoft-copilot-usage?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/activity-reports/microsoft-copilot-usage.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
 platformId: 54127370-2fc0-91fb-197f-10373247df65
 ---
 
-# Microsoft Copilot Chat Usage Report - Microsoft 365 admin | Microsoft Learn
+# Microsoft Copilot Chat Usage Report - Microsoft 365 admin
 
 The Microsoft Copilot Chat usage report provides insights into active usage of Microsoft Copilot Chat. The report includes total active users, average daily active users, total prompts submitted, and average prompts submitted per user. The report also shows the last activity date, prompts submitted, and active days per user, anonymized by default. For Copilot activity on a given day, the report typically becomes available within 48 hours of the end of that day (in UTC). To view all reports, see [Microsoft 365 Reports in the admin center overview](activity-reports).
 
@@ -128,7 +73,16 @@ You can view a table that shows each active user who accessed Microsoft Copilot 
 
 [![Screenshot showing the table list of data for active users for Microsoft Copilot Chat.](../../media/microsoft-copilot-export.png)](../../media/microsoft-copilot-export.png#lightbox)
 
-To export the report data into an Excel .csv file, select **Export**. This action exports the usage data of all users and enables you to do simple sorting, filtering, and searching for further analysis.
+### Export user-level data
+
+To export report data to a .csv file that you can open in Excel, select **Export**. In the **Export** pane, choose one of the following options:
+
+- **All data** (default): Exports usage data for all users.
+- **By day**: Opens a calendar where you can select one date in the seven-day window that ends on the report refresh date, including the refresh date itself. Dates outside this window can't be selected. **Export** is unavailable until you select a date.
+
+Select **Export** to download the data as a CSV file.
+
+[![Screenshot of Copilot usage details export options with By day selected and a calendar for choosing a date.](../../media/copilot-chat-export-by-day.png)](../../media/copilot-chat-export-by-day.png#lightbox)
 
 ### User last activity table
 

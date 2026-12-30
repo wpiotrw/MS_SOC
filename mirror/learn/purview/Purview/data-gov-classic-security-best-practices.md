@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Purview classic data governance best practices for security | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-gov-classic-security-best-practices
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: blessonj
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-map
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Discover best practices for common security requirements for classic Microsoft Purview data governance solutions..
-locale: en-us
-document_id: 4a400931-20ff-c04c-75d3-b9159a48800c
-document_version_independent_id: 4a400931-20ff-c04c-75d3-b9159a48800c
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-gov-classic-security-best-practices.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-gov-classic-security-best-practices
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-gov-classic-security-best-practices.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-gov-classic-security-best-practices
 platformId: 00169288-49e4-084a-3e81-74bf6a8a1e7a
 ---
 
-# Microsoft Purview classic data governance best practices for security | Microsoft Learn
+# Microsoft Purview classic data governance best practices for security
 
 Important
 

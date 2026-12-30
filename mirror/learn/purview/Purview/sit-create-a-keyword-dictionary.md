@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Create a keyword dictionary | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-create-a-keyword-dictionary
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-sensitive-information-types
-ms.date: 2026-06-22T00:00:00.0000000Z
-ms.collection:
-- purview-compliance
-search.appverid:
-- MOE150
-- MET150
-ms.custom: seo-marvel-apr2020, admindeeplinkCOMPLIANCE, msecd-doc-authoring-1014
 description: Learn the basic steps to creating a keyword dictionary.
-ai-usage: ai-assisted
-locale: en-us
-document_id: 6b7a4e77-4484-51af-7d68-99cab3aef10c
-document_version_independent_id: 6b7a4e77-4484-51af-7d68-99cab3aef10c
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-create-a-keyword-dictionary.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-create-a-keyword-dictionary
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-create-a-keyword-dictionary.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c6f99e62-1cf6-4b71-af9b-649b05f80cce
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3f56b378-07a9-4fa1-afe8-9889fdc77628
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-create-a-keyword-dictionary
 platformId: cb31ed69-e1df-1bf5-d4b8-506a3fda01c0
 ---
 
-# Create a keyword dictionary | Microsoft Learn
+# Create a keyword dictionary
 
 Microsoft Purview can identify, monitor, and protect your sensitive items. Identifying sensitive items sometimes requires looking for keywords, particularly when identifying generic content (such as healthcare-related communication), or inappropriate or explicit language. Although you can create keyword lists when you [create custom sensitive information types](sit-create-a-custom-sensitive-information-type#create-custom-sensitive-information-types), keyword lists are limited in size and if you're [creating custom sensitive information types in PowerShell](sit-create-a-custom-sensitive-information-type-in-scc-powershell), require modifying XML to create or edit them.
 

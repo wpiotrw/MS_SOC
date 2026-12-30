@@ -1,72 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
 title: Customize the theme for your organization - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/setup/customize-your-organization-theme?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- CSH
-ms.author: dansimp
-author: Dansimp
-manager: dansimp
-ms.date: 2026-10-20T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: microsoft-365-business
-ms.localizationpriority: medium
-ms.collection:
-- Tier3
-- scotvorg
-- highpri
-- M365-subscription-management
-- Adm_O365
-- Adm_TOC
-- operations-pod
-ms.custom:
-- VSBFY23
-- AdminSurgePortfolio
-- okr_smb
-- AdminTemplateSet
-- tenant
 description: Learn to change the default theme for the top of the navigation bar in Microsoft 365 and customize it to match your company logo or color.
-locale: en-us
-document_id: 9f6c85cc-1680-588e-f520-bcafb1383d53
-document_version_independent_id: ea446e6b-e094-dacd-54cc-e597b2f1354d
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/setup/customize-your-organization-theme.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/setup/customize-your-organization-theme
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/setup/customize-your-organization-theme?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/setup/customize-your-organization-theme.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
 platformId: 32c801da-e681-178a-2311-ae3723d2d73c
 ---
 
-# Customize the theme for your organization - Microsoft 365 admin | Microsoft Learn
+# Customize the theme for your organization - Microsoft 365 admin
 
 Check out all of our small business content on [Small business help & learning](https://go.microsoft.com/fwlink/?linkid=2224585).
 
@@ -183,7 +125,7 @@ Only global admins can customize company themes. Global readers have read-only a
 
 Important
 
-Microsoft recommends that you use roles with the fewest permissions. Using roles with the fewest permissions helps improve security for your organization. Global Administrator is a highly privileged role that should be limited to emergency scenarios when you can't use an existing role. For more information, see [About administrator roles in the Microsoft 365 admin center](/en-us/microsoft-365/admin/add-users/about-admin-roles).
+Microsoft recommends that you use roles with the fewest permissions. Using roles with the fewest permissions helps improve security for your organization. Global Administrator is a highly privileged role that should be limited to emergency scenarios when you can't use an existing role. For more information, see [About administrator roles in the Microsoft 365 admin center](/en-us/microsoft-365/admin-center/about-admin-roles).
 
 ### How many different themes can I set up for my organization?
 
@@ -195,7 +137,7 @@ No, new group themes must be mapped to one or more Microsoft 365 groups and not 
 
 ### Can I manually assign a theme independent of Microsoft 365 Groups?
 
-No, new group themes must be mapped to one or more Microsoft 365 groups. Users who are members of the Microsoft 365 group will get the theme applied to their group. You can [create and add new members to a Microsoft 365 Group](../create-groups/create-groups) by going to the **Settings** &gt; **Groups** in the admin center.
+No, new group themes must be mapped to one or more Microsoft 365 groups. Users who are members of the Microsoft 365 group will get the theme applied to their group. You can [create and add new members to a Microsoft 365 Group](/en-us/microsoft-365/identity/create-groups) by going to the **Settings** &gt; **Groups** in the admin center.
 
 ### What happens if a user is assigned to multiple group themes?
 
@@ -207,7 +149,7 @@ The default theme can only be deleted once all group themes are deleted. Make su
 
 ### Why am I receiving an error message every time I upload a logo URL?
 
-Make sure the logo you're using is specified as a publicly addressable URL. Follow these steps for [uploading logos to Azure Blob Storage](/en-us/azure/storage/blobs/storage-upload-process-images?tabs=dotnet) or the [Office 365 Content Delivery Network with SharePoint Online](../../enterprise/use-microsoft-365-cdn-with-spo).
+Make sure the logo you're using is specified as a publicly addressable URL. Follow these steps for [uploading logos to Azure Blob Storage](/en-us/azure/storage/blobs/storage-upload-process-images?tabs=dotnet) or the [Office 365 Content Delivery Network with SharePoint Online](/en-us/microsoft-365/networking/use-microsoft-365-cdn-with-spo).
 
 ### Why am I receiving the message "Doesn't meet minimum color contrast ratio of 4.5:1"?
 

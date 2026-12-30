@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Configure investigation access and permission settings in Data Security Investigations | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-investigations-settings-access-permissions
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Configure investigation access and permissions in Data Security Investigations. Learn how to manage users, role groups, and guest access for secure investigations.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-04-01T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-data-security-investigations
-ms.collection:
-- purview-compliance
-- data-security-investigations
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-locale: en-us
-document_id: 37f38064-5776-d1f4-5c37-1a4a8336bc39
-document_version_independent_id: 37f38064-5776-d1f4-5c37-1a4a8336bc39
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-security-investigations-settings-access-permissions.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-security-investigations-settings-access-permissions
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-security-investigations-settings-access-permissions.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-investigations-settings-access-permissions
 platformId: 933dec51-771c-2763-0b2b-866a78383fa0
 ---
 
-# Configure investigation access and permission settings in Data Security Investigations | Microsoft Learn
+# Configure investigation access and permission settings in Data Security Investigations
 
 Access and permission settings in Data Security Investigations allow you to add or remove users to an investigation, manage role group membership for an investigation, and add people outside your organization as guest users for an investigation.
 

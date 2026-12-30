@@ -1,51 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Purview data compliance solutions | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/purview-compliance
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how Microsoft Purview data compliance solutions help you manage regulatory requirements, audit activities, retain and delete content, and respond to legal obligations.
-keywords: Microsoft 365, Microsoft Purview, compliance, solutions
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-04T00:00:00.0000000Z
-audience: Admin
-ms.topic: overview
-ms.service: purview
-search.appverid:
-- MET150
-ms.collection:
-- purview-compliance
-- essentials-get-started
-ai-usage: ai-assisted
-locale: en-us
-document_id: 40a38810-d151-713d-abbf-4abdb234bda8
-document_version_independent_id: 40a38810-d151-713d-abbf-4abdb234bda8
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/purview-compliance.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: purview-compliance
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/purview-compliance.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/purview-compliance
 platformId: 8016439f-0205-a82f-6a3a-56cbeb94d039
 ---
 
-# Microsoft Purview data compliance solutions | Microsoft Learn
+# Microsoft Purview data compliance solutions
 
 [Microsoft Purview](/en-us/purview/purview) data compliance solutions help you manage and monitor your data, protect information, minimize compliance risks, and meet regulatory requirements. This article helps you learn about Microsoft Purview data compliance solutions and quickly get started with deploying these solutions to meet specific compliance needs for your organization.
 

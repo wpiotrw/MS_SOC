@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: What's new in Windows 365 Enterprise | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/windows-365/enterprise/whats-new
-breadcrumb_path: /windows-365/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedbackportal.microsoft.com/feedback/forum/6ab53114-95ab-ec11-9840-000d3a1c7d74
-uhfHeaderId: MSDocsHeader-Windows365
 description: Find out what's new in Windows 365 Enterprise
-keywords: 
-author: hinallur
-ms.author: hinallur
-manager: bobroudebush
-ms.date: 2026-12-01T00:00:00.0000000Z
-ms.topic: whats-new
-ms.service: windows-365
-ms.subservice: windows-365-enterprise
-ms.localizationpriority: high
-ms.assetid: 
-ms.reviewer: traceyadams
-ms.suite: ems
-search.appverid: MET150
-ms.custom: intune-azure; get-started
-ms.collection:
-- M365-identity-device-management
-- tier2
-locale: en-us
-document_id: 0cdc4d57-0856-07b5-1a8b-dc34bad8553a
-document_version_independent_id: 0cdc4d57-0856-07b5-1a8b-dc34bad8553a
-original_content_git_url: https://github.com/MicrosoftDocs/windows-cloud-pr/blob/live/Windows365/enterprise/whats-new.md
-site_name: Docs
-depot_name: Learn.Windows365
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: enterprise/whats-new
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Windows365/enterprise/whats-new.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/72cb4d1c-66f7-4281-99d5-e04a64d084fc
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d9ebaec0-4879-449e-9781-0afdce99fe0a
+canonicalUrl: https://learn.microsoft.com/en-us/windows-365/enterprise/whats-new
 platformId: 848ba603-86e5-cb96-b12c-6327db16447e
 ---
 
-# What's new in Windows 365 Enterprise | Microsoft Learn
+# What's new in Windows 365 Enterprise
 
 Learn what new features are available in Windows 365 Enterprise and Windows 365 Flex.
 
@@ -57,6 +16,50 @@ Each monthly update may roll out over several weeks and might not be immediately
 For information about Windows App and its features, see [What's new in Windows App](/en-us/windows-app/whats-new?tabs=windows).
 
 For more information about public preview items, see [Public preview in Windows 365](../public-preview).
+
+## Week of December 14, 2026
+
+### Expanded availability and storage options for 32 vCPU Cloud PCs (Generally Available)
+
+Windows 365 32 vCPU Cloud PCs are now generally available in FedRAMP, GCC and GCC High. With 512 GB, 1 TB, and 2 TB storage options across commercial and Government environments, organizations have greater flexibility to support demanding workloads, including software development, simulations, and data-intensive applications.
+
+For more information, see [Windows 365 Cloud PC size recommendations](/en-us/windows-365/enterprise/cloud-pc-size-recommendations).
+
+### Auto-deprovisioning setting for Windows 365 Reserve Cloud PCs is now generally available
+
+Auto-deprovisioning is an optional setting that helps admins maximize the value of the 10-day entitlement for a Reserve Cloud PC. When enabled, this setting automatically deprovisions Cloud PCs that are provisioned but not actively connected to, based on a threshold configured by the admin. Administrators control availability through Cloud PC configuration settings for Windows 365 in Microsoft Intune, where the setting can be enabled and scoped to specific Microsoft Entra ID user groups.
+
+For more information, see [Managing W365 Reserve](/en-us/windows-365/enterprise/windows-365-reserve-manage).
+
+### Multiple User Group Support for Windows 365 Flex Shared
+
+Multiple user group assignment for Windows 365 Flex in shared mode is now generally available. Administrators can assign up to 10 Microsoft Entra user groups to a single provisioning policy. The user groups can be added or updated as needed after the provisioning policy is created without deleting and recreating the collection, preserving existing user profiles and configuration.
+
+For more information, see [Windows 365 Flex](/en-us/windows-365/enterprise/introduction-windows-365-flex).
+
+### Basic redirections in Windows 365 Settings (Public Preview)
+
+Basic redirection controls in Windows 365 Settings are now available in public preview. IT admins can manage clipboard, drive and storage, USB, and printer redirection for Cloud PCs from a single location.
+
+For more information, see [Redirections](configure-redirections).
+
+## Week of December 7, 2026
+
+### User settings (legacy) policy editing is being disabled in Cloud PC Settings (Public Preview)
+
+As part of the **User settings (legacy)** transition, we're rolling out changes to **Cloud PC Settings** in the Microsoft Intune admin center. The ability to edit **User settings (legacy)** policies is being disabled. Creating new User settings (legacy) policies was previously disabled.
+
+Existing User settings (legacy) policies continue to apply and can still be viewed and deleted. To make changes, recreate each setting in the corresponding experience. To learn more, see [User settings (legacy)](/en-us/windows-365/enterprise/assign-users-as-local-admin).
+
+### All users and all devices targeting for Cloud PC Settings now generally available
+
+IT administrators can assign Cloud PC Settings to all users or all devices, depending on the settings object. This targeting capability is now generally available. For more information, see the [Cloud PC configurations](/en-us/windows-365/enterprise/cloud-pc-configurations), [Windows App settings](/en-us/windows-365/enterprise/windows-app-settings), and [Remote Connection Experience](/en-us/windows-365/enterprise/remote-connection-experience) documentation.
+
+### Cloud PC maintenance windows renamed to scheduled bulk actions (Public Preview)
+
+Cloud PC maintenance windows are now named scheduled bulk actions in the Microsoft Intune admin center. Administrators can continue to schedule bulk resize actions on Cloud PCs. This is a name change only: existing configurations and Microsoft Graph APIs are unchanged, and no administrator action is required.
+
+For more information, see [Cloud PC scheduled bulk actions (preview)](cloud-pc-maintenance-windows).
 
 ## Week of November 16, 2026
 

@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Find and delete Microsoft Teams chat messages in eDiscovery | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-search-teams-data
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Use eDiscovery and the Microsoft Graph Explorer to search for and delete chat messages in Microsoft Teams.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-29T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: 9b34568e-2dd5-4562-3d8f-ce2e02268774
-document_version_independent_id: 9b34568e-2dd5-4562-3d8f-ce2e02268774
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/edisc-search-teams-data.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: edisc-search-teams-data
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/edisc-search-teams-data.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
+canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-search-teams-data
 platformId: 3cf18f35-5274-25f8-b744-f4037b1e3468
 ---
 
-# Find and delete Microsoft Teams chat messages in eDiscovery | Microsoft Learn
+# Find and delete Microsoft Teams chat messages in eDiscovery
 
 Tip
 

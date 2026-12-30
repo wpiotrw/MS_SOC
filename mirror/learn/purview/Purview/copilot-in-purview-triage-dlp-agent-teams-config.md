@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Configure Microsoft Teams for the Data Security Triage Agent remediation messages | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/copilot-in-purview-triage-dlp-agent-teams-config
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: tracyp
-author: MSFTTracyP
-manager: laurawi
-ms.date: 2026-05-05T00:00:00.0000000Z
-audience: ITPro
-ms.topic: how-to
-ms.service: purview
-ms.collection:
-- purview-compliance
-- m365solution-mip
-- m365initiative-compliance
-search.appverid:
-- MET150
 description: Configure Microsoft Teams Admin Center settings so the Data Security Triage Agent can send remediation messages to users in your organization.
-locale: en-us
-document_id: c4a46bf4-ca60-e1eb-6b96-86acaeb4238d
-document_version_independent_id: c4a46bf4-ca60-e1eb-6b96-86acaeb4238d
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/copilot-in-purview-triage-dlp-agent-teams-config.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: copilot-in-purview-triage-dlp-agent-teams-config
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/copilot-in-purview-triage-dlp-agent-teams-config.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f
+canonicalUrl: https://learn.microsoft.com/en-us/purview/copilot-in-purview-triage-dlp-agent-teams-config
 platformId: c504b419-04a8-bae4-1cc4-8ebf97b91972
 ---
 
-# Configure Microsoft Teams for the Data Security Triage Agent remediation messages | Microsoft Learn
+# Configure Microsoft Teams for the Data Security Triage Agent remediation messages
 
 The Data Security Triage Agent in Data Loss Prevention (DLP) can send remediation messages through Microsoft Teams to users who last modified files containing sensitive information. Before the agent can deliver these messages, you must configure two settings in the Microsoft Teams Admin Center.
 

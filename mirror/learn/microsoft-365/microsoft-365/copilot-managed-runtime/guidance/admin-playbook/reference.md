@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
 title: Reference for Copilot Managed Runtime governance | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/guidance/admin-playbook/reference?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://support.microsoft.com/help/4021566/windows-10-send-feedback-to-microsoft-with-feedback-hub-app
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: true
-uhfHeaderId: MSDocsHeader-M365-IT
 description: Find where common Copilot Managed Runtime admin tasks are documented, look up glossary terms, and read answers to frequently asked questions in this reference for Microsoft 365 admins.
-ms.topic: concept-article
-ms.date: 2026-11-19T00:00:00.0000000Z
-ms.author: yapatel
-author: yashpatel22
-manager: mihaelab
-ms.service: microsoft-copilot
-ai-usage: ai-generated
-locale: en-us
-document_id: 225c609e-703e-d40e-fd40-f46db336d5dc
-document_version_independent_id: 225c609e-703e-d40e-fd40-f46db336d5dc
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/copilot-managed-runtime/guidance/admin-playbook/reference.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: copilot-managed-runtime/guidance/admin-playbook/reference
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
-monikers:
-- o365-21vianet
-- o365-worldwide
-item_type: Content
-source_path: microsoft-365/copilot-managed-runtime/guidance/admin-playbook/reference.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
+canonicalUrl: https://learn.microsoft.com/en-us/copilot/managed-runtime/guidance/admin-playbook/reference
 platformId: 1d2a8f19-dd74-a382-3799-6edc33e589e6
 ---
 
-# Reference for Copilot Managed Runtime governance | Microsoft Learn
+# Reference for Copilot Managed Runtime governance
 
 This reference collects lookup material for the Intro to Copilot Managed Runtime playbook: where common admin tasks are documented, definitions for terms used in the playbook, and answers to two frequently asked questions. Use it when you know what you want to do or what a term means, and you don't need the full guidance in the other playbook articles.
 
@@ -57,11 +15,11 @@ Step-by-step instructions for these tasks already exist on Microsoft Learn, so t
 
 | Task | Learn more |
 | --- | --- |
-| Block or delete an app | [Actions in the app inventory](../../../admin/manage/apps/inventory#actions) |
-| Approve a connector exception | [Customize connectors and MCP servers](../../../admin/manage/apps/governance#connectors-and-mcp-servers-1) |
-| Add a content security policy (CSP) source | [Customize content security policy](../../../admin/manage/apps/governance#content-security-policy-1) |
-| Set up a spending policy | [Turn on usage-based billing](../../../admin/manage/apps/licensing-credits#step-1-turn-on-usage-based-billing) and [Create a broad Copilot Managed Runtime spending policy](../../../admin/manage/apps/licensing-credits#step-2-create-a-broad-copilot-managed-runtime-spending-policy) |
-| Change an app owner | [Hand over Copilot Managed Runtime apps and their personal environment](../../../admin/manage/apps/personal-environments-lifecycle-copilot-managed-runtime#hand-over-copilot-managed-runtime-apps-and-their-personal-environment) |
+| Block or delete an app | [Actions in the app inventory](../../admin/apps/inventory#actions) |
+| Approve a connector exception | [Customize connectors and MCP servers](../../admin/apps/governance#connectors-and-mcp-servers-1) |
+| Add a content security policy (CSP) source | [Customize content security policy](../../admin/apps/governance#content-security-policy-1) |
+| Set up a spending policy | [Turn on usage-based billing](../../admin/apps/licensing-credits#step-1-turn-on-usage-based-billing) and [Create a broad Copilot Managed Runtime spending policy](../../admin/apps/licensing-credits#step-2-create-a-broad-copilot-managed-runtime-spending-policy) |
+| Change an app owner | [Hand over Copilot Managed Runtime apps and their personal environment](../../admin/apps/personal-environments-lifecycle-copilot-managed-runtime#hand-over-copilot-managed-runtime-apps-and-their-personal-environment) |
 
 Note
 

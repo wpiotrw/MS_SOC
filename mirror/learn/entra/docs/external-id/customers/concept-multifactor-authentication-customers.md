@@ -1,54 +1,17 @@
 ---
-layout: Conceptual
 title: Multifactor Authentication - Microsoft Entra External ID | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/external-id/customers/concept-multifactor-authentication-customers
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://aka.ms/microsoftentraexternalid
-author: csmulligan
-ms.author: cmulligan
-ms.service: entra-external-id
-ms.subservice: external
-manager: dougeby
 description: Explore multifactor authentication in Microsoft Entra External ID, including methods, policies, and availability for each authentication approach.
-ms.topic: concept-article
-ms.date: 2026-11-13T00:00:00.0000000Z
-ms.custom: it-pro, references_regions, msecd-doc-authoring-1030
-ai-usage: ai-assisted
-locale: en-us
-document_id: faa54a1f-266c-e38b-148d-6e5bfc2805bd
-document_version_independent_id: faa54a1f-266c-e38b-148d-6e5bfc2805bd
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/external-id/customers/concept-multifactor-authentication-customers.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: external-id/customers/concept-multifactor-authentication-customers
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/external-id/customers/concept-multifactor-authentication-customers.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c77bc83e-f0b0-4b63-836e-6630e606bf7c
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57eae307-c3a1-4cac-b645-1a899934bac8
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/b98eda1f-6af8-444f-bbfb-7f2366948cbc
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ee561821-1ac7-45a8-9409-6ba5eb7a5b97
+canonicalUrl: https://learn.microsoft.com/en-us/entra/external-id/customers/concept-multifactor-authentication-customers
 platformId: fdef0068-a9a0-8dfb-c234-751298dad35f
 ---
 
-# Multifactor Authentication - Microsoft Entra External ID | Microsoft Learn
+# Multifactor Authentication - Microsoft Entra External ID
 
 Multifactor authentication (MFA) in Microsoft Entra External ID helps protect your applications by requiring additional verification during sign-up or sign-in.
 
-**Applies to external tenants:** Feature support varies by authentication approach and API or SDK version. Compare Microsoft-hosted authentication, Embedded native authentication, and Bring Your Own UX (BYO UX) in the [authentication approach overview](concept-choose-authentication-approach). Check feature availability in the [authentication support matrix](concept-supported-features-customers#authentication-approach-supportability).
+**Applies to external tenants:** Compare Microsoft-hosted authentication, Embedded native authentication, and Bring Your Own UX (BYO UX) in the [authentication approach overview](concept-choose-authentication-approach). Check feature availability in the [authentication support matrix](concept-supported-features-customers#authentication-approach-supportability).
 
-The following methods can be configured in an external tenant. Runtime method and registration support depends on the selected authentication approach and API/SDK version.
+You can configure the following methods in an external tenant. Your authentication approach determines which methods users can register and use.
 
 - Email one-time passcode (OTP).
 - SMS-based authentication, available as an add-on.
@@ -58,10 +21,6 @@ The following methods can be configured in an external tenant. Runtime method an
 ## Authentication approach applicability
 
 Configure MFA policies and methods in your external tenant. Confirm method coverage and registration requirements in the [MFA support matrix](concept-supported-features-customers#multifactor-authentication-behavior). For policy enforcement and browser fallback support, see the [integration and policy comparison](concept-supported-features-customers#integration-policy-and-sessions-by-approach).
-
-Important
-
-The Native Authentication API V2 is in preview. The [Native Authentication API V1](../../identity-platform/reference-native-authentication-api-v1) remains generally available. See the [Supplemental Terms of Use for Microsoft Azure Previews](https://azure.microsoft.com/support/legal/preview-supplemental-terms/) for legal terms that apply to preview features.
 
 With the Native Authentication API, inline registration uses the returned `enroll` and `activate` operations and can satisfy the policy without a separate MFA challenge. Complete required verification after sign-up or password reset before requesting tokens or completing a BYO UX browser flow.
 
@@ -87,7 +46,7 @@ This later-operation step-up capability applies to Microsoft-hosted authenticati
 
 When you select identity provider options in your user flows, you define the first-factor authentication methods for sign-up and sign-in. Second-factor verification methods for MFA are configured in the Microsoft Entra admin center under **Entra ID** &gt; **Authentication methods**.
 
-With Microsoft-hosted authentication, the first-factor choice determines which second-factor methods are available for [multifactor authentication (MFA)](how-to-multifactor-authentication-customers). Availability through the Native Authentication API or SDK is scoped separately in the comparison.
+With Microsoft-hosted authentication, the first-factor choice determines which second-factor methods are available for [multifactor authentication (MFA)](how-to-multifactor-authentication-customers). See the comparison for other authentication approaches.
 
 The following method combinations describe Microsoft-hosted coverage. For the Native Authentication API and BYO UX, the supported second factors are email and SMS, subject to the same restriction against reusing email OTP as both factors.
 

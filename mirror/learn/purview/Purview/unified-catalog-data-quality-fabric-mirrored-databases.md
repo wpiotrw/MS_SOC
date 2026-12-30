@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Data Quality for Fabric Mirrored Databases in Unified Catalog | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/unified-catalog-data-quality-fabric-mirrored-databases
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: mannan
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-governance
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Get step-by-step guidance on configuring data quality scans for a Microsoft Fabric mirrored data asset in Microsoft Purview.
-locale: en-us
-document_id: b56a3925-1f48-3032-32b1-5975c51154c2
-document_version_independent_id: b56a3925-1f48-3032-32b1-5975c51154c2
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/unified-catalog-data-quality-fabric-mirrored-databases.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: unified-catalog-data-quality-fabric-mirrored-databases
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/unified-catalog-data-quality-fabric-mirrored-databases.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/e7cd09c2-9e9a-4f0d-b160-c15783f45b1f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1d337399-0ca4-4b4c-acef-8df37820e018
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/unified-catalog-data-quality-fabric-mirrored-databases
 platformId: 71094fb1-7b45-675a-750d-fcffb7bdabe4
 ---
 
-# Data Quality for Fabric Mirrored Databases in Unified Catalog | Microsoft Learn
+# Data Quality for Fabric Mirrored Databases in Unified Catalog
 
 Important
 

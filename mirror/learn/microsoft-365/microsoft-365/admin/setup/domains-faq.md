@@ -1,76 +1,14 @@
 ---
-layout: FAQ
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
 title: Domains Frequently Asked Questions | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/setup/domains-faq?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-summary: >
-  <p>This article contains answers to frequently asked questions about domains in Microsoft 365.</p>
-feedback_system: Standard
-feedback_product_url: https://support.microsoft.com/help/4021566/windows-10-send-feedback-to-microsoft-with-feedback-hub-app
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: true
-uhfHeaderId: MSDocsHeader-M365-IT
-ms.date: 2026-04-29T00:00:00.0000000Z
-f1.keywords:
-- NOCSH
-ms.author: frankroj
-author: frankroj
-manager: scotv
-audience: Admin
-ms.topic: faq
-ms.service: microsoft-365-business
-ms.localizationpriority: medium
-ms.collection:
-- Tier2
-- scotvorg
-- M365-subscription-management
-- Adm_O365
-- Adm_TOC
-- operations-pod
-ms.custom:
-- AdminSurgePortfolio
-- okr_smb
-- seo-marvel-may2020
-- adminvideo
-- domains
-search.appverid:
-- BCS160
-- MET150
-- MOE150
-- BEA160
-- GEA150
 description: Learn more about domains (onmicrosoft domain and transfer domain) by finding answers to your questions in FAQ.
-locale: en-us
-document_id: 46a11050-b442-7a48-0d37-9bce8908fc14
-document_version_independent_id: 5456e564-2629-cfc2-dfc9-2b7934fcf43a
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/setup/domains-faq.yml
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: faq
-toc_rel: ../toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/setup/domains-faq
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/domains/domains-faq?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/setup/domains-faq.yml
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-platformId: cabe2a04-4de8-ad5f-e38d-f16856244708
+platformId: 5307a998-4dcd-9003-46f6-c31be5e96b47
 ---
 
-# Domains Frequently Asked Questions | Microsoft Learn
+# Domains Frequently Asked Questions
 
 This article contains answers to frequently asked questions about domains in Microsoft 365.
 
@@ -98,7 +36,7 @@ A domain is a unique name that appears after the **@** sign in email addresses, 
 
 Using a custom domain like **contoso.com** with Microsoft 365 can help build credibility and recognition for your brand. It might also enhance your email reputation, depending on our email provider reducing the likelihood of your emails being marked as spam.
 
-You can [buy a domain in Microsoft 365 and Microsoft 365 can set it up automatically](../get-help-with-domains/buy-a-domain-name), or you can buy or bring one you already own from a domain registrar.
+You can [buy a domain in Microsoft 365 and Microsoft 365 can set it up automatically](buy-a-domain-name), or you can buy or bring one you already own from a domain registrar.
 
 ## Is it possible to connect a domain with Personal or Family offerings?
 
@@ -179,17 +117,17 @@ If you added a contoso.com domain to a Microsoft 365 subscription, you can also 
 
 ## How do I transfer a domain from Microsoft 365 to another host?
 
-For the procedure to transfer a domain, see [Transfer a domain from Microsoft to another host](../get-help-with-domains/transfer-a-domain-from-microsoft-to-another-host).
+For the procedure to transfer a domain, see [Transfer a domain from Microsoft to another host](transfer-a-domain-from-microsoft-to-another-host).
 
 ## How do I pilot Microsoft 365 from my custom domain?
 
-For the procedure to pilot Microsoft 365 email functionality from a custom domain to a Microsoft 365 mailbox, see [Pilot Microsoft 365 from my custom domain](../misc/pilot-microsoft-365-from-my-custom-domain).
+For the procedure to pilot Microsoft 365 email functionality from a custom domain to a Microsoft 365 mailbox, see [Pilot Microsoft 365 from my custom domain](pilot-microsoft-365-from-my-custom-domain).
 
 ## Why do I have an "onmicrosoft.com" domain?
 
 Microsoft 365 creates a domain for you, like *contoso.onmicrosoft.com*, when you sign up with the service. The user ID that you create when you sign up includes the domain, like *alan@contoso.onmicrosoft.com*.
 
-If you want to have your email look like *alan@contoso.com*, [buy the domain](../get-help-with-domains/buy-a-domain-name). If you already own a domain, follow the steps in [Add your users and domain to Microsoft 365](add-domain).
+If you want to have your email look like *alan@contoso.com*, [buy the domain](buy-a-domain-name). If you already own a domain, follow the steps in [Add your users and domain to Microsoft 365](add-domain).
 
 - **You can replace your onmicrosoft.com domain after sign-up.** While you can't rename or remove an existing onmicrosoft.com domain, you can [create a new one and make it your default onmicrosoft.com domain (your "fallback domain")](add-or-replace-your-onmicrosoftcom-domain). For example, if the initial domain you chose was *fourthcoffee.onmicrosoft.com*, if needed you can create a new onmicrosoft.com domain called *fourthcoffeecorp.onmicrosoft.com* and set it to be your fallback domain.
 - **You might not be able to change your SharePoint domain name.** Your SharePoint domain name is based on your onmicrosoft.com domain name. The ability to [change the SharePoint domain name](/en-us/sharepoint/change-your-sharepoint-domain-name) is available for organizations whose total number of SharePoint sites and OneDrive accounts is fewer than 10,000. If you have more sites than 10,000 accounts, a limited invite-based preview is available.

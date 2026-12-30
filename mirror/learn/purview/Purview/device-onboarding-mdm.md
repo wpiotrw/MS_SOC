@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Onboard Windows 10 and Windows 11 devices using Mobile Device Management tools | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/device-onboarding-mdm
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords: NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2023-04-03T00:00:00.0000000Z
-audience: ITPro
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-device-onboarding
-ms.collection:
-- purview-compliance
-ms.custom: admindeeplinkCOMPLIANCE
-search.appverid:
-- MET150
 description: Use Mobile Device Management tools to deploy the configuration package on devices so that they're onboarded to the service.
-locale: en-us
-document_id: c9885af1-3172-1789-9395-6d575755c223
-document_version_independent_id: c9885af1-3172-1789-9395-6d575755c223
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/device-onboarding-mdm.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: device-onboarding-mdm
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/device-onboarding-mdm.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/a72e95ff-4b4f-4cc1-90c6-7dcba67ff05f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e0ffb20c-01c6-407b-a9bd-29111652a1dc
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/19ec6774-09b8-473e-a17e-b17b518bbad7
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/24dc3ccd-591a-4415-a1fe-8759afafcb12
-- https://authoring-docs-microsoft.poolparty.biz/devrel/3904bce4-d817-48cf-85fd-b6146fca83b7
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ade36b61-c646-4bd8-87ee-f3a843461962
+canonicalUrl: https://learn.microsoft.com/en-us/purview/device-onboarding-mdm
 platformId: 6a786e93-3bc4-e4df-56aa-8919f65a0681
 ---
 
-# Onboard Windows 10 and Windows 11 devices using Mobile Device Management tools | Microsoft Learn
+# Onboard Windows 10 and Windows 11 devices using Mobile Device Management tools
 
 **Applies to:**
 

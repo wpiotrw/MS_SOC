@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Configure conditions for key Communication Compliance scenarios | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/communication-compliance-conditions-scenarios
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to use conditions in Microsoft Purview Communication Compliance by viewing a library of condition examples.
-keywords: Microsoft 365, Microsoft Purview, compliance, Communication Compliance, conditions
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2024-09-18T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-communication-compliance
-ms.collection:
-- purview-compliance
-search.appverid:
-- MET150
-- MOE150
-ms.custom: sfi-image-nochange
-locale: en-us
-document_id: 8de9186a-9ce2-de25-365f-40f5a9d3b9e7
-document_version_independent_id: 8de9186a-9ce2-de25-365f-40f5a9d3b9e7
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/communication-compliance-conditions-scenarios.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: communication-compliance-conditions-scenarios
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/communication-compliance-conditions-scenarios.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c6f99e62-1cf6-4b71-af9b-649b05f80cce
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3f56b378-07a9-4fa1-afe8-9889fdc77628
+canonicalUrl: https://learn.microsoft.com/en-us/purview/communication-compliance-conditions-scenarios
 platformId: 6bf9b441-a32b-5ef1-60ad-5bea03a9c329
 ---
 
-# Configure conditions for key Communication Compliance scenarios | Microsoft Learn
+# Configure conditions for key Communication Compliance scenarios
 
 Important
 

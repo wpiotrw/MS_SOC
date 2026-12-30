@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Information Barriers and moderated meetings | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/information-barriers-teams-moderated-meetings
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: This article explains how Information Barriers support in Microsoft Teams with moderated meetings.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.date: 2026-04-09T00:00:00.0000000Z
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-information-barriers
-audience: Admin
-ms.collection:
-- purview-compliance
-- M365-collaboration
-- information-barriers
-search.appverid: MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-ms.custom: sfi-ga-nochange
-locale: en-us
-document_id: a82382e9-f7a8-33b8-ca34-c74790fc1eed
-document_version_independent_id: a82382e9-f7a8-33b8-ca34-c74790fc1eed
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/information-barriers-teams-moderated-meetings.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: information-barriers-teams-moderated-meetings
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/information-barriers-teams-moderated-meetings.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57eae307-c3a1-4cac-b645-1a899934bac8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ee561821-1ac7-45a8-9409-6ba5eb7a5b97
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/information-barriers-teams-moderated-meetings
 platformId: 8a03c098-1055-ead3-cc72-2552b00a42c9
 ---
 
-# Information Barriers and moderated meetings | Microsoft Learn
+# Information Barriers and moderated meetings
 
 Moderated meetings in [Information Barriers (IB)](information-barriers) enable controlled interactions between users who can't communicate because of IB [policies](information-barriers-policies). This feature ensures that meetings occur with the presence of a designated moderator, such as a compliance admin, who oversees the interaction and ensures compliance with IB policies.
 

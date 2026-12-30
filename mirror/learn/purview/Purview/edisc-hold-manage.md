@@ -1,59 +1,11 @@
 ---
-layout: Conceptual
 title: Manage hold policies for eDiscovery cases | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-hold-manage
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Create and manage hold policies for eDiscovery cases by placing holds on mailboxes, OneDrive sites, Teams, and Microsoft 365 groups to preserve relevant content.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-23T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-ms.custom:
-- msecd-doc-authoring-1014
-- msecd-doc-authoring-1015
-locale: en-us
-document_id: 5807e82a-3d6c-15b9-ac25-b11f7aa85498
-document_version_independent_id: 5807e82a-3d6c-15b9-ac25-b11f7aa85498
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/edisc-hold-manage.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: edisc-hold-manage
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/edisc-hold-manage.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7428317a-e6c2-4461-ad3e-8a8ad3608734
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e4f59707-f107-48f2-8d75-0afd91868cd7
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
+canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-hold-manage
 platformId: 57db1312-8145-6f18-b38d-36f24b4209dd
 ---
 
-# Manage hold policies for eDiscovery cases | Microsoft Learn
+# Manage hold policies for eDiscovery cases
 
 Note
 

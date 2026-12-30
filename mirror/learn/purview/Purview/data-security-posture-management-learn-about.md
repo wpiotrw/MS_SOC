@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about Microsoft Purview Data Security Posture Management (DSPM) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-posture-management-learn-about
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.reviewer: helenachen-microsoft
-ms.service: purview
-ms.subservice: purview-data-security-posture-management
-ms.update-cycle: 180-days
-ms.date: 2026-05-01T00:00:00.0000000Z
-audience: Admin
-ms.topic: concept-article
-ms.collection:
-- highpri
-- tier1
-- m365copilot
-- msec-ai-copilot
 description: Learn how Microsoft Purview Data Security Posture helps you manage data security, automate risk detection and remediation, simplify compliance, and gain clear visibility across all environments—empowering your organization to adopt AI securely and confidently.
-locale: en-us
-document_id: c1d214d9-8cb1-fcce-03b4-24cdf065be55
-document_version_independent_id: c1d214d9-8cb1-fcce-03b4-24cdf065be55
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-security-posture-management-learn-about.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-security-posture-management-learn-about
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-security-posture-management-learn-about.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/07bb3e10-d135-43ff-bc8b-360497cb39fa
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/12e559b9-eaf6-4aee-9af7-62334e15f863
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-posture-management-learn-about
 platformId: b97cfe47-e1f3-a748-5635-13fea169b014
 ---
 
-# Learn about Microsoft Purview Data Security Posture Management (DSPM) | Microsoft Learn
+# Learn about Microsoft Purview Data Security Posture Management (DSPM)
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*
@@ -62,13 +19,17 @@ Most new features will be added to this version only but you can still access th
 - [DSPM for AI (classic)](dspm-for-ai)
 - [DSPM (classic)](data-security-posture-management)
 
-Microsoft Purview Data Security Posture Management (DSPM) helps organizations discover, protect, and investigate sensitive data risks across their digital estate. This solution provides unified visibility and control for both traditional applications and AI apps and agents, supporting data governance across Microsoft 365, Azure, Fabric, and integrated third-party SaaS platforms. Monitor, assess, and remediate data risks, regardless of where sensitive data resides.
+Note
+
+The following non-Microsoft data source partner integrations are no longer supported in Microsoft Purview Data Security Posture Management (DSPM): Salesforce via Varonis, Databricks via BigID, Snowflake via Cyera, and Google Cloud Platform via OneTrust.
+
+Microsoft Purview Data Security Posture Management (DSPM) helps organizations discover, protect, and investigate sensitive data risks across their digital estate. This solution provides unified visibility and control for both traditional applications and AI apps and agents, supporting data governance across Microsoft 365, Azure, and Fabric. Monitor, assess, and remediate data risks, regardless of where sensitive data resides.
 
 Instead of focusing on infrastructure or endpoints, Data Security Posture Management centers on the data itself—identifying where it resides, who can access it, how it's used, and whether it’s adequately protected. This is especially important as data becomes more distributed and exposed in today's AI-driven workplaces where data is constantly moving and changing, making it harder to keep track of and control.
 
-Data Security Posture Management continuously scans your environment to identify sensitive data, assess risk, and recommend actions to reduce exposure. It consolidates insights from the Microsoft Purview solutions data loss prevention (DLP), Insider Risk Management, information protection with sensitivity labels, and Data Security Investigations. These insights provide a single view for monitoring data risks, policy coverage, and posture trends. This version of Data Security Posture Management extends coverage to third-party SaaS and IaaS platforms, such as Google Cloud Platform, Snowflake, and Databricks, and integrates with partner solutions such as Varonis, Cyera, BigID, and OneTrust for comprehensive risk insights.
+Data Security Posture Management continuously scans your environment to identify sensitive data, assess risk, and recommend actions to reduce exposure. It consolidates insights from the Microsoft Purview solutions data loss prevention (DLP), Insider Risk Management, information protection with sensitivity labels, and Data Security Investigations. These insights provide a single view for monitoring data risks, policy coverage, and posture trends.
 
-Dedicated dashboards and metrics monitor risks associated with AI apps and agents. AI observability enables you to track agent-specific activities, such as oversharing, exfiltration, and unusual access patterns, across both Microsoft and third-party environments. Enhanced reporting provides advanced filtering and customizable views, supporting granular analysis of sensitive data usage, DLP activity, and posture trends. The dashboards and reports can be tailored to align with your organization’s compliance requirements and operational priorities. Audit logs and activity explorer features help track interactions with AI apps and agents, supporting compliance investigations and incident response. Integrated investigation and forensics tools support rapid incident response and root cause analysis for data security events.
+Dedicated dashboards and metrics monitor risks associated with AI apps and agents. AI observability enables you to track agent-specific activities, such as oversharing, exfiltration, and unusual access patterns. Enhanced reporting provides advanced filtering and customizable views, supporting granular analysis of sensitive data usage, DLP activity, and posture trends. The dashboards and reports can be tailored to align with your organization’s compliance requirements and operational priorities. Audit logs and activity explorer features help track interactions with AI apps and agents, supporting compliance investigations and incident response. Integrated investigation and forensics tools support rapid incident response and root cause analysis for data security events.
 
 [![Data Security Posture Management with sample data on the initial page, Posture.](media/dspm-posture.png)](media/dspm-posture.png#lightbox)
 
@@ -126,11 +87,11 @@ If you're new to Data Security Posture Management, the following steps provide a
 
     - **Posture**: The dashboard that lets you immediate interact with Security Copilot with suggested prompts, or work your way down the key posture metrics, top objectives to address based on risk, a snapshot of data use across your data estate, and a 30-day trending graph for your organization's data security posture.
     - **Objectives**: Data security objectives to help you address data security risks that have been identified for your organization, each with a remediation plan that includes one-click policies and recommended actions.
-    - **AI observability**: An inventory of all AI apps and agents (including recently released Microsoft Agent 365) with activity in the last 30 days, how many are high risk and the total with sensitive interactions, with a breakdown of individual agents and policies to govern them.
-    - **Asset explorer**: Use the **Agent** tab for the [Data Security Posture Agent](copilot-in-purview-posture-agent-get-started), and the **Standard** tab to see a unified view across your organization of unlabeled or classified data by workload, filtered by Microsoft and non-Microsoft locations. Microsoft locations currently include Microsoft 365 only. Non-Microsoft locations are made possible by integration with partner solutions.
+    - **AI observability**: An inventory of AI agents, including cloud agents and local agents, with activity in the last 30 days. It shows how many agents are high risk and how many have sensitive interactions, with a breakdown of individual agents and the policies that govern them. Agent risk levels come from [Dynamic Agent Risk (preview)](https://aka.ms/dynamicAgentRisk). Risk level filters are temporarily unavailable.
+    - **Asset explorer**: Use the **Agent** tab for the [Data Security Posture Agent](copilot-in-purview-posture-agent-get-started), and the **Standard** tab to see a unified view across your organization of unlabeled or classified data by workload. Microsoft locations currently include Microsoft 365 only.
 
     - **Reports**: To help you track sensitive data usage and labeling, policy usage, and risky behavior of users and AI agents.
-    - **Setup tasks**: To identify and complete configuration steps independently from the security objectives. They include, in preview, setting up Microsoft Sentinel data lake to integrate with partner solutions for non-Microsoft data sources, such as Google Cloud Platform and Snowflake.
+    - **Setup tasks**: To identify and complete configuration steps independently from the security objectives.
 3. Explore the following DSPM pages that aren't directly covered in the video:
 
     - **Discover** &gt; **Apps and agents**: To view a dashboard of AI apps and their agents that have been used across your organization, although it doesn't include Agent 365 (use the **AI observability** page, instead). For the top 20 most recently used agents, view details about sensitive data that they accessed and how they're protected by policies from Microsoft Purview.

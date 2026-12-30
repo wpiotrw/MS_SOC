@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Use multi-segment support in Information Barriers | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/information-barriers-multi-segment
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to use multi-segment support with Information Barriers in Microsoft Purview.
-keywords: Microsoft 365, Microsoft Purview, compliance, Information Barriers
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-03-30T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-information-barriers
-ms.collection:
-- highpri
-- purview-compliance
-- m365solution-mip
-- m365initiative-compliance
-f1.keywords:
-- NOCSH
-ms.custom: seo-marvel-apr2020
-ai-usage: ai-assisted
-locale: en-us
-document_id: a29665ed-5f33-2524-e6f6-f6a95120fe59
-document_version_independent_id: a29665ed-5f33-2524-e6f6-f6a95120fe59
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/information-barriers-multi-segment.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: information-barriers-multi-segment
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/information-barriers-multi-segment.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7428317a-e6c2-4461-ad3e-8a8ad3608734
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e4f59707-f107-48f2-8d75-0afd91868cd7
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/information-barriers-multi-segment
 platformId: 8e988d94-cfe8-de35-dfc1-be4266223514
 ---
 
-# Use multi-segment support in Information Barriers | Microsoft Learn
+# Use multi-segment support in Information Barriers
 
 Important
 

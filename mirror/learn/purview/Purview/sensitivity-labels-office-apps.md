@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Manage Sensitivity Labels in Office Apps | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sensitivity-labels-office-apps
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.date: 2026-06-30T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-information-protection
-ms.collection:
-- purview-compliance
-search.appverid:
-- MOE150
-- MET150
 description: Learn how to configure and manage sensitivity labels in Office apps for desktop, mobile, and the web to help classify and protect your organization's data.
-ms.custom: seo-marvel-may2026
-locale: en-us
-document_id: b9f63710-775b-b168-cd59-ae23711a87b4
-document_version_independent_id: b9f63710-775b-b168-cd59-ae23711a87b4
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sensitivity-labels-office-apps.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sensitivity-labels-office-apps
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sensitivity-labels-office-apps.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/19e6356c-ba1e-4d22-9557-6222c183f04d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e93f3d5f-c77d-4365-a7fb-c9f2234416c7
-- https://authoring-docs-microsoft.poolparty.biz/devrel/3e34b70d-bca0-4369-a01b-71d1edfd427b
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/01e6eca5-e701-4cd9-a21f-56c9258f473e
-- https://authoring-docs-microsoft.poolparty.biz/devrel/62e8d07a-cc62-4934-b30b-e168a571e51d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8ca32b3f-fa14-46df-b09a-9c4a591d6396
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sensitivity-labels-office-apps
 platformId: bf2793d4-8d24-9f2d-312f-1e9dc584bc62
 ---
 
-# Manage Sensitivity Labels in Office Apps | Microsoft Learn
+# Manage Sensitivity Labels in Office Apps
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

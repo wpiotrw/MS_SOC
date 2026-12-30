@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about the Microsoft Purview portal | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/purview-portal
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Explore the Microsoft Purview portal's unified experience for data security, data governance, and risk and compliance. Learn how the portal helps you discover solutions, navigate features, and manage settings across your data estate.
-ms.date: 2026-08-05T00:00:00.0000000Z
-keywords: Microsoft Purview, compliance, governance, solutions
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-portal
-f1.keywords:
-- NOCSH
-search.appverid:
-- MET150
-ms.collection:
-- purview-compliance
-- essentials-get-started
-ai-usage: ai-assisted
-ms.custom: sfi-image-nochange, msecd-doc-authoring-1020
-locale: en-us
-document_id: cb9d18dc-5397-d02c-8f1b-7634c27d6729
-document_version_independent_id: cb9d18dc-5397-d02c-8f1b-7634c27d6729
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/purview-portal.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: purview-portal
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/purview-portal.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/purview-portal
 platformId: 0ba17cf2-992e-71dc-d869-e628e4f314ca
 ---
 
-# Learn about the Microsoft Purview portal | Microsoft Learn
+# Learn about the Microsoft Purview portal
 
 Microsoft Purview is a comprehensive set of solutions that helps you govern, protect, and manage data in your organization. The [Microsoft Purview portal](https://purview.microsoft.com) has a streamlined design and unified experience that helps you discover and access data security, data governance, and risk and compliance solutions for all your data, wherever it lives across your data estate. The unified experience streamlines navigation for all Purview solutions and provides a single-entry point for settings, search, and roles and permissions management.
 

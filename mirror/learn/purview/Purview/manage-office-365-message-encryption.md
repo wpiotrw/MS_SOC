@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Manage Purview Message Encryption | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/manage-office-365-message-encryption
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-encryption
-ms.date: 2026-06-22T00:00:00.0000000Z
-search.appverid:
-- MET150
-ms.collection:
-- purview-compliance
-ms.custom: msecd-doc-authoring-1014, seo-marvel-apr2020, sfi-ga-nochange
 description: Once you've finished setting up message encryption, learn how to customize your deployment in several ways.
-ai-usage: ai-assisted
-locale: en-us
-document_id: 91349aa3-02bb-34e2-caff-2e9604174a4c
-document_version_independent_id: 91349aa3-02bb-34e2-caff-2e9604174a4c
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/manage-office-365-message-encryption.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: manage-office-365-message-encryption
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/manage-office-365-message-encryption.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cf9b82c5-b6dc-45f3-b005-b1bc5fc03bea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/3e34b70d-bca0-4369-a01b-71d1edfd427b
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0c85d34e-bfd2-4466-957c-f0b61e9692df
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8ca32b3f-fa14-46df-b09a-9c4a591d6396
+canonicalUrl: https://learn.microsoft.com/en-us/purview/manage-office-365-message-encryption
 platformId: 09846932-60fd-03be-e761-2ed6bf873d5d
 ---
 
-# Manage Purview Message Encryption | Microsoft Learn
+# Manage Purview Message Encryption
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

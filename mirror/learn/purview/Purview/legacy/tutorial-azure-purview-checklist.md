@@ -1,47 +1,11 @@
 ---
-layout: Conceptual
 title: Prerequisites to successfully deploy a Microsoft Purview (formerly Azure Purview) account | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/tutorial-azure-purview-checklist
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: This tutorial lists a prerequisite checklist to deploy a Microsoft Purview (formerly Azure Purview) account.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: zeinam
-ms.service: purview
-ms.subservice: purview-data-governance-classic
-ms.topic: tutorial
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-locale: en-us
-document_id: 772703a0-cda9-56ac-90a2-80b398ea956f
-document_version_independent_id: 772703a0-cda9-56ac-90a2-80b398ea956f
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/legacy/tutorial-azure-purview-checklist.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: legacy/tutorial-azure-purview-checklist
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/legacy/tutorial-azure-purview-checklist.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/tutorial-azure-purview-checklist
 platformId: d9237af6-171d-2158-5a6a-d0ab250cb12e
 ---
 
-# Prerequisites to successfully deploy a Microsoft Purview (formerly Azure Purview) account | Microsoft Learn
+# Prerequisites to successfully deploy a Microsoft Purview (formerly Azure Purview) account
 
 Important
 

@@ -1,48 +1,11 @@
 ---
-layout: Conceptual
 title: Compare Windows App features across platforms and devices - Windows App | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/windows-app/compare-platforms-features
-breadcrumb_path: /windows-app/breadcrumb/toc.json
-feedback_system: Standard
-permissioned-type: public
-uhfHeaderId: MSDocsHeader-Windows-App
-manager: eliotgra
-ms.service: windows-app
-search.audiencetype: EndUser
 description: Learn about which features of Windows App are supported on which platforms and devices.
-ms.topic: article
-zone_pivot_groups: windows-app-connections-cloud-services
-author: hilarybr
-ms.author: avdcontent
-ms.date: 2026-11-12T00:00:00.0000000Z
-locale: en-us
-document_id: 592bac75-f03d-2c64-2f52-a8688a0630a0
-document_version_independent_id: 592bac75-f03d-2c64-2f52-a8688a0630a0
-original_content_git_url: https://github.com/MicrosoftDocs/windows-app-pr/blob/live/windows-app/compare-platforms-features.md
-site_name: Docs
-depot_name: MSDN.windows-app
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: compare-platforms-features
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: windows-app/compare-platforms-features.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/cd440f3c-1b78-40a7-97ba-aa00a1d79df7
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/72cb4d1c-66f7-4281-99d5-e04a64d084fc
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c828f7e0-89b4-459c-9bae-d7ab1c4bd9ad
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d9ebaec0-4879-449e-9781-0afdce99fe0a
+canonicalUrl: https://learn.microsoft.com/en-us/windows-app/compare-platforms-features
 platformId: 3c4e193f-a19a-a886-3b3f-3a3629d68bec
 ---
 
-# Compare Windows App features across platforms and devices - Windows App | Microsoft Learn
+# Compare Windows App features across platforms and devices - Windows App
 
 Windows App is supported on Windows, macOS, iOS/iPadOS, Android/Chrome OS, and in a web browser. However, support for some features differs across these platforms. This article details which features are supported on which platforms for each cloud service.
 
@@ -178,10 +141,10 @@ The following table compares which display features are supported on which platf
 | Feature | Windows | macOS | iOS/iPadOS | Android/Chrome OS | Webbrowser | MetaQuest |
 | --- | --- | --- | --- | --- | --- | --- |
 | Dynamic resolution | ✅ | ✅ | ❌ | ❌ | ✅ | ❌ |
-| External monitor | ✅ | ✅ | ✅ | ✅¹ | ❌ | ❌ |
-| Multiple monitors | ✅ | ✅ | ❌ | ✅² | ❌ | ❌ |
-| Selected monitors | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ |
-| Smart sizing | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ |
+| External monitor | ✅ | ✅ | ✅ | ✅¹ | ✅ | ❌ |
+| Multiple monitors | ✅ | ✅ | ❌ | ✅² | ✅ | ❌ |
+| Selected monitors | ✅ | ❌ | ✅ | ❌ | ✅ | ❌ |
+| Smart sizing | ✅ | ✅ | ❌ | ❌ | ✅ | ❌ |
 
 1. Depends on the capabilities of the local device.
 2. Supported on ChromeOS devices only.

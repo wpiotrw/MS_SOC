@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Collection Policies Solution Overview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/collection-policies-solution-overview
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about collection policies and how to use them.
-keywords: Microsoft 365, Microsoft Purview, collection policies, compliance
-ms.service: purview
-ms.subservice: purview-collection-policies
-ms.topic: article
-f1.keywords:
-- NOCSH
-ms.author: brenle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-11-12T00:00:00.0000000Z
-audience: itpro
-ms.collection:
-- purview-compliance
-- m365initiative-compliance
-- m365solution-scenario
-- highpri
-ai-usage: ai-assisted
-locale: en-us
-document_id: 971c8f49-b22a-b4fd-4b90-509c50ac672a
-document_version_independent_id: 971c8f49-b22a-b4fd-4b90-509c50ac672a
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/collection-policies-solution-overview.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: collection-policies-solution-overview
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/collection-policies-solution-overview.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/collection-policies-solution-overview
 platformId: c026453f-86c6-7c34-6f7a-22ce7c2a258c
 ---
 
-# Collection Policies Solution Overview | Microsoft Learn
+# Collection Policies Solution Overview
 
 Collection policies are an event collection and filtering tool in Microsoft Purview that enables monitoring and classification of events from apps and locations that lay both inside of and beyond your organizations trust boundaries. They let you filter which events from both untrusted and trusted sources are ingested into Purview. Once ingested, that data can be classified and used by various Microsoft Purview signal consuming solutions, such as [Microsoft Purview Activity explorer](data-classification-activity-explorer), [Microsoft Purview Insider Risk Management](insider-risk-management), [Microsoft Purview eDiscovery](edisc), [Microsoft Purview Data Lifecycle Management](data-lifecycle-management).
 

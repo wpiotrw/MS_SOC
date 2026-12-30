@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: GitHub AI Credits Pre-Purchase Plan - Microsoft Cost Management | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/github-ai-credits-pre-purchase-plan
-breadcrumb_path: /azure/bread/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/118/azure-cost-management/
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/f54500da-fd24-ec11-b6e6-000d3a4f07b8
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure
-ms.suite: office
-adobe-target: true
-learn_banner_products:
-- azure
 description: Learn about GitHub AI Credits Pre-Purchase Plan in Azure reservations.
-author: pri-mittal
-ms.reviewer: primittal
-ms.service: cost-management-billing
-ms.subservice: reservations
-ms.topic: how-to
-ms.date: 2026-12-02T00:00:00.0000000Z
-ms.author: primittal
-locale: en-us
-document_id: c9f20db3-28ed-a1c6-5342-45f0dbef8eab
-document_version_independent_id: 5663a92b-5367-916e-44f1-8bb7d2f73b6d
-original_content_git_url: https://github.com/MicrosoftDocs/azure-docs-pr/blob/live/articles/cost-management-billing/reservations/github-ai-credits-pre-purchase-plan.md
-site_name: Docs
-depot_name: Azure.azure-documents
-page_type: conceptual
-toc_rel: toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/Azure.azure-documents/{branchName}{pdfName}
-asset_id: cost-management-billing/reservations/github-ai-credits-pre-purchase-plan
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/cost-management-billing/reservations/github-ai-credits-pre-purchase-plan.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9bdc1705-9b40-49d6-8377-caa0b71fda66
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/686ed158-d915-41e9-9760-efa46ba88f6d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/github-ai-credits-pre-purchase-plan
 platformId: 8a4a697b-443c-bd03-11b2-f6727965dbba
 ---
 
-# GitHub AI Credits Pre-Purchase Plan - Microsoft Cost Management | Microsoft Learn
+# GitHub AI Credits Pre-Purchase Plan - Microsoft Cost Management
 
 Important
 
@@ -56,7 +13,7 @@ Important
 
 Starting January 1, 2027, new purchases of GitHub AI Credits pre-purchase plans will be available only through eligible Enterprise Agreements (EA). New purchases through Microsoft Customer Agreement for enterprise (MCA-E), Cloud Solution Provider (CSP) partners, and direct online channels will no longer be available.
 
-Renewals of existing pre-purchase plan commitments will no longer be supported through any channel, including EA, starting January 1, 2027. Built-in tiered volume discounts will no longer apply to new purchases.
+Plans purchased on or after January 1, 2027, are eligible for renewal. Plans purchased before that date aren't eligible for renewal.
 
 Existing pre-purchase plan commitments remain valid through their terms. You can continue using your remaining balance until your plan expires. Any unused balance at expiration is forfeited.
 

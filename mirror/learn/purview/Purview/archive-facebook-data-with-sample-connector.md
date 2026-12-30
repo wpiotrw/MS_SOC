@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Set up a connector to archive Facebook data | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/archive-facebook-data-with-sample-connector
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to set up & use a connector in the Microsoft Purview portal to import & archive data from Facebook Business pages to Microsoft 365.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-19T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-connectors
-search.appverid:
-- MET150
-ms.collection:
-- purview-compliance
-- data-connectors
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: c88a9e79-3b68-9097-6ba5-9dd356bad9b2
-document_version_independent_id: c88a9e79-3b68-9097-6ba5-9dd356bad9b2
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/archive-facebook-data-with-sample-connector.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: archive-facebook-data-with-sample-connector
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/archive-facebook-data-with-sample-connector.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/archive-facebook-data-with-sample-connector
 platformId: e99cea7f-02c9-ef93-a69f-65a8b2ad79df
 ---
 
-# Set up a connector to archive Facebook data | Microsoft Learn
+# Set up a connector to archive Facebook data
 
 Use a connector to import and archive data from Facebook Business pages to Microsoft 365. After you set up and configure the connector, it connects to the Facebook Business page on a scheduled basis, converts the content of Facebook items to an email message format, and then imports those items to a mailbox in Microsoft 365.
 

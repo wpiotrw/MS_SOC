@@ -1,51 +1,11 @@
 ---
-layout: Conceptual
 title: Information Barriers and shared channels | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/information-barriers-teams-shared-channels
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: This article explains how Information Barriers support in Microsoft Teams with Shared Channels.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.date: 2026-03-30T00:00:00.0000000Z
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-information-barriers
-audience: Admin
-ms.collection:
-- purview-compliance
-- M365-collaboration
-search.appverid: MET150
-f1.keywords:
-- NOCSH
-ms.custom: information-barriers
-ai-usage: ai-assisted
-locale: en-us
-document_id: 4bbb6ed9-a6d7-9ee9-5294-8a72aa029aef
-document_version_independent_id: 4bbb6ed9-a6d7-9ee9-5294-8a72aa029aef
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/information-barriers-teams-shared-channels.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: information-barriers-teams-shared-channels
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/information-barriers-teams-shared-channels.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
+canonicalUrl: https://learn.microsoft.com/en-us/purview/information-barriers-teams-shared-channels
 platformId: b4c6584d-6dbe-8c8b-9571-e21a4694a60d
 ---
 
-# Information Barriers and shared channels | Microsoft Learn
+# Information Barriers and shared channels
 
 [Shared channels](/en-us/microsoftteams/shared-channels?toc=%2Fpurview%2Ftoc.json&amp;bc=%2Fpurview%2Fbreadcrumb%2Ftoc.json) in Microsoft Teams create collaboration spaces where you can invite people who aren't in the team. You implement [Microsoft Purview Information Barriers](information-barriers) policies to restrict and prevent users and groups from communicating with each other within and outside of your organization.
 

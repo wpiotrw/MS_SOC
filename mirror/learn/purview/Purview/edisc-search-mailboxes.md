@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Finding content in mailboxes in eDiscovery | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-search-mailboxes
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about finding content in mailboxes in eDiscovery in the Microsoft Purview portal.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-08T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-locale: en-us
-document_id: d41bef1e-1a2d-b668-4ea7-c6744063f31b
-document_version_independent_id: d41bef1e-1a2d-b668-4ea7-c6744063f31b
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/edisc-search-mailboxes.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: edisc-search-mailboxes
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/edisc-search-mailboxes.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-search-mailboxes
 platformId: 62ece562-2ae1-c8bb-2b2e-43996d30d871
 ---
 
-# Finding content in mailboxes in eDiscovery | Microsoft Learn
+# Finding content in mailboxes in eDiscovery
 
 Admins often need to find out who knew what and when. They need to respond to requests about ongoing or potential litigation, internal investigations, and other scenarios in the most efficient and effective way possible. These requests are often urgent, involve multiple stakeholder teams, and have significant impact if not completed in a timely manner. Knowing how to find the right information is critical for admins to complete searches successfully and help their organizations manage the risk and cost associated with eDiscovery requirements.
 
@@ -115,7 +74,7 @@ Note
 
 ## Searchable sensitive data types
 
-You can use eDiscovery search tools in the Microsoft Purview portal to search for sensitive data, such as credit card numbers or social security numbers, stored in documents in mailboxes. To search for this data, use the `SensitiveType` property and the name or ID of a sensitive information type in a keyword query. For example, the query `SensitiveType:"Credit Card Number"` returns documents that contain a credit card number. The query `SensitiveType:"U.S. Social Security Number (SSN)"` returns documents that contain a U.S. social security number.
+The `SensitiveType` search property isn't supported for searching sensitive data at rest in Exchange Online mailboxes. For supported workloads, you can use eDiscovery search tools in the Microsoft Purview portal to search for sensitive data, such as credit card numbers or social security numbers. To search for this data, use the `SensitiveType` property and the name or ID of a sensitive information type in a keyword query. For example, the query `SensitiveType:"Credit Card Number"` returns documents that contain a credit card number. The query `SensitiveType:"U.S. Social Security Number (SSN)"` returns documents that contain a U.S. social security number.
 
 To see a list of sensitive information types that you can search for, go to **Data classifications** &gt; **Sensitive info types** in the Microsoft Purview portal. Or, use the **Get-DlpSensitiveInformationType** cmdlet in Security & Compliance PowerShell to display a list of sensitive information types.
 
@@ -123,12 +82,12 @@ To see a list of sensitive information types that you can search for, go to **Da
 
 | Workload | `SensitiveType`supported? | When the match is evaluated | Common caveats |
 | --- | --- | --- | --- |
-| Exchange Online (mail, calendar, contacts) | Yes | At indexing time, against the message body and indexed attachments | Sensitive types added or modified *after* an item was indexed don't match that item until it's reindexed. Inline images, scanned PDFs, and other non-text content aren't evaluated. |
+| Exchange Online (mail, calendar, contacts) | No | N/A | You can't use sensitive information types and the `SensitiveType` search property to search for sensitive data at rest in Exchange Online mailboxes. |
 | Items that are [partially indexed](edisc-ref-partially-indexed-items) | Not evaluated | N/A | `SensitiveType` queries don't return partially indexed items. To include them, also export partially indexed items separately. |
-| Microsoft Teams (chat and channel messages) | Limited | At indexing time, against message text only | Match accuracy is lower for short messages because most sensitive info types require corroborating context. Attachments in Teams messages follow the SharePoint/OneDrive rules. |
-| SharePoint Online / OneDrive for Business (documents) | Yes | At indexing time, against the document content | Same reindexing caveat as Exchange. Files larger than the [indexing size limit](edisc-ref-limits#indexing-limits) are partially indexed and might not match. |
+| Microsoft Teams (chat and channel messages) | No | N/A | `SensitiveType` isn't supported for Teams chat and channel messages stored in Exchange Online mailboxes. Attachments stored in SharePoint or OneDrive follow the SharePoint and OneDrive search behavior.. |
+| SharePoint Online / OneDrive for Business (documents) | Yes | At indexing time, against the document content | Sensitive types added or modified after an item was indexed don't match that item until it's reindexed. Files larger than the [indexing size limit](edisc-ref-limits#indexing-limits) are partially indexed and might not match. |
 
-If you expect a hit but don't get one, confirm that (1) the workload is in the supported column, (2) the item was indexed *after* the sensitive type was last published, and (3) the item isn't in the partially indexed set.
+If you expect a hit but don't get one, first confirm that SensitiveType search is supported for the workload you're searching. For supported workloads, confirm that the item was indexed after the sensitive information type was last published and that the item isn't in the partially indexed set.
 
 ## Recipient expansion
 

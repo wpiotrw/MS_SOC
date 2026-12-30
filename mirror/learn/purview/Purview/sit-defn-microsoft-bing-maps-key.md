@@ -1,51 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Bing maps key entity definition | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-microsoft-bing-maps-key
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-05-29T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sit-definitions
-ms.collection:
-- purview-compliance
-recommendations: false
 description: Microsoft Bing maps key sensitive information type entity definition.
-locale: en-us
-document_id: da4ddee1-9eef-9e8a-1122-86d80209ec85
-document_version_independent_id: da4ddee1-9eef-9e8a-1122-86d80209ec85
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-defn-microsoft-bing-maps-key.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-defn-microsoft-bing-maps-key
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-defn-microsoft-bing-maps-key.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3c847666-7892-494c-aa0e-0bb3d16cc2cc
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9b11aaae-66fe-4b2c-9a1f-36ce40bf4e7f
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/e17fb6eb-4cdd-4a57-81df-0dfec430dfdd
-- https://authoring-docs-microsoft.poolparty.biz/devrel/c0b42e77-fe0d-40dd-9718-99dacb85bf74
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-microsoft-bing-maps-key
 platformId: ac6966a8-55a8-8fc5-afe7-9484e0dec05a
 ---
 
-# Microsoft Bing maps key entity definition | Microsoft Learn
+# Microsoft Bing maps key entity definition
 
 This SIT is also included in the [All credentials](sit-defn-all-creds) bundled SIT.
 

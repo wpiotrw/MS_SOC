@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Connect to and manage Google BigQuery projects | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-google-bigquery-source
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: chigupta
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-map
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Learn how to connect to Google BigQuery projects in Microsoft Purview and use Microsoft Purview features to scan and manage your Google BigQuery source.
-locale: en-us
-document_id: a57fc61e-0249-05ae-5e86-aaf49a4d30fc
-document_version_independent_id: a57fc61e-0249-05ae-5e86-aaf49a4d30fc
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/register-scan-google-bigquery-source.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: register-scan-google-bigquery-source
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/register-scan-google-bigquery-source.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/64b65f6c-101f-411a-9b83-9f577fab52d0
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1a667fd1-8145-4b11-af0f-9f5de205a6e5
+canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-google-bigquery-source
 platformId: b3c3e02c-ee97-66de-95df-de367c6a0091
 ---
 
-# Connect to and manage Google BigQuery projects | Microsoft Learn
+# Connect to and manage Google BigQuery projects
 
 Important
 

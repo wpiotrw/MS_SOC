@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about Microsoft Purview Network Data Security | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-network-data-security-learn
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: brenle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-11-23T00:00:00.0000000Z
-audience: ITPro
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- purview-compliance
-- m365solution-mip
-- m365initiative-compliance
-search.appverid:
-- MET150
 description: Network data security extends Microsoft Purview classification to network traffic
-locale: en-us
-document_id: 5a5d8a5a-9c39-78eb-670e-9ec2340863e4
-document_version_independent_id: 5a5d8a5a-9c39-78eb-670e-9ec2340863e4
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-network-data-security-learn.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-network-data-security-learn
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-network-data-security-learn.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/85ee13c4-5d0b-41b0-895d-b7e834668123
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7e79a0d4-3b49-4899-aac2-fbdd26ca15a8
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-network-data-security-learn
 platformId: bb8d54ed-b474-0972-f7b3-fe5644375bf9
 ---
 
-# Learn about Microsoft Purview Network Data Security | Microsoft Learn
+# Learn about Microsoft Purview Network Data Security
 
 Microsoft Purview network data security helps organizations monitor, classify, and apply protections to unmanaged and untrusted cloud app traffic, including generative AI apps. Purview provides these capabilities through integrations with one or more secure access service edge (SASE), firewall, or secure browser solutions:
 

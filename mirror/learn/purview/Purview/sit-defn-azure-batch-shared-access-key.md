@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: Azure Batch Shared Access Key entity definition | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-azure-batch-shared-access-key
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-02-06T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sit-definitions
-ms.collection:
-- purview-compliance
-recommendations: false
 description: Azure Batch Shared Access Key sensitive information type entity definition.
-locale: en-us
-document_id: d0a4a55f-2e45-f114-d296-4e93b5e7d685
-document_version_independent_id: d0a4a55f-2e45-f114-d296-4e93b5e7d685
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-defn-azure-batch-shared-access-key.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-defn-azure-batch-shared-access-key
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-defn-azure-batch-shared-access-key.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/86a4b315-a9f1-4577-b985-6fb0e0e67420
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/96ac410d-d052-4707-8007-df31dd0fe041
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-azure-batch-shared-access-key
 platformId: 3c0d95bc-0fef-ec6c-8d13-c48e00266402
 ---
 
-# Azure Batch Shared Access Key entity definition | Microsoft Learn
+# Azure Batch Shared Access Key entity definition
 
 This SIT is also included in the [All credentials](sit-defn-all-creds) bundled SIT.
 

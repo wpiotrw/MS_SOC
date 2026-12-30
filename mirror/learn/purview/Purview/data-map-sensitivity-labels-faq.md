@@ -1,74 +1,11 @@
 ---
-layout: FAQ
 title: Sensitivity labels in Microsoft Purview Data Map FAQ (preview) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-map-sensitivity-labels-faq
-summary: >
-  <div class="IMPORTANT">
-
-  <p>Important</p>
-
-  <p><strong>Retirement of Microsoft Purview data governance capabilities only</strong></p>
-
-  <p>Microsoft Purview Unified Catalog and classic Microsoft Purview data governance capabilities (formerly Azure Purview) are being retired. <strong>Microsoft Purview as a whole is not being retired. Microsoft Purview data security and compliance capabilities are not affected by this announcement, and Microsoft will continue investing in them.</strong></p>
-
-  <p>Microsoft is consolidating its <strong>data governance</strong> capabilities in Microsoft Fabric. New Microsoft Purview data governance accounts can no longer be created, and existing data governance capabilities will remain in maintenance mode through November 12, 2027.</p>
-
-  <p>For retirement timelines, transition guidance, and recommended next steps, see the <a href="https://aka.ms/DG-Deprecation">Microsoft Purview data governance retirement announcement</a>.</p>
-
-  </div>
-
-  <p>This article lists frequently asked questions about sensitivity labeling in the Microsoft Purview Data Map, with their answers and links to more information.</br></br></p>
-
-  <blockquote>
-
-  </blockquote>
-
-  <div class="IMPORTANT">
-
-  <p>Important</p>
-
-  <p>Labeling in the Microsoft Purview Data Map is currently in preview. The <a href="https://azure.microsoft.com/support/legal/preview-supplemental-terms/">Supplemental Terms of Use for Microsoft Azure Previews</a> include other legal terms that apply to Azure features that are in beta, preview, or otherwise not yet released into general availability.</p>
-
-  </div>
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about frequently asked questions for Microsoft Purview Data Map sensitivity labels.
-services: purview
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: blessonj
-ms.service: purview
-ms.subservice: purview-data-governance
-ms.topic: faq
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: sfi-ga-flagged, msecd-doc-authoring-1030
-locale: en-us
-document_id: 221ad067-d2b1-e5bd-faf4-ef300c5ed371
-document_version_independent_id: 221ad067-d2b1-e5bd-faf4-ef300c5ed371
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-map-sensitivity-labels-faq.yml
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: faq
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-map-sensitivity-labels-faq
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-map-sensitivity-labels-faq.yml
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-map-sensitivity-labels-faq
 platformId: 103cf34a-b33b-6742-0d46-affa1bb1d2de
 ---
 
-# Sensitivity labels in Microsoft Purview Data Map FAQ (preview) | Microsoft Learn
+# Sensitivity labels in Microsoft Purview Data Map FAQ (preview)
 
 Important
 

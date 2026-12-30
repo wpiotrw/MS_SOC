@@ -1,74 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
 title: Microsoft 365 Admin Center Usage Reports Overview - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/activity-reports?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- NOCSH
-ms.author: cmcatee
-author: cmcatee-MSFT
-manager: scotv
-ms.reviewer: cmcatee
-audience: Admin
-ms.topic: overview
-ms.service: microsoft-365-business
-ms.localizationpriority: high
-ms.collection:
-- M365-subscription-management
-- Adm_O365
-ms.custom:
-- adminvideo
-- AdminTemplateSet
-- GAUpdates
-search.appverid:
-- MET150
-- MOE150
-- GEA150
-ai-usage: ai-assisted
-ms.assetid: 0d6dfb17-8582-4172-a9a9-aed798150263
 description: Monitor user activity, track license usage, and identify trends with Microsoft 365 admin center usage reports. Learn how to optimize your Microsoft 365 environment and improve productivity.
-ms.date: 2026-08-28T00:00:00.0000000Z
-locale: en-us
-document_id: 1eaa6e98-66e9-aad3-2d67-543c22f4ce4b
-document_version_independent_id: 26bddf9e-f338-329f-76e5-302a1343f7f1
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/activity-reports/activity-reports.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/activity-reports/activity-reports
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/activity-reports?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/activity-reports/activity-reports.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
 platformId: 3becf4fd-6055-a3e6-61e0-7c183d82e888
 ---
 
-# Microsoft 365 Admin Center Usage Reports Overview - Microsoft 365 admin | Microsoft Learn
+# Microsoft 365 Admin Center Usage Reports Overview - Microsoft 365 admin
 
 Check out [Microsoft 365 small business help](https://go.microsoft.com/fwlink/?linkid=2197659) on YouTube.
 
@@ -91,7 +31,7 @@ To view usage reports, you must have one of the following permissions:
 - Global Administrator 
     Important
 
-    Microsoft recommends that you use roles with the fewest permissions. Using roles with the fewest permissions helps improve security for your organization. Global Administrator is a highly privileged role that should be limited to emergency scenarios when you can't use an existing role. For more information, see [About administrator roles in the Microsoft 365 admin center](/en-us/microsoft-365/admin/add-users/about-admin-roles).
+    Microsoft recommends that you use roles with the fewest permissions. Using roles with the fewest permissions helps improve security for your organization. Global Administrator is a highly privileged role that should be limited to emergency scenarios when you can't use an existing role. For more information, see [About administrator roles in the Microsoft 365 admin center](/en-us/microsoft-365/admin-center/about-admin-roles).
 - Exchange Administrator
 - SharePoint Administrator
 - Usage Summary Reports Reader (with no user details). By default, this role has read access to user, groups, and other settings in the Microsoft 365 admin center, because the role is based on Microsoft Entra.
@@ -101,7 +41,7 @@ To view usage reports, you must have one of the following permissions:
 - User Experience Success Manager (with no user details)
 - AI Administrator
 
-For more information, see [About admin roles](../add-users/about-admin-roles) and [Assign admin roles](../add-users/assign-admin-roles).
+For more information, see [About admin roles](/en-us/microsoft-365/admin-center/about-admin-roles) and [Assign admin roles](/en-us/microsoft-365/identity/assign-admin-roles).
 
 ## View the Reports dashboard
 
@@ -127,6 +67,7 @@ Depending on your subscription, the following reports are available in all envir
 | Report | Public | GCC | GCC-High | DoD | Microsoft 365 operated by 21Vianet |
 | --- | --- | --- | --- | --- | --- |
 | [Active Users](active-users-ww) | Yes | Yes | Yes | Yes | Yes |
+| [Clipchamp usage report](clipchamp-activity) | Yes | N/A | N/A | N/A | N/A |
 | [Microsoft browser usage](browser-usage-report) | Yes | N/A^1^ | N/A^1^ | N/A^1^ | N/A^1^ |
 | [Microsoft Copilot readiness](microsoft-365-copilot-readiness) | Yes | N/A^1^ | N/A^1^ | N/A^2^ | N/A^2^ |
 | [Microsoft Copilot usage](microsoft-365-copilot-usage) | Yes | Yes | Yes | Yes | N/A^2^ |
@@ -162,7 +103,6 @@ Depending on your subscription, the following reports are available in all envir
 | [Viva Learning activity](viva-learning-activity) | Yes | N/A^2^ | N/A^2^ | N/A^2^ | N/A^2^ |
 | [Viva Insights activity](viva-insights-activity) | Yes | Yes | N/A^1^ | N/A^1^ | N/A^2^ |
 | [Planner activity](planner-activity) | Yes | Yes | Yes | Yes | N/A^2^ |
-| [Project activity](project-activity) | Yes | Yes | N/A^1^ | N/A^1^ | N/A^2^ |
 | [Visio activity](visio-activity) | Yes | Yes | N/A^1^ | N/A^1^ | N/A^2^ |
 | [Viva Goals activity](viva-goals-activity) | Yes | N/A^2^ | N/A^2^ | N/A^2^ | N/A^2^ |
 
@@ -214,7 +154,7 @@ Global administrators can update the settings to display concealed information i
 
 Important
 
-Microsoft recommends that you use roles with the fewest permissions. Using roles with the fewest permissions helps improve security for your organization. Global Administrator is a highly privileged role that should be limited to emergency scenarios when you can't use an existing role. For more information, see [About administrator roles in the Microsoft 365 admin center](/en-us/microsoft-365/admin/add-users/about-admin-roles).
+Microsoft recommends that you use roles with the fewest permissions. Using roles with the fewest permissions helps improve security for your organization. Global Administrator is a highly privileged role that should be limited to emergency scenarios when you can't use an existing role. For more information, see [About administrator roles in the Microsoft 365 admin center](/en-us/microsoft-365/admin-center/about-admin-roles).
 
 It takes a few minutes for these changes to take effect. This setting also applies to the Microsoft 365 usage reports in [Microsoft Graph](/en-us/graph/api/resources/report) and [Power BI](/en-us/microsoft-365/admin/usage-analytics/usage-analytics) and to [the usage reports in Microsoft Teams Admin center](/en-us/microsoftteams/teams-analytics-and-reports/teams-reporting-reference). Showing identifiable user information is a logged event in the Microsoft Purview portal audit log.
 

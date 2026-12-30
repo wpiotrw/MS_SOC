@@ -1,62 +1,11 @@
 ---
-layout: Conceptual
 title: Tutorial - Deploy a LEMP stack using WordPress on a VM - Azure Virtual Machines | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/virtual-machines/linux/tutorial-lemp-stack
-breadcrumb_path: ../../breadcrumb/azure-compute/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/94/azure-virtual-machines/
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/ec2f1827-be25-ec11-b6e6-000d3a4f0f1c
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure
-ms.suite: office
-author: kaza-sriram
-learn_banner_products:
-- azure-virtual-machines
-manager: rayoflores
-ms.reviewer: jushim
-ms.author: prkazasr
-ms.update-cycle: 365-days
 description: In this tutorial, you learn how to install the LEMP stack, and WordPress, on a Linux virtual machine in Azure.
-ms.collection: linux
-ms.service: azure-virtual-machines
-ms.devlang: azurecli
-ms.topic: tutorial
-ms.date: 2024-02-29T00:00:00.0000000Z
-ms.custom:
-- innovation-engine
-- linux-related-content
-- devx-track-azurecli
-- sfi-ropc-nochange
-locale: en-us
-document_id: 937f2d29-c487-7806-9021-a00bbb198303
-document_version_independent_id: 5eecf6c4-ee12-a2e4-bb1e-0d78334f3c37
-original_content_git_url: https://github.com/MicrosoftDocs/azure-compute-docs-pr/blob/live/articles/virtual-machines/linux/tutorial-lemp-stack.md
-site_name: Docs
-depot_name: Learn.azure-compute
-page_type: conceptual
-toc_rel: ../toc.json
-asset_id: virtual-machines/linux/tutorial-lemp-stack
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/virtual-machines/linux/tutorial-lemp-stack.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/20ed8455-bc18-4537-87a4-83784e7b2a39
-- https://authoring-docs-microsoft.poolparty.biz/devrel/2ed91286-6cf7-4b83-810d-75d0ee3b09dd
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9a7f703b-30bb-4d62-9eb4-97213f571849
-- https://authoring-docs-microsoft.poolparty.biz/devrel/6735bd7e-4f7b-457d-b58c-29e6f0198677
+canonicalUrl: https://learn.microsoft.com/en-us/azure/virtual-machines/linux/tutorial-lemp-stack
 platformId: 07522e2d-f430-59b6-d284-30835899ad5d
 ---
 
-# Tutorial - Deploy a LEMP stack using WordPress on a VM - Azure Virtual Machines | Microsoft Learn
+# Tutorial - Deploy a LEMP stack using WordPress on a VM - Azure Virtual Machines
 
 **Applies to:** ✔️ Linux VMs
 
@@ -66,7 +15,7 @@ This article walks you through how to deploy an NGINX web server, Azure MySQL Fl
 - Open ports 80 and 443 for web traffic
 - Install and Secure NGINX, Azure Flexible MySQL Server, and PHP
 - Verify installation and configuration
-- Install WordPress This setup is for quick tests or proof of concept. For more on the LEMP stack, including recommendations for a production environment, see the [Ubuntu documentation](https://help.ubuntu.com/community/ApacheMySQLPHP).
+- Install WordPress This setup is for quick tests or proof of concept. For more on the LEMP stack, including recommendations for a production environment, see the [Ubuntu documentation](https://github.com/ubuntu/wiki-archives/blob/cf4f80944139970d233c56418b4dda3c0ff4b2a3/UbuntuCommunityHelpWiki/A/ApacheMySQLPHP.wiki#L4).
 
 This tutorial uses the CLI within the [Azure Cloud Shell](/en-us/azure/cloud-shell/overview), which is constantly updated to the latest version. To open the Cloud Shell, select **Try it** from the top of any code block.
 

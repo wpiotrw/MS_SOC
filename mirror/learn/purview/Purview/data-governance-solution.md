@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Deploy data lifecycle & records management solutions | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-governance-solution
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.date: 2026-02-26T00:00:00.0000000Z
-audience: Admin
-ms.topic: solution-overview
-ms.service: purview
-ms.subservice: purview-data-lifecycle-management
-ms.collection:
-- m365solution-overview
-- m365solution-mig
-- m365initiative-compliance
-- highpri
-search.appverid:
-- MOE150
-- MET150
 description: Prescriptive guidance to deploy Microsoft Purview data lifecycle & records management solutions for compliance and regulatory requirements.
-locale: en-us
-document_id: 3bf25981-1bc1-3ba9-68e2-c1742b8e26a3
-document_version_independent_id: 3bf25981-1bc1-3ba9-68e2-c1742b8e26a3
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-governance-solution.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-governance-solution
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-governance-solution.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-governance-solution
 platformId: 01e1860a-2ab8-2891-1c6f-354e25916bbf
 ---
 
-# Deploy data lifecycle & records management solutions | Microsoft Learn
+# Deploy data lifecycle & records management solutions
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

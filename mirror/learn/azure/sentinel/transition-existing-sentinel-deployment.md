@@ -1,60 +1,11 @@
 ---
-layout: Conceptual
 title: Transition an existing Microsoft Sentinel deployment to ISOC | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/sentinel/transition-existing-sentinel-deployment
-author: mberdugo
-ms.author: monaberdugo
-breadcrumb_path: breadcrumb/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/423/microsoft-sentinel/
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-learn_banner_products:
-- azure
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure
-ms.suite: office
-adobe-target: true
-ms.service: microsoft-sentinel
-ms.subservice: sentinel-siem
-search.appverid: met150
 description: Learn how to prepare an existing Microsoft Sentinel deployment for transition to Integrated Security Operations Center (ISOC) in Microsoft Defender.
-ms.localizationpriority: high
-ms.collection:
-- m365-security
-- tier1
-- usx-security
-ms.topic: how-to
-ai-usage: ai-assisted
-ms.date: 2026-11-15T00:00:00.0000000Z
-ms.custom: msecd-doc-authoring-1032
-locale: en-us
-document_id: 4052d5ab-2736-0593-a7d6-04a33aaf55da
-document_version_independent_id: 9bd213c3-8d9f-4396-fcbb-b1c54f0fb843
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/sentinel/transition-existing-sentinel-deployment.md
-site_name: Docs
-depot_name: Azure.sentinel-azure
-page_type: conceptual
-toc_rel: toc.json
-asset_id: sentinel/transition-existing-sentinel-deployment
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: sentinel/transition-existing-sentinel-deployment.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8a94907f-2511-4271-b5ca-ec7f2e75067c
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c671beaa-a830-4c9f-aceb-97379ee031ca
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bffa8e88-f633-409d-a24d-083bdbc68872
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8921374c-4dbe-4ed0-b011-a39e18bfbd98
+canonicalUrl: https://learn.microsoft.com/en-us/azure/sentinel/transition-existing-sentinel-deployment
 platformId: b42a862e-632f-7b54-9018-215a46495889
 ---
 
-# Transition an existing Microsoft Sentinel deployment to ISOC | Microsoft Learn
+# Transition an existing Microsoft Sentinel deployment to ISOC
 
 If you already use Microsoft Sentinel, you can opt in your existing Microsoft Sentinel deployment to Integrated Security Operations Center (ISOC) in Microsoft Defender.
 
@@ -174,6 +125,8 @@ Only stop duplicate ingestion after validating that dependent detections, workbo
 
     ![Screenshot of the Tables page showing Configure workspace to prepare the workspace for an ISOC upgrade.](media/transition-existing-sentinel-deployment/configure-workspace.png)
 3. If you have multiple workspaces, repeat this step for each workspace.
+
+To stop one table at a time instead, see [Stop duplicate ingestion for one Defender XDR table](manage-table-tiers-retention-isoc#stop-streaming-for-a-table).
 
 For information about supported data, included retention, and additional ingestion charges, see [Data ingestion, retention, and billing for ISOC in Microsoft Defender](/en-us/defender-xdr/integrated-security-operations-data-billing-retention).
 

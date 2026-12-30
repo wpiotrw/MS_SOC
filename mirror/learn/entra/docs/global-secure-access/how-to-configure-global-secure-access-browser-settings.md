@@ -1,49 +1,15 @@
 ---
-layout: Conceptual
 title: Configure Global Secure Access Browser Settings (Preview) - Global Secure Access | Microsoft Learn
+description: Configure Global Secure Access browser settings and traffic forwarding for native Microsoft Edge integration on Windows, macOS, and Android.
 canonicalUrl: https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-configure-global-secure-access-browser-settings
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-author: HULKsmashGithub
-ms.author: alexpav
-ms.service: global-secure-access
-manager: dougeby
-description: Configure Global Secure Access secure enterprise browser settings and traffic forwarding for native Microsoft Edge integration on Windows and macOS.
-ms.topic: how-to
-ms.date: 2026-11-13T00:00:00.0000000Z
-ms.custom: msecd-doc-authoring-1026
-ai-usage: ai-generated
-locale: en-us
-document_id: 03cac259-3378-a881-f2b0-83b23c285169
-document_version_independent_id: 03cac259-3378-a881-f2b0-83b23c285169
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/global-secure-access/how-to-configure-global-secure-access-browser-settings.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: global-secure-access/how-to-configure-global-secure-access-browser-settings
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/global-secure-access/how-to-configure-global-secure-access-browser-settings.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5287f575-02f0-405f-92b7-800456526b0c
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://authoring-docs-microsoft.poolparty.biz/devrel/06e86142-34c2-4b94-ab9c-9477c21f7152
 platformId: 5020c6b1-42e4-1962-67e9-8d9251c7d057
 ---
 
-# Configure Global Secure Access Browser Settings (Preview) - Global Secure Access | Microsoft Learn
+# Configure Global Secure Access Browser Settings (Preview) - Global Secure Access
 
 Configure secure enterprise browser with Microsoft Edge and Global Secure Access to give employees browser-only access to private web applications and protect browsing activity of users signed in to Microsoft Edge for Business using your organization's work account.
 
-Enable the traffic types for secure enterprise browser using the Entra admin center, and then use the Microsoft 365 Admin center to configure an Edge Management Service (EMS) policy. This preview supports Windows and macOS.
+Enable the traffic types for secure enterprise browser using the Entra admin center, and then use the Microsoft 365 Admin center to configure an Edge Management Service (EMS) policy. This preview supports Windows, macOS, and Android.
 
 ## Prerequisites
 
@@ -52,8 +18,10 @@ Enable the traffic types for secure enterprise browser using the Entra admin cen
 - The **Application Administrator** role to assign users to traffic forwarding profiles and to configure Private Access enterprise applications and connector groups.
 - Licenses for the Global Secure Access capabilities you plan to use. See [Global Secure Access licensing](overview-what-is-global-secure-access#licensing-overview).
 - The [Edge Administrator](../identity/role-based-access-control/permissions-reference#edge-administrator) role, the least-privileged role to configure and assign the Edge policy in the M365 admin center.
-- Configuration allowing for [M365 targeted releases](/en-us/microsoft-365/admin/manage/release-options-in-office-365) in your tenant. Alternatively, you can access the M365 admin center using the secure enterprise browser settings preview URL https://admin.cloud.microsoft/?flagOverrides=EnableEdgeGSA:true#/Edge/PolicyConfiguration/id/SecurityProtections .
-- Microsoft Edge for Windows or macOS, version **157.0.4341.46** or newer.
+- Access to the secure enterprise browser preview settings in the Microsoft 365 admin center requires either [Frontier enrollment](/en-us/microsoft-365/change-management/get-started-frontier#enroll-users-in-frontier) or the [secure enterprise browser settings preview URL](https://admin.cloud.microsoft/?flagOverrides=EnableEdgeGSA:true#/Edge/PolicyConfiguration/id/SecurityProtections), which includes the `EnableEdgeGSA:true` flag.
+- Microsoft Edge on a supported platform:
+    - **Windows or macOS:** Version **157.0.4341.46** or newer.
+    - **Android:** Version **159.0.4402.56** or newer.
 - Work accounts in your tenant for the employees who use the feature. Business-to-business (B2B) guest accounts aren't supported because users can't sign in to Edge with those accounts.
 - For Private Access, private web applications configured by fully qualified domain name (FQDN) and the associated private network connectors. See [Configure per-app access](how-to-configure-per-app-access).
 
@@ -101,7 +69,7 @@ Enabling Internet Access for Edge also enables Microsoft 365 support in the brow
 
 Use the M365 admin center to enable the Edge integration for the users who need browser-based access. Global Secure Access portal enablement and the EMS policy are both required.
 
-Follow [Configure Global Secure Access policy in Microsoft Edge secure enterprise browser settings](how-to-configure-global-secure-access-edge-policy) to create and assign the cloud policy, set **Enable secure network access (preview)** to **Enabled**, and save your changes.
+Follow [Configure Global Secure Access policy in Microsoft Edge secure enterprise browser settings](how-to-configure-global-secure-access-edge-policy) to create and assign the cloud policy, set **Enable secure network access (preview)** to **Enabled**, and save your changes. For Android deployments, select **Android** as a target platform for the cloud policy. The Global Secure Access portal configuration is the same across supported platforms.
 
 Global Secure Access delivers Transport Layer Security (TLS) inspection certificate trust automatically to Edge. No separate manual certificate deployment to Edge is required for this integration. For Internet Access, configure the certificate and [TLS inspection policies](how-to-transport-layer-security) in Global Secure Access. Automatic trust delivery to Edge doesn't replace that service configuration or establish device-wide certificate trust.
 
@@ -109,8 +77,8 @@ Global Secure Access delivers Transport Layer Security (TLS) inspection certific
 
 Test from an employee account included in both the Edge policy assignment and the applicable Global Secure Access traffic forwarding profiles.
 
-1. On a Windows or macOS device, open the supported version of Edge and sign in to a work profile with the employee's account.
-2. Open `edge://policy` and confirm that the policy configured in EMS appears with the intended value.
+1. On a Windows, macOS, or Android device, open the supported version of Edge and sign in to a work profile with the employee's account.
+2. Open `edge://policy` and confirm that `GlobalSecureAccessForwardingProxyEnabled` appears with the intended value.
 3. Browse to destinations covered by your enabled profiles:
 
     - An internet destination covered by your Internet Access policy.

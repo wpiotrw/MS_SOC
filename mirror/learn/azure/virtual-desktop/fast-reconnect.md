@@ -1,54 +1,17 @@
 ---
-layout: Conceptual
 title: Session Auto-Reconnect - Azure Virtual Desktop | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/virtual-desktop/fast-reconnect
-uhfHeaderId: azure
-breadcrumb_path: /azure/virtual-desktop/breadcrumb/toc.json
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-feedback_product_url: https://techcommunity.microsoft.com/t5/azure-virtual-desktop/idb-p/AzureVirtualDesktop
-author: ridalwan
-manager: eliotgra
-ms.author: ridalwan
-ms.service: azure-virtual-desktop
 description: 'Reimagining Session Auto-Reconnect  in Azure Virtual Desktop '
-ms.topic: feature-guide
-ms.date: 2026-07-29T00:00:00.0000000Z
-locale: en-us
-document_id: 9f07ff46-3d1f-482a-8016-15adfbb76d63
-document_version_independent_id: 9f07ff46-3d1f-482a-8016-15adfbb76d63
-original_content_git_url: https://github.com/MicrosoftDocs/windows-cloud-pr/blob/live/virtual-desktop/fast-reconnect.md
-site_name: Docs
-depot_name: Learn.azure-virtual-desktop
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: fast-reconnect
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: virtual-desktop/fast-reconnect.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7814ca69-56be-4667-8a46-86327796c328
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f15dfcd0-2664-48ba-bb88-f1f86eadbfd1
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
+canonicalUrl: https://learn.microsoft.com/en-us/azure/virtual-desktop/fast-reconnect
 platformId: fb0cfbd3-e701-a4ed-cd58-7f5ce010b797
 ---
 
-# Session Auto-Reconnect - Azure Virtual Desktop | Microsoft Learn
+# Session Auto-Reconnect - Azure Virtual Desktop
 
 Auto-Reconnect helps maintain user productivity during temporary network interruptions by automatically restoring an existing remote session when connectivity returns. Instead of requiring users to sign in again, Auto-Reconnect preserves the session state, open applications, and in-memory work so users can continue where they left off.
 
-### Current Auto-Reconnect behavior
+### Classic Auto-Reconnect behavior
 
-Today, Auto-Reconnect uses a retry-based recovery model that starts after the client detects a connection loss.
+Clients that don't meet the Modern Auto-Reconnect requirements use a retry-based recovery model that starts after the client detects a connection loss.
 
 [![Screenshot that shows Current Auto-Reconnect Behavior.](media/fast-reconnect/current-auto-reconnect.png)](media/fast-reconnect/current-auto-reconnect.png#lightbox)
 
@@ -62,9 +25,9 @@ From a user experience perspective, the screen is effectively frozen during this
 
 ### Modern Auto-Reconnect behavior
 
-Important
+Note
 
-Modern Auto-Reconnect is being introduced through a quality-driven, phased rollout. Availability will expand gradually as the rollout progresses, and customers may see the updated experience at different times. No additional action is required beyond meeting the feature prerequisites.
+Modern Auto-Reconnect is generally available for Azure Virtual Desktop. No additional configuration is required beyond meeting the prerequisites.
 
 Modern Auto-Reconnect replaces the retry-driven model with a connection preservation model that avoids repeated reconnect attempts and instead focuses on quickly restoring connectivity as soon as any viable network path becomes available.
 
@@ -82,7 +45,7 @@ If connectivity isn't restored within the allowed waiting period, the user is pr
 
 Modern Auto-Reconnect provides a more resilient and less disruptive experience during temporary network interruptions.
 
-Compared to the current reconnect model, users benefit from:
+Compared to the classic reconnect model, users benefit from:
 
 - Faster recovery after connectivity is restored
 - Fewer visible interruptions during network transitions
@@ -96,8 +59,6 @@ In many scenarios, such as moving between wireless networks or recovering from a
 
 ### Availability and Requirements
 
-Modern Auto-Reconnect requires support for the updated connection model and DS Multipath. To use this experience, install Windows App for Windows version 2.0.1314.0 or later.
+Modern Auto-Reconnect is generally available for Azure Virtual Desktop and is enabled automatically for eligible connections. It requires support for the updated connection model and DS Multipath.
 
-Important
-
-Modern Auto-Reconnect is being deployed through a quality-driven, phased rollout. Availability will expand gradually across Azure Virtual Desktop deployments as the rollout progresses.
+To use this experience, install Windows App for Windows version 2.0.1314.0 or later. Connections from clients that don't meet these requirements continue to use classic Auto-Reconnect.

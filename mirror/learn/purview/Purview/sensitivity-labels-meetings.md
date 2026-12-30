@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: Use sensitivity labels to protect calendar items, Teams meetings, and chat | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sensitivity-labels-meetings
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-audience: Admin
-ms.topic: how-to
-ms.date: 2026-06-10T00:00:00.0000000Z
-ms.service: purview
-ms.subservice: purview-information-protection
-ms.collection:
-- purview-compliance
 description: Configure sensitivity labels to protect calendar items, and Teams meetings and chat, by enforcing settings and applying label protection actions.
-locale: en-us
-document_id: e973b34e-59bf-0e55-9847-63ce64ff8779
-document_version_independent_id: e973b34e-59bf-0e55-9847-63ce64ff8779
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sensitivity-labels-meetings.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sensitivity-labels-meetings
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sensitivity-labels-meetings.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-- https://authoring-docs-microsoft.poolparty.biz/devrel/3e34b70d-bca0-4369-a01b-71d1edfd427b
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8ca32b3f-fa14-46df-b09a-9c4a591d6396
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sensitivity-labels-meetings
 platformId: 454cfd43-fdb4-7a70-ac15-b1240b1cd613
 ---
 
-# Use sensitivity labels to protect calendar items, Teams meetings, and chat | Microsoft Learn
+# Use sensitivity labels to protect calendar items, Teams meetings, and chat
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*
@@ -212,17 +174,19 @@ This setting can't prevent screen captures and doesn't apply to developer tools 
         For Teams desktop and web clients, a notification event is sent to the meeting organizer if label inheritance happens before the meeting starts.
     - **Apply meeting label to artifacts**
 
-        This setting is in preview and for MP4 files, requires you to [enable sensitivity labeling support for MP4](sensitivity-labels-sharepoint-onedrive-files#video-support-mp4-files).
+Important
 
-        Important
+MP4 support isn't enabled by default. To allow meeting sensitivity labels to be inherited by MP4 video files saved in SharePoint or OneDrive, an administrator must enable this setting for the tenant.
 
-        If MP4 support isn't enabled, these files aren't labeled when you select this option.
+In the Microsoft Purview portal, go to **Settings &gt; Information Protection &gt; MP4 video file support**, and enable MP4 support.
 
-        For Teams meetings, automatically apply the meeting's sensitivity label to recordings and their transcripts (.mp4 files), and to meeting notes (.loop files) at the time the artifact is saved to SharePoint or OneDrive. If the meeting label changes later, the inherited label doesn't automatically change.
+If MP4 support isn't enabled, meeting sensitivity labels aren't inherited by MP4 video files.
 
-        Recordings respect any access permissions and usage rights from label encryption settings and can be played directly in a web browser and supported experiences such as SharePoint, Teams, or Clipchamp. However, if a recording and transcript has a label that applies encryption, you can't download them. You can download them if the label doesn't apply encryption, but a downloaded file in this case doesn't retain the labeling information.
+For Teams meetings, automatically apply the meeting's sensitivity label to recordings and their transcripts (.mp4 files), and to meeting notes (.loop files) at the time the artifact is saved to SharePoint or OneDrive. If the meeting label changes later, the inherited label doesn't automatically change.
 
-        You can, if required, manually relabel these files in SharePoint or OneDrive, by using the file's **Details** pane. For example, change the label to one that doesn't apply encryption so that you can then download and share with others. As with all sensitivity labels, you must have the appropriate permissions to change a sensitivity label that applies encryption, which is always the case for the meeting owner.
+Recordings respect any access permissions and usage rights from label encryption settings and can be played directly in a web browser and supported experiences such as SharePoint, Teams, or Clipchamp. However, if a recording and transcript has a label that applies encryption, you can't download them. You can download them if the label doesn't apply encryption, but a downloaded file in this case doesn't retain the labeling information.
+
+You can, if required, manually relabel these files in SharePoint or OneDrive, by using the file's **Details** pane. For example, change the label to one that doesn't apply encryption so that you can then download and share with others. As with all sensitivity labels, you must have the appropriate permissions to change a sensitivity label that applies encryption, which is always the case for the meeting owner.
 
 ## How to configure and apply a label for channel meetings
 

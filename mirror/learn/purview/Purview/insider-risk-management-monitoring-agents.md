@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Monitoring agents with Insider Risk Management | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-monitoring-agents
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how Microsoft Purview Insider Risk Management monitors AI agent activity, surfaces risky behaviors, and helps protect against data exposure in your organization.
-keywords: Microsoft 365, Microsoft Purview, insider risk, risk management, compliance, agents
-ms.service: purview
-ms.subservice: purview-insider-risk-management
-ms.topic: concept-article
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-08-04T00:00:00.0000000Z
-audience: itpro
-ms.collection:
-- purview-compliance
-ms.custom: admindeeplinkCOMPLIANCE
-locale: en-us
-document_id: 90c090e3-eea1-9ded-e9d0-0adb7384e851
-document_version_independent_id: 90c090e3-eea1-9ded-e9d0-0adb7384e851
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/insider-risk-management-monitoring-agents.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: insider-risk-management-monitoring-agents
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/insider-risk-management-monitoring-agents.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/07bb3e10-d135-43ff-bc8b-360497cb39fa
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/062d60c9-ee0f-402e-a046-b4e67c3572d6
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/12e559b9-eaf6-4aee-9af7-62334e15f863
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/17d3b3f6-a66e-4c69-9774-14a73c38e669
+canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-monitoring-agents
 platformId: d5e9f94b-c62d-4d5d-53fc-9c9b577c4324
 ---
 
-# Monitoring agents with Insider Risk Management | Microsoft Learn
+# Monitoring agents with Insider Risk Management
 
 Important
 

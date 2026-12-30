@@ -1,58 +1,11 @@
 ---
-layout: Conceptual
 title: Detailed activity properties in the audit log | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/audit-log-detailed-properties
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Discover how to export audit log results and understand the additional activity properties included for Microsoft 365 services.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-02-18T00:00:00.0000000Z
-audience: Admin
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-audit
-ms.collection:
-- purview-compliance
-- audit
-search.appverid:
-- MOE150
-- BCS160
-- MET150
-ms.custom: seo-marvel-apr2020
-ai-usage: ai-assisted
-locale: en-us
-document_id: 2c860b55-8bb8-033e-e979-5dde64cae143
-document_version_independent_id: 2c860b55-8bb8-033e-e979-5dde64cae143
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/audit-log-detailed-properties.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: audit-log-detailed-properties
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/audit-log-detailed-properties.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1433a524-c01f-4b87-beab-670c040dea4f
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/312f1f05-a431-4193-8a4d-e6245d5966de
+canonicalUrl: https://learn.microsoft.com/en-us/purview/audit-log-detailed-properties
 platformId: 63b0a056-81b2-29e5-6215-1fdeacc6e404
 ---
 
-# Detailed activity properties in the audit log | Microsoft Learn
+# Detailed activity properties in the audit log
 
 When you export the results of an audit log search from the Microsoft Purview portal, you can download all the results that meet your search criteria. You can export this information by selecting **Export results** &gt; **Download all results** on the **Audit log search** page. For more information, see [Search the audit log](audit-search).
 

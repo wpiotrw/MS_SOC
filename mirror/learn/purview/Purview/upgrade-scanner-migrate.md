@@ -1,48 +1,11 @@
 ---
-layout: Conceptual
 title: Upgrade the Microsoft Purview Information Protection scanner | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/upgrade-scanner-migrate
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords: 
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2024-06-28T00:00:00.0000000Z
-audience: Admin
-ms.topic: upgrade-and-migration-article
-ms.service: purview
-ms.subservice: purview-information-protection
-ms.collection:
-- purview-compliance
 description: How to upgrade the Microsoft Purview Information Protection scanner from 2.x (Azure Information Protection client) or 3.x (information protection client)
-locale: en-us
-document_id: ba22e22e-2eaf-8816-a812-2fe0f2a0382e
-document_version_independent_id: ba22e22e-2eaf-8816-a812-2fe0f2a0382e
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/upgrade-scanner-migrate.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: upgrade-scanner-migrate
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/upgrade-scanner-migrate.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/c900d0ba-7127-44a2-8ba8-afc4f786377d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/179dea74-32c0-4804-9e75-383800f5d15e
+canonicalUrl: https://learn.microsoft.com/en-us/purview/upgrade-scanner-migrate
 platformId: 85856712-90da-3b9d-dad0-505e0c18bed2
 ---
 
-# Upgrade the Microsoft Purview Information Protection scanner | Microsoft Learn
+# Upgrade the Microsoft Purview Information Protection scanner
 
 Use the following instructions to upgrade the [information protection scanner](deploy-scanner) to the latest version from the [Microsoft Purview Information Protection client](information-protection-client):
 

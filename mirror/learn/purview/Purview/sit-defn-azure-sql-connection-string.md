@@ -1,51 +1,11 @@
 ---
-layout: Conceptual
 title: Azure SQL connection string entity definition | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-azure-sql-connection-string
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-04-09T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sit-definitions
-ms.collection:
-- purview-compliance
-recommendations: false
 description: Azure SQL connection string sensitive information type entity definition.
-locale: en-us
-document_id: 2093fb51-0382-aa19-6618-1cb8e489788c
-document_version_independent_id: 2093fb51-0382-aa19-6618-1cb8e489788c
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-defn-azure-sql-connection-string.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-defn-azure-sql-connection-string
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-defn-azure-sql-connection-string.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cbe4ca68-43ac-4375-aba5-5945a6394c20
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ced846cc-6a3c-4c8f-9dfb-3de0e90e2742
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-azure-sql-connection-string
 platformId: 92ac38f7-9a28-397a-cfe3-34c35212261e
 ---
 
-# Azure SQL connection string entity definition | Microsoft Learn
+# Azure SQL connection string entity definition
 
 This SIT is also included in the [All credentials](sit-defn-all-creds) bundled SIT.
 

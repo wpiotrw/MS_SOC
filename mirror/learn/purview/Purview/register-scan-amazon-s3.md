@@ -1,48 +1,11 @@
 ---
-layout: Conceptual
 title: Amazon S3 multicloud scanning connector for Microsoft Purview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-amazon-s3
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: This how-to guide describes details of how to scan Amazon S3 buckets in Microsoft Purview.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: aashishr
-ms.service: purview
-ms.subservice: purview-data-map
-ms.topic: how-to
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom:
-- references_regions
-- sfi-image-nochange
-- msecd-doc-authoring-1030
-locale: en-us
-document_id: 7d41d117-3f49-902b-a0c4-1c398ecf4799
-document_version_independent_id: 7d41d117-3f49-902b-a0c4-1c398ecf4799
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/register-scan-amazon-s3.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: register-scan-amazon-s3
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/register-scan-amazon-s3.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-amazon-s3
 platformId: be91b620-5754-59d9-f789-cb1fb3f72fdd
 ---
 
-# Amazon S3 multicloud scanning connector for Microsoft Purview | Microsoft Learn
+# Amazon S3 multicloud scanning connector for Microsoft Purview
 
 Important
 

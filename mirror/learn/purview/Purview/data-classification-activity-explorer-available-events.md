@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Labeling actions reported in Activity explorer | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-classification-activity-explorer-available-events
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2024-12-16T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.collection:
-- purview-compliance
-- m365solution-mip
-- m365initiative-compliance
-- highpri
-search.appverid:
-- MOE150
-- MET150
 description: A list of labeling activities that are available in Activity explorer.
-locale: en-us
-document_id: 5321fc16-5e3b-bcb1-d936-7cd0de252efa
-document_version_independent_id: 5321fc16-5e3b-bcb1-d936-7cd0de252efa
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-classification-activity-explorer-available-events.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-classification-activity-explorer-available-events
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-classification-activity-explorer-available-events.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/3e34b70d-bca0-4369-a01b-71d1edfd427b
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7428317a-e6c2-4461-ad3e-8a8ad3608734
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8ca32b3f-fa14-46df-b09a-9c4a591d6396
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e4f59707-f107-48f2-8d75-0afd91868cd7
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-classification-activity-explorer-available-events
 platformId: 7642c3c5-ddb4-a7e7-68c2-5dc86e0e3048
 ---
 
-# Labeling actions reported in Activity explorer | Microsoft Learn
+# Labeling actions reported in Activity explorer
 
 ## Sensitivity label applied
 

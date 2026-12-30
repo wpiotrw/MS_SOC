@@ -1,46 +1,11 @@
 ---
-layout: Conceptual
 title: Set up Personal Device for Work - Microsoft Intune | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/intune/user-help/enrollment/enroll-ios
-author: rishitasarin-ms
-ms.author: rishitasarin
-breadcrumb_path: /intune/breadcrumb/toc.json
-uhfHeaderId: MSDocsHeader-Intune
-feedback_system: Standard
-ms.service: microsoft-intune
-ms.subservice: end-user
-ms.topic: end-user-help
 description: Describes how to enroll and register a personal iPhone or iPad for work or school using Intune Company Portal.
-ms.date: 2026-10-03T00:00:00.0000000Z
-locale: en-us
-document_id: 99a6423f-d6c8-0300-4155-0c42198d558c
-document_version_independent_id: 99a6423f-d6c8-0300-4155-0c42198d558c
-original_content_git_url: https://github.com/MicrosoftDocs/memdocs-pr/blob/live/intune/user-help/enrollment/enroll-ios.md
-site_name: Docs
-depot_name: MSDN.memdocs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/MSDN.memdocs/{branchName}{pdfName}
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: user-help/enrollment/enroll-ios
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: intune/user-help/enrollment/enroll-ios.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/a72e95ff-4b4f-4cc1-90c6-7dcba67ff05f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5686b492-7c45-4088-8291-ecc0458747d3
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/24dc3ccd-591a-4415-a1fe-8759afafcb12
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://authoring-docs-microsoft.poolparty.biz/devrel/838f4f15-80c1-4d49-b873-501fe4ed2d28
+canonicalUrl: https://learn.microsoft.com/en-us/intune/user-help/enrollment/enroll-ios
 platformId: b7b222df-29a4-b5fd-ba85-2ddb1275fc53
 ---
 
-# Set up Personal Device for Work - Microsoft Intune | Microsoft Learn
+# Set up Personal Device for Work - Microsoft Intune
 
 **Applies to iOS/iPadOS**
 
@@ -70,6 +35,10 @@ Initiate enrollment in the Settings app by signing in with your work or school a
 - Stable Wi-Fi connection
 
 If this method is unavailable on your device, enroll your device with the Company Portal app or by using web enrollment.
+
+Important
+
+In iOS/iPadOS 27.2, you might see a **Remove Existing App** screen for Microsoft Authenticator during enrollment. Select **Skip**, not **Remove App**, to keep your existing Authenticator app and account information. Removing the app can delete the account information you use to sign in. If you already removed the app and need help signing in, contact your organization's support person.
 
 1. Open the Settings app on your device.
 2. Go to **General** &gt; **VPN & Device Management**.

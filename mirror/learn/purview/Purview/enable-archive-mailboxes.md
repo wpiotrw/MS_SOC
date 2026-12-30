@@ -1,62 +1,11 @@
 ---
-layout: Conceptual
 title: Enable archive mailboxes for Microsoft 365 | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/enable-archive-mailboxes
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.reviewer: mekaus
-ms.date: 2026-04-06T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-mailboxes
-ms.collection:
-- purview-compliance
-search.appverid:
-- MOE150
-- MET150
-ms.assetid: 268a109e-7843-405b-bb3d-b9393b2342ce
-ms.custom:
-- seo-marvel-apr2020
-- admindeeplinkCOMPLIANCE
-- admindeeplinkEXCHANGE
-- sfi-ga-blocked
-- sfi-image-nochange
 description: Learn how to enable or disable archive mailboxes to support your organization's message retention, eDiscovery, and hold requirements.
-locale: en-us
-document_id: 5d7a568f-8ef9-c737-8637-7f3cb4e7beca
-document_version_independent_id: 5d7a568f-8ef9-c737-8637-7f3cb4e7beca
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/enable-archive-mailboxes.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: enable-archive-mailboxes
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/enable-archive-mailboxes.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cf9b82c5-b6dc-45f3-b005-b1bc5fc03bea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0c85d34e-bfd2-4466-957c-f0b61e9692df
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
+canonicalUrl: https://learn.microsoft.com/en-us/purview/enable-archive-mailboxes
 platformId: b6c4b17b-201f-c551-921e-01e8935c8a11
 ---
 
-# Enable archive mailboxes for Microsoft 365 | Microsoft Learn
+# Enable archive mailboxes for Microsoft 365
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

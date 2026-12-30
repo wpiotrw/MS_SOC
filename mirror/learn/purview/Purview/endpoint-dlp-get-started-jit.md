@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Get started with Endpoint DLP Just-in-time protection | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/endpoint-dlp-get-started-jit
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-26T00:00:00.0000000Z
-audience: ITPro
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- highpri
-- purview-compliance
-- SPO_Content
-search.appverid:
-- MET150
 description: Learn best practices for configuring and using the just-in-time (JIT) data loss protection feature for Windows Endpoint devices.
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: 9d67658f-56e7-5ed6-1f38-fe23ed939750
-document_version_independent_id: 9d67658f-56e7-5ed6-1f38-fe23ed939750
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/endpoint-dlp-get-started-jit.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: endpoint-dlp-get-started-jit
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/endpoint-dlp-get-started-jit.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/07bb3e10-d135-43ff-bc8b-360497cb39fa
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e0ffb20c-01c6-407b-a9bd-29111652a1dc
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/12e559b9-eaf6-4aee-9af7-62334e15f863
-- https://authoring-docs-microsoft.poolparty.biz/devrel/3904bce4-d817-48cf-85fd-b6146fca83b7
+canonicalUrl: https://learn.microsoft.com/en-us/purview/endpoint-dlp-get-started-jit
 platformId: 46c2c9f1-89e7-7482-96ed-25813f767015
 ---
 
-# Get started with Endpoint DLP Just-in-time protection | Microsoft Learn
+# Get started with Endpoint DLP Just-in-time protection
 
 Use endpoint data loss prevention (DLP) [just-in-time (JIT)](endpoint-dlp-learn-about#just-in-time-protection) protection to detect and block egress activities on monitored files while policy evaluation completes.
 

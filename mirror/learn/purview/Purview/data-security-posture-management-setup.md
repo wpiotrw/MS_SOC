@@ -1,51 +1,11 @@
 ---
-layout: Conceptual
 title: Setup tasks for Microsoft Purview Data Security Posture Management | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-posture-management-setup
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.reviewer: helenachen-microsoft
-ms.service: purview
-ms.subservice: purview-data-security-posture-management
-ms.update-cycle: 180-days
-ms.date: 2026-05-01T00:00:00.0000000Z
-audience: Admin
-ms.topic: concept-article
-ms.localizationpriority: high
-ms.collection:
-- highpri
-- tier1
-- m365copilot
-- msec-ai-copilot
 description: Learn about the setup tasks in Microsoft Purview Data Security Posture Management to help you discover, protect, and investigate data across your digital environments.
-locale: en-us
-document_id: 46d252b6-7af1-feea-bcb8-95aa56ad8e90
-document_version_independent_id: 46d252b6-7af1-feea-bcb8-95aa56ad8e90
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-security-posture-management-setup.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-security-posture-management-setup
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-security-posture-management-setup.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-posture-management-setup
 platformId: 0aa4763a-70c9-2e48-07bf-c2a041333927
 ---
 
-# Setup tasks for Microsoft Purview Data Security Posture Management | Microsoft Learn
+# Setup tasks for Microsoft Purview Data Security Posture Management
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

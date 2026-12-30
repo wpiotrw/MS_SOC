@@ -1,43 +1,11 @@
 ---
-layout: Conceptual
 title: Native authentication flow concepts - Microsoft identity platform | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/identity-platform/concept-native-authentication-flow
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: /entra/identity-platform/developer-support-help-options
-author: adamstoffel
-ms.author: adamstoffel
-ms.service: identity-platform
 description: Understand authorization, continuation tokens, actions, method selection, and policy-driven interactions in the Native Authentication API.
-ms.subservice: external
-ms.topic: concept-article
-ms.custom: msecd-doc-authoring-1030
-ms.date: 2026-11-17T00:00:00.0000000Z
-ai-usage: ai-generated
-locale: en-us
-document_id: bae26919-d282-e30f-d359-4716a31f1b2c
-document_version_independent_id: bae26919-d282-e30f-d359-4716a31f1b2c
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/identity-platform/concept-native-authentication-flow.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: identity-platform/concept-native-authentication-flow
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/identity-platform/concept-native-authentication-flow.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1ae5c491-970a-4062-8301-6336e69f9026
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f2c3e52e-3667-4e8a-bf11-20b9eaccdc8c
+canonicalUrl: https://learn.microsoft.com/en-us/entra/identity-platform/concept-native-authentication-flow
 platformId: eadaed85-afb8-44fa-7957-33c0a7663101
 ---
 
-# Native authentication flow concepts - Microsoft identity platform | Microsoft Learn
+# Native authentication flow concepts - Microsoft identity platform
 
 **Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
 
@@ -46,10 +14,6 @@ platformId: eadaed85-afb8-44fa-7957-33c0a7663101
 The native authentication flow is a response-driven transaction. Microsoft Entra External ID returns the current state, required action, and allowed operations. Your application presents the interface and selects an allowed operation through user choice or application flow logic.
 
 ## Authorization surrounds the journey
-
-Important
-
-The Native Authentication API V2 is in preview. The [Native Authentication API V1](reference-native-authentication-api-v1) remains generally available. See the [Supplemental Terms of Use for Microsoft Azure Previews](https://azure.microsoft.com/support/legal/preview-supplemental-terms/) for legal terms that apply to preview features.
 
 The initial authorization challenge request contains the application ID, requested scopes, and optional claims. If authentication is required, its `401 InsufficientAuthorization` response contains a continuation token and journey links. This response is an invitation to interact, not a failed password check.
 

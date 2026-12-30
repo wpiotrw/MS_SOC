@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Use Communication Compliance reports and audits | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/communication-compliance-reports-audits
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Review Communication Compliance reports and audit data to monitor policy activity, investigate events, and support compliance reporting.
-keywords: Microsoft 365, Microsoft Purview, compliance, Communication Compliance
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-22T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-communication-compliance
-ms.collection:
-- purview-compliance
-- microsoft-365-copilot
-search.appverid:
-- MET150
-- MOE150
-ms.custom: msecd-doc-authoring-1014, sfi-ga-nochange, sfi-image-nochange
-ai-usage: ai-assisted
-locale: en-us
-document_id: 6da613f3-96ac-dde0-230b-4044155a4ead
-document_version_independent_id: 6da613f3-96ac-dde0-230b-4044155a4ead
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/communication-compliance-reports-audits.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: communication-compliance-reports-audits
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/communication-compliance-reports-audits.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
+canonicalUrl: https://learn.microsoft.com/en-us/purview/communication-compliance-reports-audits
 platformId: 37eb8d85-dcf6-66bf-48ae-cf11028d3bf9
 ---
 
-# Use Communication Compliance reports and audits | Microsoft Learn
+# Use Communication Compliance reports and audits
 
 Important
 

@@ -1,76 +1,13 @@
 ---
-layout: Conceptual
-monikers:
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Set up multifactor authentication for users - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/security-and-compliance/set-up-multi-factor-authentication?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- NOCSH
-ms.author: deniseb
-author: denisebmsft
-manager: dansimp
-ms.date: 2025-12-10T00:00:00.0000000Z
-audience: Admin
-ms.topic: install-set-up-deploy
-ms.service: m365-core
-ms.subservice: security
-ms.localizationpriority: high
-ms.collection:
-- Tier1
-- scotvorg
-- highpri
-- M365-subscription-management
-- Adm_O365
-- Adm_TOC
-- trust-pod
-ms.custom:
-- VSBFY23
-- AdminSurgePortfolio
-- AdminTemplateSet
-- admindeeplinkMAC
-- adminvideo
-- business_assist
-- security
+title: Set up multifactor authentication for users | Microsoft Learn
 description: Learn how to set up multifactor authentication (also known as MFA, two-factor authentication, or 2FA) in your Microsoft 365 organization.
-customer-intent: As an administrator, I want to know about MFA and how to set it up.
-locale: en-us
-document_id: be1e6c9a-9644-6d86-3962-d36bf1efd656
-document_version_independent_id: 96142d6c-71de-6ea9-0361-dbec82647b15
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/security-and-compliance/set-up-multi-factor-authentication.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/security-and-compliance/set-up-multi-factor-authentication
-moniker_range_name: 2ccba01628bf08e8f21ea76d73b162e1
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/security/set-up-multi-factor-authentication?view=o365-worldwide
 monikers:
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/security-and-compliance/set-up-multi-factor-authentication.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b1cfdec6-b0c3-4209-818c-736879856e0e
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/2d0723c1-cf38-4c30-ab3d-5df787b33270
 platformId: c1d34021-5160-da18-a872-4bfe0acbeb68
 ---
 
-# Set up multifactor authentication for users - Microsoft 365 admin | Microsoft Learn
+# Set up multifactor authentication for users
 
 Multifactor authentication (also known as MFA, two-factor authentication, or 2FA) requires a second verification method for user sign-ins and improves account security.
 
@@ -80,7 +17,7 @@ This article contains instructions to set up MFA using the available options:
 - Conditional Access policies: Available in Microsoft 365 organizations with Microsoft Entra ID P1 or P2.
 - Legacy per-user MFA (not recommended): Available in all Microsoft 365 organizations via Microsoft Entra ID Free.
 
-For information about the different options for MFA in Microsoft 365, see [Multifactor authentication in Microsoft 365](multi-factor-authentication-microsoft-365)
+For information about the different options for MFA in Microsoft 365, see [Multifactor authentication in Microsoft 365](/en-us/microsoft-365/admin/security-and-compliance/multi-factor-authentication-microsoft-365)
 
 ## What do you need to know before you begin?
 
@@ -178,13 +115,13 @@ The following templates in Conditional Access recreate the policies in security 
 To create Conditional Access policies using these templates, follow these steps:
 
 1. In the Microsoft Entra admin center, go to the [Conditional Access | Policies page](https://entra.microsoft.com/#view/Microsoft_AAD_ConditionalAccess/ConditionalAccessBlade/%7E/Policies).
-2. On the **Conditional Access | Policies** page, select ![](../../media/m365-cc-sc-create-icon.png)**New policy from template**.
+2. On the **Conditional Access | Policies** page, select ![](media/set-up-multi-factor-authentication/m365-cc-sc-create-icon.png)**New policy from template**.
 3. On the **New policy from template** page, verify the **Select a template** tab is selected. On the **Select a template** tab, verify the **Secure foundation** tab is selected.
 4. On the **Secure foundation** tab, select one of the required templates (for example, **Require multifactor authentication for all users**), and then select **Review + Create**.
 
     Tip
 
-    To find and select the **Require phishing-resistant multifactor authentication for admins** template, use the ![](../../media/m365-cc-sc-search-icon.png)**Search** box.
+    To find and select the **Require phishing-resistant multifactor authentication for admins** template, use the ![](media/set-up-multi-factor-authentication/m365-cc-sc-search-icon.png)**Search** box.
 5. On the **Review + Create** tab, view or configure the following settings:
 
     - **Basics** section:
@@ -220,7 +157,7 @@ Before you create custom Conditional Access policies, create your emergency acce
     - **Select the users and groups to exempt from the policy**: The value **Users and groups** is selected.
     - **Select excluded users and groups**: The value **1 user** is shown, and the user account that was used to create the policy is shown.
 
-        - To remove the current account from the excluded users list, select ![](../../media/m365-cc-sc-more-actions-icon.png) &gt; ![](../../media/m365-cc-sc-delete-icon.png)**Remove**.
+        - To remove the current account from the excluded users list, select ![](media/set-up-multi-factor-authentication/m365-cc-sc-more-actions-icon.png) &gt; ![](media/set-up-multi-factor-authentication/m365-cc-sc-delete-icon.png)**Remove**.
 
         The value changes to **0 users and groups selected** and the warning text **Select at least one user or group** appears.
 
@@ -250,7 +187,7 @@ Before you delete any Conditional Access policies, be sure to record their setti
 To delete Conditional Access policies, use the following steps:
 
 1. On the [Conditional Access | Policies page](https://entra.microsoft.com/#view/Microsoft_AAD_ConditionalAccess/ConditionalAccessBlade/%7E/Policies), select the policy that you want to delete.
-2. In the details page that opens, select ![](../../media/m365-cc-sc-delete-icon.png)**Delete** at the top of the page.
+2. In the details page that opens, select ![](media/set-up-multi-factor-authentication/m365-cc-sc-delete-icon.png)**Delete** at the top of the page.
 3. In the **Are you sure?** dialog that opens, select **Yes**.
 
 After you delete all Conditional Access policies, you can turn on security defaults as described in Manage security defaults.

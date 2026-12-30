@@ -1,58 +1,11 @@
 ---
-layout: Conceptual
 title: Configure a voice agent - Microsoft Foundry | Microsoft Learn
+description: Configure the model, instructions, greeting, audio, soundscape, tools, and post-call delivery for a voice-based agent in Microsoft Foundry.
 canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/configure-voice-agent
-breadcrumb_path: ../../../breadcrumb/azure-ai/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/133/azure
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure-ai-foundry
-ms.suite: office
-zone_pivot_group_filename: zone-pivots/azure-ai/zone-pivot-groups.json
-author: sdgilley
-learn_banner_products:
-- azure
-manager: mcleans
-ms.author: sgilley
-ms.collection: ce-skilling-ai-copilot
-ms.update-cycle: 90-days
-ms.service: microsoft-foundry
-description: Configure the model, instructions, greeting, audio, telephone soundscape, tools, and post-call delivery for a voice-based agent in Microsoft Foundry.
-ms.subservice: foundry-agent-service
-ms.topic: how-to
-ms.date: 2026-11-19T00:00:00.0000000Z
-ms.custom: doc-kit-assisted
-ai-usage: ai-assisted
-zone_pivot_groups: voice-agent-config-method
-locale: en-us
-document_id: a38da064-aeb9-ef09-de38-d65d62105252
-document_version_independent_id: 265edb72-f91b-b89b-dc1c-b83434413aa4
-original_content_git_url: https://github.com/MicrosoftDocs/azure-ai-docs-pr/blob/live/articles/foundry/agents/how-to/configure-voice-agent.md
-site_name: Docs
-depot_name: Learn.azure-ai
-page_type: conceptual
-toc_rel: ../../toc.json
-asset_id: foundry/agents/how-to/configure-voice-agent
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/foundry/agents/how-to/configure-voice-agent.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/64b65f6c-101f-411a-9b83-9f577fab52d0
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1a667fd1-8145-4b11-af0f-9f5de205a6e5
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
 platformId: 050cd1c3-7715-30d9-bfe0-9d24cc8ae971
 ---
 
-# Configure a voice agent - Microsoft Foundry | Microsoft Learn
+# Configure a voice agent - Microsoft Foundry
 
 A voice-based agent in Microsoft Foundry Agent Service is an agent whose `kind` is `voice`. Its definition holds everything the service needs to run a spoken conversation: which model serves the session, what the agent says first, how it listens, how it sounds, and which tools it can call.
 
@@ -144,7 +97,7 @@ A voice agent definition includes these parts:
 | Behavior | `instructions`, `greeting`, `structured_inputs` | Tells the agent what to do and what to say first. |
 | Listening | `audio.input` | Sets input format, turn detection, noise reduction, and transcription. |
 | Speaking | `audio.output`, `output_modalities` | Sets the voice, locale, speed, and what the agent emits. |
-| Soundscape | `soundscape` | Adds background ambience and event cues to telephone calls. |
+| Soundscape | `soundscape` | Adds background ambience and event cues to telephone calls and WebRTC sessions. |
 | Post-call delivery (preview) | `post_call` | Sends session metadata and the transcript to Event Grid or routines when a session ends. |
 | Actions | `tools`, `tool_choice`, `parallel_tool_calls` | Defines what the agent can do during a call. |
 | Latency | `interim_response` | Fills silence while the agent thinks or waits on a tool. |
@@ -153,6 +106,23 @@ A voice agent definition includes these parts:
 The values in `audio` and `avatar` are session defaults. A client can override supported fields with a `session.update` event when it connects.
 
 This article describes voice agents that use the real-time protocol, which applies when `sub_protocol` is omitted or set to `realtime`. GPT-Live voice agents support a different set of settings. To run a voice agent on GPT-Live, see [Use GPT-Live in a voice agent](gpt-live-integration).
+
+### Set phrase hints for MAI Transcribe
+
+If your voice agent supports managed MAI Transcribe REST models, use a phrase list to help recognize names and specialized terms. For the `realtime` protocol (`api-version=v1`), set `definition.audio.input.transcription.model` and pass an array of strings in `definition.audio.input.transcription.phrase_list`.
+
+The following table lists the maximum phrase list entries by transcription model:
+
+| Transcription model in the JSON definition | Maximum phrase list entries |
+| --- | --- |
+| `mai-transcribe-2` or its current alias `mai-transcribe` | 200 |
+| `mai-transcribe-2.5` (preview) | 10,000 |
+
+For more than 200 entries, select `mai-transcribe-2.5` explicitly. The `mai-transcribe` alias currently selects `mai-transcribe-2`, not `mai-transcribe-2.5`. Your SDK version or the portal might not list every model in the preceding table.
+
+The service trims leading and trailing whitespace and removes blank entries before counting. Each remaining entry can contain up to 50 characters and can't contain a comma. A multiword phrase counts as one entry, so `"phrase_list": ["Contoso Aurora", "SKU 4471"]` supplies two entries.
+
+For these models, use `phrase_list` in the agent definition, not the `keywords` field used in [standalone Voice Live transcription](../../../ai-services/speech-service/how-to-voice-live-realtime-transcription#connect-and-configure-the-session).
 
 ## Choose a managed or self-deployed model
 
@@ -325,15 +295,15 @@ The Azure semantic types share these options:
 | --- | --- |
 | `threshold` | Activation sensitivity, from 0 to 1. Raise it in noisy environments. |
 | `prefix_padding_ms` | Audio kept before detected speech. |
-| `silence_duration_ms` | Silence required before the turn ends. Increase it when callers pause often. |
+| `silence_duration_ms` | Silence required before the turn ends. Defaults to 500 milliseconds. Increase it when callers pause often. |
 | `idle_timeout_ms` | Maximum idle time before the detector ends the turn. |
 | `speech_duration_ms` | Minimum speech needed to trigger detection. |
-| `remove_filler_words` | Drops filler words from transcription. Defaults to `False`. |
+| `remove_filler_words` | Ignores filler words while the agent is speaking. Defaults to `False`. |
 | `create_response` | Creates a response automatically when speech stops. Defaults to `True`. |
 | `interrupt_response` | Lets caller speech interrupt the agent. Defaults to `True`. |
 | `end_of_utterance_detection` | Adds a semantic end-of-utterance model. Set to `None` to disable. |
 
-Set `auto_truncate` to `True` to truncate the input audio buffer automatically when speech stops.
+Set `auto_truncate` to `True` to truncate an interrupted response in the conversation history to the part the caller heard. For details, see [Handle voice interruptions in chat history](../../../ai-services/speech-service/how-to-voice-live-auto-truncation).
 
 ```python
 from azure.ai.projects.models import (
@@ -379,8 +349,8 @@ Set `model` to a transcription model name, such as `azure-speech`, `whisper-1`, 
 
 Two Foundry extensions help with domain vocabulary:
 
-- `phrase_list`: phrase hints that bias recognition toward domain terms, such as product names.
-- `custom_speech`: your custom speech deployments, keyed by locale.
+- `phrase_list`: phrase hints that help the model recognize domain terms, such as product names. See MAI Transcribe phrase list limits.
+- `custom_speech`: endpoint IDs of your deployed custom speech models, keyed by locale.
 
 ```python
 from azure.ai.projects.models import (
@@ -425,16 +395,16 @@ Reference: [Azure AI Projects client library for Python](https://aka.ms/azsdk/az
 
 The `output_modalities` setting defaults to `["audio"]`. Add `text` when your client also renders the transcript. Use `animation` and `avatar` only when you configure an avatar.
 
-## Configure telephone soundscape
+## Configure soundscape
 
-`soundscape` adds background ambience and event cues to telephone calls.
+The `soundscape` setting adds background ambience and event cues to telephone calls and real-time WebRTC sessions.
 
 | Track | Playback when configured |
 | --- | --- |
 | `background` | Loops during caller speech, agent speech, silence, and tool execution. |
 | `working` | Loops after a delay while a non-call-control tool is pending and no speech or another cue is queued or playing. |
 | `opening` | Plays once before the first agent speech. Caller speech can interrupt it. |
-| `transfer` | Plays after announcement speech finishes and before a committed call transfer. |
+| `transfer` | Plays on telephone calls after announcement speech finishes and before a committed call transfer. Ignored on WebRTC sessions. |
 | `closing` | Plays after farewell speech finishes and before a committed session end. |
 
 Supported built-in sounds are `office`, `call_center`, `busy_street`, `people_talking`, `street_and_metro_station`, `ding1`, and `ding2`. Custom audio sources aren't supported.
@@ -472,9 +442,9 @@ Reference: [Azure AI Projects client library for Python](https://aka.ms/azsdk/az
 
 Omit a track to disable it, or set `definition.soundscape = VoiceAgentSoundscapeConfig()` to disable all tracks. Don't use `null` or empty track objects. Setting `gain` to 0 only mutes a track; its scheduling and cue duration still apply.
 
-Save the complete desired definition as a new agent version, then test it with a new [telephone call](voice-agent-telephony-channels). Existing calls keep their configuration; `session.update` can't override soundscape.
+Save the complete desired definition as a new agent version, then test it with a new [telephone call](voice-agent-telephony-channels) or [WebRTC session](connect-voice-agent-webrtc). Existing sessions keep their configuration; session overrides and `session.update` can't change soundscape.
 
-Browser WebRTC, direct WebSocket, and playground sessions don't render these sounds. Saved conversation recordings don't include them.
+WebRTC soundscape applies to real-time voice agents on managed and self-deployed models, except when an avatar is active on the session. Direct WebSocket sessions don't render soundscape, and GPT-Live definitions don't support it. Saved conversation recordings capture speech only and don't include soundscape audio.
 
 ## Configure post-call delivery
 
@@ -746,17 +716,17 @@ The Azure semantic types share these options:
 | --- | --- |
 | `Threshold` | Activation sensitivity, from 0 to 1. Raise it in noisy environments. |
 | `PrefixPadding` | Audio kept before detected speech. |
-| `SilenceDuration` | Silence required before the turn ends. Increase it when callers pause often. |
+| `SilenceDuration` | Silence required before the turn ends. Defaults to 500 milliseconds. Increase it when callers pause often. |
 | `IdleTimeout` | Maximum idle time before the detector ends the turn. |
 | `SpeechDuration` | Minimum speech needed to trigger detection. |
-| `RemoveFillerWords` | Drops filler words from transcription. Defaults to `false`. |
+| `RemoveFillerWords` | Ignores filler words while the agent is speaking. Defaults to `false`. |
 | `CreateResponseEnabled` | Creates a response automatically when speech stops. Defaults to `true`. |
 | `InterruptResponseEnabled` | Lets caller speech interrupt the agent. Defaults to `true`. |
 | `EndOfUtteranceDetection` | Adds a semantic end-of-utterance model. |
 
 Turn detection duration properties, such as `PrefixPadding` and `SilenceDuration`, use `TimeSpan`. The SDK serializes them as milliseconds.
 
-Set `AutoTruncate` to `true` on the turn-detection configuration to truncate the input audio buffer automatically when speech stops.
+Set `AutoTruncate` to `true` on the turn-detection configuration to truncate an interrupted response in the conversation history to the part the caller heard. For details, see [Handle voice interruptions in chat history](../../../ai-services/speech-service/how-to-voice-live-auto-truncation).
 
 ```csharp
 using Azure.AI.Projects.Agents;
@@ -792,8 +762,8 @@ Set `inputAudio.EchoCancellation` to a `VoiceAgentEchoCancellation` instance whe
 
 Two Foundry extensions help with domain vocabulary:
 
-- `PhraseList`: phrase hints that bias recognition toward domain terms, such as product names.
-- `CustomSpeech`: your custom speech deployments, keyed by locale.
+- `PhraseList`: phrase hints that help the model recognize domain terms, such as product names. See MAI Transcribe phrase list limits.
+- `CustomSpeech`: endpoint IDs of your deployed custom speech models, keyed by locale.
 
 ```csharp
 using Azure.AI.Projects.Agents;
@@ -839,16 +809,16 @@ Add `VoiceAgentAudioTimestampType.Word` to `OutputAudioTimestampTypes` when your
 
 `OutputModalities` defaults to audio. To request both audio and text, add `VoiceOutputModality.Audio` and `VoiceOutputModality.Text` to the collection. Use `Animation` and `Avatar` only when you configure an avatar.
 
-## Configure telephone soundscape
+## Configure soundscape
 
-`Soundscape` adds background ambience and event cues to telephone calls.
+The `Soundscape` property adds background ambience and event cues to telephone calls and real-time WebRTC sessions.
 
 | Property | Playback when configured |
 | --- | --- |
 | `Background` | Loops during caller speech, agent speech, silence, and tool execution. |
 | `Working` | Loops after a delay while a non-call-control tool is pending and no speech or another cue is queued or playing. |
 | `Opening` | Plays once before the first agent speech. Caller speech can interrupt it. |
-| `Transfer` | Plays after announcement speech finishes and before a committed call transfer. |
+| `Transfer` | Plays on telephone calls after announcement speech finishes and before a committed call transfer. Ignored on WebRTC sessions. |
 | `Closing` | Plays after farewell speech finishes and before a committed session end. |
 
 Choose a `VoiceAgentSoundscapeSound` value: `Office`, `CallCenter`, `BusyStreet`, `PeopleTalking`, `StreetAndMetroStation`, `Ding1`, or `Ding2`. Custom audio sources aren't supported.
@@ -884,9 +854,9 @@ Reference: [VoiceAgentSoundscapeConfiguration](https://github.com/Azure/azure-sd
 
 Omit a track to disable it, or set `definition.Soundscape = new VoiceAgentSoundscapeConfiguration()` to disable all tracks. Don't send JSON `null` or empty track objects. Setting `Gain` to 0 only mutes a track; its scheduling and cue duration still apply.
 
-Save the complete desired definition as a new agent version, then test it with a new [telephone call](voice-agent-telephony-channels). Existing calls keep their configuration; `session.update` can't override soundscape.
+Save the complete desired definition as a new agent version, then test it with a new [telephone call](voice-agent-telephony-channels) or [WebRTC session](connect-voice-agent-webrtc). Existing sessions keep their configuration; session overrides and `session.update` can't change soundscape.
 
-Browser WebRTC, direct WebSocket, and playground sessions don't render these sounds. Saved conversation recordings don't include them.
+WebRTC soundscape applies to real-time voice agents on managed and self-deployed models, except when an avatar is active on the session. Direct WebSocket sessions don't render soundscape, and GPT-Live definitions don't support it. Saved conversation recordings capture speech only and don't include soundscape audio.
 
 ## Configure post-call delivery
 
@@ -1175,15 +1145,15 @@ The Azure semantic types share these options:
 | --- | --- |
 | `threshold` | Activation sensitivity, from 0 to 1. Raise it in noisy environments. |
 | `prefix_padding_ms` | Audio kept before detected speech. |
-| `silence_duration_ms` | Silence required before the turn ends. Increase it when callers pause often. |
+| `silence_duration_ms` | Silence required before the turn ends. Defaults to 500 milliseconds. Increase it when callers pause often. |
 | `idle_timeout_ms` | Maximum idle time before the detector ends the turn. |
 | `speech_duration_ms` | Minimum speech needed to trigger detection. |
-| `remove_filler_words` | Drops filler words from transcription. Defaults to `false`. |
+| `remove_filler_words` | Ignores filler words while the agent is speaking. Defaults to `false`. |
 | `create_response` | Creates a response automatically when speech stops. Defaults to `true`. |
 | `interrupt_response` | Lets caller speech interrupt the agent. Defaults to `true`. |
 | `end_of_utterance_detection` | Adds a semantic end-of-utterance model. Set to `undefined` to disable. |
 
-Set `auto_truncate` to `true` to truncate the input audio buffer automatically when speech stops.
+Set `auto_truncate` to `true` to truncate an interrupted response in the conversation history to the part the caller heard. For details, see [Handle voice interruptions in chat history](../../../ai-services/speech-service/how-to-voice-live-auto-truncation).
 
 ```javascript
 /** @type {import("@azure/ai-projects").VoiceAgentAudioInputConfig} */
@@ -1225,8 +1195,8 @@ Set `model` to a transcription model name, such as `azure-speech`, `whisper-1`, 
 
 Two Foundry extensions help with domain vocabulary:
 
-- `phrase_list`: phrase hints that bias recognition toward domain terms, such as product names.
-- `custom_speech`: your custom speech deployments, keyed by locale.
+- `phrase_list`: phrase hints that help the model recognize domain terms, such as product names. See MAI Transcribe phrase list limits.
+- `custom_speech`: endpoint IDs of your deployed custom speech models, keyed by locale.
 
 ```javascript
 inputAudio.transcription = {
@@ -1264,16 +1234,16 @@ Reference: [Configure a voice agent JavaScript sample](https://github.com/micros
 
 The `output_modalities` setting defaults to `["audio"]`. Add `text` when your client also renders the transcript. Use `animation` and `avatar` only when you configure an avatar.
 
-## Configure telephone soundscape
+## Configure soundscape
 
-`soundscape` adds background ambience and event cues to telephone calls.
+The `soundscape` setting adds background ambience and event cues to telephone calls and real-time WebRTC sessions.
 
 | Track | Playback when configured |
 | --- | --- |
 | `background` | Loops during caller speech, agent speech, silence, and tool execution. |
 | `working` | Loops after a delay while a non-call-control tool is pending and no speech or another cue is queued or playing. |
 | `opening` | Plays once before the first agent speech. Caller speech can interrupt it. |
-| `transfer` | Plays after announcement speech finishes and before a committed call transfer. |
+| `transfer` | Plays on telephone calls after announcement speech finishes and before a committed call transfer. Ignored on WebRTC sessions. |
 | `closing` | Plays after farewell speech finishes and before a committed session end. |
 
 Supported built-in sounds are `office`, `call_center`, `busy_street`, `people_talking`, `street_and_metro_station`, `ding1`, and `ding2`. Custom audio sources aren't supported.
@@ -1304,9 +1274,9 @@ Reference: [Azure AI Projects client library for JavaScript](https://aka.ms/azsd
 
 Omit a track to disable it, or set `definition.soundscape = {}` to disable all tracks. Don't use `null` or empty track objects. Setting `gain` to 0 only mutes a track; its scheduling and cue duration still apply.
 
-Save the complete desired definition as a new agent version, then test it with a new [telephone call](voice-agent-telephony-channels). Existing calls keep their configuration; `session.update` can't override soundscape.
+Save the complete desired definition as a new agent version, then test it with a new [telephone call](voice-agent-telephony-channels) or [WebRTC session](connect-voice-agent-webrtc). Existing sessions keep their configuration; session overrides and `session.update` can't change soundscape.
 
-Browser WebRTC, direct WebSocket, and playground sessions don't render these sounds. Saved conversation recordings don't include them.
+WebRTC soundscape applies to real-time voice agents on managed and self-deployed models, except when an avatar is active on the session. Direct WebSocket sessions don't render soundscape, and GPT-Live definitions don't support it. Saved conversation recordings capture speech only and don't include soundscape audio.
 
 ## Configure post-call delivery
 
@@ -2053,7 +2023,7 @@ The transcript model creates the conversation transcript. It doesn't replace the
 
 ##### Language
 
-Select **Auto-detect** when you don't know the spoken language before the session. Otherwise, select up to 10 expected languages. A short, accurate list reduces the set of languages the recognizer must distinguish.
+Select **Auto-detect** when you don't know the spoken language before the session. Auto-detect covers the languages listed in [Voice Live API supported languages](../../../ai-services/speech-service/voice-live-language-support?tabs=speechinput#azure-speech-to-text-supported-languages). Select a single language when callers always speak it. Select up to 10 expected languages only when callers speak languages that Auto-detect doesn't cover.
 
 Test accents and code-switching that are common for your users.
 
@@ -2066,7 +2036,7 @@ Turn on **Phrase list**, and enter values separated by commas or semicolons. Use
 - Industry terminology.
 - Alphanumeric identifiers.
 
-Phrase lists aren't supported by every real-time model combination. The portal hides or ignores controls that the selected model doesn't support.
+Phrase lists aren't supported by every real-time model combination. The portal hides or ignores controls that the selected model doesn't support. For MAI Transcribe, see phrase list limits.
 
 ##### Audio enhancement
 
@@ -2118,7 +2088,7 @@ Turn on **Interim response** to play a brief spoken acknowledgment when a respon
 - **LLM-generated messages** for a context-aware acknowledgment.
 - **Static messages** for up to three controlled phrases. You must provide at least one phrase.
 
-**Response threshold** specifies how long Foundry waits before playing the interim response. The default is 500 milliseconds; valid values are 10 through 10,000 milliseconds.
+**Response threshold** specifies how long Foundry waits before playing the interim response. When you turn on **Interim response** in the portal, the threshold starts at 500 milliseconds; valid values are 10 through 10,000 milliseconds. If you configure the interim response in code and omit the threshold, the default is 2,000 milliseconds.
 
 Use static messages when you need to control the wording. Don't use wording that implies a tool action succeeded before the tool result is available.
 
@@ -2234,7 +2204,7 @@ If the playground displays **Save the agent before starting**, save the agent be
 
 Selecting an avatar can incur separate charges. Review [Speech pricing](https://azure.microsoft.com/pricing/details/cognitive-services/speech-services/) before enabling it.
 
-Avatars apply to supported visual browser or WebRTC experiences. Telephone callers receive audio only, even when an avatar is configured.
+Avatars apply to supported visual browser or WebRTC experiences. Telephone callers receive audio only, even when an avatar is configured. Active avatars also disable configured soundscape audio on WebRTC sessions.
 
 For current availability and requirements, see [Use real-time text-to-speech avatar](/en-us/azure/ai-services/speech-service/text-to-speech-avatar/real-time-synthesis-avatar).
 

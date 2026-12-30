@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: Bulgaria passport number entity definition | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-bulgaria-passport-number
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2023-09-13T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sit-definitions
-ms.collection:
-- purview-compliance
-recommendations: false
 description: Bulgaria passport number sensitive information type entity definition.
-locale: en-us
-document_id: dafb3168-4fbc-6528-90ce-a24f1b718ec0
-document_version_independent_id: dafb3168-4fbc-6528-90ce-a24f1b718ec0
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-defn-bulgaria-passport-number.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-defn-bulgaria-passport-number
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-defn-bulgaria-passport-number.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8b896464-3b7d-4e1f-84b0-9bb45aeb5f64
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b1d2d671-9549-46e8-918c-24349120dbf5
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-bulgaria-passport-number
 platformId: 476b2ad6-cb20-9091-ccb0-40c12ca28600
 ---
 
-# Bulgaria passport number entity definition | Microsoft Learn
+# Bulgaria passport number entity definition
 
 ## Format
 

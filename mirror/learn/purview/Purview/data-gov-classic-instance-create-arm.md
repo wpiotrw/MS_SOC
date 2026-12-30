@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: 'Quickstart: Create a Microsoft Purview (formerly Azure Purview) account using an ARM Template | Microsoft Learn'
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-gov-classic-instance-create-arm
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: blessonj
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-governance
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Learn how to create a Microsoft Purview (formerly Azure Purview) account using an ARM Template.
-locale: en-us
-document_id: 47786748-d7d3-34a5-9a9d-ae803309119f
-document_version_independent_id: 47786748-d7d3-34a5-9a9d-ae803309119f
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-gov-classic-instance-create-arm.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-interactive_type: azurepowershell
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-gov-classic-instance-create-arm
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-gov-classic-instance-create-arm.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-gov-classic-instance-create-arm
 platformId: 4647e1ee-44e0-ec70-7e7e-669aa6d0679d
 ---
 
-# Quickstart: Create a Microsoft Purview (formerly Azure Purview) account using an ARM Template | Microsoft Learn
+# Quickstart: Create a Microsoft Purview (formerly Azure Purview) account using an ARM Template
 
 Important
 

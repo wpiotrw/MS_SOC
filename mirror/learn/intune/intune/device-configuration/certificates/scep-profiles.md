@@ -1,51 +1,11 @@
 ---
-layout: Conceptual
 title: Use SCEP Certificate Profiles with Microsoft Intune - Microsoft Intune | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/intune/device-configuration/certificates/scep-profiles
-author: sdeines-msft
-ms.author: sdeines
-breadcrumb_path: /intune/breadcrumb/toc.json
-uhfHeaderId: MSDocsHeader-Intune
-feedback_system: Standard
-ms.service: microsoft-intune
-ms.collection:
-- M365-identity-device-management
-- certificates
-- sub-certificates
-ms.reviewer: wicale
-ms.subservice: configuration
 description: Create and assign Simple Certificate Enrollment Protocol (SCEP) certificate profiles with Microsoft Intune.
-ms.date: 2026-11-10T00:00:00.0000000Z
-ms.topic: how-to
-locale: en-us
-document_id: 8263ad92-6fb8-7020-800a-10a27d031e99
-document_version_independent_id: 8263ad92-6fb8-7020-800a-10a27d031e99
-original_content_git_url: https://github.com/MicrosoftDocs/memdocs-pr/blob/live/intune/device-configuration/certificates/scep-profiles.md
-site_name: Docs
-depot_name: MSDN.memdocs
-page_type: conceptual
-toc_rel: ../../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/MSDN.memdocs/{branchName}{pdfName}
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: device-configuration/certificates/scep-profiles
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: intune/device-configuration/certificates/scep-profiles.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/a72e95ff-4b4f-4cc1-90c6-7dcba67ff05f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b1cfdec6-b0c3-4209-818c-736879856e0e
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/24dc3ccd-591a-4415-a1fe-8759afafcb12
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/2d0723c1-cf38-4c30-ab3d-5df787b33270
+canonicalUrl: https://learn.microsoft.com/en-us/intune/device-configuration/certificates/scep-profiles
 platformId: de4ecdc5-e836-f9cf-7486-46fa8845f902
 ---
 
-# Use SCEP Certificate Profiles with Microsoft Intune - Microsoft Intune | Microsoft Learn
+# Use SCEP Certificate Profiles with Microsoft Intune - Microsoft Intune
 
 After you [configure your infrastructure](../../fundamentals/certificates/scep-infrastructure) to support Simple Certificate Enrollment Protocol (SCEP) certificates, you can create and assign SCEP certificate profiles to users and devices in Intune.
 
@@ -455,6 +415,14 @@ To avoid service disruption, complete the following steps in the Microsoft Intun
 12. In **Review + create**, review your settings. When you select **Create**, your changes are saved, and the profile is assigned. The policy is also shown in the profiles list.
 
 ### Avoid certificate signing requests with escaped special characters
+
+Important
+
+To prevent a resolved value from adding unintended relative distinguished name (RDN) components to the certificate subject, a value is rejected if it contains `=` together with `+`, `,`, or `;`.
+
+For example, `Alice+OU=Ops`, `Alice,OU=Ops`, and `Alice;OU=Ops` are rejected. Enclosing values in double quotes does not work around this restriction.
+
+This character-combination restriction does not apply to the distinguished-name value supplied by `{{OnPrem_Distinguished_Name}}`. Other subject values remain subject to the restriction, and normal distinguished-name validation still applies.
 
 There's a known issue for SCEP and PKCS certificate requests that include a Subject Name (CN) with one or more of the following special characters as an escaped character. Subject names that include one of the special characters as an escaped character result in a CSR with an incorrect subject name. An incorrect subject name results in the Intune SCEP challenge validation failing and no certificate issued.
 

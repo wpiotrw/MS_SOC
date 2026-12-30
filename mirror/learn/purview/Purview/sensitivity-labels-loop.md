@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Use sensitivity labels with Microsoft Loop | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sensitivity-labels-loop
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: TracyP
-author: MSFTTracyP
-ms.reviewer: taminecm
-manager: laurawi
-audience: Admin
-ms.topic: article
-ms.date: 2026-03-31T00:00:00.0000000Z
-ms.service: purview
-ms.subservice: purview-information-protection
-ms.collection:
-- purview-compliance
-- SPO_Content
-search.appverid:
-- MOE150
-- MET150
 description: Learn how Microsoft Loop supports sensitivity labels to protect Loop components, pages, and workspaces.
-locale: en-us
-document_id: e75745bc-e0f0-16f1-84ee-66100f2e0a63
-document_version_independent_id: e75745bc-e0f0-16f1-84ee-66100f2e0a63
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sensitivity-labels-loop.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sensitivity-labels-loop
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sensitivity-labels-loop.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/0850fefd-e402-4507-ae98-46cfdfc2e16c
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/6ecf98a5-97c7-4249-b209-a9d9e42633a0
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sensitivity-labels-loop
 platformId: 0facc739-c58b-2295-b531-530c0182d116
 ---
 
-# Use sensitivity labels with Microsoft Loop | Microsoft Learn
+# Use sensitivity labels with Microsoft Loop
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

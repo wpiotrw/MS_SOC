@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Use priority cleanup to expedite the permanent deletion of sensitive information from mailboxes | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/priority-cleanup-exchange
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.reviewer: joagarwal
-ms.date: 2025-12-03T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.collection:
-- purview-compliance
-search.appverid:
-- MOE150
-- MET150
 description: Use priority cleanup to expedite the permanent deletion of sensitive information from mailboxes, even if they have existing holds for retention or eDiscovery.
-ms.subservice: purview-data-lifecycle-management
-locale: en-us
-document_id: 6245da81-a906-b604-4e77-ad38113cab80
-document_version_independent_id: 6245da81-a906-b604-4e77-ad38113cab80
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/priority-cleanup-exchange.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: priority-cleanup-exchange
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/priority-cleanup-exchange.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7428317a-e6c2-4461-ad3e-8a8ad3608734
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e4f59707-f107-48f2-8d75-0afd91868cd7
+canonicalUrl: https://learn.microsoft.com/en-us/purview/priority-cleanup-exchange
 platformId: 9d435151-a9a9-1ac8-1d83-1158f4bbaefe
 ---
 
-# Use priority cleanup to expedite the permanent deletion of sensitive information from mailboxes | Microsoft Learn
+# Use priority cleanup to expedite the permanent deletion of sensitive information from mailboxes
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Disposition of content | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/disposition
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.date: 2026-07-22T00:00:00.0000000Z
-ai-usage: ai-assisted
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-records-management
-ms.collection:
-- purview-compliance
-ms.custom:
-- admindeeplinkMAC
-- sfi-ga-nochange
-- sfi-image-nochange
-- msecd-doc-authoring-1017
-search.appverid:
-- MOE150
-- MET150
 description: Monitor and manage the disposal of content for when you use a disposition review or items marked as records are automatically deleted according to the settings you configured.
-locale: en-us
-document_id: 20c944a1-e58b-9ef0-e167-6a10b3a0a58e
-document_version_independent_id: 20c944a1-e58b-9ef0-e167-6a10b3a0a58e
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/disposition.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: disposition
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/disposition.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/disposition
 platformId: 078ffe10-20e3-23b9-ef55-aaf7641cdfca
 ---
 
-# Disposition of content | Microsoft Learn
+# Disposition of content
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

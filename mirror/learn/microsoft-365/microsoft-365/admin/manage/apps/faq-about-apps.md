@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: FAQ about Microsoft Copilot Managed Runtime - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/faq-about-apps?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
+title: FAQ about Microsoft Copilot Managed Runtime | Microsoft Learn
 description: Get answers to common administrator questions about Microsoft Copilot Managed Runtime, including environments, routing, app building controls, governance, monitoring, and sharing.
-ms.date: 2026-11-17T00:00:00.0000000Z
-author: mihaelablendea
-manager: zoraz
-ms.author: mihaelab
-ms.reviewer: mkaur
-ms.topic: overview
-ms.service: microsoft-365
-ms.subservice: managed-apps-admin
-ai-usage: ai-assisted
-locale: en-us
-document_id: 12f7ecea-894f-43ff-7986-f3d0222825ce
-document_version_independent_id: 12f7ecea-894f-43ff-7986-f3d0222825ce
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/manage/apps/faq-about-apps.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/manage/apps/faq-about-apps
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
-monikers:
-- o365-21vianet
-- o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/manage/apps/faq-about-apps.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f
+canonicalUrl: https://learn.microsoft.com/en-us/copilot/managed-runtime/admin/apps/faq-about-apps
 platformId: 95be2335-c6f4-6697-810a-4454edf8ee94
 ---
 
-# FAQ about Microsoft Copilot Managed Runtime - Microsoft 365 admin | Microsoft Learn
+# FAQ about Microsoft Copilot Managed Runtime
 
 This article answers common administrator questions about Microsoft Copilot Managed Runtime. For questions about licenses and Copilot Credits, see [Copilot Managed Runtime licensing FAQ](licensing-faq).
 
@@ -136,7 +90,7 @@ Based on what you find, you can:
 
 Yes. You can share an app directly with specific users or groups, including Microsoft Entra security groups, or through a **People in your organization** link. Direct sharing supports multiple recipients.
 
-Sharing grants access to the app, but it doesn't grant access to the app's underlying data. Recipients still need the appropriate source permissions and connections. You can revoke direct access or a sharing link later. For more information, see [Share your app](../../../copilot-managed-runtime/developer/apps/share-app).
+Sharing grants access to the app, but it doesn't grant access to the app's underlying data. Recipients still need the appropriate source permissions and connections. You can revoke direct access or a sharing link later. For more information, see [Share your app](../../developer/apps/share-app).
 
 ## What controls can administrators use to manage app sharing?
 

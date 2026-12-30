@@ -1,62 +1,11 @@
 ---
-layout: Conceptual
 title: Data Loss Prevention policy tips reference | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-policy-tips-reference
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords: CSH
-ms.author: joibarr
-author: k-reagle
-manager: laurawi
-ms.date: 2026-11-30T00:00:00.0000000Z
-ai-usage: ai-assisted
-audience: Admin
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-search.appverid:
-- SPO160
-- MET150
-ms.assetid: 6501b5ef-6bf7-43df-b60d-f65781847d6c
-ms.collection:
-- purview-compliance
-- SPO_Content
-recommendations: false
 description: Learn how to add a policy tip to a data loss prevention (DLP) policy notify a user that they're working with content that conflicts with a DLP policy.
-ms.custom: seo-marvel-apr2021, msecd-doc-authoring-1032
-locale: en-us
-document_id: df40ebef-197d-85f5-7ef6-53cd6eaf106f
-document_version_independent_id: df40ebef-197d-85f5-7ef6-53cd6eaf106f
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-policy-tips-reference.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-policy-tips-reference
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-policy-tips-reference.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/3e34b70d-bca0-4369-a01b-71d1edfd427b
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8ca32b3f-fa14-46df-b09a-9c4a591d6396
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-2PlusCloud:
-- Azure
-- M365
-- Power
-__autotagging_hash:
-- 943AD37FB907664940CDE709E4050C0CBFF9CCDB331BE2FD81B851A161BB7925
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-policy-tips-reference
 platformId: 7ce3ff35-0613-61b7-a67e-f2f4b2ad9558
 ---
 
-# Data Loss Prevention policy tips reference | Microsoft Learn
+# Data Loss Prevention policy tips reference
 
 Tip
 

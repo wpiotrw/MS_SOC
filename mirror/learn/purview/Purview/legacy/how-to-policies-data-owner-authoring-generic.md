@@ -1,45 +1,11 @@
 ---
-layout: Conceptual
 title: Authoring and publishing Data owner policies (preview) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-policies-data-owner-authoring-generic
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Step-by-step guide on authoring and publishing Data owner policies in Microsoft Purview so users or groups in your enterprise can read or modify data assets.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: vlrodrig
-ms.service: purview
-ms.subservice: purview-data-governance-classic
-ms.topic: how-to
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: sfi-image-nochange, msecd-doc-authoring-1030
-locale: en-us
-document_id: 052ea4bd-9405-9805-bf6e-a84fcd8a4441
-document_version_independent_id: 052ea4bd-9405-9805-bf6e-a84fcd8a4441
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/legacy/how-to-policies-data-owner-authoring-generic.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: legacy/how-to-policies-data-owner-authoring-generic
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/legacy/how-to-policies-data-owner-authoring-generic.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-policies-data-owner-authoring-generic
 platformId: cf8f8ad2-2517-da56-1877-3b7ed0e14904
 ---
 
-# Authoring and publishing Data owner policies (preview) | Microsoft Learn
+# Authoring and publishing Data owner policies (preview)
 
 Important
 

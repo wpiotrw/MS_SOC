@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Windows 11, version 25H2 known issues and notifications | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-25h2
-breadcrumb_path: /windows/release-health/breadcrumb/toc.json
-uhfHeaderId: MSDocsHeader-Windows
-feedback_system: None
-adobe-target: true
 description: View announcements and review known issues and fixes for Windows 11, version 25H2
-keywords:
-- Windows 11
-- issues
-- fixes
-- announcements
-- advisories
-- Windows 11, version 25H2
-ms.service: windows-11
-ms.topic: release-notes
-ms.mktglfcycl: deploy
-ms.sitesec: library
-ms.localizationpriority: medium
-ms.author: direek
-author: WindowsCommunications
-ms.date: 2026-12-04T00:00:00.0000000Z
-locale: en-us
-document_id: 23a22fef-6025-c344-f03d-d8b2b87db03f
-document_version_independent_id: 23a22fef-6025-c344-f03d-d8b2b87db03f
-original_content_git_url: https://github.com/MicrosoftDocs/windows-release-pr/blob/live/windows/release-information/status-windows-11-25H2.md
-site_name: Docs
-depot_name: TechNet.rel-info
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: status-windows-11-25h2
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: windows/release-information/status-windows-11-25H2.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/19ec6774-09b8-473e-a17e-b17b518bbad7
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ade36b61-c646-4bd8-87ee-f3a843461962
+canonicalUrl: https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-25h2
 platformId: a266b635-a4c6-9c45-d46b-83459037ab56
 ---
 
-# Windows 11, version 25H2 known issues and notifications | Microsoft Learn
+# Windows 11, version 25H2 known issues and notifications
 
 Find information on known issues and the status of the Windows 11, version 25H2 rollout. For immediate help with Windows update issues, [click here](ms-contact-support://smc-to-emerald/knownissues/) if you are using a Windows device to open the Get Help app or go to [support.microsoft.com](https://support.microsoft.com/). Follow [@WindowsUpdate](https://twitter.com/windowsupdate) on X for Windows release health updates. If you are an IT administrator and want to programmatically get information from this page, use the [Windows Updates API in Microsoft Graph](/en-us/graph/api/resources/windowsupdates-product?view=graph-rest-beta).
 
@@ -55,7 +13,7 @@ Find information on known issues and the status of the Windows 11, version 25H2 
 
 [Windows 11, version 26H2](https://aka.ms/how-to-get-26H2) is now available for all eligible devices. We recommend updating to version 26H2 to stay up to date, secure, and productive. 
 
-You can check for the update by going to **Settings **&gt;** Windows Update** and selecting [**Check for Windows updates**](https://support.microsoft.com/windows/deployment/updates-lifecycle/install-windows-updates). If Windows 11, version 26H2 is available for your device, select **Download & install**. If you want updates to be installed as soon as they’re available, turn on [**Get the latest updates as soon as they’re available**](https://support.microsoft.com/windows/get-windows-updates-as-soon-as-they-re-available-for-your-device-cad7b32b-001e-435b-9110-f18309b54168).
+You can check for the update by going to **Settings** &gt; **Windows Update** and selecting [**Check for Windows updates**](https://support.microsoft.com/windows/deployment/updates-lifecycle/install-windows-updates). If Windows 11, version 26H2 is available for your device, select **Download & install**. If you want updates to be installed as soon as they’re available, turn on [**Get the latest updates as soon as they’re available**](https://support.microsoft.com/windows/get-windows-updates-as-soon-as-they-re-available-for-your-device-cad7b32b-001e-435b-9110-f18309b54168).
 
 For more details on how to install Windows 11, version 26H2, [watch this video](https://aka.ms/video/W11/how-to-get-26H2).
 
@@ -74,19 +32,65 @@ See open issues, content updated in the last 30 days, and information on [safegu
 
 | Summary | Originating update | Status | Last updated |
 | --- | --- | --- | --- |
-| **Windows might not start on devices with old versions of the PxHlpa64.sys driver**Affected devices might restart repeatedly or open the Windows recovery screen. | OS Build 26200.9818[KB5127936](https://support.microsoft.com/help/5127936)2026-10-28 | Confirmed | 2026-12-02 19:35 PT |
-| **SQL Server linked server connections might remain open**Connections to external databases such as Oracle and PostgreSQL can accumulate over time | OS Build 26200.9711[KB5127648](https://support.microsoft.com/help/5127648)2026-10-13 | Confirmed | 2026-11-23 18:35 PT |
-| **USB audio devices might fail to start or produce no sound**Some USB Audio Class 1.0 devices display Code 10 or fail in multichannel audio modes after installing the Sept. 8 update | OS Build 26200.9445[KB5124008](https://support.microsoft.com/help/5124008)2026-09-08 | Resolved[KB5132061](https://support.microsoft.com/help/5132061) | 2026-11-10 10:27 PT |
+| **December 2026 security update might fail with error 0x800f081f**Devices encountering this error will initiate an automatic repair, allowing updates to install successfully. | OS Build 26200.10248[KB5135566](https://support.microsoft.com/help/5135566)2026-12-08 | Mitigated | 2026-12-18 15:24 PT |
+| **Bluetooth hands-free calling might fail after installing Windows updates**Bluetooth pairing succeeds, but hands-free audio endpoints might be missing or unavailable | OS Build 26200.10248[KB5135566](https://support.microsoft.com/help/5135566)2026-12-08 | Resolved[KB5143899](https://support.microsoft.com/help/5143899) | 2026-12-11 16:47 PT |
+| **Windows might not start on devices with old versions of the PxHlpa64.sys driver**Affected devices might restart repeatedly or open the Windows recovery screen. | OS Build 26200.9818[KB5127936](https://support.microsoft.com/help/5127936)2026-10-28 | Resolved[KB5135566](https://support.microsoft.com/help/5135566) | 2026-12-08 14:33 PT |
+| **SQL Server linked server connections might remain open**Connections to external databases such as Oracle and PostgreSQL can accumulate over time | OS Build 26200.9711[KB5127648](https://support.microsoft.com/help/5127648)2026-10-13 | Resolved[KB5135566](https://support.microsoft.com/help/5135566) | 2026-12-08 10:16 PT |
+| **Task Manager might display incorrect CPU speed after Windows updates**The displayed CPU speed might remain at the processor's base frequency instead of reflecting its actual operating speed. | OS Build 26200.10075[KB5132057](https://support.microsoft.com/help/5132057)2026-11-19 | Confirmed | 2026-12-11 18:10 PT |
 
 ## Issue details
 
 ### December 2026
 
+#### December 2026 security update might fail with error 0x800f081f
+
+| **Status** | **Originating update** | **History** |
+| --- | --- | --- |
+ Mitigated | OS Build 26200.10248[KB5135566](https://support.microsoft.com/help/5135566)2026-12-08 | Last updated: 2026-12-18, 15:24 PTOpened: 2026-12-11, 17:35 PT |
+
+Some Windows devices might repeatedly fail to install the December 2026 security update ([KB5135566](https://support.microsoft.com/help/5135566)) and later updates. Affected devices might successfully download the December update but encounter error 0x800f081f during installation. In some cases, installation might progress to 99% before failing. These devices had previously successfully installed the October 2026 preview update ([KB5127936](https://support.microsoft.com/help/5127936)).
+
+**Workaround:** Devices that encounter this issue now initiate an automatic repair through Windows Update, allowing updates to be installed successfully.
+
+If your device is not repaired automatically, you can use a built-in Windows Update recovery option to repair Windows without removing your apps, personal files, or settings. Windows will download and apply a repair update for your current version*.* To do this, select **Start** &gt; **Settings** &gt; **System** &gt; **Recovery**. Under **Fix problems using Windows Update**, select **Reinstall now.**
+
+If this option is not available, see [Fix issues by reinstalling the current version of Windows](https://support.microsoft.com/windows/deployment/install-upgrade/fix-issues-by-reinstalling-the-current-version-of-windows) for more details.
+
+**Next steps**: Microsoft plans to resolve the problem that is triggering the installation error in a future Windows update. More information will be provided when it becomes available.
+
+**Affected platforms:**
+
+- ​Client: Windows 11, version 26H2; Windows 11, version 25H2; Windows 11, version 24H2
+- ​Server: None
+
+Back to top
+
+#### Bluetooth hands-free calling might fail after installing Windows updates
+
+| **Status** | **Originating update** | **History** |
+| --- | --- | --- |
+ Resolved [KB5143899](https://support.microsoft.com/help/5143899) | OS Build 26200.10248[KB5135566](https://support.microsoft.com/help/5135566)2026-12-08 | Resolved: 2026-12-11, 14:00 PTOpened: 2026-12-09, 21:20 PT |
+
+After installing the December 2026 Windows security update ([KB5135566](https://support.microsoft.com/help/5135566)), some Windows devices might experience issues with Bluetooth Hands-Free Profile (HFP) functionality, preventing users from making or receiving calls through applications that rely on Bluetooth hands-free connectivity. Affected devices might successfully pair and connect to Bluetooth phones, but hands-free calling functionality might remain unavailable. Bluetooth audio devices like speakers and headphones are not impacted.
+
+This issue affects applications that rely on Bluetooth hands-free calling, including Microsoft Phone Link. When using Phone Link with Android phones or iPhones, users might encounter an error message similar to "We couldn't connect to your mobile device" in the Calls tab, or find that the dial pad is unavailable. Other Phone Link features, such as messaging and notifications, are expected to function normally.
+
+**Resolution**: This issue was resolved by Windows updates released December 11, 2026 ([KB5143899](https://support.microsoft.com/help/5143899)), and later. We recommend you install the latest security update for your device as it contains important improvements and issue resolutions, including this one. 
+
+If you install an update released December 11, 2026 or later, you do not need to use a workaround for this issue. If you are using an update released before this date, and have this issue, a temporary mitigation is available for IT administrators. To apply this mitigation in your organization, please contact [Microsoft Support for business](https://support.serviceshub.microsoft.com/supportforbusiness/onboarding).
+
+**Affected platforms:**
+
+- ​Client: Windows 11, version 26H2; Windows 11, version 26H1; Windows 11, version 25H2; Windows 11, version 24H2
+- ​Server: None
+
+Back to top
+
 #### Windows might not start on devices with old versions of the PxHlpa64.sys driver
 
 | **Status** | **Originating update** | **History** |
 | --- | --- | --- |
- Confirmed | OS Build 26200.9818[KB5127936](https://support.microsoft.com/help/5127936)2026-10-28 | Last updated: 2026-12-02, 19:35 PTOpened: 2026-12-02, 19:09 PT |
+ Resolved [KB5135566](https://support.microsoft.com/help/5135566) | OS Build 26200.9818[KB5127936](https://support.microsoft.com/help/5127936)2026-10-28 | Resolved: 2026-12-08, 10:00 PTOpened: 2026-12-02, 19:09 PT |
 
 After installing Windows updates released on or after October 28, 2026 ([KB5127936](https://support.microsoft.com/help/5127936)) and restarting the device, some Windows devices with Adobe Photoshop Elements 9 or older versions of Roxio or Corel disc-burning software might not start. Affected devices might restart repeatedly, stop responding at the Windows logo, or open Automatic Repair or the Windows recovery screen.
 
@@ -96,31 +100,17 @@ Before installing Windows updates released on or after October 28, 2026 ([KB5127
 
 After updating or removing the driver, go to **Settings &gt; Windows Update**, select **Check for updates**, and install the available updates. 
 
-**Workaround:**
+**Resolution:**
 
-If Windows does not start, open the [Windows Recovery Environment](https://support.microsoft.com/windows/experience/backup-recovery/windows-recovery-environment) and select **Troubleshoot** &gt; **Advanced options** &gt; **Command Prompt**. If the device uses BitLocker Device Encryption, you might be prompted for the BitLocker recovery key.
+This issue is resolved in the December 2026 Windows security update ([KB5135566](https://support.microsoft.com/help/5135566)), and later updates, which prevent additional devices from experiencing this problem.
 
-In the Windows Recovery Environment, the drive where Windows is installed might use a different letter than it normally does. For example, the drive that is normally C: might appear as D: or E:. To find the correct drive, run the following command: 
+Devices that experienced this issue and are unable to start Windows can be recovered by installing the[Quick machine recovery](https://support.microsoft.com/windows/experience/backup-recovery/quick-machine-recovery-in-windows) update, [KB5143112](https://support.microsoft.com/help/5143112).
 
-```
-for %d in (C D E F G H I J K L M N O P Q R S T U V W Y Z) do @if exist %d:\Windows\System32\drivers\PxHlpa64.sys echo ren %d:\Windows\System32\drivers\PxHlpa64.sys PxHlpa64.sys.old
-```
+After Windows fails to start correctly multiple times, it should automatically start into the [Windows Recovery Environment](https://support.microsoft.com/windows/experience/backup-recovery/windows-recovery-environment). If your device has been configured to receive Quick machine recovery updates, the update will be downloaded and installed automatically once it enters the Windows Recovery Environment and connects to the Internet, recovering your device.
 
-This command displays a rename command for each drive where the driver is found. It does not make any changes to the device. If no result appears, PxHlpa64.sys isn't installed on the device, and this workaround doesn't apply. If the driver is not installed on the device, but you are still experiencing device restarts, please contact [Microsoft Support](https://support.serviceshub.microsoft.com/supportforbusiness/onboardinguView/~/helpSupport). 
+If Quick machine recovery has not been enabled on your device, you can manually enter the Quick machine recovery mode from within the Windows Recovery Environment by selecting **Troubleshoot** &gt; **Advanced options** &gt; **Quick machine recovery,** where it will then search for and install the update, recovering your device.For additional guidance, see [Quick Machine Recovery in Windows](https://support.microsoft.com/windows/experience/backup-recovery/quick-machine-recovery-in-windows).
 
-Next, copy the displayed command for the Windows installation you want to fix, paste it at the command prompt, and press Enter. This renames PxHlpa64.sys so that Windows does not load it during startup. 
-
-For example: 
-
-```
-ren D:\Windows\System32\drivers\PxHlpa64.sys PxHlpa64.sys.old 
-```
-
-Type **exit**, press Enter, and then select **Continue** to start Windows. 
-
-After using the recovery steps above, check the version of PxHlpa64.sys.old in **C:\Windows\System32\drivers**. To see the version, right-click the file, select **Properties**, and then select the **Details** tab. If the driver version is 3.1.16 or earlier, install the latest version of the driver. Updating the associated software to the latest version should install a compatible driver version. If you no longer use the software that installed the driver, uninstall the software from **Settings &gt; Apps &gt; Installed apps**, and then restart the device. 
-
-**Next steps:** Microsoft is working on a resolution for this issue, which is planned to be released in the coming days. More information will be provided when it becomes available. 
+**Note**: If you’ve encrypted your device, you might need to enter your [BitLocker recovery key](https://support.microsoft.com/topic/fd2b3501-a4b9-61e9-f5e6-2a545ad77b3e) when entering the Windows Recovery Environment.
 
 **Affected platforms:**
 
@@ -129,13 +119,11 @@ After using the recovery steps above, check the version of PxHlpa64.sys.old in *
 
 Back to top
 
-### November 2026
-
 #### SQL Server linked server connections might remain open
 
 | **Status** | **Originating update** | **History** |
 | --- | --- | --- |
- Confirmed | OS Build 26200.9711[KB5127648](https://support.microsoft.com/help/5127648)2026-10-13 | Last updated: 2026-11-23, 18:35 PTOpened: 2026-11-11, 15:11 PT |
+ Resolved [KB5135566](https://support.microsoft.com/help/5135566) | OS Build 26200.9711[KB5127648](https://support.microsoft.com/help/5127648)2026-10-13 | Resolved: 2026-12-08, 10:00 PTOpened: 2026-12-04, 19:36 PT |
 
 After Windows updates released October 13, 2026 ([KB5127648](https://support.microsoft.com/help/5127648)), and later are installed on server devices, connections created by SQL Server linked server queries might remain open after the queries complete. As additional queries are performed, connections to external databases can accumulate instead of closing as expected. This can slow or degrade server performance after prolonged run time.
 
@@ -143,9 +131,9 @@ This issue affects SQL Server linked server queries that use OLE DB providers to
 
 If idle connections can be identified, it is possible to manually close them in order to temporarily relieve server load. It is also possible to temporarily restore system stability by restarting the SQL service. However, these steps can also interrupt active queries or transactions, and the problem can resurface again after sufficient operation time.
 
-**Workaround:** A mitigation is available for affected enterprise devices. To apply this mitigation in your organization, contact [Microsoft Support for business](https://support.microsoft.com/contactus).
+**Resolution**: This issue was resolved by Windows updates released December 8, 2026 ([KB5135566](https://support.microsoft.com/help/5135566)), and later. We recommend you install the latest security update for your device as it contains important improvements and issue resolutions, including this one. 
 
-**Next steps**: Microsoft is working on a resolution for this issue, which is planned for a future Windows update. Additional information will be shared as soon as it becomes available.
+If you install an update released December 8, 2026 ([KB5135566](https://support.microsoft.com/help/5135566)), or later, you do not need to use a workaround for this issue. If you are using an update released before this date, and have this issue, a mitigation is available for affected enterprise devices. To apply this mitigation in your organization, contact [Microsoft Support for business](https://support.microsoft.com/contactus).
 
 **Affected platforms:**
 
@@ -154,31 +142,24 @@ If idle connections can be identified, it is possible to manually close them in 
 
 Back to top
 
-#### USB audio devices might fail to start or produce no sound
+#### Task Manager might display incorrect CPU speed after Windows updates
 
 | **Status** | **Originating update** | **History** |
 | --- | --- | --- |
- Resolved [KB5132061](https://support.microsoft.com/help/5132061) | OS Build 26200.9445[KB5124008](https://support.microsoft.com/help/5124008)2026-09-08 | Resolved: 2026-11-10, 10:00 PTOpened: 2026-11-09, 16:04 PT |
+ Confirmed | OS Build 26200.10075[KB5132057](https://support.microsoft.com/help/5132057)2026-11-19 | Last updated: 2026-12-11, 18:10 PTOpened: 2026-12-11, 17:53 PT |
 
-After installing the September 8, 2026, Windows security update ([KB5124008](https://support.microsoft.com/help/5124008)), some [USB Audio Class 1.0](/en-us/windows-hardware/drivers/audio/usb-audio-class-system-driver--usbaudio-sys-) devices might fail to start or produce audio. Affected devices might experience one or more of the following symptoms: 
+After installing the November 2026 non-security preview update ([KB5132057](https://support.microsoft.com/help/5132057)) and later updates, some Windows devices might display an incorrect CPU speed in Task Manager.
 
-- ​The device displays an error in Device Manager: "This device cannot start (Code 10).”
-- ​No audio output.
-- ​Volume controls are unresponsive or remain at zero.
-- ​Sound settings are unresponsive or unavailable.
-- ​Some devices might function in standard stereo configurations but fail when using multichannel audio features, including 8-channel or 3D audio modes. Some customers have reported that they're able to restore audio in these cases by switching to 2-channel mode. *(\*Note: This behavior is resolved in the out-of-band update released on September 14, 2026. See ****Resolution**** section below.)*
+Affected devices might show the CPU speed remaining at its base frequency or displaying a fixed low value instead of reflecting normal changes in processor frequency. Other system monitoring tools might continue to report CPU frequency changes correctly.
 
-This issue is limited to USB Audio Class 1.0 devices.
+Please note this issue is strictly with the Task Manager reading and reporting of processor speed. It does not affect actual device or CPU performance. 
 
-**Resolution: **The symptoms experienced on devices using 8-channel or 3D audio modes (last bullet point in the list of symptoms documented in this entry) are resolved in the out-of-band (OOB) update released on September 14, 2026, and updates released after this date. The remaining symptoms are resolved in the Windows security update released on November 10, 2026 ([KB5132061](https://support.microsoft.com/help/5132061)) and later updates. We recommend you install the latest security update for your device as it contains important improvements and issue resolutions, including this one. 
+**Next steps**: Microsoft is working on a resolution for this issue, which is planned for a future Windows update. Additional information will be shared as soon as it becomes available.
 
-If you are an IT administrator that contacted [Microsoft Support for Business](https://support.microsoft.com/support-for-business) to obtain an immediate workaround, you do not need to use the [Known Issue Rollback (KIR)](/en-us/troubleshoot/windows-server/installing-updates-features-roles/known-issue-rollback) or special group policy to resolve this issue.
+Affected platforms:
 
-**Affected platforms:**
-
-- ​Client: Windows 11, version 26H2; Windows 11, version 26H1; Windows 11, version 25H2; Windows 11, version 24H2; Windows 11, version 23H2; Windows 10, version 22H2; Windows 10, version 21H2; Windows 10 Enterprise LTSC 2019; Windows 10 Enterprise LTSC 2016
-
-- ​Server: Windows Server 2025; Windows Server 2022; Windows Server 2019; Windows Server 2016; Windows Server 2012 R2; Windows Server 2012
+- ​Client: Windows 11, version 26H2; Windows 11, version 26H1; Windows 11, version 25H2; Windows 11, version 24H2
+- ​Server: None
 
 Back to top
 

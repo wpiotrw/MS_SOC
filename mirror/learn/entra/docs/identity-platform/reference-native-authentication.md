@@ -1,47 +1,11 @@
 ---
-layout: Conceptual
 title: Native Authentication API V2 reference - Microsoft identity platform | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/identity-platform/reference-native-authentication
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: /entra/identity-platform/developer-support-help-options
-author: adamstoffel
-ms.author: adamstoffel
-ms.service: identity-platform
 description: Implement authorization, credential challenges, token acquisition, response handling, and diagnostics with the Native Authentication API.
-ms.subservice: external
-ms.topic: reference
-ms.custom: msecd-doc-authoring-1030
-ms.date: 2026-11-17T00:00:00.0000000Z
-ai-usage: ai-generated
-locale: en-us
-document_id: b2ed382a-68d8-13c4-5c6d-2a4f3960c74b
-document_version_independent_id: b2ed382a-68d8-13c4-5c6d-2a4f3960c74b
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/identity-platform/reference-native-authentication.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: identity-platform/reference-native-authentication
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/identity-platform/reference-native-authentication.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1ae5c491-970a-4062-8301-6336e69f9026
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5287f575-02f0-405f-92b7-800456526b0c
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f2c3e52e-3667-4e8a-bf11-20b9eaccdc8c
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://authoring-docs-microsoft.poolparty.biz/devrel/06e86142-34c2-4b94-ab9c-9477c21f7152
+canonicalUrl: https://learn.microsoft.com/en-us/entra/identity-platform/reference-native-authentication
 platformId: 6527ef1e-38af-f7ef-0b9b-8a5b5df57a5a
 ---
 
-# Native Authentication API V2 reference - Microsoft identity platform | Microsoft Learn
+# Native Authentication API V2 reference - Microsoft identity platform
 
 **Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
 
@@ -52,10 +16,6 @@ The Native Authentication API uses a response-driven flow in Microsoft Entra Ext
 For an existing V1 integration, use the [V1 API reference](reference-native-authentication-api-v1). See [Migrate from V1 to V2](how-to-migrate-native-authentication-v1-v2) for package versions, migration requirements, and SDK integration details.
 
 ## Prerequisites
-
-Important
-
-The Native Authentication API V2 is in preview. The [Native Authentication API V1](reference-native-authentication-api-v1) remains generally available. See the [Supplemental Terms of Use for Microsoft Azure Previews](https://azure.microsoft.com/support/legal/preview-supplemental-terms/) for legal terms that apply to preview features.
 
 - An external tenant and an application configured for public client and native authentication flows. See [Configure an application](how-to-native-authentication-configure-app).
 - A user flow associated with the application.
@@ -101,7 +61,7 @@ OAuth and native authentication operations use different body encodings.
 | **`Content-Type: application/x-www-form-urlencoded`** | Required for authorization challenge and token requests. |
 | **`Content-Type: application/json`** | Required for native authentication request bodies. |
 | **`Accept: application/hal+json`** | Recommended for native authentication requests. |
-| **`client-request-id: {guid}`** | Recommended. Generate a new value for each flow and retain it for diagnostics. |
+| **`client-request-id: {guid}`** | Recommended. Generate one GUID when you start a flow, reuse it for requests in that flow, and retain it for diagnostics. |
 
 ### Browser proxy requirements
 
@@ -243,7 +203,7 @@ response_type=code
 | **`client_id`** | Required application (client) ID. |
 | **`scope`** | Scopes your application requests. Include the OpenID Connect (OIDC) and resource scopes needed for the resulting tokens. |
 | **`response_type`** | `code` in this example. The endpoint returns an authorization code after authentication. |
-| **`claims`** | Optional JSON-encoded OpenID Connect claims request. |
+| **`claims`** | Optional OpenID Connect claims request. Serialize it as JSON, then form-encode that JSON string as the value of `claims`. Include it only on the initial authorization request. |
 
 When authentication is required, the response is `401 Unauthorized`, with `Content-Type: application/json`:
 
@@ -266,9 +226,25 @@ When authentication is required, the response is `401 Unauthorized`, with `Conte
 
 Sign-in and sign-up URLs are conditional. Journey links are top-level OAuth response properties, not `_links` entries. Select an advertised journey and send its token as `continuationToken` in the JSON request. Handle any policy or account-specific rejection.
 
+### Request a Conditional Access authentication context
+
+To request an authentication context in the access token during initial sign-in, include a delegated scope for the target resource in `scope` and use `claims` to request `acrs`. This example uses `c1`. Replace it with a context that's configured and published in your external tenant and targeted by a Conditional Access policy.
+
+```json
+{"access_token":{"acrs":{"essential":true,"values":["c1"]}}}
+```
+
+Add the corresponding form-encoded `claims` field to the initial `authorize-challenge` request:
+
+```text
+claims=%7B%22access_token%22%3A%7B%22acrs%22%3A%7B%22essential%22%3Atrue%2C%22values%22%3A%5B%22c1%22%5D%7D%7D%7D
+```
+
+If the policy conditions apply, the policy can require additional verification during sign-in. Follow the authentication steps returned by the service.
+
 ## Resume authorization
 
-When the current response returns `state: continue`, post the latest token to `_links.continue.href`. Don't resend the initial `client_id`, `scope`, or `claims` in this request.
+When the current response returns `state: continue`, post the latest token to `_links.continue.href`. Authorization resumes with the scopes and claims established by the initial request. Don't resend `client_id`, `scope`, or `claims`.
 
 ```http
 POST https://{custom_domain}/{tenant}/oauth2/v2.0/authorize-challenge
@@ -529,7 +505,7 @@ Reject unexpected authorities and redirects rather than forwarding secrets. Don'
 
 Display only masked hints supplied by the service. Use generic discovery failures so messages and method presentation don't unnecessarily disclose account existence.
 
-Retain safe diagnostics: HTTP status, operation category, `client-request-id`, service trace/correlation IDs, and timestamp. OAuth names use underscores; Native authentication error names use camel case. Extract these diagnostic fields without retaining full request or response bodies.
+Retain the HTTP status, operation category, timestamp, and the `client-request-id` your app sent. When an error includes service diagnostic IDs, record the returned correlation ID separately from the client request ID. Use the correlation ID to correlate diagnostics across components and the trace ID to identify the individual request. Read `correlation_id` and `trace_id` from the top-level OAuth error response, or `error.correlationId` and `error.traceId` from a native error envelope. Don't retain full request or response bodies.
 
 ## Custom authentication extensions
 

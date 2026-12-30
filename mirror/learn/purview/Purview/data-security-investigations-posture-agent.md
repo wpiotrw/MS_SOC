@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Get started with the Data Security Posture agent (preview) in Data Security Investigations | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-investigations-posture-agent
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how the Posture agent in Data Security Investigations helps you discover exposed credentials at scale across your organization's data.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-03-23T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-data-security-investigations
-ms.collection:
-- purview-compliance
-- data-security-investigations
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-locale: en-us
-document_id: 40ad0eac-192b-ba5c-c51e-5eb42343d47b
-document_version_independent_id: 40ad0eac-192b-ba5c-c51e-5eb42343d47b
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-security-investigations-posture-agent.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-security-investigations-posture-agent
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-security-investigations-posture-agent.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c6f99e62-1cf6-4b71-af9b-649b05f80cce
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3f56b378-07a9-4fa1-afe8-9889fdc77628
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-investigations-posture-agent
 platformId: ef121c4c-1074-e0e1-e4e3-d76107a0979f
 ---
 
-# Get started with the Data Security Posture agent (preview) in Data Security Investigations | Microsoft Learn
+# Get started with the Data Security Posture agent (preview) in Data Security Investigations
 
 Important
 

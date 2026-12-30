@@ -1,73 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Step 2 - Save the contents of a former employee's mailbox - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/remove-former-employee-step-2?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- NOCSH
-ms.author: heidip
-author: MicrosoftHeidi
-manager: dansimp
-ms.date: 2026-03-06T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: m365-core
-ms.subservice: identity
-ms.localizationpriority: medium
-ms.collection:
-- Tier1
-- scotvorg
-- M365-subscription-management
-- Adm_O365
-- Adm_TOC
-- SPO_Content
-ms.custom:
-- MSStore_Link
-- TRN_M365B
-- OKR_SMB_Videos
-- AdminSurgePortfolio
-- m365solution-removeemployee
-- user-accounts
+title: Step 2 - Save the contents of a former employee's mailbox | Microsoft Learn
 description: Once you've blocked a user from being able to log into your organization, learn two ways you can save the contents of the former employee's mailbox.
-locale: en-us
-document_id: 9b2ba944-52a9-1dc9-eebe-e16111a8ccc4
-document_version_independent_id: 22f2b1ec-a287-b315-ae6c-caeabc86beba
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/add-users/remove-former-employee-step-2.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/add-users/remove-former-employee-step-2
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/identity/remove-former-employee-step-2?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/add-users/remove-former-employee-step-2.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/3e34b70d-bca0-4369-a01b-71d1edfd427b
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8ca32b3f-fa14-46df-b09a-9c4a591d6396
-platformId: 6c25f310-5947-a27a-a911-a25717520a67
+platformId: 9818096f-5983-b240-6af9-693c90a88851
 ---
 
-# Step 2 - Save the contents of a former employee's mailbox - Microsoft 365 admin | Microsoft Learn
+# Step 2 - Save the contents of a former employee's mailbox
 
 If a former employee is subject to a litigation hold or in-place hold, you can export their Outlook content to a `.pst` file.
 
@@ -83,7 +24,7 @@ If a former employee is blocked from signing into your organization's Microsoft 
 
     Inactive mailboxes can't receive email and aren't displayed in your organization's shared address book or other lists.
 
-    To learn how to place a hold on a mailbox, see [Manage inactive mailboxes in Exchange Online](../../compliance/create-and-manage-inactive-mailboxes).
+    To learn how to place a hold on a mailbox, see [Manage inactive mailboxes in Exchange Online](/en-us/purview/create-and-manage-inactive-mailboxes).
 
 **OR**
 

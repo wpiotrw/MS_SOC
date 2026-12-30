@@ -1,82 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Reset passwords - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/reset-passwords?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- NOCSH
-ms.author: heidip
-author: MicrosoftHeidi
-manager: dansimp
-ms.date: 2026-03-06T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: m365-core
-ms.subservice: identity
-ms.localizationpriority: medium
-ms.collection:
-- Tier1
-- scotvorg
-- highpri
-- M365-subscription-management
-- Adm_O365
-- Adm_TOC
-- must-keep
-ms.custom:
-- VSBFY23
-- TopSMBIssues
-- MSStore_Link
-- TRN_M365B
-- OKR_SMB_Videos
-- AdminSurgePortfolio
-- AdminTemplateSet
-- business_assist
-- adminvideo
-- has-azure-ad-ps-ref
-- user-accounts
+title: Reset passwords | Microsoft Learn
 description: Sign in with your Microsoft 365 admin account to reset passwords for users when you have a Microsoft 365 for business subscription.
-customer-intent: As an administrator, I need to know how to reset passwords for myself and other users.
-locale: en-us
-document_id: fa4f7db9-4faf-03f9-516c-7bb1f6dbac92
-document_version_independent_id: 0a2f9a24-76e7-b889-3a75-3e2bbb5aba96
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/add-users/reset-passwords.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/add-users/reset-passwords
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/identity/reset-passwords?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/add-users/reset-passwords.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/82f69bd7-5cb0-4163-9fd6-9103bb1a8352
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f003597a-dab2-429a-8639-1d2acd9c0371
-platformId: ad03ed53-7f45-370b-2728-56b1f3782b9b
+platformId: 50af2162-f836-d35c-62f1-672c73fe634c
 ---
 
-# Reset passwords - Microsoft 365 admin | Microsoft Learn
+# Reset passwords
 
 This article explains how to reset passwords for yourself and other users in your organization when you have a **Microsoft 365 for business subscription** and you have an appropriate role assigned. You can also set up self-service password reset for your users so they can reset their own passwords. To learn more, see [Let users reset their own passwords](let-users-reset-passwords).
 
@@ -86,19 +18,19 @@ If you don't have a Microsoft 365 for business subscription, try this article: [
 
 ## Before you begin
 
-This article is for people who set password expiration policy for a business, school, or nonprofit. To complete these steps, sign in using your Microsoft 365 administrator account. [Overview in the Microsoft 365 admin center](../admin-overview/admin-center-overview).
+This article is for people who set password expiration policy for a business, school, or nonprofit. To complete these steps, sign in using your Microsoft 365 administrator account. [Overview in the Microsoft 365 admin center](../admin-center/admin-center-overview).
 
-You must be a [password administrator](about-admin-roles) to perform these steps.
+You must be a [password administrator](../admin-center/about-admin-roles) to perform these steps.
 
 Important
 
-Microsoft recommends that you use roles with the fewest permissions. Using lower permissioned accounts helps improve security for your organization. To learn more, see [About admin roles in the Microsoft 365 admin center](/en-us/microsoft-365/admin/add-users/about-admin-roles).
+Microsoft recommends that you use roles with the fewest permissions. Using lower permissioned accounts helps improve security for your organization. To learn more, see [About admin roles in the Microsoft 365 admin center](../admin-center/about-admin-roles).
 
 ## Watch: Reset a business password for a user
 
 Check out this video and others on our [YouTube channel](https://go.microsoft.com/fwlink/?linkid=2198204).
 
-If you found this video helpful, check out the [complete training series for small businesses and those new to Microsoft 365](../../business-video/).
+If you found this video helpful, check out the [complete training series for small businesses and those new to Microsoft 365](https://go.microsoft.com/fwlink/?linkid=2197659).
 
 ## Steps: Reset a business password for a user
 
@@ -140,7 +72,7 @@ If you forgot your password and can't sign in, take one of the following steps:
 
 - Ask your administrator to reset your password for you.
 - Make sure you've provided alternate contact information, including a mobile phone number.
-- Or [call Microsoft Support](../../business-video/get-help-support).
+- Or [call Microsoft Support](/en-us/microsoft-365/admin/get-help-support).
 
 ## Reset passwords for up to 40 users at the same time
 
@@ -156,7 +88,7 @@ These steps work for a business with tens of users. If you have hundreds or thou
 
 Use PowerShell! Check out this post by Eyal Doron: [Managing passwords with PowerShell](https://go.microsoft.com/fwlink/?linkid=853696).
 
-For overview information, see [Manage Microsoft 365 with PowerShell](../../enterprise/manage-microsoft-365-with-microsoft-365-powershell).
+For overview information, see [Manage Microsoft 365 with PowerShell](manage-microsoft-365-with-microsoft-365-powershell).
 
 ## Force a password change for all users in your business
 

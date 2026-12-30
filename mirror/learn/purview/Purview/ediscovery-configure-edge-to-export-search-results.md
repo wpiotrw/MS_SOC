@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Use the eDiscovery Export Tool in Microsoft Edge | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-configure-edge-to-export-search-results
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: You have to enable ClickOnce support to use the newest version of Microsoft Edge to download search results from Content Search and eDiscovery in the security and Microsoft Purview portal.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2024-10-31T00:00:00.0000000Z
-ROBOTS: NOINDEX, NOFOLLOW
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-locale: en-us
-document_id: dc3c9967-a62b-1967-e968-67fde8997c2f
-document_version_independent_id: dc3c9967-a62b-1967-e968-67fde8997c2f
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ediscovery-configure-edge-to-export-search-results.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ediscovery-configure-edge-to-export-search-results
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ediscovery-configure-edge-to-export-search-results.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5287f575-02f0-405f-92b7-800456526b0c
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/06e86142-34c2-4b94-ab9c-9477c21f7152
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-configure-edge-to-export-search-results
 platformId: f7d5f68c-050e-9887-37ce-81c963b664cf
 ---
 
-# Use the eDiscovery Export Tool in Microsoft Edge | Microsoft Learn
+# Use the eDiscovery Export Tool in Microsoft Edge
 
 Important
 

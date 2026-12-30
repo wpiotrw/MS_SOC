@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Information Barriers attributes | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/information-barriers-attributes
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: This article is a reference for the Microsoft Entra user account attributes that you can use to define Information Barriers segments.
-keywords: Microsoft 365, Microsoft Purview, compliance, Information Barriers
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-03-30T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-information-barriers
-ms.collection:
-- purview-compliance
-f1.keywords:
-- NOCSH
-ms.custom: seo-marvel-apr2020
-ai-usage: ai-assisted
-locale: en-us
-document_id: 7833ee0c-ab84-eaab-eb22-39307bbc2bc0
-document_version_independent_id: 7833ee0c-ab84-eaab-eb22-39307bbc2bc0
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/information-barriers-attributes.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: information-barriers-attributes
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/information-barriers-attributes.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1433a524-c01f-4b87-beab-670c040dea4f
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57eae307-c3a1-4cac-b645-1a899934bac8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/312f1f05-a431-4193-8a4d-e6245d5966de
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ee561821-1ac7-45a8-9409-6ba5eb7a5b97
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
+canonicalUrl: https://learn.microsoft.com/en-us/purview/information-barriers-attributes
 platformId: 6eb1d24d-8730-1f23-e614-a4c6b7bd36c1
 ---
 
-# Information Barriers attributes | Microsoft Learn
+# Information Barriers attributes
 
 You can use certain attributes in Microsoft Entra ID to segment users in Information Barriers (IB). After you define segments, use them as filters for IB policies. For example, you might use **Department** to define segments of users by department within your organization (assuming no single user works for two departments at the same time).
 

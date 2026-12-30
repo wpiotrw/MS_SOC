@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Declare records by using retention labels | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/declare-records
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.date: 2024-03-26T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-records-management
-ms.collection:
-- purview-compliance
-- SPO_Content
-search.appverid:
-- MOE150
-- MET150
 description: To declare documents and emails as records, use Microsoft 365 retention labels that mark items as a record or a regulatory record.
-ms.custom: sfi-image-nochange
-locale: en-us
-document_id: f58fb37f-723b-6b95-a910-0f12331d7d3c
-document_version_independent_id: f58fb37f-723b-6b95-a910-0f12331d7d3c
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/declare-records.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: declare-records
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/declare-records.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/e2560d35-6f40-44b4-a8f1-a6691f82061d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/2e5e1bdc-5c79-4dc1-9c05-485e6e6ae0ce
+canonicalUrl: https://learn.microsoft.com/en-us/purview/declare-records
 platformId: 639c1b41-093b-b5a9-4815-24e8da146383
 ---
 
-# Declare records by using retention labels | Microsoft Learn
+# Declare records by using retention labels
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

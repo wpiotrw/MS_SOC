@@ -1,49 +1,13 @@
 ---
-layout: Conceptual
 title: Daily operational guide - Microsoft Defender for Cloud Apps | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/ops-guide/ops-guide-daily
-feedback_system: Standard
-feedback_product_url: https://docs.microsoft.com/cloud-app-security/support-and-ts
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
-breadcrumb_path: /defender-cloud-apps/breadcrumb/toc.json
-author: noa-cafri-microsoft
-ms.author: noacafri
-ms.collection: M365-security-compliance
-ms.service: defender-for-cloud-apps
-ms.suite: ems
 description: This article provides daily operational recommendations to help security operations teams to plan and run security activities.
-ms.date: 2026-11-16T00:00:00.0000000Z
-ms.topic: reference
-ms.custom: msecd-doc-authoring-1030
-locale: en-us
-document_id: 387bcbba-1163-51d7-6306-93300570402e
-document_version_independent_id: 387bcbba-1163-51d7-6306-93300570402e
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-for-cloud-apps/ops-guide/ops-guide-daily.md
-site_name: Docs
-depot_name: Learn.defender-cloud-apps
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ops-guide/ops-guide-daily
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-for-cloud-apps/ops-guide/ops-guide-daily.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c671beaa-a830-4c9f-aceb-97379ee031ca
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8a94907f-2511-4271-b5ca-ec7f2e75067c
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8921374c-4dbe-4ed0-b011-a39e18bfbd98
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bffa8e88-f633-409d-a24d-083bdbc68872
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
+canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/ops-guide/ops-guide-daily
 platformId: 17135000-92dc-7085-96be-5a0802583f5a
 ---
 
-# Daily operational guide - Microsoft Defender for Cloud Apps | Microsoft Learn
+# Daily operational guide - Microsoft Defender for Cloud Apps
 
-This article lists daily operational activities that we recommend you perform with Defender for Cloud Apps.
+This article lists daily operational activities that we recommend you perform with Microsoft Defender.
 
 ## Review alerts and incidents
 
@@ -66,7 +30,7 @@ Alerts and incidents are two of the most important items your security operation
     | --- | --- |
     | **Status** | New, In progress |
     | **Severity** | High, Medium, Low |
-    | **Service source** | Keep all service sources checked. Keeping all service source checked should list alerts with the most fidelity, with correlation in other Microsoft Defender workloads. Select **Defender for Cloud Apps** to view items that come specifically from Defender for Cloud Apps. |
+    | **Service source** | Keep all service sources checked. Keeping all service source checked should list alerts with the most fidelity, with correlation in other Microsoft Defender workloads. Select **Defender for Cloud Apps** to view items that come specifically from Defender. |
 2. Select each incident to review all details. Review all tabs in the incident, the activity log, and advanced hunting.
 
     In the incident's **Evidence and response** tab, select each evidence item. Select the options menu &gt; **Investigate** and then select **Activity log** or **Go hunt** as needed.
@@ -124,7 +88,7 @@ For more information, see:
 
 Cloud app threat detection is where many SOC analysts focus their daily activities, identifying high-risk users who showing abnormal behavior.
 
-Defender for Cloud Apps threat detection uses Microsoft threat intelligence and security research data. Alerts are available in the Defender portal and should be triaged regularly.
+Defender threat detection uses Microsoft threat intelligence and security research data. Alerts are available in the Defender portal and should be triaged regularly.
 
 When security administrators and SOC analysts deal with alerts, they handle the following main types of threat detection policies:
 
@@ -147,7 +111,7 @@ Make sure to create the threat protection policies needed by your organization, 
 
 App governance offers in-depth visibility and control over OAuth apps. App governance helps to combat increasingly sophisticated campaigns that exploit the apps deployed on-premises and in cloud infrastructures, establishing a starting point for privilege escalation, lateral movement, and data exfiltration.
 
-App governance is provided together with Defender for Cloud Apps. Alerts are also available in the Defender portal, and should be triaged regularly.
+App governance is provided together with Defender. Alerts are also available in the Defender portal, and should be triaged regularly.
 
 For more information, see:
 
@@ -231,7 +195,7 @@ By default, there's no access or session policies deployed, and therefore no rel
 For more information, see:
 
 - [View and manage incidents and alerts](/en-us/defender-xdr/mto-incidents-alerts)
-- [Protect apps with Microsoft Defender for Cloud Apps Conditional Access app control](../proxy-intro-aad)
+- [Protect apps with SaaS security Conditional Access app control in Microsoft Defender](../proxy-intro-aad)
 - [Block and protect download of sensitive data to unmanaged or risky devices](../best-practices#block-and-protect-download-of-sensitive-data-to-unmanaged-or-risky-devices)
 - [Secure collaboration with external users by enforcing real-time session controls](../best-practices#secure-collaboration-with-external-users-by-enforcing-real-time-session-controls)
 
@@ -251,7 +215,7 @@ For more information, see Review alerts and incidents
 
 **Persona**: Security administrators
 
-Defender for cloud apps analyzes your traffic logs against the cloud apps catalog of over 31,000 cloud apps. Apps are ranked and scored based on more than 90 risk factors to provide ongoing visibility into cloud use, Shadow IT, and the risks that Shadow IT poses into your organization.
+Defender analyzes your traffic logs against the cloud apps catalog of over 31,000 cloud apps. Apps are ranked and scored based on more than 90 risk factors to provide ongoing visibility into cloud use, Shadow IT, and the risks that Shadow IT poses into your organization.
 
 Alerts related to cloud discovery are available in the Defender portal and should be triaged regularly.
 
@@ -259,7 +223,7 @@ Create app discovery policies to start alerting and tagging newly discovered app
 
 Tip
 
-We recommend that you integrate Defender for Cloud Apps with Microsoft Defender for Endpoint to discover cloud apps beyond your corporate network or secure gateways and apply governance actions on your endpoints.
+We recommend that you integrate Defender with Microsoft Defender for Endpoint to discover cloud apps beyond your corporate network or secure gateways and apply governance actions on your endpoints.
 
 For more information, see:
 
@@ -273,7 +237,7 @@ For more information, see:
 
 When you have large numbers of discovered apps, you might want to use the filtering options to learn more about your discovered apps.
 
-For more information, see [Discovered app filters and queries in Microsoft Defender for Cloud Apps](../discovered-app-queries).
+For more information, see [Discovered app filters and queries for SaaS security in Microsoft Defender](../discovered-app-queries).
 
 ## Review the cloud discovery dashboard
 
@@ -305,7 +269,7 @@ For more information, see:
 
 Tip
 
-Depending on your environment configuration, you might benefit from the seamless and automated blocking, or even the *warn and educate* features provided by Microsoft Defender for Endpoint. For more information, see [Integrate Microsoft Defender for Endpoint with Microsoft Defender for Cloud Apps](../mde-integration).
+Depending on your environment configuration, you might benefit from the seamless and automated blocking, or even the *warn and educate* features provided by Microsoft Defender for Endpoint. For more information, see [Integrate Microsoft Defender for Endpoint with SaaS security in Microsoft Defender](../mde-integration).
 
 ## Review information protection
 
@@ -317,11 +281,16 @@ Depending on your environment configuration, you might benefit from the seamless
 
 **Persona**: Security and Compliance administrators, SOC analysts
 
-Defender for Cloud Apps file policies and alerts allow you to enforce a wide range of automated processes. Create policies to provide information protection, including continuous compliance scans, legal eDiscovery tasks, and data loss protection (DLP) for sensitive content shared publicly.
+Defender file policies and alerts allow you to enforce a wide range of automated processes. Create policies to provide information protection, including continuous compliance scans, legal eDiscovery tasks, and data loss protection (DLP) for sensitive content shared publicly.
 
 Important
 
-File policies retire on January 6, 2027. To maintain file-based data protection, [migrate to Microsoft Purview DLP or auto-labeling policies](../migrate-file-policies-to-purview).
+Data Loss Prevention (DLP) file policies in Microsoft Defender for Cloud Apps are being retired:
+
+- SharePoint and OneDrive workloads: January 6, 2027.
+- Non-Microsoft workloads: April 30, 2027.
+
+To maintain file-based data protection, [Migrate file policies to Microsoft Purview](../migrate-file-policies-to-purview).
 
 In addition to triaging alerts and incidents, we recommend that your SOC teams run extra, proactive actions and queries. In the **Cloud apps &gt; Files** page, check for the following questions:
 

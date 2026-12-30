@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Manage Information Barriers policies | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/information-barriers-edit-segments-policies
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to edit or remove policies for Information Barriers.
-keywords: Microsoft 365, Microsoft Purview, compliance, Information Barriers
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-04-22T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-information-barriers
-ms.collection:
-- purview-compliance
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-ms.custom: sfi-ga-nochange
-locale: en-us
-document_id: f1c4693f-cf44-5051-3b1c-e9355b0fe440
-document_version_independent_id: f1c4693f-cf44-5051-3b1c-e9355b0fe440
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/information-barriers-edit-segments-policies.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: information-barriers-edit-segments-policies
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/information-barriers-edit-segments-policies.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1433a524-c01f-4b87-beab-670c040dea4f
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c0439c36-80e3-415f-8e4c-6951e3f1b136
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/312f1f05-a431-4193-8a4d-e6245d5966de
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/2812d699-d85f-4a7f-839d-44e218b35d24
+canonicalUrl: https://learn.microsoft.com/en-us/purview/information-barriers-edit-segments-policies
 platformId: 892cd7d8-8f50-4e6e-2c08-4de111c5a342
 ---
 
-# Manage Information Barriers policies | Microsoft Learn
+# Manage Information Barriers policies
 
 After you [define Information Barriers (IB) policies](information-barriers-policies), you might need to change those policies or your user segments as part of [troubleshooting](/en-us/office365/troubleshoot/information-barriers/information-barriers-troubleshooting?toc=%2Fpurview%2Ftoc.json&amp;bc=%2Fpurview%2Fbreadcrumb%2Ftoc.json) or regular maintenance.
 

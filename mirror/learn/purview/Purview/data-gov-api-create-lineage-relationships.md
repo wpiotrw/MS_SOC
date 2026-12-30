@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Create and get data lineage relationships for custom assets using the Microsoft Purview REST API | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-gov-api-create-lineage-relationships
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: blessonj
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-map
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: This article describes how to create and get data lineage relationships for custom assets in the Microsoft Purview Data Map using the REST API.
-locale: en-us
-document_id: c0442053-e90b-6bc6-53d8-09afbd3707e1
-document_version_independent_id: c0442053-e90b-6bc6-53d8-09afbd3707e1
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-gov-api-create-lineage-relationships.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-gov-api-create-lineage-relationships
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-gov-api-create-lineage-relationships.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-gov-api-create-lineage-relationships
 platformId: db19720a-38da-07b0-a0f0-d29429ebf811
 ---
 
-# Create and get data lineage relationships for custom assets using the Microsoft Purview REST API | Microsoft Learn
+# Create and get data lineage relationships for custom assets using the Microsoft Purview REST API
 
 Important
 

@@ -1,50 +1,11 @@
 ---
-layout: Conceptual
 title: Use Microsoft Purview to manage data security & compliance for Copilot in Fabric | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ai-copilot-fabric
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.reviewer: kpandit
-ms.service: purview
-ms.update-cycle: 180-days
-ms.date: 2026-05-01T00:00:00.0000000Z
-audience: Admin
-ms.topic: concept-article
-ms.collection:
-- highpri
-- m365copilot
-- msec-ai-copilot
 description: Use Microsoft Purview to help you protect and manage data security and compliance protections for Copilot in Fabric.
-locale: en-us
-document_id: e2617515-b6ad-2de7-6d92-131e34d7bb41
-document_version_independent_id: e2617515-b6ad-2de7-6d92-131e34d7bb41
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ai-copilot-fabric.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ai-copilot-fabric
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ai-copilot-fabric.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ai-copilot-fabric
 platformId: 248cb2cb-e6ef-791d-ee72-b2b0d17497bf
 ---
 
-# Use Microsoft Purview to manage data security & compliance for Copilot in Fabric | Microsoft Learn
+# Use Microsoft Purview to manage data security & compliance for Copilot in Fabric
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

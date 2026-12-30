@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Download documents from a review set | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-download-documents-from-review-set
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to select and download content from a review set in eDiscovery (Premium) for presentations or external reviews.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2024-10-31T00:00:00.0000000Z
-ROBOTS: NOINDEX, NOFOLLOW
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-ms.custom: seo-marvel-mar2020
-locale: en-us
-document_id: 3ff477eb-7ae8-f1c7-a3e0-6c96bf410f41
-document_version_independent_id: 3ff477eb-7ae8-f1c7-a3e0-6c96bf410f41
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ediscovery-download-documents-from-review-set.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ediscovery-download-documents-from-review-set
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ediscovery-download-documents-from-review-set.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/60932d05-feee-4685-a73b-595e25dd9318
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://authoring-docs-microsoft.poolparty.biz/devrel/c43bb58b-1190-419b-8d18-e6052371b599
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-download-documents-from-review-set
 platformId: cbc32d4d-8145-49f8-143c-b8eaa77e2739
 ---
 
-# Download documents from a review set | Microsoft Learn
+# Download documents from a review set
 
 Caution
 

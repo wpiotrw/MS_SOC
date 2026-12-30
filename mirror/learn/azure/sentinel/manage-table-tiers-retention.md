@@ -1,58 +1,11 @@
 ---
-layout: Conceptual
 title: Manage tables, tiers, and retention in Sentinel | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/sentinel/manage-table-tiers-retention
-author: guywi-ms
-ms.author: guywild
-breadcrumb_path: breadcrumb/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/423/microsoft-sentinel/
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-learn_banner_products:
-- azure
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure
-ms.suite: office
-adobe-target: true
-ms.service: microsoft-sentinel
-ms.subservice: sentinel-siem
-search.appverid: met150
 description: Configure retention and data tier settings for Microsoft Sentinel and Defender XDR tables in the Microsoft Defender portal.
-ms.reviewer: noak
-ms.topic: how-to
-ms.date: 2026-07-02T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1016
-locale: en-us
-document_id: 2aefff74-c751-476e-24bf-8c0ff3782d97
-document_version_independent_id: 27054b03-c125-f508-b11f-cd31c69d9da7
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/sentinel/manage-table-tiers-retention.md
-site_name: Docs
-depot_name: Azure.sentinel-azure
-page_type: conceptual
-toc_rel: toc.json
-asset_id: sentinel/manage-table-tiers-retention
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: sentinel/manage-table-tiers-retention.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8a94907f-2511-4271-b5ca-ec7f2e75067c
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1577a46d-8446-40bd-bfae-0578362f4d94
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8f37329d-5c2f-4d50-b9b8-aa5cf54dbffe
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bffa8e88-f633-409d-a24d-083bdbc68872
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/cdf3f22d-5420-4d59-a2bf-66d6b3d9c828
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e13db295-3de6-46d5-bcdf-8785a76e3843
+canonicalUrl: https://learn.microsoft.com/en-us/azure/sentinel/manage-table-tiers-retention
 platformId: 4fa798b0-9a70-0a32-fd8e-1487bccf21f0
 ---
 
-# Manage tables, tiers, and retention in Sentinel | Microsoft Learn
+# Manage tables, tiers, and retention in Sentinel
 
 The Microsoft Defender portal provides a centralized experience for configuring table-level data retention and tier settings across Microsoft Sentinel and Microsoft Defender XDR. You can view and manage retention settings, switch between Analytics and Data Lake tiers, and optimize storage based on operational and cost requirements.
 
@@ -207,7 +160,7 @@ In the following examples, XDR data is available through advanced hunting for at
 
 To configure table retention and tier settings in the Microsoft Defender portal, follow these steps:
 
-1. Select **Microsoft Sentinel** &gt; **Configuration** &gt; **Tables** from the left navigation pane.
+1. Select **Setup & Configuration** &gt; **Data management** &gt; **Data & connectors** from the left navigation pane, and then select the **Tables** tab.
 
     The **Tables** page lists all the tables you can manage in the Microsoft Defender portal and each table's current settings.
 
@@ -217,22 +170,22 @@ To configure table retention and tier settings in the Microsoft Defender portal,
 2. To manage Microsoft Sentinel and custom tables in a different Microsoft Sentinel workspace, select the workspace name at the top left corner of the screen to switch between workspaces.
 3. Select a table on the **Tables** screen.
 
-    Selecting a table opens the table details side panel with more information about the table, including data sources, table description, tier, and retention details.
+    Selecting a table opens the table details panel. The panel has tabs, such as **Overview**, **Data Sources**, **Schema**, **Transformations**, and **Retention**.
 
-    [![Screenshot that shows the table details side panel for the CommonSecurityLog table, including data sources, on the Table Management screen in the Defender portal.](media/manage-data-overview/table-management-microsoft-defender-portal.png)](media/manage-data-overview/table-management-microsoft-defender-portal.png#lightbox)
-4. Select **Manage table**.
+    [![Screenshot of the Tables page with the AlertEvidence table selected and its details panel open on the Overview tab.](media/manage-data-overview/table-management-microsoft-defender-portal.png)](media/manage-data-overview/table-management-microsoft-defender-portal.png#lightbox)
+4. Select the **Retention** tab.
 
-    The **Manage table** screen lets you modify retention settings in the current tier and change the storage tier, if necessary.
+    The **Retention** tab lets you modify retention settings in the current tier and change the storage tier, if necessary. To show or hide the settings for a tier, select **Show Data retention settings** or **Hide Data retention settings**.
 
     Available settings depend on the table. Review the options and warnings shown for the selected table rather than assuming that every table supports the full ranges listed here.
 
-    [![Screenshot that shows the Manage table screen for the CommonSecurityLog table in the Defender portal.](media/manage-data-overview/manage-table-settings-microsoft-defender-portal.png)](media/manage-data-overview/manage-table-settings-microsoft-defender-portal.png#lightbox)
+    [![Screenshot of the Retention tab for the CommonSecurityLog table, showing Analytics retention and Total retention settings.](media/manage-data-overview/manage-table-settings-microsoft-defender-portal.png)](media/manage-data-overview/manage-table-settings-microsoft-defender-portal.png#lightbox)
 
     - **Analytics tier retention settings**:
 
         - **Analytics retention**: Set a value from 30 days to two years.
         - **Total retention**: Set a value up to 12 years of long-term storage in the Data Lake.
-    - **Data Lake tier**: Set **Retention** to a value between 30 days and 12 years. Selecting **Data Lake tier** stores data exclusively in the Data Lake.
+    - **Data Lake tier**: Set **Retention** to a value between 30 days and 12 years. Selecting **Data Lake tier** stores data exclusively in the Data Lake. This option appears only when the workspace is onboarded to the Microsoft Sentinel data lake.
     - **Tier changes**: If necessary, you can change tiers at any time based on your cost management and data usage needs.
 
         Important

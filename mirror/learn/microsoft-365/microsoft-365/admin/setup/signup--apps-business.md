@@ -1,67 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
 title: Sign Up for Microsoft 365 Apps for Business - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/setup/signup--apps-business?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- NOCSH
-ms.author: kwekua
-author: kwekuako
-manager: scotv
-ms.date: 2026-04-30T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: microsoft-365-business
-ms.localizationpriority: medium
-ms.collection:
-- Tier1
-- scotvorg
-- highpri
-- Adm_TOC
-- operations-pod
-ms.custom:
-- VSBFY23
-- AdminSurgePortfolio
 description: Sign up for Microsoft 365 Apps for business with step-by-step admin guidance, compare setup options, and choose the best way to get started today.
-locale: en-us
-document_id: bcd6dc3a-7682-a01c-e7b7-071dc6750dbc
-document_version_independent_id: bcd6dc3a-7682-a01c-e7b7-071dc6750dbc
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/setup/signup--apps-business.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/setup/signup--apps-business
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/setup/signup--apps-business?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/setup/signup--apps-business.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/e2c9f30c-00ec-44c0-846c-b20dbfb3283f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/702271fe-87d7-4493-828b-2d6fde3de8ab
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
 platformId: 5033d9ad-9d0d-3f8c-9f75-96b8a050593d
 ---
 
-# Sign Up for Microsoft 365 Apps for Business - Microsoft 365 admin | Microsoft Learn
+# Sign Up for Microsoft 365 Apps for Business - Microsoft 365 admin
 
 For more small business content, see [Small business help & learning](https://go.microsoft.com/fwlink/?linkid=2224585).
 
@@ -86,7 +33,7 @@ To sign up for and purchase Microsoft 365 Apps for business, complete the follow
 
 Important
 
-The person who signs up for Microsoft 365 for business (usually the business owner) automatically becomes the technical administrator of the organization. You can add other people as admins if you want help with managing your Microsoft 365 services. For more information, see [Assign admin roles](../add-users/assign-admin-roles).
+The person who signs up for Microsoft 365 for business (usually the business owner) automatically becomes the technical administrator of the organization. You can add other people as admins if you want help with managing your Microsoft 365 services. For more information, see [Assign admin roles](/en-us/microsoft-365/identity/assign-admin-roles).
 
 1. On the [For business page](https://go.microsoft.com/fwlink/?linkid=2181424), see what's included. Under Microsoft 365 Apps for business, select **Buy now**.
 2. On **You've selected Microsoft 365 Apps for business**, enter an email address that you already use. Microsoft uses this email address to communicate with you during setup. It's also the address where Microsoft sends you information about your bill and renewals. Then select **Set up account**.
@@ -131,7 +78,7 @@ You can add a business domain at any point to access the rest of the functionali
 - Bookings appointment scheduling and Meeting recordings
 - Shared document storage with OneDrive
 
-Follow these steps to [finish setting up](setup-apps-for-business) your Microsoft 365 Apps for business subscription. You can also [add a domain](add-domain) when you're ready.
+Follow these steps to [finish setting up](setup-apps-for-business) your Microsoft 365 Apps for business subscription. You can also [add a domain](/en-us/microsoft-365/domains/add-domain) when you're ready.
 
 ### Option 2: Add a domain
 
@@ -161,7 +108,7 @@ To provide customers with the greatest amount of flexibility, different payment 
 
 #### How does recurring billing work?
 
-When recurring billing is on, your subscription continues to be billed each year on the day you subscribed. You can turn it off or back on again in the admin center if your subscription is active. For more information, see [Manage recurring billing in the Microsoft 365 admin center](../../commerce/subscriptions/renew-your-subscription).
+When recurring billing is on, your subscription continues to be billed each year on the day you subscribed. You can turn it off or back on again in the admin center if your subscription is active. For more information, see [Manage recurring billing in the Microsoft 365 admin center](/en-us/microsoft-365/commerce/renew-your-subscription).
 
 #### How do I change my business name?
 

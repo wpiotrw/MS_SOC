@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Microsoft Copilot Managed Runtime overview for admins - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
+title: Microsoft Copilot Managed Runtime overview for admins | Microsoft Learn
 description: Learn how Microsoft Copilot Managed Runtime hosts and governs the apps your organization builds, what's in place from the first app, and how to get started as an admin.
-ms.date: 2026-12-02T00:00:00.0000000Z
-author: mihaelablendea
-manager: zoraz
-ms.author: mihaelab
-ms.reviewer: mkaur
-ms.topic: overview
-ms.service: microsoft-365
-ms.subservice: managed-apps-admin
-ai-usage: ai-assisted
-locale: en-us
-document_id: 3f2d57ec-181a-e167-479d-b6b963c3da1b
-document_version_independent_id: 3f2d57ec-181a-e167-479d-b6b963c3da1b
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/manage/apps/index.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/manage/apps/index
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
-monikers:
-- o365-21vianet
-- o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/manage/apps/index.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
-platformId: f28e2172-f4f2-59dc-d9d2-58940d969e3d
+canonicalUrl: https://learn.microsoft.com/en-us/copilot/managed-runtime/admin/apps/
+platformId: 3357e20f-f41f-e273-fa29-a1ae4c7133ea
 ---
 
-# Microsoft Copilot Managed Runtime overview for admins - Microsoft 365 admin | Microsoft Learn
+# Microsoft Copilot Managed Runtime overview for admins
 
 Microsoft Copilot Managed Runtime helps teams build and run line-of-business agentic applications that automatically comply with your organization's IT governance policies. Every app is governed from the moment it's created, with no extra setup required:
 
@@ -61,8 +17,8 @@ This built-in governance uses the same managed platform that governs Microsoft P
 
 To understand how the platform delivers these protections, see:
 
-- [How the managed host secures apps](/en-us/microsoft-365/copilot-managed-runtime/managed-runtime-security-governance): how the Copilot Managed Runtime host protects apps at runtime and how its built-in protections work with the controls you manage.
-- [Copilot Managed Runtime architecture](/en-us/microsoft-365/copilot-managed-runtime/developer/apps/architecture): how the Copilot Managed Runtime host, the SDK, and the CLI work together as apps are built, published, and run.
+- [How the managed host secures apps](../../managed-runtime-security-governance): how the Copilot Managed Runtime host protects apps at runtime and how its built-in protections work with the controls you manage.
+- [Copilot Managed Runtime architecture](../../architecture): how the Copilot Managed Runtime host, the SDK, and the CLI work together as apps are built, published, and run.
 
 Each app appears in the Microsoft 365 admin center, where you can track usage, monitor health, and manage its lifecycle.
 
@@ -100,7 +56,7 @@ Because these protections are in place from the start, you can begin with the de
 
 1. **Review the default environment group settings.** Check what's in place and customize the settings if your organization needs different rules. See [Review and customize default settings](governance). Optionally, add security and compliance controls beyond the default environment group settings. See [Manage security and compliance for Copilot Managed Runtime](security-compliance).
 2. **Choose who can build apps, and with which tools.** Decide whether every maker can build apps from day one or whether to start with a pilot group. See App building options.
-3. **Review source-control requirements.** If your team uses GitHub Enterprise Cloud, coordinate with a GitHub organization owner to install the first-party App and configure repository access. See [Set up GitHub integration](../../../copilot-managed-runtime/developer/apps/github-integration#set-up-github-integration-as-an-administrator).
+3. **Review source-control requirements.** If your team uses GitHub Enterprise Cloud, coordinate with a GitHub organization owner to install the first-party App and configure repository access. See [Set up GitHub integration](../../developer/apps/github-integration#set-up-github-integration-as-an-administrator).
 4. **Set up licensing and billing.** Make sure makers can build and that the people apps are shared with can run them. See Licensing and billing.
 
 ### Operate
@@ -171,8 +127,8 @@ For setup steps, recommended policy patterns, cost examples, and troubleshooting
 ## Related information
 
 - [What is Copilot Managed Runtime](./)
-- [Copilot Managed Runtime architecture](/en-us/microsoft-365/copilot-managed-runtime/developer/apps/architecture)
-- [How the managed host secures apps](/en-us/microsoft-365/copilot-managed-runtime/managed-runtime-security-governance)
+- [Copilot Managed Runtime architecture](../../architecture)
+- [How the managed host secures apps](../../managed-runtime-security-governance)
 - [Roles and responsibilities](roles-responsibilities)
 - [View and oversee apps across your tenant](inventory)
 - [Review and customize default settings](governance)

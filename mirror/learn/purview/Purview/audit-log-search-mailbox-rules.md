@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Use the audit log to identify Exchange inbox rules activities | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/audit-log-search-mailbox-rules
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to use audit logs to identify who created, modified, or removed transport rules in Exchange Online for security and compliance investigations.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-19T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-audit
-ms.collection:
-- purview-compliance
-- audit
-search.appverid:
-- MOE150
-- MET150
-ms.custom: seo-marvel-apr2020, admindeeplinkEXCHANGE, msecd-doc-authoring-1014
-ai-usage: ai-assisted
-locale: en-us
-document_id: 05aade2d-29a6-079c-68cd-14a8eef4a656
-document_version_independent_id: 05aade2d-29a6-079c-68cd-14a8eef4a656
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/audit-log-search-mailbox-rules.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: audit-log-search-mailbox-rules
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/audit-log-search-mailbox-rules.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cf9b82c5-b6dc-45f3-b005-b1bc5fc03bea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0c85d34e-bfd2-4466-957c-f0b61e9692df
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/audit-log-search-mailbox-rules
 platformId: db034ec8-a457-080e-7f4e-18c4d3c360c6
 ---
 
-# Use the audit log to identify Exchange inbox rules activities | Microsoft Learn
+# Use the audit log to identify Exchange inbox rules activities
 
 This article explains how to determine whether a user created, modified, or removed a transport rule in Exchange Online. Transport rules, also known as mail flow rules, can significantly impact email delivery and processing, so understanding their origin is important for security and compliance investigations.
 

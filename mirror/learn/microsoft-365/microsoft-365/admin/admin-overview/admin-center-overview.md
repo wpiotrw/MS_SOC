@@ -1,84 +1,23 @@
 ---
-layout: Conceptual
-monikers:
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Microsoft 365 admin center - Overview - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/admin-overview/admin-center-overview?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- NOCSH
-ms.author: kwekua
-author: kwekuako
-manager: scotv
-ms.date: 2026-02-02T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: microsoft-365-business
-ms.localizationpriority: medium
-ms.collection:
-- Tier2
-- scotvorg
-- highpri
-- M365-subscription-management
-- Adm_O365
-- Adm_TOC
-- operations-pod
-ms.custom:
-- VSBFY23
-- AdminSurgePortfolio
-- adminvideo
-- admindeeplinkMAC
-- admin-center-experience
-search.appverid:
-- BCS160
-- MET150
-- MOE150
+title: Microsoft 365 admin center - Overview | Microsoft Learn
 description: Use either simplified view in the Microsoft 365 admin center to manage common tasks or dashboard view for more complex settings and tasks.
-locale: en-us
-document_id: c4f0934a-bc5e-9516-ec42-082faed4675d
-document_version_independent_id: c4f0934a-bc5e-9516-ec42-082faed4675d
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/admin-overview/admin-center-overview.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/admin-overview/admin-center-overview
-moniker_range_name: 2ccba01628bf08e8f21ea76d73b162e1
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin-center/admin-center-overview?view=o365-worldwide
 monikers:
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/admin-overview/admin-center-overview.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-platformId: eccaebf1-dac9-61a1-66dd-5f88acd5ecbb
+platformId: 30b94225-a1b6-9fca-2b89-1f8279e87f5b
 ---
 
-# Microsoft 365 admin center - Overview - Microsoft 365 admin | Microsoft Learn
+# Microsoft 365 admin center - Overview
 
 Check out all of our small business content on [Small business help & learning](https://go.microsoft.com/fwlink/?linkid=2224585).
 
 The Microsoft 365 admin center gives users a central location to take care of common admin tasks, such as:
 
-- Manage users: [Add users and assign licenses at the same time](../add-users/add-users), [Delete or restore users](../add-users/delete-a-user), or [Reset a user's password](../add-users/reset-passwords).
-- Get help with billing: [Billing](../../commerce/)
-- See activity reports: [Activity Reports](../activity-reports/activity-reports)
-- [Create a Microsoft 365 group](../create-groups/create-groups)
-- [Manage a Microsoft 365 group](../create-groups/manage-groups)
+- Manage users: [Add users and assign licenses at the same time](../identity/add-users), [Delete or restore users](../identity/delete-a-user), or [Reset a user's password](../identity/reset-passwords).
+- Get help with billing: [Billing](/en-us/microsoft-365/commerce/index)
+- See activity reports: [Activity Reports](/en-us/microsoft-365/admin/activity-reports/activity-reports)
+- [Create a Microsoft 365 group](../identity/create-groups)
+- [Manage a Microsoft 365 group](../identity/manage-groups)
 
 ## Admin center features and settings
 
@@ -89,15 +28,15 @@ Here are the features and settings you'll find in the left-hand navigation of th
 | **Home** | This is the landing page in the admin center. You'll see where to manage users, billing, service health, and reports. |
 | **Copilot** | Manage features related to Copilot. View insights about how people are using and learning about Copilot, assign licenses, find training, change settings, and more. |
 | **Users** | Create and manage users in your organization, like employees or students. You can also set their permission level or reset their passwords. |
-| **Teams and groups** | Create and manage groups in your organization, such as a Microsoft 365 group, Microsoft 365 Teams, distribution group, security group, or shared mailbox. Learn how to [create](../create-groups/create-groups) and [manage](../create-groups/manage-groups) groups. |
+| **Teams and groups** | Create and manage groups in your organization, such as a Microsoft 365 group, Microsoft 365 Teams, distribution group, security group, or shared mailbox. Learn how to [create](../identity/create-groups) and [manage](../identity/manage-groups) groups. |
 | **Roles** | Assign Microsoft Entra (Microsoft Entra ID) built-in roles to users who need access to other admin centers and resources in Microsoft Entra ID, such as users, groups, and apps that use Microsoft Graph API. |
 | **Resources** | Create and manage resources, like a SharePoint site collection. Learn how to [create site collections](/en-us/sharepoint/create-site-collection). |
-| **Billing** | View, purchase, or cancel subscriptions for your organization. View past billing statements or view the number of assigned licenses to individual users. Learn how to [manage billing](../../commerce/). |
-| **Support** | View existing service requests or create new ones. Learn more in [Contact support for business products - Admin Help](../../business-video/get-help-support). |
+| **Billing** | View, purchase, or cancel subscriptions for your organization. View past billing statements or view the number of assigned licenses to individual users. Learn how to [manage billing](/en-us/microsoft-365/commerce/index). |
+| **Support** | View existing service requests or create new ones. Learn more in [Contact support for business products - Admin Help](/en-us/microsoft-365/admin/get-help-support). |
 | **Settings** | Manage global settings for apps like email, sites, and Microsoft 365. Change your password policy and expiration date. Add and update domain names like contoso.com. Change your organization profile and release preferences. And choose whether partners can access your admin center. |
 | **Setup** | Manage existing domains, turn on and manage multi-factor authentication, manage admin access, migrate user mailboxes to Microsoft 365, manage feature updates, and help users install their apps in Microsoft 365. |
-| **Reports** | See at a glance how your organization is using Microsoft 365 with detailed reports on email use, Microsoft 365 activations, and more. Learn how to use the new [activity reports](../activity-reports/activity-reports). |
-| **Health** | View health at a glance. You can also check out more details and the health history. See [How to check service health](../../enterprise/view-service-health) and [How to check Windows release health](/en-us/windows/deployment/update/check-release-health) for more information. <br> Use Message center to keep track of upcoming changes to features and services. We post announcements there with information that helps you plan for change and understand how it may affect users. Get more details in [Message center](../manage/message-center). |
+| **Reports** | See at a glance how your organization is using Microsoft 365 with detailed reports on email use, Microsoft 365 activations, and more. Learn how to use the new [activity reports](/en-us/microsoft-365/admin/activity-reports/activity-reports). |
+| **Health** | View health at a glance. You can also check out more details and the health history. See [How to check service health](/en-us/microsoft-365/enterprise/view-service-health) and [How to check Windows release health](/en-us/windows/deployment/update/check-release-health) for more information. <br> Use Message center to keep track of upcoming changes to features and services. We post announcements there with information that helps you plan for change and understand how it may affect users. Get more details in [Message center](../change-management/message-center). |
 | **Admin centers** | Open separate admin centers for Exchange, Teams, SharePoint, Viva Engage, and Microsoft Entra. Each admin center includes all available settings for that service. <br> For example, in the Exchange admin center, set up and manage email, calendars, distribution groups, and more. In the SharePoint admin center, create and manage site collections, site settings, and OneDrive for Business. In the Teams admin center, set up messaging notifications, dial-in conferencing, and online presence. <br><br> Learn more about the [Exchange admin center](/en-us/exchange/exchange-admin-center) and [SharePoint Admin Center](/en-us/sharepoint/sharepoint-online). <br><br>**Note:** The admin centers available to you depend on your plan and region. |
 
 ## Two dashboard views
@@ -203,7 +142,7 @@ Note
 
 Trials available from the admin center may vary by organization type or region.
 
-For more information, see [Try or buy a Microsoft 365 for business subscription](../../commerce/try-or-buy-microsoft-365).
+For more information, see [Try or buy a Microsoft 365 for business subscription](../commerce/try-or-buy-microsoft-365).
 
 ### I found a bug or I want to request a feature enhancement. How do I let Microsoft know?
 

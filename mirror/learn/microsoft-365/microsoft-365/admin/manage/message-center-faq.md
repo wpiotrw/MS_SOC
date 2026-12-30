@@ -1,66 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Frequently asked questions about Message center - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/message-center-faq?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-ms.author: mabond
-author: mkbond007
-manager: dansimp
-ms.date: 2026-09-03T00:00:00.0000000Z
-ms.reviewer: brimcg
-audience: Admin
-ms.topic: how-to
-ms.service: m365-core
-ms.subservice: change-management
-ms.localizationpriority: medium
-search.appverid: MET150
-ms.collection:
-- Tier2
-- M365-subscription-management
-- Adm_O365
-- change-management
-ms.custom:
-- AdminSurgePortfolio
-- okr_smb
-- AdminTemplateSet
+title: Frequently asked questions about Message center | Microsoft Learn
 description: Get answers to frequently asked questions about Microsoft 365 Message center.
-locale: en-us
-document_id: f2fabf83-4384-b1ec-881c-778d754b11b6
-document_version_independent_id: f2fabf83-4384-b1ec-881c-778d754b11b6
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/manage/message-center-faq.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/manage/message-center-faq
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/change-management/message-center-faq?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/manage/message-center-faq.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
 platformId: 59cabdb7-7106-b6c6-73fc-e08c1712859d
 ---
 
-# Frequently asked questions about Message center - Microsoft 365 admin | Microsoft Learn
+# Frequently asked questions about Message center
 
 This article provides answers to frequently asked questions that IT admins might have about Message center in Microsoft 365. For more information about Message center, see [Manage continuous change in Microsoft 365](plan-for-change-management) and [Track new and changed features in the Microsoft 365 Message center](message-center).
 
@@ -74,7 +22,7 @@ No, but Message center is the primary way we communicate the timing of individua
 
 ## How can I see Message center posts in my language?
 
-Message center posts are written in English. You can control whether, by default, posts are shown in English or are automatically machine-translated to your preferred language. You can also select to machine-translate posts to any language we support. For more information, see [Language translation for Message center posts](language-translation-for-message-center-posts).
+Message center posts are written in English. You can control whether, by default, posts are shown in English or are automatically machine-translated to your preferred language. You can also select to machine-translate posts to any language we support. For more information, see [Language translation for Message center posts](/en-us/microsoft-365/enterprise/view-service-health).
 
 ## Can I preview changes or features before they're rolled-out to my organization?
 

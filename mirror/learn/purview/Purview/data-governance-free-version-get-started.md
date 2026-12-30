@@ -1,50 +1,11 @@
 ---
-layout: Conceptual
 title: Get Started with Free Version of Microsoft Purview Governance | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-governance-free-version-get-started
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: sidontha
-ms.date: 2024-06-05T00:00:00.0000000Z
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-governance
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: This article describes how you and your users can make the best use of the free version of Microsoft Purview governance solutions to get started on your data governance journey.
-locale: en-us
-document_id: 480f7c0a-9435-40bb-d5d5-2adc6944c8e3
-document_version_independent_id: 480f7c0a-9435-40bb-d5d5-2adc6944c8e3
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-governance-free-version-get-started.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-governance-free-version-get-started
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-governance-free-version-get-started.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-governance-free-version-get-started
 platformId: a2f4ebad-9739-0755-12f9-9fd859a2336d
 ---
 
-# Get Started with Free Version of Microsoft Purview Governance | Microsoft Learn
+# Get Started with Free Version of Microsoft Purview Governance
 
 Important
 

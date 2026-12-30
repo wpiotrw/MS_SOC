@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Application card for Microsoft Purview Data Security Investigations | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-investigations-application-card
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: tanneruzzell
-ms.date: 2026-06-17T00:00:00.0000000Z
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-security-investigations
-ms.collection:
-- purview-compliance
-- data-security-investigations
-- msec-ai-copilot
-ms.custom: responsible-ai-transparency
 description: Learn how Microsoft Purview Data Security Investigations uses AI to analyze incidents, identify sensitive data risks, and support mitigation with human oversight.
-locale: en-us
-document_id: 5a97bfb4-3137-3dbc-4a27-4b576e419d8f
-document_version_independent_id: 5a97bfb4-3137-3dbc-4a27-4b576e419d8f
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-security-investigations-application-card.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-security-investigations-application-card
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-security-investigations-application-card.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-investigations-application-card
 platformId: 11096e6d-fd70-d330-b06b-cf1afb57237d
 ---
 
-# Application card for Microsoft Purview Data Security Investigations | Microsoft Learn
+# Application card for Microsoft Purview Data Security Investigations
 
 ## What is an Application or Platform Card?
 

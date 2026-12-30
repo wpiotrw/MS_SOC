@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: Azure Storage account key (generic) entity definition | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-azure-storage-account-key-generic
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-02-10T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sit-definitions
-ms.collection:
-- purview-compliance
-recommendations: false
 description: Azure Storage account key (generic) sensitive information type entity definition.
-locale: en-us
-document_id: 0e69dadb-1d48-a675-8a40-cb5e850b391c
-document_version_independent_id: 0e69dadb-1d48-a675-8a40-cb5e850b391c
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-defn-azure-storage-account-key-generic.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-defn-azure-storage-account-key-generic
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-defn-azure-storage-account-key-generic.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/a9a12e3a-5d9d-4197-ad96-b826bc774b60
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/6dfd60ec-b0d6-48ef-9c74-057162ea03fb
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-azure-storage-account-key-generic
 platformId: 797346dd-2653-eddb-3c06-9906a4e189f9
 ---
 
-# Azure Storage account key (generic) entity definition | Microsoft Learn
+# Azure Storage account key (generic) entity definition
 
 ## Format
 

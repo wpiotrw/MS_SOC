@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Export source data for exact data match based sensitive information types | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-get-started-exact-data-match-export-data
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-sensitive-information-types
-ms.date: 2026-06-26T00:00:00.0000000Z
-ms.collection:
-- purview-compliance
-search.appverid:
-- MOE150
-- MET150
 description: Learn how to prepare and export a sensitive data table in CSV, TSV, or pipe-separated format, choose primary and secondary fields, and save the file so it can be used to create an EDM schema for exact data match based sensitive information types.
-ms.custom: seo-marvel-apr2020, msecd-doc-authoring-1014
-ai-usage: ai-assisted
-locale: en-us
-document_id: 1f92d0a7-4f2d-f7f9-c10b-1b2bcc9a5270
-document_version_independent_id: 1f92d0a7-4f2d-f7f9-c10b-1b2bcc9a5270
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-get-started-exact-data-match-export-data.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-get-started-exact-data-match-export-data
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-get-started-exact-data-match-export-data.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/97159432-14a9-4307-a469-d2f2c75f0e33
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/50565c62-5f6b-4687-be38-323113c72c2e
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-get-started-exact-data-match-export-data
 platformId: 37872ba0-f90d-d97a-057c-7687eba70ab3
 ---
 
-# Export source data for exact data match based sensitive information types | Microsoft Learn
+# Export source data for exact data match based sensitive information types
 
 This article explains how to prepare and export your sensitive data table for use with exact data match (EDM) based sensitive information types in Microsoft Purview. You learn how to choose primary and secondary fields, structure your data, and save it in a supported format so you can create an EDM schema.
 

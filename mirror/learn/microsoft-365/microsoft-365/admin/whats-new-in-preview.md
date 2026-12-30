@@ -1,75 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Whats New in the Microsoft 365 Admin Center? - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/whats-new-in-preview?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- CSH
-ms.author: vpattnaik
-author: vpattnai
-manager: dansimp
-ms.date: 2026-08-27T00:00:00.0000000Z
-audience: Admin
-ms.topic: overview
-ms.service: m365-core
-ms.subservice: change-management
-ms.localizationpriority: medium
-ms.collection:
-- M365-subscription-management
-- Adm_O365
-- Adm_TOC
-- must-keep
-search.appverid:
-- MET150
-- MOE150
-- FRP150
-ms.custom:
-- MACDashWhatsNew
-- AdminSurgePortfolio
-- admindeeplinkMAC
-- admin-center-experience
+title: Whats New in the Microsoft 365 Admin Center? | Microsoft Learn
 description: Discover whats new in the Microsoft 365 admin center each month, including new features, admin tools, and updates. Read the latest changes now.
-locale: en-us
-document_id: f3fe9020-6803-bee8-7fcc-fae3971e6feb
-document_version_independent_id: 480b994c-7d3f-d234-8847-e415360c6bf7
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/whats-new-in-preview.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/whats-new-in-preview
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin-center/whats-new-in-preview?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/whats-new-in-preview.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-platformId: bb74796b-21c9-1c5c-18c4-945c86e9c424
+platformId: e1908ea2-d296-b430-83e5-68ef94d79995
 ---
 
-# Whats New in the Microsoft 365 Admin Center? - Microsoft 365 admin | Microsoft Learn
+# Whats New in the Microsoft 365 Admin Center?
 
 ::: moniker range="o365-21vianet"
 
@@ -79,24 +18,24 @@ Some of the information in this article might not apply to Microsoft 365 operate
 
 ::: moniker-end
 
-Microsoft continuously adds new features to [the Microsoft 365 admin center](admin-overview/admin-center-overview), fixes problems, and makes changes based on your feedback. Some features roll out at different speeds to customers. If you don't see a feature yet, [try adding yourself to targeted release](manage/release-options-in-office-365).
+Microsoft continuously adds new features to [the Microsoft 365 admin center](admin-center-overview), fixes problems, and makes changes based on your feedback. Some features roll out at different speeds to customers. If you don't see a feature yet, [try adding yourself to targeted release](../change-management/release-options-in-office-365).
 
 ## Looking for more options and guides?
 
 If you want step-by-step guidance beyond the monthly updates in this article, use these resources:
 
 - [Advanced deployment guides & assistance](https://admin.cloud.microsoft/?#/setupguidance)
-- [Choose standard release or targeted release options](manage/release-options-in-office-365)
+- [Choose standard release or targeted release options](../change-management/release-options-in-office-365)
 - [Track upcoming changes on the Microsoft Copilot Roadmap](https://www.microsoft.com/microsoft-365/roadmap)
-- [Open a support request in the admin center](get-help-support)
+- [Open a support request in the admin center](/en-us/microsoft-365/admin/get-help-support)
 
 To learn about what's new with other Microsoft cloud services, see the following sections:
 
 - [What's new in Microsoft Entra ID](/en-us/azure/active-directory/fundamentals/whats-new)
 - [What's new in the Exchange admin center](/en-us/Exchange/whats-new)
 - [What's new in Microsoft Intune](/en-us/intune/whats-new/)
-- [What's new in the Microsoft Purview portal](/en-us/microsoft-365/compliance/whats-new)
-- [What's new in Microsoft Defender XDR](../security/mtp/whats-new)
+- [What's new in the Microsoft Purview portal](/en-us/purview/whats-new)
+- [What's new in Microsoft Defender XDR](/en-us/defender-xdr/whats-new)
 - [What's new in the SharePoint admin center](/en-us/sharepoint/what-s-new-in-admin-center)
 - [What's new for Teams admins](/en-us/OfficeUpdates/teams-admin)
 - [Microsoft 365 updates](/en-us/OfficeUpdates/)
@@ -104,7 +43,7 @@ To learn about what's new with other Microsoft cloud services, see the following
 
 Important
 
-Use roles with the fewest permissions. Lower permissioned accounts help improve security for your organization. Global Administrator is a highly privileged role. Limit its use to emergency scenarios when you can't use an existing role. For more information, see [About admin roles in the Microsoft 365 admin center](add-users/about-admin-roles).
+Use roles with the fewest permissions. Lower permissioned accounts help improve security for your organization. Global Administrator is a highly privileged role. Limit its use to emergency scenarios when you can't use an existing role. For more information, see [About admin roles in the Microsoft 365 admin center](about-admin-roles).
 
 ## August 2026
 
@@ -160,13 +99,13 @@ The test includes:
 
 Admins and users can go to [Microsoft 365 network connectivity test](https://connectivity.m365.cloud.microsoft/) to run the test.
 
-To learn more, see [Microsoft 365 network connectivity test tool](/en-us/microsoft-365/enterprise/office-365-network-mac-perf-onboarding-tool).
+To learn more, see [Microsoft 365 network connectivity test tool](../networking/office-365-network-mac-perf-onboarding-tool).
 
 ## March 2025
 
 ### Exchange Web Services usage report
 
-[![Screenshot of the line chart for the Exchange Web Services usage report in the Microsoft 365 admin center.](../media/exchange-web-usage-report.png)](../media/exchange-web-usage-report.png#lightbox)
+[![Screenshot of the line chart for the Exchange Web Services usage report in the Microsoft 365 admin center.](media/whats-new-in-preview/exchange-web-usage-report.png)](media/whats-new-in-preview/exchange-web-usage-report.png#lightbox)
 
 The Microsoft 365 admin center now includes a new Exchange Web Services (EWS) usage report that provides insights into the non-Microsoft (third-party) applications in your tenant that use EWS. The report provides detailed information on the specific actions performed by these applications and their call volumes over a selected period. The report enhances your ability to understand EWS activity before EWS deprecation in Microsoft Exchange Online.
 
@@ -233,7 +172,7 @@ The **Suggested training** feature is part of the Experience Insights dashboard.
 - **Trending across organizations** shows you the help and training articles that are moving up the most in your organization's most viewed list.
 - **Commonly viewed together** gives you insights into the other help articles users in all Microsoft 365 organizations are reading, along with the top viewed and top trending articles. You can use this info to put together and share training packages for your users.
 
-    [![Screenshot of Experience insights dashboard.](../media/exp-insights-dashboard.png)](../media/exp-insights-dashboard.png#lightbox)
+    [![Screenshot of Experience insights dashboard.](media/whats-new-in-preview/exp-insights-dashboard.png)](media/whats-new-in-preview/exp-insights-dashboard.png#lightbox)
 
 Use this data to decide which help articles and training resources to share with your users about these products and apps. Or make sure your helpdesk is aware of these areas so they can answer any user questions. If your organization doesn't have enough views on help and training articles, you can see data from other Microsoft 365 organizations.
 
@@ -242,9 +181,9 @@ You can get to the Experience insights dashboard in a couple of ways:
 - If you're a member of the Global reader roles, when you sign in to the Microsoft 365 admin center, you see a one-time prompt to go to the Experience insights (preview) dashboard. You can access it at any time by selecting Experience insights (preview) from the admin home page.
 - If you're a member of the Reports reader role or the User Experience success manager roles, once you sign into the admin center, you automatically go to the Experience insights (preview) dashboard page. You can switch back to the admin center Dashboard view by selecting that option in the top right.
 
-    [![Screenshot of how to access the Experience insights dashboard from the Microsoft 365 admin center.](../media/exp-insights-dashboard2.png)](../media/exp-insights-dashboard2.png#lightbox)
+    [![Screenshot of how to access the Experience insights dashboard from the Microsoft 365 admin center.](media/whats-new-in-preview/exp-insights-dashboard2.png)](media/whats-new-in-preview/exp-insights-dashboard2.png#lightbox)
 
-For more information, see [Microsoft 365 Experience insights dashboard](misc/experience-insights-dashboard).
+For more information, see [Microsoft 365 Experience insights dashboard](/en-us/microsoft-365/admin/misc/experience-insights-dashboard).
 
 ## December 2022
 
@@ -258,7 +197,7 @@ In this update, you can now:
 - View the most important actions front and center in the Suggested guides section.
 - Use tags to notify you when a new or updated guide is released after your last visit to the page.
 
-[![Screenshot of advanced deployment guides page in the Microsoft 365 admin center. ](../media/advanced-deployment-guides.png)](../media/advanced-deployment-guides.png#lightbox)
+[![Screenshot of advanced deployment guides page in the Microsoft 365 admin center. ](media/whats-new-in-preview/advanced-deployment-guides.png)](media/whats-new-in-preview/advanced-deployment-guides.png#lightbox)
 
 To get to Advanced deployment guides, sign in to the [Microsoft 365 admin center](https://go.microsoft.com/fwlink/p/?linkid=2024339) and go to **Setup** &gt; **Advanced deployment guides & assistance**.
 
@@ -298,7 +237,7 @@ Here are the topics available:
 
 To access the sentiment per topic insights, sign in to the Microsoft 365 Admin Center and go to **Health** &gt; **Product feedback** &gt; **NPS survey insights tab**.
 
-[![Screenshot of the Sentiment per topic view in the NPS survey insights dashboard.](../media/nps-sentimentpertopic.jpg)](../media/nps-sentimentpertopic.jpg#lightbox)
+[![Screenshot of the Sentiment per topic view in the NPS survey insights dashboard.](media/whats-new-in-preview/nps-sentimentpertopic.jpg)](media/whats-new-in-preview/nps-sentimentpertopic.jpg#lightbox)
 
 ## August 2022
 
@@ -314,7 +253,7 @@ By using this change, you can view the NPS survey insights based on the followin
 
 To access, go to **Health** &gt; **Product feedback** &gt; **NPS survey insights tab**.
 
-[![Screenshot of the date filter options in the NPS survey insights dashboard.](../media/nps-date-filter.png)](../media/nps-date-filter.png#lightbox)
+[![Screenshot of the date filter options in the NPS survey insights dashboard.](media/whats-new-in-preview/nps-date-filter.png)](media/whats-new-in-preview/nps-date-filter.png#lightbox)
 
 ## July 2022
 
@@ -324,7 +263,7 @@ You can now create multitenant billing relationships with other tenants. A multi
 
 This feature is available to organizational account customers with a Microsoft Customer Agreement.
 
-For more information, see [Manage billing across multiple tenants in the Microsoft 365 admin center](../commerce/billing-and-payments/manage-multi-tenant-billing).
+For more information, see [Manage billing across multiple tenants in the Microsoft 365 admin center](../commerce/manage-multi-tenant-billing).
 
 ## May 2022
 
@@ -363,7 +302,7 @@ This feature helps admins like you obtain actionable insights derived from Micro
 
 Based on your feedback, Microsoft is introducing a new feature that identifies the sentiment for each NPS verbatim feedback, so that you can learn what your users feel regarding Microsoft 365 products. Sentiment labels such as **Positive**, **Negative**, and **Other** are assigned to the NPS verbatim feedback.
 
-![Screenshot of the Product feedback dashboard on the NPS survey insights tab.](../media/product-feedback-nps-verbatims.png)
+![Screenshot of the Product feedback dashboard on the NPS survey insights tab.](media/whats-new-in-preview/product-feedback-nps-verbatims.png)
 
 With the sentiment feature on the NPS survey insights dashboard, you can:
 
@@ -372,7 +311,7 @@ With the sentiment feature on the NPS survey insights dashboard, you can:
 
 Three sentiments are available:
 
-![Screenshot: Sentiment examples and descriptions. The sentiments available are positive, negative, and other. Each sentiment includes a description and an example. ](../media/sentiment-examples.png)
+![Screenshot: Sentiment examples and descriptions. The sentiments available are positive, negative, and other. Each sentiment includes a description and an example. ](media/whats-new-in-preview/sentiment-examples.png)
 
 To provide you with a better experience using the NPS survey insight dashboard, check the following items:
 
@@ -386,13 +325,13 @@ You can now view all search results in a separate browser page by searching in g
 
 With our new separate page of search results, you can explore a more comprehensive list of results and easily return to the browser page for a more efficient search experience.
 
-[![Screenshot of the Microsoft 365 admin center search results page with tabs for All, Navigation, Actions, Settings, Roles, and Documentation.](../media/whats-new-search-page.png)](../media/whats-new-search-page.png#lightbox)
+[![Screenshot of the Microsoft 365 admin center search results page with tabs for All, Navigation, Actions, Settings, Roles, and Documentation.](media/whats-new-in-preview/whats-new-search-page.png)](media/whats-new-in-preview/whats-new-search-page.png#lightbox)
 
 ### Search in distribution lists to add Priority Accounts
 
 Previously, you could only tag priority accounts by searching for them using the person's name, e-mail address, or job title. With this update, you can now search for people to add to priority accounts in a distribution list. The update allows you to bulk add people in an efficient way and reduces the time needed to tag individual people in your organization.
 
-![Screenshot of the interface for searching a distribution list to add priority accounts.](../media/search-by-distribution-list-priority-accounts.png)
+![Screenshot of the interface for searching a distribution list to add priority accounts.](media/whats-new-in-preview/search-by-distribution-list-priority-accounts.png)
 
 - You can tag up to 50 users from a distribution list as priority accounts in a single action.
 - Additional information about the user like department and job title is introduced on the Priority Accounts page.

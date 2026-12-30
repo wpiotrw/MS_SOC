@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Data loss prevention policy tip reference for Outlook for Microsoft 365 | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-ol365-win32-policy-tips
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: joibarr
-author: k-reagle
-manager: laurawi
-ms.date: 2026-11-30T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1032
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- purview-compliance
-recommendations: false
 description: Data loss prevention policy tip reference for Outlook 365 for Win32.
-locale: en-us
-document_id: 6cc18568-c82e-9818-c278-b5dfadce902c
-document_version_independent_id: 6cc18568-c82e-9818-c278-b5dfadce902c
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-ol365-win32-policy-tips.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-ol365-win32-policy-tips
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-ol365-win32-policy-tips.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/3e34b70d-bca0-4369-a01b-71d1edfd427b
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8ca32b3f-fa14-46df-b09a-9c4a591d6396
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-ol365-win32-policy-tips
 platformId: e376c289-173f-51af-36e8-d17f1f9adc6e
 ---
 
-# Data loss prevention policy tip reference for Outlook for Microsoft 365 | Microsoft Learn
+# Data loss prevention policy tip reference for Outlook for Microsoft 365
 
 Tip
 

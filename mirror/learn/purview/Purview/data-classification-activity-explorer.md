@@ -1,59 +1,11 @@
 ---
-layout: Conceptual
 title: Get started with Activity explorer | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-classification-activity-explorer
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-07-22T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1017
-audience: Admin
-ms.topic: get-started
-ms.service: purview
-ms.collection:
-- tier1
-- purview-compliance
-- m365solution-mip
-- m365initiative-compliance
-- highpri
-search.appverid:
-- MOE150
-- MET150
 description: Activity explorer lets you see and filter on the actions users are taking on your labeled content.
-locale: en-us
-document_id: 1f6fe4d9-148d-9cad-6929-02e456a35119
-document_version_independent_id: 1f6fe4d9-148d-9cad-6929-02e456a35119
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-classification-activity-explorer.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-classification-activity-explorer
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-classification-activity-explorer.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-classification-activity-explorer
 platformId: eb407a3f-714f-d16b-5db5-89c569bfb0ba
 ---
 
-# Get started with Activity explorer | Microsoft Learn
+# Get started with Activity explorer
 
 [Activity explorer](https://purview.microsoft.com/informationprotection/dataclassification/activityexplorer) lets you monitor what's being done with your labeled content. Activity explorer provides a historical view of activities on your labeled content. The activity information comes from the Microsoft 365 unified audit logs. It's transformed and then made available in the activity explorer UI. Activity explorer reports on up to 30 days worth of data.
 

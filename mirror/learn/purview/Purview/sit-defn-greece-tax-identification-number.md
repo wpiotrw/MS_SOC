@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: Greek Tax Identification Number entity definition | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-greece-tax-identification-number
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2023-09-13T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sit-definitions
-ms.collection:
-- purview-compliance
-recommendations: false
 description: Greek Tax Identification Number sensitive information type entity definition.
-locale: en-us
-document_id: 658751a3-ba1e-605d-cb84-b7a035776f17
-document_version_independent_id: 658751a3-ba1e-605d-cb84-b7a035776f17
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-defn-greece-tax-identification-number.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-defn-greece-tax-identification-number
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-defn-greece-tax-identification-number.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8b896464-3b7d-4e1f-84b0-9bb45aeb5f64
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b1d2d671-9549-46e8-918c-24349120dbf5
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-greece-tax-identification-number
 platformId: c1e7c278-c2a3-6f13-9f76-5cbe3a4b3312
 ---
 
-# Greek Tax Identification Number entity definition | Microsoft Learn
+# Greek Tax Identification Number entity definition
 
 ## Format
 

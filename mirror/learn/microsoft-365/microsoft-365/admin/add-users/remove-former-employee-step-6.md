@@ -1,73 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Step 6 - Remove and delete a Microsoft 365 for business license from a former employee - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/remove-former-employee-step-6?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- NOCSH
-ms.author: heidip
-author: MicrosoftHeidi
-manager: dansimp
-ms.date: 2026-01-05T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: m365-core
-ms.subservice: identity
-ms.localizationpriority: medium
-ms.collection:
-- Tier1
-- scotvorg
-- M365-subscription-management
-- Adm_O365
-- Adm_TOC
-- SPO_Content
-ms.custom:
-- MSStore_Link
-- TRN_M365B
-- OKR_SMB_Videos
-- AdminSurgePortfolio
-- m365solution-removeemployee
-- user-accounts
+title: Step 6 - Remove and delete a Microsoft 365 for business license from a former employee | Microsoft Learn
 description: You can remove a former employee's Microsoft 365 license, and then delete it from your subscription or assign the license to another user.
-locale: en-us
-document_id: ec150243-21c5-7e85-bb76-632cf4d4c242
-document_version_independent_id: 9d2b32f2-9a77-d44c-f631-4e4400f300c7
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/add-users/remove-former-employee-step-6.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/add-users/remove-former-employee-step-6
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/identity/remove-former-employee-step-6?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/add-users/remove-former-employee-step-6.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cf9b82c5-b6dc-45f3-b005-b1bc5fc03bea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0c85d34e-bfd2-4466-957c-f0b61e9692df
-platformId: 8d3c2641-8475-6e88-212d-b144a744cd02
+platformId: e553f6ef-76e2-01dc-7594-897f9fee0795
 ---
 
-# Step 6 - Remove and delete a Microsoft 365 for business license from a former employee - Microsoft 365 admin | Microsoft Learn
+# Step 6 - Remove and delete a Microsoft 365 for business license from a former employee
 
 If an employee leaves your organization, and you don't want to continue to pay for their Microsoft 365 license, you can unassign that license and then delete it from your subscription. You can reassign a license to another user if you don't want to delete it. This article describes how to remove a license from a user and delete it.
 
@@ -75,7 +16,7 @@ Before you remove a license, you *must* remove all holds for the user. For more 
 
 If the mailbox needs to be accessed by authorized people who have been granted eDiscovery permissions for compliance or legal reasons, it must be assigned an Exchange Online Plan 2 license (or an Exchange Online Plan 1 license with an Exchange Online Archiving add-on license) so that a hold can be applied to the mailbox before it's deleted. After the user account is deleted, any Exchange Online license associated with the user account will be available to assign to a new user.
 
-When you remove a license, that user's data is held for 30 days. You can [access](get-access-to-and-back-up-a-former-user-s-data) the data, or [restore](restore-user) the account if need be.
+When you remove a license, that user's data is held for 30 days. You can [access](remove-former-employee-step-4) the data, or [restore](restore-user) the account if need be.
 
 After 30 days, the user's content (except for documents stored in SharePoint) is permanently deleted from Microsoft 365 and can't be recovered.
 

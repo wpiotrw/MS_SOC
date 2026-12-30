@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Use the Microsoft Purview Data Loss Prevention migration assistant for Symantec and Forcepoint | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-migration-assistant-for-symantec-use
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-26T00:00:00.0000000Z
-audience: ITPro
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- purview-compliance
-- m365solution-mip
-- m365initiative-compliance
-- highpri
-search.appverid:
-- MET150
 description: Migrate DLP policies from Symantec or Forcepoint to Microsoft Purview by using the Data Loss Prevention migration assistant. Follow steps to upload, map, and test policies.
-ms.custom: sfi-image-nochange, msecd-doc-authoring-1014
-ai-usage: ai-assisted
-locale: en-us
-document_id: 35763339-5404-e36e-cd9c-2801c251c103
-document_version_independent_id: 35763339-5404-e36e-cd9c-2801c251c103
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-migration-assistant-for-symantec-use.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-migration-assistant-for-symantec-use
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-migration-assistant-for-symantec-use.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8b896464-3b7d-4e1f-84b0-9bb45aeb5f64
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b1d2d671-9549-46e8-918c-24349120dbf5
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-migration-assistant-for-symantec-use
 platformId: 92acab58-a13a-90f0-de2e-1a6ffa224c2d
 ---
 
-# Use the Microsoft Purview Data Loss Prevention migration assistant for Symantec and Forcepoint | Microsoft Learn
+# Use the Microsoft Purview Data Loss Prevention migration assistant for Symantec and Forcepoint
 
 The [Microsoft Purview Data Loss Prevention migration assistant for Symantec and Forcepoint](dlp-migration-assistant-for-symantec-learn) helps you migrate your existing Symantec or Forcepoint DLP policies to Microsoft Purview DLP. The assistant maps data identifiers, keywords, and regular expressions to Microsoft sensitive information types (SITs), and migrates rules, conditions, and actions. By the end of this procedure, your policies are active in Microsoft Purview DLP and ready for testing.
 

@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: Azure Machine Learning web service API key entity definition | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-azure-machine-learning-web-service-api-key
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-02-07T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sit-definitions
-ms.collection:
-- purview-compliance
-recommendations: false
 description: Azure Machine Learning web service API key sensitive information type entity definition.
-locale: en-us
-document_id: 8e5cdbcc-9b33-7d8d-e5c1-921129430509
-document_version_independent_id: 8e5cdbcc-9b33-7d8d-e5c1-921129430509
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-defn-azure-machine-learning-web-service-api-key.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-defn-azure-machine-learning-web-service-api-key
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-defn-azure-machine-learning-web-service-api-key.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d6f38669-3d05-40f2-afd8-e49f7dd20884
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/55265cca-de9b-48dc-a77a-9047cc39a575
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-azure-machine-learning-web-service-api-key
 platformId: 45e07fd8-e001-8f93-b957-cb395cf3e62b
 ---
 
-# Azure Machine Learning web service API key entity definition | Microsoft Learn
+# Azure Machine Learning web service API key entity definition
 
 This SIT is also included in the [All credentials](sit-defn-all-creds) bundled SIT.
 

@@ -1,50 +1,11 @@
 ---
-layout: Conceptual
 title: Use Microsoft Purview to manage data security & compliance for Microsoft Foundry | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ai-azure-foundry
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-ms.author: v-reezaali
-author: ReezaAli149
-manager: laurawi
-ms.reviewer: arpitha-dhanapathi
-ms.service: purview
-ms.update-cycle: 180-days
-ms.date: 2026-05-01T00:00:00.0000000Z
-audience: Admin
-ms.topic: concept-article
-ms.collection:
-- highpri
-- m365copilot
-- msec-ai-copilot
 description: Use Microsoft Purview to help you protect and manage data security and compliance protections for Microsoft Foundry.
-locale: en-us
-document_id: cdf473db-8a52-0ebf-a649-6e6c0d0bf2bb
-document_version_independent_id: cdf473db-8a52-0ebf-a649-6e6c0d0bf2bb
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ai-azure-foundry.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ai-azure-foundry
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ai-azure-foundry.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/de19c5b8-e208-412e-9238-db3f631dea5b
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ea7bf5d6-7154-4ba9-8ebc-59117ccacd49
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ai-azure-foundry
 platformId: 40d9014a-d657-a001-3532-ab900dbe86fa
 ---
 
-# Use Microsoft Purview to manage data security & compliance for Microsoft Foundry | Microsoft Learn
+# Use Microsoft Purview to manage data security & compliance for Microsoft Foundry
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*
@@ -107,7 +68,7 @@ Sensitive information types and trainable classifiers can be used to find sensit
 
 Note
 
-Microsoft Purview Data Security Policies for Foundry Services interactions apply to API calls that use Microsoft Entra ID authentication with a user-context token, or for API calls that explicitly include user context. To learn more, see [Gain end-user context for Azure AI API calls](/en-us/azure/ai-foundry/openai/reference-preview#usersecuritycontext).
+Microsoft Purview Data Security Policies for Foundry Services interactions apply to API calls that use Microsoft Entra ID authentication with a user-context token. To learn more, see [Gain end-user context for Azure AI API calls](/en-us/azure/ai-foundry/openai/reference-preview#usersecuritycontext).
 
 For all other authentication scenarios, user interactions are displayed in Microsoft Purview Audit and AI Interactions with classifications in DSPM for AI Activity Explorer only.
 

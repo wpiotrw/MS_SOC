@@ -1,52 +1,17 @@
 ---
-layout: Conceptual
 title: Configure an app for Embedded native authentication - Microsoft identity platform | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/identity-platform/how-to-native-authentication-configure-app
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: /entra/identity-platform/developer-support-help-options
-author: cilwerner
-ms.author: cwerner
-ms.service: identity-platform
 description: Register an application, enable native authentication, associate a user flow, and prepare permissions and policies for direct API calls.
-ms.topic: how-to
-ms.custom: msecd-doc-authoring-1030
-ms.date: 2026-11-17T00:00:00.0000000Z
-ai-usage: ai-generated
-locale: en-us
-document_id: b16047ff-e7a4-e7cd-3d0c-bbdc88472a81
-document_version_independent_id: b16047ff-e7a4-e7cd-3d0c-bbdc88472a81
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/identity-platform/how-to-native-authentication-configure-app.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: identity-platform/how-to-native-authentication-configure-app
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/identity-platform/how-to-native-authentication-configure-app.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1ae5c491-970a-4062-8301-6336e69f9026
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f2c3e52e-3667-4e8a-bf11-20b9eaccdc8c
+canonicalUrl: https://learn.microsoft.com/en-us/entra/identity-platform/how-to-native-authentication-configure-app
 platformId: 46d712a6-f692-e850-21da-2a0ae4d16f2f
 ---
 
-# Configure an app for Embedded native authentication - Microsoft identity platform | Microsoft Learn
+# Configure an app for Embedded native authentication - Microsoft identity platform
 
 **Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
 
 **Authentication approach:** Embedded native authentication.
 
 Configure your application registration and user flow before calling the Native Authentication API. This guide prepares a public client application for Embedded native authentication through direct API calls or an SDK.
-
-Important
-
-The Native Authentication API V2 is in preview. The [Native Authentication API V1](reference-native-authentication-api-v1) remains generally available. See the [Supplemental Terms of Use for Microsoft Azure Previews](https://azure.microsoft.com/support/legal/preview-supplemental-terms/) for legal terms that apply to preview features.
 
 ## Prerequisites
 
@@ -147,7 +112,7 @@ Inline method registration has a separate contract from profile attribute collec
 
 ## Verify the configuration
 
-Use the request and response contracts in the [API reference](reference-native-authentication) for a direct integration, or run the [SDK quickstart](quickstart-native-authentication) with the React Next.js sample. Validate the selected integration with your application and user flow.
+Use the [API reference](reference-native-authentication) for a direct integration. For an SDK integration, run the [React Next.js quickstart](quickstart-native-authentication) or follow the guide for [Android](how-to-native-authentication-android) or [iOS](how-to-native-authentication-ios). Validate the selected integration with your application and user flow.
 
 1. Start authorization. An unauthenticated request normally returns `401 InsufficientAuthorization` with a continuation token and enabled journey links.
 2. Confirm that the intended journey link is present. If it isn't, check the app's user-flow association and policy configuration instead of constructing a missing URL.

@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Use MailItemsAccessed to investigate compromised accounts | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/audit-log-investigate-accounts
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to use the MailItemsAccessed mailbox-auditing action to trace email access and secure compromised accounts effectively.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-19T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-audit
-ms.collection:
-- purview-compliance
-- audit
-search.appverid:
-- MOE150
-- MET150
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: 60b1ec1b-6ac7-325d-0064-4809caa267b3
-document_version_independent_id: 60b1ec1b-6ac7-325d-0064-4809caa267b3
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/audit-log-investigate-accounts.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: audit-log-investigate-accounts
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/audit-log-investigate-accounts.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/2624a017-7337-44fa-9494-a407bb0e59fa
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cf9b82c5-b6dc-45f3-b005-b1bc5fc03bea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/a438284e-c3c3-4c36-ab0b-aa7c244b912c
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0c85d34e-bfd2-4466-957c-f0b61e9692df
+canonicalUrl: https://learn.microsoft.com/en-us/purview/audit-log-investigate-accounts
 platformId: f4441d14-e4d5-6ad5-abfe-c4d86da63c65
 ---
 
-# Use MailItemsAccessed to investigate compromised accounts | Microsoft Learn
+# Use MailItemsAccessed to investigate compromised accounts
 
 A compromised user account (also called an *account takeover*) is a type of cyberattack where an attacker gains access to a user account and operates as the user. When investigating compromised email accounts, assume that more mail data is compromised than might be indicated by tracing the attacker's actual presence. Depending on the type of data in email messages, you might face regulatory fines unless you can prove that sensitive information wasn't exposed. For example, HIPAA-regulated organizations face significant fines if there's evidence that patient health information (PHI) was exposed.
 

@@ -1,57 +1,13 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
 title: Admin 101 playbook for Copilot Managed Runtime | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/guidance/admin-playbook/overview?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://support.microsoft.com/help/4021566/windows-10-send-feedback-to-microsoft-with-feedback-hub-app
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: true
-uhfHeaderId: MSDocsHeader-M365-IT
 description: Learn how Copilot Managed Runtime hosts and governs your organization's internal apps, the core terms to know, and the three principles behind its governance. Written for Microsoft 365 admins who are new to Power Platform.
-ms.topic: overview
-ms.date: 2026-11-19T00:00:00.0000000Z
-ms.author: yapatel
-author: yashpatel22
-manager: mihaelab
-ms.service: microsoft-copilot
-ai-usage: ai-generated
-locale: en-us
-document_id: e969e791-c160-0361-12ad-e4497d41d7d3
-document_version_independent_id: e969e791-c160-0361-12ad-e4497d41d7d3
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/copilot-managed-runtime/guidance/admin-playbook/overview.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: copilot-managed-runtime/guidance/admin-playbook/overview
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
-monikers:
-- o365-21vianet
-- o365-worldwide
-item_type: Content
-source_path: microsoft-365/copilot-managed-runtime/guidance/admin-playbook/overview.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f
+canonicalUrl: https://learn.microsoft.com/en-us/copilot/managed-runtime/guidance/admin-playbook/overview
 platformId: 9c9ae87c-1cd3-d1f8-b438-25c3873b6e6c
 ---
 
-# Admin 101 playbook for Copilot Managed Runtime | Microsoft Learn
+# Admin 101 playbook for Copilot Managed Runtime
 
-[Copilot Managed Runtime](../../../admin/manage/apps/) hosts your organization's internal line-of-business apps and applies your [governance, security, and compliance controls](../../managed-runtime-security-governance) to every app from the moment it's created. This playbook helps Microsoft 365 admins who are new to Power Platform understand the model, make safe day-1 decisions, and run Copilot Managed Runtime for the first 90 days.
+[Copilot Managed Runtime](../../admin/apps/) hosts your organization's internal line-of-business apps and applies your [governance, security, and compliance controls](../../managed-runtime-security-governance) to every app from the moment it's created. This playbook helps Microsoft 365 admins who are new to Power Platform understand the model, make safe day-1 decisions, and run Copilot Managed Runtime for the first 90 days.
 
 This article gives you the vocabulary and the big picture. To understand the governance model, continue with [what's in place on day 0](day-zero) and [what to know before you start](before-start). When you're ready to make decisions, [review and adjust the defaults](review-defaults) and [prepare for your first 90 days](first-ninety-days). For definitions, see the [glossary](reference#glossary).
 
@@ -93,12 +49,12 @@ People in your organization can [create apps in four ways](../../overview#four-w
 
 | Task | Tool | Who uses it | Default | Where you control it |
 | --- | --- | --- | --- | --- |
-| Create | [Copilot Cowork](/en-us/microsoft-365/copilot/cowork/use-cowork#build-apps-with-the-app-skill) | Business users who describe an app in chat or invoke the `/app` skill | On | Microsoft 365 admin center |
+| Create | [Copilot Cowork](/en-us/copilot/cowork/use-cowork#build-apps-with-the-app-skill) | Business users who describe an app in chat or invoke the `/app` skill | On | Microsoft 365 admin center |
 | Create | [Microsoft Copilot Studio](/en-us/microsoft-copilot-studio/apps-experience/apps-overview) | Makers who want control over build and publish | On | Microsoft 365 admin center |
 | Create | [Copilot Code](/en-us/copilot/code/use-code#build-and-publish-apps-to-copilot-managed-runtime) | Business users and developers using an AI coding agent | On | Microsoft 365 admin center |
 | Create | [CLI and SDK](../../developer/apps/) | Professional developers who prefer a code-first workflow | Off\* | Power Platform admin center |
 | Run | [Copilot Managed Runtime portal](../../overview#one-place-to-find-and-run-your-apps) | Users who find and open the apps they create and the apps shared with them | Anyone in the org can open links shared with them | Microsoft 365 admin center |
-| Govern | [Apps section of Microsoft 365 admin center](../../../admin/manage/apps/) | Governance admins, security admins, and billing admins | Not applicable | Microsoft 365 admin center |
+| Govern | [Apps section of Microsoft 365 admin center](../../admin/apps/) | Governance admins, security admins, and billing admins | Not applicable | Microsoft 365 admin center |
 
 \*Environment admins can create apps with the CLI even when this setting is off.
 

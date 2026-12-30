@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Override holds to clean up files for Copilot and reclaim storage | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/priority-cleanup-onedrive-sharepoint
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.reviewer: joagarwal
-ms.date: 2025-11-17T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.collection:
-- purview-compliance
-search.appverid:
-- MOE150
-- MET150
 description: Use priority cleanup to override holds to clean up files that shouldn't be accessible to Copilot, and delete files in OneDrive to reclaim that storage, even if the files have existing holds for retention or eDiscovery.
-ms.subservice: purview-data-lifecycle-management
-locale: en-us
-document_id: 5551b45d-7953-3da1-f014-1eb904fb35ba
-document_version_independent_id: 5551b45d-7953-3da1-f014-1eb904fb35ba
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/priority-cleanup-onedrive-sharepoint.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: priority-cleanup-onedrive-sharepoint
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/priority-cleanup-onedrive-sharepoint.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7428317a-e6c2-4461-ad3e-8a8ad3608734
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e4f59707-f107-48f2-8d75-0afd91868cd7
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
+canonicalUrl: https://learn.microsoft.com/en-us/purview/priority-cleanup-onedrive-sharepoint
 platformId: 4e3e410c-9559-77a3-4b82-f1563fa9c8fb
 ---
 
-# Override holds to clean up files for Copilot and reclaim storage | Microsoft Learn
+# Override holds to clean up files for Copilot and reclaim storage
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

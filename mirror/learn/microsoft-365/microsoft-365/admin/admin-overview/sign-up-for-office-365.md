@@ -1,77 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
 title: How to sign up for a Microsoft 365 for business plan - Admin Help - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/admin-overview/sign-up-for-office-365?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- NOCSH
-ms.author: cmcatee
-author: cmcatee-MSFT
-manager: scotv
-ms.reviewer: jkinma, ramagane
-audience: Admin
-ms.topic: how-to
-ms.service: microsoft-365-business
-ms.subservice: m365-commerce-acquisition
-ms.localizationpriority: medium
-ms.collection:
-- highpri
-- M365-subscription-management
-- Adm_O365
-- TRN_SMB
-- Adm_TOC
-ms.custom:
-- commerce_signup
-- VSBFY23
-- TRN_M365B
-- OKR_SMB_Videos
-- okr_SMB
-- AdminTemplateSet
-- adminvideo
-- intro-get-started
-service.tree.id: 95459a4b-434c-4f83-879b-aa5f509fc7fa
-search.appverid: MET150
 description: Learn how to choose a Microsoft 365 for business plan, sign up, and set up your subscription.
-ms.date: 2026-04-29T00:00:00.0000000Z
-locale: en-us
-document_id: ad5f5551-f0c1-823e-13aa-c91451036421
-document_version_independent_id: 6fac8230-f342-df51-bc96-5bf820033697
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/admin-overview/sign-up-for-office-365.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/admin-overview/sign-up-for-office-365
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/admin-overview/sign-up-for-office-365?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/admin-overview/sign-up-for-office-365.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/82f69bd7-5cb0-4163-9fd6-9103bb1a8352
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f003597a-dab2-429a-8639-1d2acd9c0371
 platformId: 634f2771-102e-cb86-c989-a127aa4027fb
 ---
 
-# How to sign up for a Microsoft 365 for business plan - Admin Help - Microsoft 365 admin | Microsoft Learn
+# How to sign up for a Microsoft 365 for business plan - Admin Help - Microsoft 365 admin
 
 When you sign up for a Microsoft 365 for business plan, your team can begin using the latest versions of Word, Excel, PowerPoint, and other apps in Microsoft 365. You can sign up and get started with a Microsoft 365 for business plan in three easy steps.
 
@@ -95,7 +32,7 @@ If you found this video helpful, check out the [complete Microsoft 365 training 
 
 When you're ready to sign up, go to the [Plans and pricing](https://www.microsoft.com/microsoft-365/business/compare-all-microsoft-365-business-products?tab=2&amp;rtc=1) page to choose the plan that you want to try. After your one month free trial ends, your paid subscription begins and you're automatically charged the applicable subscription fee.
 
-You can cancel your free trial at any time to stop future charges. To cancel a free trial, [turn off recurring billing](../../commerce/subscriptions/renew-your-subscription). You can continue using Microsoft 365 until the end of the free trial. If you don't turn off recurring billing, your payment method is automatically charged after your free trial ends.
+You can cancel your free trial at any time to stop future charges. To cancel a free trial, [turn off recurring billing](/en-us/microsoft-365/commerce/renew-your-subscription). You can continue using Microsoft 365 until the end of the free trial. If you don't turn off recurring billing, your payment method is automatically charged after your free trial ends.
 
 ### Watch: Sign up for Microsoft 365 Business Standard
 

@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: Deploy a connector to archive Twitter data | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/archive-twitter-data
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Administrators can set up a native connector to import and archive Twitter data to Microsoft 365. After this data is imported to Microsoft 365, you can use compliance features such as legal hold, eDiscovery, and retention policies to manage the governance of your organization's Twitter data.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-19T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-connectors
-search.appverid:
-- MET150
-ms.collection:
-- purview-compliance
-- data-connectors
-ms.custom: msecd-doc-authoring-1014, admindeeplinkCOMPLIANCE, sfi-ga-nochange, sfi-image-nochange
-ROBOTS: NOINDEX, NOFOLLOW
-ai-usage: ai-assisted
-locale: en-us
-document_id: f2c11c75-4531-45b5-f864-53face3a4699
-document_version_independent_id: f2c11c75-4531-45b5-f864-53face3a4699
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/archive-twitter-data.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: archive-twitter-data
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/archive-twitter-data.md
+canonicalUrl: https://learn.microsoft.com/en-us/purview/archive-twitter-data
 platformId: 0b073907-081d-0732-2c36-c15214a47dcc
 ---
 
-# Deploy a connector to archive Twitter data | Microsoft Learn
+# Deploy a connector to archive Twitter data
 
 This article describes the process to deploy a connector that uses the Microsoft 365 Import service to import data from your organization's Twitter account to Microsoft 365. For a high-level overview of this process and a list of prerequisites required to deploy a Twitter connector, see [Set up a connector to archive Twitter data](archive-twitter-data-with-sample-connector).
 

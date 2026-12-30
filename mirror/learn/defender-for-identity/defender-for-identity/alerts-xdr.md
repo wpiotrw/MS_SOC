@@ -1,48 +1,11 @@
 ---
-layout: Conceptual
-title: Microsoft Defender for Identity XDR security alerts - Microsoft Defender for Identity | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-for-identity/alerts-xdr
-feedback_system: Standard
-feedback_product_url: https://aka.ms/MDIcommunity
-breadcrumb_path: /azure-advanced-threat-protection/bread/toc.json
-author: noa-cafri-microsoft
-ms.author: noacafri
-ms.collection: M365-security-compliance
-ms.service: microsoft-defender-for-identity
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
-ms.suite: ems
+title: Identity security alerts in Microsoft Defender format - Identity security in Microsoft Defender | Microsoft Learn
 description: Learn about security alerts issued by Defender for Identity in the extended detection and response (XDR) format.
-ms.date: 2026-11-16T00:00:00.0000000Z
-ms.topic: concept-article
-ms.reviewer: yossidahan
-ms.custom: msecd-doc-authoring-1030
-locale: en-us
-document_id: 87209f1d-6644-84de-b7c0-e9fb112e37d5
-document_version_independent_id: 87209f1d-6644-84de-b7c0-e9fb112e37d5
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-for-identity/alerts-xdr.md
-site_name: Docs
-depot_name: Learn.ATP-Docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: alerts-xdr
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-for-identity/alerts-xdr.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b1cfdec6-b0c3-4209-818c-736879856e0e
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/37da4cc9-0cfc-42a9-ba5e-805706b01ef8
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://authoring-docs-microsoft.poolparty.biz/devrel/2d0723c1-cf38-4c30-ab3d-5df787b33270
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3661fb96-d414-4a4e-b7ad-9370637790dd
+canonicalUrl: https://learn.microsoft.com/en-us/defender-for-identity/alerts-xdr
 platformId: 2d7db945-a5bf-40fc-86df-6433f315687c
 ---
 
-# Microsoft Defender for Identity XDR security alerts - Microsoft Defender for Identity | Microsoft Learn
+# Identity security alerts in Microsoft Defender format - Identity security in Microsoft Defender
 
 Use this reference to review identity security alerts in the Defender format in the Microsoft Defender portal.
 
@@ -50,7 +13,7 @@ Identity security alerts in Defender use both the Defender format and the [class
 
 Note
 
-For guidance on Classic vs Defender-format alerts and alert tuning, see [Security alerts in Microsoft Defender for Identity](alerts-overview).
+For guidance on Classic vs Defender-format alerts and alert tuning, see [Security alerts in Microsoft Defender](alerts-overview).
 
 ## Alert name mapping
 

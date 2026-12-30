@@ -1,46 +1,11 @@
 ---
-layout: Conceptual
 title: Implement your Zero Trust strategy for data protection by using Microsoft Purview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/zero-trust-microsoft-purview
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.reviewer: esaggese
-ms.service: purview
-ms.date: 2025-12-15T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.collection:
-- zerotrust-services
-- highpri
 description: Microsoft Purview contributes to a strong Zero Trust strategy and architecture for data protection.
-locale: en-us
-document_id: 1d98eeac-0662-1fd9-e226-56894b453b76
-document_version_independent_id: 1d98eeac-0662-1fd9-e226-56894b453b76
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/zero-trust-microsoft-purview.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: zero-trust-microsoft-purview
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/zero-trust-microsoft-purview.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/zero-trust-microsoft-purview
 platformId: e42a01cd-57ab-6b93-b3b5-13b9d2f0bee6
 ---
 
-# Implement your Zero Trust strategy for data protection by using Microsoft Purview | Microsoft Learn
+# Implement your Zero Trust strategy for data protection by using Microsoft Purview
 
 Microsoft Purview solutions can help you implement a [Zero Trust](/en-us/security/zero-trust/zero-trust-overview) security strategy that is based on the following security principles:
 

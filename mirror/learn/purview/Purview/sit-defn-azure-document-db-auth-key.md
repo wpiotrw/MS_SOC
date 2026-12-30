@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: Azure DocumentDB auth key entity definition | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-azure-document-db-auth-key
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-02-07T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sit-definitions
-ms.collection:
-- purview-compliance
-recommendations: false
 description: Azure DocumentDB auth key sensitive information type entity definition.
-locale: en-us
-document_id: 39b90166-c6d2-eeb3-c1d8-0ce511df0059
-document_version_independent_id: 39b90166-c6d2-eeb3-c1d8-0ce511df0059
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-defn-azure-document-db-auth-key.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-defn-azure-document-db-auth-key
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-defn-azure-document-db-auth-key.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/63b4a448-7cf0-47e3-916c-0c12c7086ac5
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/2d05d82b-73c9-42c9-a8ea-1459358f0bef
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-azure-document-db-auth-key
 platformId: 2f2e6754-81cd-8862-3891-e5d287eccdfe
 ---
 
-# Azure DocumentDB auth key entity definition | Microsoft Learn
+# Azure DocumentDB auth key entity definition
 
 ## Format
 

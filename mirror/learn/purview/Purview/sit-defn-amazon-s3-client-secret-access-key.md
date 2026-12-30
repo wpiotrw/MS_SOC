@@ -1,48 +1,11 @@
 ---
-layout: Conceptual
 title: Amazon S3 client secret access key entity definition | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-amazon-s3-client-secret-access-key
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-05-28T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sit-definitions
-ms.collection:
-- purview-compliance
-recommendations: false
 description: Amazon S3 client secret access key sensitive information type entity definition.
-locale: en-us
-document_id: 7159b2cb-be3b-03ad-2914-49d88393d17c
-document_version_independent_id: 7159b2cb-be3b-03ad-2914-49d88393d17c
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-defn-amazon-s3-client-secret-access-key.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-defn-amazon-s3-client-secret-access-key
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-defn-amazon-s3-client-secret-access-key.md
-cmProducts: []
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-amazon-s3-client-secret-access-key
 platformId: 183207f1-def9-797c-6eb8-b649d7a05920
 ---
 
-# Amazon S3 client secret access key entity definition | Microsoft Learn
+# Amazon S3 client secret access key entity definition
 
 This SIT is also included in the [All credentials](sit-defn-all-creds) bundled SIT.
 

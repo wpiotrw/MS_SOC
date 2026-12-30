@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Encryption in Microsoft 365 | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/encryption
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2024-12-06T00:00:00.0000000Z
-audience: Admin
-ms.topic: overview
-ms.service: purview
-ms.subservice: purview-encryption
-search.appverid:
-- MET150
-- MOE150
-ms.collection:
-- purview-compliance
-- m365solution-mip
-- m365initiative-compliance
-- highpri
 description: With Microsoft 365, your content is encrypted at rest and in transit with the strongest encryption, protocols, and technologies available. Get an overview of encryption in Microsoft 365.
-locale: en-us
-document_id: be54dcb7-50bd-2b97-a3ff-687022e48337
-document_version_independent_id: be54dcb7-50bd-2b97-a3ff-687022e48337
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/encryption.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: encryption
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/encryption.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
+canonicalUrl: https://learn.microsoft.com/en-us/purview/encryption
 platformId: e5fc9e17-64ff-5334-1820-1206503938d0
 ---
 
-# Encryption in Microsoft 365 | Microsoft Learn
+# Encryption in Microsoft 365
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

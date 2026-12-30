@@ -1,45 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about open-source tools and utilities for Microsoft Purview governance services | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/tutorial-azure-purview-tools
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: This tutorial lists various tools and utilities available for Microsoft Purview governance services and discusses their usage.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: arindamba
-ms.service: purview
-ms.subservice: purview-data-governance-classic
-ms.topic: tutorial
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-locale: en-us
-document_id: 603534af-8376-112f-843b-1095c75652a4
-document_version_independent_id: 603534af-8376-112f-843b-1095c75652a4
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/legacy/tutorial-azure-purview-tools.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: legacy/tutorial-azure-purview-tools
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/legacy/tutorial-azure-purview-tools.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/tutorial-azure-purview-tools
 platformId: 19c80dd7-43bd-37b0-9182-2609f4b4df6e
 ---
 
-# Learn about open-source tools and utilities for Microsoft Purview governance services | Microsoft Learn
+# Learn about open-source tools and utilities for Microsoft Purview governance services
 
 Important
 

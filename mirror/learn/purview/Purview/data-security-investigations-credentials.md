@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Review credentials examinations in Data Security Investigations | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-investigations-credentials
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to examine credentials in data security investigations, identify risks, and refine account management policies to strengthen your organization's security.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-11T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-data-security-investigations
-ms.collection:
-- purview-compliance
-- data-security-investigations
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-locale: en-us
-document_id: fd9a70ad-72cb-62fc-2dce-8924a0ec040d
-document_version_independent_id: fd9a70ad-72cb-62fc-2dce-8924a0ec040d
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-security-investigations-credentials.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-security-investigations-credentials
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-security-investigations-credentials.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57eae307-c3a1-4cac-b645-1a899934bac8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ee561821-1ac7-45a8-9409-6ba5eb7a5b97
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-investigations-credentials
 platformId: 3748f44d-641e-b727-606a-22cfd5cf39a1
 ---
 
-# Review credentials examinations in Data Security Investigations | Microsoft Learn
+# Review credentials examinations in Data Security Investigations
 
 Understanding how credentials and other asset access information associate with a data security incident is an important part of identifying and mitigating risks.
 

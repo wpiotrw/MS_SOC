@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: SQL Server connection string entity definition | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-sql-server-connection-string
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2023-09-13T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sit-definitions
-ms.collection:
-- purview-compliance
-recommendations: false
 description: SQL Server connection string sensitive information type entity definition.
-ms.custom: sfi-ropc-nochange
-locale: en-us
-document_id: 3282049d-47cb-c795-e2e5-f1a695af54f4
-document_version_independent_id: 3282049d-47cb-c795-e2e5-f1a695af54f4
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-defn-sql-server-connection-string.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-defn-sql-server-connection-string
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-defn-sql-server-connection-string.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cbe4ca68-43ac-4375-aba5-5945a6394c20
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8b896464-3b7d-4e1f-84b0-9bb45aeb5f64
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ced846cc-6a3c-4c8f-9dfb-3de0e90e2742
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b1d2d671-9549-46e8-918c-24349120dbf5
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-sql-server-connection-string
 platformId: f52f84ea-30a9-0cd7-1f5d-d4c58615a50d
 ---
 
-# SQL Server connection string entity definition | Microsoft Learn
+# SQL Server connection string entity definition
 
 ## Format
 

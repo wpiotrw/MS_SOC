@@ -1,51 +1,11 @@
 ---
-layout: Conceptual
 title: Assign permissions in Insider Risk Management | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-permissions
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Assign the permissions required to perform tasks in Insider Risk Management.
-keywords: Microsoft 365, Microsoft Purview, insider risk, risk management, compliance
-ms.service: purview
-ms.subservice: purview-insider-risk-management
-ms.topic: article
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-09-30T00:00:00.0000000Z
-audience: itpro
-ms.collection:
-- purview-compliance
-ms.custom: sfi-ga-nochange
-locale: en-us
-document_id: 4f142d3a-08d9-9925-8de5-ca9f65ee87d3
-document_version_independent_id: 4f142d3a-08d9-9925-8de5-ca9f65ee87d3
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/insider-risk-management-permissions.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: insider-risk-management-permissions
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/insider-risk-management-permissions.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1433a524-c01f-4b87-beab-670c040dea4f
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/312f1f05-a431-4193-8a4d-e6245d5966de
+canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-permissions
 platformId: a51ea77a-1f79-5bba-f136-d32537ce0a5d
 ---
 
-# Assign permissions in Insider Risk Management | Microsoft Learn
+# Assign permissions in Insider Risk Management
 
 Use six role groups to configure Insider Risk Management features. To make **Insider Risk Management** available as a menu option in Microsoft Purview and to continue with these configuration steps, you must be assigned to one of the following roles or role groups:
 

@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Lineage from SQL Server Integration Services into Microsoft Purview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-map-lineage-sql-server-integration-services
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: blessonj
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-map
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: This article describes the data lineage extraction from SQL Server Integration Services into Microsoft Purview.
-locale: en-us
-document_id: 758ba41a-194d-8fd1-fddd-cf419ad5724d
-document_version_independent_id: 758ba41a-194d-8fd1-fddd-cf419ad5724d
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-map-lineage-sql-server-integration-services.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-map-lineage-sql-server-integration-services
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-map-lineage-sql-server-integration-services.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/863312f2-92a9-45bd-81bf-43238667a3ae
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a716028-8b9a-46e4-928f-203f70c0fcfe
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-map-lineage-sql-server-integration-services
 platformId: 8f1bffe3-706f-83b4-829d-3593f38100fc
 ---
 
-# Lineage from SQL Server Integration Services into Microsoft Purview | Microsoft Learn
+# Lineage from SQL Server Integration Services into Microsoft Purview
 
 Important
 

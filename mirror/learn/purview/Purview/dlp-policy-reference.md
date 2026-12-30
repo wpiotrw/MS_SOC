@@ -1,59 +1,11 @@
 ---
-layout: Conceptual
 title: Data Loss Prevention policy reference | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-policy-reference
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords: CSH
-ms.author: shpalta
-author: tommoser
-manager: adamf
-ms.date: 2026-11-03T00:00:00.0000000Z
-audience: Admin
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-search.appverid:
-- SPO160
-- MET150
-ms.assetid: 6501b5ef-6bf7-43df-b60d-f65781847d6c
-ms.collection:
-- highpri
-- purview-compliance
-- SPO_Content
-recommendations: false
 description: DLP policy component and configuration reference. This article provides a detailed anatomy of a DLP policy.
-ms.custom: seo-marvel-apr2021
-ai-usage: ai-assisted
-locale: en-us
-document_id: debad783-1b23-0e48-babd-c1c912d9c108
-document_version_independent_id: debad783-1b23-0e48-babd-c1c912d9c108
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-policy-reference.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-policy-reference
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-policy-reference.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7e593268-8d01-46ef-aa78-9d1388e6a294
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/264d03ab-bab8-454b-a56c-0fedead7f602
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-policy-reference
 platformId: f0bfbae0-ee72-61ef-e68b-539fcbfbbd80
 ---
 
-# Data Loss Prevention policy reference | Microsoft Learn
+# Data Loss Prevention policy reference
 
 Microsoft Purview Data Loss Prevention (DLP) policies have many components to configure. To create an effective policy, you need to understand what the purpose of each component is and how its configuration alters the behavior of the policy. This article provides a detailed anatomy of a DLP policy.
 
@@ -269,7 +221,7 @@ If you choose to include specific distribution groups in Exchange, the DLP polic
 
 | Group Type | Membership Type | Supported during Policy Creation | Supported during Rule Evaluation | Notes |
 | --- | --- | --- | --- | --- |
-| Non-Mail Enabled Security Groups | Assigned | Yes | No | Enabled for specific customers only |
+| Non-Mail Enabled Security Groups | Assigned | Yes | No |  |
 | Non-Mail Enabled Security Groups | Dynamic | Yes | No |  |
 | Mail-Enabled Security Groups | Assigned | Yes | Yes |  |
 | Distribution Groups | Assigned | Yes | Yes |  |
@@ -393,7 +345,7 @@ When you select multiple locations for a policy, a "no" value for a content defi
 | On-premises repositories | Yes | Yes | No |
 | Fabric and Power BI | Yes | Yes | No |
 | Microsoft 365 Copilot (preview) | No | Yes | No |
-| Managed cloud apps | Yes | No | No |
+| Managed cloud apps | Yes | Yes | No |
 | Unmanaged cloud apps | Yes | Yes | No |
 
 DLP supports using trainable classifiers as a condition to detect sensitive information. Content can be defined by trainable classifiers in Exchange, SharePoint sites, OneDrive accounts, Teams Chat and Channels, Devices, and unmanaged cloud apps. For more information, see [Trainable Classifiers](trainable-classifiers-learn-about).

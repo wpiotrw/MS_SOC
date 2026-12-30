@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: Configure Google Cloud / Google Workspace for automatic user provisioning with Microsoft Entra ID - Microsoft Entra ID | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/identity/saas-apps/g-suite-provisioning-tutorial
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedback.azure.com/d365community/forum/22920db1-ad25-ec11-b6e6-000d3a4f0789
-author: jeevansd
-ms.author: jeedes
-ms.reviewer: jomondi
-ms.service: entra-id
-ms.subservice: saas-apps
-manager: pmwongera
 description: Learn how to automatically provision and deprovision user accounts from Microsoft Entra ID to Google Cloud or Google Workspace.
-ms.topic: how-to
-ms.date: 2026-11-16T00:00:00.0000000Z
-ms.custom: sfi-image-nochange, msecd-doc-authoring-1032
-ai-usage: ai-assisted
-locale: en-us
-document_id: 6eba9a3b-88e4-8156-a31e-58a74c604f28
-document_version_independent_id: 2e0e6273-3e21-1ea2-43f8-48e5effc9a83
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/identity/saas-apps/g-suite-provisioning-tutorial.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: identity/saas-apps/g-suite-provisioning-tutorial
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/identity/saas-apps/g-suite-provisioning-tutorial.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1433a524-c01f-4b87-beab-670c040dea4f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b1cfdec6-b0c3-4209-818c-736879856e0e
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57eae307-c3a1-4cac-b645-1a899934bac8
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/312f1f05-a431-4193-8a4d-e6245d5966de
-- https://authoring-docs-microsoft.poolparty.biz/devrel/2d0723c1-cf38-4c30-ab3d-5df787b33270
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ee561821-1ac7-45a8-9409-6ba5eb7a5b97
+canonicalUrl: https://learn.microsoft.com/en-us/entra/identity/saas-apps/g-suite-provisioning-tutorial
 platformId: ad2797ea-494e-57b3-6af7-9e3f94e44397
 ---
 
-# Configure Google Cloud / Google Workspace for automatic user provisioning with Microsoft Entra ID - Microsoft Entra ID | Microsoft Learn
+# Configure Google Cloud / Google Workspace for automatic user provisioning with Microsoft Entra ID - Microsoft Entra ID
 
 This article describes the steps you need to perform in both Google (Google Cloud or Google Workspace) and Microsoft Entra ID to configure automatic user provisioning. When configured, Microsoft Entra ID automatically provisions and deprovisions users and groups to [Google Workspace](https://workspace.google.com/) using the Microsoft Entra provisioning service. For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning).
 
@@ -290,11 +252,10 @@ With PIM for Groups, you can provide just-in-time access to groups in Google Clo
 **Enable PIM for groups**
 
 1. Create a second group in Microsoft Entra ID. This group provides access to admin permissions in Google Cloud / Google Workspace.
-2. Bring the group under [management in Microsoft Entra PIM](/en-us/azure/active-directory/privileged-identity-management/groups-discover-groups).
-3. Assign your test user as [eligible for the group in PIM](/en-us/azure/active-directory/privileged-identity-management/groups-assign-member-owner) with the role set to member.
-4. Assign the second group to the Google Cloud / Google Workspace application.
-5. Use on-demand provisioning to create the group in Google Cloud / Google Workspace.
-6. Sign-in to Google Cloud / Google Workspace and assign the second group the necessary permissions to perform admin tasks.
+2. Assign your test user as [eligible for the group in PIM](/en-us/azure/active-directory/privileged-identity-management/groups-assign-member-owner) with the role set to member.
+3. Assign the second group to the Google Cloud / Google Workspace application.
+4. Use on-demand provisioning to create the group in Google Cloud / Google Workspace.
+5. Sign-in to Google Cloud / Google Workspace and assign the second group the necessary permissions to perform admin tasks.
 
 Now any end user that was made eligible for the group in PIM can get JIT access to the group in Google Cloud / Google Workspace by [activating their group membership](/en-us/azure/active-directory/privileged-identity-management/groups-activate-roles#activate-a-role). When their assignment reaches its scheduled expiry, the user is removed from the group in Google Cloud / Google Workspace. During the next incremental cycle, the provisioning service attempts to remove the user from the group again. This might result in an error in the provisioning logs. This error is expected because the group membership was already removed. The error message can be ignored.
 

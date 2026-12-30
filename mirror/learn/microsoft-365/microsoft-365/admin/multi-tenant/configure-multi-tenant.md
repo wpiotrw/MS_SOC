@@ -1,72 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Manage configurations across multiple tenants in the Microsoft 365 admin center - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/multi-tenant/configure-multi-tenant?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
+title: Manage configurations across multiple tenants in the Microsoft 365 admin center | Microsoft Learn
 description: Learn how to manage configurations across multiple tenants in the Microsoft 365 admin center.
-customer-intent: As a Microsoft 365 administrator, I want to manage configurations across multiple tenants so that I can streamline administration tasks.
-f1.keywords:
-- NOCSH
-ms.author: heidip
-author: MicrosoftHeidi
-manager: dansimp
-ms.date: 2026-11-10T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: m365-core
-ms.subservice: tenant
-ms.localizationpriority: medium
-ms.collection:
-- Tier3
-- M365-subscription-management
-- Adm_O365
-- Adm_NonTOC
-- Adm_TOC
-ms.custom:
-- AdminSurgePortfolio
-- admindeeplinkMAC
-- multi-tenant
-locale: en-us
-document_id: 2acdc93b-a37d-a89a-ee80-ee3a7f017c21
-document_version_independent_id: 2acdc93b-a37d-a89a-ee80-ee3a7f017c21
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/multi-tenant/configure-multi-tenant.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/multi-tenant/configure-multi-tenant
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/tenant/configure-multi-tenant?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/multi-tenant/configure-multi-tenant.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/07bb3e10-d135-43ff-bc8b-360497cb39fa
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/12e559b9-eaf6-4aee-9af7-62334e15f863
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-platformId: 9a228419-a4de-bbc3-528c-294c4df12409
+platformId: c819cc96-0285-cf77-5d5b-036c6fbd8c2f
 ---
 
-# Manage configurations across multiple tenants in the Microsoft 365 admin center - Microsoft 365 admin | Microsoft Learn
+# Manage configurations across multiple tenants in the Microsoft 365 admin center
 
 Multi-tenant configuration management helps enterprise and partner administrators define, deploy, monitor, and maintain a desired configuration across the tenants they administer from the Microsoft 365 admin center.
 
@@ -95,7 +37,7 @@ Note
 
 Delegated administrative access to a governed tenant doesn't automatically provide permission to manage every configuration setting. The administrator must also have the permissions required by the workloads and settings included in the baseline.
 
-For more information, see [About admin roles in the Microsoft 365 admin center](/en-us/microsoft-365/admin/add-users/about-admin-roles).
+For more information, see [About admin roles in the Microsoft 365 admin center](../admin-center/about-admin-roles).
 
 ## Terminology
 
@@ -262,7 +204,7 @@ When a tenant shows as Drifted, select **Fix drifts** to open the experience for
 4. Review each drifted property, including its status, expected value, actual value, and last monitored time.
 5. Use **Show drifted values only** to focus the list on differences, if that option is available.
 
-[![Review expected and actual values for drifted settings in the Fix drifts experience.](../../media/config-multi-tenant-01.png)](../../media/config-multi-tenant-01.png#lightbox)
+[![Review expected and actual values for drifted settings in the Fix drifts experience.](media/configure-multi-tenant/config-multi-tenant-01.png)](media/configure-multi-tenant/config-multi-tenant-01.png#lightbox)
 
 ## Fix configuration drift
 

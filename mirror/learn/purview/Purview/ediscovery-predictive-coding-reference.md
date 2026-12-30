@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Predictive coding reference | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-predictive-coding-reference
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about the key concepts and metrics of the predictive coding tool in Microsoft Purview eDiscovery (Premium).
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-ms.reviewer: jefwan
-ms.date: 2024-10-31T00:00:00.0000000Z
-ROBOTS: NOINDEX, NOFOLLOW
-manager: laurawi
-audience: Admin
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-ediscovery
-search.appverid:
-- MET150
-ms.collection:
-- purview-compliance
-- ediscovery
-locale: en-us
-document_id: 666199c2-2a70-2f03-6b8d-f295158b9d29
-document_version_independent_id: 666199c2-2a70-2f03-6b8d-f295158b9d29
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ediscovery-predictive-coding-reference.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ediscovery-predictive-coding-reference
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ediscovery-predictive-coding-reference.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-predictive-coding-reference
 platformId: d4c4367a-18eb-d631-1d9f-b54e68026c02
 ---
 
-# Predictive coding reference | Microsoft Learn
+# Predictive coding reference
 
 Caution
 

@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: Protect AI agents in real time using Microsoft Defender - Microsoft Defender XDR | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-real-time-protection
-author: j0shbregman
-ms.author: joshbregman
-breadcrumb_path: /defender-xdr/breadcrumb/toc.json
-permissioned-type: public
-feedback_system: Standard
-feedback_product_url: https://techcommunity.microsoft.com/t5/microsoft-365-defender/bd-p/MicrosoftThreatProtection
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
 description: Learn how to block unsafe AI agent actions in real time and configure real-time protection rules in Microsoft Defender.
-ms.reviewer: itaicohen
-ms.service: microsoft-defender
-ms.update-cycle: 180-days
-ms.date: 2026-07-01T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ai-usage: ai-assisted
-locale: en-us
-document_id: 0153dfe6-e4fc-b51c-6bfe-cceb57a8af13
-document_version_independent_id: 0153dfe6-e4fc-b51c-6bfe-cceb57a8af13
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-xdr/security-for-ai/ai-agent-real-time-protection.md
-site_name: Docs
-depot_name: MSDN.defender-xdr
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: security-for-ai/ai-agent-real-time-protection
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-xdr/security-for-ai/ai-agent-real-time-protection.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c671beaa-a830-4c9f-aceb-97379ee031ca
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c389ea6b-b6a0-46df-93a1-1e21f25e19e7
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/302444b9-4a43-4841-8014-3d9e4251ff15
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8921374c-4dbe-4ed0-b011-a39e18bfbd98
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/19ada1b6-705b-4ed7-aad0-bffd1bd03dfa
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/bebd8809-dac1-4c22-83e2-66d98af8a94d
+canonicalUrl: https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-real-time-protection
 platformId: 73fadc8f-aa21-1c5c-2ed6-d59cde94cfa5
 ---
 
-# Protect AI agents in real time using Microsoft Defender - Microsoft Defender XDR | Microsoft Learn
+# Protect AI agents in real time using Microsoft Defender - Microsoft Defender XDR
 
 Deployed AI agents operate autonomously, invoking tools, accessing data, and taking actions in response to natural‑language input. Microsoft Defender provides real-time protection to prevent AI agents from performing unsafe actions during runtime, and lets you control that protection using policies and rules.
 
@@ -55,7 +17,17 @@ Real-time protection policies currently support Microsoft Foundry agents, Micros
 
 Important
 
-**Action required by December 23, 2026 to keep real-time protection for Copilot Studio agents enabled** If you set up Microsoft Defender real-time protection for Copilot Studio through the existing onboarding experience, your blocking settings won’t migrate when that experience retires on December 23, 2026. To keep blocking enabled, first disable the existing onboarding under **Settings &gt; Security for AI &gt; Get started &gt; Copilot Studio**, then re-create and enable your blocking rules before December 23. See **Configure real-time protection rules** on this page. Automatic tenant-level onboarding begins rolling out in public preview on November 22, 2026, for supported Copilot Studio agents in tenants with Security for AI agents enabled. After retirement, agents without an enabled blocking rule operate in audit mode, which generates security alerts without blocking actions.
+\*\*Action required by December 23, 2026, to keep blocking enabled for Copilot Studio agents The existing Microsoft Defender real-time protection onboarding experience for Copilot Studio retires on December 23, 2026. Automatic tenant-level onboarding began rolling out in public preview on November 22, 2026, for supported Copilot Studio agents in tenants with Security for AI agents enabled. Existing blocking settings won't migrate automatically. To maintain blocking, complete the following steps before December 23, 2026:
+
+1. Disable the existing onboarding under Settings &gt; Security for AI &gt; Get started &gt; Copilot Studio.
+2. If you configured Microsoft Defender as a threat detection provider in the Power Platform admin center:
+
+- Go to Security &gt; Threat detection &gt; Additional threat detection and protection for Copilot Studio agents.
+- Select the configured environment or environment group.
+- Clear the Endpoint link (\*\*https://mcsaiagents.security.core.microsoft/v1/protection) and the Azure Entra App ID registered for Defender.
+- Select Save and repeat for each configured environment or environment group.
+
+1. Re-create and enable your blocking rules as described in \*\*Configure real-time protection rules on this page. After retirement, real-time protection is managed exclusively through the new real-time protection rules. Agents not covered by an enabled blocking rule operate in audit mode, generating security alerts without blocking actions.
 
 ## Prerequisites
 
@@ -76,10 +48,8 @@ Real-time protection for Copilot Studio agents is supported only for agents buil
 
 There are two types of real-time protection rules:
 
-- **Default rule**: Audits all agents, recording matching activity as a behavior without stopping the action. This gives you visibility before you enforce blocking.
-- **Custom rules**: Block matching actions before they execute and record the behavior. Create custom rules for high-confidence threats and scope them to specific agents.
-
-When Microsoft Defender audits or blocks an action, it records the event as a behavior in the `BehaviorInfo` table, including what happened, why the action was considered risky, and which agent, user, and tool were involved. Security teams can query these behaviors to build custom detections, hunting queries, and downstream automation.
+- **Default rule**: Audits all agents, generating security alerts without blocking actions. This gives you visibility into threats before you enforce blocking.
+- **Custom rules**: Block matching actions before they execute and log them as behaviors in the `BehaviorInfo` table, enabling security teams to investigate threats, build custom detections, run hunting queries, and automate responses.
 
 Note
 

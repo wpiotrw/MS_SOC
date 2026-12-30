@@ -1,48 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about Microsoft Purview collections metadata policy and roles APIs | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/tutorial-metadata-policy-collections-apis
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: This tutorial discusses how to manage role-based access control over Microsoft Purview collections to users, groups, or service principals.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: arindamba
-ms.service: purview
-ms.subservice: purview-data-governance-classic
-ms.custom:
-- has-azure-ad-ps-ref
-- azure-ad-ref-level-one-done
-- msecd-doc-authoring-1030
-ms.topic: tutorial
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-locale: en-us
-document_id: d78f945f-26af-a41d-96af-4fee1767c57a
-document_version_independent_id: d78f945f-26af-a41d-96af-4fee1767c57a
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/legacy/tutorial-metadata-policy-collections-apis.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: legacy/tutorial-metadata-policy-collections-apis
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/legacy/tutorial-metadata-policy-collections-apis.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/tutorial-metadata-policy-collections-apis
 platformId: d3b03a96-98ed-32dd-510a-e1278ddbbb94
 ---
 
-# Learn about Microsoft Purview collections metadata policy and roles APIs | Microsoft Learn
+# Learn about Microsoft Purview collections metadata policy and roles APIs
 
 Important
 

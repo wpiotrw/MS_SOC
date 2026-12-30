@@ -1,51 +1,11 @@
 ---
-layout: Conceptual
 title: Use a PKCS certificate profile to provision devices with certificates in Microsoft Intune - Microsoft Intune | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/intune/device-configuration/certificates/pkcs-profiles
-author: sdeines-msft
-ms.author: sdeines
-breadcrumb_path: /intune/breadcrumb/toc.json
-uhfHeaderId: MSDocsHeader-Intune
-feedback_system: Standard
-ms.service: microsoft-intune
-ms.collection:
-- M365-identity-device-management
-- certificates
-- sub-certificates
-ms.reviewer: wicale
-ms.subservice: configuration
 description: Use Public Key Cryptography Standards (PKCS) certificates with Microsoft Intune, work with root certificates and certificate templates, and use device configuration profiles for a PKCS Certificate.
-ms.date: 2026-08-06T00:00:00.0000000Z
-ms.topic: how-to
-locale: en-us
-document_id: 3dda0ec6-0cfa-83b3-7ded-3fc5b8fa77de
-document_version_independent_id: 3dda0ec6-0cfa-83b3-7ded-3fc5b8fa77de
-original_content_git_url: https://github.com/MicrosoftDocs/memdocs-pr/blob/live/intune/device-configuration/certificates/pkcs-profiles.md
-site_name: Docs
-depot_name: MSDN.memdocs
-page_type: conceptual
-toc_rel: ../../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/MSDN.memdocs/{branchName}{pdfName}
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: device-configuration/certificates/pkcs-profiles
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: intune/device-configuration/certificates/pkcs-profiles.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/a72e95ff-4b4f-4cc1-90c6-7dcba67ff05f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/37da4cc9-0cfc-42a9-ba5e-805706b01ef8
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/24dc3ccd-591a-4415-a1fe-8759afafcb12
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3661fb96-d414-4a4e-b7ad-9370637790dd
+canonicalUrl: https://learn.microsoft.com/en-us/intune/device-configuration/certificates/pkcs-profiles
 platformId: e6019c02-0299-1a1b-8d9e-9adf5ef32dfc
 ---
 
-# Use a PKCS certificate profile to provision devices with certificates in Microsoft Intune - Microsoft Intune | Microsoft Learn
+# Use a PKCS certificate profile to provision devices with certificates in Microsoft Intune - Microsoft Intune
 
 **Applies to**L
 
@@ -336,6 +296,14 @@ For more information about assigning profiles, see [Assign user and device profi
 2. In **Review + create**, review your settings. When you select **Create**, your changes are saved, and the profile is assigned. The policy is also shown in the profiles list.
 
 ### Subject name format
+
+Important
+
+To prevent a resolved value from adding unintended relative distinguished name (RDN) components to the certificate subject, a value is rejected if it contains `=` together with `+`, `,`, or `;`.
+
+For example, `Alice+OU=Ops`, `Alice,OU=Ops`, and `Alice;OU=Ops` are rejected. Enclosing values in double quotes does not work around this restriction.
+
+This character-combination restriction does not apply to the distinguished-name value supplied by `{{OnPrem_Distinguished_Name}}`. Other subject values remain subject to the restriction, and normal distinguished-name validation still applies.
 
 When you create a PKCS certificate profile for the following platforms, options for the subject name format depend on the Certificate type you select, either **User** or **Device**.
 

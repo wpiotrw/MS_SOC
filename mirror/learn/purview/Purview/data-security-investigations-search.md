@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Search, review, and refine results in Data Security Investigations | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-investigations-search
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Discover how to search, review, and refine results in Data Security Investigations, including audit search for activity-based content identification.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-22T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-data-security-investigations
-ms.collection:
-- purview-compliance
-- data-security-investigations
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-locale: en-us
-document_id: 27a8133b-690b-f6e3-cdca-8160d98f3e1f
-document_version_independent_id: 27a8133b-690b-f6e3-cdca-8160d98f3e1f
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-security-investigations-search.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-security-investigations-search
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-security-investigations-search.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-investigations-search
 platformId: 416c99e2-7149-beec-df07-f90787b30ddc
 ---
 
-# Search, review, and refine results in Data Security Investigations | Microsoft Learn
+# Search, review, and refine results in Data Security Investigations
 
 Use search in Data Security Investigations to find Microsoft 365 content such as email, documents, and instant messaging conversations in your organization that are relevant to a security incident. Use search to find content in these cloud-based Microsoft 365 data sources:
 
@@ -232,6 +191,10 @@ For more information about Copilot item classes and searching for Copilot data, 
 ## Audit search
 
 Use audit search in Data Security Investigations to identify and collect content based on user activities recorded in the [Microsoft Purview unified audit log](audit-log-activities). While the query builder searches Microsoft 365 content directly, audit search queries the unified audit log for specific user activities, such as accessing, copying, or downloading files, and pulls the associated content into your investigation. You can also filter audit search results by keywords, specific users, and file or site locations.
+
+Note
+
+Using audit search in Data Security Investigations may collect relevant system files, such as .bin files, in addition to data tied to the user activity. If system files are not relevant to your investigation, please utilize the query builder to search and add items to scope.
 
 ### Example scenario: Departing employee data exfiltration
 

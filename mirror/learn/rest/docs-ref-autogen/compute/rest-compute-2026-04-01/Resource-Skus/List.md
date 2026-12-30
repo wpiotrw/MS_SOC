@@ -1,52 +1,9 @@
 ---
-layout: Reference
-monikers:
-- rest-compute-2026-04-01
-defaultMoniker: rest-compute-2026-04-01
-useMonikerList: 1
-versioningType: Combined
 title: Resource Skus - List - REST API (Azure Compute) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/rest/api/compute/resource-skus/list?view=rest-compute-2026-04-01
-uid: management.azure.com.compute.resourceskus.list
-enable_rest_try_it: true
-rest_product: Azure
-uhfHeaderId: azure
-breadcrumb_path: ../../../breadcrumb/toc.json
-ms.author: smmark
-author: markjulmar
-ms.topic: generated-reference
-ms.devlang: rest-api
-ms.date: 2026-10-23T00:00:00.0000000Z
-products:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-ms.service: azure-cloud-services-classic
 description: 'Learn more about Compute service - Gets the list of Microsoft.Compute SKUs available for your Subscription. '
-locale: en-us
-moniker_definition_rel: ../../../.monikers.Azure.AzureRestApi.json
-document_id: 02121e10-704a-bce6-3396-f8611f78adf4
-document_version_independent_id: 8c272d9a-3783-cbe3-29b8-cc0084ff39d5
-original_content_git_url: https://github.com/MicrosoftDocs/azure-docs-rest-apis/blob/live/docs-ref-autogen/compute/rest-compute-2026-04-01/Resource-Skus/List.yml
-default_moniker: rest-compute-2026-04-01
-site_name: Docs
-depot_name: Azure.AzureRestApi
-page_type: rest
-page_kind: operation
-toc_rel: ../../azure/toc.json
-feedback_system: None
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: api/compute/resource-skus/list
-moniker_range_name: 
+canonicalUrl: https://learn.microsoft.com/en-us/rest/api/compute/resource-skus/list?view=rest-compute-2026-04-01
 monikers:
 - rest-compute-2026-04-01
-item_type: Content
-source_path: docs-ref-autogen/compute/rest-compute-2026-04-01/Resource-Skus/List.yml
-use_moniker_list: 1
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
 platformId: 638cf122-3085-55db-0a44-cddec3369854
 ---
 
@@ -138,7 +95,7 @@ public final class Main {
 
 ```
 
-To use the Azure SDK library in your project, see [this documentation](https://github.com/Azure/azure-sdk-for-java/blob/com.azure.resourcemanager+azure-resourcemanager-compute_2.63.1/sdk/compute/azure-resourcemanager-compute/README.md). To provide feedback on this code sample, [open a GitHub issue](https://github.com/Azure/azure-rest-api-specs-examples/issues/new?assignees=&amp;labels=&amp;template=sample_issue_report.yml&amp;title=%5bSample%20Issue%5d)
+To use the Azure SDK library in your project, see [this documentation](https://github.com/Azure/azure-sdk-for-java/blob/com.azure.resourcemanager+azure-resourcemanager-compute_2.63.3/sdk/compute/azure-resourcemanager-compute/README.md). To provide feedback on this code sample, [open a GitHub issue](https://github.com/Azure/azure-rest-api-specs-examples/issues/new?assignees=&amp;labels=&amp;template=sample_issue_report.yml&amp;title=%5bSample%20Issue%5d)
 
 # [Python](#tab/Python)
 ```python
@@ -175,23 +132,230 @@ if __name__ == "__main__":
 
 ```
 
-To use the Azure SDK library in your project, see [this documentation](https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-compute_39.0.0/sdk/compute/azure-mgmt-compute/README.md). To provide feedback on this code sample, [open a GitHub issue](https://github.com/Azure/azure-rest-api-specs-examples/issues/new?assignees=&amp;labels=&amp;template=sample_issue_report.yml&amp;title=%5bSample%20Issue%5d)
+To use the Azure SDK library in your project, see [this documentation](https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-compute_39.1.0/sdk/compute/azure-mgmt-compute/README.md). To provide feedback on this code sample, [open a GitHub issue](https://github.com/Azure/azure-rest-api-specs-examples/issues/new?assignees=&amp;labels=&amp;template=sample_issue_report.yml&amp;title=%5bSample%20Issue%5d)
 
 # [Go](#tab/Go)
 ```go
 package armcompute_test
 
-import ("context""log"
-"github.com/Azure/azure-sdk-for-go/sdk/azidentity""github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v9"
+import (
+	"context"
+	"log"
+
+	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v9"
 )
 
 // Generated from example definition: 2021-07-01/skus/ListAvailableResourceSkus.json
-func ExampleResourceSKUsClient_NewListPager_listsAllAvailableResourceSkUs() {cred, err := azidentity.NewDefaultAzureCredential(nil)if err != nil {	log.Fatalf("failed to obtain a credential: %v", err)}ctx := context.Background()clientFactory, err := armcompute.NewClientFactory("{subscription-id}", cred, nil)if err != nil {	log.Fatalf("failed to create client: %v", err)}pager := clientFactory.NewResourceSKUsClient().NewListPager(nil)for pager.More() {	page, err := pager.NextPage(ctx)	if err != nil {		log.Fatalf("failed to advance page: %v", err)	}	for _, v := range page.Value {		// You could use page here. We use blank identifier for just demo purposes.		_ = v	}	// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.	// page = armcompute.ResourceSKUsClientListResponse{	// 	ResourceSKUsResult: armcompute.ResourceSKUsResult{	// 		Value: []*armcompute.ResourceSKU{	// 			{	// 				ResourceType: to.Ptr("virtualMachines"),	// 				Locations: []*string{	// 					to.Ptr("westus"),	// 				},	// 				Capabilities: []*armcompute.ResourceSKUCapabilities{	// 					{	// 						Name: to.Ptr("MaxResourceVolumeMB"),	// 						Value: to.Ptr("20480"),	// 					},	// 					{	// 						Name: to.Ptr("OSVhdSizeMB"),	// 						Value: to.Ptr("1047552"),	// 					},	// 					{	// 						Name: to.Ptr("vCPUs"),	// 						Value: to.Ptr("1"),	// 					},	// 					{	// 						Name: to.Ptr("HyperVGenerations"),	// 						Value: to.Ptr("V1"),	// 					},	// 					{	// 						Name: to.Ptr("MemoryGB"),	// 						Value: to.Ptr("0.75"),	// 					},	// 					{	// 						Name: to.Ptr("MaxDataDiskCount"),	// 						Value: to.Ptr("1"),	// 					},	// 					{	// 						Name: to.Ptr("LowPriorityCapable"),	// 						Value: to.Ptr("False"),	// 					},	// 					{	// 						Name: to.Ptr("PremiumIO"),	// 						Value: to.Ptr("False"),	// 					},	// 					{	// 						Name: to.Ptr("vCPUsAvailable"),	// 						Value: to.Ptr("1"),	// 					},	// 					{	// 						Name: to.Ptr("ACUs"),	// 						Value: to.Ptr("50"),	// 					},	// 					{	// 						Name: to.Ptr("vCPUsPerCore"),	// 						Value: to.Ptr("1"),	// 					},	// 					{	// 						Name: to.Ptr("EphemeralOSDiskSupported"),	// 						Value: to.Ptr("False"),	// 					},	// 					{	// 						Name: to.Ptr("AcceleratedNetworkingEnabled"),	// 						Value: to.Ptr("False"),	// 					},	// 					{	// 						Name: to.Ptr("RdmaEnabled"),	// 						Value: to.Ptr("False"),	// 					},	// 					{	// 						Name: to.Ptr("MaxNetworkInterfaces"),	// 						Value: to.Ptr("2"),	// 					},	// 				},	// 				LocationInfo: []*armcompute.ResourceSKULocationInfo{	// 					{	// 						Location: to.Ptr("westus"),	// 						Zones: []*string{	// 							to.Ptr("2"),	// 							to.Ptr("1"),	// 						},	// 						ZoneDetails: []*armcompute.ResourceSKUZoneDetails{	// 							{	// 								Name: []*string{	// 									to.Ptr("2"),	// 								},	// 								Capabilities: []*armcompute.ResourceSKUCapabilities{	// 									{	// 										Name: to.Ptr("UltraSSDAvailable"),	// 										Value: to.Ptr("True"),	// 									},	// 								},	// 							},	// 						},	// 					},	// 				},	// 				Name: to.Ptr("Standard_A0"),	// 				Tier: to.Ptr("Standard"),	// 				Size: to.Ptr("A0"),	// 				Family: to.Ptr("standardA0_A7Family"),	// 			},	// 			{	// 				ResourceType: to.Ptr("virtualMachines"),	// 				Locations: []*string{	// 					to.Ptr("westus"),	// 				},	// 				Capabilities: []*armcompute.ResourceSKUCapabilities{	// 					{	// 						Name: to.Ptr("MaxResourceVolumeMB"),	// 						Value: to.Ptr("71680"),	// 					},	// 					{	// 						Name: to.Ptr("OSVhdSizeMB"),	// 						Value: to.Ptr("1047552"),	// 					},	// 					{	// 						Name: to.Ptr("vCPUs"),	// 						Value: to.Ptr("1"),	// 					},	// 					{	// 						Name: to.Ptr("HyperVGenerations"),	// 						Value: to.Ptr("V1"),	// 					},	// 					{	// 						Name: to.Ptr("MemoryGB"),	// 						Value: to.Ptr("1.75"),	// 					},	// 					{	// 						Name: to.Ptr("MaxDataDiskCount"),	// 						Value: to.Ptr("2"),	// 					},	// 					{	// 						Name: to.Ptr("LowPriorityCapable"),	// 						Value: to.Ptr("True"),	// 					},	// 					{	// 						Name: to.Ptr("PremiumIO"),	// 						Value: to.Ptr("False"),	// 					},	// 					{	// 						Name: to.Ptr("vCPUsAvailable"),	// 						Value: to.Ptr("1"),	// 					},	// 					{	// 						Name: to.Ptr("ACUs"),	// 						Value: to.Ptr("100"),	// 					},	// 					{	// 						Name: to.Ptr("vCPUsPerCore"),	// 						Value: to.Ptr("1"),	// 					},	// 					{	// 						Name: to.Ptr("EphemeralOSDiskSupported"),	// 						Value: to.Ptr("False"),	// 					},	// 					{	// 						Name: to.Ptr("AcceleratedNetworkingEnabled"),	// 						Value: to.Ptr("False"),	// 					},	// 					{	// 						Name: to.Ptr("RdmaEnabled"),	// 						Value: to.Ptr("False"),	// 					},	// 					{	// 						Name: to.Ptr("MaxNetworkInterfaces"),	// 						Value: to.Ptr("2"),	// 					},	// 				},	// 				LocationInfo: []*armcompute.ResourceSKULocationInfo{	// 					{	// 						Location: to.Ptr("westus"),	// 						Zones: []*string{	// 							to.Ptr("1"),	// 							to.Ptr("2"),	// 							to.Ptr("3"),	// 						},	// 					},	// 				},	// 				Name: to.Ptr("Standard_A1"),	// 				Tier: to.Ptr("Standard"),	// 				Size: to.Ptr("A1"),	// 				Family: to.Ptr("standardA0_A7Family"),	// 			},	// 		},	// 	},	// }}
+func ExampleResourceSKUsClient_NewListPager_listsAllAvailableResourceSkUs() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armcompute.NewClientFactory("{subscription-id}", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	pager := clientFactory.NewResourceSKUsClient().NewListPager(nil)
+	for pager.More() {
+		page, err := pager.NextPage(ctx)
+		if err != nil {
+			log.Fatalf("failed to advance page: %v", err)
+		}
+		for _, v := range page.Value {
+			// You could use page here. We use blank identifier for just demo purposes.
+			_ = v
+		}
+		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+		// page = armcompute.ResourceSKUsClientListResponse{
+		// 	ResourceSKUsResult: armcompute.ResourceSKUsResult{
+		// 		Value: []*armcompute.ResourceSKU{
+		// 			{
+		// 				ResourceType: to.Ptr("virtualMachines"),
+		// 				Locations: []*string{
+		// 					to.Ptr("westus"),
+		// 				},
+		// 				Capabilities: []*armcompute.ResourceSKUCapabilities{
+		// 					{
+		// 						Name: to.Ptr("MaxResourceVolumeMB"),
+		// 						Value: to.Ptr("20480"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("OSVhdSizeMB"),
+		// 						Value: to.Ptr("1047552"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("vCPUs"),
+		// 						Value: to.Ptr("1"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("HyperVGenerations"),
+		// 						Value: to.Ptr("V1"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("MemoryGB"),
+		// 						Value: to.Ptr("0.75"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("MaxDataDiskCount"),
+		// 						Value: to.Ptr("1"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("LowPriorityCapable"),
+		// 						Value: to.Ptr("False"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("PremiumIO"),
+		// 						Value: to.Ptr("False"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("vCPUsAvailable"),
+		// 						Value: to.Ptr("1"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("ACUs"),
+		// 						Value: to.Ptr("50"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("vCPUsPerCore"),
+		// 						Value: to.Ptr("1"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("EphemeralOSDiskSupported"),
+		// 						Value: to.Ptr("False"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("AcceleratedNetworkingEnabled"),
+		// 						Value: to.Ptr("False"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("RdmaEnabled"),
+		// 						Value: to.Ptr("False"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("MaxNetworkInterfaces"),
+		// 						Value: to.Ptr("2"),
+		// 					},
+		// 				},
+		// 				LocationInfo: []*armcompute.ResourceSKULocationInfo{
+		// 					{
+		// 						Location: to.Ptr("westus"),
+		// 						Zones: []*string{
+		// 							to.Ptr("2"),
+		// 							to.Ptr("1"),
+		// 						},
+		// 						ZoneDetails: []*armcompute.ResourceSKUZoneDetails{
+		// 							{
+		// 								Name: []*string{
+		// 									to.Ptr("2"),
+		// 								},
+		// 								Capabilities: []*armcompute.ResourceSKUCapabilities{
+		// 									{
+		// 										Name: to.Ptr("UltraSSDAvailable"),
+		// 										Value: to.Ptr("True"),
+		// 									},
+		// 								},
+		// 							},
+		// 						},
+		// 					},
+		// 				},
+		// 				Name: to.Ptr("Standard_A0"),
+		// 				Tier: to.Ptr("Standard"),
+		// 				Size: to.Ptr("A0"),
+		// 				Family: to.Ptr("standardA0_A7Family"),
+		// 			},
+		// 			{
+		// 				ResourceType: to.Ptr("virtualMachines"),
+		// 				Locations: []*string{
+		// 					to.Ptr("westus"),
+		// 				},
+		// 				Capabilities: []*armcompute.ResourceSKUCapabilities{
+		// 					{
+		// 						Name: to.Ptr("MaxResourceVolumeMB"),
+		// 						Value: to.Ptr("71680"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("OSVhdSizeMB"),
+		// 						Value: to.Ptr("1047552"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("vCPUs"),
+		// 						Value: to.Ptr("1"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("HyperVGenerations"),
+		// 						Value: to.Ptr("V1"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("MemoryGB"),
+		// 						Value: to.Ptr("1.75"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("MaxDataDiskCount"),
+		// 						Value: to.Ptr("2"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("LowPriorityCapable"),
+		// 						Value: to.Ptr("True"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("PremiumIO"),
+		// 						Value: to.Ptr("False"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("vCPUsAvailable"),
+		// 						Value: to.Ptr("1"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("ACUs"),
+		// 						Value: to.Ptr("100"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("vCPUsPerCore"),
+		// 						Value: to.Ptr("1"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("EphemeralOSDiskSupported"),
+		// 						Value: to.Ptr("False"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("AcceleratedNetworkingEnabled"),
+		// 						Value: to.Ptr("False"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("RdmaEnabled"),
+		// 						Value: to.Ptr("False"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("MaxNetworkInterfaces"),
+		// 						Value: to.Ptr("2"),
+		// 					},
+		// 				},
+		// 				LocationInfo: []*armcompute.ResourceSKULocationInfo{
+		// 					{
+		// 						Location: to.Ptr("westus"),
+		// 						Zones: []*string{
+		// 							to.Ptr("1"),
+		// 							to.Ptr("2"),
+		// 							to.Ptr("3"),
+		// 						},
+		// 					},
+		// 				},
+		// 				Name: to.Ptr("Standard_A1"),
+		// 				Tier: to.Ptr("Standard"),
+		// 				Size: to.Ptr("A1"),
+		// 				Family: to.Ptr("standardA0_A7Family"),
+		// 			},
+		// 		},
+		// 	},
+		// }
+	}
 }
 
 ```
 
-To use the Azure SDK library in your project, see [this documentation](https://github.com/Azure/azure-sdk-for-go/blob/sdk%2Fresourcemanager%2Fcompute%2Farmcompute%2Fv9.0.0/sdk/resourcemanager/compute/armcompute/README.md). To provide feedback on this code sample, [open a GitHub issue](https://github.com/Azure/azure-rest-api-specs-examples/issues/new?assignees=&amp;labels=&amp;template=sample_issue_report.yml&amp;title=%5bSample%20Issue%5d)
+To use the Azure SDK library in your project, see [this documentation](https://github.com/Azure/azure-sdk-for-go/blob/sdk%2Fresourcemanager%2Fcompute%2Farmcompute%2Fv9.0.1/sdk/resourcemanager/compute/armcompute/README.md). To provide feedback on this code sample, [open a GitHub issue](https://github.com/Azure/azure-rest-api-specs-examples/issues/new?assignees=&amp;labels=&amp;template=sample_issue_report.yml&amp;title=%5bSample%20Issue%5d)
 
 # [JavaScript](#tab/JavaScript)
 ```js
@@ -218,7 +382,7 @@ async function listsAllAvailableResourceSKUs() {
 
 ```
 
-To use the Azure SDK library in your project, see [this documentation](https://github.com/Azure/azure-sdk-for-js/blob/%40azure%2Farm-compute_25.3.0/sdk/compute/arm-compute/README.md). To provide feedback on this code sample, [open a GitHub issue](https://github.com/Azure/azure-rest-api-specs-examples/issues/new?assignees=&amp;labels=&amp;template=sample_issue_report.yml&amp;title=%5bSample%20Issue%5d)
+To use the Azure SDK library in your project, see [this documentation](https://github.com/Azure/azure-sdk-for-js/blob/%40azure%2Farm-compute_25.3.1/sdk/compute/arm-compute/README.md). To provide feedback on this code sample, [open a GitHub issue](https://github.com/Azure/azure-rest-api-specs-examples/issues/new?assignees=&amp;labels=&amp;template=sample_issue_report.yml&amp;title=%5bSample%20Issue%5d)
 
 # [dotnet](#tab/dotnet)
 ```csharp
@@ -481,7 +645,7 @@ public final class Main {
 
 ```
 
-To use the Azure SDK library in your project, see [this documentation](https://github.com/Azure/azure-sdk-for-java/blob/com.azure.resourcemanager+azure-resourcemanager-compute_2.63.1/sdk/compute/azure-resourcemanager-compute/README.md). To provide feedback on this code sample, [open a GitHub issue](https://github.com/Azure/azure-rest-api-specs-examples/issues/new?assignees=&amp;labels=&amp;template=sample_issue_report.yml&amp;title=%5bSample%20Issue%5d)
+To use the Azure SDK library in your project, see [this documentation](https://github.com/Azure/azure-sdk-for-java/blob/com.azure.resourcemanager+azure-resourcemanager-compute_2.63.3/sdk/compute/azure-resourcemanager-compute/README.md). To provide feedback on this code sample, [open a GitHub issue](https://github.com/Azure/azure-rest-api-specs-examples/issues/new?assignees=&amp;labels=&amp;template=sample_issue_report.yml&amp;title=%5bSample%20Issue%5d)
 
 # [Python](#tab/Python)
 ```python
@@ -518,23 +682,232 @@ if __name__ == "__main__":
 
 ```
 
-To use the Azure SDK library in your project, see [this documentation](https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-compute_39.0.0/sdk/compute/azure-mgmt-compute/README.md). To provide feedback on this code sample, [open a GitHub issue](https://github.com/Azure/azure-rest-api-specs-examples/issues/new?assignees=&amp;labels=&amp;template=sample_issue_report.yml&amp;title=%5bSample%20Issue%5d)
+To use the Azure SDK library in your project, see [this documentation](https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-compute_39.1.0/sdk/compute/azure-mgmt-compute/README.md). To provide feedback on this code sample, [open a GitHub issue](https://github.com/Azure/azure-rest-api-specs-examples/issues/new?assignees=&amp;labels=&amp;template=sample_issue_report.yml&amp;title=%5bSample%20Issue%5d)
 
 # [Go](#tab/Go)
 ```go
 package armcompute_test
 
-import ("context""log"
-"github.com/Azure/azure-sdk-for-go/sdk/azcore/to""github.com/Azure/azure-sdk-for-go/sdk/azidentity""github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v9"
+import (
+	"context"
+	"log"
+
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
+	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v9"
 )
 
 // Generated from example definition: 2021-07-01/skus/ListAvailableResourceSkusForARegion.json
-func ExampleResourceSKUsClient_NewListPager_listsAllAvailableResourceSkUsForTheSpecifiedRegion() {cred, err := azidentity.NewDefaultAzureCredential(nil)if err != nil {	log.Fatalf("failed to obtain a credential: %v", err)}ctx := context.Background()clientFactory, err := armcompute.NewClientFactory("{subscription-id}", cred, nil)if err != nil {	log.Fatalf("failed to create client: %v", err)}pager := clientFactory.NewResourceSKUsClient().NewListPager(&armcompute.ResourceSKUsClientListOptions{	Filter: to.Ptr("location eq 'westus'")})for pager.More() {	page, err := pager.NextPage(ctx)	if err != nil {		log.Fatalf("failed to advance page: %v", err)	}	for _, v := range page.Value {		// You could use page here. We use blank identifier for just demo purposes.		_ = v	}	// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.	// page = armcompute.ResourceSKUsClientListResponse{	// 	ResourceSKUsResult: armcompute.ResourceSKUsResult{	// 		Value: []*armcompute.ResourceSKU{	// 			{	// 				ResourceType: to.Ptr("virtualMachines"),	// 				Locations: []*string{	// 					to.Ptr("westus"),	// 				},	// 				Capabilities: []*armcompute.ResourceSKUCapabilities{	// 					{	// 						Name: to.Ptr("MaxResourceVolumeMB"),	// 						Value: to.Ptr("20480"),	// 					},	// 					{	// 						Name: to.Ptr("OSVhdSizeMB"),	// 						Value: to.Ptr("1047552"),	// 					},	// 					{	// 						Name: to.Ptr("vCPUs"),	// 						Value: to.Ptr("1"),	// 					},	// 					{	// 						Name: to.Ptr("HyperVGenerations"),	// 						Value: to.Ptr("V1"),	// 					},	// 					{	// 						Name: to.Ptr("MemoryGB"),	// 						Value: to.Ptr("0.75"),	// 					},	// 					{	// 						Name: to.Ptr("MaxDataDiskCount"),	// 						Value: to.Ptr("1"),	// 					},	// 					{	// 						Name: to.Ptr("LowPriorityCapable"),	// 						Value: to.Ptr("False"),	// 					},	// 					{	// 						Name: to.Ptr("PremiumIO"),	// 						Value: to.Ptr("False"),	// 					},	// 					{	// 						Name: to.Ptr("vCPUsAvailable"),	// 						Value: to.Ptr("1"),	// 					},	// 					{	// 						Name: to.Ptr("ACUs"),	// 						Value: to.Ptr("50"),	// 					},	// 					{	// 						Name: to.Ptr("vCPUsPerCore"),	// 						Value: to.Ptr("1"),	// 					},	// 					{	// 						Name: to.Ptr("EphemeralOSDiskSupported"),	// 						Value: to.Ptr("False"),	// 					},	// 					{	// 						Name: to.Ptr("AcceleratedNetworkingEnabled"),	// 						Value: to.Ptr("False"),	// 					},	// 					{	// 						Name: to.Ptr("RdmaEnabled"),	// 						Value: to.Ptr("False"),	// 					},	// 					{	// 						Name: to.Ptr("MaxNetworkInterfaces"),	// 						Value: to.Ptr("2"),	// 					},	// 				},	// 				LocationInfo: []*armcompute.ResourceSKULocationInfo{	// 					{	// 						Location: to.Ptr("westus"),	// 						Zones: []*string{	// 							to.Ptr("2"),	// 							to.Ptr("1"),	// 						},	// 						ZoneDetails: []*armcompute.ResourceSKUZoneDetails{	// 							{	// 								Name: []*string{	// 									to.Ptr("2"),	// 								},	// 								Capabilities: []*armcompute.ResourceSKUCapabilities{	// 									{	// 										Name: to.Ptr("UltraSSDAvailable"),	// 										Value: to.Ptr("True"),	// 									},	// 								},	// 							},	// 						},	// 					},	// 				},	// 				Name: to.Ptr("Standard_A0"),	// 				Tier: to.Ptr("Standard"),	// 				Size: to.Ptr("A0"),	// 				Family: to.Ptr("standardA0_A7Family"),	// 			},	// 			{	// 				ResourceType: to.Ptr("virtualMachines"),	// 				Locations: []*string{	// 					to.Ptr("westus"),	// 				},	// 				Capabilities: []*armcompute.ResourceSKUCapabilities{	// 					{	// 						Name: to.Ptr("MaxResourceVolumeMB"),	// 						Value: to.Ptr("71680"),	// 					},	// 					{	// 						Name: to.Ptr("OSVhdSizeMB"),	// 						Value: to.Ptr("1047552"),	// 					},	// 					{	// 						Name: to.Ptr("vCPUs"),	// 						Value: to.Ptr("1"),	// 					},	// 					{	// 						Name: to.Ptr("HyperVGenerations"),	// 						Value: to.Ptr("V1"),	// 					},	// 					{	// 						Name: to.Ptr("MemoryGB"),	// 						Value: to.Ptr("1.75"),	// 					},	// 					{	// 						Name: to.Ptr("MaxDataDiskCount"),	// 						Value: to.Ptr("2"),	// 					},	// 					{	// 						Name: to.Ptr("LowPriorityCapable"),	// 						Value: to.Ptr("True"),	// 					},	// 					{	// 						Name: to.Ptr("PremiumIO"),	// 						Value: to.Ptr("False"),	// 					},	// 					{	// 						Name: to.Ptr("vCPUsAvailable"),	// 						Value: to.Ptr("1"),	// 					},	// 					{	// 						Name: to.Ptr("ACUs"),	// 						Value: to.Ptr("100"),	// 					},	// 					{	// 						Name: to.Ptr("vCPUsPerCore"),	// 						Value: to.Ptr("1"),	// 					},	// 					{	// 						Name: to.Ptr("EphemeralOSDiskSupported"),	// 						Value: to.Ptr("False"),	// 					},	// 					{	// 						Name: to.Ptr("AcceleratedNetworkingEnabled"),	// 						Value: to.Ptr("False"),	// 					},	// 					{	// 						Name: to.Ptr("RdmaEnabled"),	// 						Value: to.Ptr("False"),	// 					},	// 					{	// 						Name: to.Ptr("MaxNetworkInterfaces"),	// 						Value: to.Ptr("2"),	// 					},	// 				},	// 				LocationInfo: []*armcompute.ResourceSKULocationInfo{	// 					{	// 						Location: to.Ptr("westus"),	// 						Zones: []*string{	// 							to.Ptr("1"),	// 							to.Ptr("2"),	// 							to.Ptr("3"),	// 						},	// 					},	// 				},	// 				Name: to.Ptr("Standard_A1"),	// 				Tier: to.Ptr("Standard"),	// 				Size: to.Ptr("A1"),	// 				Family: to.Ptr("standardA0_A7Family"),	// 			},	// 		},	// 	},	// }}
+func ExampleResourceSKUsClient_NewListPager_listsAllAvailableResourceSkUsForTheSpecifiedRegion() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armcompute.NewClientFactory("{subscription-id}", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	pager := clientFactory.NewResourceSKUsClient().NewListPager(&armcompute.ResourceSKUsClientListOptions{
+		Filter: to.Ptr("location eq 'westus'")})
+	for pager.More() {
+		page, err := pager.NextPage(ctx)
+		if err != nil {
+			log.Fatalf("failed to advance page: %v", err)
+		}
+		for _, v := range page.Value {
+			// You could use page here. We use blank identifier for just demo purposes.
+			_ = v
+		}
+		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+		// page = armcompute.ResourceSKUsClientListResponse{
+		// 	ResourceSKUsResult: armcompute.ResourceSKUsResult{
+		// 		Value: []*armcompute.ResourceSKU{
+		// 			{
+		// 				ResourceType: to.Ptr("virtualMachines"),
+		// 				Locations: []*string{
+		// 					to.Ptr("westus"),
+		// 				},
+		// 				Capabilities: []*armcompute.ResourceSKUCapabilities{
+		// 					{
+		// 						Name: to.Ptr("MaxResourceVolumeMB"),
+		// 						Value: to.Ptr("20480"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("OSVhdSizeMB"),
+		// 						Value: to.Ptr("1047552"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("vCPUs"),
+		// 						Value: to.Ptr("1"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("HyperVGenerations"),
+		// 						Value: to.Ptr("V1"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("MemoryGB"),
+		// 						Value: to.Ptr("0.75"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("MaxDataDiskCount"),
+		// 						Value: to.Ptr("1"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("LowPriorityCapable"),
+		// 						Value: to.Ptr("False"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("PremiumIO"),
+		// 						Value: to.Ptr("False"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("vCPUsAvailable"),
+		// 						Value: to.Ptr("1"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("ACUs"),
+		// 						Value: to.Ptr("50"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("vCPUsPerCore"),
+		// 						Value: to.Ptr("1"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("EphemeralOSDiskSupported"),
+		// 						Value: to.Ptr("False"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("AcceleratedNetworkingEnabled"),
+		// 						Value: to.Ptr("False"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("RdmaEnabled"),
+		// 						Value: to.Ptr("False"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("MaxNetworkInterfaces"),
+		// 						Value: to.Ptr("2"),
+		// 					},
+		// 				},
+		// 				LocationInfo: []*armcompute.ResourceSKULocationInfo{
+		// 					{
+		// 						Location: to.Ptr("westus"),
+		// 						Zones: []*string{
+		// 							to.Ptr("2"),
+		// 							to.Ptr("1"),
+		// 						},
+		// 						ZoneDetails: []*armcompute.ResourceSKUZoneDetails{
+		// 							{
+		// 								Name: []*string{
+		// 									to.Ptr("2"),
+		// 								},
+		// 								Capabilities: []*armcompute.ResourceSKUCapabilities{
+		// 									{
+		// 										Name: to.Ptr("UltraSSDAvailable"),
+		// 										Value: to.Ptr("True"),
+		// 									},
+		// 								},
+		// 							},
+		// 						},
+		// 					},
+		// 				},
+		// 				Name: to.Ptr("Standard_A0"),
+		// 				Tier: to.Ptr("Standard"),
+		// 				Size: to.Ptr("A0"),
+		// 				Family: to.Ptr("standardA0_A7Family"),
+		// 			},
+		// 			{
+		// 				ResourceType: to.Ptr("virtualMachines"),
+		// 				Locations: []*string{
+		// 					to.Ptr("westus"),
+		// 				},
+		// 				Capabilities: []*armcompute.ResourceSKUCapabilities{
+		// 					{
+		// 						Name: to.Ptr("MaxResourceVolumeMB"),
+		// 						Value: to.Ptr("71680"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("OSVhdSizeMB"),
+		// 						Value: to.Ptr("1047552"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("vCPUs"),
+		// 						Value: to.Ptr("1"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("HyperVGenerations"),
+		// 						Value: to.Ptr("V1"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("MemoryGB"),
+		// 						Value: to.Ptr("1.75"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("MaxDataDiskCount"),
+		// 						Value: to.Ptr("2"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("LowPriorityCapable"),
+		// 						Value: to.Ptr("True"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("PremiumIO"),
+		// 						Value: to.Ptr("False"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("vCPUsAvailable"),
+		// 						Value: to.Ptr("1"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("ACUs"),
+		// 						Value: to.Ptr("100"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("vCPUsPerCore"),
+		// 						Value: to.Ptr("1"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("EphemeralOSDiskSupported"),
+		// 						Value: to.Ptr("False"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("AcceleratedNetworkingEnabled"),
+		// 						Value: to.Ptr("False"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("RdmaEnabled"),
+		// 						Value: to.Ptr("False"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("MaxNetworkInterfaces"),
+		// 						Value: to.Ptr("2"),
+		// 					},
+		// 				},
+		// 				LocationInfo: []*armcompute.ResourceSKULocationInfo{
+		// 					{
+		// 						Location: to.Ptr("westus"),
+		// 						Zones: []*string{
+		// 							to.Ptr("1"),
+		// 							to.Ptr("2"),
+		// 							to.Ptr("3"),
+		// 						},
+		// 					},
+		// 				},
+		// 				Name: to.Ptr("Standard_A1"),
+		// 				Tier: to.Ptr("Standard"),
+		// 				Size: to.Ptr("A1"),
+		// 				Family: to.Ptr("standardA0_A7Family"),
+		// 			},
+		// 		},
+		// 	},
+		// }
+	}
 }
 
 ```
 
-To use the Azure SDK library in your project, see [this documentation](https://github.com/Azure/azure-sdk-for-go/blob/sdk%2Fresourcemanager%2Fcompute%2Farmcompute%2Fv9.0.0/sdk/resourcemanager/compute/armcompute/README.md). To provide feedback on this code sample, [open a GitHub issue](https://github.com/Azure/azure-rest-api-specs-examples/issues/new?assignees=&amp;labels=&amp;template=sample_issue_report.yml&amp;title=%5bSample%20Issue%5d)
+To use the Azure SDK library in your project, see [this documentation](https://github.com/Azure/azure-sdk-for-go/blob/sdk%2Fresourcemanager%2Fcompute%2Farmcompute%2Fv9.0.1/sdk/resourcemanager/compute/armcompute/README.md). To provide feedback on this code sample, [open a GitHub issue](https://github.com/Azure/azure-rest-api-specs-examples/issues/new?assignees=&amp;labels=&amp;template=sample_issue_report.yml&amp;title=%5bSample%20Issue%5d)
 
 # [JavaScript](#tab/JavaScript)
 ```js
@@ -561,7 +934,7 @@ async function listsAllAvailableResourceSKUsForTheSpecifiedRegion() {
 
 ```
 
-To use the Azure SDK library in your project, see [this documentation](https://github.com/Azure/azure-sdk-for-js/blob/%40azure%2Farm-compute_25.3.0/sdk/compute/arm-compute/README.md). To provide feedback on this code sample, [open a GitHub issue](https://github.com/Azure/azure-rest-api-specs-examples/issues/new?assignees=&amp;labels=&amp;template=sample_issue_report.yml&amp;title=%5bSample%20Issue%5d)
+To use the Azure SDK library in your project, see [this documentation](https://github.com/Azure/azure-sdk-for-js/blob/%40azure%2Farm-compute_25.3.1/sdk/compute/arm-compute/README.md). To provide feedback on this code sample, [open a GitHub issue](https://github.com/Azure/azure-rest-api-specs-examples/issues/new?assignees=&amp;labels=&amp;template=sample_issue_report.yml&amp;title=%5bSample%20Issue%5d)
 
 # [dotnet](#tab/dotnet)
 ```csharp
@@ -825,7 +1198,7 @@ public final class Main {
 
 ```
 
-To use the Azure SDK library in your project, see [this documentation](https://github.com/Azure/azure-sdk-for-java/blob/com.azure.resourcemanager+azure-resourcemanager-compute_2.63.1/sdk/compute/azure-resourcemanager-compute/README.md). To provide feedback on this code sample, [open a GitHub issue](https://github.com/Azure/azure-rest-api-specs-examples/issues/new?assignees=&amp;labels=&amp;template=sample_issue_report.yml&amp;title=%5bSample%20Issue%5d)
+To use the Azure SDK library in your project, see [this documentation](https://github.com/Azure/azure-sdk-for-java/blob/com.azure.resourcemanager+azure-resourcemanager-compute_2.63.3/sdk/compute/azure-resourcemanager-compute/README.md). To provide feedback on this code sample, [open a GitHub issue](https://github.com/Azure/azure-rest-api-specs-examples/issues/new?assignees=&amp;labels=&amp;template=sample_issue_report.yml&amp;title=%5bSample%20Issue%5d)
 
 # [Python](#tab/Python)
 ```python
@@ -862,23 +1235,241 @@ if __name__ == "__main__":
 
 ```
 
-To use the Azure SDK library in your project, see [this documentation](https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-compute_39.0.0/sdk/compute/azure-mgmt-compute/README.md). To provide feedback on this code sample, [open a GitHub issue](https://github.com/Azure/azure-rest-api-specs-examples/issues/new?assignees=&amp;labels=&amp;template=sample_issue_report.yml&amp;title=%5bSample%20Issue%5d)
+To use the Azure SDK library in your project, see [this documentation](https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-compute_39.1.0/sdk/compute/azure-mgmt-compute/README.md). To provide feedback on this code sample, [open a GitHub issue](https://github.com/Azure/azure-rest-api-specs-examples/issues/new?assignees=&amp;labels=&amp;template=sample_issue_report.yml&amp;title=%5bSample%20Issue%5d)
 
 # [Go](#tab/Go)
 ```go
 package armcompute_test
 
-import ("context""log"
-"github.com/Azure/azure-sdk-for-go/sdk/azcore/to""github.com/Azure/azure-sdk-for-go/sdk/azidentity""github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v9"
+import (
+	"context"
+	"log"
+
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
+	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v9"
 )
 
 // Generated from example definition: 2021-07-01/skus/ListAvailableResourceSkusWithExtendedLocations.json
-func ExampleResourceSKUsClient_NewListPager_listsAllAvailableResourceSkUsWithExtendedLocationInformation() {cred, err := azidentity.NewDefaultAzureCredential(nil)if err != nil {	log.Fatalf("failed to obtain a credential: %v", err)}ctx := context.Background()clientFactory, err := armcompute.NewClientFactory("{subscription-id}", cred, nil)if err != nil {	log.Fatalf("failed to create client: %v", err)}pager := clientFactory.NewResourceSKUsClient().NewListPager(&armcompute.ResourceSKUsClientListOptions{	IncludeExtendedLocations: to.Ptr("true")})for pager.More() {	page, err := pager.NextPage(ctx)	if err != nil {		log.Fatalf("failed to advance page: %v", err)	}	for _, v := range page.Value {		// You could use page here. We use blank identifier for just demo purposes.		_ = v	}	// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.	// page = armcompute.ResourceSKUsClientListResponse{	// 	ResourceSKUsResult: armcompute.ResourceSKUsResult{	// 		Value: []*armcompute.ResourceSKU{	// 			{	// 				ResourceType: to.Ptr("virtualMachines"),	// 				Locations: []*string{	// 					to.Ptr("westus"),	// 				},	// 				Capabilities: []*armcompute.ResourceSKUCapabilities{	// 					{	// 						Name: to.Ptr("MaxResourceVolumeMB"),	// 						Value: to.Ptr("20480"),	// 					},	// 					{	// 						Name: to.Ptr("OSVhdSizeMB"),	// 						Value: to.Ptr("1047552"),	// 					},	// 					{	// 						Name: to.Ptr("vCPUs"),	// 						Value: to.Ptr("1"),	// 					},	// 					{	// 						Name: to.Ptr("HyperVGenerations"),	// 						Value: to.Ptr("V1"),	// 					},	// 					{	// 						Name: to.Ptr("MemoryGB"),	// 						Value: to.Ptr("0.75"),	// 					},	// 					{	// 						Name: to.Ptr("MaxDataDiskCount"),	// 						Value: to.Ptr("1"),	// 					},	// 					{	// 						Name: to.Ptr("LowPriorityCapable"),	// 						Value: to.Ptr("False"),	// 					},	// 					{	// 						Name: to.Ptr("PremiumIO"),	// 						Value: to.Ptr("False"),	// 					},	// 					{	// 						Name: to.Ptr("vCPUsAvailable"),	// 						Value: to.Ptr("1"),	// 					},	// 					{	// 						Name: to.Ptr("ACUs"),	// 						Value: to.Ptr("50"),	// 					},	// 					{	// 						Name: to.Ptr("vCPUsPerCore"),	// 						Value: to.Ptr("1"),	// 					},	// 					{	// 						Name: to.Ptr("EphemeralOSDiskSupported"),	// 						Value: to.Ptr("False"),	// 					},	// 					{	// 						Name: to.Ptr("AcceleratedNetworkingEnabled"),	// 						Value: to.Ptr("False"),	// 					},	// 					{	// 						Name: to.Ptr("RdmaEnabled"),	// 						Value: to.Ptr("False"),	// 					},	// 					{	// 						Name: to.Ptr("MaxNetworkInterfaces"),	// 						Value: to.Ptr("2"),	// 					},	// 				},	// 				LocationInfo: []*armcompute.ResourceSKULocationInfo{	// 					{	// 						Location: to.Ptr("westus"),	// 						Zones: []*string{	// 							to.Ptr("2"),	// 							to.Ptr("1"),	// 						},	// 						ZoneDetails: []*armcompute.ResourceSKUZoneDetails{	// 							{	// 								Name: []*string{	// 									to.Ptr("2"),	// 								},	// 								Capabilities: []*armcompute.ResourceSKUCapabilities{	// 									{	// 										Name: to.Ptr("UltraSSDAvailable"),	// 										Value: to.Ptr("True"),	// 									},	// 								},	// 							},	// 						},	// 					},	// 				},	// 				Name: to.Ptr("Standard_A0"),	// 				Tier: to.Ptr("Standard"),	// 				Size: to.Ptr("A0"),	// 				Family: to.Ptr("standardA0_A7Family"),	// 			},	// 			{	// 				ResourceType: to.Ptr("virtualMachines"),	// 				Locations: []*string{	// 					to.Ptr("westus"),	// 				},	// 				Capabilities: []*armcompute.ResourceSKUCapabilities{	// 					{	// 						Name: to.Ptr("MaxResourceVolumeMB"),	// 						Value: to.Ptr("71680"),	// 					},	// 					{	// 						Name: to.Ptr("OSVhdSizeMB"),	// 						Value: to.Ptr("1047552"),	// 					},	// 					{	// 						Name: to.Ptr("vCPUs"),	// 						Value: to.Ptr("1"),	// 					},	// 					{	// 						Name: to.Ptr("HyperVGenerations"),	// 						Value: to.Ptr("V1"),	// 					},	// 					{	// 						Name: to.Ptr("MemoryGB"),	// 						Value: to.Ptr("1.75"),	// 					},	// 					{	// 						Name: to.Ptr("MaxDataDiskCount"),	// 						Value: to.Ptr("2"),	// 					},	// 					{	// 						Name: to.Ptr("LowPriorityCapable"),	// 						Value: to.Ptr("True"),	// 					},	// 					{	// 						Name: to.Ptr("PremiumIO"),	// 						Value: to.Ptr("False"),	// 					},	// 					{	// 						Name: to.Ptr("vCPUsAvailable"),	// 						Value: to.Ptr("1"),	// 					},	// 					{	// 						Name: to.Ptr("ACUs"),	// 						Value: to.Ptr("100"),	// 					},	// 					{	// 						Name: to.Ptr("vCPUsPerCore"),	// 						Value: to.Ptr("1"),	// 					},	// 					{	// 						Name: to.Ptr("EphemeralOSDiskSupported"),	// 						Value: to.Ptr("False"),	// 					},	// 					{	// 						Name: to.Ptr("AcceleratedNetworkingEnabled"),	// 						Value: to.Ptr("False"),	// 					},	// 					{	// 						Name: to.Ptr("RdmaEnabled"),	// 						Value: to.Ptr("False"),	// 					},	// 					{	// 						Name: to.Ptr("MaxNetworkInterfaces"),	// 						Value: to.Ptr("2"),	// 					},	// 				},	// 				LocationInfo: []*armcompute.ResourceSKULocationInfo{	// 					{	// 						Location: to.Ptr("westus"),	// 						Zones: []*string{	// 							to.Ptr("1"),	// 							to.Ptr("2"),	// 							to.Ptr("3"),	// 						},	// 					},	// 					{	// 						Location: to.Ptr("westus"),	// 						ExtendedLocations: []*string{	// 							to.Ptr("Las Vegas"),	// 							to.Ptr("Seattle"),	// 							to.Ptr("Portland"),	// 						},	// 						Type: to.Ptr(armcompute.ExtendedLocationTypeEdgeZone),	// 					},	// 				},	// 				Name: to.Ptr("Standard_A1"),	// 				Tier: to.Ptr("Standard"),	// 				Size: to.Ptr("A1"),	// 				Family: to.Ptr("standardA0_A7Family"),	// 			},	// 		},	// 	},	// }}
+func ExampleResourceSKUsClient_NewListPager_listsAllAvailableResourceSkUsWithExtendedLocationInformation() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armcompute.NewClientFactory("{subscription-id}", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	pager := clientFactory.NewResourceSKUsClient().NewListPager(&armcompute.ResourceSKUsClientListOptions{
+		IncludeExtendedLocations: to.Ptr("true")})
+	for pager.More() {
+		page, err := pager.NextPage(ctx)
+		if err != nil {
+			log.Fatalf("failed to advance page: %v", err)
+		}
+		for _, v := range page.Value {
+			// You could use page here. We use blank identifier for just demo purposes.
+			_ = v
+		}
+		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+		// page = armcompute.ResourceSKUsClientListResponse{
+		// 	ResourceSKUsResult: armcompute.ResourceSKUsResult{
+		// 		Value: []*armcompute.ResourceSKU{
+		// 			{
+		// 				ResourceType: to.Ptr("virtualMachines"),
+		// 				Locations: []*string{
+		// 					to.Ptr("westus"),
+		// 				},
+		// 				Capabilities: []*armcompute.ResourceSKUCapabilities{
+		// 					{
+		// 						Name: to.Ptr("MaxResourceVolumeMB"),
+		// 						Value: to.Ptr("20480"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("OSVhdSizeMB"),
+		// 						Value: to.Ptr("1047552"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("vCPUs"),
+		// 						Value: to.Ptr("1"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("HyperVGenerations"),
+		// 						Value: to.Ptr("V1"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("MemoryGB"),
+		// 						Value: to.Ptr("0.75"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("MaxDataDiskCount"),
+		// 						Value: to.Ptr("1"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("LowPriorityCapable"),
+		// 						Value: to.Ptr("False"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("PremiumIO"),
+		// 						Value: to.Ptr("False"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("vCPUsAvailable"),
+		// 						Value: to.Ptr("1"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("ACUs"),
+		// 						Value: to.Ptr("50"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("vCPUsPerCore"),
+		// 						Value: to.Ptr("1"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("EphemeralOSDiskSupported"),
+		// 						Value: to.Ptr("False"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("AcceleratedNetworkingEnabled"),
+		// 						Value: to.Ptr("False"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("RdmaEnabled"),
+		// 						Value: to.Ptr("False"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("MaxNetworkInterfaces"),
+		// 						Value: to.Ptr("2"),
+		// 					},
+		// 				},
+		// 				LocationInfo: []*armcompute.ResourceSKULocationInfo{
+		// 					{
+		// 						Location: to.Ptr("westus"),
+		// 						Zones: []*string{
+		// 							to.Ptr("2"),
+		// 							to.Ptr("1"),
+		// 						},
+		// 						ZoneDetails: []*armcompute.ResourceSKUZoneDetails{
+		// 							{
+		// 								Name: []*string{
+		// 									to.Ptr("2"),
+		// 								},
+		// 								Capabilities: []*armcompute.ResourceSKUCapabilities{
+		// 									{
+		// 										Name: to.Ptr("UltraSSDAvailable"),
+		// 										Value: to.Ptr("True"),
+		// 									},
+		// 								},
+		// 							},
+		// 						},
+		// 					},
+		// 				},
+		// 				Name: to.Ptr("Standard_A0"),
+		// 				Tier: to.Ptr("Standard"),
+		// 				Size: to.Ptr("A0"),
+		// 				Family: to.Ptr("standardA0_A7Family"),
+		// 			},
+		// 			{
+		// 				ResourceType: to.Ptr("virtualMachines"),
+		// 				Locations: []*string{
+		// 					to.Ptr("westus"),
+		// 				},
+		// 				Capabilities: []*armcompute.ResourceSKUCapabilities{
+		// 					{
+		// 						Name: to.Ptr("MaxResourceVolumeMB"),
+		// 						Value: to.Ptr("71680"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("OSVhdSizeMB"),
+		// 						Value: to.Ptr("1047552"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("vCPUs"),
+		// 						Value: to.Ptr("1"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("HyperVGenerations"),
+		// 						Value: to.Ptr("V1"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("MemoryGB"),
+		// 						Value: to.Ptr("1.75"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("MaxDataDiskCount"),
+		// 						Value: to.Ptr("2"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("LowPriorityCapable"),
+		// 						Value: to.Ptr("True"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("PremiumIO"),
+		// 						Value: to.Ptr("False"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("vCPUsAvailable"),
+		// 						Value: to.Ptr("1"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("ACUs"),
+		// 						Value: to.Ptr("100"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("vCPUsPerCore"),
+		// 						Value: to.Ptr("1"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("EphemeralOSDiskSupported"),
+		// 						Value: to.Ptr("False"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("AcceleratedNetworkingEnabled"),
+		// 						Value: to.Ptr("False"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("RdmaEnabled"),
+		// 						Value: to.Ptr("False"),
+		// 					},
+		// 					{
+		// 						Name: to.Ptr("MaxNetworkInterfaces"),
+		// 						Value: to.Ptr("2"),
+		// 					},
+		// 				},
+		// 				LocationInfo: []*armcompute.ResourceSKULocationInfo{
+		// 					{
+		// 						Location: to.Ptr("westus"),
+		// 						Zones: []*string{
+		// 							to.Ptr("1"),
+		// 							to.Ptr("2"),
+		// 							to.Ptr("3"),
+		// 						},
+		// 					},
+		// 					{
+		// 						Location: to.Ptr("westus"),
+		// 						ExtendedLocations: []*string{
+		// 							to.Ptr("Las Vegas"),
+		// 							to.Ptr("Seattle"),
+		// 							to.Ptr("Portland"),
+		// 						},
+		// 						Type: to.Ptr(armcompute.ExtendedLocationTypeEdgeZone),
+		// 					},
+		// 				},
+		// 				Name: to.Ptr("Standard_A1"),
+		// 				Tier: to.Ptr("Standard"),
+		// 				Size: to.Ptr("A1"),
+		// 				Family: to.Ptr("standardA0_A7Family"),
+		// 			},
+		// 		},
+		// 	},
+		// }
+	}
 }
 
 ```
 
-To use the Azure SDK library in your project, see [this documentation](https://github.com/Azure/azure-sdk-for-go/blob/sdk%2Fresourcemanager%2Fcompute%2Farmcompute%2Fv9.0.0/sdk/resourcemanager/compute/armcompute/README.md). To provide feedback on this code sample, [open a GitHub issue](https://github.com/Azure/azure-rest-api-specs-examples/issues/new?assignees=&amp;labels=&amp;template=sample_issue_report.yml&amp;title=%5bSample%20Issue%5d)
+To use the Azure SDK library in your project, see [this documentation](https://github.com/Azure/azure-sdk-for-go/blob/sdk%2Fresourcemanager%2Fcompute%2Farmcompute%2Fv9.0.1/sdk/resourcemanager/compute/armcompute/README.md). To provide feedback on this code sample, [open a GitHub issue](https://github.com/Azure/azure-rest-api-specs-examples/issues/new?assignees=&amp;labels=&amp;template=sample_issue_report.yml&amp;title=%5bSample%20Issue%5d)
 
 # [JavaScript](#tab/JavaScript)
 ```js
@@ -905,7 +1496,7 @@ async function listsAllAvailableResourceSKUsWithExtendedLocationInformation() {
 
 ```
 
-To use the Azure SDK library in your project, see [this documentation](https://github.com/Azure/azure-sdk-for-js/blob/%40azure%2Farm-compute_25.3.0/sdk/compute/arm-compute/README.md). To provide feedback on this code sample, [open a GitHub issue](https://github.com/Azure/azure-rest-api-specs-examples/issues/new?assignees=&amp;labels=&amp;template=sample_issue_report.yml&amp;title=%5bSample%20Issue%5d)
+To use the Azure SDK library in your project, see [this documentation](https://github.com/Azure/azure-sdk-for-js/blob/%40azure%2Farm-compute_25.3.1/sdk/compute/arm-compute/README.md). To provide feedback on this code sample, [open a GitHub issue](https://github.com/Azure/azure-rest-api-specs-examples/issues/new?assignees=&amp;labels=&amp;template=sample_issue_report.yml&amp;title=%5bSample%20Issue%5d)
 
 # [dotnet](#tab/dotnet)
 ```csharp

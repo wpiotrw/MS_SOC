@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Modify a custom sensitive information type using PowerShell | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-modify-a-custom-sensitive-information-type-in-powershell
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-26T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-sensitive-information-types
-ms.collection:
-- purview-compliance
-search.appverid:
-- MOE150
-- MET150
 description: Learn how to modify a custom sensitive information type in Security & Compliance PowerShell by exporting its rule package, editing the XML, and reimporting the updated package.
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: 1e244045-aa18-acc0-c1c0-574bef04f40d
-document_version_independent_id: 1e244045-aa18-acc0-c1c0-574bef04f40d
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-modify-a-custom-sensitive-information-type-in-powershell.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-modify-a-custom-sensitive-information-type-in-powershell
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-modify-a-custom-sensitive-information-type-in-powershell.md
-cmProducts: []
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/60bfc045-f127-4841-9d00-ea35495a5800
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-modify-a-custom-sensitive-information-type-in-powershell
 platformId: ced02b38-4a75-6688-6f81-bc45afd7a580
 ---
 
-# Modify a custom sensitive information type using PowerShell | Microsoft Learn
+# Modify a custom sensitive information type using PowerShell
 
 Before you begin, connect to Security & Compliance PowerShell. For instructions, see [Security & Compliance PowerShell](/en-us/powershell/exchange/exchange-online-powershell).
 

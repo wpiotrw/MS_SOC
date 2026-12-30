@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
-title: 'Tutorial: Configure the Mirror Azure Monitor Solution in Fabric (Preview) - Microsoft Fabric | Microsoft Learn'
-canonicalUrl: https://learn.microsoft.com/en-us/fabric/mirroring/catalog-mirroring/azure-monitor-tutorial
-breadcrumb_path: /fabric/breadcrumb/toc.json
-uhfHeaderId: MSDocsHeader-Fabric
-show_latex: false
-feedback_system: Standard
-feedback_help_link_url: https://community.fabric.microsoft.com/powerbi
-feedback_help_link_type: ask-the-community
-feedback_product_url: https://ideas.fabric.microsoft.com/
-ms.service: fabric
-author: MichaelaIsaacs
-ms.author: misaacs
-ms.subservice: mirroring
+title: 'Tutorial: Configure the Mirror Azure Monitor Solution in Fabric - Microsoft Fabric | Microsoft Learn'
 description: Learn how to create a mirrored Azure Monitor item in Microsoft Fabric and access Log Analytics tables through the Eventhouse endpoint or a Lakehouse shortcut.
-ms.reviewer: nirarazy, ilanawaitser
-ms.date: 2026-07-29T00:00:00.0000000Z
-ms.topic: tutorial
-ai-usage: ai-assisted
-locale: en-us
-document_id: fee9a60e-c3bc-2aaa-ad98-68d4a4be2740
-document_version_independent_id: fee9a60e-c3bc-2aaa-ad98-68d4a4be2740
-original_content_git_url: https://github.com/MicrosoftDocs/fabric-docs-pr/blob/live/docs/mirroring/catalog-mirroring/azure-monitor-tutorial.md
-site_name: Docs
-depot_name: MSDN.fabric-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/MSDN.fabric-docs/{branchName}{pdfName}
-asset_id: mirroring/catalog-mirroring/azure-monitor-tutorial
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/mirroring/catalog-mirroring/azure-monitor-tutorial.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/e7cd09c2-9e9a-4f0d-b160-c15783f45b1f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/07bb3e10-d135-43ff-bc8b-360497cb39fa
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1d337399-0ca4-4b4c-acef-8df37820e018
-- https://authoring-docs-microsoft.poolparty.biz/devrel/12e559b9-eaf6-4aee-9af7-62334e15f863
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
+canonicalUrl: https://learn.microsoft.com/en-us/fabric/mirroring/catalog-mirroring/azure-monitor-tutorial
 platformId: bc89f5b6-f075-6eaa-6695-cb9b2aee5dcf
 ---
 
-# Tutorial: Configure the Mirror Azure Monitor Solution in Fabric (Preview) - Microsoft Fabric | Microsoft Learn
+# Tutorial: Configure the Mirror Azure Monitor Solution in Fabric - Microsoft Fabric
 
 In this tutorial, you configure a Microsoft Fabric mirrored Azure Monitor item that exposes selected Log Analytics tables to Fabric workloads without replicating data.
 
@@ -54,7 +16,7 @@ In this tutorial, you:
 - Select tables to mirror to Fabric.
 - Access the mirrored data through the Eventhouse endpoint (real-time analytics) and a Lakehouse shortcut (batch analytics and Power BI).
 
-For more information, see [Mirror Azure Monitor data in Microsoft Fabric (Preview)](azure-monitor).  For onboarding with AI, see [Onboard with the Mirror Azure Monitor Fabric skill](azure-monitor#onboard-with-the-mirror-azure-monitor-skill).
+For more information, see [Mirror Azure Monitor data in Microsoft Fabric](azure-monitor).  For onboarding with AI, see [Onboard with the Mirror Azure Monitor Fabric skill](azure-monitor#onboard-with-the-mirror-azure-monitor-skill).
 
 ## Prerequisites
 
@@ -122,7 +84,7 @@ The service principal accesses the underlying Azure Monitor storage on behalf of
 
 After the connection succeeds, Fabric loads the list of mirrored tables in the Log Analytics workspace.
 
-1. Browse the table list. Search by name to filter. During public preview, only tables that recently received streaming data appear in this list. If a table you need isn't shown, add it later through **Edit data selection** on the item.
+1. Browse the table list. Search by name to filter. Only tables that recently received streaming data appear in this list. If a table you need isn't shown, add it later through **Edit data selection** on the item.
 2. Select the tables to expose in Fabric. Common selections include `AppRequests`, `AppDependencies`, `AppExceptions`, `Heartbeat`, and custom log tables that hold telemetry the team needs in Fabric.
 3. Select **Next** to continue.
 
@@ -137,13 +99,13 @@ Fabric provisions the mirrored item immediately. Because no data is replicated, 
 
 The underlying shortcuts to Log Analytics storage take longer to populate. Expect about **15 minutes** before the tables become queryable through the Eventhouse endpoint or a Lakehouse shortcut. During this window, the item is visible but queries might return no results or fail to enumerate tables. This is expected behavior for initial setup.
 
-Only new data is mirrored. Data that arrived before the table was mirrored isn't backfilled into Fabric during public preview.
+Only new data is mirrored. Data that arrived before the table was mirrored isn't backfilled into Fabric.
 
 ## Share the mirrored item with business users
 
 By default, the mirrored item inherits permissions from the Fabric workspace. Only users with access to the Fabric workspace see the item. To grant business users access to the mirrored data for real-time analytics, Power BI semantic models, or other scenarios described in the [Common use cases](azure-monitor#common-use-cases) section of the overview article, use OneLake security.
 
-During public preview, the mirrored item **Share** action has known issues. Use [OneLake security](../../onelake/security/get-started-onelake-security) to grant granular access to the mirrored data instead of the **Share** action.
+The mirrored item **Share** action has known issues. Use [OneLake security](../../onelake/security/get-started-onelake-security) to grant granular access to the mirrored data instead of the **Share** action.
 
 ## Open the Eventhouse endpoint for the mirrored item
 

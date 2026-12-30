@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Audit logs for Copilot and AI applications | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/audit-copilot
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about how audit logs are generated for user interactions and admin activities related to Microsoft Copilot and AI applications.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-08-26T00:00:00.0000000Z
-ms.update-cycle: 180-days
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-audit
-ms.collection:
-- purview-compliance
-- audit
-- msec-ai-copilot
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1017
-locale: en-us
-document_id: 71f05e16-fa71-1ca4-cac3-84e8d06e7b22
-document_version_independent_id: 71f05e16-fa71-1ca4-cac3-84e8d06e7b22
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/audit-copilot.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: audit-copilot
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/audit-copilot.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
+canonicalUrl: https://learn.microsoft.com/en-us/purview/audit-copilot
 platformId: d3a7e87a-04af-aa61-fa33-f334e0331a40
 ---
 
-# Audit logs for Copilot and AI applications | Microsoft Learn
+# Audit logs for Copilot and AI applications
 
 This article provides an overview of audit logs generated for user interactions and admin activities related to [Microsoft Copilot](/en-us/copilot/) and AI applications. The system automatically logs these activities as part of [Audit (Standard)](audit-solutions-overview#audit-standard). If your organization enables auditing, you don't need to take extra steps to configure auditing support for Copilot and AI applications.
 

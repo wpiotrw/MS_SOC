@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Considerations for deploying Microsoft Purview Data Security Posture Management | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-posture-management-considerations
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.reviewer: helenachen-microsoft
-ms.service: purview
-ms.subservice: purview-data-security-posture-management
-ms.date: 2026-05-01T00:00:00.0000000Z
-ms.update-cycle: 180-days
-audience: Admin
-ms.topic: reference
-ms.collection:
-- highpri
-- tier1
-- m365copilot
-- msec-ai-copilot
 description: Learn about deployment details for Microsoft Purview Data Security Posture Management that includes prerequisites, permissions, using the Data Security Posture Agent, and more.
-locale: en-us
-document_id: c106a815-03eb-3e8e-6d03-40715946d55c
-document_version_independent_id: c106a815-03eb-3e8e-6d03-40715946d55c
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-security-posture-management-considerations.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-security-posture-management-considerations
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-security-posture-management-considerations.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0fc65d4-7c73-4029-a261-7f99ff744363
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/b2daec57-5914-4967-8ed3-1d444897ba59
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-posture-management-considerations
 platformId: defbffb7-d540-939e-070d-ca16110abb39
 ---
 
-# Considerations for deploying Microsoft Purview Data Security Posture Management | Microsoft Learn
+# Considerations for deploying Microsoft Purview Data Security Posture Management
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

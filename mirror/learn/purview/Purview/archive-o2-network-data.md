@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Set up a connector to archive O2 Network data in Microsoft 365 | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/archive-o2-network-data
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Set up a TeleMessage connector to import and archive SMS messages and voice calls from the O2 mobile network in Microsoft 365. Use Microsoft Purview compliance features such as Litigation Hold, eDiscovery, and retention policies on the imported data.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-19T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-connectors
-ms.collection:
-- purview-compliance
-- data-connectors
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: 45ac7af4-a452-c7e2-c1d8-c59a88c3a138
-document_version_independent_id: 45ac7af4-a452-c7e2-c1d8-c59a88c3a138
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/archive-o2-network-data.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: archive-o2-network-data
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/archive-o2-network-data.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/archive-o2-network-data
 platformId: 774d0029-f05d-297e-7d3f-93046c9e0541
 ---
 
-# Set up a connector to archive O2 Network data in Microsoft 365 | Microsoft Learn
+# Set up a connector to archive O2 Network data in Microsoft 365
 
 Use a TeleMessage connector to import and archive Short Messaging Service (SMS) messages and voice calls from the O2 mobile network. After you set up and configure a connector, it connects to your organization's O2 Network once every day, and imports SMS and voice calls to mailboxes in Microsoft 365.
 

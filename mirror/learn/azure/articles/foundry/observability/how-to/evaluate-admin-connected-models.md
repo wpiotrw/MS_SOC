@@ -1,61 +1,11 @@
 ---
-layout: Conceptual
 title: Use connected models in cloud evaluations - Microsoft Foundry | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/evaluate-admin-connected-models
-breadcrumb_path: ../../../breadcrumb/azure-ai/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/133/azure
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure-ai-foundry
-ms.suite: office
-author: sdgilley
-learn_banner_products:
-- azure
-manager: mcleans
-ms.author: sgilley
-ms.collection: ce-skilling-ai-copilot
-ms.update-cycle: 90-days
-ms.service: microsoft-foundry
 description: Learn how to use connected models through an enterprise AI gateway as evaluators, targets, and simulators in Microsoft Foundry cloud evaluations.
-ms.subservice: foundry-observability
-ms.custom:
-- classic-and-new
-- references_regions
-ms.topic: how-to
-ms.date: 2026-10-30T00:00:00.0000000Z
-ms.reviewer: dlozier
-ai-usage: ai-assisted
-locale: en-us
-document_id: 6c1c318c-0f2a-aceb-2ca3-fe6390fcdbe6
-document_version_independent_id: ab64bc93-c9c2-6ccc-0adc-f59fcd3841cc
-original_content_git_url: https://github.com/MicrosoftDocs/azure-ai-docs-pr/blob/live/articles/foundry/observability/how-to/evaluate-admin-connected-models.md
-site_name: Docs
-depot_name: Learn.azure-ai
-page_type: conceptual
-toc_rel: ../../toc.json
-asset_id: foundry/observability/how-to/evaluate-admin-connected-models
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/foundry/observability/how-to/evaluate-admin-connected-models.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/de19c5b8-e208-412e-9238-db3f631dea5b
-- https://authoring-docs-microsoft.poolparty.biz/devrel/64b65f6c-101f-411a-9b83-9f577fab52d0
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bf4dbf7f-261c-4ae9-9fee-5989668a780a
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ea7bf5d6-7154-4ba9-8ebc-59117ccacd49
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1a667fd1-8145-4b11-af0f-9f5de205a6e5
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1c4b5d48-3f26-4bd8-9592-816d9c1a3420
+canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/evaluate-admin-connected-models
 platformId: 91e6c5ea-0e7c-fdd3-716f-f9355e23b15c
 ---
 
-# Use connected models in cloud evaluations - Microsoft Foundry | Microsoft Learn
+# Use connected models in cloud evaluations - Microsoft Foundry
 
 Connected models were previously called admin-connected models.
 
@@ -79,6 +29,12 @@ Connected model support in cloud evaluation is in preview and might not be avail
 - An administrator has created an Azure API Management or non-Azure AI model gateway connection on your Foundry resource and added the model under **Manage** &gt; **Resource details** &gt; **Connections**. For setup instructions, see [Bring your own model to Foundry Agent Service](../../agents/how-to/ai-gateway).
 - The connection name and deployment name for a model that supports the OpenAI Chat Completions API.
 
+## Before you run an evaluation
+
+Before you evaluate a connected model, check that you can call it through your Foundry project. Follow the [connected-model verification steps](../../agents/how-to/ai-gateway#verify-the-deployment).
+
+An evaluation uses the existing connection; it doesn't set up your gateway or change its upstream API route. If the call fails, check the connection's endpoint, authentication, model name, and API route before changing evaluation settings.
+
 ## Reference a connected model
 
 Use the following format anywhere a supported evaluation scenario accepts a model deployment:
@@ -86,6 +42,8 @@ Use the following format anywhere a supported evaluation scenario accepts a mode
 ```text
 <connection-name>/<deployment-name>
 ```
+
+The deployment name is the model's **Name** in the connection settings, not its **Display name** in the portal. Use that name in evaluation requests. Don't replace it with the underlying model family name unless the two are the same.
 
 The following table shows common evaluation surfaces and the field that accepts the reference:
 
@@ -163,6 +121,84 @@ const testingCriteria = [
 - Reference: [`TestingCriterionAzureAIEvaluator`](/en-us/python/api/azure-ai-projects/azure.ai.projects.models.testingcriterionazureaievaluator) (Python)
 - Reference: [OpenAI Evals API](https://platform.openai.com/docs/api-reference/evals) (`testing_criteria`, all languages)
 
+### Use a reasoning judge
+
+Some reasoning models don't accept `temperature` or `top_p`. The evaluation service uses the deployment name or connection details to recognize reasoning models and leave out these parameters.
+
+If Foundry doesn't recognize your judge as a reasoning model, set `is_reasoning_model` to `true`. Add the flag to the evaluator's `initialization_parameters` when you create the evaluation.
+
+The evaluator uses the flag to choose the judge's request parameters. The flag doesn't change your connection or gateway route. Don't add it to a direct Responses API request or a model target.
+
+The following criteria configure a reasoning model as the coherence judge:
+
+# [Python](#tab/python)
+```python
+from azure.ai.projects.models import TestingCriterionAzureAIEvaluator
+
+testing_criteria = [
+    TestingCriterionAzureAIEvaluator(
+        type="azure_ai_evaluator",
+        name="coherence",
+        evaluator_name="builtin.coherence",
+        initialization_parameters={
+            "model": "my-apim-connection/my-reasoning-deployment",
+            "is_reasoning_model": True,
+        },
+        data_mapping={
+            "query": "{{item.query}}",
+            "response": "{{item.response}}",
+        },
+    ),
+]
+```
+
+# [C#](#tab/csharp)
+```csharp
+object[] testingCriteria =
+[
+    new
+    {
+        type = "azure_ai_evaluator",
+        name = "coherence",
+        evaluator_name = "builtin.coherence",
+        initialization_parameters = new
+        {
+            model = "my-apim-connection/my-reasoning-deployment",
+            is_reasoning_model = true
+        },
+        data_mapping = new
+        {
+            query = "{{item.query}}",
+            response = "{{item.response}}"
+        }
+    }
+];
+```
+
+# [JavaScript/TypeScript](#tab/javascript)
+```typescript
+const testingCriteria = [
+    {
+        type: "azure_ai_evaluator",
+        name: "coherence",
+        evaluator_name: "builtin.coherence",
+        initialization_parameters: {
+            model: "my-apim-connection/my-reasoning-deployment",
+            is_reasoning_model: true,
+        },
+        data_mapping: {
+            query: "{{item.query}}",
+            response: "{{item.response}}",
+        },
+    },
+];
+```
+
+---
+
+- Reference: [`TestingCriterionAzureAIEvaluator`](/en-us/python/api/azure-ai-projects/azure.ai.projects.models.testingcriterionazureaievaluator) (Python)
+- Reference: [Create evaluation and run](cloud-evaluation-datasets#create-evaluation-and-run) (all languages)
+
 ## Use a connected model as a target
 
 Set `target.model` to send each evaluation input to the connected model:
@@ -215,6 +251,8 @@ const target = {
 
 - Reference: [OpenAI Evals API](https://platform.openai.com/docs/api-reference/evals) (`data_source.target`, all languages)
 
+The model you use as a target might require different sampling parameters. Check your model's requirements before sending `sampling_params`.
+
 Use this target with the [model target evaluation flow described in Run evaluations in the cloud](cloud-evaluation-targets#evaluate-a-model-target).
 
 ## Use other evaluation scenarios
@@ -226,3 +264,11 @@ Keep the Foundry project endpoint unchanged, and don't add the gateway endpoint 
 Note
 
 Connected models aren't available for synthetic data generation.
+
+## Troubleshoot connected-model evaluations
+
+Choose the check that matches the failure:
+
+- **A direct model call fails.** Check the connection's endpoint, API route, authentication, and model name in the [connected-model setup guide](../../agents/how-to/ai-gateway). Fix the connection before changing evaluation settings.
+- **Direct calls work, but the judge rejects `temperature` or `top_p`.** Check the model reference in `initialization_parameters.model`. If the judge is a reasoning model, set `is_reasoning_model` to `true` in its `initialization_parameters`. Keep this flag in the evaluation configuration, not in requests sent directly to your gateway.
+- **Direct calls work, but the model target fails.** Check `target.model`, then remove or change unsupported `sampling_params`. Don't add the judge's reasoning flag to the target.

@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Data quality health report in Unified Catalog | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/unified-catalog-reports-data-quality-health
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: mannan
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-governance
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Learn how to access and interpret the data quality reports in Microsoft Purview Unified Catalog.
-locale: en-us
-document_id: 04a0bf45-c041-586d-a132-27a021095b1c
-document_version_independent_id: 04a0bf45-c041-586d-a132-27a021095b1c
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/unified-catalog-reports-data-quality-health.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: unified-catalog-reports-data-quality-health
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/unified-catalog-reports-data-quality-health.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/unified-catalog-reports-data-quality-health
 platformId: bdc48f50-bea8-aa8b-f6c4-94ed22ea75da
 ---
 
-# Data quality health report in Unified Catalog | Microsoft Learn
+# Data quality health report in Unified Catalog
 
 Important
 

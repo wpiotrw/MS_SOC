@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Message encryption version comparison | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ome-version-comparison
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-03-31T00:00:00.0000000Z
-audience: Admin
-ms.topic: product-comparison
-ms.service: purview
-ms.subservice: purview-encryption
-ms.collection:
-- purview-compliance
-search.appverid:
-- MET150
 description: This article helps explain the differences between different versions of Microsoft message encryption.
-ms.custom: seo-marvel-apr2020
-locale: en-us
-document_id: cfb4cc94-b8f9-ab78-0c17-042d52b8247a
-document_version_independent_id: cfb4cc94-b8f9-ab78-0c17-042d52b8247a
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ome-version-comparison.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ome-version-comparison
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ome-version-comparison.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b1cfdec6-b0c3-4209-818c-736879856e0e
-- https://authoring-docs-microsoft.poolparty.biz/devrel/3e34b70d-bca0-4369-a01b-71d1edfd427b
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/2d0723c1-cf38-4c30-ab3d-5df787b33270
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8ca32b3f-fa14-46df-b09a-9c4a591d6396
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ome-version-comparison
 platformId: 7c8b2e3a-e8ef-9cf9-f5f1-ab425a180352
 ---
 
-# Message encryption version comparison | Microsoft Learn
+# Message encryption version comparison
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Use the KeyQL editor to build search queries | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-kql-editor
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: You can use the KeyQL editor to configure eDiscovery search queries in Content search, eDiscovery (Standard), and eDiscovery (Premium).
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-ms.reviewer: nickrob
-ms.date: 2024-10-31T00:00:00.0000000Z
-ROBOTS: NOINDEX, NOFOLLOW
-manager: laurawi
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-locale: en-us
-document_id: c6571353-3e2b-618d-540b-42280f94db28
-document_version_independent_id: c6571353-3e2b-618d-540b-42280f94db28
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ediscovery-kql-editor.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ediscovery-kql-editor
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ediscovery-kql-editor.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-kql-editor
 platformId: f8d00540-ba9e-5b84-2bb8-47f550612c0a
 ---
 
-# Use the KeyQL editor to build search queries | Microsoft Learn
+# Use the KeyQL editor to build search queries
 
 Caution
 

@@ -1,45 +1,11 @@
 ---
-layout: Conceptual
 title: Connect to and manage Hive Metastore databases | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-hive-metastore-source
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: This guide describes how to connect to Hive Metastore databases in Microsoft Purview, and how to use Microsoft Purview to scan and manage your Hive Metastore database source.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: jingwang
-ms.service: purview
-ms.subservice: purview-data-map
-ms.topic: how-to
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: template-how-to, ignite-fall-2021, msecd-doc-authoring-1030
-locale: en-us
-document_id: 8a2aff89-e1d6-2429-89b5-0ecf553aeb79
-document_version_independent_id: 8a2aff89-e1d6-2429-89b5-0ecf553aeb79
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/register-scan-hive-metastore-source.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: register-scan-hive-metastore-source
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/register-scan-hive-metastore-source.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-hive-metastore-source
 platformId: 1ad6d810-306b-d5e6-98e5-730a5ef4afc4
 ---
 
-# Connect to and manage Hive Metastore databases | Microsoft Learn
+# Connect to and manage Hive Metastore databases
 
 Important
 

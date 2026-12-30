@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Use AI analysis in Data Security Investigations | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-investigations-ai-analysis
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to use AI analysis in Microsoft Purview to categorize, search, and examine data for security risks and sensitive information in your investigations.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-11T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-data-security-investigations
-ms.collection:
-- purview-compliance
-- data-security-investigations
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-locale: en-us
-document_id: e9a9abce-7e97-8439-b214-832b5ca1e3af
-document_version_independent_id: e9a9abce-7e97-8439-b214-832b5ca1e3af
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-security-investigations-ai-analysis.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-security-investigations-ai-analysis
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-security-investigations-ai-analysis.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-investigations-ai-analysis
 platformId: fcc0741a-0cc6-e13d-8a8f-67b4bf5d84e9
 ---
 
-# Use AI analysis in Data Security Investigations | Microsoft Learn
+# Use AI analysis in Data Security Investigations
 
 After [automatic vectorization](data-security-investigations-scope#automatic-vectorization) completes for your investigation scope, you're ready to review and use AI analytics tools for the data in the investigation. Generative AI processing conducts a deep content analysis of selected items and can uncover key security and sensitive data risks within impacted data.
 

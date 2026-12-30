@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: Protect your DocuSign environment - Microsoft Defender for Cloud Apps | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/protect-docusign
-feedback_system: Standard
-feedback_product_url: https://docs.microsoft.com/cloud-app-security/support-and-ts
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
-breadcrumb_path: /defender-cloud-apps/breadcrumb/toc.json
-author: noa-cafri-microsoft
-ms.author: noacafri
-ms.collection: M365-security-compliance
-ms.service: defender-for-cloud-apps
-ms.suite: ems
 description: Connect DocuSign to Microsoft Defender for Cloud Apps by using the API connector to monitor admin activity and user sign-ins, and detect anomalous behavior.
-ms.date: 2026-07-03T00:00:00.0000000Z
-ms.topic: how-to
-ms.reviewer: AmitMishaeli
-ms.custom: sfi-image-nochange, msecd-doc-authoring-1016
-ai-usage: ai-assisted
-locale: en-us
-document_id: 5d1a4511-eabc-c1ad-e200-fa19c8d8482a
-document_version_independent_id: 5d1a4511-eabc-c1ad-e200-fa19c8d8482a
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-for-cloud-apps/protect-docusign.md
-site_name: Docs
-depot_name: Learn.defender-cloud-apps
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: protect-docusign
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-for-cloud-apps/protect-docusign.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1e69816a-aaaa-474e-a36f-3ec7790fadc3
-- https://authoring-docs-microsoft.poolparty.biz/devrel/07bb3e10-d135-43ff-bc8b-360497cb39fa
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cd48b104-e308-4e08-a405-66f04a7df418
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ae012320-d2b3-47d8-abdc-898a64d069a9
-- https://authoring-docs-microsoft.poolparty.biz/devrel/12e559b9-eaf6-4aee-9af7-62334e15f863
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ac23bdb5-c078-4620-8ee2-60eba45e97f8
+canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/protect-docusign
 platformId: 2cc6183d-9818-e66c-2b52-4700e5291da0
 ---
 
-# Protect your DocuSign environment - Microsoft Defender for Cloud Apps | Microsoft Learn
+# Protect your DocuSign environment - Microsoft Defender for Cloud Apps
 
 Note
 
@@ -51,20 +13,20 @@ The DocuSign App Connector requires an active, paid DocuSign and DocuSign Monito
 
 DocuSign helps organizations manage electronic agreements, and so your DocuSign environment holds sensitive information for your organization. Any abuse of DocuSign by a malicious actor or any human error may expose your most critical assets to potential attacks.
 
-Connecting your DocuSign environment to Defender for Cloud Apps gives you improved insights into your DocuSign admin activities and managed users sign-ins, and provides threat detection for anomalous behavior.
+Connecting your DocuSign environment to Microsoft Defender gives you improved insights into your DocuSign admin activities and managed users sign-ins, and provides threat detection for anomalous behavior.
 
 Use this app connector to access SaaS Security Posture Management (SSPM) features, via security controls reflected in Microsoft Secure Score. [Learn more](/en-us/microsoft-365/security/defender/microsoft-secure-score).
 
 ## Main threats to your DocuSign environment
 
-Without Defender for Cloud Apps, your DocuSign environment is open to these threats:
+Without Defender, your DocuSign environment is open to these threats:
 
 - Compromised accounts and insider threats
 - Data leakage
 - Insufficient security awareness
 - Unmanaged bring your own device (BYOD)
 
-## Protect your environment with Defender for Cloud Apps
+## How Defender helps protect your environment
 
 Use these best practices to help protect your DocuSign environment:
 
@@ -81,7 +43,7 @@ In Secure Score, select **Recommended actions** and filter by **Product** = **Do
 
 For more information, see:
 
-- [Connect DocuSign to Microsoft Defender for Cloud Apps](protect-docusign#connect-docusign-to-microsoft-defender-for-cloud-apps)
+- [Connect DocuSign to SaaS security in Microsoft Defender](protect-docusign#connect-docusign-to-microsoft-defender-for-cloud-apps)
 - [Security posture management for SaaS apps](security-saas)
 - [Microsoft Secure Score](/en-us/microsoft-365/security/defender/microsoft-secure-score)
 
@@ -110,7 +72,7 @@ For more information about remediating threats from apps, see [Governing connect
 
 Review our best practices for [securing and collaborating with external users](best-practices#secure-collaboration-with-external-users-by-enforcing-real-time-session-controls) and [blocking and protecting the download of sensitive data to unmanaged or risky devices](best-practices#block-and-protect-download-of-sensitive-data-to-unmanaged-or-risky-devices).
 
-## Connect DocuSign to Microsoft Defender for Cloud Apps
+## Connect DocuSign to Defender
 
 Use the App Connector APIs to connect Microsoft Defender for Cloud Apps to your existing DocuSign environment. This connection gives you visibility into and control over your organization’s DocuSign use.
 
@@ -138,9 +100,9 @@ Before you begin, sign in with a DocuSign account that is mapped to your organiz
 2. Go to **Settings** and then **Apps and keys**.
 3. Copy the User ID and Account Base URI. You'll need them later.
 
-### Configure Defender for Cloud Apps
+### Configure the connector in Defender
 
-To create the DocuSign connector in Defender for Cloud Apps, follow these steps:
+To create the DocuSign connector in Defender, follow these steps:
 
 1. In the Microsoft Defender Portal, select **Settings**. Then choose **Cloud Apps**. Under **Connected apps**, select **App Connectors**.
 2. In the **App connectors** page, select **+Connect an app**, and then select **DocuSign**.
@@ -165,8 +127,8 @@ SaaS Security Posture Management (SSPM) data will be shown in the Microsoft Defe
 
 Be aware of the following limitations when using the DocuSign connector:
 
-- Only active DocuSign users will be shown in Defender for Cloud Apps.
-    - If a user isn't active in all of the DocuSign accounts mapped to the connected DocuSign organization, the user will be shown as deleted in Defender for Cloud Apps.
+- Only active DocuSign users will be shown in Defender.
+    - If a user isn't active in all of the DocuSign accounts mapped to the connected DocuSign organization, the user will be shown as deleted in Defender.
 - For SaaS Security Posture Management (SSPM) support, the provided credentials must have these permissions - **account\_read account\_write** and **user\_read organization\_read**.
-- Defender for Cloud Apps won't show whether a user is an administrator or not.
-- The DocuSign activities that will be shown in Defender for Cloud Apps are the activities at the account level (of every account that is mapped to the connected DocuSign organization) and at the organization level.
+- Defender won't show whether a user is an administrator or not.
+- The DocuSign activities that will be shown in Defender are the activities at the account level (of every account that is mapped to the connected DocuSign organization) and at the organization level.

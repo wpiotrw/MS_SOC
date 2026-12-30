@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Known Issues in Microsoft Purview Data Governance | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-governance-known-issues
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: jife
-ms.date: 2026-11-19T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-audience: Admin
-ms.topic: error-reference
-ms.service: purview
-ms.subservice: purview-data-governance
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: This article covers known issues in Microsoft Purview Data Governance solutions, and their current status and resolution estimates.
-locale: en-us
-document_id: c8748e75-edc1-98dd-2ae3-0b420bc431a6
-document_version_independent_id: c8748e75-edc1-98dd-2ae3-0b420bc431a6
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-governance-known-issues.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-governance-known-issues
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-governance-known-issues.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-governance-known-issues
 platformId: 871c309e-3d4e-1187-fa68-2903c708019c
 ---
 
-# Known Issues in Microsoft Purview Data Governance | Microsoft Learn
+# Known Issues in Microsoft Purview Data Governance
 
 Important
 

@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: France drivers license number entity definition | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-france-drivers-license-number
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2023-09-13T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sit-definitions
-ms.collection:
-- purview-compliance
-recommendations: false
 description: France driver's license number sensitive information type entity definition.
-locale: en-us
-document_id: 2f74170c-7f8e-c680-5265-738fd9f2d0dc
-document_version_independent_id: 2f74170c-7f8e-c680-5265-738fd9f2d0dc
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-defn-france-drivers-license-number.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-defn-france-drivers-license-number
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-defn-france-drivers-license-number.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/540ac133-a371-4dbb-8f94-28d6cc77a70b
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/60bfc045-f127-4841-9d00-ea35495a5800
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-france-drivers-license-number
 platformId: 9b7613a7-3cbe-58d7-301b-1467d4b6292d
 ---
 
-# France drivers license number entity definition | Microsoft Learn
+# France drivers license number entity definition
 
 This entity is available in the EU Driver's License Number sensitive information type and is available as a stand-alone sensitive information type entity.
 

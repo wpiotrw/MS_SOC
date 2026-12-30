@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Manage security and compliance for Microsoft Copilot Managed Runtime (preview) - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/security-compliance?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
+title: Manage security and compliance for Microsoft Copilot Managed Runtime (preview) | Microsoft Learn
 description: Learn how to manage security and compliance for apps in Copilot Managed Runtime..
-ms.date: 2026-12-02T00:00:00.0000000Z
-author: Greggbarker-MS
-ms.author: grbarker
-manager: zoraz
-ms.reviewer: mkaur
-ms.topic: concept-article
-ms.service: microsoft-365
-ms.subservice: managed-apps-admin
-ai-usage: ai-assisted
-locale: en-us
-document_id: c6ea3d1d-fe29-fa01-4ce0-7e8b2a58626e
-document_version_independent_id: c6ea3d1d-fe29-fa01-4ce0-7e8b2a58626e
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/manage/apps/security-compliance.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/manage/apps/security-compliance
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
-monikers:
-- o365-21vianet
-- o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/manage/apps/security-compliance.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f
-platformId: 73b58d05-d351-74f6-cc14-4d115972b17e
+canonicalUrl: https://learn.microsoft.com/en-us/copilot/managed-runtime/admin/apps/security-compliance
+platformId: 6fbef179-0771-4689-1a25-e9094024b85c
 ---
 
-# Manage security and compliance for Microsoft Copilot Managed Runtime (preview) - Microsoft 365 admin | Microsoft Learn
+# Manage security and compliance for Microsoft Copilot Managed Runtime (preview)
 
 This article covers security and compliance for Copilot Managed Runtime across the Power Platform admin center and the Microsoft 365 admin center. It explains how to apply data protection policies, configure access controls, and monitor compliance for Copilot Managed Runtime in your tenant.
 
@@ -61,7 +15,7 @@ Apps in Copilot Managed Runtime are line-of-business applications built with the
 
 This article focuses on security capabilities that are specific to apps in Copilot Managed Runtime. For general Power Platform security, see [Security overview](/en-us/power-platform/admin/security/security-overview).
 
-For source-control permissions, GitHub security workflows, and additional platform-managed build checks such as credential scanning, see [GitHub integration security and supply-chain controls](../../../copilot-managed-runtime/developer/apps/github-integration#retain-your-security-and-supply-chain-controls).
+For source-control permissions, GitHub security workflows, and additional platform-managed build checks such as credential scanning, see [GitHub integration security and supply-chain controls](../../developer/apps/github-integration#retain-your-security-and-supply-chain-controls).
 
 ## Prerequisites
 
@@ -135,7 +89,7 @@ For details on configuring advanced connector policies, see [Advanced connector 
 
 When Copilot Managed Runtime auditing is available in your environment, use Microsoft Purview Audit to investigate app creation, deployment, sharing, and access. Audit records help you identify who performed an activity, which app was affected, and when the activity occurred.
 
-Audit records describe specific activities. For operational health metrics and alerts, use [Monitor the health of apps](/en-us/microsoft-365/admin/manage/apps/visibility-monitoring).
+Audit records describe specific activities. For operational health metrics and alerts, use [Monitor the health of apps](visibility-monitoring).
 
 ### Before you search
 

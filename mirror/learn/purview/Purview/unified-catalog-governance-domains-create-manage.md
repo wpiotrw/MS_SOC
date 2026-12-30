@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Create and Manage Governance Domains in Unified Catalog | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/unified-catalog-governance-domains-create-manage
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: sidontha
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-governance
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Learn how to create and manage governance domains in Microsoft Purview Unified Catalog.
-locale: en-us
-document_id: 90e5955e-b51d-88c7-d0e1-95a8135850e7
-document_version_independent_id: 90e5955e-b51d-88c7-d0e1-95a8135850e7
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/unified-catalog-governance-domains-create-manage.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: unified-catalog-governance-domains-create-manage
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/unified-catalog-governance-domains-create-manage.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/unified-catalog-governance-domains-create-manage
 platformId: b9d267cb-ea65-d7cb-55db-423b42b9fc72
 ---
 
-# Create and Manage Governance Domains in Unified Catalog | Microsoft Learn
+# Create and Manage Governance Domains in Unified Catalog
 
 Important
 

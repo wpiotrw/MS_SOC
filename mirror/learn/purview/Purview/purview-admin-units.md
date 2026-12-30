@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Administrative units in Microsoft Purview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/purview-admin-units
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to configure and use administrative units in Microsoft Purview.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-04T00:00:00.0000000Z
-ms.service: purview
-ms.subservice: purview-admin-units
-audience: Admin
-ms.topic: concept-article
-ms.collection:
-- purview-compliance
-- essentials-manage
-ms.custom:
-- admindeeplinkCOMPLIANCE
-- admindeeplinkEXCHANGE
-ai-usage: ai-assisted
-locale: en-us
-document_id: 6195707f-73c7-1309-2497-8f01bad73bf1
-document_version_independent_id: 6195707f-73c7-1309-2497-8f01bad73bf1
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/purview-admin-units.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: purview-admin-units
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/purview-admin-units.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/purview-admin-units
 platformId: 15912870-11e9-274c-0446-b8dcd37abc93
 ---
 
-# Administrative units in Microsoft Purview | Microsoft Learn
+# Administrative units in Microsoft Purview
 
 By using [administrative units](/en-us/entra/identity/role-based-access-control/administrative-units) in Microsoft Entra ID, you can subdivide your organization into smaller units and restrict administrative permissions to specific parts of your Microsoft Entra organization. You can create, delete, and edit administrative units in Microsoft Entra, and manage the users or groups that are members of each unit.
 

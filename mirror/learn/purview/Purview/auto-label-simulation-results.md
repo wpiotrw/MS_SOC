@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Review simulation results for auto-labeling policies in Microsoft Purview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/auto-label-simulation-results
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to review Microsoft Purview auto-labeling simulation results and decide whether a policy is ready for enforcement.
-f1.keywords:
-- NOCSH
-ms.author: v-reezaali
-author: ReezaAli149
-manager: laurawi
-audience: Admin
-ms.service: purview
-ms.subservice: purview-information-protection
-ms.date: 2026-11-06T00:00:00.0000000Z
-ms.collection:
-- purview-compliance
-ms.topic: article
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-search.appverid:
-- MOE150
-- MET150
-locale: en-us
-document_id: 7af94d93-8ea0-aae3-e594-1e54c2b2f2aa
-document_version_independent_id: 7af94d93-8ea0-aae3-e594-1e54c2b2f2aa
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/auto-label-simulation-results.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: auto-label-simulation-results
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/auto-label-simulation-results.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7428317a-e6c2-4461-ad3e-8a8ad3608734
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e4f59707-f107-48f2-8d75-0afd91868cd7
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/auto-label-simulation-results
 platformId: cd2eacb4-6a4b-7261-2998-0fc0d3554d98
 ---
 
-# Review simulation results for auto-labeling policies in Microsoft Purview | Microsoft Learn
+# Review simulation results for auto-labeling policies in Microsoft Purview
 
 Before you enforce an auto-labeling policy, run it in simulation mode. Simulation reports policy matches without applying or removing labels. Review the match results and source distribution to decide whether the policy is ready for enforcement.
 

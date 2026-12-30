@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Send Email Notifications and Show Policy Tips for DLP Policies | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-use-notifications-and-policy-tips
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-22T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- purview-compliance
-- SPO_Content
-search.appverid:
-- MOE150
-- MET150
-ms.custom: seo-marvel-apr2020, admindeeplinkEXCHANGE, msecd-doc-authoring-1014
 description: Learn how to add a policy tip to a data loss prevention (DLP) policy to notify a user that they're working with content that conflicts with a DLP policy.
-ai-usage: ai-assisted
-locale: en-us
-document_id: 4969aacf-480e-be89-aa8e-faf98a74d5dc
-document_version_independent_id: 4969aacf-480e-be89-aa8e-faf98a74d5dc
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-use-notifications-and-policy-tips.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-use-notifications-and-policy-tips
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-use-notifications-and-policy-tips.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7428317a-e6c2-4461-ad3e-8a8ad3608734
-- https://authoring-docs-microsoft.poolparty.biz/devrel/3e34b70d-bca0-4369-a01b-71d1edfd427b
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e4f59707-f107-48f2-8d75-0afd91868cd7
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8ca32b3f-fa14-46df-b09a-9c4a591d6396
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-use-notifications-and-policy-tips
 platformId: ef1df989-3b58-e517-f554-a34874f33fd4
 ---
 
-# Send Email Notifications and Show Policy Tips for DLP Policies | Microsoft Learn
+# Send Email Notifications and Show Policy Tips for DLP Policies
 
 You can use a Microsoft Purview Data Loss Prevention (DLP) policy to identify, monitor, and protect sensitive information across Microsoft 365. You want people who work with sensitive information to stay compliant with your DLP policies without being blocked from getting their work done. This is where email notifications and policy tips can help.
 

@@ -1,62 +1,17 @@
 ---
-layout: Conceptual
 title: Configure automatic attack disruption in Microsoft Defender XDR - Microsoft Defender XDR | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-xdr/configure-attack-disruption
-author: guywi-ms
-ms.author: guywild
-breadcrumb_path: /defender-xdr/breadcrumb/toc.json
-permissioned-type: public
-feedback_system: Standard
-feedback_product_url: https://techcommunity.microsoft.com/t5/microsoft-365-defender/bd-p/MicrosoftThreatProtection
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
 description: Learn how to configure automatic attack disruption prerequisites in Microsoft Defender XDR, including Defender for Endpoint, Identity, Cloud Apps, and Sentinel integration.
-ms.topic: how-to
-ms.service: defender-xdr
-ms.localizationpriority: medium
-ms.date: 2026-08-07T00:00:00.0000000Z
-ms.collection:
-- m365-security
-- tier2
-ms.custom:
-- msecd-doc-authoring-1015
-- autoir
-- admindeeplinkDEFENDER
-- sfi-ga-nochange
-ms.reviewer: Ofer Shreiber
-ai-usage: ai-assisted
-locale: en-us
-document_id: 79289c42-5893-0a9f-108c-fb2662393457
-document_version_independent_id: 79289c42-5893-0a9f-108c-fb2662393457
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-xdr/configure-attack-disruption.md
-site_name: Docs
-depot_name: MSDN.defender-xdr
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: configure-attack-disruption
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-xdr/configure-attack-disruption.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8b9ae643-2e85-42b8-beb2-eef4bae8c4bc
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1577a46d-8446-40bd-bfae-0578362f4d94
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c671beaa-a830-4c9f-aceb-97379ee031ca
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/e047e27d-b5f3-43a8-b4b0-4f6dca95e7c9
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/cdf3f22d-5420-4d59-a2bf-66d6b3d9c828
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8921374c-4dbe-4ed0-b011-a39e18bfbd98
+canonicalUrl: https://learn.microsoft.com/en-us/defender-xdr/configure-attack-disruption
 platformId: 05f1d62c-4066-e315-af70-d82eba401f4a
 ---
 
-# Configure automatic attack disruption in Microsoft Defender XDR - Microsoft Defender XDR | Microsoft Learn
+# Configure automatic attack disruption in Microsoft Defender XDR - Microsoft Defender XDR
 
 Microsoft Defender XDR includes powerful [automated attack disruption](automatic-attack-disruption) capabilities that can protect your environment from sophisticated, high-impact attacks.
 
 Configure automatic attack disruption capabilities in [Microsoft Defender XDR](https://go.microsoft.com/fwlink/p/?linkid=2077139). Before you begin, review the prerequisites for licensing, permissions, and product-specific setup requirements. After you're all set up, you can view and manage containment actions in Incidents and the Action center. And, if necessary, you can make changes to automatic attack disruption settings.
 
-When Microsoft Defender for Endpoint is deployed, automatic attack disruption can contain unmanaged devices and users or automatically isolate a compromised workstation from the network. Automatic device isolation is currently in preview. For details about each response action, see [Automated response actions](automatic-attack-disruption#automated-response-actions).
+When Microsoft Defender for Endpoint is deployed, automatic attack disruption can contain unmanaged devices and users or isolate a compromised device from the network. Automatic device isolation is currently in preview. For details about each response action, see [Automated response actions](automatic-attack-disruption#automated-response-actions).
 
 ## Prerequisites
 
@@ -74,7 +29,9 @@ To support automatic attack disruption, Microsoft Defender for Endpoint requires
 
 #### Automatic device isolation prerequisites and safeguards (preview)
 
-Automatic device isolation works only on end-user workstations that are onboarded and managed by Microsoft Defender for Endpoint. Isolation blocks most network traffic while maintaining connectivity to required Defender for Endpoint security services. The action is scoped to devices involved in the incident and is automatically undone after a defined time window. Security operators can release the device earlier.
+Automatic attack disruption normally isolates only end-user workstations that are onboarded to and managed by Microsoft Defender for Endpoint. Defender might also isolate servers to stop the attacker's progress, but only if it determines that a compromise involves an agentic offensive framework (AOF).
+
+Isolation blocks most network traffic while maintaining connectivity to required Defender for Endpoint security services. The action is scoped to devices involved in the incident and is automatically undone after a defined time window. Security operators can release the device earlier.
 
 If isolated devices need access to specific processes or destinations, configure [selective isolation exclusions](/en-us/defender-endpoint/network-isolation-exclusions). To prevent automatic attack disruption from isolating selected devices, configure [automatic attack disruption exclusions](automatic-attack-disruption-exclusions).
 
@@ -164,3 +121,13 @@ Your Microsoft Sentinel analytic workspace must be connected to the unified secu
 
 - For Okta integration and setup steps, see [Enable attack disruption actions in Okta with Microsoft Sentinel](okta-attack-disruption).
 - For AWS integration and setup steps, see [Enable attack disruption actions on AWS with Microsoft Sentinel](/en-us/azure/sentinel/aws-disruption?toc=/defender-xdr/toc.json&amp;bc=/defender-xdr/breadcrumb/toc.json).
+
+## Enable protection for custom detections
+
+Use a high-confidence custom detection to trigger attack disruption, predictive shielding, or both. This option requires permissions to create or edit custom detections and configure their actions.
+
+1. Create or edit a custom detection and map the impacted asset to its ID.
+2. In **Automated actions**, enable **Attack Disruption**, **Shielding**, or both.
+3. Set the scope to **All devices**, review the configuration, and save the rule.
+
+Protection actions are conditional and can target a different device from the one that triggered the detection. For requirements, limitations, and configuration steps, see [Configure protection actions](custom-detection-rules#configure-protection-actions).

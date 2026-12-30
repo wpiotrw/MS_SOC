@@ -1,56 +1,11 @@
 ---
-layout: FAQ
 title: Message Encryption FAQ | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ome-faq
-summary: >
-  <p>Have a question about how the new message protection capabilities work? Check for an answer here. Also, look at [Frequently asked questions]](azure-rights-management-learn-about.md#frequently-asked-questions) for answers to questions about the Azure Rights Management encryption service from Microsoft Purview Information Protection.</p>
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-03-14T00:00:00.0000000Z
-audience: Admin
-ms.topic: faq
-ms.service: purview
-ms.subservice: purview-encryption
-search.appverid:
-- MET150
 description: Have a question about how Microsoft Purview Message Encryption works? Check for an answer here.
-ms.custom: seo-marvel-apr2020
-ms.collection:
-- purview-compliance
-locale: en-us
-document_id: 6886088f-d9b1-d542-78cf-eaf8644d77b1
-document_version_independent_id: 6886088f-d9b1-d542-78cf-eaf8644d77b1
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ome-faq.yml
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: faq
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ome-faq
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ome-faq.yml
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/3e34b70d-bca0-4369-a01b-71d1edfd427b
-- https://authoring-docs-microsoft.poolparty.biz/devrel/6ab06385-661e-4214-8870-bbe4071c960d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8ca32b3f-fa14-46df-b09a-9c4a591d6396
-- https://authoring-docs-microsoft.poolparty.biz/devrel/131ba09e-4280-4ae7-8622-1f9f1c0daad1
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ome-faq
 platformId: c76b2776-bc8a-fabb-d18d-f5dd2cae8491
 ---
 
-# Message Encryption FAQ | Microsoft Learn
+# Message Encryption FAQ
 
 Have a question about how the new message protection capabilities work? Check for an answer here. Also, look at [Frequently asked questions]](azure-rights-management-learn-about.md#frequently-asked-questions) for answers to questions about the Azure Rights Management encryption service from Microsoft Purview Information Protection.
 

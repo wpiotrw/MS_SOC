@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Install the AIPService PowerShell module for the Azure Rights Management service from Microsoft Purview Information Protection | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/install-aipservice-powershell
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-ms.reviewer: tommoser
-manager: laurawi
-ms.date: 2026-08-26T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-encryption
-ms.collection:
-- purview-compliance
 description: Instructions to install PowerShell for the Azure Rights Management service from Microsoft Purview Information Protection. The name of this module is AIPService.
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: 21ec90db-397e-54f4-d17a-cbf2691ef1f5
-document_version_independent_id: 21ec90db-397e-54f4-d17a-cbf2691ef1f5
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/install-aipservice-powershell.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: install-aipservice-powershell
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/install-aipservice-powershell.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7696cda6-0510-47f6-8302-71bb5d2e28cf
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/69c76c32-967e-4c65-b89a-74cc527db725
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/install-aipservice-powershell
 platformId: 0a5de073-2eef-3d26-58aa-c48175a1763d
 ---
 
-# Install the AIPService PowerShell module for the Azure Rights Management service from Microsoft Purview Information Protection | Microsoft Learn
+# Install the AIPService PowerShell module for the Azure Rights Management service from Microsoft Purview Information Protection
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

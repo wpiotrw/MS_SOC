@@ -1,47 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Purview Data Sharing Lineage | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-lineage-purview-data-sharing
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: This article describes how to view lineage of shared datasets, shared using Microsoft Purview Data Sharing.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: sidontha
-ms.service: purview
-ms.subservice: purview-data-governance-classic
-ms.topic: how-to
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-locale: en-us
-document_id: 9ef663d7-218d-afec-4c25-718cb7583b64
-document_version_independent_id: 9ef663d7-218d-afec-4c25-718cb7583b64
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/legacy/how-to-lineage-purview-data-sharing.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: legacy/how-to-lineage-purview-data-sharing
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/legacy/how-to-lineage-purview-data-sharing.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7cf8f81d-2989-4e5d-aa91-5191d10a3323
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1cb9c90f-9a3f-4389-8367-0a20c542621f
+canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-lineage-purview-data-sharing
 platformId: b6fbc49c-a918-fc3e-7f26-9f3f863f293f
 ---
 
-# Microsoft Purview Data Sharing Lineage | Microsoft Learn
+# Microsoft Purview Data Sharing Lineage
 
 Important
 

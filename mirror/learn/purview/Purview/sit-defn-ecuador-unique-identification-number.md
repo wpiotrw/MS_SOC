@@ -1,48 +1,11 @@
 ---
-layout: Conceptual
 title: Ecuador unique identification number entity definition | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-ecuador-unique-identification-number
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2024-10-08T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sit-definitions
-ms.collection:
-- purview-compliance
-recommendations: false
 description: Ecuador unique identification number sensitive information type entity definition.
-locale: en-us
-document_id: 64b04237-69e4-9f7d-a892-79c2485df1ba
-document_version_independent_id: 64b04237-69e4-9f7d-a892-79c2485df1ba
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-defn-ecuador-unique-identification-number.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-defn-ecuador-unique-identification-number
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-defn-ecuador-unique-identification-number.md
-cmProducts: []
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-ecuador-unique-identification-number
 platformId: a62ff464-c796-da27-1af2-be6cf60f80f5
 ---
 
-# Ecuador unique identification number entity definition | Microsoft Learn
+# Ecuador unique identification number entity definition
 
 ## Format
 

@@ -1,51 +1,11 @@
 ---
-layout: Conceptual
 title: U.K. national health service number entity definition | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-uk-national-health-service-number
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2023-09-13T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sit-definitions
-ms.collection:
-- purview-compliance
-recommendations: false
 description: U.K. national health service number sensitive information type entity definition.
-locale: en-us
-document_id: 020fbf24-9f8f-9cf7-c8c4-d6529685d04b
-document_version_independent_id: 020fbf24-9f8f-9cf7-c8c4-d6529685d04b
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-defn-uk-national-health-service-number.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-defn-uk-national-health-service-number
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-defn-uk-national-health-service-number.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/540ac133-a371-4dbb-8f94-28d6cc77a70b
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/60bfc045-f127-4841-9d00-ea35495a5800
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-uk-national-health-service-number
 platformId: 07746faa-e31b-ccea-a0ef-c6215d675ba2
 ---
 
-# U.K. national health service number entity definition | Microsoft Learn
+# U.K. national health service number entity definition
 
 ## Format
 

@@ -1,50 +1,11 @@
 ---
-layout: Conceptual
 title: Amazon RDS Multicloud scanning connector for Microsoft Purview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-amazon-rds
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to scan Amazon RDS databases, including both Microsoft SQL and PostgreSQL data, when using Microsoft Purview.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: pragyarathi
-ms.service: purview
-ms.subservice: purview-data-map
-ms.topic: how-to
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom:
-- references_regions
-- ignite-fall-2021
-- msecd-doc-authoring-1030
-- sfi-image-nochange
-- sfi-ropc-blocked
-locale: en-us
-document_id: fa82d06d-5d99-3e2a-10ab-b68695bc1546
-document_version_independent_id: fa82d06d-5d99-3e2a-10ab-b68695bc1546
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/register-scan-amazon-rds.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: register-scan-amazon-rds
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/register-scan-amazon-rds.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-amazon-rds
 platformId: 6afafec9-f041-ebd4-1d06-6f8bc0943210
 ---
 
-# Amazon RDS Multicloud scanning connector for Microsoft Purview | Microsoft Learn
+# Amazon RDS Multicloud scanning connector for Microsoft Purview
 
 Important
 

@@ -1,59 +1,11 @@
 ---
-layout: Conceptual
 title: Deploy a Microsoft Foundry hosted agent with Terraform - Microsoft Foundry | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/deploy-hosted-agent-terraform
-breadcrumb_path: ../../../breadcrumb/azure-ai/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/133/azure
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure-ai-foundry
-ms.suite: office
-author: sdgilley
-learn_banner_products:
-- azure
-manager: mcleans
-ms.author: sgilley
-ms.collection: ce-skilling-ai-copilot
-ms.update-cycle: 90-days
-ms.service: microsoft-foundry
 description: Build a container image and deploy a hosted agent with Terraform and AzAPI. Separate shared Foundry infrastructure from agent releases and verify readiness.
-ms.manager: mcleans
-ms.date: 2026-11-04T00:00:00.0000000Z
-ms.topic: how-to
-ms.subservice: foundry-agent-service
-ms.custom: dev-focus, doc-kit-assisted
-ai-usage: ai-assisted
-locale: en-us
-document_id: 72a36eaa-0401-c3b0-0f77-b6c1fe373748
-document_version_independent_id: ac5abec7-eb40-6b27-482e-dc2dce10d28c
-original_content_git_url: https://github.com/MicrosoftDocs/azure-ai-docs-pr/blob/live/articles/foundry/agents/how-to/deploy-hosted-agent-terraform.md
-site_name: Docs
-depot_name: Learn.azure-ai
-page_type: conceptual
-toc_rel: ../../toc.json
-asset_id: foundry/agents/how-to/deploy-hosted-agent-terraform
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/foundry/agents/how-to/deploy-hosted-agent-terraform.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/64b65f6c-101f-411a-9b83-9f577fab52d0
-- https://authoring-docs-microsoft.poolparty.biz/devrel/4e834929-0ce1-4c1d-9c81-fcb14721edfb
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1a667fd1-8145-4b11-af0f-9f5de205a6e5
-- https://authoring-docs-microsoft.poolparty.biz/devrel/75670257-a3f0-4627-9981-8046f99219e6
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
+canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/deploy-hosted-agent-terraform
 platformId: 3100caba-5b57-feb5-9e21-8b3bf97b77e5
 ---
 
-# Deploy a Microsoft Foundry hosted agent with Terraform - Microsoft Foundry | Microsoft Learn
+# Deploy a Microsoft Foundry hosted agent with Terraform - Microsoft Foundry
 
 Use Terraform and the AzAPI provider to deploy a container-backed hosted agent in Microsoft Foundry. Foundry runs your agent code on managed compute. You manage the logical agent's configuration in source control alongside your infrastructure as code (IaC).
 
@@ -316,11 +268,11 @@ resource "azapi_data_plane_resource" "hosted_agent" {
     precondition {
       condition = contains(
         [
-          "0.5:1Gi", "1:2Gi", "2:4Gi",
+          "0.25:0.5Gi", "0.5:1Gi", "1:2Gi", "2:4Gi",
           "4:8Gi", "8:16Gi", "16:32Gi"
         ], "${var.cpu}:${var.memory}"
       )
-      error_message = "Choose a supported CPU and memory pair."
+      error_message = "Choose a supported cpu:memory pair: 0.25:0.5Gi, 0.5:1Gi, 1:2Gi, 2:4Gi, 4:8Gi, 8:16Gi, or 16:32Gi."
     }
   }
 }

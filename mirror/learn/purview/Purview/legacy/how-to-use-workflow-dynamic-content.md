@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Workflow dynamic content | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-use-workflow-dynamic-content
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: This article describes how to use dynamic content to create expressions with built-in variables and functions in Microsoft Purview workflows.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: zeinam
-ms.service: purview
-ms.subservice: purview-data-map-classic
-ms.topic: how-to
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom:
-- template-how-to
-- sfi-image-nochange
-- msecd-doc-authoring-1030
-locale: en-us
-document_id: fe936dec-c8ef-e0db-405b-18ce65faa9cf
-document_version_independent_id: fe936dec-c8ef-e0db-405b-18ce65faa9cf
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/legacy/how-to-use-workflow-dynamic-content.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: legacy/how-to-use-workflow-dynamic-content
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/legacy/how-to-use-workflow-dynamic-content.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/540ac133-a371-4dbb-8f94-28d6cc77a70b
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8b896464-3b7d-4e1f-84b0-9bb45aeb5f64
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/60bfc045-f127-4841-9d00-ea35495a5800
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b1d2d671-9549-46e8-918c-24349120dbf5
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-use-workflow-dynamic-content
 platformId: c3d92e9b-2230-f413-5966-eed8351868c9
 ---
 
-# Workflow dynamic content | Microsoft Learn
+# Workflow dynamic content
 
 Important
 

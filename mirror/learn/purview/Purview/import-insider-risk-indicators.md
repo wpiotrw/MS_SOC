@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Set up a connector to import third-party insider risk detections (preview) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/import-insider-risk-indicators
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Administrators can set up a data connector to import pre-processed aggregated detections and use them in Microsoft Purview Insider Risk Management. This lets you extend your detections to third-party workloads such as Salesforce or Dropbox and use them alongside the built-in detections of insider risk management.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-03-30T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-connectors
-search.appverid:
-- MET150
-ms.collection:
-- purview-compliance
-- data-connectors
-ms.custom: admindeeplinkCOMPLIANCE
-ai-usage: ai-assisted
-locale: en-us
-document_id: d5ac3b6c-3f66-da5a-2882-d00cb9db704e
-document_version_independent_id: d5ac3b6c-3f66-da5a-2882-d00cb9db704e
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/import-insider-risk-indicators.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: import-insider-risk-indicators
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/import-insider-risk-indicators.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57eae307-c3a1-4cac-b645-1a899934bac8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ee561821-1ac7-45a8-9409-6ba5eb7a5b97
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
+canonicalUrl: https://learn.microsoft.com/en-us/purview/import-insider-risk-indicators
 platformId: 251ff89e-e40a-0328-1aab-781d10a8e09f
 ---
 
-# Set up a connector to import third-party insider risk detections (preview) | Microsoft Learn
+# Set up a connector to import third-party insider risk detections (preview)
 
 You can set up a connector to extend the Microsoft Purview Insider Risk Management solution to include third-party (non-Microsoft) detections. For example, you might want to extend your detections to include Salesforce and Dropbox activities and use them alongside the built-in detections provided by insider risk management, which focuses on Microsoft services like SharePoint Online and Exchange Online.
 

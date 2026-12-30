@@ -1,51 +1,11 @@
 ---
-layout: Conceptual
 title: Data sources in eDiscovery | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-data-sources
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to add and manage user, group, SharePoint, and SharePoint Embedded data sources for searches and holds in Microsoft Purview eDiscovery.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-09-19T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1028
-locale: en-us
-document_id: 511d5f37-509e-c31a-fe2c-822b698ae3ea
-document_version_independent_id: 511d5f37-509e-c31a-fe2c-822b698ae3ea
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/edisc-data-sources.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: edisc-data-sources
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/edisc-data-sources.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-data-sources
 platformId: 0c4607d6-313b-8a57-98ba-9ae2e8704139
 ---
 
-# Data sources in eDiscovery | Microsoft Learn
+# Data sources in eDiscovery
 
 In Microsoft 365, data is stored across three platforms: Exchange, Microsoft Teams, and SharePoint. These platforms organize and manage data within Microsoft 365 applications. Most Microsoft 365 apps store data in one or more of the following containers:
 

@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about and configure Insider Risk Management browser signal detection | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-browser-support
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about Insider Risk Management browser signal detection in Microsoft Purview
-keywords: Microsoft 365, Microsoft Purview, insider risk, risk management, compliance
-ms.service: purview
-ms.subservice: purview-insider-risk-management
-ms.topic: article
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-07-30T00:00:00.0000000Z
-audience: itpro
-ms.collection:
-- purview-compliance
-- m365solution-insiderrisk
-- m365initiative-compliance
-- highpri
-locale: en-us
-document_id: 0fbd5aa4-205c-aeb9-0e5e-1523432cfa8a
-document_version_independent_id: 0fbd5aa4-205c-aeb9-0e5e-1523432cfa8a
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/insider-risk-management-browser-support.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: insider-risk-management-browser-support
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/insider-risk-management-browser-support.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5287f575-02f0-405f-92b7-800456526b0c
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/06e86142-34c2-4b94-ab9c-9477c21f7152
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
+canonicalUrl: https://learn.microsoft.com/en-us/purview/insider-risk-management-browser-support
 platformId: b81dc050-4302-9edc-c48a-2a2aa942e8d3
 ---
 
-# Learn about and configure Insider Risk Management browser signal detection | Microsoft Learn
+# Learn about and configure Insider Risk Management browser signal detection
 
 Important
 

@@ -1,59 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about retention policies & labels to retain or delete | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/retention
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.date: 2026-07-22T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1017
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-lifecycle-management
-ms.collection:
-- purview-compliance
-- highpri
-- m365copilot
-- SPO_Content
-search.appverid:
-- MOE150
-- MET150
 description: Learn about Microsoft 365 retention policies and retention labels to retain what you need and delete what you don't to manage your organization's data.
-locale: en-us
-document_id: c2f5f9d1-97ca-990d-4730-f1b4426051e1
-document_version_independent_id: c2f5f9d1-97ca-990d-4730-f1b4426051e1
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/retention.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: retention
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/retention.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7428317a-e6c2-4461-ad3e-8a8ad3608734
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e4f59707-f107-48f2-8d75-0afd91868cd7
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
+canonicalUrl: https://learn.microsoft.com/en-us/purview/retention
 platformId: bea815a8-61ed-9beb-ad1d-192c4e439b75
 ---
 
-# Learn about retention policies & labels to retain or delete | Microsoft Learn
+# Learn about retention policies & labels to retain or delete
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

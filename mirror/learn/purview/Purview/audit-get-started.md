@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Get started with auditing solutions | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/audit-get-started
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Discover how to enable and optimize auditing solutions in Microsoft Purview for better compliance and activity tracking in your organization.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-02-18T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-audit
-ms.collection:
-- purview-compliance
-- audit
-search.appverid:
-- MOE150
-- MET150
-ms.custom:
-- seo-marvel-apr2020
-- admindeeplinkEXCHANGE
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-locale: en-us
-document_id: 373c4ee3-df13-a2fa-1e32-da987111da8d
-document_version_independent_id: 373c4ee3-df13-a2fa-1e32-da987111da8d
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/audit-get-started.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: audit-get-started
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/audit-get-started.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/audit-get-started
 platformId: 893ca1a5-1965-45d6-10ee-db43032e1699
 ---
 
-# Get started with auditing solutions | Microsoft Learn
+# Get started with auditing solutions
 
 Microsoft Purview Audit (Standard) and Audit (Premium) enable you to search for audit records of activities that users and admins perform in different Microsoft services. Because Audit (Standard) is enabled by default for most Microsoft 365 organizations, you only need to complete a few steps before you and others in your organization can search the audit log. To use features available only in Audit (Premium), you need to complete a few more configuration steps.
 

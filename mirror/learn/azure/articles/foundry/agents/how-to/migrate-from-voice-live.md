@@ -1,58 +1,11 @@
 ---
-layout: Conceptual
 title: Migrate from Voice Live with Foundry Agent Service to Microsoft Foundry voice agents - Microsoft Foundry | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/migrate-from-voice-live
-breadcrumb_path: ../../../breadcrumb/azure-ai/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/133/azure
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure-ai-foundry
-ms.suite: office
-author: yulin-li
-learn_banner_products:
-- azure
-manager: mcleans
-ms.author: yulili
-ms.collection: ce-skilling-ai-copilot
-ms.update-cycle: 90-days
-ms.service: microsoft-foundry
 description: Migrate from Voice Live with Foundry Agent Service to Microsoft Foundry voice agents. Compare architectures, preserve tools, and update WebSocket messages.
-ms.date: 2026-11-11T00:00:00.0000000Z
-ms.topic: how-to
-ms.subservice: foundry-agent-service
-ms.custom: doc-kit-assisted
-ai-usage: ai-assisted
-locale: en-us
-document_id: 51bf6fe7-aafa-e4a6-b120-195512ff1367
-document_version_independent_id: c2125c00-da15-ce7b-3dea-beec485e9286
-original_content_git_url: https://github.com/MicrosoftDocs/azure-ai-docs-pr/blob/live/articles/foundry/agents/how-to/migrate-from-voice-live.md
-site_name: Docs
-depot_name: Learn.azure-ai
-page_type: conceptual
-toc_rel: ../../toc.json
-asset_id: foundry/agents/how-to/migrate-from-voice-live
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/foundry/agents/how-to/migrate-from-voice-live.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/64b65f6c-101f-411a-9b83-9f577fab52d0
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/540ac133-a371-4dbb-8f94-28d6cc77a70b
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1a667fd1-8145-4b11-af0f-9f5de205a6e5
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/60bfc045-f127-4841-9d00-ea35495a5800
+canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/migrate-from-voice-live
 platformId: 209ad685-00a2-7fee-a9b9-c1802a952e7f
 ---
 
-# Migrate from Voice Live with Foundry Agent Service to Microsoft Foundry voice agents - Microsoft Foundry | Microsoft Learn
+# Migrate from Voice Live with Foundry Agent Service to Microsoft Foundry voice agents - Microsoft Foundry
 
 Migrate an existing [Voice Live with Foundry Agent Service](../../../ai-services/speech-service/voice-live-agents-quickstart) integration to a voice-based prompt agent in Microsoft Foundry. First, compare the architectures and choose how to preserve your tools and business logic. Then move the configuration, update the WebSocket client, and test responsiveness before switching traffic.
 
@@ -133,7 +86,7 @@ Decide which agent handles the conversation before you move configuration. Reusi
 | --- | --- | --- |
 | Create a model-backed voice agent | You want the voice agent to handle the conversation and call tools directly. | Adapt the instructions, select a supported model, and reconfigure tools for the voice agent. |
 | Keep the text agent as a delegate subagent | You want to retain specialist reasoning, retrieval, or business logic in an existing prompt or hosted agent. | Configure a delegate subagent in `subagent_config` and specify when to delegate. The voice agent handles the conversation and consults the specialist as needed. |
-| Use a hosted conversation engine | Your hosted code must own the conversation logic for every turn. | Follow the separate [hosted conversation engine guide](../../how-to/voice-first-with-hosted-agent). The target needs the required `invocations_ws` Bridge Protocol implementation; a text endpoint alone isn't sufficient. |
+| Use a hosted conversation engine | Your hosted code must own the conversation logic for every turn. | Follow the separate [hosted conversation engine guide](../../how-to/voice-first-with-hosted-agent). The target must implement the `voice_conversation_engine` protocol; a text endpoint alone isn't sufficient. |
 
 For the delegate subagent approach, the subagent must be in the same project as the voice agent. Follow [Use a delegate subagent in a voice-based agent](use-delegate-subagent-voice-agent) and test delegation, follow-up questions, and failure behavior.
 
@@ -148,7 +101,7 @@ First, capture the configuration your application actually uses, including clien
 Record these settings before you create the voice agent:
 
 1. Record the source agent name and version, model deployment, instructions, tools, and project connections.
-2. Export the Voice Live settings. If you used the integration sample, reassemble `microsoft.voice-live.configuration` and its numbered metadata entries, such as `.1` and `.2`, in order.
+2. Export the Voice Live settings. If you used the integration sample, reassemble `microsoft.voice-live.configuration` and its numbered metadata entries, such as `.1` and `.2`, in order. The settings span several entries because each metadata value is limited to 512 characters.
 3. Record any client-side `session.update` overrides, proactive greeting code, audio formats, interruption handling, and channel configuration.
 4. Record authentication and cross-resource dependencies, including any `foundry_resource_override` and managed identity settings. Don't copy credentials into the new agent definition.
 
@@ -172,10 +125,10 @@ Map the existing voice settings to the new definition instead of copying the old
 | --- | --- | --- |
 | Text-agent instructions | `instructions` | Adapt the instructions for speech, or keep specialist instructions on the subagent. |
 | `session.voice.name` | `audio.output.voice` | Set the voice name as a string, not a nested voice object. |
-| `session.voice.type` | `audio.output.voice_type` | Set the provider type, such as `azure-standard`. |
+| `session.voice.type` | `audio.output.voice_type` | Set the provider type, such as `azure-standard`. A text model can't use a model-native voice type (`openai` or `azure-realtime-native`), and the service can reject saving that combination. Choose an Azure voice type, such as `azure-standard`, for a text model. |
 | `session.voice.temperature` | `audio.output.voice_temperature` | Preserve the setting only for a voice type that supports it. |
-| `session.input_audio_transcription` | `audio.input.transcription` | Set the transcription model explicitly and carry over supported language and vocabulary settings. |
-| `session.turn_detection` | `audio.input.turn_detection` | Review pause detection, automatic response creation, interruption, and truncation settings. |
+| `session.input_audio_transcription` | `audio.input.transcription` | Set the transcription model explicitly and carry over supported language and vocabulary settings. For MAI Transcribe, keep `phrase_list` under `audio.input.transcription` and check the [model's phrase list limit](configure-voice-agent#set-phrase-hints-for-mai-transcribe). |
+| `session.turn_detection` | `audio.input.turn_detection` | Review pause detection, automatic response creation, interruption, and truncation settings. A text model can't use OpenAI `semantic_vad` turn detection; choose another turn detection type. |
 | `session.input_audio_noise_reduction` | `audio.input.noise_reduction` | Preserve the supported noise-reduction configuration. |
 | `session.input_audio_echo_cancellation` | `audio.input.echo_cancellation` | Match the reference source and channel layout to your client. |
 | `session.input_audio_format` and `session.output_audio_format` | `audio.input.format` and `audio.output.format` | Use format objects, such as `{"type":"audio/pcm","rate":24000}`, instead of the legacy `pcm16` string. |

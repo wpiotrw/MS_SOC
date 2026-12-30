@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Prevent oversharing with data risk assessments from Microsoft Purview Data Security Posture Management | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-posture-management-oversharing
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.reviewer: Li.Jenny
-ms.service: purview
-ms.subservice: purview-data-security-posture-management
-ms.update-cycle: 180-days
-ms.date: 2026-05-01T00:00:00.0000000Z
-audience: Admin
-ms.topic: concept-article
-ms.localizationpriority: high
-ms.collection:
-- highpri
-- tier1
-- m365copilot
-- msec-ai-copilot
 description: Learn how data risk assessments from Microsoft Purview Data Security Posture Management helps prevent oversharing of sensitive data.
-locale: en-us
-document_id: f0710c40-59fe-6c89-355b-6e2ff263be8e
-document_version_independent_id: f0710c40-59fe-6c89-355b-6e2ff263be8e
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-security-posture-management-oversharing.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-security-posture-management-oversharing
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-security-posture-management-oversharing.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-posture-management-oversharing
 platformId: 071bc122-937f-de6c-33e3-f3d63c9f8afa
 ---
 
-# Prevent oversharing with data risk assessments from Microsoft Purview Data Security Posture Management | Microsoft Learn
+# Prevent oversharing with data risk assessments from Microsoft Purview Data Security Posture Management
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

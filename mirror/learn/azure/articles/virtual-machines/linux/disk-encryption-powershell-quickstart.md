@@ -1,0 +1,97 @@
+---
+title: Create and encrypt a Linux VM with Azure PowerShell - Azure Virtual Machines | Microsoft Learn
+description: In this quickstart, you learn how to use Azure PowerShell to create and encrypt a Linux virtual machine.
+canonicalUrl: https://learn.microsoft.com/en-us/azure/virtual-machines/linux/disk-encryption-powershell-quickstart
+platformId: 73164f7c-c893-e774-9ade-ef43690e0157
+---
+
+# Create and encrypt a Linux VM with Azure PowerShell - Azure Virtual Machines
+
+Important
+
+Azure Disk Encryption is scheduled for retirement on **September 15, 2028**. Until that date, you can continue to use Azure Disk Encryption without disruption. On September 15, 2028, ADE-enabled workloads will continue to run, but encrypted disks will fail to unlock after VM reboots, resulting in service disruption.
+
+Also, Azure Disk Encryption (ADE) has **no planned support for post-quantum cryptography (PQC)**.
+
+Use [encryption at host](/en-us/azure/virtual-machines/disk-encryption) for new VMs, or consider [Confidential VM sizes with OS disk encryption](/en-us/azure/confidential-computing/confidential-vm-overview#confidential-os-disk-encryption) for confidential computing workloads. All ADE-enabled VMs (including backups) must migrate to encryption at host before the retirement date to avoid service disruption. If you require PQC protection and use customer-managed keys with encryption at host, validate your key configuration against your specific PQC requirements. For more information, see [Migrate from Azure Disk Encryption to encryption at host](/en-us/azure/virtual-machines/disk-encryption-migrate).
+
+**Applies to:** ✔️ Linux VMs ✔️ Flexible scale sets
+
+Use the Azure PowerShell module to create and manage Azure resources from the PowerShell command line or in scripts. This quickstart shows you how to use the Azure PowerShell module to create a Linux virtual machine (VM), create a key vault for the storage of encryption keys, and encrypt the VM. This quickstart uses the Ubuntu 16.04 LTS marketplace image from Canonical and a VM Standard\_D2S\_V3 size. However, you can use any [ADE-supported Linux image version](/en-us/azure/virtual-machines/linux/disk-encryption-overview#supported-operating-systems) instead of an Ubuntu VM.
+
+If you don't have an Azure subscription, create a [free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you begin.
+
+## Create a resource group
+
+Create an Azure resource group with [New-AzResourceGroup](/en-us/powershell/module/az.resources/new-azresourcegroup). A resource group is a logical container into which Azure resources are deployed and managed:
+
+```azurepowershell
+New-AzResourceGroup -Name "myResourceGroup" -Location "EastUS"
+```
+
+## Create a virtual machine
+
+Create an Azure virtual machine with [New-AzVM](/en-us/powershell/module/az.compute/new-azvm), passing it to the VM configuration object you created in the previous step.
+
+```powershell
+$cred = Get-Credential
+
+New-AzVM -Name MyVm -Credential $cred -ResourceGroupName MyResourceGroup -Image Canonical:UbuntuServer:18.04-LTS:latest -Size Standard_D2S_V3
+```
+
+It takes a few minutes for your VM to be deployed.
+
+## Create a key vault configured for encryption keys
+
+Azure Disk Encryption stores its encryption key in an Azure Key Vault. Create a key vault with [New-AzKeyVault](/en-us/powershell/module/az.keyvault/new-azkeyvault). To enable the key vault to store encryption keys, use the `-EnabledForDiskEncryption` parameter.
+
+Important
+
+Every key vault must have a name that is unique across Azure. In the following examples, replace &lt;your-unique-keyvault-name&gt; with the name you choose.
+
+```azurepowershell
+New-AzKeyVault -name "<your-unique-keyvault-name>" -ResourceGroupName "myResourceGroup" -Location EastUS -EnabledForDiskEncryption
+```
+
+## Encrypt the virtual machine
+
+Encrypt your VM with [Set-AzVmDiskEncryptionExtension](/en-us/powershell/module/az.compute/set-azvmdiskencryptionextension).
+
+Set-AzVmDiskEncryptionExtension requires some values from your key vault object. You can obtain these values by passing the unique name of your key vault to [Get-AzKeyVault](/en-us/powershell/module/az.keyvault/get-azkeyvault).
+
+```azurepowershell
+$KeyVault = Get-AzKeyVault -VaultName "<your-unique-keyvault-name>" -ResourceGroupName "MyResourceGroup"
+
+Set-AzVMDiskEncryptionExtension -ResourceGroupName MyResourceGroup -VMName "MyVM" -DiskEncryptionKeyVaultUrl $KeyVault.VaultUri -DiskEncryptionKeyVaultId $KeyVault.ResourceId -SkipVmBackup -VolumeType All
+```
+
+After a few minutes the process returns:
+
+```output
+RequestId IsSuccessStatusCode StatusCode ReasonPhrase
+--------- ------------------- ---------- ------------
+                         True         OK OK
+```
+
+You can verify the encryption process by running [Get-AzVmDiskEncryptionStatus](/en-us/powershell/module/az.compute/Get-AzVMDiskEncryptionStatus).
+
+```azurepowershell
+Get-AzVmDiskEncryptionStatus -VMName MyVM -ResourceGroupName MyResourceGroup
+```
+
+When encryption is enabled, you see this information in the returned output:
+
+```output
+OsVolumeEncrypted          : EncryptionInProgress
+DataVolumesEncrypted       : NotMounted
+OsVolumeEncryptionSettings : Microsoft.Azure.Management.Compute.Models.DiskEncryptionSettings
+ProgressMessage            : OS disk encryption started
+```
+
+## Clean up resources
+
+When no longer needed, you can use the [Remove-AzResourceGroup](/en-us/powershell/module/az.resources/remove-azresourcegroup) cmdlet to remove the resource group, VM, and all related resources:
+
+```azurepowershell
+Remove-AzResourceGroup -Name "myResourceGroup"
+```

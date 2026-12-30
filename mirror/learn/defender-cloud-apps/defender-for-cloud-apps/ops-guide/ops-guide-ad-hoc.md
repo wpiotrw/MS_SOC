@@ -1,48 +1,13 @@
 ---
-layout: Conceptual
 title: Ad-hoc operational guide - Microsoft Defender for Cloud Apps | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/ops-guide/ops-guide-ad-hoc
-feedback_system: Standard
-feedback_product_url: https://docs.microsoft.com/cloud-app-security/support-and-ts
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
-breadcrumb_path: /defender-cloud-apps/breadcrumb/toc.json
-author: noa-cafri-microsoft
-ms.author: noacafri
-ms.collection: M365-security-compliance
-ms.service: defender-for-cloud-apps
-ms.suite: ems
 description: This article provides ad-hoc operational recommendations to help security operations teams to plan and run security activities.
-ms.date: 2023-12-17T00:00:00.0000000Z
-ms.topic: reference
-locale: en-us
-document_id: 8db11bac-6c56-f2b7-baf7-6eacf93e5aaa
-document_version_independent_id: 8db11bac-6c56-f2b7-baf7-6eacf93e5aaa
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-for-cloud-apps/ops-guide/ops-guide-ad-hoc.md
-site_name: Docs
-depot_name: Learn.defender-cloud-apps
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ops-guide/ops-guide-ad-hoc
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-for-cloud-apps/ops-guide/ops-guide-ad-hoc.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c671beaa-a830-4c9f-aceb-97379ee031ca
-- https://authoring-docs-microsoft.poolparty.biz/devrel/c4c18c0c-090d-4c28-a4be-9e6214a0c4fb
-- https://authoring-docs-microsoft.poolparty.biz/devrel/a3955c7b-f5ee-420d-aff5-d7119738f38b
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8921374c-4dbe-4ed0-b011-a39e18bfbd98
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b22d517c-92cf-4ee3-8dca-36c6cd062217
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b31948f4-2f38-404b-ac93-c3c8c5b3ae33
+canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/ops-guide/ops-guide-ad-hoc
 platformId: e14e4e23-6730-d120-c9ff-4cf0480a779d
 ---
 
-# Ad-hoc operational guide - Microsoft Defender for Cloud Apps | Microsoft Learn
+# Ad-hoc operational guide - Microsoft Defender for Cloud Apps
 
-This article lists monthly operational activities that we recommend you perform with Microsoft Defender for Cloud Apps.
+This article lists monthly operational activities that we recommend you perform with Microsoft Defender.
 
 Monthly activities can be performed more frequently or as needed, depending on your environment and needs.
 
@@ -58,7 +23,7 @@ If you're experiencing issues with a cloud service, we recommend checking servic
 
 ## Run advanced hunting queries
 
-**Where**: In the Microsoft Defender portal at https://security.microsoft.com, select **Hunting &gt; Advanced hunting** and query for Defender for Cloud Apps data.
+**Where**: In the Microsoft Defender portal at https://security.microsoft.com, select **Hunting &gt; Advanced hunting** and query for Defender data.
 
 **Persona**: SOC analysts
 
@@ -66,7 +31,7 @@ Similar to reviewing activity logs, advanced hunting can be used as a scheduled 
 
 Advanced hunting is a unified tool that allows you to hunt for threats in Microsoft Defender. We recommend that you save frequently used queries for faster manual threat hunting and remediation.
 
-The following sample queries are useful when querying for Defender for Cloud Apps data:
+The following sample queries are useful when querying for Defender data:
 
 ### Search for *Office - FileDownloaded Events* records
 
@@ -128,7 +93,7 @@ AccountDisplayName,GroupName
 
 **Persona**: Compliance administrators
 
-Use Defender for Cloud Apps to detect unwanted files that are stored in your cloud and leave you vulnerable. Take immediate action to stop them in their tracks by using the Admin quarantine to lock down the files that pose a threat. Admin quarantine can help you protect files in the cloud, remediate problems, and prevent future leaks from occurring.
+Use Defender to detect unwanted files that are stored in your cloud and leave you vulnerable. Take immediate action to stop them in their tracks by using the Admin quarantine to lock down the files that pose a threat. Admin quarantine can help you protect files in the cloud, remediate problems, and prevent future leaks from occurring.
 
 Files in Admin quarantine might be reviewed as part of an alert investigation, and you might be required to manage quarantined files for governance and compliance reasons.
 

@@ -1,59 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
 title: Microsoft 365 Experience Insights Dashboard - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/misc/experience-insights-dashboard?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-ms.author: kwekua
-author: kwekuako
-manager: scotv
-ms.date: 2026-06-12T00:00:00.0000000Z
-audience: Admin
-ms.topic: overview
-ms.service: microsoft-365-business
-ms.localizationpriority: medium
-ms.collection:
-- Tier1
-- scotvorg
-- operations-pod
-ms.custom: campaignIDs-batch1
 description: Use the Microsoft 365 Experience insights dashboard to track usage, sentiment, and help content, then take action to improve adoption in your organization.
-locale: en-us
-document_id: ee1fd644-5b27-ea28-2844-7a0ee0fa95f9
-document_version_independent_id: ee1fd644-5b27-ea28-2844-7a0ee0fa95f9
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/misc/experience-insights-dashboard.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/misc/experience-insights-dashboard
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/misc/experience-insights-dashboard?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/misc/experience-insights-dashboard.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
 platformId: 10064f87-5601-de11-120c-741b7040dc42
 ---
 
-# Microsoft 365 Experience Insights Dashboard - Microsoft 365 admin | Microsoft Learn
+# Microsoft 365 Experience Insights Dashboard - Microsoft 365 admin
 
 The Experience insights (preview) dashboard shows you data across usage and sentiment to give you a fuller view of your organization's experience with Microsoft 365.
 
@@ -67,7 +22,7 @@ From the Microsoft 365 admin center, you can access it at any time by selecting 
 
 If you're a member of the [Reports Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#reports-reader) role, once you sign into the admin center, the Experience insights (preview) dashboard page is displayed. You can switch back to the admin center Dashboard view by selecting the dropdown option next to **Experience insights (preview)**.
 
-For more information, see [About admin roles](../add-users/about-admin-roles) and [Assign admin roles](../add-users/assign-admin-roles).
+For more information, see [About admin roles](/en-us/microsoft-365/admin-center/about-admin-roles) and [Assign admin roles](/en-us/microsoft-365/identity/assign-admin-roles).
 
 ## Overview
 

@@ -1,48 +1,11 @@
 ---
-layout: Conceptual
 title: Prerequisites for Microsoft Defender for Endpoint on Linux - Microsoft Defender for Endpoint | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-endpoint/mde-linux-prerequisites
-author: contributor-sh
-ms.author: sihamilt
-breadcrumb_path: /defender-endpoint/breadcrumb/toc.json
-feedback_system: Standard
-permissioned-type: public
-feedback_product_url: https://techcommunity.microsoft.com/t5/security-compliance-and-identity/ct-p/MicrosoftSecurityandCompliance
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
-ms.reviewer: gopkr,  megphapriya
 description: Describes the requirements needed to install and use Microsoft Defender for Endpoint on Linux.
-ms.service: defender-endpoint
-ms.localizationpriority: medium
-ms.collection:
-- m365-security
-- tier3
-- mde-linux
-ms.topic: article
-ms.subservice: linux
-ms.date: 2026-09-14T00:00:00.0000000Z
-locale: en-us
-document_id: d63eeebf-b524-81fe-8533-a5d259802002
-document_version_independent_id: d63eeebf-b524-81fe-8533-a5d259802002
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-endpoint/mde-linux-prerequisites.md
-site_name: Docs
-depot_name: Learn.defender-endpoint
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: mde-linux-prerequisites
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-endpoint/mde-linux-prerequisites.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8b9ae643-2e85-42b8-beb2-eef4bae8c4bc
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/e047e27d-b5f3-43a8-b4b0-4f6dca95e7c9
+canonicalUrl: https://learn.microsoft.com/en-us/defender-endpoint/mde-linux-prerequisites
 platformId: 423f6db8-50b0-80cc-c47a-b992f9c4b0a2
 ---
 
-# Prerequisites for Microsoft Defender for Endpoint on Linux - Microsoft Defender for Endpoint | Microsoft Learn
+# Prerequisites for Microsoft Defender for Endpoint on Linux - Microsoft Defender for Endpoint
 
 This article lists the prerequisites for deploying and onboarding Defender for Endpoint on Linux servers.
 
@@ -123,7 +86,7 @@ For troubleshooting steps, see [Troubleshoot cloud connectivity issues for Micro
 
 Note
 
-**Microsoft Defender for Endpoint now extends support to Linux desktops (GA) with Defender version** **101.26102.0001 and above**\*\*.\*\* All Linux distributions currently supported on servers are also supported on Linux desktops. Defender support is based on the underlying distribution and kernel version, irrespective of the desktop environment running on top of the distribution. Deployment packages, methods and security capabilities remain the same across both Linux servers and desktops.
+**Microsoft Defender for Endpoint now extends support to Linux desktops (GA) with Defender version** **101.26102.0001 and above**. All Linux distributions currently supported on servers are also supported on Linux desktops. Defender support is based on the underlying distribution and kernel version, irrespective of the desktop environment running on top of the distribution. Deployment packages, methods and security capabilities remain the same across both Linux servers and desktops.
 
 Microsoft Defender for Endpoint determines whether a Linux device should be classified as a Server or Workstation by evaluating multiple system and environment attributes in a predefined order. These signals include operating system metadata, distribution-specific product information, subscription and licensing details, system purpose declarations, cloud and vendor metadata, image SKUs, Ubuntu Pro contracts, VMware guest properties, installation records, and other distribution-specific attributes. When the available signals do not conclusively identify a device as a Workstation, Microsoft Defender for Endpoint classifies the device as a Server by default. This behaviour is by design and ensures a deterministic classification when workstation-specific indicators are not present. **All Linux devices auto provisioned through Defender for Servers Plan 1 or Plan 2 license, are also classified as servers**.
 
@@ -141,7 +104,7 @@ The following Linux server distributions are supported on servers and desktops:
 | openSUSE Leap | 15.6, 16.x | 15.6, 16.x |
 | Oracle Linux | 7.2+, 8.x, 9.x, 10.x | 8.x, 9.x, 10.x |
 | Amazon Linux | 2, 2023 | 2023 |
-| Fedora | 33–45 | 40–45 |
+| Fedora | 33–44 | 40–44 |
 | Rocky Linux | 8.7+, 9.2+, 10.x | 8.7+, 9.2+, 10.x |
 | Alma Linux | 8.4+, 9.2+, 10.x | 8.4+, 9.2+, 10.x |
 | Mariner | 2 | 2 |

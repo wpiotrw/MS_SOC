@@ -1,50 +1,11 @@
 ---
-layout: Conceptual
 title: Disabling TLS 1.0 and 1.1 in Microsoft 365 GCC High and DoD | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/tls-1-2-in-office-365-gcc
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Discusses how Microsoft is disabling support for TLS 1.1 and 1.0 in GCC High and DoD environments in Microsoft 365.
-author: k-reagle
-manager: laurawi
-search.appverid:
-- MET150
-audience: Admin
-ms.service: purview
-ms.subservice: purview-encryption
-ms.topic: article
-ms.reviewer: chvukosw
-ms.date: 2025-01-10T00:00:00.0000000Z
-ms.author: kreagle
-ms.collection:
-- purview-compliance
-locale: en-us
-document_id: 36b7a800-7963-7e51-d955-7f8c79c3bb82
-document_version_independent_id: 36b7a800-7963-7e51-d955-7f8c79c3bb82
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/tls-1-2-in-office-365-gcc.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: tls-1-2-in-office-365-gcc
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/tls-1-2-in-office-365-gcc.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/6ab06385-661e-4214-8870-bbe4071c960d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/131ba09e-4280-4ae7-8622-1f9f1c0daad1
+canonicalUrl: https://learn.microsoft.com/en-us/purview/tls-1-2-in-office-365-gcc
 platformId: 2194c7a5-b50c-3237-a233-c6e30dc79d3f
 ---
 
-# Disabling TLS 1.0 and 1.1 in Microsoft 365 GCC High and DoD | Microsoft Learn
+# Disabling TLS 1.0 and 1.1 in Microsoft 365 GCC High and DoD
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

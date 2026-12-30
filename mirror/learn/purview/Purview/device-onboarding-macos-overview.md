@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Onboard macOS devices into Microsoft 365 overview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/device-onboarding-macos-overview
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords: NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-26T00:00:00.0000000Z
-audience: ITPro
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-device-onboarding
-ms.collection:
-- purview-compliance
-search.appverid:
-- MET150
 description: Learn about onboarding macOS devices into Purview solutions
-locale: en-us
-document_id: 6ea01ca4-f886-b589-d735-1bbf0e965a87
-document_version_independent_id: 6ea01ca4-f886-b589-d735-1bbf0e965a87
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/device-onboarding-macos-overview.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: device-onboarding-macos-overview
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/device-onboarding-macos-overview.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8b9ae643-2e85-42b8-beb2-eef4bae8c4bc
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/07bb3e10-d135-43ff-bc8b-360497cb39fa
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/e047e27d-b5f3-43a8-b4b0-4f6dca95e7c9
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/12e559b9-eaf6-4aee-9af7-62334e15f863
+canonicalUrl: https://learn.microsoft.com/en-us/purview/device-onboarding-macos-overview
 platformId: ffc93a54-2074-b5a8-1b76-fb7e3f693641
 ---
 
-# Onboard macOS devices into Microsoft 365 overview | Microsoft Learn
+# Onboard macOS devices into Microsoft 365 overview
 
 MacOS devices can be onboarded into Microsoft Purview solutions using either Intune, JAMF Pro, or any other MDM solutions. The onboarding procedures differ depending on which management solution you use. If your macOS devices have already been onboarded into Microsoft Defender for Endpoint (MDE), there are fewer steps. See Next steps for links to the appropriate procedures for you.
 

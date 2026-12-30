@@ -1,59 +1,11 @@
 ---
-layout: Conceptual
 title: Configure Microsoft Entra authentication for Foundry Agent trace ingestion - Microsoft Foundry | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/trace-ingestion-entra-authentication
-breadcrumb_path: ../../../breadcrumb/azure-ai/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/133/azure
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure-ai-foundry
-ms.suite: office
-author: sdgilley
-learn_banner_products:
-- azure
-manager: mcleans
-ms.author: sgilley
-ms.collection: ce-skilling-ai-copilot
-ms.update-cycle: 90-days
-ms.service: microsoft-foundry
 description: Learn how to use Microsoft Entra authentication for Foundry Agent trace ingestion to Application Insights with managed identities and RBAC.
-ms.reviewer: anksing
-ms.date: 2026-08-06T00:00:00.0000000Z
-ms.subservice: foundry-observability
-ms.topic: how-to
-ms.custom: mode-other, dev-focus, doc-kit-assisted
-ai-usage: ai-assisted
-locale: en-us
-document_id: ebf0b7d5-b797-2a06-46b1-9e99bdceb213
-document_version_independent_id: 112dc939-da2d-f2df-e90b-22a9d79b616b
-original_content_git_url: https://github.com/MicrosoftDocs/azure-ai-docs-pr/blob/live/articles/foundry/observability/how-to/trace-ingestion-entra-authentication.md
-site_name: Docs
-depot_name: Learn.azure-ai
-page_type: conceptual
-toc_rel: ../../toc.json
-asset_id: foundry/observability/how-to/trace-ingestion-entra-authentication
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/foundry/observability/how-to/trace-ingestion-entra-authentication.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/07bb3e10-d135-43ff-bc8b-360497cb39fa
-- https://authoring-docs-microsoft.poolparty.biz/devrel/64b65f6c-101f-411a-9b83-9f577fab52d0
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57eae307-c3a1-4cac-b645-1a899934bac8
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/12e559b9-eaf6-4aee-9af7-62334e15f863
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1a667fd1-8145-4b11-af0f-9f5de205a6e5
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ee561821-1ac7-45a8-9409-6ba5eb7a5b97
+canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/trace-ingestion-entra-authentication
 platformId: fb6afede-ba0d-1bc0-f4dc-43d5c90e1247
 ---
 
-# Configure Microsoft Entra authentication for Foundry Agent trace ingestion - Microsoft Foundry | Microsoft Learn
+# Configure Microsoft Entra authentication for Foundry Agent trace ingestion - Microsoft Foundry
 
 Use Microsoft Entra authentication for trace ingestion when your agents send telemetry to the Application Insights resource connected to your Foundry project. This approach replaces key-based ingestion with identity-based access control.
 
@@ -79,6 +31,10 @@ If your project already has a connection to Application Insights and you want to
 1. Select **Manage** in the upper-right navigation, and then select **Project details**.
 2. Select the existing Application Insights connection, and then select **Edit authentication**. [![Screenshot of an Application Insights connection with the Edit authentication option highlighted.](../../media/observability/tracing/project-details-connection-update-authentication.png)](../../media/observability/tracing/project-details-connection-update-authentication.png#lightbox)
 3. Select **Project managed identity**, and then select **Save**. [![Screenshot of the Edit authentication pane with Project managed identity selected and the Save button highlighted.](../../media/observability/tracing/project-details-connection-update-authentication-identity.png)](../../media/observability/tracing/project-details-connection-update-authentication-identity.png#lightbox)
+
+After you switch the connection to **Project managed identity**, ensure the project managed identity has the **Monitoring Metrics Publisher** role on the Application Insights resource. For steps, see Assign Monitoring Metrics Publisher to the project managed identity.
+
+To keep key-based ingestion, keep **Auth Type** set to **API Key** in the **Edit authentication** pane. In **API Key**, paste the full **Connection String** from the Application Insights resource **Overview** page, not only the instrumentation key, and then select **Save**. Key-based ingestion works only when local authentication is enabled on the Application Insights resource.
 
 ### Create a new connection
 
@@ -123,6 +79,18 @@ When you create the connection from the Foundry portal with **Auth type** set to
 
 If you create the connection with Bicep, an ARM template, or the REST API, set `category` to `AppInsights` and `authType` to `ProjectManagedIdentity`, and put the full Application Insights connection string in `metadata.ApplicationInsightsConnectionString`. An Application Insights connection accepts only `ProjectManagedIdentity`, or `ApiKey` with the full connection string as the key. Other auth types, such as `ManagedIdentity`, are rejected. Make sure the project managed identity has the **Monitoring Metrics Publisher** role on the Application Insights resource.
 
+### Assign Monitoring Metrics Publisher to the project managed identity
+
+If the project managed identity doesn't have the role, assign it on the connected Application Insights resource.
+
+1. In the Azure portal, open the Application Insights resource connected to your Foundry project.
+2. Select **Access control (IAM)**, and then select **Add** &gt; **Add role assignment**.
+3. On the **Role** tab, select **Monitoring Metrics Publisher**, and then select **Next**.
+4. On the **Members** tab, set **Assign access to** to **Managed identity**, and then select **Select members**. The project managed identity is listed as `<Foundry resource name>/projects/<project name>`.
+5. Select **Review + assign**.
+
+The role assignment can take 2-5 minutes to take effect.
+
 ## Set up Entra authentication for hosted agent traces
 
 For hosted agents, in addition to setting up the connection by using **Project Managed Identity**, you also need to grant the **Agent Identity** permission on the connected Application Insights resource.
@@ -165,7 +133,7 @@ Use this option to create the same role assignment by using Azure CLI.
     Set these environment variables before running the command:
 
     - `APP_INSIGHTS_RESOURCE_ID`: Full resource ID of the connected Application Insights resource.
-    - `AGENT_IDENTITY_OBJECT_ID`: Microsoft Entra object ID of the Agent Identity.
+    - `AGENT_IDENTITY_OBJECT_ID`: Microsoft Entra object ID of the Agent Identity. Use the agent's `instance_identity.principal_id` value. See [Retrieve the agent identity for role assignments](../../agents/how-to/manage-hosted-agent#retrieve-the-agent-identity-for-role-assignments).
 
 Reference: [`az login`](/en-us/cli/azure/reference-index#az-login), [`az role assignment create`](/en-us/cli/azure/role/assignment#az-role-assignment-create)
 
@@ -179,3 +147,6 @@ Reference: [`az login`](/en-us/cli/azure/reference-index#az-login), [`az role as
 | `azure.monitor.opentelemetry.exporter.export._base: Retryable server side error: Operation returned an invalid status 'Forbidden'. Your application might be configured with a token credential, but your Application Insights resource might be configured incorrectly.` | Application Insights isn't configured for Microsoft Entra ID authentication, or the ingestion identity is missing **Monitoring Metrics Publisher** on the connected Application Insights resource | [Disable local authentication](/en-us/azure/azure-monitor/app/azure-ad-authentication?tabs=python#disable-local-authentication) on the connected Application Insights resource to enforce Microsoft Entra ID-only ingestion, then assign **Monitoring Metrics Publisher** to the identity that sends telemetry (for example, **Project managed identity** or **Agent Identity**). |
 | Traces from agent code don't show up | Agent code uses an identity that doesn't have permission to ingest telemetry, or sends data to a different Application Insights resource | Assign **Monitoring Metrics Publisher** to the Agent Identity on the connected Application Insights resource, and verify your runtime points to that same resource. |
 | Connection is created, but traces still don't show up | Ingestion role assignment or connection settings aren't fully applied yet | Verify the authentication type is set to **Project managed identity**, confirm role assignments for the required identity, and wait 2-5 minutes before checking the **Traces** page again. |
+| The **Traces** page shows that traces can't be sent because the connection has an invalid instrumentation key | The connection uses key-based authentication, and its key isn't a valid connection string for the Application Insights resource | Update the connection to use **Project managed identity**, or paste the full connection string from the Application Insights resource **Overview** page as the **API Key**. |
+| The **Traces** page shows that the Application Insights resource is configured with an instrumentation key and local authentication off | Local authentication is disabled on the Application Insights resource, and the connection still uses key-based authentication | Update the connection to use **Project managed identity**, and assign **Monitoring Metrics Publisher** to the project managed identity. If your organization allows key-based ingestion, you can instead [enable local authentication](/en-us/azure/azure-monitor/app/azure-ad-authentication?tabs=python#disable-local-authentication) on the resource. |
+| The **Traces** page shows that the project's managed identity doesn't have permission to send traces | The connection uses **Project managed identity**, but the identity doesn't have **Monitoring Metrics Publisher** on the Application Insights resource | Assign **Monitoring Metrics Publisher** to the project managed identity, wait 2-5 minutes, and then refresh the **Traces** page. |

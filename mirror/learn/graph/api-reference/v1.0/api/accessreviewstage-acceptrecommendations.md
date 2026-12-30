@@ -1,55 +1,13 @@
 ---
-layout: Conceptual
-monikers:
-- graph-rest-1.0
-defaultMoniker: graph-rest-1.0
-versioningType: Ranged
 title: 'accessReviewStage: acceptRecommendations - Microsoft Graph v1.0 | Microsoft Learn'
-canonicalUrl: https://learn.microsoft.com/en-us/graph/api/accessreviewstage-acceptrecommendations?view=graph-rest-1.0
-config_moniker_range: '>= graph-rest-1.0'
-feedback_system: Standard
-feedback_product_url: https://developer.microsoft.com/graph/support
-author: jyothig123
-ms.author: MSGraphDocsVteam
-ms.suite: microsoft-graph
-ms.subservice: entra-id-governance
-uhfHeaderId: MSDocsHeader-MSGraph
-toc_preview: true
-recommendations: false
-breadcrumb_path: /graph/ref-breadcrumb/toc.json
-ms.service: microsoft-graph
-ms.topic: reference
 description: Accept the recommendations on all decision items that haven't been reviewed within a single stage of a multi-stage access review.
-ms.localizationpriority: medium
-doc_type: apiPageType
-ms.date: 2026-07-10T00:00:00.0000000Z
-locale: en-us
-document_id: 5ba700e5-e8f1-40a0-af89-d246ef744621
-document_version_independent_id: 24113b0c-b96d-232c-c7ad-5e01d55318c1
-original_content_git_url: https://github.com/microsoftgraph/microsoft-graph-docs/blob/live/api-reference/v1.0/api/accessreviewstage-acceptrecommendations.md
-default_moniker: graph-rest-1.0
-site_name: Docs
-depot_name: MSDN.microsoft-graph-ref
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: api/accessreviewstage-acceptrecommendations
-moniker_range_name: 107bf06837724705de50667b407c0197
+canonicalUrl: https://learn.microsoft.com/en-us/graph/api/accessreviewstage-acceptrecommendations?view=graph-rest-1.0
 monikers:
 - graph-rest-1.0
-item_type: Content
-source_path: api-reference/v1.0/api/accessreviewstage-acceptrecommendations.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5fc61396-d075-4560-aece-fdbda73d243f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ad9437c1-8cda-4537-ad69-b4b263652e13
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
 platformId: d7d7e7ed-0030-b246-d2f5-fedf6cf23ceb
 ---
 
-# accessReviewStage: acceptRecommendations - Microsoft Graph v1.0 | Microsoft Learn
+# accessReviewStage: acceptRecommendations - Microsoft Graph v1.0
 
 Namespace: microsoft.graph
 
@@ -63,7 +21,7 @@ This API is available in the following [national cloud deployments](/en-us/graph
 
 | Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |
 | --- | --- | --- | --- |
-| ✅ | ❌ | ❌ | ❌ |
+| ✅ | ✅ | ✅ | ❌ |
 
 ## Permissions
 
@@ -132,7 +90,10 @@ await graphClient.IdentityGovernance.AccessReviews.Definitions["{accessReviewSch
 // Code snippets are only available for the latest major version. Current major version is $v1.*
 
 // Dependencies
-import (  "context"  msgraphsdk "github.com/microsoftgraph/msgraph-sdk-go"  //other-imports
+import (
+	  "context"
+	  msgraphsdk "github.com/microsoftgraph/msgraph-sdk-go"
+	  //other-imports
 )
 
 // To initialize your graphClient, see https://learn.microsoft.com/en-us/graph/sdks/create-client?from=snippets&tabs=go
@@ -160,12 +121,14 @@ graphClient.identityGovernance().accessReviews().definitions().byAccessReviewSch
 # [JavaScript](#tab/javascript)
 ```javascript
 
-const options = {authProvider,
+const options = {
+	authProvider,
 };
 
 const client = Client.init(options);
 
-await client.api('/identityGovernance/accessReviews/definitions/2b83cc42-09db-46f6-8c6e-16fec466a82d/instances/61a617dd-238f-4037-8fa5-d800e515f5bc/stages/5d431f4b-56f2-4a50-938b-fb1e4e2c91b9/acceptRecommendations').post();
+await client.api('/identityGovernance/accessReviews/definitions/2b83cc42-09db-46f6-8c6e-16fec466a82d/instances/61a617dd-238f-4037-8fa5-d800e515f5bc/stages/5d431f4b-56f2-4a50-938b-fb1e4e2c91b9/acceptRecommendations')
+	.post();
 
 ```
 

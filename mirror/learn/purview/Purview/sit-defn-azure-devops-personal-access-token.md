@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: Azure DevOps personal access token entity definition | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-azure-devops-personal-access-token
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-02-07T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sit-definitions
-ms.collection:
-- purview-compliance
-recommendations: false
 description: Azure DevOps personal access token sensitive information type entity definition.
-locale: en-us
-document_id: 84ef8f3d-d4a1-6ecb-bc68-5c308c4a9e4f
-document_version_independent_id: 84ef8f3d-d4a1-6ecb-bc68-5c308c4a9e4f
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-defn-azure-devops-personal-access-token.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-defn-azure-devops-personal-access-token
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-defn-azure-devops-personal-access-token.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5bd2b3fa-c186-4b92-a3c8-09f22a249d37
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7eba7926-b7b2-4a7a-bf89-e6ac53b3e7f6
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-azure-devops-personal-access-token
 platformId: 812c99f2-d2f2-5485-1bc3-c716fd9950e6
 ---
 
-# Azure DevOps personal access token entity definition | Microsoft Learn
+# Azure DevOps personal access token entity definition
 
 This SIT is also included in the [All credentials](sit-defn-all-creds) bundled SIT.
 

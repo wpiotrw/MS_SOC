@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Information Barriers in Microsoft Teams | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/information-barriers-teams
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: This article explains how Information Barriers are supported in Microsoft Teams.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.date: 2026-06-01T00:00:00.0000000Z
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-information-barriers
-audience: Admin
-ms.collection:
-- purview-compliance
-- M365-collaboration
-search.appverid: MET150
-f1.keywords:
-- NOCSH
-ms.custom:
-- seo-marvel-apr2020
-- sfi-image-nochange
-ai-usage: ai-assisted
-locale: en-us
-document_id: 8b59a4cd-e139-6678-42eb-5b2ec76ea8ff
-document_version_independent_id: 8b59a4cd-e139-6678-42eb-5b2ec76ea8ff
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/information-barriers-teams.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: information-barriers-teams
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/information-barriers-teams.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
+canonicalUrl: https://learn.microsoft.com/en-us/purview/information-barriers-teams
 platformId: d8903370-1aaa-9a21-704f-bbccc546df88
 ---
 
-# Information Barriers in Microsoft Teams | Microsoft Learn
+# Information Barriers in Microsoft Teams
 
 [Microsoft Purview Information Barriers](information-barriers) (IBs) are policies that prevent individuals or groups from communicating with each other. This article covers IB behavior in Microsoft Teams, including shared channels. For more information about shared channels and Information Barriers behavior, see [Information Barriers and shared channels](information-barriers-teams-shared-channels).
 

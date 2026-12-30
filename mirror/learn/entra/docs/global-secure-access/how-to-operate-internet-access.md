@@ -1,47 +1,11 @@
 ---
-layout: Conceptual
 title: Operate Microsoft Entra Internet Access - Global Secure Access | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-operate-internet-access
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-author: HULKsmashGithub
-ms.author: jayrusso
-ms.service: global-secure-access
-manager: dougeby
 description: Post-deployment operations guide for Microsoft Entra Internet Access, the secure web gateway (SWG) capability, covering alerting, health checks, web filtering policy management, integration, and automation.
-ms.topic: how-to
-ms.date: 2026-05-04T00:00:00.0000000Z
-ms.reviewer: matursca
-ai-usage: ai-assisted
-locale: en-us
-document_id: 318dcc3d-2475-5dc6-b05b-a2050d4d908b
-document_version_independent_id: 318dcc3d-2475-5dc6-b05b-a2050d4d908b
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/global-secure-access/how-to-operate-internet-access.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: global-secure-access/how-to-operate-internet-access
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/global-secure-access/how-to-operate-internet-access.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8a94907f-2511-4271-b5ca-ec7f2e75067c
-- https://authoring-docs-microsoft.poolparty.biz/devrel/a3955c7b-f5ee-420d-aff5-d7119738f38b
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57eae307-c3a1-4cac-b645-1a899934bac8
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bffa8e88-f633-409d-a24d-083bdbc68872
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b31948f4-2f38-404b-ac93-c3c8c5b3ae33
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ee561821-1ac7-45a8-9409-6ba5eb7a5b97
+canonicalUrl: https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-operate-internet-access
 platformId: 0bfc0fae-479f-a90b-2463-031ebd878b6c
 ---
 
-# Operate Microsoft Entra Internet Access - Global Secure Access | Microsoft Learn
+# Operate Microsoft Entra Internet Access - Global Secure Access
 
 ## Overview
 
@@ -244,7 +208,7 @@ Validate each prerequisite before testing prompt injection enforcement. If any p
 | --- | --- | --- | --- | --- |
 | 1 | TLS inspection applies to target AI sites | On the test device, navigate to the target AI site. Select the lock icon in the browser address bar and inspect the certificate. | The certificate is the Global Secure Access inspection certificate (not the site's native certificate). | Verify the prompt policy rules include the correct endpoint and conversation scheme. For logged-out users, confirm the correct backend URL is configured (for example, `https://chatgpt.com/backend-anon/f/conversation` for ChatGPT). See TLS inspection certificate lifecycle. |
 | 2 | TLS inspection works for other policy types | Test a different policy type that relies on TLS inspection, such as web content filtering or a content policy (for example, blocking file downloads). | The expected block page or error appears. | Confirm the correct root certificate is installed in the **Trusted Root Certification Authorities** store on the client device. Review the [TLS inspection tutorial](tutorial-internet-access-tls-inspection) to enable TLS inspection. |
-| 3 | QUIC is disabled | Check the browser flag at `edge://flags/#enable-quic` (or equivalent for Chrome). Also verify the registry: `HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Edge` → `QuicAllowed` = `0`. | QUIC is set to **Disabled** via Group Policy or registry. | Disable QUIC persistently using Group Policy or registry—browser settings can reset after updates. See QUIC enforcement for all methods. |
+| 3 | QUIC traffic is acquired and blocked | Make a connection to a target AI site with QUIC enabled in the browser. Verify acquisition and a matching cloud firewall **Block** decision for UDP port `443`. | QUIC is blocked and the browser uses HTTPS over TCP with the Global Secure Access inspection certificate. | Review acquisition, firewall rules, and the assigned security profile. Don't rely on client connectivity failures as evidence of blocking. See QUIC enforcement. |
 | 4 | Device health check passes | Open the **Global Secure Access client Health Check** on the test device. | All checks pass: device is Microsoft Entra joined, tunneling/engine/policy retriever services running, driver running, policy server reachable, forwarding profile registry exists. | Address each failing check individually. Focus on connectivity and service status before retesting prompt injection. |
 
 #### Test prompt injection enforcement
@@ -303,31 +267,11 @@ Microsoft recommends certificates with a validity period of at least **6 months*
 
 ### QUIC enforcement
 
-Global Secure Access doesn't acquire QUIC traffic. If QUIC is enabled on a device, TLS inspection doesn't work for sites that negotiate QUIC—this group includes ChatGPT, Claude, Gemini, and most AI sites.
+TLS inspection doesn't inspect QUIC traffic. To prevent QUIC connections from bypassing inspection, keep QUIC enabled in browsers and use **Custom Acquire** and cloud firewall to acquire and block UDP traffic on destination port `443` for the intended destinations. Link the firewall policy to a security profile and apply it to the intended users. For configuration and verification steps, see [Control QUIC traffic on UDP port 443](how-to-configure-cloud-firewall-clients#control-quic-traffic-on-udp-port-443).
 
-Warning
+Cloud firewall supports QUIC traffic acquisition and blocking. However, known client issues can affect QUIC connectivity on some platforms, so connections might succeed or fail depending on the client platform and application, even when a firewall rule allows UDP port `443`. Browsers and other HTTP applications that support fallback can use HTTP/2 or HTTP/1.1 over TCP when QUIC fails. Applications without a fallback mechanism might lose connectivity.
 
-Browser and OS updates can re-enable QUIC even if it was previously disabled. Use Group Policy or registry enforcement for persistent configuration.
-
-#### Disable QUIC via Group Policy (recommended)
-
-1. Open the Group Policy Editor (`gpedit.msc`).
-2. Navigate to **Computer Configuration** &gt; **Administrative Templates** &gt; **Microsoft Edge**.
-3. Locate the **Allows QUIC protocol** policy and set it to **Disabled**.
-4. Run `gpupdate /force` from an elevated command prompt, or restart the device.
-
-#### Disable QUIC via registry
-
-Verify the following registry value is set:
-
-```
-HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Edge
-QuicAllowed = 0 (DWORD)
-```
-
-#### Disable QUIC via browser settings (non-persistent)
-
-Navigate to `edge://flags/#enable-quic` and set the flag to **Disabled**. This setting may reset after browser updates—use Group Policy or registry for persistent enforcement.
+Don't rely on these connectivity failures to enforce inspection. Verify acquisition, a matching cloud firewall **Block** decision, and the Global Secure Access inspection certificate on the fallback HTTPS connection. For client health check considerations, see [Troubleshoot QUIC acquisition and blocking](troubleshoot-global-secure-access-client-diagnostics-health-check#troubleshoot-quic-acquisition-and-blocking).
 
 ## Integration and automation
 

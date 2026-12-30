@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about Adaptive Protection in data loss prevention | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-adaptive-protection-learn
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-03-31T00:00:00.0000000Z
-audience: ITPro
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-adaptive-protection
-ms.collection:
-- purview-compliance
-search.appverid:
-- MET150
 description: Learn how insider risk management and data loss prevention work together to dynamically protect your organization from risky user activities.
-ms.custom: sfi-ga-nochange
-locale: en-us
-document_id: 293eaa1c-34bd-e904-8c78-1d1c76f8739d
-document_version_independent_id: 293eaa1c-34bd-e904-8c78-1d1c76f8739d
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-adaptive-protection-learn.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-adaptive-protection-learn
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-adaptive-protection-learn.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cf9b82c5-b6dc-45f3-b005-b1bc5fc03bea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0c85d34e-bfd2-4466-957c-f0b61e9692df
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-adaptive-protection-learn
 platformId: 09bc1c3a-212f-ddee-2727-83a702fb0076
 ---
 
-# Learn about Adaptive Protection in data loss prevention | Microsoft Learn
+# Learn about Adaptive Protection in data loss prevention
 
 Adaptive Protection in Microsoft Purview integrates Microsoft Purview Insider Risk Management with Microsoft Purview Data Loss Prevention (DLP). When insider risk identifies a user who is engaging in risky behavior, they are dynamically assigned to a inside risk level. Then Adaptive Protection can automatically create a DLP policy to help protect the organization against the risky behavior that's associated with that inside risk level. As users insider risk levels change in insider risk management, the DLP policies applied to users can adjust.
 

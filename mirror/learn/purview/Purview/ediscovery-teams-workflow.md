@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: eDiscovery (Premium) workflow for content in Microsoft Teams | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-teams-workflow
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to preserve, collect, review, and export content from Microsoft Teams in eDiscovery (Premium).
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-ms.reviewer: jefwan
-ms.date: 2024-10-31T00:00:00.0000000Z
-ROBOTS: NOINDEX, NOFOLLOW
-manager: laurawi
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-ediscovery
-search.appverid:
-- MET150
-ms.collection:
-- highpri
-- purview-compliance
-locale: en-us
-document_id: 880ecea1-6213-3035-7c4c-7ac604345c49
-document_version_independent_id: 880ecea1-6213-3035-7c4c-7ac604345c49
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ediscovery-teams-workflow.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ediscovery-teams-workflow
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ediscovery-teams-workflow.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-teams-workflow
 platformId: 86000d67-c5ee-5362-d814-bafa4f715648
 ---
 
-# eDiscovery (Premium) workflow for content in Microsoft Teams | Microsoft Learn
+# eDiscovery (Premium) workflow for content in Microsoft Teams
 
 Caution
 

@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about inactive mailboxes | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/inactive-mailboxes-in-office-365
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: TracyP
-author: MSFTTracyP
-manager: laurawi
-ms.date: 2026-08-05T00:00:00.0000000Z
-audience: Admin
-ms.topic: overview
-ms.service: purview
-ms.subservice: purview-mailboxes
-ms.collection:
-- purview-compliance
-- m365copilot
-search.appverid:
-- MOE150
-- MET150
-ms.assetid: 1fbd74e8-7a60-4157-afe8-fe79f05d2038
-ms.custom:
-- seo-marvel-apr2020
 description: Learn how to retain mailbox content for former employees by turning the mailbox into an inactive mailbox.
-locale: en-us
-document_id: 7964f5c8-e34c-15ac-947f-45ae150e7788
-document_version_independent_id: 7964f5c8-e34c-15ac-947f-45ae150e7788
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/inactive-mailboxes-in-office-365.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: inactive-mailboxes-in-office-365
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/inactive-mailboxes-in-office-365.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
+canonicalUrl: https://learn.microsoft.com/en-us/purview/inactive-mailboxes-in-office-365
 platformId: a388ae08-a316-99f0-655e-ec0b7bae7138
 ---
 
-# Learn about inactive mailboxes | Microsoft Learn
+# Learn about inactive mailboxes
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

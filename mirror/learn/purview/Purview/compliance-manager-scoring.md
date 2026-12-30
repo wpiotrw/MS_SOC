@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Compliance Manager scoring | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/compliance-manager-scoring
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2025-02-24T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-compliance-manager
-ms.collection: M365-security-compliance
-search.appverid:
-- MOE150
-- MET150
 description: Understand how Microsoft Purview Compliance Manager calculates a personalized score based on actions taken to address risks and improve your compliance posture.
-ms.custom: seo-marvel-apr2020
-locale: en-us
-document_id: e656ac07-a92b-58bd-8a98-c58eea9b2b15
-document_version_independent_id: e656ac07-a92b-58bd-8a98-c58eea9b2b15
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/compliance-manager-scoring.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: compliance-manager-scoring
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/compliance-manager-scoring.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/eab1aabc-e18c-405b-ac29-e35eb0b15e3b
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/574d2eb1-e22a-49c0-b4eb-64e86dbeee6b
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-2PlusCloud:
-- M365
-- Azure
-- Power
+canonicalUrl: https://learn.microsoft.com/en-us/purview/compliance-manager-scoring
 platformId: 9a5a2c23-d250-4fe9-ea70-3843db78a465
 ---
 
-# Compliance Manager scoring | Microsoft Learn
+# Compliance Manager scoring
 
 Important
 

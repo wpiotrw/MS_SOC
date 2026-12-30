@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Estimated and actual eDiscovery search results | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-differences-between-estimated-and-actual-search-results
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Understand why estimated and actual search results may vary in searches run with eDiscovery tools in Office 365.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2024-10-31T00:00:00.0000000Z
-ROBOTS: NOINDEX, NOFOLLOW
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- SPO160
-- MOE150
-- MET150
-ms.custom: sfi-image-nochange
-locale: en-us
-document_id: c4e2a579-8603-9746-7bcf-0654f68c2812
-document_version_independent_id: c4e2a579-8603-9746-7bcf-0654f68c2812
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ediscovery-differences-between-estimated-and-actual-search-results.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ediscovery-differences-between-estimated-and-actual-search-results
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ediscovery-differences-between-estimated-and-actual-search-results.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-differences-between-estimated-and-actual-search-results
 platformId: 3d862e06-d985-d08e-1545-b030d567a331
 ---
 
-# Estimated and actual eDiscovery search results | Microsoft Learn
+# Estimated and actual eDiscovery search results
 
 Caution
 

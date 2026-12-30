@@ -1,66 +1,28 @@
 ---
-layout: Conceptual
 title: Protect your ServiceNow environment - Microsoft Defender for Cloud Apps | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/protect-servicenow
-feedback_system: Standard
-feedback_product_url: https://docs.microsoft.com/cloud-app-security/support-and-ts
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
-breadcrumb_path: /defender-cloud-apps/breadcrumb/toc.json
-author: noa-cafri-microsoft
-ms.author: noacafri
-ms.collection: M365-security-compliance
-ms.service: defender-for-cloud-apps
-ms.suite: ems
 description: Connect ServiceNow to Microsoft Defender for Cloud Apps with the API connector to monitor user activity and detect anomalous behavior and sensitive data exposure.
-ms.date: 2026-07-03T00:00:00.0000000Z
-ms.topic: how-to
-ms.reviewer: AmitMishaeli
-ms.custom: sfi-image-nochange, msecd-doc-authoring-1016
-ai-usage: ai-assisted
-locale: en-us
-document_id: b8f76f5b-175e-df62-3770-8fff9b98a632
-document_version_independent_id: b8f76f5b-175e-df62-3770-8fff9b98a632
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-for-cloud-apps/protect-servicenow.md
-site_name: Docs
-depot_name: Learn.defender-cloud-apps
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: protect-servicenow
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-for-cloud-apps/protect-servicenow.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1e69816a-aaaa-474e-a36f-3ec7790fadc3
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8e3fdb08-a059-4277-98f6-c0e21e940707
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cd48b104-e308-4e08-a405-66f04a7df418
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ae012320-d2b3-47d8-abdc-898a64d069a9
-- https://authoring-docs-microsoft.poolparty.biz/devrel/88291526-9c74-4f87-878c-de0a82134421
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ac23bdb5-c078-4620-8ee2-60eba45e97f8
+canonicalUrl: https://learn.microsoft.com/en-us/defender-cloud-apps/protect-servicenow
 platformId: c0b03a82-31ce-1dea-51af-28697f969e33
 ---
 
-# Protect your ServiceNow environment - Microsoft Defender for Cloud Apps | Microsoft Learn
+# Protect your ServiceNow environment - Microsoft Defender for Cloud Apps
 
 ServiceNow is a major CRM cloud provider. It stores sensitive data about customers, internal processes, incidents, and reports. As a business-critical app, people both inside and outside your organization use it, including partners and contractors. Many of these users might not follow security best practices. They could share sensitive data without meaning to. Malicious actors might also try to access your most sensitive customer assets.
 
-Connecting ServiceNow to Defender for Cloud Apps improves insights into your users' activities. It also helps detect threats using machine-learning anomaly detection and information protection, such as identifying when sensitive customer data is uploaded to ServiceNow.
+Connecting ServiceNow to Microsoft Defender improves insights into your users' activities. It also helps detect threats using machine-learning anomaly detection and information protection, such as identifying when sensitive customer data is uploaded to ServiceNow.
 
 Use this app connector to access SaaS Security Posture Management (SSPM) features, via security controls reflected in Microsoft Secure Score. [Learn more](/en-us/microsoft-365/security/defender/microsoft-secure-score).
 
 ## Main threats
 
-Connecting ServiceNow to Defender for Cloud Apps helps you address the following threats:
+Connecting ServiceNow to Defender helps you address the following threats:
 
 - Compromised accounts and insider threats
 - Data leakage
 - Insufficient security awareness
 - Unmanaged bring your own device (BYOD)
 
-## Protect your environment with Defender for Cloud Apps
+## How Defender helps protect your environment
 
 You can protect your ServiceNow environment in these ways:
 
@@ -72,7 +34,7 @@ You can protect your ServiceNow environment in these ways:
 
 ## SaaS security posture management for ServiceNow
 
-Connect ServiceNow to Microsoft Defender for Cloud Apps to get security tips for ServiceNow in Microsoft Secure Score.
+Connect ServiceNow to Defender to get security tips for ServiceNow in Microsoft Secure Score.
 
 In Secure Score, select **Recommended actions**. Filter by **Product** = **ServiceNow**. Examples include:
 
@@ -92,7 +54,12 @@ You can use the following built-in policy templates to detect and notify you abo
 
 Important
 
-File policies retire on January 6, 2027. To maintain file-based data protection for this app, [migrate to Microsoft Purview DLP or auto-labeling policies](migrate-file-policies-to-purview).
+Data Loss Prevention (DLP) file policies in Microsoft Defender for Cloud Apps are being retired:
+
+- SharePoint and OneDrive workloads: January 6, 2027.
+- Non-Microsoft workloads: April 30, 2027.
+
+To maintain file-based data protection, [Migrate file policies to Microsoft Purview](migrate-file-policies-to-purview).
 
 | Type | Name |
 | --- | --- |
@@ -117,7 +84,7 @@ For more information about remediating threats from apps, see [Governing connect
 
 Review our best practices for [securing and collaborating with external users](best-practices#secure-collaboration-with-external-users-by-enforcing-real-time-session-controls) and [blocking and protecting the download of sensitive data to unmanaged or risky devices](best-practices#block-and-protect-download-of-sensitive-data-to-unmanaged-or-risky-devices).
 
-## Connect ServiceNow to Microsoft Defender for Cloud Apps
+## Connect ServiceNow to Defender
 
 Use the app connector API to connect Microsoft Defender for Cloud Apps to your existing ServiceNow account. The ServiceNow app connector gives you visibility into and control over ServiceNow use. For threat detection, governance controls, and real-time protection guidance, see [Protect ServiceNow](protect-servicenow).
 
@@ -164,9 +131,9 @@ We recommend deploying ServiceNow using OAuth app tokens, available for Fuji and
 
 For earlier releases, a legacy connection mode is used that uses usernames and passwords The username and password provided are only used for API token generation and aren't saved after the initial connection process.
 
-### How to connect ServiceNow to Defender for Cloud Apps using OAuth
+### How to connect ServiceNow to Defender using OAuth
 
-Perform the following steps to create an OAuth profile in ServiceNow and connect it to Defender for Cloud Apps:
+Perform the following steps to create an OAuth profile in ServiceNow and connect it to Defender:
 
 1. Sign in with an Admin account to your ServiceNow account.
 
@@ -191,7 +158,7 @@ Perform the following steps to create an OAuth profile in ServiceNow and connect
 
     Token rotation is a recurring process every 90 days. Without refreshing the token before expiration, the ServiceNow connection will stop working.
 
-### Connect ServiceNow to Microsoft Defender for Cloud Apps
+### Connect ServiceNow to Defender
 
 To complete the connection in the Microsoft Defender Portal, follow these steps:
 

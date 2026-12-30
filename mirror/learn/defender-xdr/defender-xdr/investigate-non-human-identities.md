@@ -1,48 +1,11 @@
 ---
-layout: Conceptual
 title: Non-human identities in Microsoft Defender - Microsoft Defender XDR | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-xdr/investigate-non-human-identities
-author: anandd512
-ms.author: andeshpande
-breadcrumb_path: /defender-xdr/breadcrumb/toc.json
-permissioned-type: public
-feedback_system: Standard
-feedback_product_url: https://techcommunity.microsoft.com/t5/microsoft-365-defender/bd-p/MicrosoftThreatProtection
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
 description: Learn about non-human identities in Microsoft Defender, including OAuth apps, service accounts, SaaS apps, identity types, and how to investigate them.
-ms.reviewer: maelgami
-ms.date: 2026-09-28T00:00:00.0000000Z
-ms.topic: concept-article
-ms.service: microsoft-defender-for-identity
-ms.custom: msecd-doc-authoring-1016
-ai-usage: ai-assisted
-locale: en-us
-document_id: 06529557-eb8b-ea52-899c-e46895927a54
-document_version_independent_id: 06529557-eb8b-ea52-899c-e46895927a54
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-xdr/investigate-non-human-identities.md
-site_name: Docs
-depot_name: MSDN.defender-xdr
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: investigate-non-human-identities
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-xdr/investigate-non-human-identities.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c671beaa-a830-4c9f-aceb-97379ee031ca
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b1cfdec6-b0c3-4209-818c-736879856e0e
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8921374c-4dbe-4ed0-b011-a39e18bfbd98
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/2d0723c1-cf38-4c30-ab3d-5df787b33270
+canonicalUrl: https://learn.microsoft.com/en-us/defender-xdr/investigate-non-human-identities
 platformId: 26953eb8-54e0-211a-5cea-41e5afc496b6
 ---
 
-# Non-human identities in Microsoft Defender - Microsoft Defender XDR | Microsoft Learn
+# Non-human identities in Microsoft Defender - Microsoft Defender XDR
 
 Non-human identities are accounts and applications that operate without direct human interaction. In Microsoft Defender, non-human identities include service principals registered in Microsoft Entra ID, Active Directory service accounts, and OAuth apps connected to Google Workspace and Salesforce. These identities often have elevated privileges and access to sensitive resources, which makes them a priority for security monitoring.
 
@@ -79,3 +42,5 @@ Each identity type shows different columns, filters, and detail tabs in the inve
 
 - **Entra ID, Google Workspace, and Salesforce OAuth apps**: For inventory columns, filtering options, and identity details, see [View your app details with app governance](/en-us/defender-cloud-apps/app-governance-visibility-insights-view-apps).
 - **Active Directory service accounts**: For inventory columns, connections, and classification rules, see [Investigate and protect Service Accounts](/en-us/defender-for-identity/service-account-discovery).
+
+If you're investigating a compromised application, see how the [App compromise action](automatic-attack-disruption#app-compromise) disables its service principal in Microsoft Entra ID.

@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Sensitive information type REGEX validators and additional checks | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-regex-validators-additional-checks
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-sensitive-information-types
-ms.date: 2026-06-22T00:00:00.0000000Z
-ms.collection:
-- purview-compliance
-search.appverid:
-- MOE150
-- MET150
 description: Learn how to use REGEX validators and additional checks in your sentisitve information types.
-ms.custom: seo-marvel-apr2020, msecd-doc-authoring-1014
-ai-usage: ai-assisted
-locale: en-us
-document_id: eec0bb21-e317-0348-63ec-e62233b399c8
-document_version_independent_id: eec0bb21-e317-0348-63ec-e62233b399c8
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-regex-validators-additional-checks.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-regex-validators-additional-checks
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-regex-validators-additional-checks.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8b896464-3b7d-4e1f-84b0-9bb45aeb5f64
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b1d2d671-9549-46e8-918c-24349120dbf5
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-regex-validators-additional-checks
 platformId: 8d934732-024c-7a99-dee2-25fd365e8306
 ---
 
-# Sensitive information type REGEX validators and additional checks | Microsoft Learn
+# Sensitive information type REGEX validators and additional checks
 
 Important
 

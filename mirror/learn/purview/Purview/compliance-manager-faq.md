@@ -1,50 +1,11 @@
 ---
-layout: FAQ
 title: Microsoft Purview Compliance Manager FAQ | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/compliance-manager-faq
-summary: ''
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-ms.date: 2024-11-27T00:00:00.0000000Z
-f1.keywords:
-- NOCSH
-ms.author: v-mmcconnell
-author: MMcConnell001
-manager: laurawi
-audience: Admin
-ms.topic: faq
-ms.service: purview
-ms.subservice: purview-compliance-manager
-ms.collection: M365-security-compliance
-search.appverid:
-- MOE150
-- MET150
 description: Find answers to frequently asked questions about Microsoft Purview Compliance Manager, which helps organizations simplify and automate risk assessments.
-locale: en-us
-document_id: 1421ee04-cab0-7bec-1fd5-451e870b4306
-document_version_independent_id: 1421ee04-cab0-7bec-1fd5-451e870b4306
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/compliance-manager-faq.yml
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: faq
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: compliance-manager-faq
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/compliance-manager-faq.yml
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/eab1aabc-e18c-405b-ac29-e35eb0b15e3b
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/574d2eb1-e22a-49c0-b4eb-64e86dbeee6b
+canonicalUrl: https://learn.microsoft.com/en-us/purview/compliance-manager-faq
 platformId: 1189031d-e5b2-0827-66cb-e8e03fc6de07
 ---
 
-# Microsoft Purview Compliance Manager FAQ | Microsoft Learn
+# Microsoft Purview Compliance Manager FAQ
 
 ## Are there licensing requirements for using Compliance Manager?
 

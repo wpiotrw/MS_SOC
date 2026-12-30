@@ -1,62 +1,11 @@
 ---
-layout: Conceptual
 title: Get started with content explorer | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-classification-content-explorer
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-10-14T00:00:00.0000000Z
-audience: Admin
-ms.topic: get-started
-ms.service: purview
-ms.collection:
-- purview-compliance
-- m365solution-mip
-- m365initiative-compliance
-- highpri
-ms.custom: admindeeplinkCOMPLIANCE, msecd-doc-authoring-1030
-ai-usage: ai-assisted
-search.appverid:
-- MOE150
-- MET150
 description: Content explorer allows you to natively view labeled items.
-locale: en-us
-document_id: dd941198-e28c-3eee-959d-0c1b37fbde7b
-document_version_independent_id: dd941198-e28c-3eee-959d-0c1b37fbde7b
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-classification-content-explorer.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-classification-content-explorer
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-classification-content-explorer.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-2PlusCloud:
-- Azure
-- M365
-- Power
-__autotagging_hash:
-- C18106F9C12879AA2F9A5B76FFD7759334FF2739858B06A91D9DE368804409F6
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-classification-content-explorer
 platformId: 25dffdd5-e4d1-e75d-1307-f9f7c8289c38
 ---
 
-# Get started with content explorer | Microsoft Learn
+# Get started with content explorer
 
 Content Explorer (classic) lets you natively view the items summarized on the overview page. When a document is encrypted, you can't access the document preview, and download is disabled to mitigate any security risks.
 

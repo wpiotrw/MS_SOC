@@ -1,61 +1,17 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Understand roles and responsibilities - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/roles-responsibilities?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
+title: Understand roles and responsibilities | Microsoft Learn
 description: Learn which Microsoft Entra roles can manage or view apps in Microsoft Copilot Managed Runtime, how they map to Power Platform role-based access control, and which roles manage licensing and Copilot Credits.
-ms.date: 2026-11-17T00:00:00.0000000Z
-author: laneswenka
-ms.author: laswenka
-manager: zoraz
-ms.reviewer: mkaur
-ms.topic: concept-article
-ms.service: microsoft-365
-ms.subservice: managed-apps-admin
-ai-usage: ai-assisted
-locale: en-us
-document_id: f4282067-92b0-cb25-46e8-0e2f97825cd3
-document_version_independent_id: f4282067-92b0-cb25-46e8-0e2f97825cd3
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/manage/apps/roles-responsibilities.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/manage/apps/roles-responsibilities
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
-monikers:
-- o365-21vianet
-- o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/manage/apps/roles-responsibilities.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e6f942e8-55a7-4c86-b8e3-7456508ea850
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f1834696-48d6-470d-966b-6ee418881596
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f
+canonicalUrl: https://learn.microsoft.com/en-us/copilot/managed-runtime/admin/apps/roles-responsibilities
 platformId: c598d741-07da-46e0-d5ae-85b1eea389eb
 ---
 
-# Understand roles and responsibilities - Microsoft 365 admin | Microsoft Learn
+# Understand roles and responsibilities
 
 This article explains who can manage apps in Copilot Managed Runtime, who can only view them, and which roles manage licensing and Copilot Credits. If you're new to administering apps in Copilot Managed Runtime, start here to understand the access model before you change settings or assign roles to other people. Other Copilot Managed Runtime admin articles refer to this article for their role requirements.
+
+Note
+
+[Project roles and deployment approvals (preview)](../../projects/overview) are separate from the admin-center roles described in this article. An administrator role alone isn't a production approver assignment. Project owners currently [configure approvers through the CLI](../../projects/deployment-approvals#set-up-approvers-with-the-cli).
 
 ## What is Copilot Managed Runtime?
 

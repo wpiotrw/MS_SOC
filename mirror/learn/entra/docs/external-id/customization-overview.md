@@ -1,44 +1,11 @@
 ---
-layout: Conceptual
-title: Microsoft Entra External ID Customization | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/external-id/customization-overview
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://aka.ms/microsoftentraexternalid
-author: csmulligan
-ms.author: cmulligan
-ms.service: entra-external-id
-ms.subservice: external
-manager: dougeby
+title: Microsoft Entra External ID Customization - Microsoft Entra External ID | Microsoft Learn
 description: Help your users recognize your brand and understand their next step with content, styling, and custom HTML in Microsoft Entra External ID.
-ms.topic: overview
-ms.date: 2026-11-16T00:00:00.0000000Z
-ms.custom: msecd-doc-authoring-1026
-ai-usage: ai-generated
-locale: en-us
-document_id: d5a04a0e-2a12-bc90-aadb-f28b7ec7304a
-document_version_independent_id: d5a04a0e-2a12-bc90-aadb-f28b7ec7304a
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/external-id/customization-overview.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: external-id/customization-overview
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/external-id/customization-overview.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c77bc83e-f0b0-4b63-836e-6630e606bf7c
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/b98eda1f-6af8-444f-bbfb-7f2366948cbc
+canonicalUrl: https://learn.microsoft.com/en-us/entra/external-id/customization-overview
 platformId: 82b073e0-f238-17b4-030a-985737c98500
 ---
 
-# Microsoft Entra External ID Customization | Microsoft Learn
+# Microsoft Entra External ID Customization - Microsoft Entra External ID
 
 **Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
 

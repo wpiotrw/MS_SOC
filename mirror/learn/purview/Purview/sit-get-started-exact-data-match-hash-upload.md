@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Hash and upload the sensitive information source table for exact data match sensitive information types | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-get-started-exact-data-match-hash-upload
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-sensitive-information-types
-ms.date: 2026-06-26T00:00:00.0000000Z
-ms.collection:
-- purview-compliance
-search.appverid:
-- MOE150
-- MET150
 description: Learn how to use the EDM Upload Agent to hash and upload your sensitive information source table for exact data match sensitive information types, including prerequisites, data formatting, and single or two-computer upload methods.
-ms.custom: seo-marvel-apr2020, msecd-doc-authoring-1014
-ai-usage: ai-assisted
-locale: en-us
-document_id: 3d828827-ffef-25f6-b4d6-cba4cc6434f9
-document_version_independent_id: 3d828827-ffef-25f6-b4d6-cba4cc6434f9
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-get-started-exact-data-match-hash-upload.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-get-started-exact-data-match-hash-upload
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-get-started-exact-data-match-hash-upload.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/fc3f72c2-fb6f-4cea-95ee-b444e52254ee
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/f12cf087-582d-48ac-a085-0c19adf1e391
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-get-started-exact-data-match-hash-upload
 platformId: 9502dc1f-7e55-a629-d078-c282a9eb4f2a
 ---
 
-# Hash and upload the sensitive information source table for exact data match sensitive information types | Microsoft Learn
+# Hash and upload the sensitive information source table for exact data match sensitive information types
 
 ## Overview
 

@@ -1,48 +1,11 @@
 ---
-layout: Conceptual
 title: Overview of Microsoft MCP Server for IT Admins - Microsoft Graph | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/graph/mcp-server/overview
-feedback_system: Standard
-feedback_product_url: https://developer.microsoft.com/graph/support
-breadcrumb_path: /graph/concepts/breadcrumb/toc.json
-author: Licantrop0
-ms.author: lucaspol
-uhfHeaderId: MSDocsHeader-MSGraph
-ms.suite: microsoft-graph
-ms.subservice: ent-mcp-server
-toc_preview: true
-recommendations: false
-ms.service: microsoft-graph
-ms.topic: overview
 description: Microsoft MCP Server for IT Admins lets AI agents read and manage Microsoft Entra data, and read Microsoft Intune data, with natural language through the Model Context Protocol.
-ms.date: 2026-11-17T00:00:00.0000000Z
-locale: en-us
-document_id: 3b223920-fe2c-ba27-5003-86dd77516035
-document_version_independent_id: 3b223920-fe2c-ba27-5003-86dd77516035
-original_content_git_url: https://github.com/microsoftgraph/microsoft-graph-docs/blob/live/concepts/mcp-server/overview.md
-site_name: Docs
-depot_name: MSDN.microsoft-graph-docs
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: mcp-server/overview
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: concepts/mcp-server/overview.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5fc61396-d075-4560-aece-fdbda73d243f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c6f99e62-1cf6-4b71-af9b-649b05f80cce
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ad9437c1-8cda-4537-ad69-b4b263652e13
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3f56b378-07a9-4fa1-afe8-9889fdc77628
+canonicalUrl: https://learn.microsoft.com/en-us/graph/mcp-server/overview
 platformId: db116d87-4558-43f8-f71d-dfbacecfeade
 ---
 
-# Overview of Microsoft MCP Server for IT Admins - Microsoft Graph | Microsoft Learn
+# Overview of Microsoft MCP Server for IT Admins - Microsoft Graph
 
 Microsoft MCP Server for IT Admins (`https://mcp.svc.cloud.microsoft/admin`) lets AI agents read and manage data in your Microsoft Entra tenant, and read Microsoft Intune data, by using natural language. The server is built on the [Model Context Protocol (MCP)](https://modelcontextprotocol.io/), an open standard for how AI models call external tools and services. It translates natural language requests into Microsoft Graph API calls, and the user confirms each change before it runs.
 
@@ -69,7 +32,7 @@ Suppose an administrator asks, "*How many users do we have in our Microsoft Entr
 5. **API processing**: The MCP server sends the request to Microsoft Graph and returns the response, here a plain-text count, to the MCP client.
 6. **Natural language response**: The LLM turns the response into an answer, such as "There are 10,930 users in the directory."
 
-A change follows the same path with a write tool. For "*Disable the account for [user email]*", the LLM calls `microsoft_graph_patch`, and the MCP server asks the user to confirm through [MCP elicitation](https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation) before it calls Microsoft Graph. If the user lacks the access a request needs, the agent can call `request_access` to request it.
+A change follows the same path with a write tool. For "*Disable the account for [user email]*", the LLM calls `microsoft_graph_patch`, and the MCP server asks the user to confirm through [MCP elicitation](https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation) before it calls Microsoft Graph. If an operation is blocked by missing permissions, an AI application connected to the MCP server can call `request_access` to initiate step-up consent for the required delegated Microsoft Graph permissions or request task-scoped access to a resource supported by [Microsoft Entra Dynamic permissions](/en-us/entra/id-governance/dynamic-permissions-overview#task-scoped-permission-assignment-based-on-intent).
 
 ## Tools
 
@@ -84,12 +47,12 @@ The MCP server uses retrieval-augmented generation (RAG) over more than 500 real
 | `microsoft_graph_put` | Creates or replaces resources with Microsoft Graph `PUT` requests. |
 | `microsoft_graph_patch` | Updates resources with Microsoft Graph `PATCH` requests. |
 | `microsoft_graph_delete` | Deletes resources with Microsoft Graph `DELETE` requests. |
-| `request_access` | Requests missing access: an access package assignment, a Privileged Identity Management (PIM) role activation, or a new permission grant for the MCP client. |
+| `request_access` | Requests access as needed for a task to help you follow the principle of least privilege. It initiates step-up consent for missing delegated Microsoft Graph permissions or requests task-scoped access through [Microsoft Entra Dynamic permissions (preview)](/en-us/entra/id-governance/dynamic-permissions-overview#task-scoped-permission-assignment-based-on-intent) for supported resources, such as role assignments in Microsoft Azure or Snowflake. |
 
 - **Confirmation**: The write tools (`microsoft_graph_post`, `microsoft_graph_put`, `microsoft_graph_patch`, and `microsoft_graph_delete`) ask the user to confirm through elicitation before they call Microsoft Graph. If the MCP client doesn't support elicitation on MCP protocol version [2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28), the server denies the write action.
 - **Tool selection**: In your MCP client or agent, enable only the tools it needs. For example, an agent that onboards users can use `microsoft_graph_post` and `microsoft_graph_patch` with `User.ReadWrite.All`, without `microsoft_graph_delete`. Tool selection narrows what an agent can do. It never grants more than the app's Graph permissions and the user's roles allow.
 - **Request headers**: The tools accept Microsoft Graph request headers, such as `If-Match` with an ETag for safe concurrent updates, or `ConsistencyLevel` for advanced queries.
-- **Request access**: `request_access` follows your existing policies, so access package approvals, PIM activation settings, and consent settings apply to each request.
+- **Request access**: `request_access` can request missing permissions through step-up consent or [Microsoft Entra Dynamic permissions](/en-us/entra/id-governance/dynamic-permissions-overview#task-scoped-permission-assignment-based-on-intent).
 
 ## Usage scenarios
 
@@ -121,15 +84,22 @@ Microsoft MCP Server for IT Admins supports **delegated permissions only**. A re
 
 You control access in layers:
 
-1. **App permissions**: Besides the three [required permissions](get-started#required-permissions), grant only the Microsoft Graph permissions your scenarios need. For a read-only configuration, grant only read permissions for your scenarios and enable only the read tools. You can add permissions later.
+1. **App permissions**: Besides the two [required permissions](get-started#required-permissions), grant only the Microsoft Graph permissions your scenarios need. For a read-only configuration, grant only read permissions for your scenarios and enable only the read tools. You can add permissions later.
 2. **User roles**: The user's Microsoft Entra roles and permissions still apply, including PIM activation.
 3. **User assignment**: When **Assignment required?** is set to **Yes** on the MCP client's enterprise application, only assigned users and groups can sign in to it.
 4. **Tool selection**: Each client or agent exposes only the tools you enable.
 5. **Confirmation**: The user confirms every write action before it runs.
 
-When a user lacks access, the agent can call `request_access` to start an access request.
-
 To register an MCP client and grant it permissions, see [Get started with Microsoft MCP Server for IT Admins](get-started).
+
+### Request missing permissions
+
+An AI application connected to Microsoft MCP Server for IT Admins can use `request_access` in two scenarios:
+
+- **Missing delegated Microsoft Graph permissions:** If a Microsoft Graph call made through the MCP server requires delegated permissions for which consent isn't granted, `request_access` initiates a step-up consent flow. The [user consent settings](/en-us/entra/identity/enterprise-apps/configure-user-consent?pivots=portal) for the tenant determine whether the user can grant consent. If they can't, they can request administrator approval when the [admin consent workflow](/en-us/entra/identity/enterprise-apps/configure-admin-consent-workflow) is enabled. Otherwise, the consent screen indicates that they can't proceed.
+- **Missing resource access beyond delegated Microsoft Graph permissions:** If the caller lacks access to a resource supported by [Microsoft Entra Dynamic permissions](/en-us/entra/id-governance/dynamic-permissions-overview#task-scoped-permission-assignment-based-on-intent), `request_access` can submit an access request for the permissions needed to complete the task. This capability includes supported Microsoft and non-Microsoft resources accessed through other tools or MCP servers. For example, when Azure MCP returns an access-denied response for a supported resource, the tool instructions encourage the AI application to use `request_access`. Dynamic permissions evaluates the request against organizational policies. Submitting a request alone doesn't grant access. After access is delivered, the application can retry the operation through the original tool or MCP server.
+
+Clients that connect through [CIMD](get-started#clients-that-support-cimd) are registered as agent identities, so some high-risk Microsoft Graph permissions can't be granted to them. For the list, see [Microsoft Graph permissions blocked for agents](/en-us/graph/api/resources/agentid-platform-overview#microsoft-graph-permissions-blocked-for-agents).
 
 ## Licensing and costs
 

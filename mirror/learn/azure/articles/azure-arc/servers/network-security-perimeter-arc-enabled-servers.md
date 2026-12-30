@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Configure Network Security Perimeter for Azure Arc-enabled servers - Azure Arc | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/azure-arc/servers/network-security-perimeter-arc-enabled-servers
-breadcrumb_path: ../../breadcrumb/azure-management/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/146/azure-arc/
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/5c778dec-0625-ec11-b6e6-000d3a4f0858
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure
-ms.suite: office
-author: schaffererin
-learn_banner_products:
-- azure
-ms.reviewer: davidsmatlak
-ms.author: schaffererin
-ms.service: azure-arc
-ms.subservice: servers-azure-arc
 description: Learn about a proposed workflow to control public access to the Azure Arc-enabled servers data plane by using Network Security Perimeter.
-ms.topic: how-to
-ms.date: 2026-11-10T00:00:00.0000000Z
-locale: en-us
-document_id: ef365116-7a44-519d-56f9-bb183c71d092
-document_version_independent_id: f0520a3e-d06d-6843-66a7-5d1205ce3aac
-original_content_git_url: https://github.com/MicrosoftDocs/azure-management-docs-pr/blob/live/articles/azure-arc/servers/network-security-perimeter-arc-enabled-servers.md
-site_name: Docs
-depot_name: Learn.azure-management
-page_type: conceptual
-toc_rel: toc.json
-asset_id: azure-arc/servers/network-security-perimeter-arc-enabled-servers
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/azure-arc/servers/network-security-perimeter-arc-enabled-servers.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/beac614b-f66d-40ed-a947-3996de709333
-- https://authoring-docs-microsoft.poolparty.biz/devrel/16cd61cd-9ecf-429b-b494-91576c41f8e4
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9da05372-4706-43ec-a899-f436adab380d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/c4bdb33a-5524-4b66-b162-03f5621d7902
+canonicalUrl: https://learn.microsoft.com/en-us/azure/azure-arc/servers/network-security-perimeter-arc-enabled-servers
 platformId: 2ec37de7-a460-741d-6c6c-918b066d4076
 ---
 
-# Configure Network Security Perimeter for Azure Arc-enabled servers - Azure Arc | Microsoft Learn
+# Configure Network Security Perimeter for Azure Arc-enabled servers - Azure Arc
 
 Important
 
@@ -77,7 +34,7 @@ For Azure Arc-enabled servers, enforced mode denies public access unless an inbo
 
 Private endpoint traffic isn't restricted by NSP public access rules. Creating a private link scope doesn't itself create a private endpoint or configure routing and DNS.
 
-For more information, see [Network Security Perimeter concepts](/en-us/azure/private-link/network-security-perimeter-concepts.md).
+For more information, see [Network Security Perimeter concepts](/en-us/azure/private-link/network-security-perimeter-concepts).
 
 ## Limitations
 

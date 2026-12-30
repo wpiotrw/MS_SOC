@@ -1,45 +1,11 @@
 ---
-layout: Conceptual
 title: Manage exemptions (preview) - Microsoft Security Exposure Management | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/security-exposure-management/manage-exemptions-defender
-author: noa-cafri-microsoft
-ms.author: noacafri
-ms.service: exposure-management
-breadcrumb_path: /security-exposure-management/breadcrumb/toc.json
-permissioned-type: public
-feedback_system: Standard
-feedback_product_url: https://techcommunity.microsoft.com/t5/security-compliance-and-identity/ct-p/MicrosoftSecurityandCompliance
-uhfHeaderId: MSDocsHeader-Security
 description: Learn how to create and manage recommendation exemptions in the Microsoft Defender portal, including scope, permissions, lifecycle management, transition guidance, and limitations.
-ms.topic: how-to
-ms.date: 2026-10-28T00:00:00.0000000Z
-ms.custom: msecd-doc-authoring-1032
-ai-usage: ai-assisted
-locale: en-us
-document_id: 246364c6-4046-4ca7-fdfc-4c25f534aa79
-document_version_independent_id: 246364c6-4046-4ca7-fdfc-4c25f534aa79
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/exposure-management/manage-exemptions-defender.md
-site_name: Docs
-depot_name: office.exposure-management
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: manage-exemptions-defender
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: exposure-management/manage-exemptions-defender.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c671beaa-a830-4c9f-aceb-97379ee031ca
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8921374c-4dbe-4ed0-b011-a39e18bfbd98
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/security-exposure-management/manage-exemptions-defender
 platformId: 6c6acca0-4487-4dfc-74b9-c22fb67d2fe4
 ---
 
-# Manage exemptions (preview) - Microsoft Security Exposure Management | Microsoft Learn
+# Manage exemptions (preview) - Microsoft Security Exposure Management
 
 Exemptions help security teams focus on the risks that require action while maintaining a governed record of findings that don't require remediation. Use an exemption when a finding has been reviewed and determined to be a false positive, covered by another control, temporarily deferred, or accepted as risk. Each exemption records its scope, matching conditions, justification, and review period, helping your organization reduce operational noise without losing visibility or accountability.
 
@@ -109,8 +75,6 @@ If a finding affects assets managed in Azure, you have two options:
 
 To delegate exemption management, go to **System** &gt; **Permissions** &gt; **Microsoft Defender XDR** &gt; **Roles** in the Microsoft Defender portal and create or update a role with the required permission and scope.
 
-[![Screenshot showing Security posture permissions for exemption management in Microsoft Defender unified RBAC.](media/manage-exemptions-defender/exemption-permissions.png)](media/manage-exemptions-defender/exemption-permissions.png#lightbox)
-
 ## Create an exemption
 
 Go to **Exposure Management** &gt; **Policies** &gt; **Exemption**, and then select **Create Exemption**. The creation process includes four decisions:
@@ -142,6 +106,52 @@ If the selection includes both Defender-managed and Azure-managed assets, the De
 Tip
 
 If your goal is to exempt all assets that currently have a specific recommendation, switch to the **By recommendation title** view before creating the exemption. This makes it easier to review all impacted assets and apply a consistent exemption decision across the entire recommendation set.
+
+## Create an exemption for vulnerabilities (CVEs)
+
+In addition to exempting recommendations, you can exempt specific vulnerabilities (CVEs) that were found on your cloud resources:
+
+Note
+
+CVE exemptions are available only for cloud resources in environments managed in Defender. For devices, use [exceptions in Microsoft Defender Vulnerability Management](/en-us/defender-vulnerability-management/tvm-exception).
+
+A CVE exemption targets the vulnerability itself, not the whole recommendation. Recommendations that contain the CVE are re-evaluated based on their remaining, non-exempted CVEs.
+
+### Create a CVE exemption
+
+To create a CVE exemption, go to **Exposure Management** &gt; **Policies** &gt; **Vulnerability**, and then select **Create exemption**.
+
+### CVE exemption conditions
+
+Each exemption rule uses a single condition. You can't combine multiple conditions in the same rule. Choose one of the following conditions:
+
+| Condition | What it exempts |
+| --- | --- |
+| **CVE ID** | The specific CVEs that you select. |
+| **Severity** | CVEs with a severity lower than the level that you select. The selected level itself isn't exempted. For example, if you select **High**, Medium and Low CVEs are exempted. |
+| **CVSS score (less than)** | CVEs with a CVSS score lower than the value that you specify. |
+
+Important
+
+Severity and CVSS conditions are dynamic. They also apply to new CVEs that match the condition in the future. To avoid exempting more than intended, combine these conditions with a narrow scope and a short duration.
+
+### How a CVE exemption affects your findings
+
+Note
+
+It can take several hours for a new, updated, or deleted CVE exemption to be reflected in your environment.
+
+While a CVE exemption is active:
+
+- The exempted CVE doesn't appear in the vulnerabilities list or on the asset and software pages for the selected scope.
+- The exempted CVE doesn't contribute to exposure, risk, or secure score calculations.
+- If **all** the CVEs in a recommendation are exempted, the recommendation doesn't appear in your environment.
+- If only **some** of the CVEs in a recommendation are exempted, the recommendation stays active. Only the non-exempted CVEs count toward its severity, exposure, and score.
+- If a new CVE that isn't covered by the exemption is added to a recommendation whose CVEs were all exempted, the recommendation appears again.
+
+Because exempted CVEs don't appear in the vulnerability, asset, or software views, review your exemption rules under **Exposure Management** &gt; **Policies** &gt; **Vulnerability** to see which CVEs are exempted and where each rule applies.
+
+When a CVE exemption is deleted or expires, Microsoft Defender re-evaluates the affected CVEs. CVEs that still apply return to an active state and count again in posture and risk calculations.
 
 ## Manage exemption lifecycle
 

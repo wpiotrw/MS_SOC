@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Manage predictive shielding in Microsoft Defender - Microsoft Defender XDR | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-xdr/shield-predict-threats-manage
-author: mberdugo
-ms.author: monaberdugo
-breadcrumb_path: /defender-xdr/breadcrumb/toc.json
-permissioned-type: public
-feedback_system: Standard
-feedback_product_url: https://techcommunity.microsoft.com/t5/microsoft-365-defender/bd-p/MicrosoftThreatProtection
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
 description: Review predictive shielding details, enrich prediction data with Defender for Identity, track policy modifications with advanced hunting queries, and undo shielding actions in Microsoft Defender.
-ms.service: defender-xdr
-ms.localizationpriority: medium
-ms.collection:
-- m365-security
-- tier1
-- usx-security
-- usx-security
-ms.topic: how-to
-ms.date: 2026-07-02T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1016
-locale: en-us
-document_id: bb2d8cbf-3ccc-0fc4-bfbd-2e02ce1ff105
-document_version_independent_id: bb2d8cbf-3ccc-0fc4-bfbd-2e02ce1ff105
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-xdr/shield-predict-threats-manage.md
-site_name: Docs
-depot_name: MSDN.defender-xdr
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: shield-predict-threats-manage
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-xdr/shield-predict-threats-manage.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c671beaa-a830-4c9f-aceb-97379ee031ca
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5711eaa5-435f-4c40-8d89-924ef7945eec
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/1577a46d-8446-40bd-bfae-0578362f4d94
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8921374c-4dbe-4ed0-b011-a39e18bfbd98
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8ee4d551-d6c4-4e91-986e-0f1afd52559f
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/cdf3f22d-5420-4d59-a2bf-66d6b3d9c828
+canonicalUrl: https://learn.microsoft.com/en-us/defender-xdr/shield-predict-threats-manage
 platformId: dc5fda25-e80f-27b6-ef9c-b0538b0dc2eb
 ---
 
-# Manage predictive shielding in Microsoft Defender - Microsoft Defender XDR | Microsoft Learn
+# Manage predictive shielding in Microsoft Defender - Microsoft Defender XDR
 
 Important
 
@@ -143,49 +101,71 @@ This example scenario shows how enriched data enhances predictive shielding:
 
 ## Track policy modifications in advanced hunting
 
-You can use specific queries in [advanced hunting](advanced-hunting-overview) to track policy modifications in your environment.
+Use [advanced hunting](advanced-hunting-overview) to investigate policy changes and blocked activity on a device.
+
+### Investigate Remote Registry Hardening
+
+To find out whether [Remote Registry Hardening](/en-us/defender-endpoint/respond-machine-alerts#remote-registry-hardening) prevented a remote registry save, look for `RemoteRegistryRpcBlocked` with `ReportType` set to `Prevented`. The `RemoteRegistryHardeningPolicyApplied` and `RemoteRegistryHardeningPolicyRemoved` events report policy changes, not blocked attempts.
+
+For these three events, `PolicyName` is `RemoteRegistryHardening`.
+
+| ActionType | Description |
+| --- | --- |
+| `RemoteRegistryRpcBlocked` | A remote registry save operation was prevented on the protected device (`ReportType` = `Prevented`). |
+| `RemoteRegistryHardeningPolicyApplied` | The device applied the policy (`ReportType` = `PolicyUpdated`, `IsPolicyOn` = `true`). |
+| `RemoteRegistryHardeningPolicyRemoved` | The device removed the policy (`ReportType` = `PolicyUpdated`, `IsPolicyOn` = `false`). |
+
+The following query shows all three events in time order. Replace `YOUR_DEVICE_ID` with the Defender device ID of the protected device.
+
+```kusto
+let affectedDevice = "YOUR_DEVICE_ID";
+DisruptionAndResponseEvents
+| where Timestamp > ago(7d) and DeviceId == affectedDevice
+| where PolicyName == "RemoteRegistryHardening"
+| where (ReportType == "Prevented" and ActionType == "RemoteRegistryRpcBlocked")
+    or (ReportType == "PolicyUpdated" and ActionType in ("RemoteRegistryHardeningPolicyApplied", "RemoteRegistryHardeningPolicyRemoved"))
+| project Timestamp, DeviceName, ActionType, ReportType, IsPolicyOn
+| order by Timestamp asc
+```
 
 ### Track enabled predictive shielding hardening policies
 
-The following query retrieves events related to changes in predictive shielding hardening policies, and allows you to monitor when policies are enabled or disabled for specific domains. The query uses the [DisruptionAndResponseEvents table](advanced-hunting-disruptionandresponseevents-table).
+To find devices in a domain whose latest reported policy state was enabled in the last seven days, replace `YOUR_DOMAIN`. The example uses Remote Registry Hardening. To investigate a different policy, change `selectedPolicy`.
 
 ```kusto
-  DisruptionAndResponseEvents
-let hardeningPolicyType = 
-let lookBackTime = 
+let selectedPolicy = "RemoteRegistryHardening";
+let selectedDomain = "YOUR_DOMAIN";
 DisruptionAndResponseEvents
-| where Timestamp > lookBackTime
-| where PolicyName == hardeningPolicyType
-| where DomainName == domainName
-| summarize arg_max(Timestamp, IsPolicyOn) by DeviceId
+| where Timestamp > ago(7d) and ReportType == "PolicyUpdated"
+| where PolicyName == selectedPolicy and DomainName =~ selectedDomain
+| summarize arg_max(Timestamp, IsPolicyOn, DeviceName) by DeviceId
 | where IsPolicyOn
 ```
 
 ### Track policy modification events in the environment
 
-The following query retrieves policy modification events in the environment, including application and removal of hardening policies from devices onboarded to Defender for Endpoint. The query uses the [DisruptionAndResponseEvents table](advanced-hunting-disruptionandresponseevents-table).
+To see when policies were applied or removed, query `PolicyUpdated` events and inspect `IsPolicyOn`. The examples below select GPO, Safeboot, and Remote Registry hardening.
 
 ```kusto
-  DisruptionAndResponseEvents
-let hardeningPolicyType = dynamic(["GpoPrevention", "SafebootPrevention"]);
-let lookBackTime = datetime("");
+let selectedPolicies = dynamic(["GpoPrevention", "SafebootPrevention", "RemoteRegistryHardening"]);
 DisruptionAndResponseEvents
-| where PolicyName in (hardeningPolicyType)
-| where Timestamp > lookBackTime
-| where ReportType == 'PolicyUpdated' and IsPolicyOn == '1'
-| summarize arg_max(Timestamp, DeviceName) , PoliciesApplied = make_set(PolicyName)  by DeviceId
+| where Timestamp > ago(7d) and PolicyName in (selectedPolicies)
+| where ReportType == "PolicyUpdated"
+| project Timestamp, DeviceId, DeviceName, PolicyName, ActionType, IsPolicyOn
+| order by Timestamp desc
 ```
 
 ### Track blocked events related to predictive shielding hardening policies
 
-The following query retrieves blocked events related to predictive shielding hardening policies, and allows you to monitor when specific actions were blocked on devices. The query uses the [DisruptionAndResponseEvents table](advanced-hunting-disruptionandresponseevents-table).
+To see reported enforcement rather than policy changes, use the same policy names and filter on `ReportType`. `Prevented` means the operation was stopped before execution; `Blocked` means an active connection or session was stopped. For field definitions, see [DisruptionAndResponseEvents](advanced-hunting-disruptionandresponseevents-table).
 
 ```kusto
-  DisruptionAndResponseEvents
-let hardeningPolicyType = dynamic(["GpoPrevention", "SafebootPrevention"]);
+let selectedPolicies = dynamic(["GpoPrevention", "SafebootPrevention", "RemoteRegistryHardening"]);
 DisruptionAndResponseEvents
-| where PolicyName in (hardeningPolicyType)
-| where ReportType == 'Prevented'
+| where Timestamp > ago(7d) and PolicyName in (selectedPolicies)
+| where ReportType in ("Prevented", "Blocked")
+| project Timestamp, DeviceId, DeviceName, PolicyName, ActionType, ReportType
+| order by Timestamp desc
 ```
 
 ## Undo actions triggered by predictive shielding

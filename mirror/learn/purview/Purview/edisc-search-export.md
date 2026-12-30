@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Export search results in eDiscovery | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-search-export
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about exporting search results for a case in eDiscovery in the Microsoft Purview portal.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-23T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1015
-locale: en-us
-document_id: 8b3f107e-bdc7-8600-a589-fc29ee9fca65
-document_version_independent_id: 8b3f107e-bdc7-8600-a589-fc29ee9fca65
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/edisc-search-export.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: edisc-search-export
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/edisc-search-export.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-search-export
 platformId: 9f470cfc-88da-9a68-595e-a945ecc770c2
 ---
 
-# Export search results in eDiscovery | Microsoft Learn
+# Export search results in eDiscovery
 
 After you run a search associated with a Microsoft Purview eDiscovery (preview) case, you can export the search results. When you export search results, you download mailbox items in PST files or as individual messages. When you export content from SharePoint and OneDrive sites, you export copies of native Office documents and other documents. When you export items, you prepare the items for download depending on the export options that you define. You can monitor the export's progress and download the results from the **Process manager** page. Larger exports might take longer to complete.
 

@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Get started with data loss prevention alerts | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-alerts-get-started
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-26T00:00:00.0000000Z
-audience: ITPro
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- purview-compliance
-search.appverid:
-- MET150
-ms.custom: seo-marvel-apr2020, admindeeplinkCOMPLIANCE, msecd-doc-authoring-1014
 description: Learn how Microsoft Purview DLP alerts work, including licensing and permission requirements, and where to investigate and manage alerts in Defender XDR and the Microsoft Purview portal.
-ai-usage: ai-assisted
-locale: en-us
-document_id: 76b8e0e3-ea90-fdf8-0a76-0346cc774121
-document_version_independent_id: 76b8e0e3-ea90-fdf8-0a76-0346cc774121
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-alerts-get-started.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-alerts-get-started
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-alerts-get-started.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-alerts-get-started
 platformId: 8f0c8e13-7259-b731-9453-f7986febd01a
 ---
 
-# Get started with data loss prevention alerts | Microsoft Learn
+# Get started with data loss prevention alerts
 
 Your Microsoft Purview Data Loss Prevention (DLP) policies can be configured to generate alerts when the conditions in a rule are matched. Alerts are configured in DLP policy rules.
 

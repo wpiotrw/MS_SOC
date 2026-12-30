@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about Data Loss Prevention for Cloud Apps in Edge for Business | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-browser-dlp-learn
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-07-15T00:00:00.0000000Z
-audience: ITPro
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- purview-compliance
-- m365solution-mip
-- m365initiative-compliance
-search.appverid:
-- MET150
-ai-usage: ai-assisted
 description: Inline DLP protection helps you monitor and control sharing activities directly in Microsoft Edge for Business.
-locale: en-us
-document_id: 3ee61531-6f6c-6726-6078-edbda147be98
-document_version_independent_id: 3ee61531-6f6c-6726-6078-edbda147be98
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-browser-dlp-learn.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-browser-dlp-learn
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-browser-dlp-learn.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5287f575-02f0-405f-92b7-800456526b0c
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/06e86142-34c2-4b94-ab9c-9477c21f7152
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-browser-dlp-learn
 platformId: 25e1260d-c836-14c2-88e2-d60ec073dd98
 ---
 
-# Learn about Data Loss Prevention for Cloud Apps in Edge for Business | Microsoft Learn
+# Learn about Data Loss Prevention for Cloud Apps in Edge for Business
 
 Microsoft Purview Data Loss Prevention (DLP) monitoring and protection are built right into the [Microsoft Edge for Business](https://www.microsoft.com/en-us/edge/business/download?msockid=1d62cf230de86f161a9bdcf60cc56e14&amp;form=MA13FJ) browser. You don't need to onboard the device into Microsoft Purview. This integration helps you stop users from sharing sensitive information to and from cloud apps by using Edge for Business.
 
@@ -214,13 +171,9 @@ Important
 
 Microsoft Purview inline protection in Microsoft Edge for Business for unmanaged apps doesn't support tenants that use multi-admin approval in Microsoft Intune. For more information, see [Multi-admin approval](/en-us/intune/fundamentals/role-based-access-control/multi-admin-approval).
 
-When you activate a Microsoft Purview DLP policy for unmanaged cloud apps, Purview automatically creates the required Microsoft Edge configuration policies and Microsoft Intune policies (outside of Purview) and assigns the included users.
+Activating Microsoft Purview policies for unmanaged cloud apps in Edge for Business relies on required Edge and Intune configuration outside Purview. When you activate a Microsoft Purview DLP policy for unmanaged cloud apps, Purview automatically creates the required Edge and Intune policies, aligned with your policy’s scope and audit or block settings. Block policies also restrict access through unprotected browsers (users can continue using Edge for Business). For more information, see [Activate your Microsoft Purview policy in Microsoft Edge](/en-us/deployedge/microsoft-edge-dlp-purview-configuration).
 
-If you configure the DLP policy to block, users in scope can't use unprotected browsers where the policy doesn't apply. This restriction doesn't affect their experience in Microsoft Edge for Business.
-
-For more information, see [Activate your Microsoft Purview policy in Microsoft Edge](/en-us/deployedge/microsoft-edge-dlp-purview-configuration).
-
-Activating protections in Microsoft Edge for Business follows these phases:
+Activating unmanaged apps protections in Microsoft Edge for Business follows these phases:
 
 - Create a [Microsoft Purview DLP policy targeting unmanaged app interactions](dlp-create-policy-block-to-ai-via-edge#help-prevent-sharing-via-microsoft-edge-for-business-to-unmanaged-ai-apps-from-managed-devices).
 - Microsoft Edge management service automatically creates the configuration policies that activate DLP policies in Microsoft Edge for Business. The configuration policies use [Microsoft Intune policies](/en-us/deployedge/configure-edge-with-intune) to [activate your Microsoft Purview policies in Microsoft Edge for Business](/en-us/deployedge/microsoft-edge-dlp-purview-configuration).

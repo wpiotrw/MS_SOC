@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Migrate Classic Glossary Terms and Enable Asset Curation in Unified Catalog (Preview) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/unified-catalog-glossary-terms-migrate
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: sidontha
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-governance
-ms.localizationpriority: medium
-ms.collection:
-- tier2
-search.appverid:
-- MET150
-- MOE150
 description: Learn how to migrate glossary terms (preview) created in the classic Microsoft Purview governance portal to Microsoft Purview Unified Catalog. This process allows you to curate data assets and columns in Unified Catalog.
-locale: en-us
-document_id: 10455f5a-dc0f-c855-6dda-398fec894080
-document_version_independent_id: 10455f5a-dc0f-c855-6dda-398fec894080
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/unified-catalog-glossary-terms-migrate.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: unified-catalog-glossary-terms-migrate
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/unified-catalog-glossary-terms-migrate.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/unified-catalog-glossary-terms-migrate
 platformId: f540faf2-9d53-8621-43b3-0421b48e9c09
 ---
 
-# Migrate Classic Glossary Terms and Enable Asset Curation in Unified Catalog (Preview) | Microsoft Learn
+# Migrate Classic Glossary Terms and Enable Asset Curation in Unified Catalog (Preview)
 
 Important
 

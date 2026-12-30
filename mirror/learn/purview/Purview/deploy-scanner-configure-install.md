@@ -1,50 +1,11 @@
 ---
-layout: Conceptual
 title: Configure and install the Microsoft Purview Information Protection scanner | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/deploy-scanner-configure-install
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords: 
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-11-30T00:00:00.0000000Z
-audience: Admin
-ms.topic: install-set-up-deploy
-ms.service: purview
-ms.subservice: purview-information-protection
-ms.collection:
-- purview-compliance
 description: Learn how to install and configure the Microsoft Purview Information Protection scanner to discover, classify, and protect files on data stores.
-locale: en-us
-document_id: 148fa7e5-4ec7-0aed-7c18-aeadb8dab7e2
-document_version_independent_id: 148fa7e5-4ec7-0aed-7c18-aeadb8dab7e2
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/deploy-scanner-configure-install.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: deploy-scanner-configure-install
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/deploy-scanner-configure-install.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/5cf46315-b33f-4e99-8224-a1592697eff9
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/715d24c3-3683-4219-82c5-1e3c813fb7fc
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/deploy-scanner-configure-install
 platformId: ad0dcde3-4202-dc92-3566-446cef844968
 ---
 
-# Configure and install the Microsoft Purview Information Protection scanner | Microsoft Learn
+# Configure and install the Microsoft Purview Information Protection scanner
 
 This article describes how to configure and install the Microsoft Purview Information Protection scanner, formerly named *Azure Information Protection unified labeling scanner*, or the on-premises scanner.
 

@@ -1,55 +1,11 @@
 ---
-layout: Conceptual
 title: Security Copilot Agents in Microsoft Purview overview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/copilot-in-purview-agents-overview
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: tracyp
-author: MSFTTracyP
-manager: laurawi
-ms.update-cycle: 180-days
-ms.date: 2026-03-23T00:00:00.0000000Z
-audience: ITPro
-ms.topic: article
-ms.service: purview
-ms.collection:
-- highpri
-- purview-compliance
-- msec-ai-copilot
-search.appverid:
-- MET150
 description: Learn about Microsoft Security Copilot agents in Microsoft Purview
-locale: en-us
-document_id: 230b3c46-6da7-263b-6545-4acb190b2f64
-document_version_independent_id: 230b3c46-6da7-263b-6545-4acb190b2f64
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/copilot-in-purview-agents-overview.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: copilot-in-purview-agents-overview
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/copilot-in-purview-agents-overview.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/03921bea-3752-4ddc-98c2-5aa70db91565
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/09911d3e-3eb9-4c8d-ab86-ce80d8d36bbd
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
+canonicalUrl: https://learn.microsoft.com/en-us/purview/copilot-in-purview-agents-overview
 platformId: feefd393-4cbe-a7a7-130b-e9f195c26e19
 ---
 
-# Security Copilot Agents in Microsoft Purview overview | Microsoft Learn
+# Security Copilot Agents in Microsoft Purview overview
 
 Microsoft Security Copilot agents are AI-powered processes that help you with specific role-based tasks. Microsoft Purview offers:
 

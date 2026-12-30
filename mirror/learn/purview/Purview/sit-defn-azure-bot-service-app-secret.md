@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: Azure Bot service app secret entity definition | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-azure-bot-service-app-secret
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-02-06T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sit-definitions
-ms.collection:
-- purview-compliance
-recommendations: false
 description: Azure Bot service app secret sensitive information type entity definition.
-locale: en-us
-document_id: 51af24e2-e933-c55a-9f48-2cd900b727fd
-document_version_independent_id: 51af24e2-e933-c55a-9f48-2cd900b727fd
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-defn-azure-bot-service-app-secret.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-defn-azure-bot-service-app-secret
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-defn-azure-bot-service-app-secret.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/c77662da-253d-4b38-abc0-3b65206a0557
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/26b19be3-4ba6-4089-b62b-7846d2268660
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-azure-bot-service-app-secret
 platformId: db9d1bcf-942a-9e29-6c3a-c4d065574a1c
 ---
 
-# Azure Bot service app secret entity definition | Microsoft Learn
+# Azure Bot service app secret entity definition
 
 This SIT is also included in the [All credentials](sit-defn-all-creds) bundled SIT.
 

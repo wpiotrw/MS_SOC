@@ -1,60 +1,11 @@
 ---
-layout: Conceptual
 title: Evaluate models and agents with the Microsoft Foundry SDK - Microsoft Foundry | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/cloud-evaluation-targets
-breadcrumb_path: ../../../breadcrumb/azure-ai/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/133/azure
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure-ai-foundry
-ms.suite: office
-author: sdgilley
-learn_banner_products:
-- azure
-manager: mcleans
-ms.author: sgilley
-ms.collection: ce-skilling-ai-copilot
-ms.update-cycle: 90-days
-ms.service: microsoft-foundry
 description: Learn how to use the Microsoft Foundry SDK to evaluate model, prompt-agent, and hosted-agent targets with responses and invocations protocols.
-ms.subservice: foundry-observability
-ms.custom:
-- references_regions
-ms.topic: how-to
-ms.date: 2026-09-17T00:00:00.0000000Z
-ms.reviewer: dlozier
-ai-usage: ai-assisted
-locale: en-us
-document_id: cf2b79dd-3d46-81ca-66eb-9a58f3f34e3d
-document_version_independent_id: fa244478-92b6-2705-e6c1-4667fb447729
-original_content_git_url: https://github.com/MicrosoftDocs/azure-ai-docs-pr/blob/live/articles/foundry/observability/how-to/cloud-evaluation-targets.md
-site_name: Docs
-depot_name: Learn.azure-ai
-page_type: conceptual
-toc_rel: ../../toc.json
-asset_id: foundry/observability/how-to/cloud-evaluation-targets
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/foundry/observability/how-to/cloud-evaluation-targets.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/de19c5b8-e208-412e-9238-db3f631dea5b
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/954f73a6-f63f-4ee4-82b7-50903bc7735d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ea7bf5d6-7154-4ba9-8ebc-59117ccacd49
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/a5690ca4-dbe1-40cd-8b54-527e1da6d88c
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/cloud-evaluation-targets
 platformId: f73152c4-6e58-1414-19e9-a1edc613dc79
 ---
 
-# Evaluate models and agents with the Microsoft Foundry SDK - Microsoft Foundry | Microsoft Learn
+# Evaluate models and agents with the Microsoft Foundry SDK - Microsoft Foundry
 
 Send test queries to deployed models, prompt agents, or hosted agents and evaluate the responses generated at run time.
 
@@ -836,6 +787,8 @@ For a complete runnable example, see [sample_agent_evaluation.py](https://github
 [Hosted agents](../../agents/concepts/hosted-agents) that support only the invocations protocol use the same `azure_ai_agent` target type but require a **freeform `input_messages`** format. Instead of the structured template format, provide a JSON object that maps directly to the agent's `/invocations` request body. Use `{{item.*}}` placeholders to substitute fields from your input data.
 
 If a hosted agent supports both the responses and invocations protocols, the service defaults to using the responses protocol. For these agents, use the structured `input_messages` template shown in Define the message template and target.
+
+The service uses the invocations protocol only when it's the only protocol the agent version declares. If the version declares other protocols but not responses, such as invocations with A2A, the evaluation run fails with an `Unsupported hosted agent protocols` error.
 
 #### Define the message format and target
 

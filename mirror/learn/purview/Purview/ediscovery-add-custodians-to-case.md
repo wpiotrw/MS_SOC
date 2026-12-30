@@ -1,60 +1,11 @@
 ---
-layout: Conceptual
 title: Add custodians to an eDiscovery (Premium) case | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-add-custodians-to-case
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to use the built-in custodian management tool in Microsoft Purview eDiscovery (Premium) to coordinate your workflows and identify relevant data sources in a case.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2024-10-31T00:00:00.0000000Z
-ROBOTS: NOINDEX, NOFOLLOW
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- MOE150
-- MET150
-ms.assetid: 
-ms.custom:
-- seo-marvel-apr2020
-- sfi-image-nochange
-locale: en-us
-document_id: a60054cc-c898-9fd3-7338-a7b786629d62
-document_version_independent_id: a60054cc-c898-9fd3-7338-a7b786629d62
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ediscovery-add-custodians-to-case.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ediscovery-add-custodians-to-case
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ediscovery-add-custodians-to-case.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-- https://authoring-docs-microsoft.poolparty.biz/devrel/7428317a-e6c2-4461-ad3e-8a8ad3608734
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e4f59707-f107-48f2-8d75-0afd91868cd7
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-add-custodians-to-case
 platformId: 169d3489-0836-8f5b-71a9-03a26393143d
 ---
 
-# Add custodians to an eDiscovery (Premium) case | Microsoft Learn
+# Add custodians to an eDiscovery (Premium) case
 
 Caution
 

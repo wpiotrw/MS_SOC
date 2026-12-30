@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Asset normalization in Microsoft Purview Data Map | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-gov-classic-asset-normalization
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: blessonj
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-map
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Learn how Microsoft Purview prevents duplicating assets in Data Map through automatic asset normalization.
-locale: en-us
-document_id: e7073c9a-ceca-6201-6a1c-efb72097be73
-document_version_independent_id: e7073c9a-ceca-6201-6a1c-efb72097be73
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-gov-classic-asset-normalization.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-gov-classic-asset-normalization
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-gov-classic-asset-normalization.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/655f39c4-21c5-49d3-8367-a1f9c1a0b930
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d30b39f7-a405-488d-84ef-d6d5296ad372
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-gov-classic-asset-normalization
 platformId: f3076b77-f2c7-db8b-2cba-104537827f4d
 ---
 
-# Asset normalization in Microsoft Purview Data Map | Microsoft Learn
+# Asset normalization in Microsoft Purview Data Map
 
 Important
 

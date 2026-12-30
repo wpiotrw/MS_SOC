@@ -1,48 +1,11 @@
 ---
-layout: Conceptual
 title: France health insurance number entity definition | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-france-health-insurance-number
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2023-09-13T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sit-definitions
-ms.collection:
-- purview-compliance
-recommendations: false
 description: France health insurance number sensitive information type entity definition.
-locale: en-us
-document_id: a3df1547-bdfe-d359-d59b-67f32a99d861
-document_version_independent_id: a3df1547-bdfe-d359-d59b-67f32a99d861
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-defn-france-health-insurance-number.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-defn-france-health-insurance-number
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-defn-france-health-insurance-number.md
-cmProducts: []
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-france-health-insurance-number
 platformId: 1efe8e25-565d-6464-a691-3d284b94129a
 ---
 
-# France health insurance number entity definition | Microsoft Learn
+# France health insurance number entity definition
 
 ## Format
 

@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Data loss prevention policy tip reference for Outlook on the Web | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-owa-policy-tips
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-08T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- purview-compliance
-recommendations: false
 description: DLP policy tip reference for Outlook on the web.
-locale: en-us
-document_id: cff6a5e6-aa07-7cab-85e3-4d385577fa80
-document_version_independent_id: cff6a5e6-aa07-7cab-85e3-4d385577fa80
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-owa-policy-tips.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-owa-policy-tips
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-owa-policy-tips.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/3e34b70d-bca0-4369-a01b-71d1edfd427b
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/03921bea-3752-4ddc-98c2-5aa70db91565
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8ca32b3f-fa14-46df-b09a-9c4a591d6396
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/09911d3e-3eb9-4c8d-ab86-ce80d8d36bbd
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-owa-policy-tips
 platformId: c19604a8-0242-c435-fd4a-b42aec1242b8
 ---
 
-# Data loss prevention policy tip reference for Outlook on the Web | Microsoft Learn
+# Data loss prevention policy tip reference for Outlook on the Web
 
 Mailboxes must be hosted in Exchange Online. For more information, see: [Learn about data loss prevention](dlp-learn-about-dlp).
 

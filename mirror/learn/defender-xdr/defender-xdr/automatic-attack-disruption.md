@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Automatic attack disruption in Microsoft Defender - Microsoft Defender XDR | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-xdr/automatic-attack-disruption
-author: guywi-ms
-ms.author: guywild
-breadcrumb_path: /defender-xdr/breadcrumb/toc.json
-permissioned-type: public
-feedback_system: Standard
-feedback_product_url: https://techcommunity.microsoft.com/t5/microsoft-365-defender/bd-p/MicrosoftThreatProtection
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
 description: Automatically contain assets controlled by attackers by using automatic attack disruption in Microsoft Defender.
-ms.service: defender-xdr
-ms.reviewer: Ofer Shreiber
-ms.localizationpriority: medium
-ms.collection:
-- m365-security
-- tier1
-- usx-security
-ms.topic: concept-article
-ai-usage: ai-assisted
-ms.date: 2026-06-11T00:00:00.0000000Z
-locale: en-us
-document_id: e2a2fcc5-295f-80e4-4192-13023e5f5e67
-document_version_independent_id: e2a2fcc5-295f-80e4-4192-13023e5f5e67
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-xdr/automatic-attack-disruption.md
-site_name: Docs
-depot_name: MSDN.defender-xdr
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: automatic-attack-disruption
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-xdr/automatic-attack-disruption.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c671beaa-a830-4c9f-aceb-97379ee031ca
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b1cfdec6-b0c3-4209-818c-736879856e0e
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8b9ae643-2e85-42b8-beb2-eef4bae8c4bc
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8921374c-4dbe-4ed0-b011-a39e18bfbd98
-- https://authoring-docs-microsoft.poolparty.biz/devrel/2d0723c1-cf38-4c30-ab3d-5df787b33270
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/e047e27d-b5f3-43a8-b4b0-4f6dca95e7c9
+canonicalUrl: https://learn.microsoft.com/en-us/defender-xdr/automatic-attack-disruption
 platformId: ed0ab031-e0da-681b-9fd3-758b87eba8ec
 ---
 
-# Automatic attack disruption in Microsoft Defender - Microsoft Defender XDR | Microsoft Learn
+# Automatic attack disruption in Microsoft Defender - Microsoft Defender XDR
 
 Microsoft Defender correlates millions of individual signals to identify active ransomware campaigns or other sophisticated attacks in the environment with high confidence. While an attack is in progress, Defender disrupts the attack by automatically containing compromised assets that the attacker is using through automatic attack disruption.
 
@@ -84,6 +43,8 @@ Defender validates detectors in audit mode before broad release and gradually de
 
 Microsoft security experts continuously review disruption activity, monitor anomalies, and assess impact to preserve high detection quality over time.
 
+These detector-validation practices apply to Defender-authored detections. If you enable protection for custom detections, use only rules that identify compromised assets with high confidence. Attack disruption can automatically contain the assets identified by your rule.
+
 In addition, all automatic actions can be undone by your security team, so you maintain full control over your environment. For more information, see [Details and results of an automatic attack disruption action](autoad-results).
 
 If you have critical assets that shouldn't be automatically contained, you can configure exclusions for supported users, devices, and IP addresses. For guidance, see [Exclude assets from automated response actions](automatic-attack-disruption-exclusions).
@@ -108,17 +69,24 @@ For containment actions, Defender for Endpoint applies a containment policy on a
 | --- | --- | --- | --- |
 | [Contain device](/en-us/defender-endpoint/respond-machine-alerts#contain-devices-from-the-network) | Attack disruption | Defender for Endpoint | Automatically contains a suspicious device by applying a policy on all Defender for Endpoint onboarded devices to block communication from that device. |
 | [Contain IP](/en-us/defender-endpoint/respond-machine-alerts#contain-ip-addresses-of-undiscovered-devices) | Attack disruption | Defender for Endpoint | Contains an IP address associated with undiscovered/not onboarded devices by applying a policy on all Defender for Endpoint onboarded devices to block communication from that IP address. |
-| [Isolate device](/en-us/defender-endpoint/respond-machine-alerts#isolate-device-automatic-attack-disruption) | Attack disruption | Defender for Endpoint | Automatically isolates a compromised device from the network when it's identified as an active foothold. Most network traffic is blocked while the device remains connected to required security services. |
+| [Isolate device](/en-us/defender-endpoint/respond-machine-alerts#isolate-device-automatic-attack-disruption) | Attack disruption | Defender for Endpoint | Automatically isolates a compromised workstation from the network when it's identified as an active foothold. Defender might also isolate servers to stop the attacker's progress, but only if it determines that a compromise involves an agentic offensive framework (AOF). Isolation blocks most network traffic but maintains connectivity to required security services. |
 | Disable user | Attack disruption | Defender for Identity | Disables the user account to prevent further sign-in and access. |
 | Contain user | Attack disruption, Predictive shielding | Defender for Endpoint | Temporarily contains a suspicious identity by applying a policy on all Defender for Endpoint onboarded devices to block communication from that user and reduce lateral movement and remote encryption risk. |
 | [Revoke user session](/en-us/defender-for-identity/remediation-actions#supported-actions) | Attack disruption | Microsoft Entra ID | Revokes active user sessions to interrupt access. |
 | [Suspend user in Entra](/en-us/defender-xdr/investigate-users#identity-actions) | Attack disruption | Microsoft Entra ID | Suspends the user account in Microsoft Entra ID to prevent further access. |
+| App compromise | Attack disruption | Microsoft Entra ID | Automatically disables the compromised application's service principal in Microsoft Entra ID to disrupt attacks involving agentic offensive frameworks. |
 | [OAuth app compromise](/en-us/defender-cloud-apps/governance-actions) | Attack disruption | Defender for Cloud Apps | Executes protective measures for a potentially compromised OAuth application. |
 | [Safeboot hardening](/en-us/defender-endpoint/respond-machine-alerts#safeboot-hardening) | Predictive shielding | Defender for Endpoint | Applies preventive hardening to block potential tampering through Safe Mode reboots. |
 | [GPO hardening](/en-us/defender-endpoint/respond-machine-alerts#gpo-hardening) | Predictive shielding | Defender for Endpoint | Applies preventive hardening to block potential Group Policy abuse. |
+| [Remote Registry Hardening](/en-us/defender-endpoint/respond-machine-alerts#remote-registry-hardening) | Predictive shielding | Defender for Endpoint | Helps prevent credential theft by blocking remote registry save operations on at-risk Windows devices. |
 | [Proactive user containment](/en-us/defender-endpoint/respond-machine-alerts#contain-user-from-the-network) | Predictive shielding | Defender for Endpoint | Proactively contains a user account to prevent potential misuse before an incident escalates, focusing on users identified as high risk through prediction logic. |
+| [Application Attack Path Shielding](/en-us/defender-endpoint/respond-machine-alerts#automatically-apply-app-exposure-shielding-predictive-shielding) | Predictive shielding | Defender for Endpoint | Blocks a compromised source device from communicating with a specific vulnerable process on a network-reachable target device. Other connections remain unaffected by this action. |
 | [Attach deny policy to AWS user](/en-us/azure/sentinel/aws-disruption) | Attack disruption | Microsoft Sentinel (AWS connector) | Attaches a deny policy to a compromised AWS IAM user or federated role to revoke permissions and block further access to AWS resources. |
 | [Suspend user in Okta](okta-attack-disruption) | Attack disruption | Microsoft Sentinel (Okta connector) | Suspends a compromised Okta user account to temporarily deactivate the account and block login and activity until the suspension is lifted. |
+
+### App compromise
+
+A service principal is the identity an application uses to access resources in your tenant. If an attacker uses a compromised app with an agentic offensive framework, Defender can disable the app's service principal in Microsoft Entra ID.
 
 ### Contain user considerations
 

@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Configure super users for Azure Rights Management | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/encryption-super-users
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-ms.reviewer: tommoser
-manager: laurawi
-ms.date: 2026-09-01T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-encryption
-ms.collection:
-- purview-compliance
 description: Configure the super user feature of the Azure Rights Management service from Microsoft Purview Information Protection, so that authorized people and services can always read and inspect ("reason over") your organization's encrypted data.
-ms.custom: sfi-ga-nochange, msecd-doc-authoring-1014
-ai-usage: ai-assisted
-locale: en-us
-document_id: d022b605-7148-2604-5374-fffe41b27fe5
-document_version_independent_id: d022b605-7148-2604-5374-fffe41b27fe5
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/encryption-super-users.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: encryption-super-users
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/encryption-super-users.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/encryption-super-users
 platformId: 9abf1764-80c6-55f6-d3ca-ebc7561768e4
 ---
 
-# Configure super users for Azure Rights Management | Microsoft Learn
+# Configure super users for Azure Rights Management
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

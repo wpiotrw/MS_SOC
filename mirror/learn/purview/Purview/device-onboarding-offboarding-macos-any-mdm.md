@@ -1,50 +1,11 @@
 ---
-layout: Conceptual
 title: Any mobile device management tool for Microsoft Defender for Endpoint customers | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/device-onboarding-offboarding-macos-any-mdm
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords: NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-04-28T00:00:00.0000000Z
-audience: ITPro
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-device-onboarding
-ms.collection:
-- purview-compliance
-search.appverid:
-- MET150
 description: Learn how to onboard and offboard macOS devices into Microsoft Purview solutions using any MDM solution for Microsoft Defender for Endpoint customers
-locale: en-us
-document_id: c9241d4d-195f-fb3a-f3a0-cb53a5b1bf01
-document_version_independent_id: c9241d4d-195f-fb3a-f3a0-cb53a5b1bf01
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/device-onboarding-offboarding-macos-any-mdm.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: device-onboarding-offboarding-macos-any-mdm
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/device-onboarding-offboarding-macos-any-mdm.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8b9ae643-2e85-42b8-beb2-eef4bae8c4bc
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/e047e27d-b5f3-43a8-b4b0-4f6dca95e7c9
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/device-onboarding-offboarding-macos-any-mdm
 platformId: e76f7a48-7b53-b836-b4d0-def23092f873
 ---
 
-# Any mobile device management tool for Microsoft Defender for Endpoint customers | Microsoft Learn
+# Any mobile device management tool for Microsoft Defender for Endpoint customers
 
 You can use any MDM to onboard macOS devices into Microsoft Purview solutions.
 

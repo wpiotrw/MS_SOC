@@ -1,58 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about auditing solutions in Microsoft Purview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/audit-solutions-overview
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Explore Microsoft Purview's unified audit log to monitor thousands of user and admin operations across your organization’s services.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-05-18T00:00:00.0000000Z
-audience: Admin
-ms.topic: solution-overview
-ms.service: purview
-ms.subservice: purview-audit
-ms.collection:
-- purview-compliance
-- m365solution-audit
-- m365solution-overview
-- highpri
-- audit
-search.appverid:
-- MOE150
-- MET150
-ms.custom: seo-marvel-apr2020
-ai-usage: ai-assisted
-locale: en-us
-document_id: 92306b80-af26-3b0f-0ff3-51c07b94efad
-document_version_independent_id: 92306b80-af26-3b0f-0ff3-51c07b94efad
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/audit-solutions-overview.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: audit-solutions-overview
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/audit-solutions-overview.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/audit-solutions-overview
 platformId: b296eb11-a195-e3da-c285-28d0e191a0fa
 ---
 
-# Learn about auditing solutions in Microsoft Purview | Microsoft Learn
+# Learn about auditing solutions in Microsoft Purview
 
 Microsoft Purview auditing solutions provide an integrated solution to help organizations effectively respond to security events, forensic investigations, internal investigations, and compliance obligations. Your organization's unified audit log captures, records, and retains thousands of user and admin operations performed in dozens of Microsoft services and solutions. Security ops, IT admins, insider risk teams, and compliance and legal investigators in your organization can search audit records for these events. This capability provides visibility into the activities performed across your organization.
 

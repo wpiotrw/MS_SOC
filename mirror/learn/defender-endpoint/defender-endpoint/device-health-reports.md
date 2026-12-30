@@ -1,57 +1,17 @@
 ---
-layout: Conceptual
 title: Device health reporting in Microsoft Defender for Endpoint - Microsoft Defender for Endpoint | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/defender-endpoint/device-health-reports
-author: limwainstein
-ms.author: lwainstein
-breadcrumb_path: /defender-endpoint/breadcrumb/toc.json
-feedback_system: Standard
-permissioned-type: public
-feedback_product_url: https://techcommunity.microsoft.com/t5/security-compliance-and-identity/ct-p/MicrosoftSecurityandCompliance
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
 description: Use the device health report to track device health, antivirus status and versions, OS platforms, and Windows 10 versions.
-ms.service: defender-endpoint
-ms.localizationpriority: medium
-ms.date: 2026-07-03T00:00:00.0000000Z
-ms.collection:
-- m365-security
-- tier2
-ms.topic: how-to
-ms.subservice: ngp
-ms.reviewer: mkaminska
-ms.custom: sfi-ga-nochange, msecd-doc-authoring-1016
-ai-usage: ai-assisted
-locale: en-us
-document_id: 00ad28af-a22b-2460-3473-63d0a874515e
-document_version_independent_id: 00ad28af-a22b-2460-3473-63d0a874515e
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-endpoint/device-health-reports.md
-site_name: Docs
-depot_name: Learn.defender-endpoint
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: device-health-reports
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-endpoint/device-health-reports.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c671beaa-a830-4c9f-aceb-97379ee031ca
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8b9ae643-2e85-42b8-beb2-eef4bae8c4bc
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/fc3f72c2-fb6f-4cea-95ee-b444e52254ee
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8921374c-4dbe-4ed0-b011-a39e18bfbd98
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/e047e27d-b5f3-43a8-b4b0-4f6dca95e7c9
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/f12cf087-582d-48ac-a085-0c19adf1e391
+canonicalUrl: https://learn.microsoft.com/en-us/defender-endpoint/device-health-reports
 platformId: beebe01f-29b6-c17c-de84-82c335e202c8
 ---
 
-# Device health reporting in Microsoft Defender for Endpoint - Microsoft Defender for Endpoint | Microsoft Learn
+# Device health reporting in Microsoft Defender for Endpoint - Microsoft Defender for Endpoint
 
 - [Microsoft Defender for Business](/en-us/defender-business/mdb-overview)
 
 The Device Health report provides information about the devices in your organization. The Device Health report includes trending information showing the sensor health state, antivirus status, OS platforms, Windows 10 versions, and Microsoft Defender Antivirus update versions.
+
+For the new Device health experience, see [Health dashboard overview (preview)](health-dashboard).
 
 Important
 

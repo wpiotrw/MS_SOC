@@ -1,43 +1,11 @@
 ---
-layout: Conceptual
 title: Managing Windows 365 Reserve | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/windows-365/enterprise/windows-365-reserve-manage
-breadcrumb_path: /windows-365/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedbackportal.microsoft.com/feedback/forum/6ab53114-95ab-ec11-9840-000d3a1c7d74
-uhfHeaderId: MSDocsHeader-Windows365
 description: Learn how to set up and manage Windows 365 Reserve for temporary Cloud PC access.
-author: losillim
-ms.author: losillim
-ms.service: windows-365
-ms.topic: get-started
-ms.date: 2026-10-22T00:00:00.0000000Z
-ms.subservice: windows-365-enterprise
-locale: en-us
-document_id: 64a1df45-669b-5c70-f477-3e0c1e8b23d5
-document_version_independent_id: 64a1df45-669b-5c70-f477-3e0c1e8b23d5
-original_content_git_url: https://github.com/MicrosoftDocs/windows-cloud-pr/blob/live/Windows365/enterprise/windows-365-reserve-manage.md
-site_name: Docs
-depot_name: Learn.Windows365
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: enterprise/windows-365-reserve-manage
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Windows365/enterprise/windows-365-reserve-manage.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/72cb4d1c-66f7-4281-99d5-e04a64d084fc
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/a72e95ff-4b4f-4cc1-90c6-7dcba67ff05f
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d9ebaec0-4879-449e-9781-0afdce99fe0a
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/24dc3ccd-591a-4415-a1fe-8759afafcb12
+canonicalUrl: https://learn.microsoft.com/en-us/windows-365/enterprise/windows-365-reserve-manage
 platformId: edbb0907-cecb-e502-b00a-f57531b0f501
 ---
 
-# Managing Windows 365 Reserve | Microsoft Learn
+# Managing Windows 365 Reserve
 
 This guide is for IT administrators who need to deploy and manage Windows 365 Reserve. 
 
@@ -108,7 +76,7 @@ To allocate Windows 365 Reserve licenses, assign a Microsoft Entra Group to a Re
 
 ## Configure Windows 365 Settings for Reserve
 
-### Cloud PC Configuration setting: Enable auto-deprovisioning of inactive Reserve Cloud PCs (Public Preview)
+### Cloud PC Configuration setting: Enable auto-deprovisioning of inactive Reserve Cloud PCs
 
 Auto-deprovisioning is an optional setting that helps admins maximize the value of the 10-day entitlement for a Reserve Cloud PC. When enabled, this setting automatically deprovisions Cloud PCs that are provisioned but not actively connected to based on a threshold configured by the admin. This feature is disabled by default and fully governed by IT. Administrators control availability through Cloud PC configuration settings for Windows 365 in Microsoft Intune, where the setting can be enabled and scoped to specific Microsoft Entra ID user groups. This control allows organizations to reduce manual monitoring, reduce administrative overhead and preserve unused Reserve entitlement days for future use while maintaining centralized governance.
 

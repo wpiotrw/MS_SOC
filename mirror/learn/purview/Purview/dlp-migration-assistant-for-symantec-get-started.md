@@ -1,54 +1,11 @@
 ---
-layout: Conceptual
 title: Get started with the Microsoft Purview Data Loss Prevention migration assistant for Symantec and Forcepoint | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-migration-assistant-for-symantec-get-started
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-22T00:00:00.0000000Z
-audience: ITPro
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- purview-compliance
-- m365solution-mip
-- m365initiative-compliance
-- highpri
-search.appverid:
-- MET150
 description: Learn the prerequisites and installation steps for the Microsoft Purview Data Loss Prevention migration assistant for Symantec and Forcepoint.
-ms.custom: sfi-ga-nochange, msecd-doc-authoring-1014
-ai-usage: ai-assisted
-locale: en-us
-document_id: a7ac02be-571f-b915-d60f-7f2af1c9234f
-document_version_independent_id: a7ac02be-571f-b915-d60f-7f2af1c9234f
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-migration-assistant-for-symantec-get-started.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-migration-assistant-for-symantec-get-started
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-migration-assistant-for-symantec-get-started.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-migration-assistant-for-symantec-get-started
 platformId: 1525af06-dd97-ae19-3450-9f33f0b9cfab
 ---
 
-# Get started with the Microsoft Purview Data Loss Prevention migration assistant for Symantec and Forcepoint | Microsoft Learn
+# Get started with the Microsoft Purview Data Loss Prevention migration assistant for Symantec and Forcepoint
 
 This article walks you through the prerequisites and installation of the [Microsoft Purview Data Loss Prevention migration assistant](dlp-migration-assistant-for-symantec-learn).
 

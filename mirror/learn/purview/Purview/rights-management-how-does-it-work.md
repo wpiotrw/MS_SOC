@@ -1,50 +1,11 @@
 ---
-layout: Conceptual
 title: How the Azure Rights Management service works—technical details | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/rights-management-how-does-it-work
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-ms.reviewer: tommoser
-manager: laurawi
-ms.date: 2026-06-22T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-encryption
-ms.collection:
-- purview-compliance
 description: Breaking down how the Azure Rights Management encryption service works—the cryptographic controls that it uses, and step-by-step diagrams of how this process works.
-ms.custom: sfi-image-nochange, msecd-doc-authoring-1014
-ai-usage: ai-assisted
-locale: en-us
-document_id: f9c71e8b-17ad-82ed-ef6a-ff78d65ebecc
-document_version_independent_id: f9c71e8b-17ad-82ed-ef6a-ff78d65ebecc
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/rights-management-how-does-it-work.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: rights-management-how-does-it-work
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/rights-management-how-does-it-work.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/rights-management-how-does-it-work
 platformId: 83b27e6f-7394-a683-a49b-34cc651f0e42
 ---
 
-# How the Azure Rights Management service works—technical details | Microsoft Learn
+# How the Azure Rights Management service works—technical details
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

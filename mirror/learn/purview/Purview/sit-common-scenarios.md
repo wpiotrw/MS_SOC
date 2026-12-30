@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Common usage scenarios for sensitive information types | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-common-scenarios
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-sensitive-information-types
-ms.date: 2026-06-26T00:00:00.0000000Z
-ms.collection:
-- purview-compliance
-search.appverid:
-- MOE150
-- MET150
 description: Implement common sensitive information type scenarios using example procedures that you can adapt to your organization's needs.
-ms.custom: seo-marvel-apr2020, msecd-doc-authoring-1014
-ai-usage: ai-assisted
-locale: en-us
-document_id: bb965195-8666-d213-230f-ad8ce50d00db
-document_version_independent_id: bb965195-8666-d213-230f-ad8ce50d00db
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-common-scenarios.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-common-scenarios
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-common-scenarios.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8b896464-3b7d-4e1f-84b0-9bb45aeb5f64
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/60932d05-feee-4685-a73b-595e25dd9318
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b1d2d671-9549-46e8-918c-24349120dbf5
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/c43bb58b-1190-419b-8d18-e6052371b599
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-common-scenarios
 platformId: acaf298c-a8f1-84c4-14f9-a0594372b3ee
 ---
 
-# Common usage scenarios for sensitive information types | Microsoft Learn
+# Common usage scenarios for sensitive information types
 
 This article describes how to implement some common sensitive information type (SIT) use case scenarios. You can use these procedures as examples and adapt them to your specific needs.
 

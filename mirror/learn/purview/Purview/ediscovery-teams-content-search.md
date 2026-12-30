@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Use Content Search in Microsoft Teams | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-teams-content-search
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about using Content search in the Microsoft Purview portal to search for Microsoft Teams content that's stored in Exchange Online, SharePoint Online, OneDrive for Business, and OneNote.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.topic: how-to
-audience: admin
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- M365-collaboration
-- content-search
-ms.reviewer: anwara
-ms.date: 2024-10-31T00:00:00.0000000Z
-ROBOTS: NOINDEX, NOFOLLOW
-search.appverid: MET150
-f1.keywords:
-- NOCSH
-ms.custom: seo-marvel-mar2020
-locale: en-us
-document_id: 583daa3e-7889-6c44-e22f-6629555d1615
-document_version_independent_id: 583daa3e-7889-6c44-e22f-6629555d1615
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/ediscovery-teams-content-search.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: ediscovery-teams-content-search
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/ediscovery-teams-content-search.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/ediscovery-teams-content-search
 platformId: 037733c0-e638-4bdc-34fc-1ffa05fd0fcc
 ---
 
-# Use Content Search in Microsoft Teams | Microsoft Learn
+# Use Content Search in Microsoft Teams
 
 Caution
 

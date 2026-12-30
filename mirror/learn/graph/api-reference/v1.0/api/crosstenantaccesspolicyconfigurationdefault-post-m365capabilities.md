@@ -1,58 +1,13 @@
 ---
-layout: Conceptual
-monikers:
-- graph-rest-1.0
-defaultMoniker: graph-rest-1.0
-versioningType: Ranged
 title: Create Microsoft 365 capability for default policy - Microsoft Graph v1.0 | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/graph/api/crosstenantaccesspolicyconfigurationdefault-post-m365capabilities?view=graph-rest-1.0
-config_moniker_range: '>= graph-rest-1.0'
-feedback_system: Standard
-feedback_product_url: https://developer.microsoft.com/graph/support
-author: lasharma
-ms.author: MSGraphDocsVteam
-ms.suite: microsoft-graph
-ms.subservice: entra-sign-in
-uhfHeaderId: MSDocsHeader-MSGraph
-toc_preview: true
-recommendations: false
-breadcrumb_path: /graph/ref-breadcrumb/toc.json
-ms.service: microsoft-graph
-ms.topic: reference
 description: Create a new Microsoft 365 cross-tenant capability for the default cross-tenant access policy.
-ms.date: 2026-08-07T00:00:00.0000000Z
-ms.localizationpriority: medium
-doc_type: apiPageType
-toc.title: Create Microsoft 365 capability
-locale: en-us
-document_id: 21f9a3ab-bdff-8f26-2249-26c1af94381e
-document_version_independent_id: f0e0f7ed-4c8d-8aaf-2568-506f44b5128e
-original_content_git_url: https://github.com/microsoftgraph/microsoft-graph-docs/blob/live/api-reference/v1.0/api/crosstenantaccesspolicyconfigurationdefault-post-m365capabilities.md
-default_moniker: graph-rest-1.0
-site_name: Docs
-depot_name: MSDN.microsoft-graph-ref
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: api/crosstenantaccesspolicyconfigurationdefault-post-m365capabilities
-moniker_range_name: 107bf06837724705de50667b407c0197
+canonicalUrl: https://learn.microsoft.com/en-us/graph/api/crosstenantaccesspolicyconfigurationdefault-post-m365capabilities?view=graph-rest-1.0
 monikers:
 - graph-rest-1.0
-item_type: Content
-source_path: api-reference/v1.0/api/crosstenantaccesspolicyconfigurationdefault-post-m365capabilities.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/64b65f6c-101f-411a-9b83-9f577fab52d0
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1a667fd1-8145-4b11-af0f-9f5de205a6e5
 platformId: 7f04ee90-f4d3-bb57-9907-e0f3f2037e89
 ---
 
-# Create Microsoft 365 capability for default policy - Microsoft Graph v1.0 | Microsoft Learn
+# Create Microsoft 365 capability for default policy - Microsoft Graph v1.0
 
 Namespace: microsoft.graph
 
@@ -64,7 +19,7 @@ This API is available in the following [national cloud deployments](/en-us/graph
 
 | Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |
 | --- | --- | --- | --- |
-| ✅ | ❌ | ❌ | ❌ |
+| ✅ | ✅ | ✅ | ❌ |
 
 ## Permissions
 
@@ -157,7 +112,31 @@ Content-Type: application/json
 using Microsoft.Graph.Models;
 
 var requestBody = new CrossTenantOpenProfileCard
-{OdataType = "#microsoft.graph.crossTenantOpenProfileCard",InboundAccess = new M365CapabilityInboundAccess{	IsAllowed = true,	ResourceScopes = new M365CapabilityResourceScopes	{		Included = new List<M365CapabilityResourceScope>		{			new M365CapabilityResourceScope			{				ResourceId = "ad4fc698-74dc-4f62-9e71-ba9b591e8e74",				ResourceType = M365ResourceType.Group,			},		},		Excluded = new List<M365CapabilityResourceScope>		{			new M365CapabilityResourceScope			{				ResourceId = "ad4fc698-74dc-4f62-9e71-ba9b591e8e00",				ResourceType = M365ResourceType.Group,			},		},	},},
+{
+	OdataType = "#microsoft.graph.crossTenantOpenProfileCard",
+	InboundAccess = new M365CapabilityInboundAccess
+	{
+		IsAllowed = true,
+		ResourceScopes = new M365CapabilityResourceScopes
+		{
+			Included = new List<M365CapabilityResourceScope>
+			{
+				new M365CapabilityResourceScope
+				{
+					ResourceId = "ad4fc698-74dc-4f62-9e71-ba9b591e8e74",
+					ResourceType = M365ResourceType.Group,
+				},
+			},
+			Excluded = new List<M365CapabilityResourceScope>
+			{
+				new M365CapabilityResourceScope
+				{
+					ResourceId = "ad4fc698-74dc-4f62-9e71-ba9b591e8e00",
+					ResourceType = M365ResourceType.Group,
+				},
+			},
+		},
+	},
 };
 
 // To initialize your graphClient, see https://learn.microsoft.com/en-us/graph/sdks/create-client?from=snippets&tabs=csharp
@@ -174,7 +153,11 @@ var result = await graphClient.Policies.CrossTenantAccessPolicy.Default.M365Capa
 // Code snippets are only available for the latest major version. Current major version is $v1.*
 
 // Dependencies
-import (  "context"  msgraphsdk "github.com/microsoftgraph/msgraph-sdk-go"  graphmodels "github.com/microsoftgraph/msgraph-sdk-go/models"  //other-imports
+import (
+	  "context"
+	  msgraphsdk "github.com/microsoftgraph/msgraph-sdk-go"
+	  graphmodels "github.com/microsoftgraph/msgraph-sdk-go/models"
+	  //other-imports
 )
 
 requestBody := graphmodels.NewM365CapabilityBase()
@@ -189,7 +172,8 @@ m365CapabilityResourceScope.SetResourceId(&resourceId)
 resourceType := graphmodels.GROUP_M365RESOURCETYPE 
 m365CapabilityResourceScope.SetResourceType(&resourceType) 
 
-included := []graphmodels.M365CapabilityResourceScopeable {m365CapabilityResourceScope,
+included := []graphmodels.M365CapabilityResourceScopeable {
+	m365CapabilityResourceScope,
 }
 resourceScopes.SetIncluded(included)
 
@@ -199,7 +183,8 @@ m365CapabilityResourceScope.SetResourceId(&resourceId)
 resourceType := graphmodels.GROUP_M365RESOURCETYPE 
 m365CapabilityResourceScope.SetResourceType(&resourceType) 
 
-excluded := []graphmodels.M365CapabilityResourceScopeable {m365CapabilityResourceScope,
+excluded := []graphmodels.M365CapabilityResourceScopeable {
+	m365CapabilityResourceScope,
 }
 resourceScopes.SetExcluded(excluded)
 inboundAccess.SetResourceScopes(resourceScopes)
@@ -249,7 +234,8 @@ M365CapabilityBase result = graphClient.policies().crossTenantAccessPolicy().def
 # [JavaScript](#tab/javascript)
 ```javascript
 
-const options = {authProvider,
+const options = {
+	authProvider,
 };
 
 const client = Client.init(options);
@@ -275,7 +261,8 @@ const m365CapabilityBase = {
   }
 };
 
-await client.api('/policies/crossTenantAccessPolicy/default/m365Capabilities').post(m365CapabilityBase);
+await client.api('/policies/crossTenantAccessPolicy/default/m365Capabilities')
+	.post(m365CapabilityBase);
 
 ```
 
@@ -333,7 +320,25 @@ from msgraph.generated.models.m365_capability_resource_scopes import M365Capabil
 from msgraph.generated.models.m365_capability_resource_scope import M365CapabilityResourceScope
 from msgraph.generated.models.m365_resource_type import M365ResourceType
 # To initialize your graph_client, see https://learn.microsoft.com/en-us/graph/sdks/create-client?from=snippets&tabs=python
-request_body = CrossTenantOpenProfileCard(odata_type = "#microsoft.graph.crossTenantOpenProfileCard",inbound_access = M365CapabilityInboundAccess(	is_allowed = True,	resource_scopes = M365CapabilityResourceScopes(		included = [			M365CapabilityResourceScope(				resource_id = "ad4fc698-74dc-4f62-9e71-ba9b591e8e74",				resource_type = M365ResourceType.Group,			),		],		excluded = [			M365CapabilityResourceScope(				resource_id = "ad4fc698-74dc-4f62-9e71-ba9b591e8e00",				resource_type = M365ResourceType.Group,			),		],	),),
+request_body = CrossTenantOpenProfileCard(
+	odata_type = "#microsoft.graph.crossTenantOpenProfileCard",
+	inbound_access = M365CapabilityInboundAccess(
+		is_allowed = True,
+		resource_scopes = M365CapabilityResourceScopes(
+			included = [
+				M365CapabilityResourceScope(
+					resource_id = "ad4fc698-74dc-4f62-9e71-ba9b591e8e74",
+					resource_type = M365ResourceType.Group,
+				),
+			],
+			excluded = [
+				M365CapabilityResourceScope(
+					resource_id = "ad4fc698-74dc-4f62-9e71-ba9b591e8e00",
+					resource_type = M365ResourceType.Group,
+				),
+			],
+		),
+	),
 )
 
 result = await graph_client.policies.cross_tenant_access_policy.default.m365_capabilities.post(request_body)
@@ -419,7 +424,26 @@ Content-Type: application/json
 using Microsoft.Graph.Models;
 
 var requestBody = new CrossTenantMigration
-{OdataType = "#microsoft.graph.crossTenantMigration",InboundAccess = new M365CapabilityInboundAccess{	IsAllowed = true,	ResourceScopes = new M365CapabilityResourceScopes	{		Included = new List<M365CapabilityResourceScope>		{			new M365CapabilityResourceScope			{				ResourceId = "ad4fc698-74dc-4f62-9e71-ba9b591e8e74",				ResourceType = M365ResourceType.Group,			},		},		Excluded = new List<M365CapabilityResourceScope>		{		},	},},
+{
+	OdataType = "#microsoft.graph.crossTenantMigration",
+	InboundAccess = new M365CapabilityInboundAccess
+	{
+		IsAllowed = true,
+		ResourceScopes = new M365CapabilityResourceScopes
+		{
+			Included = new List<M365CapabilityResourceScope>
+			{
+				new M365CapabilityResourceScope
+				{
+					ResourceId = "ad4fc698-74dc-4f62-9e71-ba9b591e8e74",
+					ResourceType = M365ResourceType.Group,
+				},
+			},
+			Excluded = new List<M365CapabilityResourceScope>
+			{
+			},
+		},
+	},
 };
 
 // To initialize your graphClient, see https://learn.microsoft.com/en-us/graph/sdks/create-client?from=snippets&tabs=csharp
@@ -436,7 +460,11 @@ var result = await graphClient.Policies.CrossTenantAccessPolicy.Default.M365Capa
 // Code snippets are only available for the latest major version. Current major version is $v1.*
 
 // Dependencies
-import (  "context"  msgraphsdk "github.com/microsoftgraph/msgraph-sdk-go"  graphmodels "github.com/microsoftgraph/msgraph-sdk-go/models"  //other-imports
+import (
+	  "context"
+	  msgraphsdk "github.com/microsoftgraph/msgraph-sdk-go"
+	  graphmodels "github.com/microsoftgraph/msgraph-sdk-go/models"
+	  //other-imports
 )
 
 requestBody := graphmodels.NewM365CapabilityBase()
@@ -451,7 +479,8 @@ m365CapabilityResourceScope.SetResourceId(&resourceId)
 resourceType := graphmodels.GROUP_M365RESOURCETYPE 
 m365CapabilityResourceScope.SetResourceType(&resourceType) 
 
-included := []graphmodels.M365CapabilityResourceScopeable {m365CapabilityResourceScope,
+included := []graphmodels.M365CapabilityResourceScopeable {
+	m365CapabilityResourceScope,
 }
 resourceScopes.SetIncluded(included)
 excluded := []graphmodels.M365CapabilityResourceScopeable {
@@ -501,7 +530,8 @@ M365CapabilityBase result = graphClient.policies().crossTenantAccessPolicy().def
 # [JavaScript](#tab/javascript)
 ```javascript
 
-const options = {authProvider,
+const options = {
+	authProvider,
 };
 
 const client = Client.init(options);
@@ -522,7 +552,8 @@ const m365CapabilityBase = {
   }
 };
 
-await client.api('/policies/crossTenantAccessPolicy/default/m365Capabilities').post(m365CapabilityBase);
+await client.api('/policies/crossTenantAccessPolicy/default/m365Capabilities')
+	.post(m365CapabilityBase);
 
 ```
 
@@ -575,7 +606,21 @@ from msgraph.generated.models.m365_capability_resource_scopes import M365Capabil
 from msgraph.generated.models.m365_capability_resource_scope import M365CapabilityResourceScope
 from msgraph.generated.models.m365_resource_type import M365ResourceType
 # To initialize your graph_client, see https://learn.microsoft.com/en-us/graph/sdks/create-client?from=snippets&tabs=python
-request_body = CrossTenantMigration(odata_type = "#microsoft.graph.crossTenantMigration",inbound_access = M365CapabilityInboundAccess(	is_allowed = True,	resource_scopes = M365CapabilityResourceScopes(		included = [			M365CapabilityResourceScope(				resource_id = "ad4fc698-74dc-4f62-9e71-ba9b591e8e74",				resource_type = M365ResourceType.Group,			),		],		excluded = [		],	),),
+request_body = CrossTenantMigration(
+	odata_type = "#microsoft.graph.crossTenantMigration",
+	inbound_access = M365CapabilityInboundAccess(
+		is_allowed = True,
+		resource_scopes = M365CapabilityResourceScopes(
+			included = [
+				M365CapabilityResourceScope(
+					resource_id = "ad4fc698-74dc-4f62-9e71-ba9b591e8e74",
+					resource_type = M365ResourceType.Group,
+				),
+			],
+			excluded = [
+			],
+		),
+	),
 )
 
 result = await graph_client.policies.cross_tenant_access_policy.default.m365_capabilities.post(request_body)

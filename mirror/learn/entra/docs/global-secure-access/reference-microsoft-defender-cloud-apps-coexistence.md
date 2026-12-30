@@ -1,44 +1,11 @@
 ---
-layout: Conceptual
 title: Global Secure Access and Microsoft Defender for Cloud Apps coexistence - Global Secure Access | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/entra/global-secure-access/reference-microsoft-defender-cloud-apps-coexistence
-uhfHeaderId: MSDocsHeader-Entra
-breadcrumb_path: /entra/breadcrumb/toc.json
-feedback_system: Standard
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-author: kerenSemel
-ms.author: kerensemel
-ms.service: global-secure-access
-manager: dougeby
 description: Learn how to configure Microsoft Entra Internet Access and Microsoft Defender for Cloud Apps side by side without proxying traffic twice.
-ms.topic: reference
-ms.date: 2026-07-31T00:00:00.0000000Z
-ai-usage: ai-assisted
-locale: en-us
-document_id: cd48167e-3c68-92d8-ccd0-52de28385a64
-document_version_independent_id: cd48167e-3c68-92d8-ccd0-52de28385a64
-original_content_git_url: https://github.com/MicrosoftDocs/entra-docs-pr/blob/live/docs/global-secure-access/reference-microsoft-defender-cloud-apps-coexistence.md
-site_name: Docs
-depot_name: MSDN.entra-docs
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: global-secure-access/reference-microsoft-defender-cloud-apps-coexistence
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: docs/global-secure-access/reference-microsoft-defender-cloud-apps-coexistence.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1e69816a-aaaa-474e-a36f-3ec7790fadc3
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/05a837ba-792f-460a-9e68-3842c0ffd1c0
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ae012320-d2b3-47d8-abdc-898a64d069a9
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/6640a16a-1cc5-458f-8945-86702f70af60
+canonicalUrl: https://learn.microsoft.com/en-us/entra/global-secure-access/reference-microsoft-defender-cloud-apps-coexistence
 platformId: 05723d72-eb04-e865-61bb-bf50915c2705
 ---
 
-# Global Secure Access and Microsoft Defender for Cloud Apps coexistence - Global Secure Access | Microsoft Learn
+# Global Secure Access and Microsoft Defender for Cloud Apps coexistence - Global Secure Access
 
 Microsoft provides both a cloud access security broker in Microsoft Defender for Cloud Apps and a secure web gateway in Microsoft Entra Internet Access. Because both technologies can proxy internet-bound traffic, use this article to configure them side by side and avoid proxying traffic more than once.
 
@@ -57,11 +24,11 @@ The Microsoft Entra Internet Access capabilities relevant to Defender for Cloud 
 | Network content filtering and data loss prevention (block or allow by MIME type) | [Configure network content filtering](/en-us/entra/global-secure-access/how-to-network-content-filtering) |
 | Microsoft Purview Data Loss Prevention integration (sensitive information types in file uploads) | [Configure a data loss prevention profile](/en-us/entra/global-secure-access/how-to-full-data-loss-protection) |
 | Netskope Advanced Threat Protection and data loss prevention integration | [Netskope Advanced Threat Protection and data loss prevention integration](/en-us/entra/global-secure-access/concept-netskope-integration) |
-| Cloud firewall (non-HTTP traffic; now scoped to Remote Networks branch internet traffic only) | [Configure cloud firewall](/en-us/entra/global-secure-access/how-to-configure-cloud-firewall) |
+| Cloud firewall (generally available for Windows, iOS, and Android clients; preview for macOS clients; also supports remote networks) | [Configure cloud firewall for clients](how-to-configure-cloud-firewall-clients) and [Configure cloud firewall for remote networks](how-to-configure-cloud-firewall) |
 
 Note
 
-Internet Access currently acquires TCP traffic only. UDP and QUIC aren't yet supported for Internet Access; traffic to UDP ports 80 and 443 isn't tunneled, and clients fall back to HTTPS over TCP. UDP and QUIC are supported for Private Access and Microsoft 365 workloads, but those are outside the scope of this article.
+The Internet Access **Default Acquire** policy acquires TCP traffic on ports 80 and 443. Use **Custom Acquire** to acquire additional TCP or UDP traffic and cloud firewall to allow or block it. Cloud firewall supports QUIC traffic acquisition and blocking, but known client issues can affect QUIC connectivity on some platforms even when a firewall rule allows the traffic. HTTP applications that support fallback can use HTTP/2 or HTTP/1.1 over TCP when QUIC fails; applications without fallback might lose connectivity. For configuration and limitations, see [Configure cloud firewall for clients](how-to-configure-cloud-firewall-clients). UDP and QUIC are supported for Private Access and Microsoft 365 workloads, but those are outside the scope of this article.
 
 ## Summary of Microsoft Defender for Cloud Apps
 

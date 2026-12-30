@@ -1,64 +1,17 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Set up Microsoft Copilot Managed Runtime for Lovable - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/configure-lovable?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
+title: Set up Microsoft Copilot Managed Runtime for Lovable | Microsoft Learn
 description: Configure Microsoft Entra consent, app creation, external artifact deployment, environments, and network access so makers can publish Lovable apps to Microsoft Copilot Managed Runtime.
-ms.topic: how-to
-ms.service: microsoft-365
-ms.subservice: managed-apps-admin
-ms.author: jordanchodak
-manager: alaug
-ms.reviewer: 
-author: jordanchodakWork
-ms.date: 2026-11-17T00:00:00.0000000Z
-locale: en-us
-document_id: 20872c21-5afa-a946-89c4-c6ae5cb6e3cc
-document_version_independent_id: 20872c21-5afa-a946-89c4-c6ae5cb6e3cc
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/manage/apps/configure-lovable.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/manage/apps/configure-lovable
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
-monikers:
-- o365-21vianet
-- o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/manage/apps/configure-lovable.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/46e3c7c4-fe77-4a6e-b40a-44c569819fa5
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57eae307-c3a1-4cac-b645-1a899934bac8
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d0c6fab8-2d7d-4bb0-bf40-589e08d7c132
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ee561821-1ac7-45a8-9409-6ba5eb7a5b97
+canonicalUrl: https://learn.microsoft.com/en-us/copilot/managed-runtime/admin/apps/configure-lovable
 platformId: e5f0ae53-e51c-e87d-f4a1-04e1d55a2670
 ---
 
-# Set up Microsoft Copilot Managed Runtime for Lovable - Microsoft 365 admin | Microsoft Learn
+# Set up Microsoft Copilot Managed Runtime for Lovable
 
 Before makers can publish Lovable projects to Microsoft Copilot Managed Runtime, configure access to Lovable in Microsoft Entra. In each approved environment, you must allow app creation through the Copilot Managed Runtime command-line interface (CLI) setting and allow externally built artifacts. You should also decide where apps are created and validate network access.
 
 This setup enables a third-party authoring and build service to deploy apps into your Microsoft tenant.
 
-This article is for Microsoft tenant and Power Platform administrators. Makers should see [Publish a Lovable app to Microsoft Copilot Managed Runtime](../../../copilot-managed-runtime/publish-from-lovable).
+This article is for Microsoft tenant and Power Platform administrators. Makers should see [Publish a Lovable app to Microsoft Copilot Managed Runtime](../../publish-from-lovable).
 
 Important
 
@@ -208,7 +161,7 @@ Revoking the Lovable integration prevents future access, but it doesn't automati
 
 ## Related information
 
-- [Publish a Lovable app to Microsoft Copilot Managed Runtime](../../../copilot-managed-runtime/publish-from-lovable)
+- [Publish a Lovable app to Microsoft Copilot Managed Runtime](../../publish-from-lovable)
 - [Lovable tenant setup for Microsoft Copilot Managed Runtime](https://docs.lovable.dev/integrations/microsoft-copilot-managed-runtime-tenant-setup)
 - [Copilot Managed Runtime overview and key concepts for admins](./)
 - [Copilot Managed Runtime default governance settings](governance)

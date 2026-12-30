@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Get started with trainable classifiers | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/trainable-classifiers-get-started-with
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-08-21T00:00:00.0000000Z
-audience: Admin
-ms.topic: get-started
-ms.service: purview
-ms.collection:
-- purview-compliance
-- m365solution-mip
-- m365initiative-compliance
-- highpri
-ms.custom: admindeeplinkDEFENDER
-search.appverid:
-- MOE150
-- MET150
 description: A Microsoft Purview classifier is a tool you can train to recognize various types of content by giving it samples to look at. This article shows you how to create and train a custom classifier.
-locale: en-us
-document_id: 35a7dab6-afec-0be6-a495-63f1b89d9180
-document_version_independent_id: 35a7dab6-afec-0be6-a495-63f1b89d9180
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/trainable-classifiers-get-started-with.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: trainable-classifiers-get-started-with
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/trainable-classifiers-get-started-with.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/trainable-classifiers-get-started-with
 platformId: ab1284ba-442b-733a-dadc-1fee8b78c1c3
 ---
 
-# Get started with trainable classifiers | Microsoft Learn
+# Get started with trainable classifiers
 
 A Microsoft Purview trainable classifier is a tool you can train to recognize various types of content by giving it samples to evaluate. Once trained, you can use it to identify items for application of Office sensitivity labels, Communications compliance policies, and retention label policies.
 

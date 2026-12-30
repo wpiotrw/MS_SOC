@@ -1,58 +1,11 @@
 ---
-layout: Conceptual
 title: Use Microsoft Purview APIs for eDiscovery | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-ref-api-guide
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about using Microsoft Purview APIs for eDiscovery tasks and workflows.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-11-17T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-ediscovery
-ms.collection:
-- purview-compliance
-- ediscovery
-search.appverid:
-- SPO160
-- MOE150
-- MET150
-ai-usage: ai-assisted
-ms.custom: sfi-image-nochange
-locale: en-us
-document_id: d8de9a05-09c6-44ed-2df5-0bd9cb55bce2
-document_version_independent_id: d8de9a05-09c6-44ed-2df5-0bd9cb55bce2
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/edisc-ref-api-guide.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: edisc-ref-api-guide
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/edisc-ref-api-guide.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5fc61396-d075-4560-aece-fdbda73d243f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ad9437c1-8cda-4537-ad69-b4b263652e13
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
+canonicalUrl: https://learn.microsoft.com/en-us/purview/edisc-ref-api-guide
 platformId: f43a19d0-da76-df87-c64f-e1fd370a1aed
 ---
 
-# Use Microsoft Purview APIs for eDiscovery | Microsoft Learn
+# Use Microsoft Purview APIs for eDiscovery
 
 The [Microsoft Purview Application Programming Interface](/en-us/purview/developer/microsoft-purview-sdk-documentation-overview) (API) for [eDiscovery](edisc) in [Microsoft Graph](/en-us/graph/overview) enables your organization to automate repetitive tasks and integrate with your existing eDiscovery tools to build repeatable workflows that industry regulations might require. This article provides guidance on how to configure the required prerequisites to enable access to the Microsoft Purview APIs for eDiscovery. This guidance is based on using app-only access to the APIs, with either a client secret or a self-signed certificate to authenticate the requests.
 

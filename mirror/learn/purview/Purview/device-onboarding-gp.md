@@ -1,51 +1,11 @@
 ---
-layout: Conceptual
 title: Onboard Windows 10 and Windows 11 devices via Group Policy | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/device-onboarding-gp
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords: NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-26T00:00:00.0000000Z
-audience: ITPro
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-device-onboarding
-ms.collection:
-- tier1
-- purview-compliance
-ms.custom: admindeeplinkCOMPLIANCE, msecd-doc-authoring-1014
-search.appverid:
-- MET150
 description: Use Group Policy to deploy the configuration package on Windows 10 and Windows 11 devices so that they are onboarded to the service.
-ai-usage: ai-assisted
-locale: en-us
-document_id: c1d92fa9-e730-c695-abd9-01ccabf7ba03
-document_version_independent_id: c1d92fa9-e730-c695-abd9-01ccabf7ba03
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/device-onboarding-gp.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: device-onboarding-gp
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/device-onboarding-gp.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
+canonicalUrl: https://learn.microsoft.com/en-us/purview/device-onboarding-gp
 platformId: f5182323-5e01-efa4-7933-1aa42899908f
 ---
 
-# Onboard Windows 10 and Windows 11 devices via Group Policy | Microsoft Learn
+# Onboard Windows 10 and Windows 11 devices via Group Policy
 
 **Applies to:**
 

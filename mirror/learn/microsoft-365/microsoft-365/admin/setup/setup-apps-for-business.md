@@ -1,86 +1,20 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
 title: Set up Microsoft 365 Apps for business - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/setup/setup-apps-for-business?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- NOCSH
-ms.author: kwekua
-author: kwekuako
-manager: scotv
-ms.date: 2026-04-23T00:00:00.0000000Z
-audience: Admin
-ms.topic: install-set-up-deploy
-ms.service: microsoft-365-business
-ms.localizationpriority: medium
-ms.collection:
-- Tier2
-- scotvorg
-- highpri
-- M365-subscription-management
-- Adm_O365
-- Adm_TOC
-- Adm_O365_Setup
-- TRN_SMB
-- operations-pod
-ms.custom:
-- VSBFY23
-- TRN_M365B
-- OKR_SMB_Videos
-- AdminSurgePortfolio
-- admindeeplinkMAC
-search.appverid:
-- MET150
-- MOE150
-- BEA160
 description: Learn how to set up your Microsoft 365 Apps for business subscription including user management, app installation, and file storage solutions.
-locale: en-us
-document_id: e92d6d38-7da4-341d-7462-b9d6336aad13
-document_version_independent_id: 0dd10346-a372-a383-b178-6f3f26301922
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/setup/setup-apps-for-business.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/setup/setup-apps-for-business
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/setup/setup-apps-for-business?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/setup/setup-apps-for-business.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/3e34b70d-bca0-4369-a01b-71d1edfd427b
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8ca32b3f-fa14-46df-b09a-9c4a591d6396
 platformId: 34455fad-2979-a6bc-dfc5-c05abdcf3743
 ---
 
-# Set up Microsoft 365 Apps for business - Microsoft 365 admin | Microsoft Learn
+# Set up Microsoft 365 Apps for business - Microsoft 365 admin
 
 For more small business content, see [Small business help & learning](https://go.microsoft.com/fwlink/?linkid=2224585).
 
 ## Add users and assign licenses
 
-You can add users in the wizard, but you can also [add users later](../add-users/add-users) in the admin center.
+You can add users in the wizard, but you can also [add users later](/en-us/microsoft-365/identity/add-users) in the admin center.
 
 ::: moniker range="o365-worldwide"
 
@@ -144,7 +78,7 @@ To take a tour of Microsoft 365 and learn how to use all the Microsoft 365 mobil
 
 ## Add a custom domain
 
-You can also add a custom domain, like *contoso.com*, to your account to personalize the emails if you didn't already. For more information, see [add a domain](add-domain).
+You can also add a custom domain, like *contoso.com*, to your account to personalize the emails if you didn't already. For more information, see [add a domain](/en-us/microsoft-365/domains/add-domain).
 
 ## Finish setting up
 

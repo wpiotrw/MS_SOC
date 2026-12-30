@@ -1,71 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
 title: Microsoft 365 for business security best practices - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/security-and-compliance/m365b-security-best-practices?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- CSH
-ms.author: vpattnaik
-author: vpattnai
-manager: dansimp
-audience: Admin
-ms.topic: reference
-ms.service: m365-core
-ms.subservice: security
-ms.date: 2025-08-14T00:00:00.0000000Z
-ms.localizationpriority: medium
-ms.collection:
-- highpri
-- m365-security
-- tier2
-- ContentEnagagementFY23
-- essentials-security
-- trust-pod
-search.appverid:
-- BCS160
-- MET150
-- MOE150
 description: Learn best practices to protect your data using Microsoft 365 Business Basic, Standard, or Premium. Protect devices, email, files, and accounts.
-ms.custom: security
-locale: en-us
-document_id: 6368ffef-d605-5982-1321-980ff56804c6
-document_version_independent_id: 6368ffef-d605-5982-1321-980ff56804c6
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/security-and-compliance/m365b-security-best-practices.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/security-and-compliance/m365b-security-best-practices
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/security-and-compliance/m365b-security-best-practices?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/security-and-compliance/m365b-security-best-practices.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/82f69bd7-5cb0-4163-9fd6-9103bb1a8352
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/f003597a-dab2-429a-8639-1d2acd9c0371
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
 platformId: d095ea79-3c55-1fd0-b0a0-d0215fb9280e
 ---
 
-# Microsoft 365 for business security best practices - Microsoft 365 admin | Microsoft Learn
+# Microsoft 365 for business security best practices - Microsoft 365 admin
 
 Tip
 
@@ -92,8 +35,8 @@ The following table summarizes how to secure your data using Microsoft 365 for b
 | Best practices and capabilities | BusinessBasic | BusinessStandard | BusinessPremium |
 | --- | --- | --- | --- |
 | **1. Use multi-factor authentication** (MFA), also known as two-step verification: |  |  |  |
-| [Security defaults](set-up-multi-factor-authentication#manage-security-defaults) is on by default and is suitable for most organizations. | ✔ | ✔ | ✔ |
-| Use [Conditional Access](set-up-multi-factor-authentication#manage-conditional-access-policies) for more stringent requirements. |  |  | ✔ |
+| [Security defaults](/en-us/microsoft-365/security/set-up-multi-factor-authentication#manage-security-defaults) is on by default and is suitable for most organizations. | ✔ | ✔ | ✔ |
+| Use [Conditional Access](/en-us/microsoft-365/security/set-up-multi-factor-authentication#manage-conditional-access-policies) for more stringent requirements. |  |  | ✔ |
 | **2. Protect admin accounts**. See [Admin account security in Microsoft 365 for business](m365b-account-security-admins). | ✔ | ✔ | ✔ |
 | **3. Use preset security policies**. See [Preset security policies in cloud organizations](/en-us/defender-office-365/preset-security-policies) and [Determine your threat policy strategy](/en-us/defender-office-365/mdo-deployment-guide#determine-your-threat-policy-strategy). |  |  |  |
 | [Built-in security features for all cloud mailboxes](/en-us/defender-office-365/eop-about). Includes: Anti-spam, anti-malware, and anti-phishing (spoof) protection. | ✔ | ✔ | ✔ |

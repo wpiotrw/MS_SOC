@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about auto-expanding archiving | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/autoexpanding-archiving
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: TracyP
-author: MSFTTracyP
-ms.reviewer: sspandey11
-manager: laurawi
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1017
-audience: Admin
-ms.topic: overview
-ms.service: purview
-ms.subservice: purview-mailboxes
-ms.collection:
-- purview-compliance
-search.appverid:
-- MOE150
-- MET150
-ms.assetid: 37cdbb02-a24a-4093-8bdb-2a7f0b3a19ee
 description: Learn about auto-expanding archiving, which provides additional archive storage for Exchange Online mailboxes.
-locale: en-us
-document_id: 40906380-b761-8e76-a010-f5b3d11987b6
-document_version_independent_id: 40906380-b761-8e76-a010-f5b3d11987b6
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/autoexpanding-archiving.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: autoexpanding-archiving
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/autoexpanding-archiving.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
+canonicalUrl: https://learn.microsoft.com/en-us/purview/autoexpanding-archiving
 platformId: 075bd32c-a5b2-acc3-82e5-0b991d505d7e
 ---
 
-# Learn about auto-expanding archiving | Microsoft Learn
+# Learn about auto-expanding archiving
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

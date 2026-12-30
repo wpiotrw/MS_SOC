@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about Microsoft Sentinel in Microsoft Purview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/purview-sentinel
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn about Microsoft Sentinel integration for data risk graphs in Microsoft Purview.
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-08-27T00:00:00.0000000Z
-ms.service: purview
-audience: Admin
-ms.topic: concept-article
-ms.collection:
-- purview-compliance
-- essentials-manage
-ms.custom:
-- admindeeplinkCOMPLIANCE
-- admindeeplinkEXCHANGE
-- sfi-image-nochange
-- msecd-doc-authoring-1024
-ai-usage: ai-assisted
-locale: en-us
-document_id: edc96460-9cfb-2d1e-5ae1-d9de7eb1cdaf
-document_version_independent_id: edc96460-9cfb-2d1e-5ae1-d9de7eb1cdaf
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/purview-sentinel.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: purview-sentinel
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/purview-sentinel.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8a94907f-2511-4271-b5ca-ec7f2e75067c
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8f37329d-5c2f-4d50-b9b8-aa5cf54dbffe
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bffa8e88-f633-409d-a24d-083bdbc68872
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e13db295-3de6-46d5-bcdf-8785a76e3843
+canonicalUrl: https://learn.microsoft.com/en-us/purview/purview-sentinel
 platformId: 09cd8b6f-1f7e-0674-a3da-2522cf109f96
 ---
 
-# Learn about Microsoft Sentinel in Microsoft Purview | Microsoft Learn
+# Learn about Microsoft Sentinel in Microsoft Purview
 
 [Microsoft Sentinel](/en-us/azure/sentinel/overview) is a scalable, cloud-native security information and event management (SIEM) solution that delivers cost-efficient security across multicloud and multiplatform environments with built-in AI, automation, threat intelligence, and a modern data lake and graph architecture. The Microsoft Sentinel [data lake](/en-us/azure/sentinel/datalake/sentinel-lake-overview) and [graph](/en-us/azure/sentinel/datalake/sentinel-graph-overview) are tenant-wide repositories for collecting, storing, and managing large volumes of security-related data from various sources. These solutions integrate with Microsoft Purview solutions and support data risk graphs.
 

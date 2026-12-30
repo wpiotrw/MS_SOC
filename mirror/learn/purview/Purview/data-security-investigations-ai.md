@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about AI analysis in Data Security Investigations | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-investigations-ai
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Discover how AI analysis in Data Security Investigations enhances security workflows with tools like vector search, categorization, and examination.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-06-11T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-data-security-investigations
-ms.collection:
-- purview-compliance
-- data-security-investigations
-search.appverid:
-- MOE150
-- MET150
-f1.keywords:
-- NOCSH
-ai-usage: ai-assisted
-locale: en-us
-document_id: a6a1b30b-06eb-6e62-b0c5-153244b2de61
-document_version_independent_id: a6a1b30b-06eb-6e62-b0c5-153244b2de61
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/data-security-investigations-ai.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: data-security-investigations-ai
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/data-security-investigations-ai.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae
+canonicalUrl: https://learn.microsoft.com/en-us/purview/data-security-investigations-ai
 platformId: f111c7b2-2970-42f1-d0e9-616effb49aa7
 ---
 
-# Learn about AI analysis in Data Security Investigations | Microsoft Learn
+# Learn about AI analysis in Data Security Investigations
 
 Important
 

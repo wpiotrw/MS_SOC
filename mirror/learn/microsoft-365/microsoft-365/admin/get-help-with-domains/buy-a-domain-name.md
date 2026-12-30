@@ -1,83 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Buy a Domain Name in Microsoft 365 - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/get-help-with-domains/buy-a-domain-name?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- NOCSH
-ms.author: frankroj
-author: frankroj
-manager: dansimp
-ms.date: 2026-05-08T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: m365-core
-ms.subservice: domains
-ms.localizationpriority: medium
-ms.collection:
-- Tier2
-- scotvorg
-- highpri
-- M365-subscription-management
-- Adm_O365
-- Adm_TOC
-- Adm_O365_Setup
-- operations-pod
-ms.custom:
-- VSBFY23
-- AdminSurgePortfolio
-- AdminTemplateSet
-- domains
-search.appverid:
-- BCS160
-- MET150
-- MOE150
-- GEA150
-ms.assetid: 1561140a-16a9-4a02-822d-a989250e479d
+title: Buy a Domain Name in Microsoft 365 | Microsoft Learn
 description: Buy a domain name in Microsoft 365 admin center with our step-by-step guide. Explore available top-level domains and start building your brand today.
-locale: en-us
-document_id: fb572a6e-0bd1-9609-4cbe-021deb497da7
-document_version_independent_id: 7f82b19b-d569-c955-2e2d-20ec3112b3ad
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/get-help-with-domains/buy-a-domain-name.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/get-help-with-domains/buy-a-domain-name
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/domains/buy-a-domain-name?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/get-help-with-domains/buy-a-domain-name.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f
-2PlusCloud:
-- Azure
-- M365
-- Power
-platformId: 2c8b438c-4114-c506-55ce-d2697d74b80d
+platformId: c1872291-5013-4d60-01af-a5b1716f3ce7
 ---
 
-# Buy a Domain Name in Microsoft 365 - Microsoft 365 admin | Microsoft Learn
+# Buy a Domain Name in Microsoft 365
 
 This article explains how to buy a new domain name for your Microsoft 365 organization. It covers where to buy a domain in the Microsoft 365 admin center, including which top-level domains are available.
 
@@ -166,7 +97,7 @@ After you register your domain (at a domain registrar), sign in to Microsoft 365
 
 ## Support
 
-If you don't find what you're looking for, check the [**Domains FAQ**](../setup/domains-faq).
+If you don't find what you're looking for, check the [**Domains FAQ**](domains-faq).
 
 Tip
 

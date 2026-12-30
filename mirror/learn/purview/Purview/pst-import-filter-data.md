@@ -1,50 +1,11 @@
 ---
-layout: Conceptual
 title: Filter data when importing PST files | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/pst-import-filter-data
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to filter data using the intelligent import feature in the Microsoft 365 import service when you import PST files to Microsoft 365.
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.date: 2026-04-06T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-exchange-legacy
-ms.collection:
-- purview-compliance
-- import
-search.appverid:
-- MOE150
-- MET150
-ai-usage: ai-assisted
-locale: en-us
-document_id: 2cbe77aa-aa5c-bd31-3f48-be2016f531ac
-document_version_independent_id: 2cbe77aa-aa5c-bd31-3f48-be2016f531ac
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/pst-import-filter-data.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: pst-import-filter-data
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/pst-import-filter-data.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
+canonicalUrl: https://learn.microsoft.com/en-us/purview/pst-import-filter-data
 platformId: 66d63c34-b030-88e9-98d0-5ba65290bb00
 ---
 
-# Filter data when importing PST files | Microsoft Learn
+# Filter data when importing PST files
 
 Note
 

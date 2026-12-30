@@ -1,72 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Prepare for Microsoft 365 updates with Message center - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/message-center?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- CSH
-ms.author: mabond
-author: mkbond007
-manager: dansimp
-ms.date: 2026-10-02T00:00:00.0000000Z
-ms.reviewer: brimcg
-audience: Admin
-ms.topic: how-to
-ms.service: m365-core
-ms.subservice: change-management
-ms.localizationpriority: medium
-search.appverid: MET150
-ms.collection:
-- Tier2
-- M365-subscription-management
-- Adm_O365
-- change-management
-ms.custom:
-- AdminSurgePortfolio
-- okr_smb
-- AdminTemplateSet
+title: Prepare for Microsoft 365 updates with Message center | Microsoft Learn
 description: Get an overview of Microsoft 365 Message center and its role in tracking new and changed features and other important announcements.
-locale: en-us
-document_id: 683c2277-5fcc-a67f-4b6f-3f88f49c3beb
-document_version_independent_id: 683c2277-5fcc-a67f-4b6f-3f88f49c3beb
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/manage/message-center.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/manage/message-center
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/change-management/message-center?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/manage/message-center.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f
 platformId: c15b84a1-be73-c78f-6122-8d2e5c0cffa8
 ---
 
-# Prepare for Microsoft 365 updates with Message center - Microsoft 365 admin | Microsoft Learn
+# Prepare for Microsoft 365 updates with Message center
 
 The Microsoft 365 Message center helps IT admins track upcoming changes, feature updates, and required actions across services. Use Message center to plan for change, prevent disruptions, and stay informed about Microsoft 365 updates that affect your organization.
 
@@ -163,7 +105,7 @@ For more information about roles and permissions for Message center, see [Admin 
 
 ### Display messages in your preferred language
 
-We use machine translation to automatically display messages in your preferred language. Read [Language translation for Message center posts](language-translation-for-message-center-posts) for more information on how to set your language.
+We use machine translation to automatically display messages in your preferred language. Read [Language translation for Message center posts](/en-us/microsoft-365/enterprise/view-service-health) for more information on how to set your language.
 
 Note
 
@@ -173,7 +115,7 @@ The weekly digest and any posts that are emailed are sent in English-only. Recip
 
 When you open a message center post, we tell you the number of users who have been using that Microsoft 365 app or service in the **Service & monthly active users** section. The numbers are for the last 28 days. This info can help you prioritize which changes you should work on.
 
-![Screenshot: Showing the Microsoft Teams Chat density page in the message center post with monthly active user data.](../../media/msgctr-mau-teams.png)
+![Screenshot: Showing the Microsoft Teams Chat density page in the message center post with monthly active user data.](media/message-center/msgctr-mau-teams.png)
 
 The number of monthly users applies to all users who have been using that Microsoft 365 app or service on any device.
 
@@ -229,9 +171,9 @@ The following admin roles don't have access to the Message center:
 
 Important
 
-Microsoft recommends that you use roles with the fewest permissions. Using roles with the fewest permissions helps improve security for your organization. Global Administrator is a highly privileged role that should be limited to emergency scenarios when you can't use an existing role. For more information, see [About administrator roles in the Microsoft 365 admin center](/en-us/microsoft-365/admin/add-users/about-admin-roles).
+Microsoft recommends that you use roles with the fewest permissions. Using roles with the fewest permissions helps improve security for your organization. Global Administrator is a highly privileged role that should be limited to emergency scenarios when you can't use an existing role. For more information, see [About administrator roles in the Microsoft 365 admin center](../admin-center/about-admin-roles).
 
-For more information about admin roles, see [About administrator roles in the Microsoft 365 admin center](/en-us/microsoft-365/admin/add-users/about-admin-roles).
+For more information about admin roles, see [About administrator roles in the Microsoft 365 admin center](../admin-center/about-admin-roles).
 
 ## Give feedback on a post
 
@@ -287,13 +229,13 @@ A lot of actionable information about changes to Microsoft 365 services arrives 
 
 ## Set language translation for Message center posts
 
-To learn how to set your language preferences to enable machine translation for Message center posts, see [Language translation for Message center posts](language-translation-for-message-center-posts).
+To learn how to set your language preferences to enable machine translation for Message center posts, see [Language translation for Message center posts](/en-us/microsoft-365/enterprise/view-service-health).
 
 ## Work with service communications API in Microsoft Graph
 
 If you'd like to program an alternative way to get real-time service health information and Message center communications, see [Working with service communications API in Microsoft Graph](/en-us/graph/api/resources/service-communications-api-overview).
 
-For AI-powered workflows, you can also use Microsoft MCP Server for Enterprise. For more information, see [Overview of Microsoft MCP Server for Enterprise](/en-us/graph/mcp-server/overview).
+For AI-powered workflows, you can also use Microsoft MCP Server for IT Admins. For more information, see [Overview of Microsoft MCP Server for IT Admins](/en-us/graph/mcp-server/overview).
 
 ## Unsubscribe from Message center emails
 
@@ -306,4 +248,4 @@ For AI-powered workflows, you can also use Microsoft MCP Server for Enterprise. 
 
 ## Scroll messages in the message pane
 
-When you open a message in a reading pane, you can use the **Up** and **Down**![](../../media/updownarrows.png) arrows on the top of the pane to move to the next, or the previous message in the list.
+When you open a message in a reading pane, you can use the **Up** and **Down**![](media/message-center/updownarrows.png) arrows on the top of the pane to move to the next, or the previous message in the list.

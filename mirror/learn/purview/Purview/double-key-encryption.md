@@ -1,51 +1,11 @@
 ---
-layout: Conceptual
 title: Double Key Encryption (DKE) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/double-key-encryption
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Double Key Encryption helps you to protect highly sensitive data while maintaining control of your key.
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-10-27T00:00:00.0000000Z
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-encryption
-audience: Admin
-ms.reviewer: esaggese
-ms.collection:
-- purview-compliance
-ms.custom: admindeeplinkCOMPLIANCE
-locale: en-us
-document_id: 45266846-5305-7de3-1f25-d84ef8b626db
-document_version_independent_id: 45266846-5305-7de3-1f25-d84ef8b626db
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/double-key-encryption.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: double-key-encryption
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/double-key-encryption.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e93f3d5f-c77d-4365-a7fb-c9f2234416c7
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/62e8d07a-cc62-4934-b30b-e168a571e51d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/double-key-encryption
 platformId: 266feb33-cc16-f072-8357-b4bb7d8026bd
 ---
 
-# Double Key Encryption (DKE) | Microsoft Learn
+# Double Key Encryption (DKE)
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

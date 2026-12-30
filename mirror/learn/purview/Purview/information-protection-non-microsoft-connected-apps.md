@@ -1,47 +1,11 @@
 ---
-layout: Conceptual
 title: Use Microsoft Purview sensitivity label policies for non-Microsoft connected apps (preview) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/information-protection-non-microsoft-connected-apps
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: v-reezaali
-author: ReezaAli149
-manager: laurawi
-ms.date: 2026-08-26T00:00:00.0000000Z
-audience: ITPro
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-information-protection
-ms.collection:
-- purview-compliance
-search.appverid:
-- MET150
-ms.custom: seo-marvel-apr2021
 description: Learn how to use auto-labeling policies in Microsoft Purview to protect sensitive data at rest in non-Microsoft connected apps like Box and Google Workspace.
-ai-usage: ai-assisted
-locale: en-us
-document_id: 5a6271e9-3918-9baf-7662-da72132ba0be
-document_version_independent_id: 5a6271e9-3918-9baf-7662-da72132ba0be
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/information-protection-non-microsoft-connected-apps.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: information-protection-non-microsoft-connected-apps
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/information-protection-non-microsoft-connected-apps.md
+canonicalUrl: https://learn.microsoft.com/en-us/purview/information-protection-non-microsoft-connected-apps
 platformId: ccb56ca8-b885-7556-4a45-723e47771573
 ---
 
-# Use Microsoft Purview sensitivity label policies for non-Microsoft connected apps (preview) | Microsoft Learn
+# Use Microsoft Purview sensitivity label policies for non-Microsoft connected apps (preview)
 
 Important
 

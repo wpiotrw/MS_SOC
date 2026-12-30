@@ -1,53 +1,11 @@
 ---
-layout: Conceptual
 title: Get Started with EDM SITs in Microsoft Purview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-get-started-exact-data-match-based-sits-overview
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-sensitive-information-types
-ms.date: 2026-06-22T00:00:00.0000000Z
-ms.collection:
-- highpri
-- purview-compliance
-search.appverid:
-- MOE150
-- MET150
 description: Understand exact data match classifiers and compare the new and classic creation experiences in Microsoft Purview. See permissions, licensing, and supported regions.
-ms.custom: msecd-doc-authoring-1014, seo-marvel-apr2020, sfi-ga-nochange
-ai-usage: ai-assisted
-locale: en-us
-document_id: 4f4ba8c3-a9f7-ff60-ef87-44be6112e833
-document_version_independent_id: 4f4ba8c3-a9f7-ff60-ef87-44be6112e833
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-get-started-exact-data-match-based-sits-overview.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-get-started-exact-data-match-based-sits-overview
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-get-started-exact-data-match-based-sits-overview.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-get-started-exact-data-match-based-sits-overview
 platformId: 9e015556-1fb6-9c1c-2995-b92f370cae2b
 ---
 
-# Get Started with EDM SITs in Microsoft Purview | Microsoft Learn
+# Get Started with EDM SITs in Microsoft Purview
 
 Creating an exact data match (EDM) sensitive information type (SIT) and making it available is a multiphase process. You can use the *new experience*, *classic experience*, or PowerShell. This article helps Microsoft Purview administrators compare the new and classic experiences and choose the right one for their needs. Before you begin, review the supported regions and required licenses and permissions.
 

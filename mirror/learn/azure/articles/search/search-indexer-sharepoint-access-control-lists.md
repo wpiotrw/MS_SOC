@@ -1,58 +1,11 @@
 ---
-layout: Conceptual
 title: Use a SharePoint Indexer to Ingest Permission Metadata - Foundry IQ (Azure AI Search) | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/search/search-indexer-sharepoint-access-control-lists
-breadcrumb_path: ../breadcrumb/azure-ai/toc.json
-feedback_help_link_url: https://learn.microsoft.com/en-us/answers/tags/109/azure-cognitive-search
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/9325d19e-0225-ec11-b6e6-000d3a4f07b8
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure-ai-foundry
-ms.suite: office
-author: gmndrg
-learn_banner_products:
-- azure
-manager: mcleans
-ms.author: gimondra
-ms.collection: ce-skilling-ai-copilot
-ms.update-cycle: 90-days
 description: Learn how to configure Foundry IQ (Azure AI Search) indexers for ingesting Access Control Lists (ACLs) from SharePoint in Microsoft 365 files.
-ms.reviewer: gimondra
-ms.service: azure-ai-search
-ms.topic: how-to
-ms.date: 2026-11-24T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: doc-kit-assisted
-locale: en-us
-document_id: f9de8949-9879-59bf-1266-4b63986fc0b5
-document_version_independent_id: 65581542-b78b-ea50-8aff-c2ccf4411dd6
-original_content_git_url: https://github.com/MicrosoftDocs/azure-ai-docs-pr/blob/live/articles/search/search-indexer-sharepoint-access-control-lists.md
-site_name: Docs
-depot_name: Learn.azure-ai
-page_type: conceptual
-toc_rel: toc.json
-asset_id: search/search-indexer-sharepoint-access-control-lists
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/search/search-indexer-sharepoint-access-control-lists.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/9d7be3ef-f27c-4c7f-9eba-67c3cd429995
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/57eae307-c3a1-4cac-b645-1a899934bac8
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/feeb50f3-b677-44f9-b3a6-5f2f58182b0d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ee561821-1ac7-45a8-9409-6ba5eb7a5b97
+canonicalUrl: https://learn.microsoft.com/en-us/azure/search/search-indexer-sharepoint-access-control-lists
 platformId: b627f995-400c-06b1-480e-3bcd9f1cebb2
 ---
 
-# Use a SharePoint Indexer to Ingest Permission Metadata - Foundry IQ (Azure AI Search) | Microsoft Learn
+# Use a SharePoint Indexer to Ingest Permission Metadata - Foundry IQ (Azure AI Search)
 
 Note
 
@@ -68,7 +21,7 @@ Indexed permission filtering isn't a live evaluation of the complete SharePoint 
 
 ## Prerequisites
 
-- [Foundry IQ](search-create-service-portal) on a billable tier (Basic or higher) in any region.
+- [Foundry IQ](search-create-service-portal) on Serverless or the Dedicated Basic tier or higher in any region.
 - SharePoint in Microsoft 365 sites, libraries, folders, and files with configured permissions.
 - Complete all configuration steps in the [SharePoint indexer documentation](search-how-to-index-sharepoint-online), applying the ACL-specific requirements described in this article.
 - Configure Microsoft Entra application permissions and a credential appropriate for your scenario. See Permissions by ACL scenario. ACL ingestion requires application permissions. Delegated permissions aren't supported. For the application vs delegated decision, see [Choose your permissions setup](search-how-to-index-sharepoint-online#choose-your-permissions-setup).
@@ -88,14 +41,15 @@ Note
 
     - [SharePoint Information Management policies](/en-us/sharepoint/intro-to-info-mgmt-policies) applicable to user access. The system doesn't evaluate, ingest, or honor these policies at query time.
     - [Shareable links](/en-us/sharepoint/shareable-links-anyone-specific-people-organization) scoped to "Anyone" or "People in your organization," and sharing-link expiration enforcement. Use supported explicit user or group assignments, including supported inherited assignments. Expiration of a sharing link doesn't revoke a separate explicit grant.
-- Nested group membership supports up to five levels. A separate site-level limit applies when more than 10,000 applicable Microsoft Entra group principals require nested resolution. See Supported group relationships.
+- Microsoft Entra groups nested within SharePoint site groups aren't supported at this time. Members of those Entra groups don't receive access through the SharePoint group. Nested Microsoft Entra group membership supports up to five levels when the outermost Entra group is assigned directly to the item. See Supported group relationships.
 - The following features aren't supported with SharePoint ACL ingestion:
 
     - [Custom Web API skill](cognitive-search-custom-skill-web-api)
     - [Knowledge store](knowledge-store-concept-intro), including the asset store required for [image serving (preview)](agentic-retrieval-how-to-image-serving) in agentic retrieval. Therefore, image serving isn't supported for knowledge sources that ingest SharePoint ACLs.
     - [Indexer enrichment cache](enrichment-cache-how-to-configure)
     - [Debug sessions](cognitive-search-debug-session)
-- Chat Completion enrichment has [endpoint and permission restrictions](cognitive-search-skill-genai-prompt#restrictions-with-sharepoint-permissions) when SharePoint ACL ingestion is enabled.
+- SharePoint Online uses public endpoints even when the indexer runs in the private environment. In that environment, the indexer can use a [shared private link to API Management Premium v2](search-how-to-configure-azure-openai-api-management#configure-private-connectivity) for supported calls, such as embeddings.
+- The GenAI Prompt (Chat Completion) skill doesn't support API Management endpoints when SharePoint ACL ingestion is enabled. See [Restrictions with ACL ingestion](cognitive-search-skill-genai-prompt#restrictions-with-acl-ingestion).
 
 ## Support for the SharePoint permission model
 
@@ -117,19 +71,19 @@ Permission ingestion supports the following subset of the SharePoint permission 
 
 ### Supported group relationships
 
-Supported group resolution includes Microsoft Entra groups nested within SharePoint site groups, up to five nested group levels.
+Group resolution supports users who are direct members of a SharePoint site group and Microsoft Entra groups assigned directly to the item, including nested Entra group membership within five levels. Microsoft Entra groups nested within SharePoint site groups aren't supported at this time.
 
 | Permission relationship | Supported | Guidance |
 | --- | --- | --- |
 | **User or Microsoft Entra group assigned directly to the SharePoint item** | Yes | The indexer stores the user or Microsoft Entra group object ID in the item's permission metadata. |
 | **User reaches an assigned Microsoft Entra group through nested Microsoft Entra groups** | Yes, within five levels | Membership beyond the supported depth doesn't grant access through that path. |
 | **User assigned directly to a SharePoint site group that has access to the item** | Yes | Configure SharePoint groups support. |
-| **Microsoft Entra group nested within a SharePoint group** | Yes, within five levels | Configure SharePoint groups support. The site-level principal limit below also applies. |
-| **Membership path requiring more than five nested group levels** | No | If this is the user's only permission path, access is denied. A separate supported direct or within-limit grant can still grant access. |
+| **Microsoft Entra group nested within a SharePoint group** | No | Not supported at this time. Members of the Entra group don't receive access through the SharePoint group. Assign the Entra group directly to the item, or add the users directly to the SharePoint group. |
+| **Membership path requiring more than five nested Microsoft Entra group levels** | No | If this is the user's only permission path, access is denied. A separate supported grant can still grant access. |
 
-For example, consider a SharePoint group that has access to an item. Entra group G1 is a member of that SharePoint group; G2 is a member of G1, continuing through G6. A user who is a direct member of G1, G2, G3, G4, or G5 can receive access through the corresponding one-to-five-level path. Membership only in G6 doesn't grant access through this chain. A separate direct assignment to the user is evaluated independently.
+For example, consider an item that Entra group G1 is assigned to directly. G2 is a member of G1, continuing through G6. A user who is a direct member of G1, G2, G3, G4, or G5 can receive access through the corresponding one-to-five-level path. Membership only in G6 doesn't grant access through this chain. If G1 is instead a member of a SharePoint group that has access to the item, none of these users receive access through that SharePoint group. A separate direct assignment to the user is evaluated independently.
 
-If a site has more than 10,000 applicable Microsoft Entra group principals for nested resolution, those nested memberships aren't resolved. Separate supported grants, such as direct user assignments or direct SharePoint group membership, can still apply. This threshold counts applicable Entra site principals, not the user's groups, SharePoint groups, indexed sites, or nesting depth. Exactly 10,000 isn't excluded by this threshold alone. For missing results, see [Troubleshoot SharePoint permission filtering](troubleshoot-sharepoint-query-permission-filtering).
+For missing results, see [Troubleshoot SharePoint permission filtering](troubleshoot-sharepoint-query-permission-filtering).
 
 ## How hierarchical permissions are evaluated
 
@@ -359,6 +313,10 @@ Compare permitted and denied test-user results by using [query troubleshooting c
 ## Configure SharePoint groups support
 
 The SharePoint indexer can ingest SharePoint site group permissions (Owners, Members, Visitors, and custom site groups) for query-time filtering. The indexer emits SharePoint group IDs in the `metadata_group_ids` field with the `spg:` prefix to distinguish them from Microsoft Entra group object IDs.
+
+Note
+
+SharePoint group resolution applies to users who are direct members of a SharePoint site group. Microsoft Entra groups nested within SharePoint site groups aren't supported at this time. See Supported group relationships.
 
 After configuring ACL ingestion, use these steps to add SharePoint site group resolution to your index and query configuration.
 

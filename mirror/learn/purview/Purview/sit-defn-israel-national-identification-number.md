@@ -1,49 +1,11 @@
 ---
-layout: Conceptual
 title: Israel National ID entity definition | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-israel-national-identification-number
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: None
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2024-01-16T00:00:00.0000000Z
-audience: Admin
-search.appverid: MET150
-ms.topic: reference
-ms.service: purview
-ms.subservice: purview-sit-definitions
-ms.collection:
-- purview-compliance
-recommendations: false
 description: Israel National ID sensitive information type entity definition.
-locale: en-us
-document_id: a73ed287-c6ee-c922-2923-1ab1a2ecbd80
-document_version_independent_id: a73ed287-c6ee-c922-2923-1ab1a2ecbd80
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/sit-defn-israel-national-identification-number.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: sit-defn-israel-national-identification-number
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/sit-defn-israel-national-identification-number.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/540ac133-a371-4dbb-8f94-28d6cc77a70b
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/60bfc045-f127-4841-9d00-ea35495a5800
+canonicalUrl: https://learn.microsoft.com/en-us/purview/sit-defn-israel-national-identification-number
 platformId: 99285688-de9b-3fd7-6938-4c38f96999fe
 ---
 
-# Israel National ID entity definition | Microsoft Learn
+# Israel National ID entity definition
 
 ## Format
 

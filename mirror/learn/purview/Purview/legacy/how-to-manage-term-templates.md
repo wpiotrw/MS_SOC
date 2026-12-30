@@ -1,45 +1,11 @@
 ---
-layout: Conceptual
 title: How to manage term templates for business glossary | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-manage-term-templates
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
 description: Learn how to manage term templates for business glossary in a Microsoft Purview Data Catalog.
-author: chvukosw
-ms.author: chvukosw
-manager: laurawi
-ms.reviewer: nayenama
-ms.service: purview
-ms.subservice: purview-data-governance-classic
-ms.topic: how-to
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-locale: en-us
-document_id: be3391ab-4e29-b640-32e9-b99b62377c37
-document_version_independent_id: be3391ab-4e29-b640-32e9-b99b62377c37
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/legacy/how-to-manage-term-templates.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: ../toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: legacy/how-to-manage-term-templates
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/legacy/how-to-manage-term-templates.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/legacy/how-to-manage-term-templates
 platformId: 246ffc59-4015-6fa4-85bf-be0f4b72725b
 ---
 
-# How to manage term templates for business glossary | Microsoft Learn
+# How to manage term templates for business glossary
 
 Important
 

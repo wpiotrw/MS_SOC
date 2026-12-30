@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Connectivity Policy CSP | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-connectivity
-recommendations: true
-adobe-target: true
-ms.collection:
-- tier2
-breadcrumb_path: /windows/resources/breadcrumb/toc.json
-uhfHeaderId: MSDocsHeader-Windows
-audience: ITPro
-ms.service: windows-client
-ms.subservice: itpro-manage
-ms.topic: generated-reference
-ms.author: odocspr
-author: officedocspr5
-manager: bpardi
-feedback_system: Standard
-feedback_product_url: https://support.microsoft.com/windows/send-feedback-to-microsoft-with-the-feedback-hub-app-f59187f8-8739-22d6-ba93-f66612949332
 description: Learn more about the Connectivity Area in Policy CSP.
-ms.date: 2026-10-14T00:00:00.0000000Z
-locale: en-us
-document_id: 2e70a68f-210c-b27a-3224-2cfd80028e60
-document_version_independent_id: c6a94ff0-9ab2-cd09-c053-e09304d0d16a
-original_content_git_url: https://github.com/MicrosoftDocs/windows-docs-pr/blob/live/windows/client-management/mdm/policy-csp-connectivity.md
-site_name: Docs
-depot_name: TechNet.win-client-management
-page_type: conceptual
-toc_rel: toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/TechNet.win-client-management/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: mdm/policy-csp-connectivity
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: windows/client-management/mdm/policy-csp-connectivity.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/e0ffb20c-01c6-407b-a9bd-29111652a1dc
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://authoring-docs-microsoft.poolparty.biz/devrel/3904bce4-d817-48cf-85fd-b6146fca83b7
+canonicalUrl: https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-connectivity
 platformId: 5f31d39e-b5e6-16a7-4441-55bcd15b7c0f
 ---
 
-# Connectivity Policy CSP | Microsoft Learn
+# Connectivity Policy CSP
 
 Tip
 
@@ -198,6 +157,40 @@ This policy requires reboot to take effect. Allows IT Admins the ability to disa
 | --- | --- |
 | 0 | Disable (CDP service not available). |
 | 1 (Default) | Allow (CDP service available). |
+
+## AllowNetworkSpeedTest
+
+| Scope | Editions | Applicable OS |
+| --- | --- | --- |
+| ✅ Device  ❌ User | ✅ Pro  ✅ Enterprise  ✅ Education  ✅ IoT Enterprise / IoT Enterprise LTSC | ✅ Windows Insider Preview |
+
+```Device
+./Device/Vendor/MSFT/Policy/Config/Connectivity/AllowNetworkSpeedTest
+```
+
+Controls the availability of the integrated network Speed Test experience. The Speed Test entry points, including the Quick Settings tile, the network flyout footer buttons, and related commands, can be enabled (1) or disabled (0). A change to this setting takes effect after the device is restarted or the user signs out and back in. This policy has no effect on a user running a speed test manually in a browser or app, and it's independent of the AllowOnlineTips policy. The default value is enabled (1).
+
+**Description framework properties**:
+
+| Property name | Property value |
+| --- | --- |
+| Format | `int` |
+| Access Type | Add, Delete, Get, Replace |
+| Default Value | 1 |
+
+**Allowed values**:
+
+| Value | Description |
+| --- | --- |
+| 0 | The integrated Speed Test experience is unavailable. All Speed Test entry points are suppressed. |
+| 1 (Default) | The integrated Speed Test experience is available. |
+
+**Group policy mapping**:
+
+| Name | Value |
+| --- | --- |
+| Name | AllowNetworkSpeedTest |
+| Path | NetworkSpeedTest &gt; AT &gt; Network &gt; NetworkSpeedTest\_Category |
 
 ## AllowNFC
 

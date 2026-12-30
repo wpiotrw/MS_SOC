@@ -1,58 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about investigating data loss prevention alerts | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-alert-investigation-learn
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2025-10-15T00:00:00.0000000Z
-audience: ITPro
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- highpri
-- purview-compliance
-search.appverid:
-- MET150
 description: Learn the best practices for investigating DLP alerts
-locale: en-us
-document_id: 7677e3a4-ac43-dea7-b4d4-7ef189d75d5c
-document_version_independent_id: 7677e3a4-ac43-dea7-b4d4-7ef189d75d5c
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-alert-investigation-learn.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-alert-investigation-learn
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-alert-investigation-learn.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c671beaa-a830-4c9f-aceb-97379ee031ca
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/03921bea-3752-4ddc-98c2-5aa70db91565
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8921374c-4dbe-4ed0-b011-a39e18bfbd98
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/09911d3e-3eb9-4c8d-ab86-ce80d8d36bbd
-2PlusCloud:
-- Azure
-- M365
-- Power
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-alert-investigation-learn
 platformId: 1aed4564-6a08-3e0a-4a09-bb458dc07d54
 ---
 
-# Learn about investigating data loss prevention alerts | Microsoft Learn
+# Learn about investigating data loss prevention alerts
 
 This article introduces you to the alert investigation flow and the tools you can use to investigate DLP alerts.
 

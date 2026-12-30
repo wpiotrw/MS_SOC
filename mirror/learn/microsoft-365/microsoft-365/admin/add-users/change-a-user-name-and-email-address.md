@@ -1,74 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
-title: Change a user name and email address - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/change-a-user-name-and-email-address?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- NOCSH
-ms.author: heidip
-author: MicrosoftHeidi
-manager: dansimp
-ms.date: 2026-03-06T00:00:00.0000000Z
-audience: Admin
-ms.topic: how-to
-ms.service: m365-core
-ms.subservice: identity
-ms.localizationpriority: medium
-ms.collection:
-- Tier1
-- scotvorg
-- M365-subscription-management
-- Adm_O365
-- Adm_TOC
-- must-keep
-ms.custom:
-- TRN_M365B
-- OKR_SMB_Videos
-- AdminSurgePortfolio
-- AdminTemplateSet
-- adminvideo
-- business_assist
-- user-accounts
+title: Change a user name and email address | Microsoft Learn
 description: Learn how you can change a user's email address and display name.
-locale: en-us
-document_id: f42a1bfc-8920-c16d-f4c9-d29b401b7f6c
-document_version_independent_id: 979b71da-fdff-238d-41fb-472f1591e51e
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/add-users/change-a-user-name-and-email-address.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/add-users/change-a-user-name-and-email-address
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/identity/change-a-user-name-and-email-address?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/add-users/change-a-user-name-and-email-address.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f
-platformId: 59df71c0-b4bb-192a-588f-182ed4d5f5c6
+platformId: ce84b914-6757-3cc1-9e23-9fc609b5a238
 ---
 
-# Change a user name and email address - Microsoft 365 admin | Microsoft Learn
+# Change a user name and email address
 
 This article describes how administrators can update a user's name and email address in Microsoft 365. If you're a Microsoft 365 admin for your organization, you might need to change someone's email address or display name if, for example, they change their name.
 
@@ -80,11 +20,11 @@ If you're using a personal Microsoft account and you need to update your informa
 
 ## Before you begin
 
-You must have an appropriate role, such as [user administrator](/en-us/microsoft-365/admin/add-users/about-admin-roles#commonly-used-microsoft-365-admin-center-roles) to perform the tasks described in this article.
+You must have an appropriate role, such as [user administrator](../admin-center/about-admin-roles) to perform the tasks described in this article.
 
 ## Watch: Change a user's email address, display name, or email alias
 
-Check out this video and others on our [YouTube channel](https://go.microsoft.com/fwlink/?linkid=2198016). If you found this video helpful, check out the [complete training series for small businesses and people who are new to Microsoft 365](../../business-video/).
+Check out this video and others on our [YouTube channel](https://go.microsoft.com/fwlink/?linkid=2198016). If you found this video helpful, check out the [complete training series for small businesses and people who are new to Microsoft 365](https://go.microsoft.com/fwlink/?linkid=2197659).
 
 1. In the [Microsoft 365 admin center](https://go.microsoft.com/fwlink/p/?linkid=2024339), select **Users** &gt; **Active users**.
 2. Select the user from the list of active users.
@@ -94,7 +34,7 @@ Check out this video and others on our [YouTube channel](https://go.microsoft.co
 
 ## Change a user's email address
 
-You must be a [user administrator](/en-us/microsoft-365/admin/add-users/about-admin-roles?view=o365-worldwide#commonly-used-microsoft-365-admin-center-roles&amp;preserve-view=true).
+You must be a [user administrator](../admin-center/about-admin-roles).
 
 ::: moniker range="o365-worldwide"
 
@@ -109,7 +49,7 @@ You must be a [user administrator](/en-us/microsoft-365/admin/add-users/about-ad
 ::: moniker-end
 
 1. Select the user's name. On the **Account** tab, select **Manage username and email**.
-2. In the **Username**, edit the information. Then, make sure the correct domain is selected in the **Domains** box. If you need to add a domain, see [Add a domain to Microsoft 365](/en-us/microsoft-365/admin/setup/add-domain).
+2. In the **Username**, edit the information. Then, make sure the correct domain is selected in the **Domains** box. If you need to add a domain, see [Add a domain to Microsoft 365](../domains/add-domain).
 3. Select **Done**.
 
 Important
@@ -118,7 +58,7 @@ If you get an error message, see Resolve error messages.
 
 ## Change a user's display name
 
-You must be a [user administrator](/en-us/microsoft-365/admin/add-users/about-admin-roles?view=o365-worldwide#commonly-used-microsoft-365-admin-center-roles&amp;preserve-view=true).
+You must be a [user administrator](../admin-center/about-admin-roles).
 
 ::: moniker range="o365-worldwide"
 
@@ -140,13 +80,13 @@ You must be a [user administrator](/en-us/microsoft-365/admin/add-users/about-ad
 
 ## Add an email alias
 
-For more information on adding an email alias, see [Add another email alias for a Microsoft 365 business subscription user](../email/add-another-email-alias-for-a-user).
+For more information on adding an email alias, see [Add another email alias for a Microsoft 365 business subscription user](/en-us/microsoft-365/admin/email/add-another-email-alias-for-a-user).
 
 ## Resolve error messages
 
 ### "A parameter cannot be found that matches parameter name 'EmailAddresses"
 
-If you get the error message "A parameter cannot be found that matches parameter name 'EmailAddresses'", it means that it's taking a bit longer to finish setting up your tenant, or your custom domain if you recently added one. The setup process can take up to four hours. Wait a while so the setup process has time to finish, and then try again. If the problem persists, contact [support](../../business-video/get-help-support) and ask them to do a full sync for you.
+If you get the error message "A parameter cannot be found that matches parameter name 'EmailAddresses'", it means that it's taking a bit longer to finish setting up your tenant, or your custom domain if you recently added one. The setup process can take up to four hours. Wait a while so the setup process has time to finish, and then try again. If the problem persists, contact [support](/en-us/microsoft-365/admin/get-help-support) and ask them to do a full sync for you.
 
 ### "We're sorry, the user couldn't be edited. Review the user information and try again"
 

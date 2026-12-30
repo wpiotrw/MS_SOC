@@ -1,58 +1,13 @@
 ---
-layout: Conceptual
-monikers:
-- graph-rest-1.0
-defaultMoniker: graph-rest-1.0
-versioningType: Ranged
 title: List Microsoft 365 capabilities for default policy - Microsoft Graph v1.0 | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/graph/api/crosstenantaccesspolicyconfigurationdefault-list-m365capabilities?view=graph-rest-1.0
-config_moniker_range: '>= graph-rest-1.0'
-feedback_system: Standard
-feedback_product_url: https://developer.microsoft.com/graph/support
-author: lasharma
-ms.author: MSGraphDocsVteam
-ms.suite: microsoft-graph
-ms.subservice: entra-sign-in
-uhfHeaderId: MSDocsHeader-MSGraph
-toc_preview: true
-recommendations: false
-breadcrumb_path: /graph/ref-breadcrumb/toc.json
-ms.service: microsoft-graph
-ms.topic: reference
 description: Get a list of Microsoft 365 cross-tenant capabilities configured for the default cross-tenant access policy.
-ms.date: 2026-08-07T00:00:00.0000000Z
-ms.localizationpriority: medium
-doc_type: apiPageType
-toc.title: List Microsoft 365 capabilities
-locale: en-us
-document_id: f80d805a-521c-c603-4171-f492f039cdd0
-document_version_independent_id: c2317eeb-6a4b-bc93-d368-066f59c585f8
-original_content_git_url: https://github.com/microsoftgraph/microsoft-graph-docs/blob/live/api-reference/v1.0/api/crosstenantaccesspolicyconfigurationdefault-list-m365capabilities.md
-default_moniker: graph-rest-1.0
-site_name: Docs
-depot_name: MSDN.microsoft-graph-ref
-page_type: conceptual
-toc_rel: toc.json
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: api/crosstenantaccesspolicyconfigurationdefault-list-m365capabilities
-moniker_range_name: 107bf06837724705de50667b407c0197
+canonicalUrl: https://learn.microsoft.com/en-us/graph/api/crosstenantaccesspolicyconfigurationdefault-list-m365capabilities?view=graph-rest-1.0
 monikers:
 - graph-rest-1.0
-item_type: Content
-source_path: api-reference/v1.0/api/crosstenantaccesspolicyconfigurationdefault-list-m365capabilities.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5fc61396-d075-4560-aece-fdbda73d243f
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ad9437c1-8cda-4537-ad69-b4b263652e13
 platformId: 175e99fb-2ffc-47b2-b9c6-4bb7fbb3cbfb
 ---
 
-# List Microsoft 365 capabilities for default policy - Microsoft Graph v1.0 | Microsoft Learn
+# List Microsoft 365 capabilities for default policy - Microsoft Graph v1.0
 
 Namespace: microsoft.graph
 
@@ -64,7 +19,7 @@ This API is available in the following [national cloud deployments](/en-us/graph
 
 | Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |
 | --- | --- | --- | --- |
-| ✅ | ❌ | ❌ | ❌ |
+| ✅ | ✅ | ✅ | ❌ |
 
 ## Permissions
 
@@ -137,7 +92,10 @@ var result = await graphClient.Policies.CrossTenantAccessPolicy.Default.M365Capa
 // Code snippets are only available for the latest major version. Current major version is $v1.*
 
 // Dependencies
-import (  "context"  msgraphsdk "github.com/microsoftgraph/msgraph-sdk-go"  //other-imports
+import (
+	  "context"
+	  msgraphsdk "github.com/microsoftgraph/msgraph-sdk-go"
+	  //other-imports
 )
 
 // To initialize your graphClient, see https://learn.microsoft.com/en-us/graph/sdks/create-client?from=snippets&tabs=go
@@ -165,12 +123,14 @@ M365CapabilityBaseCollectionResponse result = graphClient.policies().crossTenant
 # [JavaScript](#tab/javascript)
 ```javascript
 
-const options = {authProvider,
+const options = {
+	authProvider,
 };
 
 const client = Client.init(options);
 
-let m365Capabilities = await client.api('/policies/crossTenantAccessPolicy/default/m365Capabilities').get();
+let m365Capabilities = await client.api('/policies/crossTenantAccessPolicy/default/m365Capabilities')
+	.get();
 
 ```
 

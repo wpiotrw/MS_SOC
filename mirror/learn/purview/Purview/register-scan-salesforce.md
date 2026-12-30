@@ -1,52 +1,11 @@
 ---
-layout: Conceptual
 title: Connect to and manage Salesforce in Microsoft Purview | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-salesforce
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: chvukosw
-author: chvukosw
-manager: laurawi
-ms.reviewer: pragyarathi
-ms.date: 2026-10-13T00:00:00.0000000Z
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1030
-audience: Admin
-ms.topic: concept-article
-ms.service: purview
-ms.subservice: purview-data-map
-ms.collection: 
-search.appverid:
-- MET150
-- MOE150
 description: Learn how to connect to Salesforce in Microsoft Purview with Data Map, and use Data Map features to scan and manage your Salesforce source.
-locale: en-us
-document_id: 0f83975c-71cf-1082-fb37-8a0d26532ce0
-document_version_independent_id: 0f83975c-71cf-1082-fb37-8a0d26532ce0
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/register-scan-salesforce.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: register-scan-salesforce
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/register-scan-salesforce.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/register-scan-salesforce
 platformId: ab484cce-19a5-e189-fcc9-f21bb00f21b7
 ---
 
-# Connect to and manage Salesforce in Microsoft Purview | Microsoft Learn
+# Connect to and manage Salesforce in Microsoft Purview
 
 Important
 

@@ -1,48 +1,11 @@
 ---
-layout: Conceptual
 title: Learn about the Azure Rights Management service | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/azure-rights-management-learn-about
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: kreagle
-author: k-reagle
-ms.reviewer: tommoser
-manager: laurawi
-ms.date: 2025-08-25T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: purview
-ms.subservice: purview-encryption
-ms.collection:
-- purview-compliance
 description: Learn about Azure Rights Management, the main encryption service from Microsoft Purview Information Protection.
-locale: en-us
-document_id: ac2a133d-9941-8add-0b6d-ab6441315f22
-document_version_independent_id: ac2a133d-9941-8add-0b6d-ab6441315f22
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/azure-rights-management-learn-about.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: azure-rights-management-learn-about
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/azure-rights-management-learn-about.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
+canonicalUrl: https://learn.microsoft.com/en-us/purview/azure-rights-management-learn-about
 platformId: 814c9f99-2c8f-53bc-54a8-a6dafdcefa48
 ---
 
-# Learn about the Azure Rights Management service | Microsoft Learn
+# Learn about the Azure Rights Management service
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

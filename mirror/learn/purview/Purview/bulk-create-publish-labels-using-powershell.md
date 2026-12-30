@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Create and publish retention labels by using PowerShell | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/bulk-create-publish-labels-using-powershell
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- NOCSH
-ms.author: TracyP
-author: MSFTTracyP
-ms.date: 2024-03-26T00:00:00.0000000Z
-manager: laurawi
-audience: Admin
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-records-management
-ms.collection:
-- purview-compliance
-- SPO_Content
-search.appverid:
-- MOE150
-- MET150
-ms.custom:
-- seo-marvel-apr2020
 description: Learn how to use PowerShell to create and publish retention labels from the command line, independently from the Microsoft Purview portal.
-locale: en-us
-document_id: 8eafd509-b9d9-df24-3746-62df397fa0b3
-document_version_independent_id: 8eafd509-b9d9-df24-3746-62df397fa0b3
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/bulk-create-publish-labels-using-powershell.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: bulk-create-publish-labels-using-powershell
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/bulk-create-publish-labels-using-powershell.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-- https://authoring-docs-microsoft.poolparty.biz/devrel/60932d05-feee-4685-a73b-595e25dd9318
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
-- https://authoring-docs-microsoft.poolparty.biz/devrel/c43bb58b-1190-419b-8d18-e6052371b599
-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8
+canonicalUrl: https://learn.microsoft.com/en-us/purview/bulk-create-publish-labels-using-powershell
 platformId: 15ea306a-42a6-3c0d-f96f-13aafc6069ab
 ---
 
-# Create and publish retention labels by using PowerShell | Microsoft Learn
+# Create and publish retention labels by using PowerShell
 
 > 
 > *[Microsoft Purview service description](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description)*

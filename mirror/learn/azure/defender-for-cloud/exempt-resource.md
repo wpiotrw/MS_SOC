@@ -1,50 +1,11 @@
 ---
-layout: Conceptual
-title: Exempt resources from recommendations - Microsoft Defender for Cloud | Microsoft Learn
+title: Manage exemptions - Microsoft Defender for Cloud | Microsoft Learn
+description: Create and manage exemptions for resources and recommendations, including exemptions at scale, in Microsoft Defender for Cloud.
 canonicalUrl: https://learn.microsoft.com/en-us/azure/defender-for-cloud/exempt-resource
-breadcrumb_path: /azure/breadcrumb/defender-for-cloud/toc.json
-feedback_help_link_url: https://techcommunity.microsoft.com/t5/microsoft-defender-for-cloud/bd-p/MicrosoftDefenderCloud
-feedback_help_link_type: ask-the-community
-permissioned-type: public
-feedback_product_url: ''
-uhfHeaderId: MSDocsHeader-MicrosoftDefender
-zone_pivot_group_filename: defender-for-cloud/zone-pivots/zone-pivot-groups.json
-adobe-target: true
-author: noa-cafri-microsoft
-ms.author: noacafri
-ms.service: defender-for-cloud
-description: Create exemption rules to remove resources or recommendations from secure score impact in Microsoft Defender for Cloud.
-ms.topic: how-to
-ms.custom: ignite-2023, msecd-doc-authoring-1032
-ms.date: 2026-10-28T00:00:00.0000000Z
-zone_pivot_groups: defender-portal-experience
-ai-usage: ai-assisted
-locale: en-us
-document_id: 92ccd18f-5671-dfad-71f1-5e3500bd6081
-document_version_independent_id: e859b88d-0fe0-433b-1aaa-7cc66edc0edc
-original_content_git_url: https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-for-cloud/exempt-resource.md
-site_name: Docs
-depot_name: Learn.defender-for-cloud
-page_type: conceptual
-toc_rel: toc.json
-feedback_system: None
-asset_id: defender-for-cloud/exempt-resource
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: defender-for-cloud/exempt-resource.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/8e3fdb08-a059-4277-98f6-c0e21e940707
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c671beaa-a830-4c9f-aceb-97379ee031ca
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cd48b104-e308-4e08-a405-66f04a7df418
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/88291526-9c74-4f87-878c-de0a82134421
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/8921374c-4dbe-4ed0-b011-a39e18bfbd98
-- https://authoring-docs-microsoft.poolparty.biz/devrel/ac23bdb5-c078-4620-8ee2-60eba45e97f8
 platformId: be5f7b8b-2603-aaf3-4f2f-6eed8bc412c9
 ---
 
-# Exempt resources from recommendations - Microsoft Defender for Cloud | Microsoft Learn
+# Manage exemptions - Microsoft Defender for Cloud
 
 ::: zone pivot="azure-portal"
 
@@ -127,7 +88,7 @@ If you run into issues after you create an exemption, see [Review and manage rec
 - [Deleting exemptions](review-exemptions#delete-an-exemption)
 - [Cleaning up duplicate exemptions](review-exemptions#resolve-duplicate-or-conflicting-exemptions)
 
-## Define an exemption
+## Create an exemption for a recommendation
 
 We recommend creating exemptions in the Defender for Cloud portal. Exemptions created through the Azure Policy API might not fully integrate with Defender for Cloud. They can cause unexpected results, such as exemptions that don't propagate across all relevant initiatives. If you need to use the API, see [Azure Policy exemption structure](/en-us/azure/governance/policy/concepts/exemption-structure).
 
@@ -159,6 +120,36 @@ To create an exemption rule:
 
     [![Screenshot of the settings for exempting a recommendation from a subscription or management group.](media/exempt-resource/defining-recommendation-exemption.png)](media/exempt-resource/defining-recommendation-exemption.png#lightbox)
 
+## Create exemptions at scale
+
+Create exemptions at scale for recommendations that aren't applicable or are already mitigated. You can select specific recommendations or a recommendation category for the exemption.
+
+1. Sign in to the [Azure portal](https://portal.azure.com).
+2. Search for and select **Microsoft Defender for Cloud**.
+3. Go to **Environment settings** &gt; **Exemptions**.
+
+    [![Screenshot that shows where the exemptions button is located on the environment settings screen.](media/exempt-resources-at-scale/exemptions.png)](media/exempt-resources-at-scale/exemptions.png#lightbox)
+4. Select **+ Create**.
+5. Enter an exemption name and, optionally, a description.
+
+    [![Screenshot that shows the exemption creation screen.](media/exempt-resources-at-scale/create-exemption.png)](media/exempt-resources-at-scale/create-exemption.png#lightbox)
+6. Select a cloud platform.
+7. Select a management group, subscription, or resource (per subscription).
+8. Select a category:
+
+    - **Mitigated (resolved through a third-party service)**.
+    - **Waiver (risk accepted)**.
+9. (Optional) Select an expiry date.
+10. Select **Next**.
+11. Select one of the following options:
+
+    - **Selected recommendations** and the specific recommendations to exempt.
+    - **Recommendation category** and the category to exempt.
+12. Select **Next**.
+13. Select **Create**.
+
+The exemption is created and applied to the selected resources or recommendations.
+
 ## After you create the exemption
 
 An exemption can take up to 24 hours to take effect. Defender for Cloud evaluates resources every 12 to 24 hours. After the exemption takes effect:
@@ -181,6 +172,14 @@ Preview recommendations have no impact on secure score regardless of exemption s
 ### Verify that the exemption is working
 
 If the recommendation still shows resources as unhealthy after 24 hours, see [Resolve an exemption that doesn't update the recommendation status](review-exemptions#resolve-an-exemption-that-doesnt-update-the-recommendation-status) for detailed steps.
+
+## Manage existing exemptions
+
+Edit or delete exemptions that no longer match your requirements.
+
+1. In Microsoft Defender for Cloud, return to **Environment settings** &gt; **Exemptions**.
+2. Select the ellipsis (**...**) next to the exemption you want to manage.
+3. Edit or delete the exemption as needed.
 
 ::: zone-end
 
@@ -283,6 +282,52 @@ If the selection includes both Defender-managed and Azure-managed assets, the De
 Tip
 
 If your goal is to exempt all assets that currently have a specific recommendation, switch to the **By recommendation title** view before creating the exemption. This makes it easier to review all impacted assets and apply a consistent exemption decision across the entire recommendation set.
+
+## Exempt vulnerabilities (CVEs) (preview)
+
+In addition to exempting recommendations, you can exempt specific vulnerabilities (CVEs) that were found on your cloud resources.
+
+Note
+
+CVE exemptions are available only for cloud resources in environments managed in Defender. For devices, use [exceptions in Microsoft Defender Vulnerability Management](/en-us/defender-vulnerability-management/tvm-exception).
+
+A CVE exemption targets the vulnerability itself, not the whole recommendation. Recommendations that contain the CVE are re-evaluated based on their remaining, non-exempted CVEs.
+
+### Create a CVE exemption
+
+To create a CVE exemption, go to **Exposure Management** &gt; **Policies** &gt; **Vulnerability**, and then select **Create exemption**.
+
+### CVE exemption conditions
+
+Each exemption rule uses a single condition. You can't combine multiple conditions in the same rule. Choose one of the following conditions:
+
+| Condition | What it exempts |
+| --- | --- |
+| **CVE ID** | The specific CVEs that you select. |
+| **Severity** | CVEs with a severity lower than the level that you select. The selected level itself isn't exempted. For example, if you select **High**, Medium and Low CVEs are exempted. |
+| **CVSS score (less than)** | CVEs with a CVSS score lower than the value that you specify. |
+
+Important
+
+Severity and CVSS conditions are dynamic. They also apply to new CVEs that match the condition in the future. To avoid exempting more than intended, combine these conditions with a narrow scope and a short duration.
+
+### How a CVE exemption affects your findings
+
+Note
+
+It can take several hours for a new, updated, or deleted CVE exemption to be reflected in your environment.
+
+While a CVE exemption is active:
+
+- The exempted CVE doesn't appear in the vulnerabilities list or on the asset and software pages for the selected scope.
+- The exempted CVE doesn't contribute to exposure, risk, or secure score calculations.
+- If **all** the CVEs in a recommendation are exempted, the recommendation doesn't appear in your environment.
+- If only **some** of the CVEs in a recommendation are exempted, the recommendation stays active. Only the non-exempted CVEs count toward its severity, exposure, and score.
+- If a new CVE that isn't covered by the exemption is added to a recommendation whose CVEs were all exempted, the recommendation appears again.
+
+Because exempted CVEs don't appear in the vulnerability, asset, or software views, review your exemption rules under **Exposure Management** &gt; **Policies** &gt; **Exemptions** to see which CVEs are exempted and where each rule applies.
+
+When a CVE exemption is deleted or expires, Microsoft Defender re-evaluates the affected CVEs. CVEs that still apply return to an active state and count again in posture and risk calculations.
 
 ## Manage exemption lifecycle
 

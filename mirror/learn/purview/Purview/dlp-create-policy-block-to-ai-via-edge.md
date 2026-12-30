@@ -1,59 +1,11 @@
 ---
-layout: Conceptual
 title: Help prevent sharing via Microsoft Edge for Business to unmanaged AI apps from managed devices | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-create-policy-block-to-ai-via-edge
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-26T00:00:00.0000000Z
-audience: ITPro
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-data-loss-prevention
-ms.collection:
-- highpri
-- tier1
-- M365-security-compliance
-- m365solution-mip
-- m365initiative-compliance
-ms.custom: admindeeplinkCOMPLIANCE, msecd-doc-authoring-1014
-search.appverid:
-- MET150
-ai-usage: ai-assisted
 description: Create a DLP policy that helps prevent sharing sensitive information via Microsoft Edge for Business to unmanaged AI apps from managed devices.
-locale: en-us
-document_id: b30d38d7-6030-d605-a0e5-4ed32409fec6
-document_version_independent_id: b30d38d7-6030-d605-a0e5-4ed32409fec6
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/dlp-create-policy-block-to-ai-via-edge.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: dlp-create-policy-block-to-ai-via-edge
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/dlp-create-policy-block-to-ai-via-edge.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5287f575-02f0-405f-92b7-800456526b0c
-- https://authoring-docs-microsoft.poolparty.biz/devrel/63959238-cb90-4871-a33d-4a5519097e47
-- https://authoring-docs-microsoft.poolparty.biz/devrel/57eae111-0f3b-497e-be07-450fd1409dea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/06e86142-34c2-4b94-ab9c-9477c21f7152
-- https://authoring-docs-microsoft.poolparty.biz/devrel/78d87f42-5582-4a6b-90be-7db2f12b34e6
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/ac8bf8ab-8134-4c9a-9f2e-58b31575b492
+canonicalUrl: https://learn.microsoft.com/en-us/purview/dlp-create-policy-block-to-ai-via-edge
 platformId: 2bd794ae-8c79-0db5-503b-5d7e5999cbee
 ---
 
-# Help prevent sharing via Microsoft Edge for Business to unmanaged AI apps from managed devices | Microsoft Learn
+# Help prevent sharing via Microsoft Edge for Business to unmanaged AI apps from managed devices
 
 This article uses the process you learned in [Design a data loss prevention policy](dlp-policy-design#design-a-data-loss-prevention-policy) to show you how to create a Microsoft Purview data loss prevention (DLP) policy that helps prevent sharing sensitive information from organization managed devices to unmanaged AI apps in Microsoft Edge for Business. Work through this scenario in your test environment to familiarize yourself with the policy creation UI.
 

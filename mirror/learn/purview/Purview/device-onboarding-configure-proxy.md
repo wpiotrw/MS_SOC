@@ -1,56 +1,11 @@
 ---
-layout: Conceptual
 title: Configure device proxy and internet connection settings for Microsoft Purview Endpoint DLP | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/purview/device-onboarding-configure-proxy
-breadcrumb_path: /purview/breadcrumb/toc.json
-feedback_system: Standard
-uhfHeaderId: MSDocsHeader-Purview
-f1.keywords:
-- CSH
-ms.author: kreagle
-author: k-reagle
-manager: laurawi
-ms.date: 2026-06-26T00:00:00.0000000Z
-audience: ITPro
-ms.topic: how-to
-ms.service: purview
-ms.subservice: purview-device-onboarding
-ms.collection:
-- purview-compliance
-- m365solution-mip
-- m365initiative-compliance
-- highpri
-search.appverid:
-- MET150
 description: Learn how to configure WinHTTP-based proxy and internet connectivity settings so that Microsoft Endpoint DLP can communicate with cloud services, including supported proxy discovery methods and manual configuration options.
-ai-usage: ai-assisted
-ms.custom: msecd-doc-authoring-1014
-locale: en-us
-document_id: 458406d2-7654-ac74-8e67-cc614c376a12
-document_version_independent_id: 458406d2-7654-ac74-8e67-cc614c376a12
-original_content_git_url: https://github.com/MicrosoftDocs/Purview-pr/blob/live/Purview/device-onboarding-configure-proxy.md
-site_name: Docs
-depot_name: MSDN.Purview
-page_type: conceptual
-toc_rel: toc.json
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: device-onboarding-configure-proxy
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: Purview/device-onboarding-configure-proxy.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/486161dc-fa28-4625-9b1c-1a21d690bc8d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5dd28c86-729c-4723-ab5a-57e26fcec2a8
+canonicalUrl: https://learn.microsoft.com/en-us/purview/device-onboarding-configure-proxy
 platformId: 568721b6-4446-9a89-cd90-bbf71bf91474
 ---
 
-# Configure device proxy and internet connection settings for Microsoft Purview Endpoint DLP | Microsoft Learn
+# Configure device proxy and internet connection settings for Microsoft Purview Endpoint DLP
 
 Microsoft Endpoint technologies use Microsoft Windows HTTP (WinHTTP) to report data and communicate with the Microsoft endpoint cloud service. The embedded service runs in system context using the LocalSystem account.
 

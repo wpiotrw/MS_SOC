@@ -1,59 +1,11 @@
 ---
-layout: Conceptual
 title: Bring your own registry for hosted agents - Microsoft Foundry | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/private-registry-connections
-breadcrumb_path: ../../../breadcrumb/azure-ai/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/133/azure
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure-ai-foundry
-ms.suite: office
-author: sdgilley
-learn_banner_products:
-- azure
-manager: mcleans
-ms.author: sgilley
-ms.collection: ce-skilling-ai-copilot
-ms.update-cycle: 90-days
-ms.service: microsoft-foundry
 description: Deploy a Microsoft Foundry hosted agent from an authenticated container registry outside Azure by using a project connection.
-ms.date: 2026-11-30T00:00:00.0000000Z
-ms.manager: mcleans
-ms.topic: how-to
-ms.subservice: foundry-agent-service
-ms.custom: mode-other, dev-focus, doc-kit-assisted
-ai-usage: ai-assisted
-locale: en-us
-document_id: cb9eb11a-9a69-9cec-1096-bf06a3cab4fb
-document_version_independent_id: 9b72e871-9f8b-3967-2910-04178ee02c3e
-original_content_git_url: https://github.com/MicrosoftDocs/azure-ai-docs-pr/blob/live/articles/foundry/agents/how-to/private-registry-connections.md
-site_name: Docs
-depot_name: Learn.azure-ai
-page_type: conceptual
-toc_rel: ../../toc.json
-asset_id: foundry/agents/how-to/private-registry-connections
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/foundry/agents/how-to/private-registry-connections.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/64b65f6c-101f-411a-9b83-9f577fab52d0
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/cb49e66a-8528-497d-adaa-eade2d009d1b
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1a667fd1-8145-4b11-af0f-9f5de205a6e5
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/472c9d15-157b-443c-afa2-e209c8fecf58
+canonicalUrl: https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/private-registry-connections
 platformId: 7d8d2b1d-d600-61af-05de-a569b5369d0c
 ---
 
-# Bring your own registry for hosted agents - Microsoft Foundry | Microsoft Learn
+# Bring your own registry for hosted agents - Microsoft Foundry
 
 This article shows how to deploy a Microsoft Foundry hosted agent that uses a container image stored in an authenticated container registry outside Azure, such as JFrog Artifactory or a self-hosted Docker Distribution registry. The solution uses OpenID Connect (OIDC) token exchange so that the agent can authenticate with the registry by using short-lived credentials instead of stored secrets, such as registry usernames, passwords, or access tokens.
 
@@ -156,8 +108,8 @@ Record these values from your adapter administrator:
 | Value | Description |
 | --- | --- |
 | Registry target | HTTPS origin for the registry, such as `https://registry.contoso.com`. |
-| Audience | Resource identifier configured as the token audience. |
-| Token endpoint | HTTPS endpoint, or path relative to the registry target, that exchanges the project identity token. |
+| Audience | Microsoft Entra application (client) ID, or an `api://` or `https://` App ID URI, configured as the token audience. It can't be a Microsoft first-party resource. |
+| Token endpoint | Full HTTPS URL, or a path that starts with `/` relative to the registry target, that exchanges the project identity token. |
 | Provider-specific fields | Extra form fields required by the token endpoint. |
 
 ---
@@ -265,7 +217,7 @@ resource registryConnection 'Microsoft.CognitiveServices/accounts/projects/conne
   }
 }
 
-output registryConnectionId string = registryConnection.id
+output registryConnectionName string = registryConnection.name
 ```
 
 Deploy the template at resource-group scope:
@@ -366,7 +318,7 @@ services:
         version: "2.0.0"
 ```
 
-An existing connection doesn't belong in the `uses` list. The `registryConnectionId` value can be the connection's Foundry name or resource ID.
+An existing connection doesn't belong in the `uses` list. Set `registryConnectionId` to the connection's Foundry name. A connection resource ID isn't accepted.
 
 If the agent requires runtime configuration, store nonsecret values in the active `azd` environment and reference them from the agent service's `env` map. Don't store secrets directly in `azure.yaml`. See [Configure environment variables for a hosted agent](configure-hosted-agent-env-variables).
 
@@ -377,7 +329,7 @@ azd deploy --no-prompt
 ```
 
 # [Python SDK](#tab/deployment-python)
-Create the hosted agent version with `registry_connection_id` set to the name or resource ID of the existing Foundry project connection. Creating the version also deploys the agent.
+Create the hosted agent version with `registry_connection_id` set to the name of the existing Foundry project connection, such as `private-registry`. A connection resource ID isn't accepted. Creating the version also deploys the agent.
 
 ```python
 import os
@@ -424,7 +376,7 @@ agent = project.agents.create_version(
 print(f"Created {agent.name}, version {agent.version}")
 ```
 
-The SDK sends the connection name or resource ID as `registry_connection_id` in the agent definition. Registry credentials remain in the Foundry project connection and aren't included in your code.
+The SDK sends the connection name as `registry_connection_id` in the agent definition. Registry credentials remain in the Foundry project connection and aren't included in your code.
 
 ---
 
@@ -494,6 +446,7 @@ A successful deployment confirms that Foundry exchanged the identity token, retr
 | Token exchange rejects the issuer | The registry provider expects a different token issuer. | Inspect the presented token in the registry authentication logs, and configure the provider to match its `iss` claim exactly. |
 | Token exchange succeeds, but the image pull returns `403` | The mapped identity lacks repository pull permission, or the issued token has the wrong scope. | Grant read-only pull permission for the image repository and verify the token's repository scope. |
 | A Docker Distribution registry returns `401` after token exchange | The adapter-issued credential doesn't satisfy the registry's bearer-token requirements. | Verify the registry `service`, repository `scope`, token issuer, signing key, and trust configuration. |
-| The registry connection can't be found | The connection exists in a different Foundry project, or the name doesn't match. | Create the connection in the selected project and set `registryConnectionId` to its exact name or resource ID. |
+| The registry connection can't be found | The connection exists in a different Foundry project, or the name doesn't match. | Create the connection in the selected project and set `registryConnectionId` to its exact connection name. |
+| The image registry host doesn't match the registry connection target | The image reference uses a different hostname than the connection `target`. | Use the same registry hostname in the image reference and the connection `target`. |
 | The request times out | Foundry can't resolve or reach the registry or token endpoint. | Verify private DNS, private endpoint approval, routes, firewalls, and outbound TCP 443 for both endpoints. |
 | Token exchange or image pull fails with a TLS error | The private CA isn't registered, the project doesn't use VNet isolation, or the certificate chain is invalid. | See Trust a registry that uses a private certificate authority. |
