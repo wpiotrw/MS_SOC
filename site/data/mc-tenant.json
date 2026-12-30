@@ -1,7 +1,7 @@
 {
- "read": "2026-12-29",
+ "read": "2026-12-30",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 674,
+ "count": 675,
  "note": null,
  "messages": [
   {
@@ -18000,29 +18000,6 @@
    "rm": []
   },
   {
-   "id": "MC1595013",
-   "title": "Updates available for Microsoft 365 Apps for Monthly Enterprise Channel",
-   "services": [
-    "Microsoft 365 apps"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-12-16",
-   "end": "2026-12-30",
-   "modified": "2026-12-16",
-   "tags": [
-    "Feature update"
-   ],
-   "summary": "We've released updates to the following update channel for Microsoft 365 Apps: Monthly Enterprise Channel [When this will happen:] We'll be gradually rolling out this update of Microsoft 365 Apps to users on that update channel starting December 15th, 2026 (PST). [How this will affect your organization:] If your Microsoft 365 Apps clients are configured to automatically update from the Office Cont…",
-   "when": "We'll be gradually rolling out this update of Microsoft 365 Apps to users on that update channel starting December 15th, 2026 (PST).",
-   "prepare": "To get more details about this update view the following release notes: Monthly Enterprise Channel.",
-   "dates": [],
-   "bodyHash": "4e68b657ef9b89af",
-   "rm": []
-  },
-  {
    "id": "MC1596377",
    "title": "Microsoft Edge for macOS: Introducing Extended Stable channel support",
    "services": [
@@ -18845,6 +18822,62 @@
    "rm": []
   },
   {
+   "id": "MC1610553",
+   "title": "Microsoft AutoUpdate 4.87 is available for Mac: update by January 31",
+   "services": [
+    "Microsoft 365 suite"
+   ],
+   "category": "planForChange",
+   "severity": "high",
+   "major": true,
+   "actionBy": "2027-01-31",
+   "start": "2026-12-30",
+   "end": "2027-04-02",
+   "modified": "2026-12-30",
+   "tags": [
+    "User impact"
+   ],
+   "summary": "[What and Why:] Microsoft AutoUpdate (MAU) 4.87 is now available on Current Channel. Install Microsoft AutoUpdate (MAU) 4.87 or later by January 31, 2027 to ensure Microsoft apps can continue to receive updates . Microsoft AutoUpdate (MAU) installs updates for Office and other Microsoft apps on Mac. Microsoft is replacing its installer certificate because Apple is retiring the authority that issue…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "Install Microsoft AutoUpdate (MAU) 4.87 or later by January 31, 2027 to ensure Microsoft apps can continue to receive updates .",
+    "Microsoft is replacing its installer certificate because Apple is retiring the authority that issued it on February 1, 2027.",
+    "General Availability (Worldwide, GCC, GCC High, DoD): We will begin rolling out on mid-December 2026 and expect to complete by early February 2027.",
+    "What users may see: Microsoft apps installed before February 1, 2027 can still open."
+   ],
+   "bodyHash": "53fdfde7893a8760",
+   "rm": []
+  },
+  {
+   "id": "MC1610559",
+   "title": "SharePoint Knowledge Base",
+   "services": [
+    "SharePoint Online"
+   ],
+   "category": "planForChange",
+   "severity": "normal",
+   "major": false,
+   "actionBy": null,
+   "start": "2026-12-30",
+   "end": "2027-07-30",
+   "modified": "2026-12-30",
+   "tags": [
+    "Admin impact",
+    "New feature",
+    "User impact"
+   ],
+   "summary": "[What and Why:] We are introducing SharePoint Knowledge Base, now available in Frontier preview. Knowledge Base helps organizations turn information scattered across documents and other sources into structured, reusable knowledge that can be maintained over time. Users can consolidate information into topic-based pages, use AI to synthesize multiple sources, and keep knowledge current as informati…",
+   "when": null,
+   "prepare": null,
+   "dates": [
+    "General Availability: We will begin rolling out on May 2027 and expect to complete by May 2027.",
+    "Public Preview : We will begin rolling out in February 2027 and expect to complete by March 2027."
+   ],
+   "bodyHash": "1858294877a1a4e1",
+   "rm": []
+  },
+  {
    "id": "MC676299",
    "title": "(Updated) Retirement of Exchange Web Services in Exchange Online",
    "services": [
@@ -19093,13 +19126,6 @@
   }
  ],
  "changes": [
-  {
-   "date": "2026-11-29",
-   "id": "MC1509799",
-   "type": "removed",
-   "title": "Microsoft 365 Copilot: Legal plugins in Word and Cowork",
-   "fields": {}
-  },
   {
    "date": "2026-11-30",
    "id": "MC1530610",
@@ -22906,6 +22932,27 @@
    "id": "MC1594482",
    "type": "removed",
    "title": "Updates available for Microsoft 365 Apps for Semi-Annual Enterprise Channel",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-30",
+   "id": "MC1610553",
+   "type": "new",
+   "title": "Microsoft AutoUpdate 4.87 is available for Mac: update by January 31",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-30",
+   "id": "MC1610559",
+   "type": "new",
+   "title": "SharePoint Knowledge Base",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-30",
+   "id": "MC1595013",
+   "type": "removed",
+   "title": "Updates available for Microsoft 365 Apps for Monthly Enterprise Channel",
    "fields": {}
   }
  ]
