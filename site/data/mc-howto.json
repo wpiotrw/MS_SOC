@@ -2940,6 +2940,96 @@
      "says": "Group managers granted team-level Copilot Analytics access get a one-time onboarding email; enabled by default; existing configuration is unchanged; disable through a support ticket."
     }
    ]
+  },
+  {
+   "key": "ios27-connectivity-assist-mde-web-protection",
+   "ids": [
+    "MC1603750"
+   ],
+   "title": "iOS 27 Connectivity Assist can bypass Defender for Endpoint Web Protection: find the iOS 27 devices and their users",
+   "scriptable": true,
+   "checked": "2026-12-31",
+   "sdk": "Microsoft Graph PowerShell SDK (Microsoft.Graph.Authentication, Microsoft.Graph.DeviceManagement)",
+   "note": "Connectivity Assist is a device-level setting the user turns off (Settings > Wi-Fi, then per network); the post names no Intune or Graph setting for it, so the PowerShell below only finds whom to tell.",
+   "blocks": [
+    {
+     "t": "Find Intune-managed devices on iOS 27 or later",
+     "kind": "read",
+     "scopes": "DeviceManagementManagedDevices.Read.All",
+     "code": "# Read only. Lists iOS/iPadOS devices whose OS version is 27 or later (the devices MC1603750 is about).\n# The filter runs on your computer, so it does not depend on server-side $filter support for osVersion.\nConnect-MgGraph -Scopes 'DeviceManagementManagedDevices.Read.All' -NoWelcome\n$devices = Get-MgDeviceManagementManagedDevice -All `\n    -Property Id, DeviceName, OperatingSystem, OsVersion, UserPrincipalName, EmailAddress, LastSyncDateTime, ManagedDeviceOwnerType\n$ios27 = $devices | Where-Object {\n    $_.OperatingSystem -in @('iOS', 'iPadOS') -and [int](($_.OsVersion -split '\\.')[0]) -ge 27\n}\n$ios27 | Select-Object DeviceName, OperatingSystem, OsVersion, UserPrincipalName, ManagedDeviceOwnerType, LastSyncDateTime |\n    Sort-Object UserPrincipalName | Format-Table -AutoSize\n\"{0} of {1} managed devices run iOS/iPadOS 27 or later\" -f @($ios27).Count, @($devices).Count",
+     "src": [
+      "https://learn.microsoft.com/powershell/module/microsoft.graph.devicemanagement/get-mgdevicemanagementmanageddevice?view=graph-powershell-1.0",
+      "https://learn.microsoft.com/graph/api/intune-devices-manageddevice-list?view=graph-rest-1.0"
+     ]
+    },
+    {
+     "t": "Export the users to notify (one row per user, with their iOS 27 devices)",
+     "kind": "read",
+     "scopes": "DeviceManagementManagedDevices.Read.All",
+     "code": "# Read only. Run after the first block: a CSV for the user communication the post asks for\n# (turn off Connectivity Assist on the device and on each Wi-Fi network).\n$ios27 | Group-Object UserPrincipalName | ForEach-Object {\n    [pscustomobject]@{\n        UserPrincipalName = $_.Name\n        Email             = ($_.Group | Select-Object -First 1).EmailAddress\n        Devices           = ($_.Group.DeviceName -join '; ')\n        OsVersions        = (($_.Group.OsVersion | Sort-Object -Unique) -join '; ')\n    }\n} | Export-Csv -Path .\\ios27-connectivity-assist-users.csv -NoTypeInformation -Encoding UTF8",
+     "src": [
+      "https://learn.microsoft.com/graph/api/intune-devices-manageddevice-list?view=graph-rest-1.0"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "t": "Message Center MC1603750",
+     "u": "https://deltapulse.app/item/MC1603750",
+     "says": "On iOS 27 with Web Protection on, Wi-Fi and mobile data both on and Connectivity Assist enabled, sites blocked by Defender for Endpoint may still open; keep Web Protection on and ask users to turn off Connectivity Assist on the device and on each Wi-Fi network. No fix timeline; act by 31 March 2027."
+    },
+    {
+     "t": "Microsoft Learn: List managedDevices",
+     "u": "https://learn.microsoft.com/graph/api/intune-devices-manageddevice-list?view=graph-rest-1.0",
+     "says": "Lists Intune managed devices with operatingSystem, osVersion and the user's UPN and e-mail; least privileged permission DeviceManagementManagedDevices.Read.All; needs an active Intune licence."
+    },
+    {
+     "t": "Microsoft Learn: Get-MgDeviceManagementManagedDevice",
+     "u": "https://learn.microsoft.com/powershell/module/microsoft.graph.devicemanagement/get-mgdevicemanagementmanageddevice?view=graph-powershell-1.0",
+     "says": "The Microsoft Graph PowerShell cmdlet for the managedDevices list, in the Microsoft.Graph.DeviceManagement module."
+    }
+   ]
+  },
+  {
+   "key": "teams-mixed-mto-group-chats-desktop-web",
+   "ids": [
+    "MC1583201"
+   ],
+   "title": "Teams: mixed multi-tenant organization (MTO) group chats can be used again on desktop and the web",
+   "scriptable": true,
+   "checked": "2026-12-31",
+   "sdk": "Microsoft Graph PowerShell SDK (Microsoft.Graph.Authentication, Microsoft.Graph.Identity.SignIns)",
+   "note": "The change itself has no setting (no admin action); the read below tells whether the tenant belongs to a multitenant organization at all, i.e. whether the help desk needs to hear about it.",
+   "dates": "MC1583201 updated 17/12/2026: public preview from early to mid-December 2026; Worldwide GA early to mid-January 2027; GCC High and DoD mid- to end of February 2027.",
+   "blocks": [
+    {
+     "t": "Is this tenant in a multitenant organization, and with which tenants",
+     "kind": "read",
+     "scopes": "MultiTenantOrganization.ReadBasic.All",
+     "code": "# Read only. An error or an empty list means the tenant is not part of a multitenant organization and the change does not apply.\nConnect-MgGraph -Scopes 'MultiTenantOrganization.ReadBasic.All' -NoWelcome\nGet-MgTenantRelationshipMultiTenantOrganization | Select-Object DisplayName, State, CreatedDateTime\nGet-MgTenantRelationshipMultiTenantOrganizationTenant -All |\n    Select-Object DisplayName, TenantId, Role, JoinedDateTime | Format-Table -AutoSize",
+     "src": [
+      "https://learn.microsoft.com/powershell/module/microsoft.graph.identity.signins/get-mgtenantrelationshipmultitenantorganization?view=graph-powershell-1.0",
+      "https://learn.microsoft.com/powershell/module/microsoft.graph.identity.signins/get-mgtenantrelationshipmultitenantorganizationtenant?view=graph-powershell-1.0"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "t": "Message Center MC1583201",
+     "u": "https://deltapulse.app/item/MC1583201",
+     "says": "Group chats that mix MTO and non-MTO users, read-only on Teams desktop and web, become available for messaging as on mobile; chats with only MTO users stay blocked. No admin action; tell the help desk and users. Timeline updated 17 December 2026."
+    },
+    {
+     "t": "Microsoft Learn: Get-MgTenantRelationshipMultiTenantOrganizationTenant",
+     "u": "https://learn.microsoft.com/powershell/module/microsoft.graph.identity.signins/get-mgtenantrelationshipmultitenantorganizationtenant?view=graph-powershell-1.0",
+     "says": "Lists the tenants of the multitenant organization; least privileged delegated permission MultiTenantOrganization.ReadBasic.All."
+    },
+    {
+     "t": "Microsoft Learn: Get-MgTenantRelationshipMultiTenantOrganization",
+     "u": "https://learn.microsoft.com/powershell/module/microsoft.graph.identity.signins/get-mgtenantrelationshipmultitenantorganization?view=graph-powershell-1.0",
+     "says": "Reads the multitenant organization's properties; same permissions."
+    }
+   ]
   }
  ]
 }
