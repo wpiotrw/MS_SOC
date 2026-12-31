@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "cursor": "https://learn.microsoft.com/en-us/intune/device-enrollment/apple/setup-corporate-userless",
+  "cursor": "https://learn.microsoft.com/en-us/intune/intune-service/windows-virtual-machines",
   "pages": {
     "https://learn.microsoft.com/en-us/intune/": {"etag":"\"hn25m573mHlT9h2omgdJBHUM3YU=\"","path":"intune/index.md","sourcePath":"intune/index.md","updatedAt":"2026-11-06T18:35:00.0000000Z"},
     "https://learn.microsoft.com/en-us/intune/advanced-analytics": {"etag":"\"V4FVzcdVkTuU7XYV+KwH5BLaGJ8=\"","path":"intune/advanced-analytics/index.md","redirectedTo":"https://learn.microsoft.com/en-us/intune/advanced-analytics/","sourcePath":"intune/advanced-analytics/index.md","updatedAt":"2026-11-17T18:34:00.0000000Z"},

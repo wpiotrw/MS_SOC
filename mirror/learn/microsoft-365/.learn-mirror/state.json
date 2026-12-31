@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "cursor": "https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/restore-user",
+  "cursor": "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/agent-registry",
   "pages": {
     "https://learn.microsoft.com/en-us/microsoft-365/admin": {"etag":"\"/lyUcD+iW9goQDPgRK13CzoqQ+8=\"","path":"microsoft-365/admin/index.md","redirectedTo":"https://learn.microsoft.com/en-us/microsoft-365/admin/?view=o365-worldwide","sourcePath":"microsoft-365/admin/index.md","updatedAt":"2026-12-15T17:35:00.0000000Z"},
     "https://learn.microsoft.com/en-us/microsoft-365/admin-center/whats-new-in-preview": {"derived":true,"etag":"\"JRlWIkkYL7prTPxGjZq6MuvQO3U=\"","path":"microsoft-365/admin-center/whats-new-in-preview.md","redirectedTo":"https://learn.microsoft.com/en-us/microsoft-365/admin-center/whats-new-in-preview?view=o365-worldwide","sourcePath":"microsoft-365/admin-center/whats-new-in-preview","updatedAt":"2026-12-15T17:18:00.0000000Z"},
