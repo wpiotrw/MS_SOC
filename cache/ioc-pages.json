@@ -467,6 +467,10 @@
 "iocs": [],
 "read": "2026-12-26"
 },
+"https://www.bleepingcomputer.com/news/security/zero-click-attacks-in-microsoft-365-copilot-enabled-data-theft/": {
+"iocs": [],
+"read": "2026-12-30"
+},
 "https://www.huntress.com/blog/conditional-access-misconfigurations": {
 "iocs": [],
 "read": "2026-10-31"
@@ -490,6 +494,10 @@
 ]
 ],
 "read": "2026-12-26"
+},
+"https://www.huntress.com/blog/device-code-phishing-m365-registrations": {
+"iocs": [],
+"read": "2026-12-30"
 },
 "https://www.huntress.com/blog/huntress-response-for-microsoft-defender-incidents-across-endpoints-and-microsoft-365": {
 "iocs": [],
@@ -648,6 +656,10 @@
 "https://www.huntress.com/blog/stealing-oauth-tokens-through-microsofts-front-door": {
 "iocs": [],
 "read": "2026-12-27"
+},
+"https://www.huntress.com/blog/three-attacks-zero-exploits-microsoft-365": {
+"iocs": [],
+"read": "2026-12-30"
 },
 "https://www.huntress.com/blog/token-replay-spray": {
 "iocs": [
@@ -3755,5 +3767,9 @@
 "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/": {
 "iocs": [],
 "read": "2026-12-24"
+},
+"https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks/": {
+"iocs": [],
+"read": "2026-12-30"
 }
 }
