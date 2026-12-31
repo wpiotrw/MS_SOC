@@ -80,6 +80,8 @@ After acting, run `python3 tools/guard_runs.py --hours 3` again and put its firs
 
 ## 3. Reply
 
+**Then the journal, only when the first line is not `OK` (§5ka):** one comment in issue #13 as the last section of `routines/zgloszenia.md` says, routine name `strażnik`.
+
 First line `OK`, `REPAIRED`, `PRZEKAZANO` (handed to the fixer: issue numbers) or `W NAPRAWIE` (an open issue is
 already with the fixer) + time (Warsaw). Then, per finding, one line in Polish: what was wrong, what you did
 (rerun / commit `<sha>` / issue #n), the evidence. The owner is not asked anything by the guard - questions that

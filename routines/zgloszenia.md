@@ -22,3 +22,18 @@ a check that failed twice), and it is not already fixed in this run.
 3. Add `zgłoszenie #<n> dla naprawiacza` to the line of that step in your reply.
 
 Do not open an issue for `NOTHING TO DO` or for a source that simply had nothing new.
+
+# Dziennik zadań - the journal, for EVERY run (CLAUDE.md §5ka, 31 XII 2026)
+
+Owner, 31 XII 2026: "why do you not get information from all the agents, so that we have one common summary: what is to be
+repaired, or nothing is, or where I have to connect again". He cannot read every task's own conversation. So the LAST
+action of every run, before the reply - also of a run that went well - is one comment in issue #13:
+
+`gh api repos/wpiotrw/MS_SOC/issues/13/comments -f body='<routine> | <OK|PARTIAL|FAILED> | <what was done, one sentence> | DLA PIOTRA: <brak | what exactly only he can do>'`
+
+- `<routine>` is exactly: `poranny`, `analizy po porannym`, `wieczorny`, `strażnik`, `naprawiacz`. Polish, one line, no `|` inside a field.
+- `DLA PIOTRA` only for what no agent can do: reconnect a connector (name it), sign in, approve a permission or a cost,
+  decide. Everything the fixer handles is `brak`.
+- **A connector that is missing, or that answers with a sign-in error, always goes here**, even when the step could be skipped.
+- One comment per run, both parts of a two-part run together. The guard writes only when its first line is not `OK`.
+- Public repository: no accounts, tenant IDs, logs, secrets, client names. If the comment fails, go on; never retry in a loop.

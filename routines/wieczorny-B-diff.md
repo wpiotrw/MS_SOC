@@ -522,4 +522,6 @@ release`; a newly tracked component renders a `not tracked -> ...` row plus its 
 identical states render zero blocks and the sentence `No tracked component moved.`. Zero console or page
 errors and no horizontal scrolling in light and dark at 1400 and 390 px.
 
+**Then the journal, in every run, also a good one (§5ka):** one comment in issue #13 as the last section of `routines/zgloszenia.md` says, routine name `wieczorny`.
+
 **Failures go to the fixer, not only to the owner:** for every step that ends `FAILED`, follow `routines/zgloszenia.md` (issue `straznik` + start the fixer) before you reply.

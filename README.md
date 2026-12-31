@@ -241,6 +241,7 @@ Zasady, które trzymają całość w ryzach (szczegóły w `CLAUDE.md`):
 | `tools/graph_sp.py` | uprawnienia Microsoft Graph (role aplikacyjne, zakresy delegowane, RSC) i definicje ról wbudowanych Entra odczytane z naszego tenanta co 3 h; historia zmian → `site/data/graph-sp.json`, `site/data/graph-sp-history.json` (§5cy, pkt 5.2) |
 | `tools/github_usage.py`, `tools/github_limits.json` | §5ju: czy portal jest lekkim użytkownikiem GitHuba — nasze progi (nie liczby GitHuba) i skrót treści warunków Actions; uruchamia strażnik |
 | `tools/Kopia-GuardZilla.ps1` | §5jw: pełna kopia zapasowa na komputerze właściciela; bez wartości sekretów |
+| `tools/podsumowanie.py`, `routines/podsumowanie.md` | §5ka: stan wszystkich zadań w jednym miejscu |
 | `tools/source_watch.py` | §5jv: które źródło nic nie dało w ostatnim odczycie i od kiedy; bez sieci, uruchamia `code-refresh.yml` |
 | `tools/deploy_needed.py` | §5ju: odcisk treści `site/` i `api/` porównany z `/deployed.json` na żywej stronie; bez różnicy wdrożenie jest pomijane |
 | `tools/stamp.py` | znacznik świeżości `site/data/fresh/<klucz>.json` (kiedy, który workflow, przebieg, commit); wołają go `code-refresh.yml`, `fpa-tenant.yml`, `campaigns.yml`, `learn-mirror.yml`, `publish.yml` przed commitem (§5cz, pkt 13.5) |
@@ -1789,6 +1790,7 @@ Wygląd i czytelność (§5dx, §5fg, §5fh, §5fm–§5fr, §5fx, §5gg) opisuj
 | 2026-12-20 | §5ik — naprawiacz (#4): `tools/threats.py` w `fpa-tenant.yml` zapisuje tekst artykułów z kanałów do `cache/articles/<id>.txt` (tylko przy zmianie, poza `site/`); `threat_todo.py todo` podaje plik jako `text`, a STEP -1b czyta go, gdy źródło (detect.fyi) odmawia routine w chmurze. |
 | 2026-12-20 | §5ik — naprawiacz (#3): `code-refresh.yml` uruchamia się także po wypchnięciu nowego stanu `site/data/<data>.json`, więc retencja pakuje trzeci najnowszy stan od razu i `site/` nie stoi rano na 98 % limitu SWA |
 | 2026-12-19 | §5ik — strażnik: świeżość odczytu dzierżawy deweloperskiej mierzona stemplem `fresh/graphsp-dev.json` (8 h) zapisywanym po każdym udanym odczycie, zamiast pola `read` pliku zapisywanego tylko przy zmianie (zgłoszenie #2) |
+| 2026-12-31 | §5ka — Wspólny dziennik zadań (zgłoszenie #13, jeden wpis na przebieg), `tools/podsumowanie.py` i codzienne podsumowanie: co jest do zrobienia przez właściciela, co naprawia się samo, który łącznik trzeba połączyć ponownie |
 | 2026-12-31 | §5jz — Strażnik zgłasza, gdy GitHub nie przydziela maszyn (przebieg czeka ponad 45 minut albo brak zaplanowanego przebiegu od 9 h) i podaje, czy GitHub ma awarię; minuty liczone bez czasu oczekiwania w kolejce (awaria GitHub 30 XII, 4,5 h kolejki) |
 | 2026-12-30 | §5jy — Okno statusu tylko z publicznych stron stanu Microsoft; usunięte numery incydentów z dzierżawy, `ms-health.yml` i `tools/ms_health.py` |
 | 2026-12-30 | §5jx — Skrypt kopii 1.1.0: na OneDrive zostają 2 ostatnie kopie, starsza trafia do Kosza dopiero po udanej próbie odtworzenia nowej; dziennik i osobny dziennik błędów |

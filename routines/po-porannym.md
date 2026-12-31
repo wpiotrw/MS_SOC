@@ -34,6 +34,8 @@ A step with nothing to do commits nothing and says so.
 
 ## Reply
 
+**Then the journal, in every run, also a good one (§5ka):** one comment in issue #13 as the last section of `routines/zgloszenia.md` says, routine name `analizy po porannym`.
+
 **Failures go to the fixer, not only to the owner:** for every step that ends `FAILED`, follow `routines/zgloszenia.md` (issue `straznik` + start the fixer) before you reply.
 
 

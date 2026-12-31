@@ -89,5 +89,7 @@ work in any other repository.
 
 ## 5. Reply
 
+**Then the journal, when there was at least one open issue (§5ka):** one comment in issue #13 as the last section of `routines/zgloszenia.md` says, routine name `naprawiacz`.
+
 Polish. First line: `NAPRAWIONE`, `W TOKU` (attempt failed, issue stays open), `ZGODA POTRZEBNA` or `OK` + time
 (Warsaw). Then one line per issue: `#n – przyczyna – co zrobiono (commit / run) – stan`. Under 12 lines.
