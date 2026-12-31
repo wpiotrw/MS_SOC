@@ -3925,68 +3925,82 @@
    "title": "Device-code phishing plants rogue Entra ID devices in 305 organizations to keep access through a Primary Refresh Token",
    "match": [
     "rogue devices",
-    "305 Entra tenants"
+    "305 Entra tenants",
+    "Rogue Entra ID Registrations"
    ],
    "areas": [
     "Identity attacks",
     "M365 workloads"
    ],
    "status": "active",
-   "updated": "2026-12-05",
+   "updated": "2026-12-31",
    "by": "morning routine",
-   "summary": "Huntress is tracking a device code phishing campaign that started in November 2026: victims enter an attacker-generated code on Microsoft's genuine sign-in page, which hands the attacker access and refresh tokens. The attacker uses those tokens to register a rogue device in the victim's Microsoft Entra ID and obtain a Primary Refresh Token (PRT), which gives single sign-on access and survives a password reset. Through November Huntress counted 468 rogue device registrations for 326 identities in 305 organizations; 276 devices at 168 organizations were registered in the first two weeks, mostly on workdays. The devices are named MH- followed by 16 uppercase hex characters (46 names, some reused across up to 24 unrelated organizations) and report Windows build 10.0.19041.928, the default build in the open-source ROADtools toolkit. Sign-ins to Entra ID and Microsoft Office were often followed by OneDrive, SharePoint or Exchange access; the apparent goal is data theft.",
+   "summary": "Huntress (3 Dec 2026) tracks a device code phishing campaign in Microsoft 365: victims approve an attacker-started sign-in to the Microsoft Authentication Broker, the attacker redeems the tokens against the Device Registration Service and registers a rogue Windows device in Entra ID, which gives a Primary Refresh Token (PRT) that keeps working after a password reset and can satisfy Conditional Access policies that require a registered device. In November 2026 Huntress counted 468 rogue registrations for 326 identities in 305 organizations; the devices are named MH- followed by 16 uppercase hex characters, carry no hardware identifiers and report Windows build 10.0.19041.928, the ROADtools default. Phishing sign-ins came from residential proxies (no IP served more than two victims), while scripted sign-ins with python-requests/2.32.5 came from five rotating datacenter addresses that also registered DESKTOP- devices. Huntress sees two more clusters: username-named devices followed by a DESKTOP-<6> device within 28 minutes, and Device-<8 hex> or GraphSpy-Device registrations reporting build 10.0.26100. Defender XDR raised 'User session compromised by device code phishing (attack disruption)' on 25 of the 47 victims in organizations where it was connected; only deleting the device cuts the access.",
    "timeline": [
     {
-     "date": "2026-11-01",
-     "text": "Campaign starts in November 2026 (the article gives the month only; the 1st is a placeholder).",
-     "src": "BleepingComputer (Huntress)"
+     "date": "2026-10-07",
+     "text": "Two blocks of leased address space holding the first and fourth scripted sign-in IPs are assigned to the same hosting customer in the same second.",
+     "src": "Huntress"
     },
     {
-     "date": "2026-11-14",
-     "text": "By mid-November 276 rogue devices registered at 168 organizations (the article says 'first two weeks').",
-     "src": "BleepingComputer (Huntress)"
+     "date": "2026-11-09",
+     "text": "That lease ends in the morning; the third scripted sign-in IP goes into use less than two hours later.",
+     "src": "Huntress"
+    },
+    {
+     "date": "2026-11-30",
+     "text": "November total: 468 rogue device registrations across 326 identities in 305 organizations, almost all on weekdays.",
+     "src": "Huntress"
     },
     {
      "date": "2026-12-03",
-     "text": "BleepingComputer reports Huntress's count: 468 registrations, 326 identities, 305 organizations.",
-     "src": "BleepingComputer"
+     "text": "Huntress publishes the campaign with device names, builds, five datacenter IPs and user agents; BleepingComputer reports it the same day.",
+     "src": "Huntress; BleepingComputer"
     }
    ],
    "rootCause": "Device code flow was allowed for ordinary users, so a sign-in started by the attacker could be completed by the victim on a legitimate Microsoft page; the resulting tokens were enough to register a device and mint a PRT, which a password reset does not invalidate.",
    "attacker": [
-    "Device code phishing: the victim types an attacker-generated code on Microsoft's real device login page.",
-    "Uses the resulting tokens to register a rogue Windows device in Entra ID and obtain a Primary Refresh Token.",
-    "Device names MH-<16 uppercase hex>, reused across up to 24 unrelated organizations and active for up to 10 days.",
-    "OS build 10.0.19041.928, the ROADtools default, which Huntress suspects was abused.",
-    "Signs in to Entra ID and Microsoft Office, then OneDrive, SharePoint or Exchange for data theft."
+    "Device code phishing for the Microsoft Authentication Broker app; the victim's interactive sign-ins show AADSTS50199 and come from residential or callback proxies (DataImpulse, Oxylabs, NodeMaven, IPRoyal, Shifter).",
+    "Redeems the token at once against the Device Registration Service from a new IP with the python-requests user agent and registers an Entra-joined device to get a PRT.",
+    "Device names MH-<16 uppercase hex> (46 names reused across organizations, one in 24), OS build 10.0.19041.928, no hardware identifiers; registration user agent Dsreg/10.0 (ROADtools).",
+    "Scripted sign-ins with python-requests/2.32.5 from one datacenter IP at a time, rotated every few days: 361 accounts in 337 organizations, 1,186 failed and 197 successful sign-ins.",
+    "Uses the PRT to sign in to Azure Active Directory and Microsoft Office, then OneDrive, SharePoint or Exchange.",
+    "Related clusters: username+domain-named device then DESKTOP-<6> (build 10.0.19045.2006, headless Chrome on Linux); Device-<8 hex> and GraphSpy-Device (build 10.0.26100) from datacenter IPs. Huntress ties none to a named actor; the chain matches Microsoft's Storm-2372 description of February 2025."
    ],
    "iocs": [
-    "Device display name pattern ^MH-[0-9A-F]{16}$",
-    "Device OS version 10.0.19041.928 (ROADtools default build)"
+    "Device display name pattern ^MH-[0-9A-F]{16}$ (e.g. MH-51FB898341CEA47A, seen in 24 organizations)",
+    "Device OS version 10.0.19041.928 (ROADtools default build); also 10.0.19045.2006, 10.0.19045.0, 10.0.26100 with no hardware identifiers",
+    "181.214.147[.]42 (BK Customers)",
+    "92.62.251[.]249 (FREAKHOSTING LTD)",
+    "37.252.11[.]196 (Artnet Sp. z o.o.)",
+    "146.103.38[.]149 (BK Customers)",
+    "193.109.193[.]166 (Datacamp Limited)",
+    "User agents python-requests/2.32.5, python-requests/2.34.2, Dsreg/10.0 (Windows 10.0.19041.928), HeadlessChrome on Linux",
+    "Device names DESKTOP-<6 or 8 characters>, Device-<8 hex>, GraphSpy-Device"
    ],
    "remediation": [
     {
      "text": "Delete the rogue devices from Entra ID first: the PRT they hold survives a password reset.",
      "from": "source",
-     "src": "BleepingComputer (Huntress)",
+     "src": "Huntress; BleepingComputer",
      "phase": "eradicate"
     },
     {
      "text": "Revoke the user's sessions and reset the credentials after the devices are removed.",
      "from": "source",
-     "src": "BleepingComputer (Huntress)",
+     "src": "Huntress; BleepingComputer",
      "phase": "contain"
     },
     {
      "text": "Block device code authentication with a Conditional Access authentication-flows policy wherever it is not needed.",
      "from": "source",
-     "src": "BleepingComputer (Huntress)",
+     "src": "Huntress; BleepingComputer",
      "phase": "harden"
     },
     {
      "text": "Tell users to enter a device code only when they started the sign-in themselves or a trusted party asked them to.",
      "from": "source",
-     "src": "BleepingComputer (Huntress)",
+     "src": "Huntress; BleepingComputer",
      "phase": "harden"
     },
     {
@@ -3994,6 +4008,18 @@
      "from": "source",
      "src": "Microsoft Learn - Entra security operations for devices",
      "phase": "detect"
+    },
+    {
+     "text": "Search Entra sign-in logs, interactive and non-interactive, for device code authentications, a switch to a programmatic user agent (python-requests, node) and the five campaign IPs; audit the identity's devices, MFA methods and inbox rules.",
+     "from": "source",
+     "src": "Huntress",
+     "phase": "investigate"
+    },
+    {
+     "text": "Limit who can register or join devices and how many per user, require MFA to register a device; below Entra ID P1 turn on security defaults, with P1 block device code flow and require compliant devices, with P2 add risk-based Conditional Access.",
+     "from": "source",
+     "src": "Huntress",
+     "phase": "harden"
     },
     {
      "text": "Run the AuditLogs query below over at least 45 days; for every MH- device or 10.0.19041.928 registration, delete the device (Remove-MgDevice), revoke the owner's sessions (Revoke-MgUserSignInSession) and review the user's OneDrive, SharePoint and Exchange access since the registration.",
@@ -4004,12 +4030,21 @@
      "text": "Create a Sentinel analytics rule from the device registration query that fires on any new device whose name matches MH-<16 hex> or whose OS version is 10.0.19041.928.",
      "from": "ours",
      "phase": "detect"
+    },
+    {
+     "text": "Run the IP query below over 90 days (or the retention you have) and treat any successful sign-in from the five addresses as a compromised account: delete its devices, then revoke sessions.",
+     "from": "ours",
+     "phase": "investigate"
     }
    ],
    "kql": [
     {
+     "title": "Sign-ins from the five campaign datacenter IPs, interactive and non-interactive, labelled by named location (Microsoft Sentinel)",
+     "query": "// Device code phishing rogue Entra devices (Huntress, 3 Dec 2026) - scripted sign-ins from the campaign's datacenter IPs\n// Microsoft Sentinel - Entra diagnostic categories SignInLogs + NonInteractiveUserSignInLogs (Entra ID P1/P2)\n// ipv4_is_in_any_range() takes single addresses (= /32) and CIDR ranges in the same list.\nlet lookback = 90d;\n// IOC - Huntress IOC table (5 addresses, used one at a time from Oct to Dec 2026); add CIDR ranges here when a source gives them\nlet iocIPs = dynamic([\"181.214.147.42\", \"92.62.251.249\", \"37.252.11.196\", \"146.103.38.149\", \"193.109.193.166\"]);\nunion isfuzzy=true SigninLogs, AADNonInteractiveUserSignInLogs\n| where TimeGenerated > ago(lookback)\n| where ipv4_is_in_any_range(IPAddress, iocIPs)\n| mv-apply N = todynamic(NetworkLocationDetails) on (\n    summarize NamedLocation = make_set(N.networkNames), NetType = make_set(tostring(N.networkType)))\n| summarize SignIns = count(), Succeeded = countif(ResultType == \"0\"), First = min(TimeGenerated), Last = max(TimeGenerated),\n    IPs = make_set(IPAddress, 5), Apps = make_set(AppDisplayName, 10), Resources = make_set(ResourceDisplayName, 10),\n    UAs = make_set(UserAgent, 5), NamedLocation = make_set(NamedLocation, 5), NetType = make_set(NetType, 5)\n    by UserPrincipalName, Type\n| order by Succeeded desc, SignIns desc"
+    },
+    {
      "title": "Rogue device registrations with the campaign name or the ROADtools build (Microsoft Sentinel)",
-     "query": "// Device-code phishing rogue Entra devices (Huntress, Dec 2026) - registrations with MH-<16 hex> names or OS build 10.0.19041.928\n// Microsoft Sentinel; diagnostic category AuditLogs\nAuditLogs\n| where TimeGenerated > ago(45d)\n| where OperationName in (\"Add device\", \"Register device\", \"Add registered owner to device\", \"Add registered users to device\", \"Update device\")\n| mv-expand Target = TargetResources\n| extend DeviceName = tostring(Target.displayName), Props = tostring(Target.modifiedProperties)\n| where DeviceName matches regex @\"^MH-[0-9A-F]{16}$\" or Props has \"10.0.19041.928\"\n| extend Actor = coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName)), ActorIP = tostring(InitiatedBy.user.ipAddress)\n| project TimeGenerated, OperationName, Result, DeviceName, DeviceObjectId = tostring(Target.id), Actor, ActorIP, LoggedByService\n| order by TimeGenerated desc"
+     "query": "// Device-code phishing rogue Entra devices (Huntress, Dec 2026) - registrations with MH-<16 hex> names or OS build 10.0.19041.928\n// Microsoft Sentinel; diagnostic category AuditLogs\nAuditLogs\n| where TimeGenerated > ago(45d)\n| where OperationName in (\"Add device\", \"Register device\", \"Add registered owner to device\", \"Add registered users to device\", \"Update device\")\n| mv-expand Target = TargetResources\n| extend DeviceName = tostring(Target.displayName), Props = tostring(Target.modifiedProperties)\n| where DeviceName matches regex @\"^MH-[0-9A-F]{16}$\" or DeviceName =~ \"GraphSpy-Device\" or DeviceName matches regex @\"^Device-[0-9A-F]{8}$\"\n    or Props has_any (\"10.0.19041.928\", \"10.0.19045.2006\")\n| extend Actor = coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName)), ActorIP = tostring(InitiatedBy.user.ipAddress)\n| project TimeGenerated, OperationName, Result, DeviceName, DeviceObjectId = tostring(Target.id), Actor, ActorIP, LoggedByService\n| order by TimeGenerated desc"
     },
     {
      "title": "Device code sign-in followed by a Device Registration Service sign-in for the same user (Microsoft Sentinel)",
@@ -4023,13 +4058,18 @@
    "kqlSearched": "2026-12-05",
    "microsoft": [
     {
-     "what": "Microsoft has not published on this campaign; Learn describes how to monitor device registrations made without MFA.",
+     "what": "Microsoft has not published on this campaign (Huntress notes Defender XDR incidents titled 'User session compromised by device code phishing (attack disruption)'); Learn describes how to monitor device registrations made without MFA.",
      "title": "Microsoft Entra security operations for devices",
      "link": "https://learn.microsoft.com/entra/architecture/security-operations-devices#device-registrations-and-joins-outside-policy",
      "date": "2026-12-05"
     }
    ],
    "links": [
+    {
+     "text": "M365 Device Code Phishing Campaign Leads to Hundreds of Rogue Entra ID Registrations (Huntress)",
+     "url": "https://www.huntress.com/blog/device-code-phishing-m365-registrations",
+     "date": "2026-12-03"
+    },
     {
      "text": "Device-code phishing campaign plants rogue devices in 305 Entra tenants (BleepingComputer)",
      "url": "https://www.bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants/",
@@ -5784,9 +5824,9 @@
     "Identity attacks"
    ],
    "status": "active",
-   "updated": "2026-12-24",
+   "updated": "2026-12-31",
    "by": "morning routine",
-   "summary": "Microsoft Threat Intelligence (14 Dec 2026) describes a software supply chain attack through SerDia, the engine-diagnostic software of DEUTZ AG. The attacker breached the hosting of the update channel (deutz-diagnose[.]de) and the official updater DeutzUpdateTool.exe installed credential-collecting scripts on more than 1,000 devices in hundreds of organisations. Microsoft links the operation to an agentic offensive framework, likely derived from ARTEX, but says this does not tie it to a specific group and AI involvement is not proven. The scripts persist in the all-users Startup folder and a Group Policy startup path, run hidden PowerShell at sign-in, and stage browser, Credential Manager, SSH, cloud, Git, vault, VPN and mail data in C:\\ProgramData\\zz9911probe before chunked uploads to the update server. Field Effect reported the same campaign first, on 4 Dec 2026. On 23 Dec 2026 Microsoft added research from exposed ARTEX and CyberStrikeAI servers showing how cheaply such frameworks run and that a compromised application keeps its identity and permissions while working for the attacker; it names no new SerDia indicators.",
+   "summary": "Microsoft Threat Intelligence (14 Dec 2026) describes a software supply chain attack through SerDia, the engine-diagnostic software of DEUTZ AG. The attacker breached the hosting of the update channel (deutz-diagnose[.]de) and the official updater DeutzUpdateTool.exe installed credential-collecting scripts on more than 1,000 devices in hundreds of organisations. Microsoft links the operation to an agentic offensive framework, likely derived from ARTEX, but says this does not tie it to a specific group and AI involvement is not proven. The scripts persist in the all-users Startup folder and a Group Policy startup path, run hidden PowerShell at sign-in, and stage browser, Credential Manager, SSH, cloud, Git, vault, VPN and mail data in C:\\ProgramData\\zz9911probe before chunked uploads to the update server. Field Effect reported the same campaign first, on 4 Dec 2026. On 23 Dec 2026 Microsoft added research from exposed ARTEX and CyberStrikeAI servers showing how cheaply such frameworks run and that a compromised application keeps its identity and permissions while working for the attacker; it names no new SerDia indicators. On 30 Dec 2026 a Microsoft Security Blog follow-up turned that research into defender guidance (it is mostly about Storm-3429 and the Node.js flaw CVE-2026-143945, not SerDia) and said Defender attack disruption, in preview, now contains compromised application identities associated with ARTEX; it also names no new SerDia indicators.",
    "timeline": [
     {
      "date": "2026-12-02",
@@ -5817,6 +5857,11 @@
      "date": "2026-12-23",
      "text": "Microsoft Threat Intelligence publishes what it found on hundreds of exposed attacker servers running agentic offensive frameworks (ARTEX, CyberStrikeAI, DeepSeek Harness): coordinator agents directing worker agents, about $30 of inference over five days against 25 financial targets, and stolen KYC data left on an ARTEX server. The post adds no new SerDia indicators.",
      "src": "Microsoft Threat Intelligence"
+    },
+    {
+     "date": "2026-12-30",
+     "text": "Microsoft Security Blog follow-up: Defender attack disruption (preview) contains compromised application identities associated with ARTEX; the post adds guidance for Storm-3429 and Node.js CVE-2026-143945 and no new SerDia indicators.",
+     "src": "Microsoft Security Blog"
     }
    ],
    "rootCause": "The update channel's hosting was compromised, so the vendor's own signed updater delivered attacker scripts to every installation that checked for updates; scripts staged in user-writable C:\\ProgramData and autorun locations ran at the next sign-in.",
@@ -5893,6 +5938,12 @@
      "from": "source",
      "src": "Microsoft Threat Intelligence",
      "phase": "detect"
+    },
+    {
+     "text": "Ensure automatic attack disruption and automatic remediation are enabled in Microsoft Defender and review exclusions for critical devices and identities; in preview, attack disruption contains compromised application identities associated with ARTEX.",
+     "from": "source",
+     "src": "Microsoft Security Blog (30 Dec 2026)",
+     "phase": "detect"
     }
    ],
    "kql": [
@@ -5921,6 +5972,12 @@
      "title": "Behind the prompts: What agentic attackers' own conversations reveal",
      "link": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
      "date": "2026-12-23"
+    },
+    {
+     "what": "Microsoft Security Blog guidance applying Defender and Perception to the agentic-framework threats of December, including attack disruption for ARTEX-associated application identities (preview)",
+     "title": "Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks",
+     "link": "https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks/",
+     "date": "2026-12-30"
     }
    ],
    "links": [
@@ -5948,6 +6005,11 @@
      "text": "Microsoft Threat Intelligence - Behind the prompts: What agentic attackers' own conversations reveal",
      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
      "date": "2026-12-23"
+    },
+    {
+     "text": "Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks (Microsoft Security Blog)",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks/",
+     "date": "2026-12-30"
     }
    ],
    "kqlSearched": "2026-12-17"
