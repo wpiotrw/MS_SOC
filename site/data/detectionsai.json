@@ -1,6 +1,6 @@
 {
  "about": "Detections (KQL) found on detections.ai for the portal: titles, authors, short descriptions and links only - the query text stays on detections.ai (its licence is not known). Written by the scheduled task \"MS SOC BRIEF - analizy po porannym\" (routines/po-porannym.md, 5ig) through the Detections_AI MCP server (routines/detectionsai.md). CLAUDE.md 5ic, 5id: also cves (KQL by CVE id), iocs (how many of an incident's indicators other intel names - report titles only, intel pages need sign-in), leads (reports about Microsoft not yet in Threat Research), popular (most copied).",
- "read": "2026-12-30T08:43Z",
+ "read": "2026-12-31T09:14Z",
  "by": "morning routine",
  "source": "https://detections.ai",
  "stories": {
@@ -496,30 +496,15 @@
   ],
   "storm-0940-artex-connectwise-2026-10": [
    {
-    "id": "c99e2da6-074f-57fe-b015-302f01c16624",
-    "title": "ARTEX Artifact Creation or Execution",
-    "author": "detections.ai",
-    "ws": "Hunt Packages",
-    "created": "2026-12-25",
-    "copies": 0,
-    "platforms": [
-     "linux"
-    ],
-    "desc": "Detects the creation of files or execution of processes related to the ARTEX artifact naming convention (/tmp/artx_created_*) within the Linux environment.",
-    "url": "https://detections.ai/detections/c99e2da6-074f-57fe-b015-302f01c16624"
-   },
-   {
-    "id": "2b902394-df08-5c04-9863-fd55f0da4f5f",
-    "title": "ARTEX Artifacts Indicator Sweep",
-    "author": "detections.ai",
-    "ws": "Hunt Packages",
-    "created": "2026-12-21",
-    "copies": 0,
-    "platforms": [
-     "linux"
-    ],
-    "desc": "Detects file events and process executions related to known ARTEX artifact paths (such as task directories 772 and 1619) or the execution of collect.py script.",
-    "url": "https://detections.ai/detections/2b902394-df08-5c04-9863-fd55f0da4f5f"
+    "id": "01a2bc20-a731-740e-8691-a212bfcd7ccb",
+    "title": "Potential ARTEX Post-Exploitation Activity - Multiple Host and Account Discovery Commands",
+    "author": "@K029",
+    "ws": "Community",
+    "created": "2026-12-28",
+    "copies": 33,
+    "platforms": [],
+    "desc": "Detects potential ARTEX-associated post-exploitation activity involving multiple system and account discovery commands executed within a short period.",
+    "url": "https://detections.ai/detections/01a2bc20-a731-740e-8691-a212bfcd7ccb"
    },
    {
     "id": "01a2bc11-bbe6-705e-bb1b-2a14e7752e23",
@@ -536,15 +521,19 @@
     "url": "https://detections.ai/detections/01a2bc11-bbe6-705e-bb1b-2a14e7752e23"
    },
    {
-    "id": "01a2bc20-a731-740e-8691-a212bfcd7ccb",
-    "title": "Potential ARTEX Post-Exploitation Activity - Multiple Host and Account Discovery Commands",
-    "author": "@K029",
+    "id": "01a2c69f-2eaa-737a-a673-c890f18134e2",
+    "title": "ARTEX and Agentic Attack Framework Detection Rules",
+    "author": "",
     "ws": "Community",
-    "created": "2026-12-28",
-    "copies": 33,
-    "platforms": [],
-    "desc": "Detects potential ARTEX-associated post-exploitation activity involving multiple system and account discovery commands executed within a short period.",
-    "url": "https://detections.ai/detections/01a2bc20-a731-740e-8691-a212bfcd7ccb"
+    "created": "2026-12-30",
+    "copies": 20,
+    "platforms": [
+     "windows",
+     "azure",
+     "aws"
+    ],
+    "desc": "A collection of KQL rules designed to detect activities, indicators, user agents, and behavioral patterns associated with the ARTEX agentic intrusion...",
+    "url": "https://detections.ai/detections/01a2c69f-2eaa-737a-a673-c890f18134e2"
    },
    {
     "id": "01a2bc0e-be73-72fb-9074-932988e137b7",
@@ -556,6 +545,20 @@
     "platforms": [],
     "desc": "Detects failed Microsoft Entra ID service principal authentication attempts involving user-agent strings potentially associated with ARTEX threat activity.",
     "url": "https://detections.ai/detections/01a2bc0e-be73-72fb-9074-932988e137b7"
+   },
+   {
+    "id": "01a2c6ae-951f-75f9-ad55-bc52a5b184a4",
+    "title": "ARTEX - Known Indicators in Web Server and WAF Requests",
+    "author": "",
+    "ws": "Community",
+    "created": "2026-12-30",
+    "copies": 7,
+    "platforms": [
+     "azure",
+     "windows"
+    ],
+    "desc": "Finds reported ARTEX file names, user agents, not-found canary paths, unsigned JWTs and callback domains in IIS, Azure Application Gateway, Front Door and...",
+    "url": "https://detections.ai/detections/01a2c6ae-951f-75f9-ad55-bc52a5b184a4"
    }
   ],
   "storm-3168-agentic-azure-2026-09": [
@@ -751,6 +754,33 @@
   ],
   "auto-device-code-phishing-campaign-plants-rog-2026-12-03": [
    {
+    "id": "01a23c50-4f76-7169-936f-81020e992464",
+    "title": "Entra ID rogue device registrations with ROADtools-style names (MH-, DESKTOP-)",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-12-03",
+    "copies": 21,
+    "platforms": [
+     "azure"
+    ],
+    "desc": "Detects suspicious device registrations in Microsoft Entra ID (Azure AD) AuditLogs where devices follow known enumeration or attack tool naming conventions...",
+    "url": "https://detections.ai/detections/01a23c50-4f76-7169-936f-81020e992464"
+   },
+   {
+    "id": "01a23c50-13a5-72f5-a362-0f68d7c87d0a",
+    "title": "Rogue Entra ID device registration with MH-hex name and ROADtools build",
+    "author": "detections.ai",
+    "ws": "Community",
+    "created": "2026-12-03",
+    "copies": 21,
+    "platforms": [
+     "azure",
+     "office_365"
+    ],
+    "desc": "Detects Entra ID (Azure AD) device registration events where the registered device name matches the ROADtools default pattern (^MH-[0-9A-F]{16}$) and...",
+    "url": "https://detections.ai/detections/01a23c50-13a5-72f5-a362-0f68d7c87d0a"
+   },
+   {
     "id": "01a2427b-49b0-7109-b240-342ed4ff3c15",
     "title": "Entra Device Registrations With a Known Rogue Campaign Name or Build",
     "author": "Göksel Atakan",
@@ -764,36 +794,21 @@
     "url": "https://detections.ai/detections/01a2427b-49b0-7109-b240-342ed4ff3c15"
    },
    {
-    "id": "688097e6-2d40-5ab6-b338-1cb75b9ab053",
-    "title": "Programmatic User-Agents Tied to Rogue Entra Device Registration",
+    "id": "b1430c09-40c3-5e7a-84b7-f155043f4de7",
+    "title": "Rogue Device Registration via ROADtools or GraphSpy",
     "author": "detections.ai",
     "ws": "Hunt Packages",
     "created": "2026-12-03",
     "copies": 0,
     "platforms": [
-     "azure",
-     "saas_application"
-    ],
-    "desc": "Detects sign-in events from programmatic user-agents such as python-requests or Dsreg/10.0 associated with rogue Entra ID device registration.",
-    "url": "https://detections.ai/detections/688097e6-2d40-5ab6-b338-1cb75b9ab053"
-   },
-   {
-    "id": "ac00ef9e-8c6f-52d4-a180-66db6c730f03",
-    "title": "M365 Device Code Phishing and Rogue Entra Device Registrations IOC Sweep",
-    "author": "detections.ai",
-    "ws": "Hunt Packages",
-    "created": "2026-12-03",
-    "copies": 0,
-    "platforms": [
-     "office_365",
      "azure"
     ],
-    "desc": "Detects sign-ins and audit log activity associated with known malicious IP addresses linked to M365 device code phishing or rogue Entra ID device registrations.",
-    "url": "https://detections.ai/detections/ac00ef9e-8c6f-52d4-a180-66db6c730f03"
+    "desc": "Detects rogue device registration events in Azure Active Directory / Entra ID using known patterns such as MH-<16 hex> device names or hardcoded OS builds...",
+    "url": "https://detections.ai/detections/b1430c09-40c3-5e7a-84b7-f155043f4de7"
    },
    {
-    "id": "ad2f7a88-4533-5555-9f16-a9c38dd5bce2",
-    "title": "Suspicious Rogue Device Naming Convention in Audit Logs",
+    "id": "4c72f628-5a8b-5c92-ac95-fc1fc831e199",
+    "title": "Entra ID Device Registration via ROADtools or GraphSpy",
     "author": "detections.ai",
     "ws": "Hunt Packages",
     "created": "2026-12-03",
@@ -802,22 +817,8 @@
      "azure",
      "saas_application"
     ],
-    "desc": "Detects device registration activity in Entra ID AuditLogs where the device name matches known campaign or tool naming conventions.",
-    "url": "https://detections.ai/detections/ad2f7a88-4533-5555-9f16-a9c38dd5bce2"
-   },
-   {
-    "id": "7498e42c-a267-5173-9dd3-5d9ee4367dc0",
-    "title": "Attacker IP IOC Sweep in Sign-in Logs",
-    "author": "detections.ai",
-    "ws": "Hunt Packages",
-    "created": "2026-12-03",
-    "copies": 0,
-    "platforms": [
-     "azure",
-     "saas_application"
-    ],
-    "desc": "Detects sign-in events involving known attacker IP addresses associated with device code phishing and ROADtools rogue device registration campaigns.",
-    "url": "https://detections.ai/detections/7498e42c-a267-5173-9dd3-5d9ee4367dc0"
+    "desc": "Detects device registration or update operations in Entra ID Audit Logs where the OS version matches the default values used by offensive security tools...",
+    "url": "https://detections.ai/detections/4c72f628-5a8b-5c92-ac95-fc1fc831e199"
    }
   ],
   "zimbra-snmp-cve-2026-73570-2026-09": [
@@ -1360,6 +1361,19 @@
   ],
   "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11": [
    {
+    "id": "01a25f8f-e081-71c9-82cc-cc1a5995d112",
+    "title": "NemesIIS – IIS Worker Delivering Payloads, Persisting or Escalating to SYSTEM",
+    "author": "AwaisM",
+    "ws": "Community",
+    "created": "2026-12-10",
+    "copies": 336,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "After attackers exploit NemesIIS (CVE-2026-142748), they use the IIS worker process (w3wp.exe) to bring in tools, run them, and escalate privileges.",
+    "url": "https://detections.ai/detections/01a25f8f-e081-71c9-82cc-cc1a5995d112"
+   },
+   {
     "id": "425ee161-6294-5970-96c5-a87bcaffbc56",
     "title": "NemesIIS TDGate Masquerading as Svchost.exe",
     "author": "detections.ai",
@@ -1369,7 +1383,7 @@
     "platforms": [
      "windows"
     ],
-    "desc": "Detects TDGate (TdAgent) or associated activity masquerading as svchost.exe from non-standard locations (such as Windows Temp or with specific command line arg…",
+    "desc": "Detects TDGate (TdAgent) or associated activity masquerading as svchost.exe from non-standard locations (such as Windows Temp or with specific command line...",
     "url": "https://detections.ai/detections/425ee161-6294-5970-96c5-a87bcaffbc56"
    },
    {
@@ -1386,19 +1400,6 @@
     "url": "https://detections.ai/detections/5c2c78d5-3fd6-54b2-be7a-6e4a626d2bd1"
    },
    {
-    "id": "01a25f8f-e081-71c9-82cc-cc1a5995d112",
-    "title": "NemesIIS – IIS Worker Delivering Payloads, Persisting or Escalating to SYSTEM",
-    "author": "AwaisM",
-    "ws": "Community",
-    "created": "2026-12-10",
-    "copies": 331,
-    "platforms": [
-     "windows"
-    ],
-    "desc": "After attackers exploit NemesIIS (CVE-2026-142748), they use the IIS worker process (w3wp.exe) to bring in tools, run them, and escalate privileges.",
-    "url": "https://detections.ai/detections/01a25f8f-e081-71c9-82cc-cc1a5995d112"
-   },
-   {
     "id": "ac35c994-3ca4-5442-a7b0-c6e6d45882f6",
     "title": "NemesIIS CVE-2026-142748 DeviceHealth Staging and MSBuild Execution",
     "author": "detections.ai",
@@ -1408,7 +1409,7 @@
     "platforms": [
      "windows"
     ],
-    "desc": "Detects potential exploitation activity associated with NemesIIS (CVE-2026-142748) involving MSBuild proxy execution of payloads staged in the DeviceHealth dir…",
+    "desc": "Detects potential exploitation activity associated with NemesIIS (CVE-2026-142748) involving MSBuild proxy execution of payloads staged in the DeviceHealth...",
     "url": "https://detections.ai/detections/ac35c994-3ca4-5442-a7b0-c6e6d45882f6"
    },
    {
@@ -1421,7 +1422,7 @@
     "platforms": [
      "windows"
     ],
-    "desc": "Detects file creation and process execution events associated with the avkiller_2d.zip tooling used in NemesIIS (CVE-2026-142748) intrusions, specifically anch…",
+    "desc": "Detects file creation and process execution events associated with the avkiller_2d.zip tooling used in NemesIIS (CVE-2026-142748) intrusions, specifically...",
     "url": "https://detections.ai/detections/0834d796-3efe-5e42-9f81-f51ef154ba8c"
    }
   ],
@@ -1503,7 +1504,7 @@
     "platforms": [
      "windows"
     ],
-    "desc": "Detects the creation of data staging folders or command-line execution associated with the DEUTZ SerDia stealer, using the unexpanded literal string $COMPUTERN…",
+    "desc": "Detects the creation of data staging folders or command-line execution associated with the DEUTZ SerDia stealer, using the unexpanded literal string...",
     "url": "https://detections.ai/detections/b6aabee1-eb97-5451-91db-8ea579241479"
    },
    {
@@ -1516,7 +1517,7 @@
     "platforms": [
      "windows"
     ],
-    "desc": "Detects file events associated with the DEUTZ SerDia zz9911 campaign, including specific malicious SHA256 hashes, known filenames (such as PowerShell scripts,…",
+    "desc": "Detects file events associated with the DEUTZ SerDia zz9911 campaign, including specific malicious SHA256 hashes, known filenames (such as PowerShell...",
     "url": "https://detections.ai/detections/cb334dbd-78ab-5ba4-be34-fd2b217a07fd"
    },
    {
@@ -1529,7 +1530,7 @@
     "platforms": [
      "windows"
     ],
-    "desc": "Performs a retrospective indicator of compromise (IOC) sweep for files associated with the DEUTZ SerDia updater supply chain compromise (zz9911 stealer), check…",
+    "desc": "Performs a retrospective indicator of compromise (IOC) sweep for files associated with the DEUTZ SerDia updater supply chain compromise (zz9911 stealer),...",
     "url": "https://detections.ai/detections/54e2b683-b582-5d51-bd82-342e13976bb1"
    },
    {
@@ -1542,7 +1543,7 @@
     "platforms": [
      "windows"
     ],
-    "desc": "Detects process execution patterns and indicators associated with the DEUTZ SerDia zz9911 info stealer, including specific command line parameters, DLL loads v…",
+    "desc": "Detects process execution patterns and indicators associated with the DEUTZ SerDia zz9911 info stealer, including specific command line parameters, DLL...",
     "url": "https://detections.ai/detections/ec8866bb-61bd-5a2e-bf59-e9c3a79b4e5e"
    },
    {
@@ -1555,7 +1556,7 @@
     "platforms": [
      "windows"
     ],
-    "desc": "Detects known indicators of compromise (IOCs) associated with the DEUTZ SerDia supply-chain attack (ZZStealer / zz9911), including specific file hashes, malici…",
+    "desc": "Detects known indicators of compromise (IOCs) associated with the DEUTZ SerDia supply-chain attack (ZZStealer / zz9911), including specific file hashes,...",
     "url": "https://detections.ai/detections/49ae0d37-ef79-5b79-b5c7-50177009a635"
    }
   ],
@@ -1570,7 +1571,7 @@
     "platforms": [
      "windows"
     ],
-    "desc": "This rule monitors for execution of files with specific SHA256 hashes known to be malicious, and network connections to a known malicious domain associated wit…",
+    "desc": "This rule monitors for execution of files with specific SHA256 hashes known to be malicious, and network connections to a known malicious domain associated...",
     "url": "https://detections.ai/detections/01a0d8ac-cce5-7718-980e-6256a8f43c40"
    },
    {
@@ -1583,7 +1584,7 @@
     "platforms": [
      "windows"
     ],
-    "desc": "Detects reconnaissance and situational-awareness collection commands (e.g., tasklist, systeminfo, wmic, powershell) executed by processes matching suspected pe…",
+    "desc": "Detects reconnaissance and situational-awareness collection commands (e.g., tasklist, systeminfo, wmic, powershell) executed by processes matching suspected...",
     "url": "https://detections.ai/detections/01a0c824-1126-7063-9d15-21520784fb94"
    },
    {
@@ -1596,7 +1597,7 @@
     "platforms": [
      "windows"
     ],
-    "desc": "This rule detects modifications to Windows 'Run' registry keys, specifically monitoring for the creation or value setting of keys associated with known suspici…",
+    "desc": "This rule detects modifications to Windows 'Run' registry keys, specifically monitoring for the creation or value setting of keys associated with known...",
     "url": "https://detections.ai/detections/01a0c799-cfb6-74f9-b59e-ab5ab752e3bb"
    }
   ],
@@ -1613,6 +1614,19 @@
     ],
     "desc": "Detects alerts that reference specific CVEs historically exploited by the threat group QTFY against internet-facing applications, including common vulnerabilit…",
     "url": "https://detections.ai/detections/01a0992e-599f-70c9-adad-a4c4da28f66a"
+   },
+   {
+    "id": "01a0992d-fdaa-74fa-9a1c-e2da7bf834c9",
+    "title": "QTFY Infrastructure Communication (Anchored Domains, Aggregated Ranges)",
+    "author": "Arnold Chan",
+    "ws": "Midnight Slayer",
+    "created": "2026-09-13",
+    "copies": 1,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "This rule detects network connections and DNS queries associated with the QTFY proxy infrastructure, including specific domains, known proxy management...",
+    "url": "https://detections.ai/detections/01a0992d-fdaa-74fa-9a1c-e2da7bf834c9"
    }
   ],
   "auto-when-the-payload-is-a-prompt-whose-order-2026-12-19": [
@@ -1684,21 +1698,6 @@
   ],
   "auto-defending-against-a-critical-json-parse-2026-12-23": [
    {
-    "id": "01a28805-1083-7238-a2c2-0039d3f4628d",
-    "title": "Node.js Vulnerable Software Version Inventory (CVE-2026-143945)",
-    "author": "",
-    "ws": "Community",
-    "created": "2026-12-18",
-    "copies": 19,
-    "platforms": [
-     "windows",
-     "linux",
-     "macos"
-    ],
-    "desc": "Detects instances of Node.js running versions vulnerable to CVE-2026-143945 (JSON.parse memory corruption) using Microsoft Defender Threat and Vulnerability Ma…",
-    "url": "https://detections.ai/detections/01a28805-1083-7238-a2c2-0039d3f4628d"
-   },
-   {
     "id": "01a28834-bc28-7088-afde-543477201e86",
     "title": "Node.js 26 JSON.parse() Memory Corruption (CVE-2026-143945) – Vulnerable Hosts and Post-Exploitation Activity",
     "author": "Bhargav Pandya",
@@ -1714,6 +1713,21 @@
     "url": "https://detections.ai/detections/01a28834-bc28-7088-afde-543477201e86"
    },
    {
+    "id": "01a28805-1083-7238-a2c2-0039d3f4628d",
+    "title": "Node.js Vulnerable Software Version Inventory (CVE-2026-143945)",
+    "author": "",
+    "ws": "Community",
+    "created": "2026-12-18",
+    "copies": 19,
+    "platforms": [
+     "windows",
+     "linux",
+     "macos"
+    ],
+    "desc": "Detects instances of Node.js running versions vulnerable to CVE-2026-143945 (JSON.parse memory corruption) using Microsoft Defender Threat and Vulnerability...",
+    "url": "https://detections.ai/detections/01a28805-1083-7238-a2c2-0039d3f4628d"
+   },
+   {
     "id": "8357b40e-bf92-5f4a-bd06-984667efabc9",
     "title": "Node.js JSON.parse Memory Corruption Exploitation Behavioral Hunt",
     "author": "detections.ai",
@@ -1723,7 +1737,7 @@
     "platforms": [
      "linux"
     ],
-    "desc": "Detects potential memory corruption exploitation of Node.js via JSON.parse() by correlating JSON syntax error logs with a subsequent Node.js process crash (seg…",
+    "desc": "Detects potential memory corruption exploitation of Node.js via JSON.parse() by correlating JSON syntax error logs with a subsequent Node.js process crash...",
     "url": "https://detections.ai/detections/8357b40e-bf92-5f4a-bd06-984667efabc9"
    },
    {
@@ -1738,7 +1752,7 @@
      "container_runtime",
      "kubernetes"
     ],
-    "desc": "Detects potential memory corruption or exploitation attempts against Node.js applications by correlating JSON parse syntax error messages with subsequent Node.…",
+    "desc": "Detects potential memory corruption or exploitation attempts against Node.js applications by correlating JSON parse syntax error messages with subsequent...",
     "url": "https://detections.ai/detections/d24ec7e4-160b-581e-a638-99f3b2b6b2c6"
    },
    {
@@ -1770,11 +1784,24 @@
      "windows",
      "office_365"
     ],
-    "desc": "Detects known Indicators of Compromise (IOCs) associated with the Demon Cookies Microsoft 365 AiTM (Adversary-in-the-Middle) campaign, including specific URLs,…",
+    "desc": "Detects known Indicators of Compromise (IOCs) associated with the Demon Cookies Microsoft 365 AiTM (Adversary-in-the-Middle) campaign, including specific...",
     "url": "https://detections.ai/detections/01a2a813-deb6-70e0-9ceb-588e8c0e2319"
    }
   ],
   "storm-3429-ivanti-itsm-app-credentials-2026-12": [
+   {
+    "id": "01a2a472-a724-7446-8f82-ea13b2101f08",
+    "title": "Storm-3429 Malicious Activity Lineage Detection: Service Principal Reconnaissance, Credential Persistence, and Reuse",
+    "author": "Nicholas Yovanovich",
+    "ws": "Community",
+    "created": "2026-12-23",
+    "copies": 25,
+    "platforms": [
+     "azure"
+    ],
+    "desc": "Detects Storm-3429-associated activity by correlating service principal authentication, Microsoft Graph reconnaissance, application credential...",
+    "url": "https://detections.ai/detections/01a2a472-a724-7446-8f82-ea13b2101f08"
+   },
    {
     "id": "01a2acc3-59ac-70bd-800a-e896f328e5cf",
     "title": "Storm-3429 and Ivanti ITSM: Sign-ins and Graph Activity From Listed IPs",
@@ -1786,21 +1813,8 @@
      "azure",
      "office_365"
     ],
-    "desc": "Finds service principal sign-ins and Microsoft Graph requests from 26 IPs listed by Ivanti or Microsoft for the Ivanti ITSM incident (Storm-3429), from 17 Dec…",
+    "desc": "Finds service principal sign-ins and Microsoft Graph requests from 26 IPs listed by Ivanti or Microsoft for the Ivanti ITSM incident (Storm-3429), from 17...",
     "url": "https://detections.ai/detections/01a2acc3-59ac-70bd-800a-e896f328e5cf"
-   },
-   {
-    "id": "01a2a472-a724-7446-8f82-ea13b2101f08",
-    "title": "Storm-3429 Malicious Activity Lineage Detection: Service Principal Reconnaissance, Credential Persistence, and Reuse",
-    "author": "Nicholas Yovanovich",
-    "ws": "Community",
-    "created": "2026-12-23",
-    "copies": 25,
-    "platforms": [
-     "azure"
-    ],
-    "desc": "Detects Storm-3429-associated activity by correlating service principal authentication, Microsoft Graph reconnaissance, application credential modifications, a…",
-    "url": "https://detections.ai/detections/01a2a472-a724-7446-8f82-ea13b2101f08"
    },
    {
     "id": "01a2ac6b-46f5-7350-9018-6bd6ee985828",
@@ -1841,64 +1855,6 @@
   ],
   "auto-when-ai-joins-the-intrusion-chain-from-r-2026-12-22": [
    {
-    "id": "394ba8aa-e6ff-5095-ac9a-3eea2e1748f6",
-    "title": "Cairn Stealer Exfiltration Endpoint Connection",
-    "author": "detections.ai",
-    "ws": "Hunt Packages",
-    "created": "2026-12-21",
-    "copies": 0,
-    "platforms": [
-     "windows",
-     "linux",
-     "macos"
-    ],
-    "desc": "Detects network connections to the known webhook.site exfiltration endpoint associated with the compromised agent-framework PyPI package (Cairn stealer).",
-    "url": "https://detections.ai/detections/394ba8aa-e6ff-5095-ac9a-3eea2e1748f6"
-   },
-   {
-    "id": "38376d37-051c-5980-bdf2-b31e6ba6d931",
-    "title": "Cairn Stealer Exfiltration via Webhook Path",
-    "author": "detections.ai",
-    "ws": "Hunt Packages",
-    "created": "2026-12-21",
-    "copies": 0,
-    "platforms": [
-     "windows",
-     "linux",
-     "macos"
-    ],
-    "desc": "Detects network connection events to a specific unique webhook path associated with Cairn stealer exfiltration from trojanized agent-framework PyPI packages.",
-    "url": "https://detections.ai/detections/38376d37-051c-5980-bdf2-b31e6ba6d931"
-   },
-   {
-    "id": "f55fbe24-e841-579b-8363-95b31045d273",
-    "title": "Cairn Stealer PyPI Compromise IOC Sweep",
-    "author": "detections.ai",
-    "ws": "Hunt Packages",
-    "created": "2026-12-21",
-    "copies": 0,
-    "platforms": [
-     "linux"
-    ],
-    "desc": "Detects file events matching known Indicators of Compromise (IOCs) associated with the agent-framework PyPI package compromise (Cairn stealer), including speci…",
-    "url": "https://detections.ai/detections/f55fbe24-e841-579b-8363-95b31045d273"
-   },
-   {
-    "id": "a2597a49-9ddf-5e2f-8cdf-a54dfe9d63dc",
-    "title": "Cairn Stealer Malicious Python Persistence .PTH Files",
-    "author": "detections.ai",
-    "ws": "Hunt Packages",
-    "created": "2026-12-21",
-    "copies": 0,
-    "platforms": [
-     "windows",
-     "linux",
-     "macos"
-    ],
-    "desc": "Detects the creation or modification of specific malicious Python .pth persistence files associated with the Cairn stealer trojanized agent-framework within si…",
-    "url": "https://detections.ai/detections/a2597a49-9ddf-5e2f-8cdf-a54dfe9d63dc"
-   },
-   {
     "id": "8e761c4f-5ba7-5d6c-a731-cb61b9af2658",
     "title": "Cairn AI Agent and MONAI Label Campaign IOC Sweep",
     "author": "detections.ai",
@@ -1910,19 +1866,118 @@
      "linux",
      "azure"
     ],
-    "desc": "Detects network activity, IIS requests, common security logs, sign-ins, syslog messages, and device network events involving known attacker IP addresses associ…",
+    "desc": "Detects network activity, IIS requests, common security logs, sign-ins, syslog messages, and device network events involving known attacker IP addresses...",
     "url": "https://detections.ai/detections/8e761c4f-5ba7-5d6c-a731-cb61b9af2658"
    }
   ]
  },
  "daily": [
   {
+   "id": "0e39c4dc-ae4f-5dfb-96f3-4482a1617359",
+   "title": "CVE-2026-21589 Attacker IP Threat Hunt",
+   "author": "detections.ai",
+   "ws": "Hunt Packages",
+   "created": "2026-12-30",
+   "copies": 0,
+   "platforms": [
+    "windows",
+    "linux",
+    "azure"
+   ],
+   "desc": "Hunting query searching across multiple Log Analytics tables (CommonSecurityLog, W3CIISLog, AzureDiagnostics, DeviceNetworkEvents, Syslog) for activity...",
+   "url": "https://detections.ai/detections/0e39c4dc-ae4f-5dfb-96f3-4482a1617359"
+  },
+  {
+   "id": "01a2c6ae-951f-75f9-ad55-bc52a5b184a4",
+   "title": "ARTEX - Known Indicators in Web Server and WAF Requests",
+   "author": "",
+   "ws": "Community",
+   "created": "2026-12-30",
+   "copies": 7,
+   "platforms": [
+    "azure",
+    "windows"
+   ],
+   "desc": "Finds reported ARTEX file names, user agents, not-found canary paths, unsigned JWTs and callback domains in IIS, Azure Application Gateway, Front Door and...",
+   "url": "https://detections.ai/detections/01a2c6ae-951f-75f9-ad55-bc52a5b184a4"
+  },
+  {
+   "id": "01a2c69f-2eaa-737a-a673-c890f18134e2",
+   "title": "ARTEX and Agentic Attack Framework Detection Rules",
+   "author": "",
+   "ws": "Community",
+   "created": "2026-12-30",
+   "copies": 20,
+   "platforms": [
+    "windows",
+    "azure",
+    "aws"
+   ],
+   "desc": "A collection of KQL rules designed to detect activities, indicators, user agents, and behavioral patterns associated with the ARTEX agentic intrusion...",
+   "url": "https://detections.ai/detections/01a2c69f-2eaa-737a-a673-c890f18134e2"
+  },
+  {
+   "id": "01a2c69f-2411-75ee-93ba-0010c273f014",
+   "title": "ARTEX - Known User Agents Across Identity, Cloud and Web Logs",
+   "author": "",
+   "ws": "Community",
+   "created": "2026-12-30",
+   "copies": 3,
+   "platforms": [
+    "azure",
+    "aws",
+    "windows"
+   ],
+   "desc": "Finds user agents reported for the ARTEX agentic attack framework and related builds (ScopeWeaver, AntiFox) in Entra ID, Microsoft Graph, AWS CloudTrail,...",
+   "url": "https://detections.ai/detections/01a2c69f-2411-75ee-93ba-0010c273f014"
+  },
+  {
+   "id": "01a2c69f-0afd-7478-acbf-412c8e58db7b",
+   "title": "Agentic Intrusion - Machine-Paced Entra ID Password Spray With Later Success",
+   "author": "",
+   "ws": "Community",
+   "created": "2026-12-30",
+   "copies": 3,
+   "platforms": [
+    "azure"
+   ],
+   "desc": "Finds one IP address failing sign-in for 20 or more users in an hour with a median gap of two seconds or less, and lists accounts that then signed in from...",
+   "url": "https://detections.ai/detections/01a2c69f-0afd-7478-acbf-412c8e58db7b"
+  },
+  {
+   "id": "01a2c69e-e60c-72df-b0b8-8290bc02b888",
+   "title": "Agentic Intrusion - One Identity Reading Secrets Across Several Key Vaults",
+   "author": "",
+   "ws": "Community",
+   "created": "2026-12-30",
+   "copies": 2,
+   "platforms": [
+    "azure"
+   ],
+   "desc": "Finds one application and IP address reading 20 or more secrets across three or more Azure Key Vaults in 15 minutes.",
+   "url": "https://detections.ai/detections/01a2c69e-e60c-72df-b0b8-8290bc02b888"
+  },
+  {
+   "id": "01a2c69d-de82-70fd-9e33-b8ef452af6ab",
+   "title": "Agentic Intrusion - Service Principal Adding Credentials to Itself",
+   "author": "",
+   "ws": "Community",
+   "created": "2026-12-30",
+   "copies": 4,
+   "platforms": [
+    "azure",
+    "office_365"
+   ],
+   "desc": "Finds a service principal adding a secret or certificate to its own application or service principal, a persistence step reported in ARTEX-linked cloud...",
+   "url": "https://detections.ai/detections/01a2c69d-de82-70fd-9e33-b8ef452af6ab"
+  },
+  {
    "id": "01a2bc0c-734e-70ed-901a-f04b359972aa",
    "title": "Potential ARTEX-Associated User-Agent Activity in Successful Entra ID Sign-Ins",
    "author": "@K029",
    "ws": "Community",
    "created": "2026-12-28",
-   "copies": 17,
+   "copies": 25,
    "platforms": [
     "office_365"
    ],
@@ -1932,13 +1987,13 @@
  ],
  "counts": {
   "stories": 40,
-  "storyDetections": 138,
-  "daily": 1,
+  "storyDetections": 135,
+  "daily": 8,
   "cves": 6,
-  "iocStories": 28,
+  "iocStories": 29,
   "leads": 5,
   "popular": 6,
-  "intel": 61
+  "intel": 63
  },
  "popular": [
   {
@@ -1952,7 +2007,7 @@
     "azure",
     "saas_application"
    ],
-   "desc": "This rule assists investigators and hunters during token theft investigations by identifying unique token IDs associated with multiple user accounts or activit…",
+   "desc": "This rule assists investigators and hunters during token theft investigations by identifying unique token IDs associated with multiple user accounts or...",
    "url": "https://detections.ai/detections/01a29670-f43d-77f9-9923-461132d8c418"
   },
   {
@@ -1978,8 +2033,21 @@
    "platforms": [
     "azure"
    ],
-   "desc": "Detects Storm-3429-associated activity by correlating service principal authentication, Microsoft Graph reconnaissance, application credential modifications, a…",
+   "desc": "Detects Storm-3429-associated activity by correlating service principal authentication, Microsoft Graph reconnaissance, application credential...",
    "url": "https://detections.ai/detections/01a2a472-a724-7446-8f82-ea13b2101f08"
+  },
+  {
+   "id": "01a2bc0c-734e-70ed-901a-f04b359972aa",
+   "title": "Potential ARTEX-Associated User-Agent Activity in Successful Entra ID Sign-Ins",
+   "author": "@K029",
+   "ws": "Community",
+   "created": "2026-12-28",
+   "copies": 25,
+   "platforms": [
+    "office_365"
+   ],
+   "desc": "Detects successful Microsoft Entra ID user and service principal sign-ins involving user-agent strings potentially associated with ARTEX threat activity.",
+   "url": "https://detections.ai/detections/01a2bc0c-734e-70ed-901a-f04b359972aa"
   },
   {
    "id": "01a29727-842b-772b-87c2-5b085fc75610",
@@ -1992,7 +2060,7 @@
     "windows",
     "office_365"
    ],
-   "desc": "Detects the execution of Microsoft Quick Assist on an endpoint shortly after an external Microsoft Teams chat or call from a sender using a helpdesk-style disp…",
+   "desc": "Detects the execution of Microsoft Quick Assist on an endpoint shortly after an external Microsoft Teams chat or call from a sender using a helpdesk-style...",
    "url": "https://detections.ai/detections/01a29727-842b-772b-87c2-5b085fc75610"
   },
   {
@@ -2007,25 +2075,34 @@
     "windows",
     "office_365"
    ],
-   "desc": "Detects known Indicators of Compromise (IOCs) associated with the Demon Cookies Microsoft 365 AiTM (Adversary-in-the-Middle) campaign, including specific URLs,…",
+   "desc": "Detects known Indicators of Compromise (IOCs) associated with the Demon Cookies Microsoft 365 AiTM (Adversary-in-the-Middle) campaign, including specific...",
    "url": "https://detections.ai/detections/01a2a813-deb6-70e0-9ceb-588e8c0e2319"
-  },
-  {
-   "id": "01a29731-72d7-763e-ba18-4a351d2bc6db",
-   "title": "New External Contact in Teams",
-   "author": "Dylan Evans",
-   "ws": "Community",
-   "created": "2026-12-21",
-   "copies": 18,
-   "platforms": [
-    "office_365"
-   ],
-   "desc": "Detects outbound communications (chats or calls) to external addresses or phone numbers that have not communicated with the organization within a recent baseli…",
-   "url": "https://detections.ai/detections/01a29731-72d7-763e-ba18-4a351d2bc6db"
   }
  ],
  "cves": {
   "CVE-2026-145705": [
+   {
+    "id": "01a269e6-6944-77aa-bb72-84864d136d3c",
+    "title": "iis2bleed (CVE-2026-145705) Leak Exploitation and Stolen-machineKey ViewState Abuse",
+    "author": "Nagesh Venkataraman",
+    "ws": "Community",
+    "created": "2026-12-12",
+    "copies": 23,
+    "platforms": [],
+    "desc": "Detects iis2bleed exploitation and use of stolen ASP.NET machine keys using only IIS logs, Security events and MDE: (a) the same real client receives 404s...",
+    "url": "https://detections.ai/detections/01a269e6-6944-77aa-bb72-84864d136d3c"
+   },
+   {
+    "id": "01a269e7-28c2-77bc-850e-f78e5c013f6c",
+    "title": "Hunt - iis2bleed / machineKey Abuse 5W Investigation (7 days)",
+    "author": "Nagesh Venkataraman",
+    "ws": "Community",
+    "created": "2026-12-12",
+    "copies": 19,
+    "platforms": [],
+    "desc": "Hunting version of 003 over 7 days with full asset context: attacker IPs, user agents, authenticated users, follow-on w3wp commands with account and time,...",
+    "url": "https://detections.ai/detections/01a269e7-28c2-77bc-850e-f78e5c013f6c"
+   },
    {
     "id": "65b0a539-e2a2-5ad3-9cd2-af26fc3fdb99",
     "title": "IIS2Bleed HTTP.sys Range Over-Read Exploit Attempt",
@@ -2037,19 +2114,8 @@
      "windows",
      "network_generic"
     ],
-    "desc": "Detects potential exploitation attempts of the IIS2Bleed (CVE-2026-145705) HTTP.sys range over-read vulnerability.",
+    "desc": "Detects potential exploitation attempts of the IIS2Bleed (CVE-2026-145705) HTTP.sys range over-read vulnerability, typically observed at a TLS-terminating...",
     "url": "https://detections.ai/detections/65b0a539-e2a2-5ad3-9cd2-af26fc3fdb99"
-   },
-   {
-    "id": "01a269e6-6944-77aa-bb72-84864d136d3c",
-    "title": "iis2bleed (CVE-2026-145705) Leak Exploitation and Stolen-machineKey ViewState Abuse",
-    "author": "Nagesh Venkataraman",
-    "ws": "Community",
-    "created": "2026-12-12",
-    "copies": 21,
-    "platforms": [],
-    "desc": "Detects iis2bleed exploitation and use of stolen ASP.NET machine keys using IIS logs, Security events and MDE.",
-    "url": "https://detections.ai/detections/01a269e6-6944-77aa-bb72-84864d136d3c"
    },
    {
     "id": "5fc05305-a61f-5d39-a7c4-481b231f79e9",
@@ -2061,8 +2127,23 @@
     "platforms": [
      "windows"
     ],
-    "desc": "Detects a 404 on an IIS 8.3 short name web.config followed by a 206 Partial Content to the same client (CVE-2026-145705).",
+    "desc": "Detects potential exploitation of CVE-2026-145705 (IIS2Bleed) where a client requests an IIS 8.3 short name web.config file resulting in a 404 error,...",
     "url": "https://detections.ai/detections/5fc05305-a61f-5d39-a7c4-481b231f79e9"
+   }
+  ],
+  "CVE-2026-142748": [
+   {
+    "id": "01a25f8f-e081-71c9-82cc-cc1a5995d112",
+    "title": "NemesIIS – IIS Worker Delivering Payloads, Persisting or Escalating to SYSTEM",
+    "author": "AwaisM",
+    "ws": "Community",
+    "created": "2026-12-10",
+    "copies": 336,
+    "platforms": [
+     "windows"
+    ],
+    "desc": "After attackers exploit NemesIIS (CVE-2026-142748), they use the IIS worker process (w3wp.exe) to bring in tools, run them, and escalate privileges.",
+    "url": "https://detections.ai/detections/01a25f8f-e081-71c9-82cc-cc1a5995d112"
    },
    {
     "id": "01a2621d-94d0-7437-b3c7-683254f75040",
@@ -2072,76 +2153,61 @@
     "created": "2026-12-10",
     "copies": 215,
     "platforms": [],
-    "desc": "Defender XDR Advanced Hunting query that builds a per-device report for the December 2026 IIS and .NET vulnerabilities (CVE-2026-142748, CVE-2026-105519, CVE-2…",
+    "desc": "Defender XDR Advanced Hunting query that builds a per-device report for the December 2026 IIS and .NET vulnerabilities.",
     "url": "https://detections.ai/detections/01a2621d-94d0-7437-b3c7-683254f75040"
-   }
-  ],
-  "CVE-2026-142748": [
+   },
    {
-    "id": "01a25f8f-e081-71c9-82cc-cc1a5995d112",
-    "title": "NemesIIS - IIS Worker Downloading or Running Payloads",
+    "id": "01a25f70-566e-760b-8f1b-22f7d4917ab8",
+    "title": "NemesIIS - Webshell Writes and Config or Credential Access from IIS",
     "author": "AwaisM",
     "ws": "Community",
     "created": "2026-12-10",
-    "copies": 316,
+    "copies": 114,
     "platforms": [
      "windows"
     ],
-    "desc": "After exploiting NemesIIS, attackers deliver second-stage payloads to the IIS server.",
-    "url": "https://detections.ai/detections/01a25f8f-e081-71c9-82cc-cc1a5995d112"
+    "desc": "After NemesIIS exploitation, attackers decoded webshells into the web root with certutil (named \"w\" plus 8 hex characters, .aspx).",
+    "url": "https://detections.ai/detections/01a25f70-566e-760b-8f1b-22f7d4917ab8"
    },
    {
-    "id": "01a28a4b-05cd-7599-87bd-153f16f12536",
-    "title": "Detect NemesIIS ASP.NET Machine Key Theft",
-    "author": "Daniel Jeremiah",
+    "id": "01a275ee-f2db-776a-ae2b-bf7b002efb72",
+    "title": "IIS worker discovery output files by name pattern",
+    "author": "Göksel Atakan",
     "ws": "Community",
-    "created": "2026-12-18",
-    "copies": 21,
-    "platforms": [],
-    "desc": "An IIS web server looks up its ASP.NET signing keys and then connects out or saves staged data, a sign of NemesIIS machine key theft.",
-    "url": "https://detections.ai/detections/01a28a4b-05cd-7599-87bd-153f16f12536"
-   },
-   {
-    "id": "fced935f-69d7-52cb-80be-ccf4b6d38f15",
-    "title": "NemesIIS Exploitation Attempt via ASP.NET Cookieless Session Rewriting",
-    "author": "detections.ai",
-    "ws": "Hunt Packages",
-    "created": "2026-12-09",
-    "copies": 5,
+    "created": "2026-12-14",
+    "copies": 54,
     "platforms": [
      "windows"
     ],
-    "desc": "Detects IIS requests in W3CIISLog that carry the published NemesIIS (CVE-2026-142748) exploit payload.",
-    "url": "https://detections.ai/detections/fced935f-69d7-52cb-80be-ccf4b6d38f15"
+    "desc": "Sophos reports that in NemesIIS activity w3wp.exe launches cmd.exe, which runs discovery commands and writes the output to text files in C:\\Windows\\Temp or...",
+    "url": "https://detections.ai/detections/01a275ee-f2db-776a-ae2b-bf7b002efb72"
    },
    {
-    "id": "0834d796-3efe-5e42-9f81-f51ef154ba8c",
-    "title": "NemesIIS CVE-2026-142748 Avkiller Tooling Activity",
-    "author": "detections.ai",
-    "ws": "Hunt Packages",
-    "created": "2026-12-22",
-    "copies": 0,
+    "id": "01a27802-d31f-7637-a9ed-b872661f3a86",
+    "title": "CVE-2026-142748: Vulnerable Internet-Facing Hosts",
+    "author": "Nicholas Yovanovich",
+    "ws": "Community",
+    "created": "2026-12-15",
+    "copies": 54,
     "platforms": [
      "windows"
     ],
-    "desc": "Detects file and process events of the avkiller_2d.zip tooling used in NemesIIS (CVE-2026-142748) intrusions, anchored on w3wp.exe ancestry.",
-    "url": "https://detections.ai/detections/0834d796-3efe-5e42-9f81-f51ef154ba8c"
-   },
-   {
-    "id": "4d4f8586-a1c9-50c3-ba91-2f6116d09a81",
-    "title": "NemesIIS CVE-2026-142748 Web Shell and Command Output Files Created by IIS Worker Process",
-    "author": "detections.ai",
-    "ws": "Hunt Packages",
-    "created": "2026-12-22",
-    "copies": 0,
-    "platforms": [
-     "windows"
-    ],
-    "desc": "Detects NemesIIS web shells (.aspx) and command output files written by w3wp.exe or its direct child processes.",
-    "url": "https://detections.ai/detections/4d4f8586-a1c9-50c3-ba91-2f6116d09a81"
+    "desc": "Identifies devices vulnerable to CVE-2026-142748 that Microsoft Defender classifies as internet-facing, based on the latest device information recorded...",
+    "url": "https://detections.ai/detections/01a27802-d31f-7637-a9ed-b872661f3a86"
    }
   ],
   "CVE-2026-105519": [
+   {
+    "id": "01a279b4-402e-7796-a84b-d30b304a0d7d",
+    "title": "Patched Isn't Clean: IIS Exploit Verdict on Any Server (NemesIIS / CVE-2026-105519)",
+    "author": "Sefa Gemade",
+    "ws": "Community",
+    "created": "2026-12-15",
+    "copies": 51,
+    "platforms": [],
+    "desc": "Fires when Defender raises an antivirus verdict for IIS / ASP.NET exploitation (NemesIIS CVE-2026-142748, CVE-2026-105519 and related families such as...",
+    "url": "https://detections.ai/detections/01a279b4-402e-7796-a84b-d30b304a0d7d"
+   },
    {
     "id": "623042c7-aef0-5bb0-9b87-e28b74c10234",
     "title": "CVE-2026-105519 IIS Path Equivalence Access Bypass",
@@ -2154,52 +2220,6 @@
     ],
     "desc": "Detects potential exploitation of CVE-2026-105519 involving IIS path equivalence access bypass.",
     "url": "https://detections.ai/detections/623042c7-aef0-5bb0-9b87-e28b74c10234"
-   },
-   {
-    "id": "01a279b4-402e-7796-a84b-d30b304a0d7d",
-    "title": "Patched Isn't Clean: IIS Exploit Verdict on Any Server (NemesIIS / CVE-2026-105519)",
-    "author": "Sefa Gemade",
-    "ws": "Community",
-    "created": "2026-12-15",
-    "copies": 51,
-    "platforms": [],
-    "desc": "Fires when Defender raises an antivirus verdict for IIS / ASP.NET exploitation (CVE-2026-142748, CVE-2026-105519) on any device.",
-    "url": "https://detections.ai/detections/01a279b4-402e-7796-a84b-d30b304a0d7d"
-   },
-   {
-    "id": "01a269e7-52f4-7154-8f2c-5943a77a0035",
-    "title": "Hunt - Devices Still Exposed to NemesIIS, iis2bleed or CVE-2026-105519",
-    "author": "Nagesh Venkataraman",
-    "ws": "Community",
-    "created": "2026-12-12",
-    "copies": 41,
-    "platforms": [],
-    "desc": "Defender Vulnerability Management view of devices still missing one or more of the three fixes: the 8 December 2026 .NET Framework update (CVE-2026-142748)…",
-    "url": "https://detections.ai/detections/01a269e7-52f4-7154-8f2c-5943a77a0035"
-   },
-   {
-    "id": "01a269e6-76f4-776e-950e-274418ce69bb",
-    "title": "IIS Path-Equivalence Access-Rule Bypass (CVE-2026-105519 Behaviour)",
-    "author": "Nagesh Venkataraman",
-    "ws": "Community",
-    "created": "2026-12-12",
-    "copies": 11,
-    "platforms": [],
-    "desc": "Behavioural detection for CVE-2026-105519 (IIS path equivalence bypassing ASP.NET Forms-authentication access rules; exploited, CISA KEV).",
-    "url": "https://detections.ai/detections/01a269e6-76f4-776e-950e-274418ce69bb"
-   },
-   {
-    "id": "eb8c6c92-6422-565b-b63d-c581ebcb8349",
-    "title": "CVE-2026-105519 IIS Path-Equivalence Exploitation Attempt",
-    "author": "detections.ai",
-    "ws": "Hunt Packages",
-    "created": "2026-12-12",
-    "copies": 0,
-    "platforms": [
-     "windows"
-    ],
-    "desc": "Detects HTTP requests targeting IIS servers that match path-equivalence exploitation patterns involving cookieless session tokens followed by parent…",
-    "url": "https://detections.ai/detections/eb8c6c92-6422-565b-b63d-c581ebcb8349"
    }
   ],
   "CVE-2026-145693": [
@@ -2387,7 +2407,7 @@
    "reports": []
   },
   "storm-0940-artex-connectwise-2026-10": {
-   "checked": 4,
+   "checked": 2,
    "found": 0,
    "reports": []
   },
@@ -2477,18 +2497,19 @@
   "auto-china-linked-hacking-group-qtfy-targets-2026-08-26": {
    "checked": 1,
    "found": 1,
-   "reports": []
+   "reports": [
+    "China-Linked Group QTFY Targets Global Critical Infrastructure"
+   ]
   },
   "auto-agentic-offensive-framework-used-in-soft-2026-12-14": {
-   "checked": 4,
-   "found": 0,
+   "checked": 1,
+   "found": 1,
    "reports": [
-    "ARTEX AI Agentic Framework Supply Chain Attack",
-    "Mini Shai-Hulud Worm Compromises Over 170 Packages"
+    "DEUTZ SerDia Supply Chain Attack"
    ]
   },
   "auto-critical-asp-net-and-iis-vulnerabilities-2026-12-11": {
-   "checked": 4,
+   "checked": 3,
    "found": 0,
    "reports": []
   },
@@ -2518,30 +2539,32 @@
    "reports": []
   },
   "auto-new-demon-cookies-phishing-kit-enables-m-2026-12-22": {
-   "checked": 4,
-   "found": 0,
+   "checked": 2,
+   "found": 1,
    "reports": [
-    "Demon Cookies AiTM Phishing Kit Targeting Microsoft 365",
-    {
-     "title": "Demon Cookies AiTM Phishing Kit Targeting Microsoft 365",
-     "url": "https://detections.ai/intel-exchange/01a2a0d1-807a-70bb-9ac1-fefe56b8e465"
-    }
+    "Demon Cookies AiTM Phishing Kit Targeting Microsoft 365"
    ]
   },
   "storm-3429-ivanti-itsm-app-credentials-2026-12": {
-   "checked": 4,
-   "found": 0,
-   "reports": [
-    {
-     "title": "Storm-3429 Exploits Ivanti ITSM Cloud Credential Database",
-     "url": "https://detections.ai/intel-exchange/01a2a110-841f-711b-8ebc-d454e7f16aab"
-    }
-   ]
-  },
-  "auto-when-ai-joins-the-intrusion-chain-from-r-2026-12-22": {
-   "checked": 4,
+   "checked": 3,
    "found": 0,
    "reports": []
+  },
+  "auto-when-ai-joins-the-intrusion-chain-from-r-2026-12-22": {
+   "checked": 3,
+   "found": 0,
+   "reports": []
+  },
+  "auto-device-code-phishing-campaign-plants-rog-2026-12-03": {
+   "checked": 4,
+   "found": 4,
+   "reports": [
+    "Microsoft Entra Device Code Phishing and Rogue Registrations",
+    {
+     "title": "M365 Device Code Phishing and Rogue Entra ID Registrations",
+     "url": "https://detections.ai/intel-exchange/01a23c50-738f-719a-919a-52663cfffd33"
+    }
+   ]
   }
  },
  "leads": [
@@ -2559,7 +2582,8 @@
     "on": "2026-12-30",
     "kind": "noted",
     "text": "Huntress: a compromised HaloPSA server exposes the Microsoft 365 app credentials it stores, so rotate PSA integration secrets and review their sign-ins."
-   }
+   },
+   "url": "https://detections.ai/intel-exchange/01a2bd38-452f-746a-a24c-b943f0e370bb"
   },
   {
    "title": "Microsoft Teams IT Support Impersonation and Token Theft",
@@ -3120,6 +3144,14 @@
     "created": "2026-09-18",
     "desc": "Handala Hack uses the HEAVYGRAM Telegram backdoor and the CRUDEEXCLUDE loader for surveillance and data theft from dissidents and journalists.",
     "url": "https://detections.ai/intel-exchange/01a0b357-f12c-704c-8d09-bec935fa1e56"
+   },
+   {
+    "id": "01a0c518-c223-707a-869b-63ce9b4673b9",
+    "title": "Iranian CHOSEN BRICK Malware Targeting Global Dissidents",
+    "ws": "Community",
+    "created": "2026-09-21",
+    "desc": "Iranian state actors use CHOSEN BRICK, Windows spyware with Telegram-based command and control, to monitor dissidents and activists.",
+    "url": "https://detections.ai/intel-exchange/01a0c518-c223-707a-869b-63ce9b4673b9"
    }
   ],
   "auto-china-linked-hacking-group-qtfy-targets-2026-08-26": [
@@ -3196,6 +3228,16 @@
     "created": "2026-10-21",
     "desc": "Threat actors use the Cairn AI penetration testing tool to automate vulnerability discovery and web shell deployment against e-commerce and retail targets.",
     "url": "https://detections.ai/intel-exchange/01a15c5b-0884-75ac-81d3-a0a4d9755eb2"
+   }
+  ],
+  "auto-defending-against-a-critical-json-parse-2026-12-23": [
+   {
+    "id": "01a2c25e-dbfa-70da-b7b0-b7c99accbbab",
+    "title": "Critical JSON.parse Memory Corruption in Node.js 26",
+    "ws": "Community",
+    "created": "2026-12-29",
+    "desc": "CVE-2026-143945 is a critical memory corruption flaw in the V8 JSON.parse() bundled with Node.js 26, allowing denial of service or remote code execution.",
+    "url": "https://detections.ai/intel-exchange/01a2c25e-dbfa-70da-b7b0-b7c99accbbab"
    }
   ]
  }
