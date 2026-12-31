@@ -167,11 +167,11 @@
 },
 "https://techcommunity.microsoft.com/t5/microsoft-defender-blog/part-4-see-investigate-and-measure-email-and-collaboration/ba-p/4562274": {
 "iocs": [],
-"read": "2026-12-23"
+"read": "2026-12-31"
 },
 "https://techcommunity.microsoft.com/t5/microsoft-defender-blog/protect-against-agentic-offensive-frameworks-with-microsoft/ba-p/4583399": {
 "iocs": [],
-"read": "2026-12-23"
+"read": "2026-12-31"
 },
 "https://thehackernews.com/2026/10/attackers-use-microsoft-teams-it.html": {
 "iocs": [
@@ -273,7 +273,7 @@
 },
 "https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html": {
 "iocs": [],
-"read": "2026-12-23"
+"read": "2026-12-31"
 },
 "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html": {
 "iocs": [
@@ -393,7 +393,7 @@
 "In the text: IP : 43[.]129[.]162[.]44 IP : 43[.]132[.]115[.]221 IP : 43[.]132[.]131[.]52 IP : 43[.]132[.]192[.]10 IP : 43[.]132[.]193[.]105 IP : 43[.]132[.]198[.]185 IP : 43[.]135[.]15[.]21 IP "
 ]
 ],
-"read": "2026-12-23"
+"read": "2026-12-31"
 },
 "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html": {
 "iocs": [],
@@ -427,7 +427,7 @@
 "In the text: Infrastructure linked to the operation (\"sip.refund[.]ac\") has been found to stage a browser-based softphone running as a Telegram Mini App and JuggedSMS, a two-way SMS and MMS too"
 ]
 ],
-"read": "2026-12-23"
+"read": "2026-12-31"
 },
 "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html": {
 "iocs": [],
@@ -3637,7 +3637,7 @@
 },
 "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/": {
 "iocs": [],
-"read": "2026-12-23"
+"read": "2026-12-31"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/": {
 "iocs": [
@@ -3762,7 +3762,7 @@
 "IOC table: Listed in Ivanti&#8217;s advisory"
 ]
 ],
-"read": "2026-12-23"
+"read": "2026-12-31"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/": {
 "iocs": [],
