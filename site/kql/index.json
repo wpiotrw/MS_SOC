@@ -1,5 +1,34 @@
 [
  {
+  "file": "incidents/2026-12-31-sign-ins-from-the-five-campaign-datacenter-ips.kql",
+  "title": "Sign-ins from the five campaign datacenter IPs, interactive and non-interactive, labelled by named location (Microsoft Sentinel)",
+  "date": "2026-12-31",
+  "product": "Entra",
+  "tables": [
+   "AADNonInteractiveUserSignInLogs",
+   "SigninLogs"
+  ],
+  "purpose": "Threat Research: Device-code phishing plants rogue Entra ID devices in 305 organizations to keep access through a Primary Refresh Token",
+  "source": "https://www.huntress.com/blog/device-code-phishing-m365-registrations",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-device-code-phishing-campaign-plants-rog-2026-12-03"
+ },
+ {
+  "file": "incidents/2026-12-31-rogue-device-registrations-with-the-campaign-name-or.kql",
+  "title": "Rogue device registrations with the campaign name or the ROADtools build (Microsoft Sentinel)",
+  "date": "2026-12-31",
+  "product": "Entra",
+  "tables": [
+   "AuditLogs"
+  ],
+  "purpose": "Threat Research: Device-code phishing plants rogue Entra ID devices in 305 organizations to keep access through a Primary Refresh Token",
+  "source": "https://www.huntress.com/blog/device-code-phishing-m365-registrations",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-device-code-phishing-campaign-plants-rog-2026-12-03"
+ },
+ {
   "file": "community/2026-12-31-high-risk-office-operation-conducted-by-ip-address.kql",
   "title": "High risk Office operation conducted by IP Address that recently attempted to log into a disabled account",
   "date": "2026-12-31",
@@ -41,6 +70,62 @@
    "T1078"
   ],
   "repo": "Microsoft Sentinel (Azure-Sentinel) - recent hunting queries and detections"
+ },
+ {
+  "file": "articles/2026-12-31-detection-4-periodic-beaconing-pattern-from-non-browser.kql",
+  "title": "Detection 4: Periodic Beaconing Pattern from Non-Browser Process",
+  "date": "2026-12-31",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Thursday, December 31, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-31-detection-engineering-brief-thursday-december-31-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-31-detection-engineering-brief-thursday-december-31-2026/"
+ },
+ {
+  "file": "articles/2026-12-31-detection-3-rmm-tool-outbound-connection-to-unexpected.kql",
+  "title": "Detection 3: RMM Tool Outbound Connection to Unexpected Destination",
+  "date": "2026-12-31",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Thursday, December 31, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-31-detection-engineering-brief-thursday-december-31-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-31-detection-engineering-brief-thursday-december-31-2026/"
+ },
+ {
+  "file": "articles/2026-12-31-detection-2-first-seen-rmm-tool-execution-on.kql",
+  "title": "Detection 2: First-Seen RMM Tool Execution on Endpoint",
+  "date": "2026-12-31",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Thursday, December 31, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-31-detection-engineering-brief-thursday-december-31-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-31-detection-engineering-brief-thursday-december-31-2026/"
+ },
+ {
+  "file": "articles/2026-12-31-detection-1-rmm-tool-spawning-suspicious-child-process.kql",
+  "title": "Detection 1: RMM Tool Spawning Suspicious Child Process",
+  "date": "2026-12-31",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Thursday, December 31, 2026",
+  "source": "https://devsecopsdadattack.com/2026-12-31-detection-engineering-brief-thursday-december-31-2026/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2026-12-31-detection-engineering-brief-thursday-december-31-2026/"
  },
  {
   "file": "articles/2026-12-30-detection-5-high-frequency-http-error-responses-from.kql",
@@ -123,7 +208,10 @@
   ],
   "purpose": "Every disruption action request that names a ServicePrincipalObjectId or ApplicationId, with its outcome, the triggering alert's title and severity, and the last time it happened. A succeeded request means the disable was initiated; check AuditLogs for the actual 'Disable service principal' change. ",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-disruptionandresponseevents-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-31"
+  ]
  },
  {
   "file": "2026-12-30-servers-that-defender-automatic-attack-disruption-isolated-o.kql",
@@ -136,7 +224,10 @@
   ],
   "purpose": "Disruption action requests on devices joined to the latest DeviceInfo row, kept where the operating system is a Windows Server or Linux server platform, with outcome, failure reason and alert. Review every row for domain controllers, Entra Connect and CA servers. Not run against a tenant in this pas",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-disruptionandresponseevents-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-31"
+  ]
  },
  {
   "file": "2026-12-30-macs-whose-microsoft-autoupdate-is-older-than-4.kql",
@@ -148,7 +239,10 @@
   ],
   "purpose": "Every macOS device whose inventory lists a Microsoft AutoUpdate version below 4.87, with the version found. The software name in the inventory is matched loosely ('autoupdate'), so confirm the name your tenant reports. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwareinventory-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2026-12-31"
+  ]
  },
  {
   "file": "articles/2026-12-29-detection-5-high-frequency-http-error-spike-from.kql",
@@ -233,7 +327,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-disruptionandresponseevents-table",
   "kind": "brief",
   "reused": [
-   "2026-12-30"
+   "2026-12-30",
+   "2026-12-31"
   ]
  },
  {
@@ -249,7 +344,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-disruptionandresponseevents-table",
   "kind": "brief",
   "reused": [
-   "2026-12-30"
+   "2026-12-30",
+   "2026-12-31"
   ]
  },
  {
@@ -264,7 +360,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-disruptionandresponseevents-table",
   "kind": "brief",
   "reused": [
-   "2026-12-30"
+   "2026-12-30",
+   "2026-12-31"
   ]
  },
  {
@@ -278,7 +375,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-29",
-   "2026-12-30"
+   "2026-12-30",
+   "2026-12-31"
   ]
  },
  {
@@ -292,7 +390,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-29",
-   "2026-12-30"
+   "2026-12-30",
+   "2026-12-31"
   ]
  },
  {
@@ -306,7 +405,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-29",
-   "2026-12-30"
+   "2026-12-30",
+   "2026-12-31"
   ]
  },
  {
@@ -595,7 +695,8 @@
    "2026-12-27",
    "2026-12-28",
    "2026-12-29",
-   "2026-12-30"
+   "2026-12-30",
+   "2026-12-31"
   ]
  },
  {
@@ -615,7 +716,8 @@
    "2026-12-27",
    "2026-12-28",
    "2026-12-29",
-   "2026-12-30"
+   "2026-12-30",
+   "2026-12-31"
   ]
  },
  {
@@ -635,7 +737,8 @@
    "2026-12-27",
    "2026-12-28",
    "2026-12-29",
-   "2026-12-30"
+   "2026-12-30",
+   "2026-12-31"
   ]
  },
  {
@@ -655,7 +758,8 @@
    "2026-12-27",
    "2026-12-28",
    "2026-12-29",
-   "2026-12-30"
+   "2026-12-30",
+   "2026-12-31"
   ]
  },
  {
@@ -1253,7 +1357,8 @@
    "2026-12-27",
    "2026-12-28",
    "2026-12-29",
-   "2026-12-30"
+   "2026-12-30",
+   "2026-12-31"
   ]
  },
  {
@@ -1274,7 +1379,8 @@
    "2026-12-27",
    "2026-12-28",
    "2026-12-29",
-   "2026-12-30"
+   "2026-12-30",
+   "2026-12-31"
   ]
  },
  {

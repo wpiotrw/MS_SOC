@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T06:18:17Z",
+ "generated": "2026-12-31T13:29:16Z",
  "day": "2026-12-31",
  "spec": "5gf",
  "source": "site/data/campaigns.json (2026-12-31)",
@@ -1165,46 +1165,6 @@
    ],
    "verdict": "moved"
   },
-  "MC1467356": {
-   "says": [
-    "2027-01-05",
-    "2027-04-25"
-   ],
-   "others": [
-    {
-     "date": "2027-01-31",
-     "src": "MC1585913",
-     "text": "Enterprise deprecation is currently planned to start by the end of January 2027, with completion targeted for the end of April 2027.",
-     "post": "2026-12-09",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1585913"
-    },
-    {
-     "date": "2027-04-30",
-     "src": "MC1585913",
-     "text": "Enterprise deprecation is currently planned to start by the end of January 2027, with completion targeted for the end of April 2027.",
-     "post": "2026-12-09",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1585913"
-    }
-   ],
-   "moved": [],
-   "newer": [
-    {
-     "id": "MC1585913",
-     "date": "2026-12-09",
-     "title": "Reminder: Deprecation for Manifest V2 (MV2) browser extensions support in Microsoft Edge"
-    }
-   ],
-   "why": [],
-   "campaigns": [
-    {
-     "id": "c-item-mc1585913",
-     "name": "Deprecation for Manifest V2 (MV2) browser extensions support in Microsoft Edge"
-    }
-   ],
-   "verdict": "moved"
-  },
   "MC1507705": {
    "says": [
     "2027-01-12",
@@ -1810,6 +1770,63 @@
    "verdict": "moved"
   },
   "MC1477180": {
+   "says": [],
+   "others": [
+    {
+     "date": "2027-04-01",
+     "src": "MC1227454",
+     "text": "After April 1, 2027 , EWS access will be permanently removed with no re-enablement.",
+     "post": "2026-02-05",
+     "later": false,
+     "link": "https://admin.microsoft.com/#/MessageCenter/:/messages/MC1227454"
+    },
+    {
+     "date": "2027-04-25",
+     "src": "MC1469960",
+     "text": "Beginning in early October 2026 and expected to complete by late April 2027.",
+     "post": "2026-09-09",
+     "later": false,
+     "link": "https://mc.merill.net/message/MC1469960"
+    },
+    {
+     "date": "2027-07-05",
+     "src": "MC1485116",
+     "text": "Beginning in early October 2026 and expected to complete by early July 2027.",
+     "post": "2026-10-01",
+     "later": false,
+     "link": "https://mc.merill.net/message/MC1485116"
+    }
+   ],
+   "moved": [],
+   "newer": [
+    {
+     "id": "MC1485116",
+     "date": "2026-10-01",
+     "title": "Microsoft Exchange Online: Exchange Web Services (EWS) enforcement update for EWSAllowedAppIDs"
+    },
+    {
+     "id": "MC1486282",
+     "date": "2026-10-02",
+     "title": "Action required: Update Teams devices to a minimum app version ahead of the retirement of Exchange Web Services (EWS)"
+    },
+    {
+     "id": "MC1486288",
+     "date": "2026-10-02",
+     "title": "Action required: Update Teams devices to a minimum app version ahead of the retirement of Exchange Web Services (EWS)"
+    }
+   ],
+   "why": [
+    "Exchange Online starts turning EWS off: the Exchange team says deprecation begins now, blocked EWS apps can be unblocked only until April 2027"
+   ],
+   "campaigns": [
+    {
+     "id": "c-mc676299",
+     "name": "Exchange Web Services (EWS) retirement update"
+    }
+   ],
+   "verdict": "differs"
+  },
+  "MC676299": {
    "says": [],
    "others": [
     {

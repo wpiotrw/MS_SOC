@@ -1,0 +1,46 @@
+// title: Detection 4: Periodic Beaconing Pattern from Non-Browser Process
+// date: 2026-12-31
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents
+// purpose: From the article: Detection Engineering Brief - Thursday, December 31, 2026
+// source: https://devsecopsdadattack.com/2026-12-31-detection-engineering-brief-thursday-december-31-2026/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+DeviceNetworkEvents
+| where Timestamp > ago(24h)
+| where ActionType == "ConnectionSuccess"
+| where isnotempty(RemoteIP)
+| where isnotempty(InitiatingProcessFileName)
+| where InitiatingProcessFileName !in~ (
+    "chrome.exe",
+    "firefox.exe",
+    "msedge.exe",
+    "iexplore.exe",
+    "opera.exe",
+    "brave.exe"
+)
+| summarize
+    ConnectionCount = count(),
+    HoursActive = dcount(bin(Timestamp, 1h)),
+    FirstSeen = min(Timestamp),
+    LastSeen = max(Timestamp),
+    RemoteUrl = take_any(RemoteUrl)
+    by DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, RemoteIP, RemotePort
+| where ConnectionCount >= 10
+| where HoursActive >= 4
+| extend ConnectionsPerHour = toreal(ConnectionCount) / toreal(HoursActive)
+| where ConnectionsPerHour between (1.0 .. 20.0)
+| project
+    DeviceName,
+    InitiatingProcessFileName,
+    InitiatingProcessFolderPath,
+    RemoteIP,
+    RemotePort,
+    RemoteUrl,
+    ConnectionCount,
+    HoursActive,
+    ConnectionsPerHour,
+    FirstSeen,
+    LastSeen
+| sort by ConnectionsPerHour asc

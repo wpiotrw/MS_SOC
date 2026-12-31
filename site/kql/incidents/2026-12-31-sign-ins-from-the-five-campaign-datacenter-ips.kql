@@ -1,0 +1,25 @@
+// title: Sign-ins from the five campaign datacenter IPs, interactive and non-interactive, labelled by named location (Microsoft Sentinel)
+// date: 2026-12-31
+// product: Entra
+// tables: AADNonInteractiveUserSignInLogs, SigninLogs
+// purpose: Threat Research: Device-code phishing plants rogue Entra ID devices in 305 organizations to keep access through a Primary Refresh Token
+// source: https://www.huntress.com/blog/device-code-phishing-m365-registrations
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Device code phishing rogue Entra devices (Huntress, 3 Dec 2026) - scripted sign-ins from the campaign's datacenter IPs
+// Microsoft Sentinel - Entra diagnostic categories SignInLogs + NonInteractiveUserSignInLogs (Entra ID P1/P2)
+// ipv4_is_in_any_range() takes single addresses (= /32) and CIDR ranges in the same list.
+let lookback = 90d;
+// IOC - Huntress IOC table (5 addresses, used one at a time from Oct to Dec 2026); add CIDR ranges here when a source gives them
+let iocIPs = dynamic(["181.214.147.42", "92.62.251.249", "37.252.11.196", "146.103.38.149", "193.109.193.166"]);
+union isfuzzy=true SigninLogs, AADNonInteractiveUserSignInLogs
+| where TimeGenerated > ago(lookback)
+| where ipv4_is_in_any_range(IPAddress, iocIPs)
+| mv-apply N = todynamic(NetworkLocationDetails) on (
+    summarize NamedLocation = make_set(N.networkNames), NetType = make_set(tostring(N.networkType)))
+| summarize SignIns = count(), Succeeded = countif(ResultType == "0"), First = min(TimeGenerated), Last = max(TimeGenerated),
+    IPs = make_set(IPAddress, 5), Apps = make_set(AppDisplayName, 10), Resources = make_set(ResourceDisplayName, 10),
+    UAs = make_set(UserAgent, 5), NamedLocation = make_set(NamedLocation, 5), NetType = make_set(NetType, 5)
+    by UserPrincipalName, Type
+| order by Succeeded desc, SignIns desc
