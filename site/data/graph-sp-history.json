@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-30T14:14Z",
+ "updated": "2026-12-31T03:09Z",
  "baseline": "2026-10-10T08:35Z",
- "lastRead": "2026-12-30T14:14Z",
+ "lastRead": "2026-12-31T03:09Z",
  "rolesNote": null,
  "keepDays": 90,
  "counts": {
   "names": 1127,
-  "application": 815,
-  "delegated": 905,
-  "rsc": 62,
+  "application": 810,
+  "delegated": 898,
+  "rsc": 60,
   "roles": 150
  },
  "events": [
