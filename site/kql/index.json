@@ -1,5 +1,48 @@
 [
  {
+  "file": "community/2026-12-31-high-risk-office-operation-conducted-by-ip-address.kql",
+  "title": "High risk Office operation conducted by IP Address that recently attempted to log into a disabled account",
+  "date": "2026-12-31",
+  "product": "Entra",
+  "tables": [
+   "OfficeActivity",
+   "SigninLogs"
+  ],
+  "purpose": "It is possible that a disabled user account is compromised and another account on the same IP is used to perform operations that are not typical for that user. The query filters the SigninLogs for entries where ResultType is indicates a disabled account and the TimeGenerated is within a defined time",
+  "source": "https://github.com/Azure/Azure-Sentinel/blob/a86bab0198479f4ea457a38154fa1c4b8fcc49d0/Detections/MultipleDataSources/DisabledAccIPSigninWithRareRiskyOps.yaml",
+  "kind": "repo",
+  "author": "Microsoft and contributors",
+  "link": "https://github.com/Azure/Azure-Sentinel/blob/a86bab0198479f4ea457a38154fa1c4b8fcc49d0/Detections/MultipleDataSources/DisabledAccIPSigninWithRareRiskyOps.yaml",
+  "license": "MIT",
+  "mitre": [
+   "T1078",
+   "T1098",
+   "T1114"
+  ],
+  "repo": "Microsoft Sentinel (Azure-Sentinel) - recent hunting queries and detections"
+ },
+ {
+  "file": "community/2026-12-31-cisco-firewall-block-but-success-logon-to-microsoft.kql",
+  "title": "Cisco - firewall block but success logon to Microsoft Entra ID",
+  "date": "2026-12-31",
+  "product": "Entra",
+  "tables": [
+   "AADNonInteractiveUserSignInLogs",
+   "CommonSecurityLog",
+   "SigninLogs"
+  ],
+  "purpose": "Correlate IPs blocked by a Cisco firewall appliance with successful Microsoft Entra ID signins. Because the IP was blocked by the firewall, that same IP logging on successfully to Entra ID is potentially suspect and could indicate credential compromise for the user account.",
+  "source": "https://github.com/Azure/Azure-Sentinel/blob/a86bab0198479f4ea457a38154fa1c4b8fcc49d0/Detections/MultipleDataSources/SigninFirewallCorrelation.yaml",
+  "kind": "repo",
+  "author": "Microsoft and contributors",
+  "link": "https://github.com/Azure/Azure-Sentinel/blob/a86bab0198479f4ea457a38154fa1c4b8fcc49d0/Detections/MultipleDataSources/SigninFirewallCorrelation.yaml",
+  "license": "MIT",
+  "mitre": [
+   "T1078"
+  ],
+  "repo": "Microsoft Sentinel (Azure-Sentinel) - recent hunting queries and detections"
+ },
+ {
   "file": "articles/2026-12-30-detection-5-high-frequency-http-error-responses-from.kql",
   "title": "Detection 5: High-Frequency HTTP Error Responses from Single Source IP Against Internet-Facing Endpoints",
   "date": "2026-12-30",
