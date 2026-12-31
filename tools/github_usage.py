@@ -6,7 +6,8 @@
 
 Owner, 30 XII 2026: another repository of his was disabled by GitHub; the guard must watch Actions minutes, the load on
 their servers and the policy itself. Read-only, about 12 API requests. Limits: tools/github_limits.json.
-Minutes are wall time of the runs (run_started_at -> updated_at), so waiting for a free runner is included."""
+Minutes are wall time of the runs (run_started_at -> updated_at); long and cancelled runs are measured by their jobs, so
+waiting for a free machine does not count."""
 import collections, datetime as dt, glob, hashlib, json, os, re, subprocess, sys, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -82,7 +83,23 @@ def check(repo="wpiotrw/MS_SOC", now=None):
         runs += b
         if len(b) < 100:
             break
-    mins = lambda x: max(0.0, (iso(x["updated_at"]) - iso(x.get("run_started_at") or x["created_at"])).total_seconds() / 60)
+    def wall(x):
+        return max(0.0, (iso(x["updated_at"]) - iso(x.get("run_started_at") or x["created_at"])).total_seconds() / 60)
+
+    # 5jz (31 XII 2026): waiting for a machine is not load. On 30 XII a queue of 4.5 h made 963 "minutes" of a normal
+    # evening. A run that looks long or was cancelled is measured by its jobs, from the start on a runner to the end.
+    real, asked = {}, 0
+    for x in runs:
+        w = wall(x)
+        if (w > 28 or (x.get("conclusion") == "cancelled" and w > 2)) and asked < 30:
+            asked += 1
+            try:
+                J = gh("repos/%s/actions/runs/%d/jobs?per_page=50" % (repo, x["id"]))["jobs"]
+                w = min(w, sum(max(0.0, (iso(j["completed_at"]) - iso(j["started_at"])).total_seconds() / 60) for j in J if j.get("runner_name") and j.get("completed_at") and j.get("started_at")))
+            except Exception:
+                pass
+        real[x["id"]] = w
+    mins = lambda x: real[x["id"]]
     day = [x for x in runs if iso(x["created_at"]) >= now - dt.timedelta(hours=24)]
     m1, m7 = sum(map(mins, day)), sum(map(mins, runs))
     by = collections.Counter()

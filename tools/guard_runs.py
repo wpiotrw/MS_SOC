@@ -194,6 +194,22 @@ def main(a):
                 try: tot += os.path.getsize(os.path.join(dp, x))
                 except OSError: pass
     site("site/ under 95 % of the SWA limit", tot <= 0.95 * 262144000, "%.1f MB of 262.1 MB (%.0f %%)" % (tot / 1e6, 100.0 * tot / 262144000))
+    # --- GitHub gives us no machine (5jz, 31 XII 2026): on 30 XII jobs waited 4.5 h and no check said so ---
+    if R:
+        wait = [x for x in R if x.get("status") in ("queued", "pending", "waiting", "requested") and (now - iso(x["createdAt"])).total_seconds() > 45 * 60]
+        last = max([iso(x["createdAt"]) for x in R if x.get("event") == "schedule"] or [None], key=lambda t: t or now)
+        quiet = (now - last).total_seconds() / 3600 if last else 99
+        if wait or quiet > 9:
+            try:
+                with urllib.request.urlopen(urllib.request.Request("https://www.githubstatus.com/api/v2/summary.json", headers={"User-Agent": "MS_SOC guard"}), timeout=20) as resp:
+                    inc = [i["name"] for i in json.loads(resp.read().decode("utf-8")).get("incidents") or []]
+                gst = "GitHub reports: " + "; ".join(inc) if inc else "GitHub reports no incident"
+            except Exception as ex:
+                gst = "githubstatus.com not readable (%s)" % str(ex)[:60]
+            site("GitHub starts our jobs", False, "%d run(s) waiting over 45 min%s; last scheduled run %.1f h ago; %s" % (
+                len(wait), " (oldest %.1f h: %s)" % (max((now - iso(x["createdAt"])).total_seconds() for x in wait) / 3600, wait[-1]["workflowName"]) if wait else "", quiet, gst))
+        else:
+            site("GitHub starts our jobs", True, "nothing waits over 45 min; last scheduled run %.1f h ago" % quiet)
     # --- GitHub: load, limits and terms (5ju) - twice a day, or with --github ---
     if waw.hour in (8, 20) or "--github" in a:
         try:
