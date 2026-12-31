@@ -1,7 +1,7 @@
 {
  "read": "2026-12-31",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 658,
+ "count": 613,
  "note": null,
  "messages": [
   {
@@ -132,37 +132,6 @@
    ]
   },
   {
-   "id": "MC1127222",
-   "title": "(Updated) Please update Microsoft 365 Office apps to a version higher than 16.0.18827.20202",
-   "services": [
-    "Microsoft 365 apps"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": true,
-   "actionBy": null,
-   "start": "2025-08-01",
-   "end": "2026-12-31",
-   "modified": "2025-12-12",
-   "tags": [
-    "Admin impact",
-    "Feature update",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated December 12, 2025: We have updated the timeline. Thank you for your patience. To ensure continued high-quality performance of the Read Aloud , Transcription , and Dictation features in Microsoft 365 Office apps, we’re upgrading the backend service that powers these capabilities. As a result, these features will no longer function on Office clients running versions earlier than 16.0.18827.2…",
-   "when": null,
-   "prepare": "To avoid service disruption, ensure that all Office clients are updated to version 16.0.18827.20202 or later before the applicable deadline. You can",
-   "dates": [
-    "Updated December 12, 2025: We have updated the timeline.",
-    "As a result, these features will no longer function on Office clients running versions earlier than 16.0.18827.20202 after September 2026.",
-    "General Availability (Worldwide): End of September 2026 (previously end of January).",
-    "General Availability (GCC, GCC High, DoD): End of November 2026 (previously end of March)."
-   ],
-   "bodyHash": "0c99aa721fc4cbeb",
-   "rm": []
-  },
-  {
    "id": "MC1146821",
    "title": "(Updated) Rewrite with Microsoft 365 Copilot Chat coming soon to Edge for Business users",
    "services": [
@@ -284,38 +253,6 @@
    "rm": []
   },
   {
-   "id": "MC1173208",
-   "title": "(Updated) Microsoft Copilot Analytics: Data export public preview for Copilot metrics in the Copilot dashboard",
-   "services": [
-    "Microsoft Viva"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2025-10-16",
-   "end": "2026-12-31",
-   "modified": "2026-12-08",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated December 8, 2026: We have updated the timeline. This post has also been updated to remind customers that this feature is default-on for Copilot Dashboard users with full company-level data access . The export output remains de-identified , with each user represented by a hashed ID. Please review and take any actions as appropriate for your organization. Thank you for your patience. This MC…",
-   "when": "Public Preview: Begins in early October 2026 (previously early December 2025), completes by late October 2026 (previously late December 2025). General Availability (Worldwide): Begins in mid-November 2026 (previously mid-October), completes by late December 2026 (previously end of November).",
-   "prepare": "Review the assignment of the Copilot dashboard users with full company-wide data access and adjust VFAM policies as needed. Communicate the upcoming feature to eligible users so they know what to expect. No admin setup is required to start using the export. Admins can disable the feature at the tenant or group level at any time using VFAM settings.",
-   "dates": [
-    "Updated December 8, 2026: We have updated the timeline.",
-    "Public Preview: Begins in early October 2026 (previously early December 2025), completes by late October 2026 (previously late December 2025).",
-    "General Availability (Worldwide): Begins in mid-November 2026 (previously mid-October), completes by late December 2026 (previously end of November)."
-   ],
-   "bodyHash": "c45d0c332c1e956d",
-   "rm": [
-    "500872"
-   ]
-  },
-  {
    "id": "MC1181209",
    "title": "(Updated) [Reminder] Microsoft Teams Premium Self-Service Trials (Originally announced in MC670435)",
    "services": [
@@ -405,99 +342,6 @@
    "bodyHash": "d002a6c2275b99df",
    "rm": [
     "499895"
-   ]
-  },
-  {
-   "id": "MC1183611",
-   "title": "(Updated) Consult and merge into a meeting or group call via Dual-Tone Multi-Frequency (DTMF)",
-   "services": [
-    "Microsoft Teams"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2025-11-07",
-   "end": "2026-12-31",
-   "modified": "2026-05-18",
-   "tags": [
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated May 18, 2026: We have updated the timeline. Thank you for your patience. [Introduction] To improve collaboration and streamline meeting workflows, Microsoft Teams is introducing the ability to consult and merge Public Switched Telephone Network (PSTN) callers into active meetings—even when those callers are behind auto-attendants or Interactive Voice Response (IVR) systems that require Dua…",
-   "when": "Targeted Release: Rolling out early April 2026 (previously early March), expected to complete by mid-April 2026 (previously mid-March). General Availability: Rolling out mid-April 2026 (previously late March), expected to complete by mid-June 2026 (previously late April).",
-   "prepare": "No administrator action is required for this rollout. If your organization uses custom training or helpdesk documentation, consider updating it to reflect this new capability. Before rollout, we will update this post with new documentation.",
-   "dates": [
-    "Updated May 18, 2026: We have updated the timeline.",
-    "Targeted Release: Rolling out early April 2026 (previously early March), expected to complete by mid-April 2026 (previously mid-March).",
-    "General Availability: Rolling out mid-April 2026 (previously late March), expected to complete by mid-June 2026 (previously late April)."
-   ],
-   "bodyHash": "6dca683969541e35",
-   "rm": [
-    "518218"
-   ]
-  },
-  {
-   "id": "MC1185445",
-   "title": "Microsoft Purview compliance portal: Purview Information Protection | Classifier Simulation Mode (Health Monitoring)",
-   "services": [
-    "Microsoft Purview"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2025-11-12",
-   "end": "2026-12-31",
-   "modified": "2026-07-14",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "Updated message"
-   ],
-   "summary": "Updated July 14, 2026: We have updated the timeline. Thank you for your patience. [Introduction] Microsoft Purview is introducing Classifier Simulation Mode , the first phase of the broader Classifier Health Monitoring Platform. This new capability allows admins to test and validate custom classifiers on production data before publishing. Simulation Mode enables admins to optimize classifier logic…",
-   "when": "Public Preview: Rollout begins mid-October 2026 (previously late June), completes by early November 2026 (previously end of July). General Availability (Worldwide): Rollout begins late November 2026 (previously end of July), completes late November 2026 (previously end of August).",
-   "prepare": "Admins can begin using Simulation Mode once available; no onboarding or training is required. Once the feature is available: Review classifier health insights in the compliance portal. Monitor any SITs flagged as unhealthy and adjust logic as needed. Consider simulating classifiers before publishing to reduce risk of false positives or performance issues. .",
-   "dates": [
-    "Updated July 14, 2026: We have updated the timeline.",
-    "Public Preview: Rollout begins mid-October 2026 (previously late June), completes by early November 2026 (previously end of July).",
-    "General Availability (Worldwide): Rollout begins late November 2026 (previously end of July), completes late November 2026 (previously end of August)."
-   ],
-   "bodyHash": "dc4a5da9d2e13223",
-   "rm": [
-    "523201"
-   ]
-  },
-  {
-   "id": "MC1187781",
-   "title": "(Updated) Viva Engage: Community feeds improvements",
-   "services": [
-    "Microsoft Viva"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2025-11-18",
-   "end": "2026-12-31",
-   "modified": "2026-10-29",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated October 29, 2026: We have updated the timeline. Thank you for your patience. [Introduction:] We’re introducing a simpler way to view conversations in Viva Engage communities , organized by recent posts rather than recent activity. This new view is designed to make it easier for users to follow discussions and will be available as an option, alongside the current system, for those who prefe…",
-   "when": "General Availability (Worldwide): We will begin rolling out in November 2026 (previously October) and expect to complete by the end of November 2026 (previously end of October).",
-   "prepare": "No action is required.",
-   "dates": [
-    "Updated October 29, 2026: We have updated the timeline.",
-    "General Availability (Worldwide): We will begin rolling out in November 2026 (previously October) and expect to complete by the end of November 2026 (previously end of October)."
-   ],
-   "bodyHash": "10b7df544c6fa98e",
-   "rm": [
-    "513275"
    ]
   },
   {
@@ -1062,36 +906,6 @@
     "Note: Starting with the January 2026 security update, Windows Server 2025 has its own KB identifiers and build numbers, separate from Windows 11, versions 24H2 and 25H2."
    ],
    "bodyHash": "2b44c7121b688b6a",
-   "rm": []
-  },
-  {
-   "id": "MC1225192",
-   "title": "Microsoft Entra ID Governance: Azure subscription required to continue using guest governance features",
-   "services": [
-    "Microsoft Entra"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": true,
-   "actionBy": null,
-   "start": "2026-01-30",
-   "end": "2026-12-31",
-   "modified": "2026-04-16",
-   "tags": [
-    "Admin impact",
-    "Feature update",
-    "User impact"
-   ],
-   "summary": "Introduction Beginning January 30, 2026 , Microsoft Entra ID Governance will require all tenants to have a linked Azure subscription to continue using Identity Governance features for guest users. This change ensures accurate billing for governance actions performed by guests and supports continued access to advanced governance capabilities. When this will happen: General availability and enforcem…",
-   "when": "General availability and enforcement begin on January 30, 2026 .",
-   "prepare": "Before January 30, 2026 , link a valid Azure subscription to your tenant: Navigate to Entra ID → ID Governance → Dashboard. In the Guest Access Governance panel, select Get Started. Choose a subscription and resource group, then select Turn on. Confirm your account has at least the Contributor role to enable subscription linking. Review any guest-scoped workflows, reviews, or entitlement policies that may require updates after subscription linkin…",
-   "dates": [
-    "Beginning January 30, 2026 , Microsoft Entra ID Governance will require all tenants to have a linked Azure subscription to continue using Identity Governance features for guest users.",
-    "When this will happen: General availability and enforcement begin on January 30, 2026 .",
-    "Access reviews will be included by March 31, 2026 .",
-    "What you can do to prepare: Before January 30, 2026 , link a valid Azure subscription to your tenant: Navigate to Entra ID → ID Governance → Dashboard."
-   ],
-   "bodyHash": "8875026c75378e38",
    "rm": []
   },
   {
@@ -1706,40 +1520,6 @@
    "rm": []
   },
   {
-   "id": "MC1243549",
-   "title": "(Updated) Retirement of SharePoint One-Time Passcode (SPO OTP) and transition to Microsoft Entra B2B",
-   "services": [
-    "Microsoft OneDrive",
-    "SharePoint Online"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": true,
-   "actionBy": null,
-   "start": "2026-03-04",
-   "end": "2026-12-31",
-   "modified": "2026-10-01",
-   "tags": [
-    "Admin impact",
-    "Retirement",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated October 1, 2026: Phase 1, which enables Entra B2B for new external sharing, is now fully rolled out for Production environments. To ensure a smooth transition, Phase 2, the retirement of SharePoint Online OTP, has been rescheduled to begin in mid-October 2026 and is expected to complete by end of November 2026 for Production environments. Both Phase 1 and Phase 2 roll outs exclude GCC, GCC…",
-   "when": "May & June 2026: Invitation and authentication for new external sharing transitions to Microsoft Entra B2B. Users who previously authenticated via SPO OTP will continue to have access to specific people links even without a B2B guest account yet. Mid-October 2026: Retirement of SPO OTP authentication begins. External users without a guest account get access denied on previously shared specific people links. To restore access, a guest account must…",
-   "prepare": "To ensure a smooth transition: Review external sharing policies and conditional access settings for guests in SharePoint and Entra admin centers. Ensure that Microsoft Entra is configured to allow guest invitations for the appropriate users. For example, assign the Guest Inviter role to users who need external sharing or are responsible for creating guest accounts. Inform users that, beginning in mid-October 2026, some external collaborators may …",
-   "dates": [
-    "Updated October 1, 2026: Phase 1, which enables Entra B2B for new external sharing, is now fully rolled out for Production environments.",
-    "To ensure a smooth transition, Phase 2, the retirement of SharePoint Online OTP, has been rescheduled to begin in mid-October 2026 and is expected to complete by end of November 2026 for Production environments.",
-    "We are retiring SharePoint One‑Time Passcode (SPO OTP) authentication in OneDrive and SharePoint starting mid-October 2026 .",
-    "Beginning in May 2026 , new external sharing invitations and authentication will start using Microsoft Entra B2B instead of SPO OTP.",
-    "May & June 2026: Invitation and authentication for new external sharing transitions to Microsoft Entra B2B.",
-    "Mid-October 2026: Retirement of SPO OTP authentication begins."
-   ],
-   "bodyHash": "0892f53885d67f29",
-   "rm": []
-  },
-  {
    "id": "MC1244299",
    "title": "Windows news you can use: February 2026 recap",
    "services": [
@@ -2302,37 +2082,6 @@
    ],
    "bodyHash": "2b44403a6280a73a",
    "rm": []
-  },
-  {
-   "id": "MC1266027",
-   "title": "(Updated) Microsoft Teams: New experience when users minimize the meeting window",
-   "services": [
-    "Microsoft Teams"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-03-30",
-   "end": "2026-12-31",
-   "modified": "2026-11-03",
-   "tags": [
-    "Feature update",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated November 3, 2026: We have updated the timeline. Thank you for your patience. [Introduction] We are improving the Microsoft Teams meeting experience when the active meeting window is minimized. This update helps users stay engaged in meetings while multitasking across other apps. With this change, users can perform key in-meeting actions—such as raising their hand and sending reactions—with…",
-   "when": "Targeted Release: Rollout begins mid-May 2026 (previously early May) and is expected to complete by late May 2026 (previously early May). General Availability (Worldwide): We expect to complete rollout by end of November 2026 (previously end of October).",
-   "prepare": "No action is required. Consider notifying users and helpdesk staff about the new minimized meeting views in Microsoft Teams. Update internal training or support documentation if it references Teams meeting window behavior.",
-   "dates": [
-    "Updated November 3, 2026: We have updated the timeline.",
-    "Targeted Release: Rollout begins mid-May 2026 (previously early May) and is expected to complete by late May 2026 (previously early May).",
-    "General Availability (Worldwide): We expect to complete rollout by end of November 2026 (previously end of October)."
-   ],
-   "bodyHash": "82d0f8130d07f882",
-   "rm": [
-    "557179"
-   ]
   },
   {
    "id": "MC1266857",
@@ -3416,69 +3165,6 @@
    ]
   },
   {
-   "id": "MC1307979",
-   "title": "(Updated) Microsoft 365 Copilot: Copilot chat pane and Summary feature in OneNote Mobile (iPhone)",
-   "services": [
-    "Microsoft 365 apps"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-05-12",
-   "end": "2026-12-31",
-   "modified": "2026-11-06",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated November 6, 2026: We have updated the timeline. Thank you for your patience. [Introduction] Microsoft is introducing a new Copilot chat pane in OneNote Mobile (iPhone) for users licensed with Microsoft 365 Copilot (Premium) . This update adds a new Summary feature that allows users to generate concise summaries of longer OneNote pages, as well as ask questions about their notes, directly w…",
-   "when": "General Availability (Worldwide) : We will begin rolling out end of November 2026 (previously end of October) and expect to complete end of November 2026 (previously end of October) . .",
-   "prepare": "No admin action is required before rollout. Ensure that users who should access this feature are assigned a Microsoft 365 Copilot (Premium) license. Consider informing helpdesk staff and users about the availability of Copilot chat and the Summary feature in OneNote mobile. Review existing Microsoft 365 Copilot governance, compliance, and usage policies to ensure they align with your organization’s requirements.",
-   "dates": [
-    "Updated November 6, 2026: We have updated the timeline.",
-    "General Availability (Worldwide) : We will begin rolling out end of November 2026 (previously end of October) and expect to complete end of November 2026 (previously end of October) ."
-   ],
-   "bodyHash": "e519b9b0262c29ae",
-   "rm": [
-    "422324"
-   ]
-  },
-  {
-   "id": "MC1307982",
-   "title": "(Updated) Microsoft Teams Town halls: Upload custom backgrounds in Manage what attendees see",
-   "services": [
-    "Microsoft Teams"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-05-12",
-   "end": "2026-12-31",
-   "modified": "2026-11-17",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated November 17, 2026: We have updated the timeline. Thank you for your patience. [Introduction] To help organizations deliver more polished and branded town hall events, Microsoft Teams is introducing the ability for organizers and presenters to upload custom background images in the Manage what attendees see experience . This enhancement allows teams to replace default backgrounds with brand…",
-   "when": "Targeted Release: Rollout begins in early June 2026 (previously late May) and is expected to complete by early June 2026 (previously late May). General Availability (Worldwide): Rollout begins in early June 2026 and is expected to complete by late November 2026 (previously early November).",
-   "prepare": "No admin action is required before rollout. Consider notifying users who organize or present town halls about this new capability. Prepare branded background images that align with your organization’s visual identity guidelines. Update internal documentation or event playbooks if you provide guidance on hosting town halls. Optionally, run a test town hall event to familiarize presenters with the upload flow and attendee experience.",
-   "dates": [
-    "Updated November 17, 2026: We have updated the timeline.",
-    "Targeted Release: Rollout begins in early June 2026 (previously late May) and is expected to complete by early June 2026 (previously late May).",
-    "General Availability (Worldwide): Rollout begins in early June 2026 and is expected to complete by late November 2026 (previously early November)."
-   ],
-   "bodyHash": "1272c6104c3a6f25",
-   "rm": [
-    "561493"
-   ]
-  },
-  {
    "id": "MC1308634",
    "title": "The May 2026 Windows security update is now available",
    "services": [
@@ -3580,37 +3266,6 @@
    ],
    "bodyHash": "69ba7e8c0dd4dbc7",
    "rm": []
-  },
-  {
-   "id": "MC1309746",
-   "title": "(Updated) Microsoft 365 Copilot: Copilot chat pane and Summary feature in OneNote Mobile (Android)",
-   "services": [
-    "Microsoft 365 apps"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-05-13",
-   "end": "2026-12-31",
-   "modified": "2026-11-06",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated November 6, 2026: We have updated the timeline. Thank you for your patience. [Introduction] Microsoft is introducing a new Copilot chat pane in OneNote Mobile (Android) for users licensed with Microsoft 365 Copilot (Premium) . This update adds a new Summary feature that allows users to generate concise summaries of longer OneNote pages, as well as ask questions about their notes, directly …",
-   "when": "General Availability (Worldwide): We will begin rolling out end of November 2026 (previously end of October) and expect to complete end of November 2026 (previously end of October) .",
-   "prepare": "No admin action is required before rollout. Ensure that users who should access this feature are assigned a Microsoft 365 Copilot (Premium) license. Consider informing helpdesk staff and users about the availability of Copilot chat and the Summary feature in OneNote mobile. Review existing Microsoft 365 Copilot governance, compliance, and usage policies to ensure they align with your organization’s requirements.",
-   "dates": [
-    "Updated November 6, 2026: We have updated the timeline.",
-    "General Availability (Worldwide): We will begin rolling out end of November 2026 (previously end of October) and expect to complete end of November 2026 (previously end of October) ."
-   ],
-   "bodyHash": "ec54d10d78312ee1",
-   "rm": [
-    "422323"
-   ]
   },
   {
    "id": "MC1310552",
@@ -3782,38 +3437,6 @@
    ]
   },
   {
-   "id": "MC1317836",
-   "title": "(Updated) Microsoft Teams: Unblock users to send message while file is uploading in the background",
-   "services": [
-    "Microsoft Teams"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-05-21",
-   "end": "2026-12-31",
-   "modified": "2026-11-03",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated November 3, 2026: We have updated the timeline. Thank you for your patience. [What and Why] Users are currently blocked from sending messages in Microsoft Teams while a file upload is in progress, which can disrupt real-time collaboration. With this update, file uploads will occur asynchronously in the background, allowing users to continue sending messages without interruption. This messa…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated November 3, 2026: We have updated the timeline.",
-    "Targeted Release: Rollout will begin in early August 2026 (previously early July) and is expected to complete by mid-August 2026 (previously mid-July).",
-    "General Availability (Worldwide): Rollout will begin in mid-August 2026 (previously mid-July) and is expected to complete by end of November 2026 (previously end of October)."
-   ],
-   "bodyHash": "6d4fc4a050a4f9ab",
-   "rm": [
-    "560813"
-   ]
-  },
-  {
    "id": "MC1318295",
    "title": "(Updated) Take action: Mitigation guidance updated with a new script for CVE-2026-45585",
    "services": [
@@ -3895,37 +3518,6 @@
    ],
    "bodyHash": "15df1d590791b929",
    "rm": []
-  },
-  {
-   "id": "MC1323270",
-   "title": "(Updated) Microsoft Teams: Secure Reliable Transport (SRT) support for Teams meetings and events",
-   "services": [
-    "Microsoft Teams"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-05-26",
-   "end": "2026-12-31",
-   "modified": "2026-11-03",
-   "tags": [
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated November 3, 2026: We have updated the timeline. Thank you for your patience. [Introduction] Microsoft Teams town halls and live events will soon support Secure Reliable Transport (SRT) , a secure and resilient video streaming protocol designed to deliver high‑quality, low‑latency video over the public internet. SRT will be available alongside Real‑Time Messaging Protocol (RTMP) , the exist…",
-   "when": "Targeted Release: Rollout begins in early June 2026 and is expected to complete by mid-June 2026. General Availability (Worldwide, GCC): Rollout begins in late June 2026 (previously mid-June) and is expected to complete by end of November 2026 (previously end of October).",
-   "prepare": "Review encoder capabilities to confirm SRT support. Ensure you have access to port 49891 and the domain *.rtmpingest.mcr.teams.cloud.microsoft . Update internal event‑production documentation to include SRT as a supported option. Inform event production teams that a backup stream with automatic failover is now available for Teams town halls. We’ve introduced an additional policy control for SRT-In in Teams Events. To enable users to access and us…",
-   "dates": [
-    "Updated November 3, 2026: We have updated the timeline.",
-    "Targeted Release: Rollout begins in early June 2026 and is expected to complete by mid-June 2026.",
-    "General Availability (Worldwide, GCC): Rollout begins in late June 2026 (previously mid-June) and is expected to complete by end of November 2026 (previously end of October)."
-   ],
-   "bodyHash": "579c5116375c0334",
-   "rm": [
-    "554931"
-   ]
   },
   {
    "id": "MC1325414",
@@ -4019,38 +3611,6 @@
    "bodyHash": "a9a68a752376aa78",
    "rm": [
     "561327"
-   ]
-  },
-  {
-   "id": "MC1330891",
-   "title": "(Updated) Microsoft Teams: Breakout rooms now supported in meetings with up to 1,000 attendees",
-   "services": [
-    "Microsoft Teams"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-06-01",
-   "end": "2026-12-31",
-   "modified": "2026-11-03",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated November 3, 2026: We have updated the timeline. Thank you for your patience. [Introduction] Microsoft Teams is expanding breakout room capacity to support larger meetings. With this update, breakout rooms can be used in meetings with up to 1,000 attendees, allowing organizers to run large meetings while still enabling smaller group collaboration. This change removes the need to limit meeti…",
-   "when": "Targeted Release: Rollout begins in early July 2026 and is expected to complete by late July 2026 . General Availability (Worldwide, GCC, GCCH, and DoD): Rollout begins in mid-August 2026 (previously July) and is expected to complete by end of November 2026 (previously end of October).",
-   "prepare": "No action is required. Consider informing meeting organizers and training owners about the expanded breakout room capacity. Update any internal guidance or training materials that reference breakout room attendee limits.",
-   "dates": [
-    "Updated November 3, 2026: We have updated the timeline.",
-    "Targeted Release: Rollout begins in early July 2026 and is expected to complete by late July 2026 .",
-    "General Availability (Worldwide, GCC, GCCH, and DoD): Rollout begins in mid-August 2026 (previously July) and is expected to complete by end of November 2026 (previously end of October)."
-   ],
-   "bodyHash": "f1e128b2e725cc00",
-   "rm": [
-    "560320"
    ]
   },
   {
@@ -4653,64 +4213,6 @@
    "rm": []
   },
   {
-   "id": "MC1401299",
-   "title": "(Updated) Automatic recording and transcription for Teams Call Queues",
-   "services": [
-    "Microsoft Teams"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-06-22",
-   "end": "2026-12-31",
-   "modified": "2026-06-30",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "Updated message"
-   ],
-   "summary": "Updated June 30, 2026: We have updated the timeline. Thank you for your patience. [What and Why] We're introducing automatic recording and transcription for Microsoft Teams Call Queues. This feature enables administrators to automatically record and transcribe calls handled by call queue representatives without manual action, supporting quality assurance and training scenarios. This message is ass…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated June 30, 2026: We have updated the timeline.",
-    "Targeted Release: We will begin rolling out in early August 2026 (previously mid-July) and expect to complete by mid-August 2026 (previously late July).",
-    "General Availability (Worldwide, GCC): We will begin rolling out in mid-August 2026 (previously early August) and expect to complete by late August 2026 (previously mid-August)."
-   ],
-   "bodyHash": "7d5defce64f34059",
-   "rm": [
-    "565215"
-   ]
-  },
-  {
-   "id": "MC1401300",
-   "title": "Microsoft Teams: Location-Based Routing update blocks OS default location for Operator Connect in India",
-   "services": [
-    "Microsoft Teams"
-   ],
-   "category": "preventOrFixIssue",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-06-22",
-   "end": "2026-12-31",
-   "modified": "2026-06-22",
-   "tags": [
-    "Admin impact",
-    "Feature update",
-    "User impact"
-   ],
-   "summary": "[What and Why:] We’ve updated Location-Based Routing (LBR) behavior for Operator Connect in India to ensure compliance with India toll bypass regulations. Microsoft Teams now blocks the use of a manually set Windows location (“OS default location”) for LBR-enforced users. If a user’s location is derived from OS default settings instead of network-based detection, geo-coordinates are stripped and c…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "This change reached General Availability on April 30, 2026."
-   ],
-   "bodyHash": "77992a068a22c36f",
-   "rm": []
-  },
-  {
    "id": "MC1401337",
    "title": "Secure Boot certificate updates for Linux on Azure virtual machines",
    "services": [
@@ -4834,37 +4336,6 @@
    ],
    "bodyHash": "2284dc5b58d70b0a",
    "rm": []
-  },
-  {
-   "id": "MC1405506",
-   "title": "(Updated) Microsoft OneNote: Multimodal recording in Copilot Notebooks on Windows",
-   "services": [
-    "Microsoft 365 apps"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": true,
-   "actionBy": null,
-   "start": "2026-06-26",
-   "end": "2026-12-31",
-   "modified": "2026-11-06",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated November 6, 2026: We have updated the timeline. Thank you for your patience. [What and why] We are introducing multimodal capture in Copilot Notebooks on Windows. This feature enables users to capture audio, images, and notes in a single experience and use Microsoft 365 Copilot to generate structured insights such as summaries, decisions, and action items. This helps users turn meetings, c…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated November 6, 2026: We have updated the timeline.",
-    "General Availability (Worldwide): Beginning end of November 2026 (previously end of October) and expected to complete end of November 2026 (previously end of October)."
-   ],
-   "bodyHash": "bd7d0b4f433b7bcc",
-   "rm": [
-    "566322"
-   ]
   },
   {
    "id": "MC1405556",
@@ -5540,36 +5011,6 @@
    "rm": []
   },
   {
-   "id": "MC1437671",
-   "title": "(Updated) Microsoft Entra: Allow password change after secure sign-in with My Sign-Ins",
-   "services": [
-    "Microsoft Entra"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-07-23",
-   "end": "2026-12-31",
-   "modified": "2026-10-13",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated October 9, 2026: We have updated the content. Thank you for your patience. [What and Why] We're introducing a new Microsoft Entra capability that allows password change after secure sign-in directly from My Sign-Ins using an existing strong credential, such as a passkey, FIDO2 security key, or Windows Hello for Business. Users can complete this action even if they don't know their current …",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated October 9, 2026: We have updated the content.",
-    "General Availability (Worldwide and GCC): Beginning end of October 2026 (previously mid-October) and expected to complete by end of November 2026 (previously late October).",
-    "If your organization chooses to offer allowed password changes after secure sign-in, enable the feature through the Microsoft Entra admin experience or supported APIs when it becomes available in October 2026."
-   ],
-   "bodyHash": "ccff28253537e460",
-   "rm": []
-  },
-  {
    "id": "MC1438491",
    "title": "Admin control for single sign-on prompts in Windows",
    "services": [
@@ -5647,39 +5088,6 @@
     "The July 2026 non-security preview update is now available for Windows 11, versions 26H1, 25H2, and 24H2."
    ],
    "bodyHash": "2207d92d87a686cf",
-   "rm": []
-  },
-  {
-   "id": "MC1441775",
-   "title": "(Updated) Microsoft Whiteboard: Retirement of legacy whiteboards and transition to OneDrive-backed whiteboards",
-   "services": [
-    "Microsoft Teams"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": true,
-   "actionBy": null,
-   "start": "2026-07-28",
-   "end": "2026-12-31",
-   "modified": "2026-08-25",
-   "tags": [
-    "Admin impact",
-    "Retirement",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated August 25, 2026: We have updated the timeline. Thank you for your patience. Microsoft Whiteboard: Retirement of legacy whiteboards and standalone Whiteboard app Microsoft Whiteboard is completing its transition to OneDrive-backed whiteboards. Enterprise customers must migrate any remaining legacy whiteboards before the migration tooling is retired. After the retirement dates, legacy whiteb…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated August 25, 2026: We have updated the timeline.",
-    "September 25, 2026 Migration tooling for legacy enterprise whiteboards is retired.",
-    "October 16, 2026 - Legacy whiteboards are permanently deleted.",
-    "November 30, 2026 - The standalone Microsoft Whiteboard app is deprecated.",
-    "After September 25, 2026: The migration tool for legacy enterprise whiteboards will no longer be available.",
-    "After October 16, 2026: Any remaining legacy whiteboards will be permanently deleted and cannot be recovered."
-   ],
-   "bodyHash": "07d00ba1189fc01e",
    "rm": []
   },
   {
@@ -5805,70 +5213,6 @@
    "bodyHash": "e6ba708223ebc3d6",
    "rm": [
     "564969"
-   ]
-  },
-  {
-   "id": "MC1443517",
-   "title": "(Updated) Microsoft Teams: External presenters can manage event production controls",
-   "services": [
-    "Microsoft Teams"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-07-31",
-   "end": "2026-12-31",
-   "modified": "2026-11-17",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated November 17, 2026: We have updated the timeline. Thank you for your patience. [What and why] Organizations can now allow trusted external presenters to manage Microsoft Teams event production controls. Federated (B2B) users and guest users can be assigned through the Who has control of production tools setting, enabling them to manage the attendee viewing experience during Teams events. Th…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated November 17, 2026: We have updated the timeline.",
-    "Targeted Release: Beginning in early August 2026 and expected to complete by early October 2026 (previously early September) (previously mid-August).",
-    "General Availability (Worldwide, GCC, GCC High, DoD): Beginning early August 2026 and expected to complete by late November 2026 (previously early November)."
-   ],
-   "bodyHash": "4b52afffd8a57930",
-   "rm": [
-    "567298"
-   ]
-  },
-  {
-   "id": "MC1443518",
-   "title": "(Updated) Microsoft Teams: Expanded presenter visibility in Manage what attendees see",
-   "services": [
-    "Microsoft Teams"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-07-31",
-   "end": "2026-12-31",
-   "modified": "2026-11-03",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated November 3, 2026: We have updated the timeline. Thank you for your patience. [What and why] Microsoft Teams is expanding presenter visibility in Manage what attendees see for Teams events. Event organizers and producers can now drag and resize the presenter panel, allowing them to view more presenters simultaneously during event production. This improvement helps producers more easily moni…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated November 3, 2026: We have updated the timeline.",
-    "Targeted Release: Beginning mid-August 2026 and expected to complete by late August 2026.",
-    "General Availability (Worldwide, GCC, GCC High, DoD): Beginning late August 2026 and expected to complete by end of November 2026 (previously end of October)."
-   ],
-   "bodyHash": "d1d1937b882c524d",
-   "rm": [
-    "567467"
    ]
   },
   {
@@ -6072,39 +5416,6 @@
    ],
    "bodyHash": "a818209b7d2aa5a4",
    "rm": []
-  },
-  {
-   "id": "MC1447682",
-   "title": "(Updated) Microsoft Teams: Enhanced live captions settings and right-side panel view",
-   "services": [
-    "Microsoft Teams"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-08-05",
-   "end": "2026-12-31",
-   "modified": "2026-11-03",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated November 3, 2026: We have updated the timeline. thank you for your patience. [What and why] We're improving the live captions experience in Microsoft Teams to give users more flexibility when viewing captions and to simplify caption configuration during meetings. This update introduces a new right-side panel layout for live captions and consolidates caption settings into a single menu. Thi…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated November 3, 2026: We have updated the timeline.",
-    "Targeted Release: Beginning mid-August 2026 and expected to complete by late August 2026.",
-    "General Availability (Worldwide): Beginning mid-September 2026 and expected to complete by end of November 2026 (previously end of October).",
-    "General Availability (GCC, GCC High, DoD): Beginning mid-September 2026 and expected to complete by end of November 2026 (previously end of October)."
-   ],
-   "bodyHash": "ed50871d4cd76cf0",
-   "rm": [
-    "567462"
-   ]
   },
   {
    "id": "MC1448328",
@@ -6344,35 +5655,6 @@
    "rm": []
   },
   {
-   "id": "MC1454113",
-   "title": "(Updated) Microsoft Copilot Word: Document summarization experience moving",
-   "services": [
-    "Microsoft 365 apps"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-08-13",
-   "end": "2026-12-31",
-   "modified": "2026-11-02",
-   "tags": [
-    "Feature update",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated November 2, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] We are updating how users access document summarization in Microsoft Word. Beginning in September 2026, the current Top of Doc summarization experience will transition to other Copilot in Word surfaces. This change creates a more unified Copilot experience in Word while preserving users’ ability to…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated November 2, 2026: We have updated the timeline.",
-    "Beginning in September 2026, the current Top of Doc summarization experience will transition to other Copilot in Word surfaces.",
-    "General Availability (Worldwide, GCC, GCCH, DoD): Rollout will begin early September 2026 and is expected to complete by end of November 2026."
-   ],
-   "bodyHash": "eccf8e2b77f4e6d5",
-   "rm": []
-  },
-  {
    "id": "MC1454114",
    "title": "Microsoft Teams: Configure mandatory participant consent before joining meetings",
    "services": [
@@ -6459,35 +5741,6 @@
    "rm": [
     "492622"
    ]
-  },
-  {
-   "id": "MC1454397",
-   "title": "(Updated) Updates to Tenant External Recipient Rate Limit (TERRL) Quotas for New, Trial, and Education Tenants",
-   "services": [
-    "Microsoft 365 suite"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-08-14",
-   "end": "2026-12-31",
-   "modified": "2026-09-29",
-   "tags": [
-    "Admin impact",
-    "Feature update",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated September 29, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] To strengthen protection against abuse and ensure fair use of Exchange Online resources, we are updating how the Tenant External Recipient Rate Limit (TERRL) quota is calculated for certain tenants. These changes improve how quotas account for tenant age (how long the tenant has existed since cre…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated September 29, 2026: We have updated the timeline.",
-    "General Availability (Worldwide): Rolling out beginning mid-September 2026 and expected to complete by end of November 2026 ."
-   ],
-   "bodyHash": "496d9d697e4b93f2",
-   "rm": []
   },
   {
    "id": "MC1454882",
@@ -6815,38 +6068,6 @@
    ],
    "bodyHash": "e80a484b03fcaef2",
    "rm": []
-  },
-  {
-   "id": "MC1459141",
-   "title": "(Updated) Microsoft Teams: Admin policy to automatically block identified external meeting bots from joining meetings",
-   "services": [
-    "Microsoft Teams"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-08-21",
-   "end": "2026-12-31",
-   "modified": "2026-11-03",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated November 3, 2026: We have updated the timeline. Thank you for your patience. [What and why] Microsoft Teams is introducing a new meeting protection policy that allows administrators to automatically block identified external meeting bots from joining Teams meetings. Today, Teams can identify meeting bots and provide visibility to organizers and administrators. With this update, organizatio…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated November 3, 2026: We have updated the timeline.",
-    "Targeted Release: Beginning in mid-September 2026 (previously early August) and expected to complete by late September 2026 (previously late August).",
-    "General Availability (Worldwide): Beginning in early October 2026 (previously late August) and expected to complete by end of November 2026 (previously late October)."
-   ],
-   "bodyHash": "abb33f5e05fe7281",
-   "rm": [
-    "566201"
-   ]
   },
   {
    "id": "MC1461152",
@@ -7282,69 +6503,6 @@
    "rm": []
   },
   {
-   "id": "MC1465768",
-   "title": "(Updated) Microsoft Teams: Users can temporarily pause all notifications",
-   "services": [
-    "Microsoft Teams"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-09-01",
-   "end": "2026-12-31",
-   "modified": "2026-11-10",
-   "tags": [
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated November 10, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] Microsoft Teams will introduce a new capability that allows users to temporarily pause notifications for a selected period of time. This feature gives users greater control over interruptions, helps reduce notification overload, and enables focused work, meetings, and other activities without requ…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated November 10, 2026: We have updated the timeline.",
-    "Targeted Release (Worldwide): Rollout begins in mid-September 2026 and is expected to complete by early October 2026.",
-    "General Availability (Worldwide, GCC, GCC High, DoD): Rollout begins in early October 2026 and is expected to complete by end November 2026 (previously late October)."
-   ],
-   "bodyHash": "2e2a70be331e0c9f",
-   "rm": [
-    "569205"
-   ]
-  },
-  {
-   "id": "MC1466307",
-   "title": "(Updated) Microsoft Teams: Centralized notification settings for channels",
-   "services": [
-    "Microsoft Teams"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-09-02",
-   "end": "2026-12-31",
-   "modified": "2026-11-03",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated November 3, 2026: We have updated the timeline. Thank you for your patience. [What and why] We are introducing centralized notification settings for channels in Microsoft Teams . Users will have a single location to view and manage notification preferences across their channels instead of configuring settings individually for each channel. This simplifies notification management and reduce…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated November 3, 2026: We have updated the timeline.",
-    "Targeted Release: Beginning early October 2026 and expected to complete by early October 2026.",
-    "General Availability (Worldwide): Beginning early October 2026 and expected to complete by late November 2026 (previously late October)."
-   ],
-   "bodyHash": "c1288cbffdfebbf3",
-   "rm": [
-    "557970"
-   ]
-  },
-  {
    "id": "MC1466753",
    "title": "(Updated) Microsoft Word: Similarity Checker retirement",
    "services": [
@@ -7372,35 +6530,6 @@
     "Worldwide, GCC, and DoD: Beginning early October 2027."
    ],
    "bodyHash": "41a4a994b93a771b",
-   "rm": []
-  },
-  {
-   "id": "MC1466754",
-   "title": "(Updated) Microsoft Viva Engage: Reducing reply notification volume in email",
-   "services": [
-    "Microsoft Viva"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-09-03",
-   "end": "2026-12-31",
-   "modified": "2026-11-16",
-   "tags": [
-    "Admin impact",
-    "Feature update",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated November 16, 2026: We have updated the timeline. Thank you for your patience. [What and why] Microsoft Viva Engage is updating email reply notifications to make them more relevant and intent-driven. With this change, users will continue to receive email notifications for interactions that directly involve them, such as direct replies and @mentions, while notification emails generated from …",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated November 16, 2026: We have updated the timeline.",
-    "General Availability (Worldwide): Beginning in early September 2026 and expected to complete by end of November 2026 (previously late October)."
-   ],
-   "bodyHash": "86c225fff0e28677",
    "rm": []
   },
   {
@@ -7699,38 +6828,6 @@
    "dates": [],
    "bodyHash": "c1e436303161b1dd",
    "rm": []
-  },
-  {
-   "id": "MC1470410",
-   "title": "(Updated) Microsoft Teams: QR code protection for messages from external users",
-   "services": [
-    "Microsoft Teams"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-09-10",
-   "end": "2026-12-31",
-   "modified": "2026-11-03",
-   "tags": [
-    "Admin impact",
-    "Feature update",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated November 3, 2026: We have updated the timeline. Thank you for your patience. [What and why] Microsoft Teams is introducing additional protection for QR codes shared by external users in Teams messages. To help reduce the risk of phishing and fraud, images containing QR codes from external senders will be obscured by default. Users can choose to reveal the image before viewing or scanning t…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated November 3, 2026: We have updated the timeline.",
-    "Targeted Release: Beginning in mid-October 2026 (previously early October) and expected to complete in mid-October 2026 (previously early October).",
-    "General Availability (Worldwide): Beginning in late October 2026 (previously mid-October) and expected to complete by end of November 2026 (previously late October)."
-   ],
-   "bodyHash": "0bde8b35221de75a",
-   "rm": [
-    "570439"
-   ]
   },
   {
    "id": "MC1470416",
@@ -8049,32 +7146,6 @@
     "Enterprise and Education editions remain supported until October 12, 2027."
    ],
    "bodyHash": "e049ce61d1877f4b",
-   "rm": []
-  },
-  {
-   "id": "MC1472025",
-   "title": "Microsoft SharePoint: PowerShell support for brand fonts deletion",
-   "services": [
-    "SharePoint Online"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-09-14",
-   "end": "2026-12-31",
-   "modified": "2026-09-14",
-   "tags": [
-    "Feature update",
-    "User impact"
-   ],
-   "summary": "[What and why:] Microsoft SharePoint is introducing PowerShell support for deleting brand font files from the Brand Fonts library used by the SharePoint Brand Center. With the new Remove-SPOFontFile cmdlet, SharePoint administrators can remove brand font files that are no longer approved, licensed, or needed across their organization in SharePoint. This cmdlet is the supported deletion path for br…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "General Availability (Worldwide): We will begin rolling out on late September 2026 and expect to complete by mid-October 2026."
-   ],
-   "bodyHash": "00a771ca81d43017",
    "rm": []
   },
   {
@@ -9373,37 +8444,6 @@
    ]
   },
   {
-   "id": "MC1488847",
-   "title": "(Updated) Microsoft Teams: Breakout room support for Teams Rooms on Android",
-   "services": [
-    "Microsoft Teams"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-10-05",
-   "end": "2026-12-31",
-   "modified": "2026-11-02",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated November 2, 2026: We have updated the timeline. Thank you for your patience. [What and why] We're introducing breakout room support for Microsoft Teams Rooms on Android. This update allows Teams Rooms on Android devices to be assigned to breakout rooms and moved between breakout rooms and the main meeting room by meeting organizers. This feature improves coordination during breakout sessio…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated November 2, 2026: We have updated the timeline.",
-    "General Availability (Worldwide): Beginning in early December 2026 (previously mid-November) and expected to be complete by mid-December 2026 (previously late November)."
-   ],
-   "bodyHash": "7229e1899386aaf1",
-   "rm": [
-    "569447"
-   ]
-  },
-  {
    "id": "MC1489942",
    "title": "(Updated) Microsoft Viva Insights: New Power BI report publishing capabilities for leaders",
    "services": [
@@ -9930,33 +8970,6 @@
     "Early October 2026."
    ],
    "bodyHash": "fd3edcb7e247494e",
-   "rm": []
-  },
-  {
-   "id": "MC1505610",
-   "title": "Public CDN is becoming optional during Brand Center setup",
-   "services": [
-    "Microsoft 365 suite",
-    "SharePoint Online"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-10-12",
-   "end": "2026-12-31",
-   "modified": "2026-10-12",
-   "tags": [
-    "Admin impact",
-    "New feature"
-   ],
-   "summary": "[What and Why:] We are updating the Brand Center setup experience so that administrators can set up Brand Center without enabling Public CDN. Today, Public CDN is enabled as part of Brand Center setup, even when an organization only wants to use branding governance capabilities that do not require it. With this update, organizations can begin using Brand Center while deferring Public CDN until the…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "General Availability (Worldwide): We will begin rolling out in mid-October 2026 and expect to complete by late October 2026."
-   ],
-   "bodyHash": "ac6c991dac06ecba",
    "rm": []
   },
   {
@@ -10831,32 +9844,6 @@
    "rm": []
   },
   {
-   "id": "MC1515930",
-   "title": "Cowork browser use setting renamed to Browser use in Microsoft Copilot",
-   "services": [
-    "Microsoft 365 suite"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-10-19",
-   "end": "2026-12-31",
-   "modified": "2026-10-19",
-   "tags": [
-    "Admin impact",
-    "Feature update"
-   ],
-   "summary": "[Introduction] We’re renaming the Cowork settings panel in Copilot Settings to Browser use in Microsoft Copilot. This panel contains the setting that lets admins manage whether Copilot apps can use the Microsoft Edge browser to perform tasks on behalf of users. This change makes the browser use setting easier for admins to find and manage as we organize Cowork-related controls into more discoverab…",
-   "when": "General Availability (Worldwide): We will begin rolling out on mid October 2026 and expect to complete by mid October 2026. .",
-   "prepare": "No action is required. Existing configurations will remain unchanged. Admins should be aware that the setting previously found under Cowork will now appear as Browser use in Microsoft Copilot in Copilot Settings. .",
-   "dates": [
-    "General Availability (Worldwide): We will begin rolling out on mid October 2026 and expect to complete by mid October 2026."
-   ],
-   "bodyHash": "66c0bdcf04f98e5a",
-   "rm": []
-  },
-  {
    "id": "MC1515937",
    "title": "(Updated) Microsoft Purview | eDiscovery: In-product diagnostics to troubleshoot common challenges",
    "services": [
@@ -11007,36 +9994,6 @@
    "rm": []
   },
   {
-   "id": "MC1519843",
-   "title": "(Updated) New Outlook for Windows: All Accounts view brings email into a single inbox view",
-   "services": [
-    "Exchange Online"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-10-21",
-   "end": "2026-12-31",
-   "modified": "2026-11-06",
-   "tags": [
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated November 6, 2026: Admin controls for All Accounts view (Unified Inbox) are now available. We have added policy configuration guidance below. Thank you for your patience. [What and Why:] The All Accounts view, also known as Unified Inbox, lets users see email from multiple connected accounts in a single inbox view in the new Outlook for Windows without merging their mailboxes. Each account'…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated November 6, 2026: Admin controls for All Accounts view (Unified Inbox) are now available.",
-    "General Availability (Worldwide): We began rolling out in late September 2026 and expect to complete by late November 2026 (previously late October)."
-   ],
-   "bodyHash": "bd64acc043266478",
-   "rm": [
-    "564609"
-   ]
-  },
-  {
    "id": "MC1519857",
    "title": "Microsoft Teams: Chat for organizers and presenters in structured meetings and webinars on Teams Rooms on Android",
    "services": [
@@ -11158,60 +10115,6 @@
    "rm": [
     "575288"
    ]
-  },
-  {
-   "id": "MC1520901",
-   "title": "(Updated) Insights Agent V2 Frontier",
-   "services": [
-    "Microsoft 365 suite"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-10-22",
-   "end": "2026-12-31",
-   "modified": "2026-11-30",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "Updated message"
-   ],
-   "summary": "Updated November 30, 2026: We have updated the content. Insights Agent usage analytics and feedback are now generally available Insights Agent enables agent owners to review shared thumbs-up and thumbs-down ratings and comments to understand what is working and identify areas for improvement. It also provides Usage Analytics , allowing agent owners, IT administrators, and business stakeholders to …",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated November 30, 2026: We have updated the content."
-   ],
-   "bodyHash": "5c936204df46dfc1",
-   "rm": []
-  },
-  {
-   "id": "MC1521609",
-   "title": "(Updated) Create sales pitches with Copilot in PowerPoint",
-   "services": [
-    "Microsoft 365 apps"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-10-22",
-   "end": "2026-12-31",
-   "modified": "2026-11-06",
-   "tags": [
-    "New feature",
-    "Updated message"
-   ],
-   "summary": "Updated November 3, 2026: We have updated the timeline. Thank you for your patience. [What and Why:] We are introducing a new Copilot skill in PowerPoint that helps users create customer-facing sales pitch presentations. Users can use this skill for scenarios such as a first customer meeting, warm-lead product introduction, industry-specific pitch, or internal sales enablement. The skill helps use…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated November 3, 2026: We have updated the timeline.",
-    "General Availability (Worldwide): We began rolling in late October 2026 and expect to complete by late November 2026 (previously late October)."
-   ],
-   "bodyHash": "e1551395334b4cf7",
-   "rm": []
   },
   {
    "id": "MC1521613",
@@ -11593,66 +10496,6 @@
    "rm": []
   },
   {
-   "id": "MC1526651",
-   "title": "(Updated) Microsoft Teams: Malicious QR code detection in messages",
-   "services": [
-    "Microsoft Teams"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-10-26",
-   "end": "2026-12-31",
-   "modified": "2026-11-10",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated November 10, 2026: We have updated the timeline. Thank you for your patience. [What and why] Microsoft Teams is extending malicious URL protection to provide near-real-time detection of malicious destinations embedded in QR codes shared in messages. Teams will analyze QR code destinations to identify potential phishing and fraud threats and display an additional warning when malicious cont…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated November 10, 2026: We have updated the timeline.",
-    "General Availability (Worldwide): Beginning in mid-November 2026 (previously early November) and expected to complete by late November 2026 (previously mid-November)."
-   ],
-   "bodyHash": "25abdf968579118d",
-   "rm": [
-    "576198"
-   ]
-  },
-  {
-   "id": "MC1526676",
-   "title": "Microsoft 365 admin center: Manage authoritative sources for Microsoft 365 Copilot Search",
-   "services": [
-    "Microsoft 365 suite"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-10-26",
-   "end": "2026-12-31",
-   "modified": "2026-10-26",
-   "tags": [
-    "Admin impact",
-    "New feature"
-   ],
-   "summary": "[What and Why:] This new capability enables admins the capability to manage Authoritative sources within the Copilot Search experience in the Microsoft 365 Admin Center. As part of current change admins will be able manage SharePoint Online (SPO) sites that can be deemed as authoritative content per their organization. Available only to Global admin and Global reader role. [Rollout Schedule:] Publ…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Public Preview (Worldwide): We will begin rolling out on late September 2026 and expect to complete by late September 2026.",
-    "General Availability (Worldwide): We will begin rolling out on late September 2026 and expect to complete by late September 2026."
-   ],
-   "bodyHash": "e50838e309063c19",
-   "rm": [
-    "503553"
-   ]
-  },
-  {
    "id": "MC1526780",
    "title": "New MSRC blog: Microsoft’s response to compromised eMudhra certificate authority keys",
    "services": [
@@ -11933,149 +10776,6 @@
     "The October 2026 non-security preview update is now available for Windows 11, versions 26H2, 26H1, and 25H2."
    ],
    "bodyHash": "3380511409f8dd35",
-   "rm": []
-  },
-  {
-   "id": "MC1529472",
-   "title": "Frontier expands to include public previews in Microsoft Teams, new Outlook for Windows, OneDrive, and SharePoint",
-   "services": [
-    "Microsoft 365 suite"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-10-28",
-   "end": "2026-12-31",
-   "modified": "2026-10-28",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "User impact"
-   ],
-   "summary": "[What and Why:] Frontier now covers more of Microsoft 365. Starting in November 2026, users enrolled in Frontier will start getting eligible public preview features in Microsoft Teams, new Outlook for Windows, OneDrive, and SharePoint, in addition to Copilot. Instead of looking in different places for previews, admins use one program and one setting to give the users they choose early access acros…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Starting in November 2026, users enrolled in Frontier will start getting eligible public preview features in Microsoft Teams, new Outlook for Windows, OneDrive, and SharePoint, in addition to Copilot.",
-    "November 2026: Users enrolled in Frontier will start getting eligible public preview features in Microsoft Teams, new Outlook for Windows, OneDrive, and SharePoint, in addition to Copilot.",
-    "In November 2026, admins can also manage Frontier, Standard release, and Deferred release together in one place in the Microsoft 365 admin center.",
-    "Targeted release users aren't enrolled automatically, and Targeted release retires in January 2027.",
-    "In November 2026, you can manage Frontier, Standard release, and Deferred release together in the unified release preferences experience, or continue to manage Frontier through Copilot settings."
-   ],
-   "bodyHash": "28066f57753d7f14",
-   "rm": []
-  },
-  {
-   "id": "MC1529476",
-   "title": "(Updated) Microsoft PowerPoint: Draft proposal response Copilot skill",
-   "services": [
-    "Microsoft 365 apps"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-10-28",
-   "end": "2026-12-31",
-   "modified": "2026-11-03",
-   "tags": [
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated November 3, 2026: We have updated the timeline. Thank you for your patience. [What and why] We are introducing a new Copilot skill in PowerPoint, Draft proposal response, that helps users create customer-specific proposal or bid presentation drafts in response to explicit requirements or RFPs. [Rollout schedule] General Availability (Worldwide): Rollout began late October 2026 and is expec…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated November 3, 2026: We have updated the timeline.",
-    "General Availability (Worldwide): Rollout began late October 2026 and is expected to complete by late November 2026 (previously early November)."
-   ],
-   "bodyHash": "82f659d065d04f37",
-   "rm": []
-  },
-  {
-   "id": "MC1529477",
-   "title": "(Updated) Microsoft PowerPoint: Review sales pipeline Copilot skill",
-   "services": [
-    "Microsoft 365 apps"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-10-28",
-   "end": "2026-12-31",
-   "modified": "2026-11-03",
-   "tags": [
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated November 3, 2026: We have updated the timeline. Thank you for your patience. [What and why] We are introducing a new Copilot skill in PowerPoint, Review sales pipeline, that helps users create or refresh internal pipeline and forecast review presentations focused on opportunity movement, risks, and next actions. [Rollout schedule] General Availability (Worldwide): Rollout began late Octobe…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated November 3, 2026: We have updated the timeline.",
-    "General Availability (Worldwide): Rollout began late October 2026 and is expected to complete by late November 2026 (previously early November)."
-   ],
-   "bodyHash": "5f3b081ef6d0a2e5",
-   "rm": []
-  },
-  {
-   "id": "MC1529480",
-   "title": "(Updated) Microsoft PowerPoint: Prepare customer review deck Copilot skill",
-   "services": [
-    "Microsoft 365 apps"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-10-28",
-   "end": "2026-12-31",
-   "modified": "2026-11-03",
-   "tags": [
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated November 3, 2026: We have updated the timeline. Thank you for your patience. [What and why] We are introducing a new Copilot skill in PowerPoint, Prepare customer review deck, that helps users create recurring customer-facing business review (QBR) presentations focused on goals, outcomes, adoption, risks, commitments, and next steps. [Rollout schedule] General Availability (Worldwide): Rol…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated November 3, 2026: We have updated the timeline.",
-    "General Availability (Worldwide): Rollout began in late October 2026 and is expected to complete by late November 2026 (previously early November)."
-   ],
-   "bodyHash": "957e4dbe84598135",
-   "rm": []
-  },
-  {
-   "id": "MC1529481",
-   "title": "(Updated) Microsoft PowerPoint: Prepare internal sales review Copilot skill",
-   "services": [
-    "Microsoft 365 apps"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-10-28",
-   "end": "2026-12-31",
-   "modified": "2026-11-03",
-   "tags": [
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated November 3, 2026: We have updated the timeline and content. Thank you for your patience. [What and why] We are introducing a new Copilot skill in PowerPoint, Prepare internal sales review, that helps users create senior-leadership presentations summarizing sales performance, outlook, risks, and decisions. [Rollout schedule] General Availability (Worldwide): Rollout began late October 2026 …",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated November 3, 2026: We have updated the timeline and content.",
-    "General Availability (Worldwide): Rollout began late October 2026 and is expected to complete by late November 2026 (previously early November)."
-   ],
-   "bodyHash": "b1bea3ff8ce3b874",
    "rm": []
   },
   {
@@ -18395,38 +17095,6 @@
    "rm": []
   },
   {
-   "id": "MC676299",
-   "title": "(Updated) Retirement of Exchange Web Services in Exchange Online",
-   "services": [
-    "Exchange Online"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": true,
-   "actionBy": null,
-   "start": "2023-09-21",
-   "end": "2026-12-31",
-   "modified": "2025-04-18",
-   "tags": [
-    "Admin impact",
-    "Retirement",
-    "Updated message"
-   ],
-   "summary": "Updated April 18, 2025: We have updated the content. Thank you for your patience. In 2018, we announced that we were no longer making feature updates to Exchange Web Services (EWS) in Exchange Online, and we advised developers to move to Microsoft Graph. In September 2023, we announced that on October 1, 2026, we will start blocking EWS requests to Exchange Online. We are now less than 18 months f…",
-   "when": "October 1, 2026.",
-   "prepare": null,
-   "dates": [
-    "Updated April 18, 2025: We have updated the content.",
-    "In September 2023, we announced that on October 1, 2026, we will start blocking EWS requests to Exchange Online.",
-    "We are now less than 18 months from October 1, 2026.",
-    "October 1, 2026.",
-    "We have expanded our effort and are now also removing EWS dependencies from Microsoft apps and services, and we’re going to complete that work well before October 2026 .",
-    "We will not provide APIs for programmatically creating, reading, updating and deleting public folders after October 2026 (also see Security Related Updates in Exchange Online )."
-   ],
-   "bodyHash": "2c5c0f4a4c03d9a5",
-   "rm": []
-  },
-  {
    "id": "MC791110",
    "title": "(Updated) Microsoft Purview | Data Lifecycle Management: New integration with Adaptive protection",
    "services": [
@@ -18456,41 +17124,6 @@
    "bodyHash": "8d399ba0ffafaa49",
    "rm": [
     "392839"
-   ]
-  },
-  {
-   "id": "MC796790",
-   "title": "(Updated) Unified management of app and agent availability and installation in Teams, Outlook, and the Microsoft 365 app",
-   "services": [
-    "Microsoft 365 apps",
-    "Microsoft Teams"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": true,
-   "actionBy": null,
-   "start": "2024-05-29",
-   "end": "2026-12-31",
-   "modified": "2026-11-19",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "Updated message"
-   ],
-   "summary": "Updated November 18, 2026: Unified app and agent installation management is now generally available. For any tenant that unifies app/agent availability through Phase 1, Phase 2, or Phase 3, app and agent installations are also unified across the Microsoft 365 admin center (MAC) and Teams admin center (TAC) within 24–48 hours of completing availability unification. What it is Microsoft is rolling o…",
-   "when": "App and agent availability unification (Section A): Rollout began in late September 2025. The Phase 3 timeline will be announced separately, at least 60 days before that phase begins. App and agent installation unification (Section B): Released. Installation unification completes within 24–48 hours after a tenant completes app availability unification(Section A) in Phase 1, 2, or 3. A: Unify app availability across admin centers. 1. Phase 1 – Def…",
-   "prepare": null,
-   "dates": [
-    "Updated November 18, 2026: Unified app and agent installation management is now generally available.",
-    "When this will happen: App and agent availability unification (Section A): Rollout began in late September 2025.",
-    "We will begin rolling out this feature at the end of September 2025.",
-    "Rollout will begin at the end of September 2026 for eligible tenants."
-   ],
-   "bodyHash": "a6148f7fbec35c6b",
-   "rm": [
-    "393931",
-    "485712",
-    "503105"
    ]
   },
   {
@@ -22014,6 +20647,321 @@
    "id": "MC1528937",
    "type": "removed",
    "title": "Dynamics 365 Contact Center – Boost contact center efficiency with Real Time Streaming Analytics",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1127222",
+   "type": "removed",
+   "title": "(Updated) Please update Microsoft 365 Office apps to a version higher than 16.0.18827.20202",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1173208",
+   "type": "removed",
+   "title": "(Updated) Microsoft Copilot Analytics: Data export public preview for Copilot metrics in the Copilot dashboard",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1183611",
+   "type": "removed",
+   "title": "(Updated) Consult and merge into a meeting or group call via Dual-Tone Multi-Frequency (DTMF)",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1185445",
+   "type": "removed",
+   "title": "Microsoft Purview compliance portal: Purview Information Protection | Classifier Simulation Mode (Health Monitoring)",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1187781",
+   "type": "removed",
+   "title": "(Updated) Viva Engage: Community feeds improvements",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1225192",
+   "type": "removed",
+   "title": "Microsoft Entra ID Governance: Azure subscription required to continue using guest governance features",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1243549",
+   "type": "removed",
+   "title": "(Updated) Retirement of SharePoint One-Time Passcode (SPO OTP) and transition to Microsoft Entra B2B",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1266027",
+   "type": "removed",
+   "title": "(Updated) Microsoft Teams: New experience when users minimize the meeting window",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1307979",
+   "type": "removed",
+   "title": "(Updated) Microsoft 365 Copilot: Copilot chat pane and Summary feature in OneNote Mobile (iPhone)",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1307982",
+   "type": "removed",
+   "title": "(Updated) Microsoft Teams Town halls: Upload custom backgrounds in Manage what attendees see",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1309746",
+   "type": "removed",
+   "title": "(Updated) Microsoft 365 Copilot: Copilot chat pane and Summary feature in OneNote Mobile (Android)",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1317836",
+   "type": "removed",
+   "title": "(Updated) Microsoft Teams: Unblock users to send message while file is uploading in the background",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1323270",
+   "type": "removed",
+   "title": "(Updated) Microsoft Teams: Secure Reliable Transport (SRT) support for Teams meetings and events",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1330891",
+   "type": "removed",
+   "title": "(Updated) Microsoft Teams: Breakout rooms now supported in meetings with up to 1,000 attendees",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1401299",
+   "type": "removed",
+   "title": "(Updated) Automatic recording and transcription for Teams Call Queues",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1401300",
+   "type": "removed",
+   "title": "Microsoft Teams: Location-Based Routing update blocks OS default location for Operator Connect in India",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1405506",
+   "type": "removed",
+   "title": "(Updated) Microsoft OneNote: Multimodal recording in Copilot Notebooks on Windows",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1437671",
+   "type": "removed",
+   "title": "(Updated) Microsoft Entra: Allow password change after secure sign-in with My Sign-Ins",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1441775",
+   "type": "removed",
+   "title": "(Updated) Microsoft Whiteboard: Retirement of legacy whiteboards and transition to OneDrive-backed whiteboards",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1443517",
+   "type": "removed",
+   "title": "(Updated) Microsoft Teams: External presenters can manage event production controls",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1443518",
+   "type": "removed",
+   "title": "(Updated) Microsoft Teams: Expanded presenter visibility in Manage what attendees see",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1447682",
+   "type": "removed",
+   "title": "(Updated) Microsoft Teams: Enhanced live captions settings and right-side panel view",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1454113",
+   "type": "removed",
+   "title": "(Updated) Microsoft Copilot Word: Document summarization experience moving",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1454397",
+   "type": "removed",
+   "title": "(Updated) Updates to Tenant External Recipient Rate Limit (TERRL) Quotas for New, Trial, and Education Tenants",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1459141",
+   "type": "removed",
+   "title": "(Updated) Microsoft Teams: Admin policy to automatically block identified external meeting bots from joining meetings",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1465768",
+   "type": "removed",
+   "title": "(Updated) Microsoft Teams: Users can temporarily pause all notifications",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1466307",
+   "type": "removed",
+   "title": "(Updated) Microsoft Teams: Centralized notification settings for channels",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1466754",
+   "type": "removed",
+   "title": "(Updated) Microsoft Viva Engage: Reducing reply notification volume in email",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1470410",
+   "type": "removed",
+   "title": "(Updated) Microsoft Teams: QR code protection for messages from external users",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1472025",
+   "type": "removed",
+   "title": "Microsoft SharePoint: PowerShell support for brand fonts deletion",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1488847",
+   "type": "removed",
+   "title": "(Updated) Microsoft Teams: Breakout room support for Teams Rooms on Android",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1505610",
+   "type": "removed",
+   "title": "Public CDN is becoming optional during Brand Center setup",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1515930",
+   "type": "removed",
+   "title": "Cowork browser use setting renamed to Browser use in Microsoft Copilot",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1519843",
+   "type": "removed",
+   "title": "(Updated) New Outlook for Windows: All Accounts view brings email into a single inbox view",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1520901",
+   "type": "removed",
+   "title": "(Updated) Insights Agent V2 Frontier",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1521609",
+   "type": "removed",
+   "title": "(Updated) Create sales pitches with Copilot in PowerPoint",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1526651",
+   "type": "removed",
+   "title": "(Updated) Microsoft Teams: Malicious QR code detection in messages",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1526676",
+   "type": "removed",
+   "title": "Microsoft 365 admin center: Manage authoritative sources for Microsoft 365 Copilot Search",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1529472",
+   "type": "removed",
+   "title": "Frontier expands to include public previews in Microsoft Teams, new Outlook for Windows, OneDrive, and SharePoint",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1529476",
+   "type": "removed",
+   "title": "(Updated) Microsoft PowerPoint: Draft proposal response Copilot skill",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1529477",
+   "type": "removed",
+   "title": "(Updated) Microsoft PowerPoint: Review sales pipeline Copilot skill",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1529480",
+   "type": "removed",
+   "title": "(Updated) Microsoft PowerPoint: Prepare customer review deck Copilot skill",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC1529481",
+   "type": "removed",
+   "title": "(Updated) Microsoft PowerPoint: Prepare internal sales review Copilot skill",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC676299",
+   "type": "removed",
+   "title": "(Updated) Retirement of Exchange Web Services in Exchange Online",
+   "fields": {}
+  },
+  {
+   "date": "2026-12-31",
+   "id": "MC796790",
+   "type": "removed",
+   "title": "(Updated) Unified management of app and agent availability and installation in Teams, Outlook, and the Microsoft 365 app",
    "fields": {}
   }
  ]
