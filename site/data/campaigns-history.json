@@ -5460,14 +5460,6 @@
 "key":"#0",
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
-"seen":"2026-12-29",
-"text":"August 1, 2026."
-},
-{
-"src":"MC1293480",
-"key":"#0",
-"was":"31 Dec 2026",
-"now":"1 Aug 2026",
 "seen":"2026-12-30",
 "text":"August 1, 2026."
 },
@@ -5533,6 +5525,14 @@
 "was":"31 Dec 2026",
 "now":"1 Aug 2026",
 "seen":"2026-12-30",
+"text":"August 1, 2026."
+},
+{
+"src":"MC1293480",
+"key":"#0",
+"was":"31 Dec 2026",
+"now":"1 Aug 2026",
+"seen":"2026-12-31",
 "text":"August 1, 2026."
 },
 {
@@ -5734,6 +5734,14 @@
 "date":"2026-12-09",
 "group":"community",
 "found":"2026-12-09"
+},
+"https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html":{
+"title":"Google Rolls Out Post-Quantum TLS Protection for Supported Android 12 and Newer Devices",
+"link":"https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html",
+"source":"Hacker News",
+"date":"2026-12-31",
+"group":"community",
+"found":"2026-12-31"
 }
 },
 "final":"2027-12-01",
@@ -6311,7 +6319,7 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-30",
+"seen":"2026-12-31",
 "text":"early February 2026."
 },
 {
@@ -6319,7 +6327,7 @@
 "key":"#0",
 "was":"Jul 2027",
 "now":"Feb 2027",
-"seen":"2026-12-30",
+"seen":"2026-12-31",
 "text":"February 2027."
 },
 {
@@ -10274,6 +10282,14 @@
 "date":"2026-12-30",
 "group":"community",
 "found":"2026-12-30"
+},
+"https://dev.to/huseyn_huseynov_42/i-built-kairo-v120-an-open-source-local-first-phone-pc-bridge-with-30-fps-remote-desktop-haj":{
+"title":"I built Kairo v1.2.0: an open-source, local-first Phone & PC bridge with 30 FPS Remote Desktop",
+"link":"https://dev.to/huseyn_huseynov_42/i-built-kairo-v120-an-open-source-local-first-phone-pc-bridge-with-30-fps-remote-desktop-haj",
+"source":"NeonTiger12",
+"date":"2026-12-31",
+"group":"community",
+"found":"2026-12-31"
 }
 },
 "final":"2027-07-01",
@@ -11170,7 +11186,7 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-30",
+"seen":"2026-12-31",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -11178,7 +11194,7 @@
 "key":"rollout begins in early and is expected to complete by late#1",
 "was":"late Jun 2026",
 "now":"late Mar 2026",
-"seen":"2026-12-30",
+"seen":"2026-12-31",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -23567,6 +23583,26 @@
 "title":"Why Google 3D Maps Melted My Shibuya App Below 80m: Maps Demo Key vs. Street View vs. Open CityGML (PLATEAU) & 3 Secrets Behind Viral 3D Videos",
 "source":"NeonTiger12",
 "link":"https://dev.to/pulsar-k/why-google-3d-maps-melted-my-shibuya-app-below-80m-maps-demo-key-vs-street-view-vs-open-citygml-1187"
+},
+{
+"day":"2026-12-31",
+"cid":"c-mc1293480",
+"type":"material",
+"name":"Retirement of legacy TLS versions for POP and IMAP connections",
+"group":"community",
+"title":"Google Rolls Out Post-Quantum TLS Protection for Supported Android 12 and Newer Devices",
+"source":"Hacker News",
+"link":"https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html"
+},
+{
+"day":"2026-12-31",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"I built Kairo v1.2.0: an open-source, local-first Phone & PC bridge with 30 FPS Remote Desktop",
+"source":"NeonTiger12",
+"link":"https://dev.to/huseyn_huseynov_42/i-built-kairo-v120-an-open-source-local-first-phone-pc-bridge-with-30-fps-remote-desktop-haj"
 }
 ],
 "archive":{
