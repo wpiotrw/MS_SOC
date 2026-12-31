@@ -191,6 +191,9 @@ https://learn.microsoft.com/en-us/entra/id-governance/apps
 https://learn.microsoft.com/en-us/entra/id-governance/catalog-access-reviews-access-packages
 https://learn.microsoft.com/en-us/entra/id-governance/dynamic-permissions-overview
 https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-access-drift
+https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-access-package-create
+https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-access-package-eligible
+https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-access-package-pim-reference
 https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-access-package-resources
 https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-access-reviews-create
 https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-configure-id-protection-approvals
@@ -219,10 +222,13 @@ https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-manage
 https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/concept-pim-for-app-roles
 https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/concept-pim-for-groups
 https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/groups-activate-roles
+https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/groups-assign-member-owner
 https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/groups-audit
+https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/groups-discover-groups
 https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/groups-role-settings
 https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure
 https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-connect-virtual-machine-my-access
+https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-deployment-plan
 https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-getting-started
 https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-activate-role
 https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user
@@ -232,10 +238,12 @@ https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-manage
 https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-powershell-migration
 https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-resource-roles-activate-your-roles
 https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-resource-roles-assign-roles
+https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-resource-roles-discover-resources
 https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/privileged-identity-management-custom-extensions
 https://learn.microsoft.com/en-us/entra/id-governance/sap
 https://learn.microsoft.com/en-us/entra/id-governance/scenarios/identity-governance-use-cases
 https://learn.microsoft.com/en-us/entra/id-governance/scenarios/least-privileged
+https://learn.microsoft.com/en-us/entra/id-governance/scenarios/migrate-from-sap-idm
 https://learn.microsoft.com/en-us/entra/id-governance/scenarios/provision-active-directory-to-entra-connect-sync
 https://learn.microsoft.com/en-us/entra/id-governance/tenant-governance/configuration-baseline-templates
 https://learn.microsoft.com/en-us/entra/id-governance/tenant-governance/configuration-deployments

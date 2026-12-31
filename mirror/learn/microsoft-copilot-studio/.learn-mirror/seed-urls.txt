@@ -1,0 +1,10 @@
+https://learn.microsoft.com/en-us/microsoft-copilot-studio
+https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/build-new-agent-customer-conversation
+https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/memory-overview
+https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview-customer-conversation
+https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/task-agents-overview
+https://learn.microsoft.com/en-us/microsoft-copilot-studio/apps-experience/apps-overview
+https://learn.microsoft.com/en-us/microsoft-copilot-studio/configure-sharing-agents-embedded-maker-credentials
+https://learn.microsoft.com/en-us/microsoft-copilot-studio/voice-teams-phone-agent
+https://learn.microsoft.com/en-us/microsoft-copilot-studio/whats-new
+https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/agent-success-criteria

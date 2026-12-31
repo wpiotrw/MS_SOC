@@ -21,7 +21,11 @@ This article applies to Microsoft Edge version 77 or later.
 
 ## New policies
 
-There are no new policies in Microsoft Edge version 161.
+The following table lists the new policies for Microsoft Edge version 161.
+
+| Policy Name | Caption |
+| --- | --- |
+| [ClearBrowsingDataOnExitEducationEnabled](microsoft-edge-policies/clearbrowsingdataonexiteducationenabled) | Show user education about clearing browsing data when Microsoft Edge closes |
 
 The following table lists the new policies for Microsoft Edge version 160.
 
@@ -872,6 +876,7 @@ These tables list all of the browser-related group policies available in this re
 | [CORSNonWildcardRequestHeadersSupport](microsoft-edge-policies/corsnonwildcardrequestheaderssupport) | CORS non-wildcard request header support enabled |
 | [CSSCustomStateDeprecatedSyntaxEnabled](microsoft-edge-policies/csscustomstatedeprecatedsyntaxenabled) | Controls whether the deprecated :--foo syntax for CSS custom state is enabled (obsolete) |
 | [ClearBrowsingDataOnExit](microsoft-edge-policies/clearbrowsingdataonexit) | Clear browsing data when Microsoft Edge closes |
+| [ClearBrowsingDataOnExitEducationEnabled](microsoft-edge-policies/clearbrowsingdataonexiteducationenabled) | Show user education about clearing browsing data when Microsoft Edge closes |
 | [ClearCachedImagesAndFilesOnExit](microsoft-edge-policies/clearcachedimagesandfilesonexit) | Clear cached images and files when Microsoft Edge closes |
 | [ClickOnceEnabled](microsoft-edge-policies/clickonceenabled) | Allow users to open files using the ClickOnce protocol |
 | [ClipboardAllowedForUrls](microsoft-edge-policies/clipboardallowedforurls) | Allow clipboard use on specific sites |

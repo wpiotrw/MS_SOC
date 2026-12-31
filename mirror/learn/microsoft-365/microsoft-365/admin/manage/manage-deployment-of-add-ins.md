@@ -1,77 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
 title: Deploy Office Add-ins in the Microsoft 365 admin center - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-deployment-of-add-ins?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- NOCSH
-ms.author: kwekua
-author: kwekuako
-manager: scotv
-ms.date: 2026-03-16T00:00:00.0000000Z
-audience: Admin
-ms.topic: install-set-up-deploy
-ms.service: microsoft-365-business
-ms.localizationpriority: medium
-ms.collection:
-- Tier3
-- scotvorg
-- M365-subscription-management
-- Adm_O365
-- Adm_NonTOC
-- Adm_TOC
-- operations-pod
-ms.custom:
-- AdminSurgePortfolio
-- okr_smb
-- AdminTemplateSet
-- admindeeplinkMAC
-- integrated-apps
-search.appverid:
-- BCS160
-- MET150
-- MOE150
-ms.assetid: 737e8c86-be63-44d7-bf02-492fa7cd9c3f
 description: Deploy Office Add-ins to users and groups using centralized deployment in the Microsoft 365 admin center. Follow step-by-step instructions to get started.
-locale: en-us
-document_id: e62dfa25-e420-38e4-ff47-05cca62d14ec
-document_version_independent_id: 5ea03ce0-38b9-e005-a430-e98442e2ec83
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/manage/manage-deployment-of-add-ins.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/manage/manage-deployment-of-add-ins
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-deployment-of-add-ins?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/manage/manage-deployment-of-add-ins.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/19e6356c-ba1e-4d22-9557-6222c183f04d
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/01e6eca5-e701-4cd9-a21f-56c9258f473e
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f
 platformId: 89bdc0a7-c492-dc5c-e32f-5dd7387f317a
 ---
 
-# Deploy Office Add-ins in the Microsoft 365 admin center - Microsoft 365 admin | Microsoft Learn
+# Deploy Office Add-ins in the Microsoft 365 admin center - Microsoft 365 admin
 
 Note
 
@@ -101,7 +38,11 @@ Depending on the size of the target audience, you can add or remove roll-out ste
 
 Before you begin, see [Determine if centralized deployment of add-ins works for your organization](centralized-deployment-of-add-ins).
 
-To deploy an Office Add-in using the Microsoft 365 admin center, follow these steps:
+The deployment process depends on whether you are deploying an add-in from Microsoft Marketplace or uploading a custom add-in.
+
+### Deploy from Microsoft Marketplace
+
+To deploy an Office Add-in from the marketplace, follow these steps:
 
 1. Sign in to the [Microsoft 365 admin center](https://go.microsoft.com/fwlink/p/?linkid=2024339).
 2. From the left navigation bar, select **... Show all**, and then select **Settings** &gt; **Integrated apps**.
@@ -110,47 +51,40 @@ To deploy an Office Add-in using the Microsoft 365 admin center, follow these st
 
     [![Screenshot of the Deploy New Add-in button in the admin center.](../../media/deployaddin.png)](../../media/deployaddin.png#lightbox)
 5. Select **Next** on the **Deploy a new add-in** wizard.
-6. Select an option and follow the instructions. **Office Store** refers to Microsoft Marketplace.
+6. Select the option to add an add-in from Microsoft Marketplace and follow the instructions. ("Store" refers to Microsoft Marketplace.)
 
-    [![Screenshot of the options for choosing the add-in deployment location.](../../media/chooseofficestore.png)](../../media/chooseofficestore.png#lightbox)
-7. If you select the option to add an add-in from Microsoft Marketplace, make your add-in selection.
+    [![Deploy Add-in location](../../media/chooseofficestore.png)](../../media/chooseofficestore.png#lightbox)
+7. Make your add-in selection.
 
-    You can view available add-ins by categories: **Suggested for you**, **Rating**, or **Name**. After you select an add-in, accept the terms and conditions to proceed.
+    You can view available add-ins by categories: **Suggested for you**, **Rating**, or **Name**. After you select an add-in, accept the terms and conditions to proceed. 
 
-    [![Screenshot of the add-in selection page in the Microsoft Marketplace.](../../media/addanaddin.png)](../../media/addanaddin.png#lightbox)
+    [![Select Add-in](../../media/addanaddin.png)](../../media/addanaddin.png#lightbox)
 
     Note
 
-    When you use the Microsoft Marketplace (Microsoft Store) option, updates and enhancements are automatically deployed to users.
-8. If you choose to upload a custom add-in, carry out the following steps:
-
-    1. In the **Choose how to upload app** section, do one of the following steps:
-
-        - Select the option to upload the manifest, and then select the **Choose File** button. Navigate to the add-in's manifest and select it.
-
-            Important
-
-            Only add-ins that use the add-in only manifest can be deployed from the add-in portal at this time. To deploy an add-in that uses the Microsoft 365 unified manifest, you must use the integrated apps portal. See [Office Add-ins manifest](/en-us/office/dev/add-ins/develop/add-in-manifests) for information about the difference.
-        - Select the option to provide a URL for the manifest, and then fill in the URL.
-    2. Select **Upload**.
-9. On the next page, select **Everyone**, **Specific users/groups**, or **Just me** to specify who the add-in is deployed to. Use the Search box to find specific users or groups. 
+    When you deploy an add-in from Microsoft Marketplace (store), updates and enhancements are automatically deployed to users.
+8. On the next page, select **Everyone**, **Specific users/groups**, or **Just me** to specify who the add-in is deployed to. Use the Search box to find specific users or groups. 
 
     [![Screenshot of the user and group selection page for add-in deployment.](../../media/selectusers.png)](../../media/selectusers.png#lightbox)
 
     Note
 
     To learn about other states that apply to an add-in, see [Add-in states](manage-addins-in-the-admin-center#add-in-states-in-the-microsoft-365-admin-center).
-10. Select **Deploy**.
-11. A green checkmark appears when the add-in is deployed. To test the add-in, follow the on-page instructions.
+9. Select **Deploy**.
+10. A green checkmark appears when the add-in is deployed. To test the add-in, follow the on-page instructions.
 
     Note
 
     Users might need to relaunch the relevant Office application to view the add-in icon on the ribbon. Office Add-ins can take 24-72 hours to appear on the ribbon.
-12. When finished, select **Next**. If you deployed the add-in to just yourself, select **Change who has access to add-in** to deploy to more users.
+11. When finished, select **Next**. If you deployed the add-in to just yourself, select **Change who has access to add-in** to deploy to more users.
 
     If you deploy the add-in to other members of your organization, follow the instructions to announce the deployment of the add-in. 
 
     It's good practice to inform users and groups that the deployed add-in is available. Consider sending an email that describes when and how to use the add-in. Include or link to Help content or FAQs that might help users if they have problems with the add-in.
+
+### Upload a custom add-in
+
+To deploy a custom add-in, see [Upload Custom Office Add-ins in your organization](office-addins#upload-custom-office-add-ins-in-your-organization).
 
 ### Considerations when assigning an add-in to users and groups
 

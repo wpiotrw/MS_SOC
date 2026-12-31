@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "cursor": "https://learn.microsoft.com/en-us/entra/identity/app-provisioning/on-premises-scim-provisioning",
+  "cursor": "https://learn.microsoft.com/en-us/entra/identity/saas-apps/salesforce-provisioning-tutorial",
   "pages": {
     "https://learn.microsoft.com/en-us/entra/agent-id": {"etag":"\"1ZJq/S4EBBfHxEMxIrW6Ff/qwhc=\"","path":"docs/agent-id/index.md","redirectedTo":"https://learn.microsoft.com/en-us/entra/agent-id/","sourcePath":"docs/agent-id/index.md","updatedAt":"2026-11-17T08:34:00.0000000Z"},
     "https://learn.microsoft.com/en-us/entra/agent-id/agent-access-packages": {"etag":"\"y9Qvad+u5He/zBnRH9nkgtDlM14=\"","path":"docs/agent-id/agent-access-packages.md","sourcePath":"docs/agent-id/agent-access-packages.md","updatedAt":"2026-12-08T08:34:00.0000000Z"},

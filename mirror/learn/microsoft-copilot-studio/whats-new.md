@@ -1,0 +1,180 @@
+---
+title: What's new in Copilot Studio - Microsoft Copilot Studio | Microsoft Learn
+description: Find information about new Microsoft Copilot Studio features and features releasing in the next few months.
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-copilot-studio/whats-new
+platformId: 7423340e-b329-cc37-70c6-4df57c4b3962
+---
+
+# What's new in Copilot Studio - Microsoft Copilot Studio
+
+This article provides resources to learn about new features in Copilot Studio.
+
+## Released versions
+
+Get an overview of new capabilities in the [Roadmap](https://www.microsoft.com/microsoft-365/roadmap#Roadmap). You can filter for products and specific areas and learn what's coming when.
+
+Note
+
+Releases roll out over several days. New or updated functionality might not appear immediately.
+
+## Notable changes
+
+The following sections list features released in the past months, with links to related information.
+
+### November 2026
+
+- (General availability) Build agents powered by the [Customer Conversation harness](agents-experience/overview-customer-conversation) to answer customer questions and resolve issues over speech and chat. Use the [Microsoft Contact Center Intelligence portal](agents-experience/build-new-agent-customer-conversation#create-from-copilot-studio-or-the-microsoft-contact-center-intelligence-portal) to connect your agents to a live contact center.
+- Use [task agents](agents-experience/task-agents-overview) with agents powered by the Microsoft Copilot harness to delegate focused research, analysis, or review without creating a separate connected agent for each assignment.
+- (Preview) Define [success criteria](workflows-experience/agent-success-criteria) for inline agents in workflows to check whether their work meets your goals, review individual run results, and track pass rates over time.
+- Configure [sharing controls for agents with embedded maker credentials](configure-sharing-agents-embedded-maker-credentials) to warn makers about unsafe credential use or block applicable sharing and publishing paths. The controls apply per environment and don't retroactively unshare existing agents.
+- (General availability) Connect voice agents powered by the Customer Conversation harness or the standard harness to [Teams Phone Agent](voice-teams-phone-agent) to handle specialized call workflows with a seamless handoff to your custom agent. Japan is now a supported region for this integration on the standard harness.
+- (General availability) Use [memory](agents-experience/memory-overview) with agents powered by the Microsoft Copilot harness to carry preferences, corrections, and context into later conversations, so users don't need to repeat themselves. General availability is rolling out, and memory might still be in preview in some regions.
+- (General availability) Create [apps](apps-experience/apps-overview) by describing your business needs in natural language, then refine them through conversation before publishing and sharing them. Your apps follow the data and sharing policies your admin sets for their environment.
+
+### October 2026
+
+- (Preview) Build agents powered by the new [Customer Conversation harness](agents-experience/overview-customer-conversation) to handle customer-facing conversations over speech and chat, with specialized sub-agents that can escalate unresolved issues to a human representative, similar to a contact center. Start [building from Copilot Studio or the Microsoft Contact Center Intelligence portal](agents-experience/build-new-agent-customer-conversation#create-from-copilot-studio-or-the-microsoft-contact-center-intelligence-portal)—both use the same authoring experience, but only the portal lets you connect the agent to a live contact center. Agents on this harness use Copilot Credits for usage-based billing.
+- Control which [knowledge sources](choose-knowledge-sources) makers can add to their agents from the Power Platform admin center. Restrict access to local file uploads, SharePoint and OneDrive, or public websites—independently or together—to match your organization's data governance policies.
+- (General availability) Use [Work IQ](agents-experience/add-work-iq), now added by default to every new agent powered by the Microsoft Copilot harness, to ground your agent's responses in real-time context from your organization's files, emails, meetings, and chats. Write operations are enabled by default, subject to your organization's permissions and policies.
+- Keep your agent on its current AI model for up to 30 days after Copilot Studio [upgrades it to a new default](authoring-retired-model), giving you time to test and migrate before support for the retired model ends.
+- Connect MCP-compatible tools, like Visual Studio Code and GitHub Copilot CLI, to [Copilot Studio MCP](agents-experience/copilot-studio-mcp) so you can create, test, deploy, and monitor your agents and workflows without leaving the tool you already use.
+- (Preview) Ask Copilot Studio to [upgrade an agent](upgrade-to-github-copilot-from-standard-harness) from the standard harness to the Microsoft Copilot harness. The upgrade carries over instructions, tools, and prompts, rebuilds topics as skills or workflows, and gives you a migration report showing what came over, what needs attention, and what was skipped.
+- (Preview) Connect external clients to your agent with the new [MCP and Agent2Agent (A2A) channels](agents-experience/publication-channels-mcp-agent-to-agent). Expose your agent as a remote MCP server or A2A agent so other tools, IDEs, and orchestrators can call it, authenticated with Microsoft Entra ID.
+- Add [OneDrive for Business](agents-experience/knowledge-sources-overview) as a knowledge source for your agent, with support for Microsoft Purview sensitivity labels. The Add knowledge dialog also suggests relevant sources and uses SharePoint document titles to improve how your agent finds answers.
+- (Preview) Browse and add [marketplace-shared skills](agents-experience/skills-manage) to your agent, and share your own skills with specific people or your whole organization. Recipients get notified when you update a shared skill.
+- (Preview) Give your agent [its own account](agents-experience/authoring-agent-account), with a Microsoft Entra ID, mailbox, and presence in Microsoft Teams and your organization's directory. Your agent can then take a business process from start to finish, responding to email, Teams messages, and Office comments with its own identity.
+- (Preview) Add [triggers](agents-experience/authoring-add-event-trigger) to run your agent autonomously when an event happens in a connected service, such as a new SharePoint item, an incoming email, or a scheduled time. Share the autonomous agent with others so they can run it with their own credentials.
+- Connected agents now support more options:
+
+    - Connect agents hosted in [Microsoft Foundry](agents-experience/authoring-add-other-agents) or built with the Microsoft 365 Agents SDK, in addition to other Copilot Studio agents.
+    - (Preview) Add an [Agent2Agent (A2A) agent](agents-experience/add-agent-to-agent) as a connected agent to delegate tasks to agents built outside Copilot Studio.
+- Use [GPT-5.5 Chat](authoring-select-agent-model) as the new default model for agents on the standard harness. Claude Opus 4.8 is now generally available, and GPT-5.3 Chat is available in preview.
+- (Preview) Configure a [privacy statement link](configure-privacy-statement-link) that appears at the start of agent conversations, so users can review your organization's privacy policy before they chat with your agent.
+- Starting October 23, 2026, you can no longer connect new agents to [WhatsApp](publication-add-bot-to-whatsapp) through the Azure Communication Services-based channel. Agents already connected before that date continue to work.
+
+### September 2026
+
+- Add an [extract node](workflows-experience/extract-node-workflow) to a workflow to pull named values and tables out of documents, such as invoices, contracts, and financial statements, so later steps can use the extracted data.
+- (Preview) Add a [Copilot node](workflows-experience/microsoft-365-copilot-node-workflow) to a workflow to run Copilot Chat or a Cowork task, grounded in the connected user's mail, files, calendar, and chats, and to call agents like Researcher and Analyst or your own Agent Builder agents.
+- Choose a [model](agents-experience/authoring-agent-model-availability) for your agent powered by the Microsoft Copilot harness from a simple dropdown menu, and try out experimental models early to evaluate them before they're production-ready.
+- Configure a [content safety test method](analytics-agent-evaluation-overview#content-safety) to evaluate your agent's responses for potentially harmful content, such as hateful, sexual, violent, or self-harm content, with configurable severity thresholds.
+- (General availability) [Attach files](agents-experience/attachments-overview) to a conversation so your agent can read, summarize, or otherwise reason over them, now expanded to support Excel, PowerPoint, and Word files.
+- Add [Dataverse tables](agents-experience/knowledge-add-dataverse-tables) as a knowledge source to ground your agent in your organization's Dataverse data, including (preview) unstructured reasoning over Multiline Text and File columns so your agent can find answers in notes, descriptions, and attached documents, not just structured fields.
+
+### August 2026
+
+- Learn about [usage-based billing](agents-experience/billing-credit-overview) for agents, workflows, and apps powered by the Microsoft Copilot harness, measured in Copilot Credits. [Purchase and manage your Copilot Credits](agents-experience/billing-manage-buy-credits) through pay-as-you-go or one-year prepaid plans in the Power Platform admin center.
+- (Preview) Connect your agent to [Fabric IQ](agents-experience/fabric-iq-connect) to ground responses in business data and analytics from Microsoft Fabric, generating insights grounded in your organization's semantic model.
+- Onboard to [Microsoft Agent 365](security-and-governance) for centralized governance of Copilot Studio agents, including identity representation in Microsoft Entra, Conditional Access and access governance workflows, and centralized observability across your agents.
+- [Control image rendering and embedded URLs](image-render-embedded-url) in agent responses to help protect users from untrusted or potentially harmful content, configurable per environment or environment group in the Power Platform admin center.
+- Add [Azure SQL tables](agents-experience/knowledge-add-azure-sql-tables) as a knowledge source to ground your agent in structured data from your Azure SQL database or SQL Server, so it can answer questions directly from your business data.
+- (Preview) Add [Work IQ](agents-experience/add-work-iq) to your agents to ground them in real-time, shared context across your organization, connecting signals from files, emails, meetings, chats, and Business Applications across Microsoft 365.
+
+### July 2026
+
+- Starting in July 2026, Copilot Studio automatically creates a [Microsoft Entra Agent ID](admin-use-entra-agent-identities) for every new agent, and you can no longer opt out at the environment level.
+- (Preview) Add a [workflow](agents-experience/tools-add-workflow) or [MCP server](agents-experience/tools-add-mcp-server) as a tool for agents powered by the Microsoft Copilot harness to extend your agent with multistep automated processes or external services.
+- (Preview) Submit your [MCP server for Microsoft certification](mcp-certification) to give customers and administrators confidence that it meets Microsoft's expectations for reliability, security, compliance, and responsible operation.
+- Deploy the same [real-time agent](voice-realtime-voice-agents) across voice and digital messaging channels (digital messaging in preview) for consistent, natural, context-aware conversations. Use the [GPT-5-Chat (Preview)](voice-realtime-configure) model for greater voice customization and deployment flexibility, and [monitor real-time agents](voice-realtime-monitor-application-insights) with Application Insights.
+- (Preview) Export [environment-level agent telemetry](advanced-environment-level-agent-telemetry) to Azure Application Insights through the Power Platform admin center.
+- (Preview) Let users [attach files](agents-experience/attachments-overview) to a conversation and view [files your agent creates](agents-experience/created-files-overview) during a conversation, for agents powered by the Microsoft Copilot harness.
+
+### June 2026
+
+- (Production-ready preview) Use the new experience in Copilot Studio to build agents. The Microsoft Copilot harness uses an enhanced orchestration runtime for improved response quality and reasoning, available alongside the standard harness.
+- Use [Work IQ](agents-experience/add-work-iq) for agents powered by the Microsoft Copilot harness to connect your agent to organizational data, giving it access to emails, calendar events, files, Teams messages, and people information.
+- Build and reuse [skills](agents-experience/skills-overview) for agents powered by the Microsoft Copilot harness to extend your agent's capabilities with modular, self-contained sets of instructions. Create a skill once, add it to multiple agents, and export it as a Markdown file or package to share with others.
+- Turn on [memory](agents-experience/memory-overview) for agents powered by the Microsoft Copilot harness to give your agent persistent context across interactions. It captures user preferences and patterns, stores them per user, and applies them to deliver more relevant and personalized responses over time.
+- (General availability) Use the [Windows 365 for Agents MCP server](mcp-windows-365-agents-work-iq) to give your agents full operational control of a Windows 365 cloud PC, including desktop interaction, browser automation, and semantic UI inspection.
+- Use [condition groups](authoring-condition-groups) to manage multiple conditions in a single Message, Question, or prompt node, reducing branching and making topic flows easier to review and maintain.
+- (Preview) Integrate [voice agents with Teams Phone Agent](voice-teams-phone-agent) to handle specialized call workflows like billing, prescription refills, and order status, with a seamless handoff between Teams Phone Agent and your custom voice agent.
+- (Preview) Connect [other agents](agents-experience/authoring-add-other-agents) to your agent powered by the Microsoft Copilot harness so it can delegate requests to specialized agents, letting you build modular solutions with a single front-door agent routing to the right specialist.
+- (Preview) Connect your agent to [Foundry IQ](agents-experience/foundry-iq-connect) for agents powered by the Microsoft Copilot harness to ground responses in a knowledge base already built and tuned in Azure AI Foundry.
+- (General availability) Select [Claude Sonnet 5 or GPT-5.5 Chat](authoring-select-agent-model) as your agent's primary AI model for improved response quality and reasoning.
+
+### May 2026
+
+- (General availability) [Computer use](computer-use) is now generally available, letting your agents automate web and desktop apps by controlling browsers and desktop applications on behalf of users.
+- Add a [prompt node](prompt-node-workflow) to an agent flow to make a single AI call with dynamic content and model selection, useful for scenarios like translation and structured data extraction.
+- Add a [Microsoft 365 Copilot node](workflows-experience/microsoft-365-copilot-node-workflow) to a workflow to send prompts to Microsoft 365 Copilot or a specific agent, enabling automation scenarios like research and audit drafting.
+- Configure [consent-based recording](voice-consent-based-record) on voice-enabled agents to ask callers for consent before recording, with configurable compliance behavior and retention settings.
+- Use the [agent inventory schema](admin-agent-inventory) to discover and audit all Copilot Studio agents in your organization from the admin center, API, or Azure Resource Graph.
+- (Preview) Review [agent readiness and issue status](authoring-agent-status) from a consolidated status page that surfaces publishing errors, runtime issues, and configuration blocks with severity levels.
+- Use [asynchronous responses](flow-asynchronous-response) for agent flows to let long-running processes exceed the two-minute limit and return results to the agent when they complete.
+- (Preview) Automatically create [Microsoft Entra Agent IDs](admin-use-entra-agent-identities) for each of your agents to scope connector permissions, Conditional Access policies, and DLP governance to individual agents.
+- (Preview) Add [computer use standalone tools](computer-use-standalone) to agents and agent flows for modular, reusable UI automation with built-in governance, model selection, and observability.
+- (Preview) Choose [Mistral Medium 3.5](authoring-select-external-response-model) as the primary AI model for your agent, now available as an experimental option alongside Anthropic, xAI, and other supported providers.
+
+### April 2026
+
+- Configure [hold and resume](voice-hold-resume) for voice-enabled agents to pause mid-conversation and resume where you left off, giving users a more natural calling experience.
+- (Preview) Build and deploy [real-time voice agents](voice-realtime-voice-agents) for Copilot Studio and Dynamics 365 Contact Center, with support for NLU, multilingual conversations, knowledge integration, security settings, and voice tuning settings like speech sensitivity and silence detection. Configure and [test your real-time voice agent](voice-realtime-test) directly in Copilot Studio, then [publish it](voice-realtime-publish) to your telephony channel.
+- Trigger agent evaluations automatically using the [Copilot Studio connector](analytics-agent-evaluation-automate-tools) with Power Automate, reducing manual effort in your testing workflow.
+- (Preview) Run [automated agent evaluations from a REST API](analytics-agent-evaluation-rest-api) using the Power Platform API to integrate evaluation into CI/CD and custom automation pipelines.
+- Use the [agent usage estimator](agent-usage-estimator) to forecast Copilot credit consumption across Copilot Studio and Dynamics 365 agents before deploying at scale.
+- (Preview) Analyze your agent with [custom metrics](analytics-custom-metrics) by describing a business-specific outcome in natural language. Copilot Studio generates classification or numeric scoring criteria and calculates the results alongside built-in analytics.
+- (General availability) Connect agents to other agents using the [agent-to-agent (A2A) protocol](authoring-add-other-agents).
+- (Preview) Add a [display name suffix](publication-agent-display-name-suffix) to identify agents across environments in Teams and Microsoft 365 Copilot using environment variables.
+- (Preview) Use [GPT-5.5 Reasoning (Deep)](authoring-select-agent-model) as an experimental model for agents requiring deep analytical reasoning.
+- Share [analytics access](analytics-overview) with colleagues using the new Analytics Viewer role, without granting broader maker permissions.
+
+### March 2026
+
+- (Preview) Use [Work IQ](use-work-iq) tools to connect Microsoft 365 Copilot and your agents to the Work IQ service. By using this connection, you can access real-time work insights and context from Microsoft 365 files, emails, meetings, chats, and more.
+- View and filter detailed lists of [user questions and reactions](analytics-question-reaction-lists) from your agent's conversations. Use this data to identify gaps, create evaluation test sets, and export data for further analysis.
+- For users with Bot transcript viewer privileges, [downloaded session transcripts](analytics-transcripts-studio#work-with-session-transcripts) from Copilot Studio now include session-level customer satisfaction (CSAT) values.
+- For users with Bot transcript viewer privileges, after you filter your list of questions or reactions, you can [download the filtered questions or reactions to a .csv file](analytics-drill-down-lists#download-underlying-data-to-a-csv-file).
+- Use the [Prompt assistant](prompt-assistant) in Prompt builder to draft prompts faster with GPT model–powered suggestions. This feature reduces the time needed to craft effective prompts.
+- Add [Bing Custom Search](knowledge-bing-custom-search) as a knowledge source to ground your agent's responses in a curated, scoped web index by using a Custom Configuration ID.
+- Configure [post-call action topics](voice-post-call-actions) for voice-enabled agents to trigger backend actions automatically after a call ends, based on how the conversation concluded.
+- Configure [reprompt messages](voice-random-message-selection) in Question nodes with randomization support to improve conversation recovery for retry prompts, entity recognition failures, and voice scenarios.
+- Apply [accessibility best practices for Adaptive Cards](adaptive-card-accessibility-tips) to support screen readers, keyboard navigation, and Teams-specific scenarios. These practices help you build more inclusive agent experiences.
+- Agent evaluations are now generally available (GA). You can validate agent performance using customizable test sets to help identify strengths and areas for improvement across diverse scenarios.
+- Create [multi‑turn conversation tests](analytics-agent-evaluation-multi-turn) in Copilot Studio to evaluate how agents perform across realistic dialog flows instead of single‑turn interactions.
+- ChatGPT‑5 is now [generally available globally](authoring-select-agent-model) (excluding GCC environments) for use in production agents.
+- Claude Sonnet 4.5, Claude Sonnet 4.6, and Claude Opus are now generally available globally (excluding GCC environments). Use these models to optimize reasoning depth, quality, latency, and cost for your agents. Availability of some models might require data processing and storage outside of your organization's geographical boundaries. Learn more in [Choose an external model as the primary AI model](authoring-select-external-response-model).
+- Use an [agent node](agent-node-workflow) to call a Copilot Studio agent from an agent flow.
+
+### February 2026
+
+- Improved agent responses for ticket‑based Microsoft 365 Graph [connectors](advanced-connectors). Agents more accurately retrieve [ServiceNow](/en-us/connectors/service-now/) tickets and [Azure DevOps](/en-us/connectors/visualstudioteamservices/) work items and generate clear, actionable summaries, which improves workflow reliability, and time to value.
+- Select Claude Sonnet 4.5 (beta) for [Computer Use](computer-use) agents. This model improves nuanced decision‑making for complex tasks, increasing reliability, and success rates for advanced uses.
+- Enhancements to the [prompt builder](prompts-overview) include:
+
+    - Configure [content moderation sensitivity per prompt](prompt-model-settings) to control how hate/fairness, sexual, violence, and self‑harm content is filtered—supporting regulated and document‑processing scenarios with low or high sensitivity settings for managed models.
+    - Optimize [prompts](prompt-model-settings) with new Claude models by choosing Claude Opus 4.6 or Claude Sonnet 4.5, enabling fine‑grained control over reasoning depth, quality, latency, and cost per prompt.
+    - [Edit prompt instructions and settings inline](nlu-generative-answers-prompt-modification) in agent tool details, bringing model selection, inputs, knowledge, and testing into a single, streamlined authoring experience.
+
+### January 2026
+
+- (Preview) New enhancements to agent evaluations:
+
+    - Provide real‑time [thumbs‑up/down feedback](analytics-agent-evaluation-results#see-and-rate-a-detailed-analysis-for-a-test-case) on evaluation results to verify grading performance and drive ongoing improvements to evaluation reliability.
+    - View your agent's sequence of inputs, decisions, and outputs with [activity maps](analytics-agent-evaluation-results#see-and-rate-a-detailed-analysis-for-a-test-case) so you can quickly diagnose issues and get clearer insight into how your agent behaves at runtime.
+    - Use a validated [CSV template](analytics-agent-evaluation-create#create-a-test-set-file-to-import) to create test sets, reducing formatting errors, and helping your team standardize evaluation data more quickly.
+- (Preview) Expand [computer use](computer-use) capabilities with new model support, built‑in credentials, [enhanced audit logging](monitor-computer-use#configure-advanced-computer-use-logging) with session replay, and [Cloud PC pooling](use-cloud-pc-pool)—giving you greater security, scalability, and governance for agent‑driven workflows.
+- (General availability) Use the [Microsoft Copilot Studio extension for Microsoft Visual Studio Code](visual-studio-code-extension-overview) to build, edit, and manage agents inside Microsoft Visual Studio Code, supporting advanced and highly flexible developer workflows.
+
+### December 2025
+
+- Compare multiple agent versions side by side to validate improvements and quickly spot regressions when [evaluating agents with test sets](analytics-agent-evaluation-results).
+
+### November 2025
+
+- Updates for models used in Copilot Studio:
+
+    - On November 24, 2025, GPT-5 Chat rolls out to Copilot Studio in [general availability](authoring-select-agent-model#model-availability-by-region) for European and United States regions. You can use generally available models for orchestration in production agents. For more information on choosing orchestration models, see [Select a primary AI model for your agent](authoring-select-agent-model).
+- (Preview) Automatically create [Microsoft Entra Agent IDs](admin-use-entra-agent-identities) for agents. When turned on, automatically apply identity management to individual agents by assigning a Microsoft Entra Agent ID, helping admins secure and manage agents more effectively.
+- Improved knowledge retrieval for SharePoint-grounded agents using [tenant graph grounding with semantic search](knowledge-source-settings#tenant-graph-grounding-with-semantic-search). Updated system architecture and new retrieval methods deliver more precise, context-rich responses, enhancing answer quality.
+
+Note
+
+Some queries might lead to slightly higher latency.
+
+- Improve response accuracy with [SharePoint metadata filters](knowledge-add-sharepoint). Use metadata like filename, owner, and modified date to refine knowledge retrieval and ensure responses come from the most relevant, up-to-date documents.
+- [Orchestrate multiple agents](authoring-add-other-agents) to break down complex tasks across specialized agents, improving accuracy and speeding up end‑to‑end automation. Enhance your agents by linking them to other agents—either within your environment or external sources like [Microsoft Fabric](add-agent-fabric-data-agent) data agents—for modular, task-specific functionality.
+- (Preview) Add tool groups to agents for faster setup. Quickly equip your agents with curated sets of tools from Outlook and SharePoint connectors in one step. This streamlines setup, reduces errors, and ensures consistent, reliable orchestration.
+- Copy agents from [Microsoft 365 Copilot to Copilot Studio](/en-us/microsoft-365-copilot/extensibility/copilot-studio-experience?context=%2Fmicrosoft-copilot-studio%2Fcontext). Easily move agents you created in Microsoft 365 Copilot into Copilot Studio to unlock advanced capabilities like multistep workflows, custom integrations, and broader deployment options.
+- (Preview) Add human input to agent workflows with the [request information](flows-request-for-information) action. Pause an agent flow to collect details from designated reviewers via Outlook, then resume execution using their responses as dynamic parameters. This action ensures workflows can handle missing data or context without relying on hard-coded values.
+- Update Power Platform API calls to use the [new 'copilotstudio' namespace](admin-api-quarantine). The previous namespace will continue to work temporarily, but switching now ensures compatibility with future updates.
+- Use [component collections](authoring-export-import-copilot-components) with new enhancements. Access collections directly from the sidebar, quickly export or import collections, and take advantage of support for primary agents and new connector types, including child agents and Model Context Protocol (MCP).

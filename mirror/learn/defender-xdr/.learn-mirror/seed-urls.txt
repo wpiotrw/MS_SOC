@@ -106,6 +106,7 @@ https://learn.microsoft.com/en-us/defender-xdr/investigate-non-human-identities
 https://learn.microsoft.com/en-us/defender-xdr/investigate-respond-container-threats
 https://learn.microsoft.com/en-us/defender-xdr/investigate-users
 https://learn.microsoft.com/en-us/defender-xdr/isoc-overview
+https://learn.microsoft.com/en-us/defender-xdr/m365d-action-center
 https://learn.microsoft.com/en-us/defender-xdr/manage-case-templates
 https://learn.microsoft.com/en-us/defender-xdr/manage-cases
 https://learn.microsoft.com/en-us/defender-xdr/manage-incident-case-merging

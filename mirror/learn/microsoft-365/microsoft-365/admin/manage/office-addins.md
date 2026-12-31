@@ -235,7 +235,7 @@ You can also upload custom line-of-business add-ins and deploy them to users in 
 
     - **Add-in only manifest**:
 
-        1. Select **Office Add-in** on the **App type** dropdown.
+        1. Select **Office Add-in with an XML manifest** on the **App type** dropdown.
         2. In the **Choose how to upload app** section, do one of the following:
 
             - Select the option to upload the manifest, and then select the **Choose File** button. Navigate to the add-in's manifest and complete the upload.
@@ -246,7 +246,7 @@ You can also upload custom line-of-business add-ins and deploy them to users in 
             The uploaded manifest size can't exceed 512 KB.
     - **Unified manifest for Microsoft 365**:
 
-        1. Select **Teams app** on the **App type** dropdown (*not***Office Add-in**).
+        1. Select **App, Teams app, Office Add-in, agent, or skill for Microsoft 365** on the **App type** dropdown.
         2. Select the **Choose File** button. Navigate to the add-in's zip-formatted app package file (which contains the manifest) and complete the upload.
 4. Select **Next**.
 5. Select **Add users**, and then choose either **Entire organization**, **Specific users/groups**, or **Just me**. Specific users or groups can be a Microsoft 365 group, a security group, or a distribution group.

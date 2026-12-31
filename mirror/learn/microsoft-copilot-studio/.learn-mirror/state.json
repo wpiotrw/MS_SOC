@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "cursor": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/agent-success-criteria",
+  "pages": {
+    "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/build-new-agent-customer-conversation": {"derived":true,"etag":"\"BAYxR39iRZqRUd5lPykfUQxVSbM=\"","path":"agents-experience/build-new-agent-customer-conversation.md","sourcePath":"agents-experience/build-new-agent-customer-conversation","updatedAt":"2026-12-17T19:03:00.0000000Z"},
+    "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/memory-overview": {"derived":true,"etag":"\"0GGVXELfCPfdPqAaGLhHTi2OZ7s=\"","path":"agents-experience/memory-overview.md","sourcePath":"agents-experience/memory-overview","updatedAt":"2026-12-22T01:04:00.0000000Z"},
+    "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview-customer-conversation": {"derived":true,"etag":"\"lUcHsGmRX9JsB1ZO9xNjWYc10qA=\"","path":"agents-experience/overview-customer-conversation.md","sourcePath":"agents-experience/overview-customer-conversation","updatedAt":"2026-12-17T19:03:00.0000000Z"},
+    "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/task-agents-overview": {"derived":true,"etag":"\"LXBw44taTY/htHFWldM7HByE024=\"","path":"agents-experience/task-agents-overview.md","sourcePath":"agents-experience/task-agents-overview","updatedAt":"2026-11-19T01:07:00.0000000Z"},
+    "https://learn.microsoft.com/en-us/microsoft-copilot-studio/apps-experience/apps-overview": {"derived":true,"etag":"\"BqWWj22Z/8vK/FsZanGqwSLO2ZY=\"","path":"apps-experience/apps-overview.md","sourcePath":"apps-experience/apps-overview","updatedAt":"2026-11-17T15:20:00.0000000Z"},
+    "https://learn.microsoft.com/en-us/microsoft-copilot-studio/configure-sharing-agents-embedded-maker-credentials": {"derived":true,"etag":"\"Pq3RDKyWIsnfJPb+aZvFcsNkL2Y=\"","path":"configure-sharing-agents-embedded-maker-credentials.md","sourcePath":"configure-sharing-agents-embedded-maker-credentials","updatedAt":"2026-12-21T19:04:00.0000000Z"},
+    "https://learn.microsoft.com/en-us/microsoft-copilot-studio/voice-teams-phone-agent": {"derived":true,"etag":"\"qU8QmyCujc0ACs1cnOqq/1Z50GY=\"","path":"voice-teams-phone-agent.md","sourcePath":"voice-teams-phone-agent","updatedAt":"2026-12-21T19:04:00.0000000Z"},
+    "https://learn.microsoft.com/en-us/microsoft-copilot-studio/whats-new": {"derived":true,"etag":"\"RWMIq3PCtwELNAQJOw3jgb4UnjQ=\"","path":"whats-new.md","sourcePath":"whats-new","updatedAt":"2026-12-16T01:04:00.0000000Z"},
+    "https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/agent-success-criteria": {"derived":true,"etag":"\"dyutCeeAgbrx4YRxfbWENfyGdyg=\"","path":"workflows-experience/agent-success-criteria.md","sourcePath":"workflows-experience/agent-success-criteria","updatedAt":"2026-11-23T19:07:00.0000000Z"}
+  }
+}

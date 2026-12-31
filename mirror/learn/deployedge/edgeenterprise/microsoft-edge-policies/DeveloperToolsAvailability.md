@@ -1,50 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Edge Browser Policy Documentation DeveloperToolsAvailability | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/developertoolsavailability
-breadcrumb_path: /DeployEdge/breadcrumb/toc.json
-recommendations: true
-feedback_system: Standard
-feedback_product_url: https://support.microsoft.com/help/4021566/windows-10-send-feedback-to-microsoft-with-feedback-hub-app
-uhfHeaderId: MSDocsHeader-MSEdge
-ms.author: gabrielbanda
-author: vmliramichael
-manager: nuyunzhang
-ms.date: 2026-10-07T00:00:00.0000000Z
-audience: ITPro
-ms.topic: reference
-ms.service: microsoft-edge
-ms.subservice: edge-admin
-ms.localizationpriority: high
-ms.collection: M365-modern-desktop
-ms.custom: 
 description: 'Windows and Mac documentation for supported Microsoft Edge Browser policy: Control where developer tools can be used'
-locale: en-us
-document_id: 7c353c70-0cd2-8edc-140d-64155e78ec62
-document_version_independent_id: 7c353c70-0cd2-8edc-140d-64155e78ec62
-original_content_git_url: https://github.com/MicrosoftDocs/Edge-Enterprise-pr/blob/live/edgeenterprise/microsoft-edge-policies/DeveloperToolsAvailability.md
-site_name: Docs
-depot_name: office.Edge-Enterprise
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Edge-Enterprise/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: microsoft-edge-policies/developertoolsavailability
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: edgeenterprise/microsoft-edge-policies/DeveloperToolsAvailability.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/5287f575-02f0-405f-92b7-800456526b0c
-- https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/06e86142-34c2-4b94-ab9c-9477c21f7152
-- https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8
+canonicalUrl: https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/developertoolsavailability
 platformId: da7a8ad2-e4d3-e406-b996-036fd56616fa
 ---
 
-# Microsoft Edge Browser Policy Documentation DeveloperToolsAvailability | Microsoft Learn
+# Microsoft Edge Browser Policy Documentation DeveloperToolsAvailability
 
 ## Control where developer tools can be used
 
@@ -53,7 +14,7 @@ platformId: da7a8ad2-e4d3-e406-b996-036fd56616fa
 - Windows: ≥ 77
 - macOS: ≥ 77
 - Android: ≥ 156
-- iOS: Not supported
+- iOS: ≥ 161
 
 ## Description
 
@@ -81,6 +42,8 @@ The [DeveloperToolsAvailabilityAllowlist](developertoolsavailabilityallowlist) a
 4. Otherwise, if neither URL-list policy is configured, or if a URL matches neither list, this policy ([DeveloperToolsAvailability](developertoolsavailability)) applies as the fallback.
 
 On Android, this policy controls inspection of targets through remote debugging. It does not enable on-device developer tools.
+
+On iOS, this policy controls the Web Inspector setting in Site settings. If you set this policy to 'DeveloperToolsDisallowed' (2), Web Inspector is turned off and users can't inspect web pages from a connected computer. If you set this policy to 0 or 1 or leave it unconfigured, users can control the setting, which is off by default, unless another policy disables it. The URL allowlist and blocklist don't apply on iOS. Policy changes apply to new tabs; open tabs keep their current Web Inspector state until the tab is reopened or the browser restarts.
 
 Policy options mapping:
 
@@ -156,4 +119,13 @@ Don't allow using Edge DevTools
 
 ```
 2
+```
+
+## iOS information and settings
+
+- Preference Key name: DeveloperToolsAvailability
+- Example value:
+
+```xml
+<integer>2</integer>
 ```

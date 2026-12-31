@@ -1,62 +1,14 @@
 ---
-layout: Conceptual
-monikers:
-- o365-21vianet
-- o365-worldwide
-defaultMoniker: o365-worldwide
-versioningType: Ranged
 title: Apps for Microsoft 365 that work across application hosts - Microsoft 365 admin | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365?view=o365-worldwide
-config_moniker_range: =o365-worldwide || =o365-21vianet
-feedback_system: Standard
-feedback_product_url: https://admin.microsoft.com/adminportal/home?showfeedback=DocsMacCampaign
-breadcrumb_path: /microsoft-365/breadcrumb/toc.json
-recommendations: false
-uhfHeaderId: MSDocsHeader-M365-IT
-f1.keywords:
-- NOCSH
-ms.author: dansimp
-author: Dansimp
-manager: dansimp
-ms.date: 2025-08-26T00:00:00.0000000Z
-audience: Admin
-ms.topic: article
-ms.service: microsoft-365-business
-ms.localizationpriority: medium
-ms.collection:
-- Tier2
-- scotvorg
-- Adm_TOC
-- operations-pod
-ms.custom:
-- AdminSurgePortfolio
-- integrated-apps
-search.appverid: MET150
-ROBOTS: NOINDEX, NOFOLLOW
 description: How to manage Apps for Microsoft 365 that work across application hosts through the Integrated Apps portal.
-locale: en-us
-document_id: eabfba76-de19-a931-2f79-2b3a61a7b316
-document_version_independent_id: eabfba76-de19-a931-2f79-2b3a61a7b316
-original_content_git_url: https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365.md
-default_moniker: o365-worldwide
-site_name: Docs
-depot_name: office.Microsoft-365-docs
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.Microsoft-365-docs/{branchName}{pdfName}
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: admin/manage/teams-apps-work-on-outlook-and-m365
-moniker_range_name: 626dcefb463b053bbc5c86fb8d873ef6
+canonicalUrl: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365?view=o365-worldwide
 monikers:
 - o365-21vianet
 - o365-worldwide
-item_type: Content
-source_path: microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365.md
 platformId: 57bf415f-c5e7-ba74-3501-44771ab06c09
 ---
 
-# Apps for Microsoft 365 that work across application hosts - Microsoft 365 admin | Microsoft Learn
+# Apps for Microsoft 365 that work across application hosts - Microsoft 365 admin
 
 Tip
 
@@ -96,7 +48,7 @@ The following controls on the integrated apps portal in the Microsoft 365 Admin 
 
 Important
 
-Microsoft recommends that you use roles with the fewest permissions. Using roles with the fewest permissions helps improve security for your organization. Global Administrator is a highly privileged role that should be limited to emergency scenarios when you can't use an existing role. For more information, see [About administrator roles in the Microsoft 365 admin center](/en-us/microsoft-365/admin/add-users/about-admin-roles).
+Microsoft recommends that you use roles with the fewest permissions. Using roles with the fewest permissions helps improve security for your organization. Global Administrator is a highly privileged role that should be limited to emergency scenarios when you can't use an existing role. For more information, see [About administrator roles in the Microsoft 365 admin center](/en-us/microsoft-365/admin-center/about-admin-roles).
 
 ## Controls for managing cross application apps
 
@@ -263,7 +215,7 @@ You can also upload custom line of business apps and deploy/pre-install them for
 
 1. In the Microsoft 365 admin center, in the left nav, choose **Settings** and then **Integrated apps**.
 2. Select **Upload custom apps**.
-3. Select **Teams App** on the **App type** dropdown.
+3. Select **App, Teams app, Office Add-in, agent, or skill for Microsoft 365** on the **App type** dropdown.
 4. Upload the app package zip file from your device.
 5. Select **Next**.
 6. Select **Add users**, and then select either **Entire organization**, **Specific users/groups**, or **Just me**. Specific users/groups can be a Microsoft 365 group, a security group, or a distributed group. Read more about [user groups and assignments](/en-us/microsoft-365/admin/manage/test-and-deploy-microsoft-365-apps#user-and-group-assignments).

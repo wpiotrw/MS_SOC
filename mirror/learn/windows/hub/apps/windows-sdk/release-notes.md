@@ -7,9 +7,9 @@ platformId: b8fe4c56-6940-2d68-4785-9bf76c314645
 
 # What's new in Windows SDK - Windows apps
 
-In a new or existing Windows app, you can get the Windows SDK in several ways: install it from the installer or ISO, in the Visual Studio 2022 Installer, or by downloading the NuGet package. You can update the SDK by manually installing the new build, updating in Visual Studio or update the Nuget package
+In a new or existing Windows app, you can get the Windows SDK in several ways: install it from the installer or ISO, in the Visual Studio 2022 Installer, or by downloading the NuGet package. You can update the SDK by manually installing the new build, updating in Visual Studio, or updating the NuGet package.
 
-For the the latest builds, see [Downloads for the Windows SDK](downloads).
+For the latest builds, see [Downloads for the Windows SDK](downloads).
 
 ## 28000 versions
 

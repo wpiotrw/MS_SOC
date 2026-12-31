@@ -1,50 +1,11 @@
 ---
-layout: Conceptual
 title: Microsoft Tunnel for MAM iOS SDK Developer Guide - Microsoft Intune | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/intune/developer/app-sdk/tunnel-mam-ios
-author: iceorbital
-ms.author: acabello
-breadcrumb_path: /intune/breadcrumb/toc.json
-uhfHeaderId: MSDocsHeader-Intune
-feedback_system: Standard
-ms.service: microsoft-intune
-ms.collection:
-- M365-identity-device-management
-- iOS/iPadOS
-ms.reviewer: ochukwunyere, wicale
-ms.subservice: developer
 description: The Microsoft Tunnel for MAM iOS SDK lets you incorporate support for Mobile Application Management (MAM) Tunnel into your native iOS app. iOS/iPadOS app developers should use this article to integrate per-app VPN when they're creating and developing line of business (LOB) apps.
-ms.date: 2025-03-27T00:00:00.0000000Z
-ms.topic: reference
-locale: en-us
-document_id: df03afdb-727f-68cb-3608-269a805ab15b
-document_version_independent_id: df03afdb-727f-68cb-3608-269a805ab15b
-original_content_git_url: https://github.com/MicrosoftDocs/memdocs-pr/blob/live/intune/developer/app-sdk/tunnel-mam-ios.md
-site_name: Docs
-depot_name: MSDN.memdocs
-page_type: conceptual
-toc_rel: ../../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/MSDN.memdocs/{branchName}{pdfName}
-feedback_product_url: ''
-feedback_help_link_type: ''
-feedback_help_link_url: ''
-asset_id: developer/app-sdk/tunnel-mam-ios
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: intune/developer/app-sdk/tunnel-mam-ios.md
-cmProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/a72e95ff-4b4f-4cc1-90c6-7dcba67ff05f
-- https://authoring-docs-microsoft.poolparty.biz/devrel/64b65f6c-101f-411a-9b83-9f577fab52d0
-- https://authoring-docs-microsoft.poolparty.biz/devrel/a3955c7b-f5ee-420d-aff5-d7119738f38b
-spProducts:
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/24dc3ccd-591a-4415-a1fe-8759afafcb12
-- https://authoring-docs-microsoft.poolparty.biz/devrel/1a667fd1-8145-4b11-af0f-9f5de205a6e5
-- https://authoring-docs-microsoft.poolparty.biz/devrel/b31948f4-2f38-404b-ac93-c3c8c5b3ae33
+canonicalUrl: https://learn.microsoft.com/en-us/intune/developer/app-sdk/tunnel-mam-ios
 platformId: 14e6cb8d-714b-25bf-a4e7-40644fba4baf
 ---
 
-# Microsoft Tunnel for MAM iOS SDK Developer Guide - Microsoft Intune | Microsoft Learn
+# Microsoft Tunnel for MAM iOS SDK Developer Guide - Microsoft Intune
 
 The Microsoft Tunnel for MAM iOS SDK developer guide is a resource for developers. It helps developers integrate and configure the SDK into an iOS/iPadOS app. For an overview of the Microsoft Tunnel for MAM, see [Microsoft Tunnel for MAM for iOS/iPadOS - Intune admin guide](../../device-security/microsoft-tunnel/mam-ios).
 
@@ -278,13 +239,9 @@ The `MicrosoftTunnelAPI` includes the following methods:
     - `kLoggingSeverityMajor`
     - `kLoggingSeverityCrit`
 
-Warning
-
-Don't use debug keys in deployed apps. The keys can log and show user identifiable information and security data.
-
 ### Logging on iOS/iPadOS LOB apps
 
-Integrating the SDK doesn't automatically enable logging. The developer must add the appropriate code to implement the logging delegate framework and make the appropriate logging calls. The specific implementation varies depending on the SDK and the developer's requirements.
+The Tunnel for MAM SDK exposes a logging callback for customers to collect and process logs. The developer must add the appropriate code to implement the logging delegate framework and make the appropriate logging calls. The specific implementation varies depending on the SDK and the developer's requirements.
 
 The developer should:
 
