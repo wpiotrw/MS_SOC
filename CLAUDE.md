@@ -26711,6 +26711,12 @@ OneDrive. UWAGA: `tools/threats.py` nie ma --help - kazde uruchomienie przebudow
 lustro poza OneDrive (z GitHub ida tylko roznice), jeden plik bundle z cala historia, nazwy sekretow i zmienne, zadania Claude, instrukcja, proba
 odtworzenia, manifest; zostaja 3 kopie, starsze do Kosza. Kopii i pliku ze zmiennymi NIGDY nie dodawac do repozytorium (publiczne). Proba odtworzenia znalazla 10 par plikow kopii Learn rozniacych sie tylko
 wielkoscia liter (Windows je nadpisuje) - learn-mirror porownuje sciezki bez wielkosci liter.
+(5ka, 31 XII, Piotr: "dlaczego nie dostajesz informacji od wszystkich agentow (...) wspolne podsumowanie") Kazde zadanie konczy przebieg jednym
+wpisem w zgloszeniu #13 (dziennik; format: `routines/zgloszenia.md`), a zadanie "GuardZilla - podsumowanie dnia" (10:21, `routines/podsumowanie.md`,
+`tools/podsumowanie.py`) czyta dziennik, zgloszenia, straznika, liste zadan i sprawdza laczniki. Nowe zadanie = nowa nazwa w `routines/zgloszenia.md`
+i w EXPECTED w `tools/podsumowanie.py`. Dziennik jest w zgloszeniu, nie w pliku, zeby wpis nie robil commita ani przebiegu Actions.
+(5jz, 31 XII) 30 XII GitHub mial awarie przydzielania maszyn (4,5 h kolejki). Straznik ma kontrole "GitHub starts our jobs"; w czasie kolejki niczego nie
+uruchamiac, nie anulowac i nie wysylac. Czas czekania nie liczy sie do minut w `github_usage.py`.
 (5jy, 30 XII, Piotr: "guardzilla jest do innych celow (...) nam wystarczy odczyt ze stron o health Azure i M365") Okno statusu czyta TYLKO publiczne
 strony Microsoft. Usuniete: sekcja "Service health - incident numbers", `ms-health.yml`, `tools/ms_health.py`, odczyt galezi `status-data` w
 api/ms-status (health = {off:true}). NIE przywracac numerow incydentow z dzierzawy ani w innym automacie. Galaz `status-data` zostaje bez zmian, bo
