@@ -1,7 +1,7 @@
 {
  "read": "2027-01-01",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 609,
+ "count": 602,
  "note": null,
  "messages": [
   {
@@ -342,38 +342,6 @@
    "bodyHash": "d002a6c2275b99df",
    "rm": [
     "499895"
-   ]
-  },
-  {
-   "id": "MC1188222",
-   "title": "(Updated) Microsoft Teams: Private chat for organizers and presenters in structured meetings, webinars, and town halls",
-   "services": [
-    "Microsoft Teams"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": true,
-   "actionBy": null,
-   "start": "2025-11-19",
-   "end": "2027-01-01",
-   "modified": "2026-09-01",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated September 1, 2026: We have updated the timeline. Thank you for your patience. [Introduction] We’re introducing a private chat feature for organizers, co-organizers, and presenters in structured meetings and webinars in Microsoft Teams. This separate chat enhances collaboration by allowing key participants to communicate privately before, during, and after the event, without involving atten…",
-   "when": "Targeted Release: Rollout begins in mid-October 2026 (previously late September) and is expected to complete by late October 2026 (previously late August). General Availability (Worldwide and GCC): Rollout begins in late October 2026 (previously mid-September) and is expected to complete by late November 2026 (previously early November).",
-   "prepare": "Review your Teams meeting policies and decide whether to enable private chat for organizers and presenters. Communicate this change to helpdesk staff and event organizers. Update internal documentation to reflect the new backroom chat behavior. If you want to disable backroom chat, adjust the policy in the Teams admin center.",
-   "dates": [
-    "Updated September 1, 2026: We have updated the timeline.",
-    "Targeted Release: Rollout begins in mid-October 2026 (previously late September) and is expected to complete by late October 2026 (previously late August).",
-    "General Availability (Worldwide and GCC): Rollout begins in late October 2026 (previously mid-September) and is expected to complete by late November 2026 (previously early November)."
-   ],
-   "bodyHash": "0f6b4e8a3ace8965",
-   "rm": [
-    "392328"
    ]
   },
   {
@@ -7429,38 +7397,6 @@
    "rm": []
   },
   {
-   "id": "MC1477185",
-   "title": "(Updated) Microsoft OneDrive: New pay-as-you-go storage billing option",
-   "services": [
-    "Microsoft OneDrive"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": true,
-   "actionBy": null,
-   "start": "2026-09-22",
-   "end": "2027-01-01",
-   "modified": "2026-10-06",
-   "tags": [
-    "Admin impact",
-    "Feature update",
-    "New feature",
-    "Updated message",
-    "User impact"
-   ],
-   "summary": "Updated October 6, 2026: We are no longer releasing to gov clouds at this time. We will communicate via a separate Message center post at a later date once we are ready to proceed with gov cloud release. If you are in a gov cloud, you can safely disregard this message. Thank you for your patience. [What and why] We are introducing a pay-as-you-go, consumption-based billing option for additional On…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Updated October 6, 2026: We are no longer releasing to gov clouds at this time.",
-    "General Availability (Worldwide): Rollout begins in early November 2026 and is expected to complete by early December 2026."
-   ],
-   "bodyHash": "16afdb0d1a1d22a8",
-   "rm": [
-    "562352"
-   ]
-  },
-  {
    "id": "MC1477187",
    "title": "Microsoft OneDrive: OneDrive sync supports up to 1 million items on macOS",
    "services": [
@@ -9822,33 +9758,6 @@
    ]
   },
   {
-   "id": "MC1515940",
-   "title": "Microsoft OneDrive: Copilot actions in the File Explorer context menu are being retired",
-   "services": [
-    "Microsoft OneDrive"
-   ],
-   "category": "planForChange",
-   "severity": "normal",
-   "major": true,
-   "actionBy": null,
-   "start": "2026-10-19",
-   "end": "2027-01-01",
-   "modified": "2026-10-20",
-   "tags": [
-    "Admin impact",
-    "Retirement",
-    "User impact"
-   ],
-   "summary": "[What and why] We're simplifying how people use Copilot with their OneDrive files in File Explorer. As part of this change, we're retiring the OneDrive Copilot Summarize , Create FAQ , Compare Files , Ask a question, Explain image, Explain images, Compare images, Extract text actions from the File Explorer context menu. Users can continue to work with their OneDrive files in Copilot from one centr…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "General Availability (Worldwide): Retirement will begin in mid-November 2026 and is expected to complete by early December 2026."
-   ],
-   "bodyHash": "a30b89fb317418a1",
-   "rm": []
-  },
-  {
    "id": "MC1518030",
    "title": "Updated Photos experience on Windows 11",
    "services": [
@@ -11661,34 +11570,6 @@
    ]
   },
   {
-   "id": "MC1539003",
-   "title": "Microsoft Viva Engage: Improved shared message experience",
-   "services": [
-    "Microsoft Viva"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-11-05",
-   "end": "2027-01-01",
-   "modified": "2026-11-05",
-   "tags": [
-    "Feature update",
-    "User impact"
-   ],
-   "summary": "[What and why] We are improving the shared message experience in Microsoft Viva Engage to make it easier for users to discover, read, and participate in conversations shared by their colleagues. Shared messages will display richer previews of the original post, including formatted text, images, videos, and attachments. On Viva Engage web surfaces, users will be able to open and interact with the f…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "General Availability (Worldwide): Rollout will begin in mid-November 2026 and is expected to complete by late November 2026."
-   ],
-   "bodyHash": "0dec727f8f885a83",
-   "rm": [
-    "578870"
-   ]
-  },
-  {
    "id": "MC1540093",
    "title": "Strengthen protection with timely Windows security updates",
    "services": [
@@ -12799,34 +12680,6 @@
    ]
   },
   {
-   "id": "MC1556104",
-   "title": "Microsoft PowerPoint: Introducing plugins for Microsoft 365 Copilot",
-   "services": [
-    "Microsoft 365 apps"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-11-16",
-   "end": "2027-01-01",
-   "modified": "2026-11-16",
-   "tags": [
-    "Admin impact",
-    "New feature",
-    "User impact"
-   ],
-   "summary": "[What and why] We are introducing plugins for Microsoft 365 Copilot in PowerPoint to extend Copilot's capabilities with new skills and connectors. Plugins bring specialized capabilities and information from connected services into presentation workflows, helping users create and refine presentations with content relevant to their work. [Rollout schedule] Frontier (Worldwide): Rollout is anticipate…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "Frontier (Worldwide): Rollout is anticipated to begin in mid-November 2026 and complete by late November 2026.",
-    "General Availability (Worldwide): Rollout is anticipated to begin in late November 2026 and complete by the end of November 2026."
-   ],
-   "bodyHash": "4b8d732b396238d6",
-   "rm": []
-  },
-  {
    "id": "MC1556106",
    "title": "Microsoft SharePoint: Enhanced data access governance reports and site access reviews",
    "services": [
@@ -12990,36 +12843,6 @@
    "prepare": null,
    "dates": [],
    "bodyHash": "13b005de05562aa0",
-   "rm": []
-  },
-  {
-   "id": "MC1558023",
-   "title": "Microsoft Copilot in PowerPoint for Windows, Mac, and the web: Introducing new sales-focused skills",
-   "services": [
-    "Microsoft 365 apps"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-11-17",
-   "end": "2027-01-01",
-   "modified": "2026-11-24",
-   "tags": [
-    "Admin impact",
-    "Feature update",
-    "New feature",
-    "User impact"
-   ],
-   "summary": "[What and why] In late October 2026, we began rolling out sales-focused Copilot skills in PowerPoint to help sellers, account teams, and sales leaders prepare customer materials, work with sales data, and refine presentations for sales conversations. Beginning in mid-November 2026, we will introduce additional skills that support tasks such as: Preparing customer-facing presentations, including sa…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "In late October 2026, we began rolling out sales-focused Copilot skills in PowerPoint to help sellers, account teams, and sales leaders prepare customer materials, work with sales data, and refine presentations for sales conversations.",
-    "Beginning in mid-November 2026, we will introduce additional skills that support tasks such as: Preparing customer-facing presentations, including sales pitches, customer business reviews, client portfolio reviews, and proposal or RFP responses.",
-    "General Availability (Worldwide): These additional skills will begin rolling out in mid-November 2026, with rollout expected to complete by late November 2026."
-   ],
-   "bodyHash": "53aaa56ba9474427",
    "rm": []
   },
   {
@@ -14187,34 +14010,6 @@
    "rm": [
     "560822"
    ]
-  },
-  {
-   "id": "MC1574667",
-   "title": "Microsoft Word for iPhone and iPad: App update required to access the latest supported Copilot capabilities",
-   "services": [
-    "Microsoft 365 apps"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-12-01",
-   "end": "2027-01-01",
-   "modified": "2026-12-01",
-   "tags": [
-    "Admin impact",
-    "Feature update",
-    "User impact"
-   ],
-   "summary": "[What and why] We are updating Copilot experiences in Microsoft Word for iPhone and iPad to provide users with the latest supported Copilot capabilities through the Dynamic Action Button (DAB), which replaced legacy in-canvas Copilot experiences as of September 2026. To access the latest DAB Copilot capabilities, users must update to a compatible version ( 2.114.26100837 or later for Public Cloud,…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "We are updating Copilot experiences in Microsoft Word for iPhone and iPad to provide users with the latest supported Copilot capabilities through the Dynamic Action Button (DAB), which replaced legacy in-canvas Copilot experiences as of September 2026.",
-    "In September 2026, the Dynamic Action Button replaced the following legacy in-canvas Copilot experiences: Proactive Start."
-   ],
-   "bodyHash": "84db8cb7194fa522",
-   "rm": []
   },
   {
    "id": "MC1574670",
@@ -20692,6 +20487,55 @@
    "id": "MC1538980",
    "type": "removed",
    "title": "Dynamics 365 Contact Center - Orchestrate conversation distribution with natural language playbooks",
+   "fields": {}
+  },
+  {
+   "date": "2027-01-01",
+   "id": "MC1188222",
+   "type": "removed",
+   "title": "(Updated) Microsoft Teams: Private chat for organizers and presenters in structured meetings, webinars, and town halls",
+   "fields": {}
+  },
+  {
+   "date": "2027-01-01",
+   "id": "MC1477185",
+   "type": "removed",
+   "title": "(Updated) Microsoft OneDrive: New pay-as-you-go storage billing option",
+   "fields": {}
+  },
+  {
+   "date": "2027-01-01",
+   "id": "MC1515940",
+   "type": "removed",
+   "title": "Microsoft OneDrive: Copilot actions in the File Explorer context menu are being retired",
+   "fields": {}
+  },
+  {
+   "date": "2027-01-01",
+   "id": "MC1539003",
+   "type": "removed",
+   "title": "Microsoft Viva Engage: Improved shared message experience",
+   "fields": {}
+  },
+  {
+   "date": "2027-01-01",
+   "id": "MC1556104",
+   "type": "removed",
+   "title": "Microsoft PowerPoint: Introducing plugins for Microsoft 365 Copilot",
+   "fields": {}
+  },
+  {
+   "date": "2027-01-01",
+   "id": "MC1558023",
+   "type": "removed",
+   "title": "Microsoft Copilot in PowerPoint for Windows, Mac, and the web: Introducing new sales-focused skills",
+   "fields": {}
+  },
+  {
+   "date": "2027-01-01",
+   "id": "MC1574667",
+   "type": "removed",
+   "title": "Microsoft Word for iPhone and iPad: App update required to access the latest supported Copilot capabilities",
    "fields": {}
   }
  ]
