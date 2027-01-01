@@ -285,7 +285,10 @@
   ],
   "purpose": "Per service principal: sign-ins, failures, distinct IP addresses, countries from LocationDetails, the resources reached and the ConditionalAccessStatus values seen; identities with no applied policy first. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2027-01-01"
+  ]
  },
  {
   "file": "2026-12-31-service-principals-and-app-registrations-deleted-since-17.kql",
@@ -297,7 +300,10 @@
   ],
   "purpose": "Delete and hard-delete operations on service principals and applications, plus service principal updates that set AccountEnabled to false, since 17 December 2026, one row per object with the operations and actors. A deleted row means the configuration Microsoft asks you to keep is gone. Not run agai",
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2027-01-01"
+  ]
  },
  {
   "file": "2026-12-31-defender-alerts-on-suspicious-service-principal-sign-ins.kql",
@@ -310,7 +316,10 @@
   ],
   "purpose": "AlertInfo rows whose title names a service principal sign-in, joined to the IP addresses, applications and OAuth application ids in AlertEvidence. Microsoft does not print the exact titles, so they are matched on words; confirm the titles in your tenant. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-alertevidence-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2027-01-01"
+  ]
  },
  {
   "file": "articles/2026-12-30-detection-5-high-frequency-http-error-responses-from.kql",
