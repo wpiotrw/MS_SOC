@@ -36,7 +36,7 @@ streams.use_file_backed_replay(cursor_fn=lambda ev: ev["n"])   # replay AND surv
 | `use_in_memory_replay(...)` | Yes, within `ttl_seconds` | No |
 | `use_file_backed_replay(...)` | Yes, within `ttl_seconds` | Yes |
 
-For HTTP surfaces, prefer a replay backing so a subscriber can attach late without racing the producer. Choose `use_file_backed_replay` when a producer might crash and a fresh worker must resume the same turn. In a hosted agent, keep the stream log under `$HOME`. In ordinary volume-backed sessions, `$HOME` is the storage that persists when a session moves to new compute. Sessions with [memory snapshots](use-hosted-agent-memory-snapshots#check-session-state-requirements) (preview) enabled don't preserve `$HOME`. The default `storage_dir` is `~/.agentserver/streams`.
+For HTTP surfaces, prefer a replay backing so a subscriber can attach late without racing the producer. Choose `use_file_backed_replay` when a producer might crash and a fresh worker must resume the same turn. In a hosted agent, keep the stream log under `$HOME`. In ordinary volume-backed sessions, `$HOME` is the storage that persists when a session moves to new compute. The default `storage_dir` is `~/.agentserver/streams`.
 
 Important
 

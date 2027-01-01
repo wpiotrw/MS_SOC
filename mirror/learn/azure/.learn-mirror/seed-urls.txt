@@ -283,6 +283,7 @@ https://learn.microsoft.com/en-us/azure/cost-management-billing/understand/revie
 https://learn.microsoft.com/en-us/azure/cost-management-billing/understand/review-individual-bill
 https://learn.microsoft.com/en-us/azure/cost-management-billing/understand/review-partner-agreement-bill
 https://learn.microsoft.com/en-us/azure/cost-management-billing/understand/understand-azure-marketplace-charges
+https://learn.microsoft.com/en-us/azure/cost-management-billing/understand/understand-billing-tenant-relationship
 https://learn.microsoft.com/en-us/azure/cost-management-billing/understand/understand-invoice
 https://learn.microsoft.com/en-us/azure/cost-management-billing/understand/understand-usage
 https://learn.microsoft.com/en-us/azure/cost-management-…
