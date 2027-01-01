@@ -1,7 +1,7 @@
 {
  "read": "2027-01-01",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 602,
+ "count": 601,
  "note": null,
  "messages": [
   {
@@ -14166,35 +14166,6 @@
    "rm": []
   },
   {
-   "id": "MC1575863",
-   "title": "Power Apps - Information regarding the end of availability for modern table control for canvas apps",
-   "services": [
-    "Power Apps"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-12-01",
-   "end": "2027-01-01",
-   "modified": "2026-12-01",
-   "tags": [
-    "Admin impact",
-    "Retirement",
-    "User impact"
-   ],
-   "summary": "On June 1, 2027, the modern table control for canvas apps will be deprecated and no longer available. How does this affect me? You will not be able to utilize the modern table control tabular experience in canvas apps after June 1, 2027. Please note that the classic data table control will not be affected by modern table control retirement. What action do I need to take? Prior to June 1, 2027, ple…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "On June 1, 2027, the modern table control for canvas apps will be deprecated and no longer available.",
-    "You will not be able to utilize the modern table control tabular experience in canvas apps after June 1, 2027.",
-    "Prior to June 1, 2027, please update any canvas apps using the modern table control by taking the following steps: Navigate to Power Apps Studio."
-   ],
-   "bodyHash": "9ae99fc1a7aef0a1",
-   "rm": []
-  },
-  {
    "id": "MC1575953",
    "title": "Review max OS version limits as Windows 11 build revision numbers move to five digits",
    "services": [
@@ -20536,6 +20507,13 @@
    "id": "MC1574667",
    "type": "removed",
    "title": "Microsoft Word for iPhone and iPad: App update required to access the latest supported Copilot capabilities",
+   "fields": {}
+  },
+  {
+   "date": "2027-01-01",
+   "id": "MC1575863",
+   "type": "removed",
+   "title": "Power Apps - Information regarding the end of availability for modern table control for canvas apps",
    "fields": {}
   }
  ]
