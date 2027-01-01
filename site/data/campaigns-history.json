@@ -5822,7 +5822,7 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-31",
+"seen":"2027-01-01",
 "text":"early February 2026."
 },
 {
@@ -5830,7 +5830,7 @@
 "key":"#0",
 "was":"Jul 2027",
 "now":"Feb 2027",
-"seen":"2026-12-31",
+"seen":"2027-01-01",
 "text":"February 2027."
 },
 {
@@ -9714,6 +9714,14 @@
 "date":"2027-01-01",
 "group":"community",
 "found":"2027-01-01"
+},
+"https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/":{
+"title":"New iOS exploit kit \"d0wnp0ur\" targets iPhones to steal session cookies",
+"link":"https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/",
+"source":"BleepingComputer",
+"date":"2027-01-01",
+"group":"community",
+"found":"2027-01-01"
 }
 },
 "final":"2027-07-01",
@@ -10626,7 +10634,7 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-31",
+"seen":"2027-01-01",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -10634,7 +10642,7 @@
 "key":"rollout begins in early and is expected to complete by late#1",
 "was":"late Jun 2026",
 "now":"late Mar 2026",
-"seen":"2026-12-31",
+"seen":"2027-01-01",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -23030,6 +23038,26 @@
 "title":"Who is Fares Hany? A software engineer building phone-first systems for Egypt's small shops",
 "source":"NeonTiger12",
 "link":"https://dev.to/fareshany/who-is-fares-hany-a-software-engineer-building-phone-first-systems-for-egypts-small-shops-45f8"
+},
+{
+"day":"2027-01-01",
+"cid":"c-mc1471963",
+"type":"material",
+"name":"AD FS DKM container ACL hardening begins in October 2026",
+"group":"community",
+"title":"CVE-2026-163905: assess self-service account exposure",
+"source":"NeonTiger12",
+"link":"https://dev.to/oliviamerriweather/cve-2026-163905-assess-self-service-account-exposure-2b07"
+},
+{
+"day":"2027-01-01",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"New iOS exploit kit \"d0wnp0ur\" targets iPhones to steal session cookies",
+"source":"BleepingComputer",
+"link":"https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/"
 }
 ],
 "archive":{
@@ -32421,6 +32449,14 @@
 "date":"2026-12-31",
 "group":"community",
 "found":"2026-12-31"
+},
+"https://dev.to/oliviamerriweather/cve-2026-163905-assess-self-service-account-exposure-2b07":{
+"title":"CVE-2026-163905: assess self-service account exposure",
+"link":"https://dev.to/oliviamerriweather/cve-2026-163905-assess-self-service-account-exposure-2b07",
+"source":"NeonTiger12",
+"date":"2027-01-01",
+"group":"community",
+"found":"2027-01-01"
 }
 },
 "final":"2026-10-13",
