@@ -1,10 +1,10 @@
 {
- "sha256": "050a5ca8b2b9abdc3de27a1c208b9da25c9017f28eb1f9b4711c9329cb73c904",
- "bytes": 708804,
- "capturedOn": "2026-12-31",
- "capturedAt": "2026-12-31T06:50",
- "source": "soc-brief-2026-12-31.html",
- "styles": 7,
+ "sha256": "2a520b116c8209eb43e20150d1268d701403b521eb4a1444844f273b38b5c182",
+ "bytes": 709106,
+ "capturedOn": "2027-01-01",
+ "capturedAt": "2027-01-01T06:47",
+ "source": "mirror_in.html",
+ "styles": 8,
  "behaviourScripts": 16,
  "shellScripts": 3,
  "contract": true
