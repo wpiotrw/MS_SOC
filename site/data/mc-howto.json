@@ -3030,6 +3030,75 @@
      "says": "Reads the multitenant organization's properties; same permissions."
     }
    ]
+  },
+  {
+   "key": "attack-simulation-automation-name-prefix",
+   "ids": [
+    "MC1610557"
+   ],
+   "title": "Attack simulation training: automation name added to the names of automated simulations, clearer Simulation Impact percentages",
+   "scriptable": true,
+   "checked": "2027-01-01",
+   "sdk": "Microsoft Graph PowerShell SDK (Microsoft.Graph.Authentication, Microsoft.Graph.Security)",
+   "blocks": [
+    {
+     "t": "List simulations created by automations and the automation behind each",
+     "kind": "read",
+     "scopes": "AttackSimulation.Read.All",
+     "code": "# Read only. Lists simulations created by an automation (isAutomated) with the automation that made them:\n# from mid-January 2027 new ones get that automation's name as a prefix of their display name (MC1610557).\nConnect-MgGraph -Scopes 'AttackSimulation.Read.All' -NoWelcome\n$automations = @{}\nGet-MgSecurityAttackSimulationAutomation -All | ForEach-Object { $automations[$_.Id] = $_.DisplayName }\nGet-MgSecurityAttackSimulation -All -Filter 'isAutomated eq true' |\n    Select-Object DisplayName, Status, LaunchDateTime, @{n='Automation';e={ $automations[$_.AutomationId] }} |\n    Sort-Object LaunchDateTime -Descending |\n    Export-Csv -Path .\\automated-simulations.csv -NoTypeInformation -Encoding UTF8",
+     "src": [
+      "https://learn.microsoft.com/powershell/module/microsoft.graph.security/get-mgsecurityattacksimulation?view=graph-powershell-1.0",
+      "https://learn.microsoft.com/powershell/module/microsoft.graph.security/get-mgsecurityattacksimulationautomation?view=graph-powershell-1.0",
+      "https://learn.microsoft.com/graph/api/resources/simulation?view=graph-rest-1.0"
+     ]
+    },
+    {
+     "t": "Find your scripts that match simulations by display name",
+     "kind": "read",
+     "scopes": "none (reads local files)",
+     "code": "# Read only, local files. Finds your scripts that select simulations by their display name -\n# an exact match (eq) or a startswith filter stops matching new automated simulations once the prefix arrives.\nGet-ChildItem -Path '<folder with your scripts>' -Recurse -Include *.ps1, *.psm1, *.kql |\n    Select-String -Pattern 'AttackSimulation|attackSimulation/simulations' -List |\n    ForEach-Object { Select-String -Path $_.Path -Pattern \"displayName\\s+(eq|startswith)|DisplayName\\s+-(eq|like)\" } |\n    Select-Object Path, LineNumber, Line",
+     "src": [
+      "https://deltapulse.app/item/MC1610557",
+      "https://learn.microsoft.com/graph/api/resources/simulation?view=graph-rest-1.0"
+     ]
+    }
+   ],
+   "dates": "MC1610557 (30 December 2026): rollout from mid-January 2027, complete by mid-February 2027. Existing simulations are not renamed.",
+   "sources": [
+    {
+     "t": "Message Center MC1610557",
+     "u": "https://deltapulse.app/item/MC1610557",
+     "says": "New simulations created by an automation get the automation name at the start of their name; existing and manual simulations are unchanged; review scripts, filters or reports that match generated names. Simulation Impact shows rates for all targeted users and for users who received the email."
+    },
+    {
+     "t": "Microsoft Learn: simulation resource type",
+     "u": "https://learn.microsoft.com/graph/api/resources/simulation?view=graph-rest-1.0",
+     "says": "Documents isAutomated (created from a simulation automation flow, supports $filter) and automationId on each simulation."
+    },
+    {
+     "t": "Microsoft Learn: Get-MgSecurityAttackSimulationAutomation",
+     "u": "https://learn.microsoft.com/powershell/module/microsoft.graph.security/get-mgsecurityattacksimulationautomation?view=graph-powershell-1.0",
+     "says": "Lists the tenant's attack simulation automations; least privileged permission AttackSimulation.Read.All."
+    }
+   ]
+  },
+  {
+   "key": "sharepoint-mobile-discover-redesign",
+   "ids": [
+    "MC1480870"
+   ],
+   "title": "New SharePoint mobile app experience on iOS and Android (Discover home)",
+   "scriptable": false,
+   "checked": "2027-01-01",
+   "why": "A redesign of the SharePoint mobile app for users; the post asks no admin action and there is no admin setting in Graph, SharePoint or Teams PowerShell to turn it on or off.",
+   "dates": "MC1480870 updated 30 December 2026: iOS available since late October 2026; Android expected by end of January 2027 (previously end of November 2026).",
+   "sources": [
+    {
+     "t": "Message Center MC1480870",
+     "u": "https://deltapulse.app/item/MC1480870",
+     "says": "The app opens to a personalized Discover home with site browsing, file previews, refreshed news and search, dark mode; Following becomes Favorites; the app shows SharePoint branding rather than the Microsoft 365 admin centre theme; no admin action needed."
+    }
+   ]
   }
  ]
 }
