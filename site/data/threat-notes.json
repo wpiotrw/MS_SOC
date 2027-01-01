@@ -6724,6 +6724,125 @@
      "date": "2026-12-22"
     }
    ]
+  },
+  {
+   "id": "auto-three-attacks-zero-exploits-in-microsoft-2026-11-25",
+   "title": "Three Microsoft 365 attacks with no exploit: ClickFix session-cookie theft, a standard user's owned app turned into Global Admin, and EvilTokens device code phishing (Huntress)",
+   "match": [
+    "Three Attacks, Zero Exploits"
+   ],
+   "areas": [
+    "Identity attacks",
+    "Apps & OAuth",
+    "M365 workloads"
+   ],
+   "status": "active",
+   "updated": "2027-01-01",
+   "by": "morning routine",
+   "summary": "A Huntress post (25 Nov 2026, Beth Robinson) walks through three Microsoft 365 attacks in which the victim's own ordinary action does the attacker's work, with no exploit. In the first, a phishing mail leads to a fake CAPTCHA (ClickFix) that makes the user paste PowerShell into the Run dialog; the script sends the browser's session cookies, and the attacker loads them with a cookie-editor extension and opens the user's Outlook despite MFA, in about eight minutes. In the second, an Evilginx proxy phishes a standard user who had not registered MFA; the attacker registers their own MFA, finds an app registration the user owns that carries a directory-wide role management permission, adds a two-year secret and has an n8n workflow make them Global Admin in under six minutes. The third is EvilTokens device code phishing, which Huntress and Microsoft tracked hitting more than 300 organizations. Huntress says about seven controls could have stopped the second attack, among them keeping standard users out of the admin center and enforcing MFA registration. It is an awareness and tenant-hardening piece: it publishes no indicators.",
+   "timeline": [
+    {
+     "date": "2026-11-25",
+     "text": "Huntress publishes the three attack walk-throughs.",
+     "src": "Huntress"
+    }
+   ],
+   "rootCause": "Ordinary user actions (pasting a 'verification' command, signing in through a proxied page, entering a device code) handed the attacker live sessions; in the second case a standard user without registered MFA owned an app registration with a directory-wide role management permission.",
+   "attacker": [
+    "ClickFix: fake CAPTCHA copies PowerShell to the clipboard and asks for Win+R, paste, Enter; the script sends the browser's session cookies, replayed with a cookie-editor extension to open Outlook without MFA.",
+    "Evilginx adversary-in-the-middle phishing of a standard user without MFA, then registers the attacker's own MFA method so a password reset does not lock them out.",
+    "Adds a secret with a two-year lifetime to an app registration the phished user owns, which carries a directory-wide role management permission.",
+    "Uses an n8n workflow, prompted in plain English, to make the attacker Global Admin.",
+    "EvilTokens phishing-as-a-service: device code phishing on the real Microsoft sign-in page; access survives a password reset unless sessions and tokens are revoked."
+   ],
+   "iocs": [],
+   "apps": [
+    {
+     "name": "Finance integration app registration owned by a standard user (name not given)",
+     "kind": "App registration",
+     "did": "The attacker, signed in as its owner, added a two-year secret and used it to keep access and reach Global Admin.",
+     "permissions": [],
+     "roles": [],
+     "action": "Review who owns app registrations and which apps hold directory-wide permissions",
+     "src": "Huntress",
+     "link": "https://www.huntress.com/blog/three-attacks-zero-exploits-microsoft-365"
+    }
+   ],
+   "appsNote": "Huntress does not name the application, print its application ID or name the exact permission (only 'a directory-wide role management permission').",
+   "remediation": [
+    {
+     "text": "Check who owns app registrations and which apps hold directory-wide permissions; close those settings.",
+     "from": "source",
+     "src": "Huntress",
+     "phase": "harden"
+    },
+    {
+     "text": "Keep standard users out of the admin center and enforce MFA registration.",
+     "from": "source",
+     "src": "Huntress",
+     "phase": "harden"
+    },
+    {
+     "text": "Teach users that no real CAPTCHA asks them to open the Run dialog, and that a sign-in code they did not ask for is as suspicious as an unexpected password prompt.",
+     "from": "source",
+     "src": "Huntress",
+     "phase": "harden"
+    },
+    {
+     "text": "After device code phishing, revoke the user's sessions and tokens as well as resetting the password.",
+     "from": "source",
+     "src": "Huntress",
+     "phase": "contain"
+    },
+    {
+     "text": "Block device code flow with a Conditional Access authentication-flows policy for everyone who does not need it.",
+     "from": "ours",
+     "phase": "harden"
+    },
+    {
+     "text": "Require MFA registration from a trusted location or with a Temporary Access Pass (Conditional Access user action 'Register security information'), so a phished password cannot enroll the attacker's method.",
+     "from": "ours",
+     "phase": "harden"
+    },
+    {
+     "text": "Remove ordinary users as owners of applications that hold directory-wide or role management permissions, and list secrets added by users in the last 30 days (first query).",
+     "from": "ours",
+     "phase": "investigate"
+    },
+    {
+     "text": "Turn on Defender for Endpoint attack surface reduction rules for obfuscated scripts and hunt Run-dialog pastes (second query).",
+     "from": "ours",
+     "phase": "detect"
+    }
+   ],
+   "kql": [
+    {
+     "title": "A user adds a secret to an app, then the app assigns a directory role within a day (Microsoft Sentinel)",
+     "query": "// Three Attacks, Zero Exploits (Huntress, 25 Nov 2026) - a user adds a secret to an app they own, then that app assigns a directory role\n// Microsoft Sentinel - Entra diagnostic category AuditLogs; joined on the display name (the application object and its service principal have different object IDs)\nlet lookback = 14d;\nlet secretAdds = AuditLogs\n| where TimeGenerated > ago(lookback)\n| where OperationName has \"Certificates and secrets management\"\n| where isnotempty(tostring(InitiatedBy.user.userPrincipalName))\n| extend Actor = tostring(InitiatedBy.user.userPrincipalName), ActorIP = tostring(InitiatedBy.user.ipAddress), AppName = tostring(TargetResources[0].displayName)\n| project SecretAddedAt = TimeGenerated, Actor, ActorIP, AppName;\nlet roleAdds = AuditLogs\n| where TimeGenerated > ago(lookback)\n| where OperationName == \"Add member to role\"\n| where isnotempty(tostring(InitiatedBy.app.displayName))\n| extend AppName = tostring(InitiatedBy.app.displayName), Member = tostring(TargetResources[0].userPrincipalName)\n| mv-apply p = TargetResources[0].modifiedProperties on (where tostring(p.displayName) == \"Role.DisplayName\" | extend Role = trim('\"', tostring(p.newValue)))\n| project RoleAddedAt = TimeGenerated, AppName, Member, Role;\nsecretAdds\n| join kind=inner roleAdds on AppName\n| where RoleAddedAt between (SecretAddedAt .. SecretAddedAt + 1d)\n| project TimeGenerated = RoleAddedAt, SecretAddedAt, Actor, ActorIP, AppName, Role, Member",
+     "rule": {
+      "sentinel": "every 1 hour, look back 1 day; raise lookback in the query only for the first run",
+      "defender": "on Sentinel data",
+      "severity": "High",
+      "entities": "Account: Actor; IP: ActorIP; Cloud application (Name): AppName"
+     }
+    },
+    {
+     "title": "ClickFix: PowerShell or a download pasted into the Run dialog (Defender XDR)",
+     "query": "// Three Attacks, Zero Exploits (Huntress, 25 Nov 2026) - ClickFix: a command pasted into the Run dialog (Win+R) that starts PowerShell or a download\n// Defender XDR advanced hunting; Microsoft Defender for Endpoint (DeviceRegistryEvents)\nDeviceRegistryEvents\n| where Timestamp > ago(30d)\n| where ActionType == \"RegistryValueSet\"\n| where RegistryKey has @\"\\Explorer\\RunMRU\"\n| where RegistryValueData has_any (\"powershell\", \"pwsh\", \"mshta\", \"curl\", \"iwr\", \"irm\", \"Invoke-WebRequest\", \"-enc\")\n| project Timestamp, DeviceName, InitiatingProcessAccountName, RegistryValueName, RegistryValueData, ReportId\n| order by Timestamp desc"
+    },
+    {
+     "title": "Security info registered from an IP the user had not signed in from (Microsoft Sentinel)",
+     "query": "// Three Attacks, Zero Exploits (Huntress, 25 Nov 2026) - security info registered from an IP the user never signed in from in the 14 days before (the attacker enrolls their own MFA)\n// Microsoft Sentinel - Entra diagnostic categories AuditLogs + SignInLogs + NonInteractiveUserSignInLogs\nlet lookback = 7d;\nlet regs = AuditLogs\n| where TimeGenerated > ago(lookback)\n| where OperationName == \"User registered security info\"\n| extend UPN = tolower(tostring(InitiatedBy.user.userPrincipalName)), IP = tostring(InitiatedBy.user.ipAddress)\n| where isnotempty(UPN) and isnotempty(IP)\n| project TimeGenerated, UPN, IP, ResultReason;\nlet known = union SigninLogs, AADNonInteractiveUserSignInLogs\n| where TimeGenerated between (ago(lookback + 14d) .. ago(lookback))\n| where ResultType == \"0\"\n| summarize by UPN = tolower(UserPrincipalName), IP = IPAddress;\nregs\n| join kind=leftanti known on UPN, IP\n| order by TimeGenerated desc"
+    }
+   ],
+   "kqlSearched": "2027-01-01",
+   "links": [
+    {
+     "text": "Three Attacks, Zero Exploits: When the Victim Does the Attacker's Job (Huntress)",
+     "url": "https://www.huntress.com/blog/three-attacks-zero-exploits-microsoft-365",
+     "date": "2026-11-25"
+    }
+   ]
   }
  ]
 }
