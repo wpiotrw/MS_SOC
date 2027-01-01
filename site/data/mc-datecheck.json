@@ -1,550 +1,16 @@
 {
- "generated": "2026-12-31T21:53:13Z",
- "day": "2026-12-31",
+ "generated": "2027-01-01T01:38:11Z",
+ "day": "2027-01-01",
  "spec": "5gf",
- "source": "site/data/campaigns.json (2026-12-31)",
+ "source": "site/data/campaigns.json (2027-01-01)",
  "count": 48,
  "byMc": {
-  "MC1426371": {
-   "says": [
-    "2027-02-01",
-    "2027-07-01"
-   ],
-   "others": [
-    {
-     "date": "2026-12-31",
-     "src": "MC1465763",
-     "text": "Microsoft now expects the rollout to complete by the end of December 2026 (previously end of November)",
-     "post": "2026-09-01",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1465763"
-    },
-    {
-     "date": "2027-02-15",
-     "src": "MC1536049",
-     "text": "We expect rollout to begin and complete in February 2027.",
-     "post": "2026-11-03",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1536049"
-    },
-    {
-     "date": "2027-03-22",
-     "src": "MC1536049",
-     "text": "Message Center action-required date 22 March 2027 (50 days after the 1 February 2027 rollout start)",
-     "post": "2026-11-03",
-     "later": false,
-     "link": "https://deltapulse.app/item/MC1536049"
-    },
-    {
-     "date": "2026-12-31",
-     "src": "MC1545694",
-     "text": "Beginning in early December 2026 (previously mid-November) and expected to complete by end of December 2026 (previously end-November 2027).",
-     "post": "2026-11-09",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1545694"
-    },
-    {
-     "date": "2027-01-05",
-     "src": "MC1450133",
-     "text": "We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027).",
-     "post": "2026-08-07",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1450133"
-    },
-    {
-     "date": "2027-01-25",
-     "src": "MC1450133",
-     "text": "We will begin rolling out in mid-December 2026 (previously early November 2026) and expect to complete by late January 2027 (previously late November 2026).",
-     "post": "2026-08-07",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1450133"
-    },
-    {
-     "date": "2027-02-15",
-     "src": "MC1450133",
-     "text": "Security Defaults MFA registration prompts will adopt this experience in January–February 2027.",
-     "post": "2026-08-07",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1450133"
-    },
-    {
-     "date": "2027-02-25",
-     "src": "MC1450133",
-     "text": "We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027).",
-     "post": "2026-08-07",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1450133"
-    }
-   ],
-   "moved": [],
-   "newer": [
-    {
-     "id": "MC1536049",
-     "date": "2026-11-03",
-     "title": "Microsoft Entra ID: Microsoft-provided SMS and voice authentication to retire for self-service password reset (SSPR)"
-    },
-    {
-     "id": "MC1540327",
-     "date": "2026-11-05",
-     "title": "Action required: Prepare users who can’t use passkeys for SMS and voice retirement"
-    },
-    {
-     "id": "MC1550537",
-     "date": "2026-11-12",
-     "title": "Prepare custom authentication strengths for SMS and voice retirement"
-    },
-    {
-     "id": "MC1459133",
-     "date": "2026-08-21",
-     "title": "Microsoft Entra ID: Passkey support for B2B users"
-    },
-    {
-     "id": "MC1469555",
-     "date": "2026-09-09",
-     "title": "Microsoft Entra: Optimized passkey registration campaign experience"
-    },
-    {
-     "id": "MC1545694",
-     "date": "2026-11-09",
-     "title": "Microsoft Entra: Updated passkey registration experience in My Sign-ins"
-    }
-   ],
-   "why": [
-    "Entra keeps switching off SMS first-factor sign-in in tenants that do not use it, now until the end of December 2026 (was end of November)"
-   ],
-   "campaigns": [
-    {
-     "id": "c-sms-voice-retirement",
-     "name": "Microsoft-provided SMS and voice MFA retirement"
-    },
-    {
-     "id": "c-passkeys-by-default",
-     "name": "Passkeys by default in Microsoft Entra ID"
-    }
-   ],
-   "verdict": "moved"
-  },
-  "MC1465763": {
-   "says": [
-    "2026-12-31"
-   ],
-   "others": [
-    {
-     "date": "2027-02-01",
-     "src": "MC1426371",
-     "text": "As part of this transition, SMS and voice will no longer be available as multifactor authentication methods starting February 1, 2027 .",
-     "post": "2026-07-13",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1426371"
-    },
-    {
-     "date": "2027-02-15",
-     "src": "MC1536049",
-     "text": "We expect rollout to begin and complete in February 2027.",
-     "post": "2026-11-03",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1536049"
-    },
-    {
-     "date": "2027-03-22",
-     "src": "MC1536049",
-     "text": "Message Center action-required date 22 March 2027 (50 days after the 1 February 2027 rollout start)",
-     "post": "2026-11-03",
-     "later": true,
-     "link": "https://deltapulse.app/item/MC1536049"
-    },
-    {
-     "date": "2027-07-01",
-     "src": "MC1536049",
-     "text": "Global Administrators and external users follow a separate rollout from 1 July 2027.",
-     "post": "2026-11-03",
-     "later": true,
-     "link": "https://deltapulse.app/item/MC1536049"
-    }
-   ],
-   "moved": [
-    {
-     "was": "end of Nov 2026",
-     "now": "2026-12-31",
-     "text": "Microsoft now expects the rollout to complete by the end of December 2026 (previously end of November)"
-    }
-   ],
-   "newer": [
-    {
-     "id": "MC1536049",
-     "date": "2026-11-03",
-     "title": "Microsoft Entra ID: Microsoft-provided SMS and voice authentication to retire for self-service password reset (SSPR)"
-    },
-    {
-     "id": "MC1540327",
-     "date": "2026-11-05",
-     "title": "Action required: Prepare users who can’t use passkeys for SMS and voice retirement"
-    },
-    {
-     "id": "MC1550537",
-     "date": "2026-11-12",
-     "title": "Prepare custom authentication strengths for SMS and voice retirement"
-    }
-   ],
-   "why": [],
-   "campaigns": [
-    {
-     "id": "c-sms-voice-retirement",
-     "name": "Microsoft-provided SMS and voice MFA retirement"
-    }
-   ],
-   "verdict": "moved"
-  },
-  "MC1474104": {
-   "says": [
-    "2027-02-01"
-   ],
-   "others": [
-    {
-     "date": "2026-12-31",
-     "src": "MC1465763",
-     "text": "Microsoft now expects the rollout to complete by the end of December 2026 (previously end of November)",
-     "post": "2026-09-01",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1465763"
-    },
-    {
-     "date": "2027-02-15",
-     "src": "MC1536049",
-     "text": "We expect rollout to begin and complete in February 2027.",
-     "post": "2026-11-03",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1536049"
-    },
-    {
-     "date": "2027-03-22",
-     "src": "MC1536049",
-     "text": "Message Center action-required date 22 March 2027 (50 days after the 1 February 2027 rollout start)",
-     "post": "2026-11-03",
-     "later": true,
-     "link": "https://deltapulse.app/item/MC1536049"
-    },
-    {
-     "date": "2027-07-01",
-     "src": "MC1536049",
-     "text": "Global Administrators and external users follow a separate rollout from 1 July 2027.",
-     "post": "2026-11-03",
-     "later": true,
-     "link": "https://deltapulse.app/item/MC1536049"
-    }
-   ],
-   "moved": [],
-   "newer": [
-    {
-     "id": "MC1536049",
-     "date": "2026-11-03",
-     "title": "Microsoft Entra ID: Microsoft-provided SMS and voice authentication to retire for self-service password reset (SSPR)"
-    },
-    {
-     "id": "MC1540327",
-     "date": "2026-11-05",
-     "title": "Action required: Prepare users who can’t use passkeys for SMS and voice retirement"
-    },
-    {
-     "id": "MC1550537",
-     "date": "2026-11-12",
-     "title": "Prepare custom authentication strengths for SMS and voice retirement"
-    }
-   ],
-   "why": [
-    "Entra keeps switching off SMS first-factor sign-in in tenants that do not use it, now until the end of December 2026 (was end of November)"
-   ],
-   "campaigns": [
-    {
-     "id": "c-sms-voice-retirement",
-     "name": "Microsoft-provided SMS and voice MFA retirement"
-    }
-   ],
-   "verdict": "moved"
-  },
-  "MC1519855": {
-   "says": [
-    "2027-02-01"
-   ],
-   "others": [
-    {
-     "date": "2026-12-31",
-     "src": "MC1465763",
-     "text": "Microsoft now expects the rollout to complete by the end of December 2026 (previously end of November)",
-     "post": "2026-09-01",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1465763"
-    },
-    {
-     "date": "2027-02-15",
-     "src": "MC1536049",
-     "text": "We expect rollout to begin and complete in February 2027.",
-     "post": "2026-11-03",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1536049"
-    },
-    {
-     "date": "2027-03-22",
-     "src": "MC1536049",
-     "text": "Message Center action-required date 22 March 2027 (50 days after the 1 February 2027 rollout start)",
-     "post": "2026-11-03",
-     "later": true,
-     "link": "https://deltapulse.app/item/MC1536049"
-    },
-    {
-     "date": "2027-07-01",
-     "src": "MC1536049",
-     "text": "Global Administrators and external users follow a separate rollout from 1 July 2027.",
-     "post": "2026-11-03",
-     "later": true,
-     "link": "https://deltapulse.app/item/MC1536049"
-    }
-   ],
-   "moved": [],
-   "newer": [
-    {
-     "id": "MC1536049",
-     "date": "2026-11-03",
-     "title": "Microsoft Entra ID: Microsoft-provided SMS and voice authentication to retire for self-service password reset (SSPR)"
-    },
-    {
-     "id": "MC1540327",
-     "date": "2026-11-05",
-     "title": "Action required: Prepare users who can’t use passkeys for SMS and voice retirement"
-    },
-    {
-     "id": "MC1550537",
-     "date": "2026-11-12",
-     "title": "Prepare custom authentication strengths for SMS and voice retirement"
-    }
-   ],
-   "why": [
-    "Entra keeps switching off SMS first-factor sign-in in tenants that do not use it, now until the end of December 2026 (was end of November)"
-   ],
-   "campaigns": [
-    {
-     "id": "c-sms-voice-retirement",
-     "name": "Microsoft-provided SMS and voice MFA retirement"
-    }
-   ],
-   "verdict": "moved"
-  },
-  "MC1528000": {
-   "says": [
-    "2027-02-01"
-   ],
-   "others": [
-    {
-     "date": "2026-12-31",
-     "src": "MC1465763",
-     "text": "Microsoft now expects the rollout to complete by the end of December 2026 (previously end of November)",
-     "post": "2026-09-01",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1465763"
-    },
-    {
-     "date": "2027-02-15",
-     "src": "MC1536049",
-     "text": "We expect rollout to begin and complete in February 2027.",
-     "post": "2026-11-03",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1536049"
-    },
-    {
-     "date": "2027-03-22",
-     "src": "MC1536049",
-     "text": "Message Center action-required date 22 March 2027 (50 days after the 1 February 2027 rollout start)",
-     "post": "2026-11-03",
-     "later": true,
-     "link": "https://deltapulse.app/item/MC1536049"
-    },
-    {
-     "date": "2027-07-01",
-     "src": "MC1536049",
-     "text": "Global Administrators and external users follow a separate rollout from 1 July 2027.",
-     "post": "2026-11-03",
-     "later": true,
-     "link": "https://deltapulse.app/item/MC1536049"
-    }
-   ],
-   "moved": [],
-   "newer": [
-    {
-     "id": "MC1536049",
-     "date": "2026-11-03",
-     "title": "Microsoft Entra ID: Microsoft-provided SMS and voice authentication to retire for self-service password reset (SSPR)"
-    },
-    {
-     "id": "MC1540327",
-     "date": "2026-11-05",
-     "title": "Action required: Prepare users who can’t use passkeys for SMS and voice retirement"
-    },
-    {
-     "id": "MC1550537",
-     "date": "2026-11-12",
-     "title": "Prepare custom authentication strengths for SMS and voice retirement"
-    }
-   ],
-   "why": [
-    "Entra keeps switching off SMS first-factor sign-in in tenants that do not use it, now until the end of December 2026 (was end of November)"
-   ],
-   "campaigns": [
-    {
-     "id": "c-sms-voice-retirement",
-     "name": "Microsoft-provided SMS and voice MFA retirement"
-    }
-   ],
-   "verdict": "moved"
-  },
-  "MC1536049": {
-   "says": [
-    "2027-02-01",
-    "2027-02-15",
-    "2027-03-22",
-    "2027-07-01"
-   ],
-   "others": [
-    {
-     "date": "2026-12-31",
-     "src": "MC1465763",
-     "text": "Microsoft now expects the rollout to complete by the end of December 2026 (previously end of November)",
-     "post": "2026-09-01",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1465763"
-    }
-   ],
-   "moved": [],
-   "newer": [
-    {
-     "id": "MC1540327",
-     "date": "2026-11-05",
-     "title": "Action required: Prepare users who can’t use passkeys for SMS and voice retirement"
-    },
-    {
-     "id": "MC1550537",
-     "date": "2026-11-12",
-     "title": "Prepare custom authentication strengths for SMS and voice retirement"
-    }
-   ],
-   "why": [
-    "Entra keeps switching off SMS first-factor sign-in in tenants that do not use it, now until the end of December 2026 (was end of November)"
-   ],
-   "campaigns": [
-    {
-     "id": "c-sms-voice-retirement",
-     "name": "Microsoft-provided SMS and voice MFA retirement"
-    }
-   ],
-   "verdict": "differs"
-  },
-  "MC1540327": {
-   "says": [
-    "2027-02-01",
-    "2027-07-01"
-   ],
-   "others": [
-    {
-     "date": "2026-12-31",
-     "src": "MC1465763",
-     "text": "Microsoft now expects the rollout to complete by the end of December 2026 (previously end of November)",
-     "post": "2026-09-01",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1465763"
-    },
-    {
-     "date": "2027-02-15",
-     "src": "MC1536049",
-     "text": "We expect rollout to begin and complete in February 2027.",
-     "post": "2026-11-03",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1536049"
-    },
-    {
-     "date": "2027-03-22",
-     "src": "MC1536049",
-     "text": "Message Center action-required date 22 March 2027 (50 days after the 1 February 2027 rollout start)",
-     "post": "2026-11-03",
-     "later": false,
-     "link": "https://deltapulse.app/item/MC1536049"
-    }
-   ],
-   "moved": [],
-   "newer": [
-    {
-     "id": "MC1550537",
-     "date": "2026-11-12",
-     "title": "Prepare custom authentication strengths for SMS and voice retirement"
-    }
-   ],
-   "why": [
-    "Entra keeps switching off SMS first-factor sign-in in tenants that do not use it, now until the end of December 2026 (was end of November)"
-   ],
-   "campaigns": [
-    {
-     "id": "c-sms-voice-retirement",
-     "name": "Microsoft-provided SMS and voice MFA retirement"
-    }
-   ],
-   "verdict": "differs"
-  },
-  "MC1550537": {
-   "says": [
-    "2027-02-01",
-    "2027-07-01"
-   ],
-   "others": [
-    {
-     "date": "2026-12-31",
-     "src": "MC1465763",
-     "text": "Microsoft now expects the rollout to complete by the end of December 2026 (previously end of November)",
-     "post": "2026-09-01",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1465763"
-    },
-    {
-     "date": "2027-02-15",
-     "src": "MC1536049",
-     "text": "We expect rollout to begin and complete in February 2027.",
-     "post": "2026-11-03",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1536049"
-    },
-    {
-     "date": "2027-03-22",
-     "src": "MC1536049",
-     "text": "Message Center action-required date 22 March 2027 (50 days after the 1 February 2027 rollout start)",
-     "post": "2026-11-03",
-     "later": false,
-     "link": "https://deltapulse.app/item/MC1536049"
-    }
-   ],
-   "moved": [],
-   "newer": [],
-   "why": [
-    "Entra keeps switching off SMS first-factor sign-in in tenants that do not use it, now until the end of December 2026 (was end of November)"
-   ],
-   "campaigns": [
-    {
-     "id": "c-sms-voice-retirement",
-     "name": "Microsoft-provided SMS and voice MFA retirement"
-    }
-   ],
-   "verdict": "differs"
-  },
   "MC1221452": {
    "says": [
     "2026-06-25"
    ],
    "others": [
     {
-     "date": "2026-12-31",
-     "src": "MC1545694",
-     "text": "Beginning in early December 2026 (previously mid-November) and expected to complete by end of December 2026 (previously end-November 2027).",
-     "post": "2026-11-09",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1545694"
-    },
-    {
      "date": "2027-01-05",
      "src": "MC1450133",
      "text": "We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027).",
@@ -570,6 +36,14 @@
     },
     {
      "date": "2027-02-25",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027).",
+     "post": "2026-08-07",
+     "later": true,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2027-03-25",
      "src": "MC1450133",
      "text": "We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027).",
      "post": "2026-08-07",
@@ -611,14 +85,6 @@
    ],
    "others": [
     {
-     "date": "2026-12-31",
-     "src": "MC1545694",
-     "text": "Beginning in early December 2026 (previously mid-November) and expected to complete by end of December 2026 (previously end-November 2027).",
-     "post": "2026-11-09",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1545694"
-    },
-    {
      "date": "2027-01-05",
      "src": "MC1450133",
      "text": "We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027).",
@@ -644,6 +110,14 @@
     },
     {
      "date": "2027-02-25",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027).",
+     "post": "2026-08-07",
+     "later": false,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2027-03-25",
      "src": "MC1450133",
      "text": "We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027).",
      "post": "2026-08-07",
@@ -682,14 +156,6 @@
    "says": [],
    "others": [
     {
-     "date": "2026-12-31",
-     "src": "MC1545694",
-     "text": "Beginning in early December 2026 (previously mid-November) and expected to complete by end of December 2026 (previously end-November 2027).",
-     "post": "2026-11-09",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1545694"
-    },
-    {
      "date": "2027-01-05",
      "src": "MC1450133",
      "text": "We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027).",
@@ -715,6 +181,14 @@
     },
     {
      "date": "2027-02-25",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027).",
+     "post": "2026-08-07",
+     "later": false,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2027-03-25",
      "src": "MC1450133",
      "text": "We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027).",
      "post": "2026-08-07",
@@ -749,19 +223,13 @@
    ],
    "verdict": "differs"
   },
-  "MC1437671": {
+  "MC1426371": {
    "says": [
-    "2026-10-31"
+    "2026-09-01",
+    "2027-02-01",
+    "2027-07-01"
    ],
    "others": [
-    {
-     "date": "2026-12-31",
-     "src": "MC1545694",
-     "text": "Beginning in early December 2026 (previously mid-November) and expected to complete by end of December 2026 (previously end-November 2027).",
-     "post": "2026-11-09",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1545694"
-    },
     {
      "date": "2027-01-05",
      "src": "MC1450133",
@@ -788,6 +256,124 @@
     },
     {
      "date": "2027-02-25",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027).",
+     "post": "2026-08-07",
+     "later": true,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2027-03-25",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027).",
+     "post": "2026-08-07",
+     "later": true,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2027-02-15",
+     "src": "MC1536049",
+     "text": "We expect rollout to begin and complete in February 2027.",
+     "post": "2026-11-03",
+     "later": false,
+     "link": "https://mc.merill.net/message/MC1536049"
+    },
+    {
+     "date": "2027-03-22",
+     "src": "MC1536049",
+     "text": "Message Center action-required date 22 March 2027 (50 days after the 1 February 2027 rollout start)",
+     "post": "2026-11-03",
+     "later": false,
+     "link": "https://deltapulse.app/item/MC1536049"
+    }
+   ],
+   "moved": [],
+   "newer": [
+    {
+     "id": "MC1459133",
+     "date": "2026-08-21",
+     "title": "Microsoft Entra ID: Passkey support for B2B users"
+    },
+    {
+     "id": "MC1469555",
+     "date": "2026-09-09",
+     "title": "Microsoft Entra: Optimized passkey registration campaign experience"
+    },
+    {
+     "id": "MC1545694",
+     "date": "2026-11-09",
+     "title": "Microsoft Entra: Updated passkey registration experience in My Sign-ins"
+    },
+    {
+     "id": "MC1536049",
+     "date": "2026-11-03",
+     "title": "Microsoft Entra ID: Microsoft-provided SMS and voice authentication to retire for self-service password reset (SSPR)"
+    },
+    {
+     "id": "MC1540327",
+     "date": "2026-11-05",
+     "title": "Action required: Prepare users who can’t use passkeys for SMS and voice retirement"
+    },
+    {
+     "id": "MC1550537",
+     "date": "2026-11-12",
+     "title": "Prepare custom authentication strengths for SMS and voice retirement"
+    }
+   ],
+   "why": [
+    "Entra keeps switching off SMS first-factor sign-in in tenants that do not use it, now until the end of December 2026 (was end of November)"
+   ],
+   "campaigns": [
+    {
+     "id": "c-passkeys-by-default",
+     "name": "Passkeys by default in Microsoft Entra ID"
+    },
+    {
+     "id": "c-sms-voice-retirement",
+     "name": "Microsoft-provided SMS and voice MFA retirement"
+    }
+   ],
+   "verdict": "moved"
+  },
+  "MC1437671": {
+   "says": [
+    "2026-10-31"
+   ],
+   "others": [
+    {
+     "date": "2027-01-05",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027).",
+     "post": "2026-08-07",
+     "later": true,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2027-01-25",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in mid-December 2026 (previously early November 2026) and expect to complete by late January 2027 (previously late November 2026).",
+     "post": "2026-08-07",
+     "later": true,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2027-02-15",
+     "src": "MC1450133",
+     "text": "Security Defaults MFA registration prompts will adopt this experience in January–February 2027.",
+     "post": "2026-08-07",
+     "later": true,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2027-02-25",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027).",
+     "post": "2026-08-07",
+     "later": true,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2027-03-25",
      "src": "MC1450133",
      "text": "We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027).",
      "post": "2026-08-07",
@@ -826,14 +412,6 @@
    "says": [],
    "others": [
     {
-     "date": "2026-12-31",
-     "src": "MC1545694",
-     "text": "Beginning in early December 2026 (previously mid-November) and expected to complete by end of December 2026 (previously end-November 2027).",
-     "post": "2026-11-09",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1545694"
-    },
-    {
      "date": "2027-01-05",
      "src": "MC1450133",
      "text": "We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027).",
@@ -859,6 +437,14 @@
     },
     {
      "date": "2027-02-25",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027).",
+     "post": "2026-08-07",
+     "later": false,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2027-03-25",
      "src": "MC1450133",
      "text": "We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027).",
      "post": "2026-08-07",
@@ -901,14 +487,6 @@
     "2027-02-25"
    ],
    "others": [
-    {
-     "date": "2026-12-31",
-     "src": "MC1545694",
-     "text": "Beginning in early December 2026 (previously mid-November) and expected to complete by end of December 2026 (previously end-November 2027).",
-     "post": "2026-11-09",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1545694"
-    },
     {
      "date": "2027-05-05",
      "src": "MC1282568",
@@ -978,14 +556,6 @@
    ],
    "others": [
     {
-     "date": "2026-12-31",
-     "src": "MC1545694",
-     "text": "Beginning in early December 2026 (previously mid-November) and expected to complete by end of December 2026 (previously end-November 2027).",
-     "post": "2026-11-09",
-     "later": true,
-     "link": "https://mc.merill.net/message/MC1545694"
-    },
-    {
      "date": "2027-01-05",
      "src": "MC1450133",
      "text": "We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027).",
@@ -1011,6 +581,14 @@
     },
     {
      "date": "2027-02-25",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027).",
+     "post": "2026-08-07",
+     "later": true,
+     "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2027-03-25",
      "src": "MC1450133",
      "text": "We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027).",
      "post": "2026-08-07",
@@ -1038,19 +616,11 @@
      "name": "Passkeys by default in Microsoft Entra ID"
     }
    ],
-   "verdict": "moved"
+   "verdict": "differs"
   },
   "MC1469555": {
    "says": [],
    "others": [
-    {
-     "date": "2026-12-31",
-     "src": "MC1545694",
-     "text": "Beginning in early December 2026 (previously mid-November) and expected to complete by end of December 2026 (previously end-November 2027).",
-     "post": "2026-11-09",
-     "later": false,
-     "link": "https://mc.merill.net/message/MC1545694"
-    },
     {
      "date": "2027-01-05",
      "src": "MC1450133",
@@ -1082,6 +652,14 @@
      "post": "2026-08-07",
      "later": false,
      "link": "https://mc.merill.net/message/MC1450133"
+    },
+    {
+     "date": "2027-03-25",
+     "src": "MC1450133",
+     "text": "We will begin rolling out in late January 2027 (previously early January 2027) and expect to complete by late March 2027 (previously late February 2027).",
+     "post": "2026-08-07",
+     "later": false,
+     "link": "https://mc.merill.net/message/MC1450133"
     }
    ],
    "moved": [],
@@ -1103,7 +681,6 @@
   },
   "MC1545694": {
    "says": [
-    "2026-12-31",
     "2027-11-15"
    ],
    "others": [
@@ -1148,13 +725,7 @@
      "link": "https://mc.merill.net/message/MC1450133"
     }
    ],
-   "moved": [
-    {
-     "was": "Nov 2027",
-     "now": "2026-12-31",
-     "text": "Beginning in early December 2026 (previously mid-November) and expected to complete by end of December 2026 (previously end-November 2027)."
-    }
-   ],
+   "moved": [],
    "newer": [],
    "why": [],
    "campaigns": [
@@ -1163,7 +734,7 @@
      "name": "Passkeys by default in Microsoft Entra ID"
     }
    ],
-   "verdict": "moved"
+   "verdict": "differs"
   },
   "MC1507705": {
    "says": [
@@ -1391,6 +962,358 @@
     {
      "id": "c-mc1481315",
      "name": "DSPM-Copilot Readiness and Data Explorer"
+    }
+   ],
+   "verdict": "differs"
+  },
+  "MC1465763": {
+   "says": [
+    "2026-12-31"
+   ],
+   "others": [
+    {
+     "date": "2027-02-01",
+     "src": "MC1426371",
+     "text": "As part of this transition, SMS and voice will no longer be available as multifactor authentication methods starting February 1, 2027 .",
+     "post": "2026-07-13",
+     "later": true,
+     "link": "https://mc.merill.net/message/MC1426371"
+    },
+    {
+     "date": "2027-02-15",
+     "src": "MC1536049",
+     "text": "We expect rollout to begin and complete in February 2027.",
+     "post": "2026-11-03",
+     "later": true,
+     "link": "https://mc.merill.net/message/MC1536049"
+    },
+    {
+     "date": "2027-03-22",
+     "src": "MC1536049",
+     "text": "Message Center action-required date 22 March 2027 (50 days after the 1 February 2027 rollout start)",
+     "post": "2026-11-03",
+     "later": true,
+     "link": "https://deltapulse.app/item/MC1536049"
+    },
+    {
+     "date": "2027-07-01",
+     "src": "MC1536049",
+     "text": "Global Administrators and external users follow a separate rollout from 1 July 2027.",
+     "post": "2026-11-03",
+     "later": true,
+     "link": "https://deltapulse.app/item/MC1536049"
+    }
+   ],
+   "moved": [],
+   "newer": [
+    {
+     "id": "MC1536049",
+     "date": "2026-11-03",
+     "title": "Microsoft Entra ID: Microsoft-provided SMS and voice authentication to retire for self-service password reset (SSPR)"
+    },
+    {
+     "id": "MC1540327",
+     "date": "2026-11-05",
+     "title": "Action required: Prepare users who can’t use passkeys for SMS and voice retirement"
+    },
+    {
+     "id": "MC1550537",
+     "date": "2026-11-12",
+     "title": "Prepare custom authentication strengths for SMS and voice retirement"
+    }
+   ],
+   "why": [],
+   "campaigns": [
+    {
+     "id": "c-sms-voice-retirement",
+     "name": "Microsoft-provided SMS and voice MFA retirement"
+    }
+   ],
+   "verdict": "moved"
+  },
+  "MC1474104": {
+   "says": [
+    "2027-02-01"
+   ],
+   "others": [
+    {
+     "date": "2027-02-15",
+     "src": "MC1536049",
+     "text": "We expect rollout to begin and complete in February 2027.",
+     "post": "2026-11-03",
+     "later": true,
+     "link": "https://mc.merill.net/message/MC1536049"
+    },
+    {
+     "date": "2027-03-22",
+     "src": "MC1536049",
+     "text": "Message Center action-required date 22 March 2027 (50 days after the 1 February 2027 rollout start)",
+     "post": "2026-11-03",
+     "later": true,
+     "link": "https://deltapulse.app/item/MC1536049"
+    },
+    {
+     "date": "2027-07-01",
+     "src": "MC1536049",
+     "text": "Global Administrators and external users follow a separate rollout from 1 July 2027.",
+     "post": "2026-11-03",
+     "later": true,
+     "link": "https://deltapulse.app/item/MC1536049"
+    }
+   ],
+   "moved": [],
+   "newer": [
+    {
+     "id": "MC1536049",
+     "date": "2026-11-03",
+     "title": "Microsoft Entra ID: Microsoft-provided SMS and voice authentication to retire for self-service password reset (SSPR)"
+    },
+    {
+     "id": "MC1540327",
+     "date": "2026-11-05",
+     "title": "Action required: Prepare users who can’t use passkeys for SMS and voice retirement"
+    },
+    {
+     "id": "MC1550537",
+     "date": "2026-11-12",
+     "title": "Prepare custom authentication strengths for SMS and voice retirement"
+    }
+   ],
+   "why": [
+    "Entra keeps switching off SMS first-factor sign-in in tenants that do not use it, now until the end of December 2026 (was end of November)"
+   ],
+   "campaigns": [
+    {
+     "id": "c-sms-voice-retirement",
+     "name": "Microsoft-provided SMS and voice MFA retirement"
+    }
+   ],
+   "verdict": "moved"
+  },
+  "MC1519855": {
+   "says": [
+    "2027-02-01"
+   ],
+   "others": [
+    {
+     "date": "2027-02-15",
+     "src": "MC1536049",
+     "text": "We expect rollout to begin and complete in February 2027.",
+     "post": "2026-11-03",
+     "later": true,
+     "link": "https://mc.merill.net/message/MC1536049"
+    },
+    {
+     "date": "2027-03-22",
+     "src": "MC1536049",
+     "text": "Message Center action-required date 22 March 2027 (50 days after the 1 February 2027 rollout start)",
+     "post": "2026-11-03",
+     "later": true,
+     "link": "https://deltapulse.app/item/MC1536049"
+    },
+    {
+     "date": "2027-07-01",
+     "src": "MC1536049",
+     "text": "Global Administrators and external users follow a separate rollout from 1 July 2027.",
+     "post": "2026-11-03",
+     "later": true,
+     "link": "https://deltapulse.app/item/MC1536049"
+    }
+   ],
+   "moved": [],
+   "newer": [
+    {
+     "id": "MC1536049",
+     "date": "2026-11-03",
+     "title": "Microsoft Entra ID: Microsoft-provided SMS and voice authentication to retire for self-service password reset (SSPR)"
+    },
+    {
+     "id": "MC1540327",
+     "date": "2026-11-05",
+     "title": "Action required: Prepare users who can’t use passkeys for SMS and voice retirement"
+    },
+    {
+     "id": "MC1550537",
+     "date": "2026-11-12",
+     "title": "Prepare custom authentication strengths for SMS and voice retirement"
+    }
+   ],
+   "why": [
+    "Entra keeps switching off SMS first-factor sign-in in tenants that do not use it, now until the end of December 2026 (was end of November)"
+   ],
+   "campaigns": [
+    {
+     "id": "c-sms-voice-retirement",
+     "name": "Microsoft-provided SMS and voice MFA retirement"
+    }
+   ],
+   "verdict": "moved"
+  },
+  "MC1528000": {
+   "says": [
+    "2027-02-01"
+   ],
+   "others": [
+    {
+     "date": "2027-02-15",
+     "src": "MC1536049",
+     "text": "We expect rollout to begin and complete in February 2027.",
+     "post": "2026-11-03",
+     "later": true,
+     "link": "https://mc.merill.net/message/MC1536049"
+    },
+    {
+     "date": "2027-03-22",
+     "src": "MC1536049",
+     "text": "Message Center action-required date 22 March 2027 (50 days after the 1 February 2027 rollout start)",
+     "post": "2026-11-03",
+     "later": true,
+     "link": "https://deltapulse.app/item/MC1536049"
+    },
+    {
+     "date": "2027-07-01",
+     "src": "MC1536049",
+     "text": "Global Administrators and external users follow a separate rollout from 1 July 2027.",
+     "post": "2026-11-03",
+     "later": true,
+     "link": "https://deltapulse.app/item/MC1536049"
+    }
+   ],
+   "moved": [],
+   "newer": [
+    {
+     "id": "MC1536049",
+     "date": "2026-11-03",
+     "title": "Microsoft Entra ID: Microsoft-provided SMS and voice authentication to retire for self-service password reset (SSPR)"
+    },
+    {
+     "id": "MC1540327",
+     "date": "2026-11-05",
+     "title": "Action required: Prepare users who can’t use passkeys for SMS and voice retirement"
+    },
+    {
+     "id": "MC1550537",
+     "date": "2026-11-12",
+     "title": "Prepare custom authentication strengths for SMS and voice retirement"
+    }
+   ],
+   "why": [
+    "Entra keeps switching off SMS first-factor sign-in in tenants that do not use it, now until the end of December 2026 (was end of November)"
+   ],
+   "campaigns": [
+    {
+     "id": "c-sms-voice-retirement",
+     "name": "Microsoft-provided SMS and voice MFA retirement"
+    }
+   ],
+   "verdict": "moved"
+  },
+  "MC1536049": {
+   "says": [
+    "2027-02-01",
+    "2027-02-15",
+    "2027-03-22",
+    "2027-07-01"
+   ],
+   "others": [],
+   "moved": [],
+   "newer": [
+    {
+     "id": "MC1540327",
+     "date": "2026-11-05",
+     "title": "Action required: Prepare users who can’t use passkeys for SMS and voice retirement"
+    },
+    {
+     "id": "MC1550537",
+     "date": "2026-11-12",
+     "title": "Prepare custom authentication strengths for SMS and voice retirement"
+    }
+   ],
+   "why": [
+    "Entra keeps switching off SMS first-factor sign-in in tenants that do not use it, now until the end of December 2026 (was end of November)"
+   ],
+   "campaigns": [
+    {
+     "id": "c-sms-voice-retirement",
+     "name": "Microsoft-provided SMS and voice MFA retirement"
+    }
+   ],
+   "verdict": "newer"
+  },
+  "MC1540327": {
+   "says": [
+    "2027-02-01",
+    "2027-07-01"
+   ],
+   "others": [
+    {
+     "date": "2027-02-15",
+     "src": "MC1536049",
+     "text": "We expect rollout to begin and complete in February 2027.",
+     "post": "2026-11-03",
+     "later": false,
+     "link": "https://mc.merill.net/message/MC1536049"
+    },
+    {
+     "date": "2027-03-22",
+     "src": "MC1536049",
+     "text": "Message Center action-required date 22 March 2027 (50 days after the 1 February 2027 rollout start)",
+     "post": "2026-11-03",
+     "later": false,
+     "link": "https://deltapulse.app/item/MC1536049"
+    }
+   ],
+   "moved": [],
+   "newer": [
+    {
+     "id": "MC1550537",
+     "date": "2026-11-12",
+     "title": "Prepare custom authentication strengths for SMS and voice retirement"
+    }
+   ],
+   "why": [
+    "Entra keeps switching off SMS first-factor sign-in in tenants that do not use it, now until the end of December 2026 (was end of November)"
+   ],
+   "campaigns": [
+    {
+     "id": "c-sms-voice-retirement",
+     "name": "Microsoft-provided SMS and voice MFA retirement"
+    }
+   ],
+   "verdict": "differs"
+  },
+  "MC1550537": {
+   "says": [
+    "2027-02-01",
+    "2027-07-01"
+   ],
+   "others": [
+    {
+     "date": "2027-02-15",
+     "src": "MC1536049",
+     "text": "We expect rollout to begin and complete in February 2027.",
+     "post": "2026-11-03",
+     "later": false,
+     "link": "https://mc.merill.net/message/MC1536049"
+    },
+    {
+     "date": "2027-03-22",
+     "src": "MC1536049",
+     "text": "Message Center action-required date 22 March 2027 (50 days after the 1 February 2027 rollout start)",
+     "post": "2026-11-03",
+     "later": false,
+     "link": "https://deltapulse.app/item/MC1536049"
+    }
+   ],
+   "moved": [],
+   "newer": [],
+   "why": [
+    "Entra keeps switching off SMS first-factor sign-in in tenants that do not use it, now until the end of December 2026 (was end of November)"
+   ],
+   "campaigns": [
+    {
+     "id": "c-sms-voice-retirement",
+     "name": "Microsoft-provided SMS and voice MFA retirement"
     }
    ],
    "verdict": "differs"
