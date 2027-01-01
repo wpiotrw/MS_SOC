@@ -148,7 +148,7 @@
     "Inventory today: list apps with federated credentials and their issuers - the restriction will act on them"
    ],
    "basis": "name",
-   "checked": "2026-12-17",
+   "checked": "2027-01-01",
    "articles": [
     {
      "title": "terraform-provider-microsoft365 - scripts/powershell/applications/config/policy-comprehensive.json",
@@ -159,13 +159,37 @@
      "key": "deploymenttheory",
      "says": "A tenant app management policy JSON lists applicationRestrictions.federatedIdentityCredentials as null, next to audiences, redirectUris and trustedSubjectNameAndIssuers (also null).",
      "kind": "code-tool"
+    },
+    {
+     "title": "AppFederatedCredentialIssuers.ReadWrite.All (Graph permissions explorer)",
+     "url": "https://graphpermissions.merill.net/permission/AppFederatedCredentialIssuers.ReadWrite.All.md",
+     "by": "Merill Fernando",
+     "date": "",
+     "rel": "feature",
+     "key": "merill-fci",
+     "kind": "graph-reference",
+     "says": "A Microsoft Graph permission (admin consent required) to manage trusted federated credential issuers, which its description says can restrict which identity providers must be used when configuring federated identity credentials. It lists no API yet and does not name the app management policy."
+    },
+    {
+     "title": "Application management policies in Microsoft Entra ID: what they do and how to set them",
+     "url": "https://www.coreview.com/intelligence-labs/application-management-policies-in-microsoft-entra-id-what-they-do-and-how-to-set-them",
+     "by": "Roberto D'Andrea (CoreView)",
+     "date": "2026-12-17",
+     "rel": "feature",
+     "key": "coreview-amp",
+     "kind": "community-blog",
+     "says": "Writes that application management policies don't cover federated credentials and advises monitoring federated credentials alongside secrets and certificates, since one trusting an attacker's identity provider needs no secret - the gap this new restriction's name points at."
     }
    ],
    "by": "morning routine",
    "searched": [
     "appManagementApplicationConfiguration federatedIdentityCredentials trustedSubjectNameAndIssuers app management policy (Microsoft Learn MCP search)",
     "\"trustedSubjectNameAndIssuers\" OR \"federatedIdentityCredentials\" applicationRestrictions app management policy (WebSearch, 2 Dec 2026: only the 2023 trusted CA post, the federated credential considerations page and the tenantAppManagementPolicy reference)",
-    "app management policy \"federatedIdentityCredentials\" restriction applicationRestrictions issuer (WebSearch, 17 Dec 2026: only the documented appManagementPolicy, tenantAppManagementPolicy and federated identity credential pages; none names this restriction)"
+    "app management policy \"federatedIdentityCredentials\" restriction applicationRestrictions issuer (WebSearch, 17 Dec 2026: only the documented appManagementPolicy, tenantAppManagementPolicy and federated identity credential pages; none names this restriction)",
+    "\"trustedSubjectNameAndIssuers\" OR \"federatedIdentityCredentials\" appManagementPolicy applicationRestrictions 2026 (WebSearch, 1 Jan 2027: new - the AppFederatedCredentialIssuers.ReadWrite.All permission page and a CoreView post of 17 Dec 2026; still no documentation of the property)"
+   ],
+   "caveats": [
+    "Permission AppFederatedCredentialIssuers.ReadWrite.All (trusted federated credential issuers) appeared without an API; whether this restriction uses those issuers is not published."
    ]
   },
   "appManagementApplicationConfiguration|trustedSubjectNameAndIssuers": {
@@ -176,7 +200,7 @@
     "Inventory today: which apps use certificates, from which issuers"
    ],
    "basis": "name",
-   "checked": "2026-12-17",
+   "checked": "2027-01-01",
    "articles": [
     {
      "title": "Introducing Trusted Certificate Authorities (public preview) in App management policy",
@@ -233,7 +257,8 @@
    "searched": [
     "appManagementApplicationConfiguration federatedIdentityCredentials trustedSubjectNameAndIssuers app management policy (Microsoft Learn MCP search)",
     "\"trustedSubjectNameAndIssuers\" OR \"federatedIdentityCredentials\" applicationRestrictions app management policy (WebSearch, 2 Dec 2026: only the 2023 trusted CA post, the federated credential considerations page and the tenantAppManagementPolicy reference)",
-    "\"trustedSubjectNameAndIssuers\" app management policy (WebSearch, 17 Dec 2026: only the 2023 Trusted Certificate Authorities post; nothing names this property)"
+    "\"trustedSubjectNameAndIssuers\" app management policy (WebSearch, 17 Dec 2026: only the 2023 Trusted Certificate Authorities post; nothing names this property)",
+    "\"trustedSubjectNameAndIssuers\" OR \"federatedIdentityCredentials\" appManagementPolicy applicationRestrictions 2026 (WebSearch, 1 Jan 2027: nothing new for this property; CoreView post of 17 Dec 2026 does not name it)"
    ]
   },
   "appManagementServicePrincipalConfiguration|credentials": {
@@ -416,12 +441,13 @@
     "Watch our policies: a non-null userFilter would mean someone set it through Graph before the portal shows it"
    ],
    "basis": "name",
-   "checked": "2026-12-17",
+   "checked": "2027-01-01",
    "by": "morning routine",
    "searched": [
     "Conditional Access \"userFilter\" conditions users Graph (WebSearch)",
     "Conditional Access filter for users custom security attributes userFilter (Microsoft Learn MCP search)",
-    "\"userFilter\" Conditional Access conditions users filter for users (WebSearch + Microsoft Learn MCP, 17 Dec 2026: the beta conditionalAccessUsers reference still lists eight properties and no userFilter; Learn documents filters only for devices, applications and agents)"
+    "\"userFilter\" Conditional Access conditions users filter for users (WebSearch + Microsoft Learn MCP, 17 Dec 2026: the beta conditionalAccessUsers reference still lists eight properties and no userFilter; Learn documents filters only for devices, applications and agents)",
+    "Conditional Access \"userFilter\" \"filter for users\" Graph policy conditions users (WebSearch, 1 Jan 2027: only the conditionalAccessUsers references and device filters; Mondoo MQL docs list no userFilter)"
    ],
    "articles": [
     {
