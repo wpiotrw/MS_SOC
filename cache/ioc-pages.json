@@ -433,6 +433,16 @@
 "iocs": [],
 "read": "2026-12-26"
 },
+"https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html": {
+"iocs": [
+[
+"ip",
+"149.88.98.71",
+"In the text: Foxit has released an emergency hotfix for the Foxit Admin Console vulnerability.\" Foxit also noted that the hotfix does not revoke existing credentials, requiring Admin Console cu"
+]
+],
+"read": "2027-01-01"
+},
 "https://www.bleepingcomputer.com/news/security/cisa-warns-of-actively-exploited-microsoft-azure-vulnerability/": {
 "iocs": [],
 "read": "2026-12-26"
@@ -3766,7 +3776,7 @@
 },
 "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/": {
 "iocs": [],
-"read": "2026-12-24"
+"read": "2027-01-01"
 },
 "https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks/": {
 "iocs": [],
