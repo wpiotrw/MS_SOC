@@ -1,0 +1,22 @@
+// title: Defender alerts on suspicious service principal sign-ins in the last 30 days, with the IP addresses and applications they name
+// date: 2026-12-31
+// product: Defender XDR
+// tables: AlertEvidence, AlertInfo
+// purpose: AlertInfo rows whose title names a service principal sign-in, joined to the IP addresses, applications and OAuth application ids in AlertEvidence. Microsoft does not print the exact titles, so they are matched on words; confirm the titles in your tenant. Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-alertevidence-table
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 31 Dec 2026 - Defender alerts on suspicious service principal sign-ins in the last 30 days, with the IP addresses and applications they name (Defender XDR advanced hunting)
+// Tables: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-alertinfo-table and https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-alertevidence-table
+// Microsoft Security Blog, 30 Dec 2026 names two Defender alerts: failed service principal sign-ins across multiple applications from a suspicious IP, and suspicious service principal sign-ins from threat-associated IPs.
+// The exact alert titles are not printed there, so titles are matched on words; confirm the titles your tenant shows. Not run against a tenant in this pass.
+AlertInfo
+| where Timestamp > ago(30d)
+| where Title has "service principal" and Title has_any ("sign-in", "sign in", "signin")
+| join kind=leftouter (
+    AlertEvidence
+    | where Timestamp > ago(30d)
+    | summarize IPs = make_set_if(RemoteIP, isnotempty(RemoteIP), 20), Apps = make_set_if(Application, isnotempty(Application), 10),
+                OAuthApps = make_set_if(OAuthApplicationId, isnotempty(OAuthApplicationId), 10), Entities = make_set(EntityType, 10) by AlertId
+  ) on AlertId
+| project Timestamp, AlertId, Title, Severity, ServiceSource, DetectionSource, IPs, Apps, OAuthApps, Entities
+| order by Timestamp desc

@@ -1,0 +1,36 @@
+// title: Detection 2: Unauthorized RMM Tool Execution Outside Managed Software Inventory
+// date: 2027-01-01
+// product: Defender for Endpoint
+// tables: DeviceProcessEvents
+// purpose: From the article: Detection Engineering Brief - Friday, January 1, 2027
+// source: https://devsecopsdadattack.com/2027-01-01-detection-engineering-brief-friday-january-1-2027/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let rmm_processes = dynamic([
+    "ScreenConnect.ClientService.exe",
+    "ScreenConnect.WindowsClient.exe",
+    "ScreenConnect.WindowsBackstageShell.exe",
+    "AnyDesk.exe"
+]);
+let managed_paths = dynamic([
+    @"C:\Program Files\ScreenConnect",
+    @"C:\Program Files (x86)\ScreenConnect",
+    @"C:\Program Files\AnyDesk",
+    @"C:\Program Files (x86)\AnyDesk"
+]);
+DeviceProcessEvents
+| where Timestamp > ago(14d)
+| where FileName has_any (rmm_processes)
+| where not (FolderPath has_any (managed_paths))
+| summarize
+    FirstSeen = min(Timestamp),
+    LastSeen = max(Timestamp),
+    ExecutionCount = count(),
+    Accounts = make_set(AccountName, 10),
+    FolderPaths = make_set(FolderPath, 10),
+    Hashes = make_set(SHA256, 5),
+    CommandLines = make_set(ProcessCommandLine, 5),
+    InitiatingProcesses = make_set(InitiatingProcessFileName, 5)
+    by DeviceName, FileName
+| order by FirstSeen desc

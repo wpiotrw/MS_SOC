@@ -1,0 +1,25 @@
+// title: Security info registered from an IP the user had not signed in from (Microsoft Sentinel)
+// date: 2027-01-01
+// product: Entra
+// tables: AADNonInteractiveUserSignInLogs, AuditLogs, SigninLogs
+// purpose: Threat Research: Three Microsoft 365 attacks with no exploit: ClickFix session-cookie theft, a standard user's owned app turned into Global Admin, and EvilTokens device code phishing (Huntress)
+// source: https://www.huntress.com/blog/three-attacks-zero-exploits-microsoft-365
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Three Attacks, Zero Exploits (Huntress, 25 Nov 2026) - security info registered from an IP the user never signed in from in the 14 days before (the attacker enrolls their own MFA)
+// Microsoft Sentinel - Entra diagnostic categories AuditLogs + SignInLogs + NonInteractiveUserSignInLogs
+let lookback = 7d;
+let regs = AuditLogs
+| where TimeGenerated > ago(lookback)
+| where OperationName == "User registered security info"
+| extend UPN = tolower(tostring(InitiatedBy.user.userPrincipalName)), IP = tostring(InitiatedBy.user.ipAddress)
+| where isnotempty(UPN) and isnotempty(IP)
+| project TimeGenerated, UPN, IP, ResultReason;
+let known = union SigninLogs, AADNonInteractiveUserSignInLogs
+| where TimeGenerated between (ago(lookback + 14d) .. ago(lookback))
+| where ResultType == "0"
+| summarize by UPN = tolower(UserPrincipalName), IP = IPAddress;
+regs
+| join kind=leftanti known on UPN, IP
+| order by TimeGenerated desc

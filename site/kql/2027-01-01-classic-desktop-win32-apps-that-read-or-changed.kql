@@ -1,0 +1,19 @@
+// title: Classic desktop (Win32) apps that read or changed camera, microphone or location consent in the registry over 14 days, by device and app
+// date: 2027-01-01
+// product: Defender for Endpoint
+// tables: DeviceRegistryEvents
+// purpose: Registry value changes under CapabilityAccessManager\ConsentStore for webcam, microphone and location, summarised by device, capability and the process that wrote them; writes by SystemSettings.exe and svchost.exe are separated from everything else. Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceregistryevents-table
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 1 Jan 2027 - camera, microphone and location consent changes for classic desktop apps (Defender XDR advanced hunting)
+// Table: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceregistryevents-table
+// The ConsentStore key path is the Windows location for capability consent; Microsoft's per-app Win32 consent rollout may add values. Not run against a tenant in this pass.
+DeviceRegistryEvents
+| where Timestamp > ago(14d)
+| where RegistryKey has @"CapabilityAccessManager\ConsentStore"
+| extend Capability = extract(@"ConsentStore\\([^\\]+)", 1, RegistryKey)
+| where Capability in~ ("webcam", "microphone", "location")
+| extend Writer = iff(InitiatingProcessFileName in~ ("SystemSettings.exe", "svchost.exe"), "Windows settings or service", InitiatingProcessFileName)
+| summarize Changes = count(), LastSeen = max(Timestamp), Keys = make_set(RegistryKey, 5), Values = make_set(RegistryValueData, 5)
+    by DeviceName, Capability, Writer, InitiatingProcessAccountName
+| order by Writer asc, LastSeen desc

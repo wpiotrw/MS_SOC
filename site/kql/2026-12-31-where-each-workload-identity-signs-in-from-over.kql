@@ -1,0 +1,19 @@
+// title: Where each workload identity signs in from over 14 days, and whether Conditional Access for workload identities applied to it
+// date: 2026-12-31
+// product: Entra
+// tables: AADServicePrincipalSignInLogs
+// purpose: Per service principal: sign-ins, failures, distinct IP addresses, countries from LocationDetails, the resources reached and the ConditionalAccessStatus values seen; identities with no applied policy first. Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 31 Dec 2026 - where each workload identity signs in from, and whether Conditional Access for workload identities applied (Microsoft Sentinel / Log Analytics)
+// Table: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs
+// Microsoft Security Blog, 30 Dec 2026: use Conditional Access for workload identities to limit sign-in locations for single-tenant applications. Not run against a tenant in this pass.
+AADServicePrincipalSignInLogs
+| where TimeGenerated > ago(14d)
+| extend Country = tostring(parse_json(LocationDetails).countryOrRegion)
+| summarize SignIns = count(), Failures = countif(ResultType != "0"), IPs = dcount(IPAddress), Countries = make_set(Country, 10),
+            SampleIPs = make_set(IPAddress, 10), CAStatus = make_set(ConditionalAccessStatus, 3), Resources = make_set(ResourceDisplayName, 5),
+            LastSeen = max(TimeGenerated)
+    by ServicePrincipalName, ServicePrincipalId, AppId
+| extend CAApplied = set_has_element(CAStatus, "success") or set_has_element(CAStatus, "failure")
+| order by CAApplied asc, IPs desc, SignIns desc

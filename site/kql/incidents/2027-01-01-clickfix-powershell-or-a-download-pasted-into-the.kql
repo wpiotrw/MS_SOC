@@ -1,0 +1,18 @@
+// title: ClickFix: PowerShell or a download pasted into the Run dialog (Defender XDR)
+// date: 2027-01-01
+// product: Defender for Endpoint
+// tables: DeviceRegistryEvents
+// purpose: Threat Research: Three Microsoft 365 attacks with no exploit: ClickFix session-cookie theft, a standard user's owned app turned into Global Admin, and EvilTokens device code phishing (Huntress)
+// source: https://www.huntress.com/blog/three-attacks-zero-exploits-microsoft-365
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Three Attacks, Zero Exploits (Huntress, 25 Nov 2026) - ClickFix: a command pasted into the Run dialog (Win+R) that starts PowerShell or a download
+// Defender XDR advanced hunting; Microsoft Defender for Endpoint (DeviceRegistryEvents)
+DeviceRegistryEvents
+| where Timestamp > ago(30d)
+| where ActionType == "RegistryValueSet"
+| where RegistryKey has @"\Explorer\RunMRU"
+| where RegistryValueData has_any ("powershell", "pwsh", "mshta", "curl", "iwr", "irm", "Invoke-WebRequest", "-enc")
+| project Timestamp, DeviceName, InitiatingProcessAccountName, RegistryValueName, RegistryValueData, ReportId
+| order by Timestamp desc

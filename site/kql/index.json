@@ -1,5 +1,153 @@
 [
  {
+  "file": "incidents/2027-01-01-security-info-registered-from-an-ip-the-user.kql",
+  "title": "Security info registered from an IP the user had not signed in from (Microsoft Sentinel)",
+  "date": "2027-01-01",
+  "product": "Entra",
+  "tables": [
+   "AADNonInteractiveUserSignInLogs",
+   "AuditLogs",
+   "SigninLogs"
+  ],
+  "purpose": "Threat Research: Three Microsoft 365 attacks with no exploit: ClickFix session-cookie theft, a standard user's owned app turned into Global Admin, and EvilTokens device code phishing (Huntress)",
+  "source": "https://www.huntress.com/blog/three-attacks-zero-exploits-microsoft-365",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-three-attacks-zero-exploits-in-microsoft-2026-11-25"
+ },
+ {
+  "file": "incidents/2027-01-01-clickfix-powershell-or-a-download-pasted-into-the.kql",
+  "title": "ClickFix: PowerShell or a download pasted into the Run dialog (Defender XDR)",
+  "date": "2027-01-01",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceRegistryEvents"
+  ],
+  "purpose": "Threat Research: Three Microsoft 365 attacks with no exploit: ClickFix session-cookie theft, a standard user's owned app turned into Global Admin, and EvilTokens device code phishing (Huntress)",
+  "source": "https://www.huntress.com/blog/three-attacks-zero-exploits-microsoft-365",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-three-attacks-zero-exploits-in-microsoft-2026-11-25"
+ },
+ {
+  "file": "incidents/2027-01-01-a-user-adds-a-secret-to-an-app.kql",
+  "title": "A user adds a secret to an app, then the app assigns a directory role within a day (Microsoft Sentinel)",
+  "date": "2027-01-01",
+  "product": "Entra",
+  "tables": [
+   "AuditLogs"
+  ],
+  "purpose": "Threat Research: Three Microsoft 365 attacks with no exploit: ClickFix session-cookie theft, a standard user's owned app turned into Global Admin, and EvilTokens device code phishing (Huntress)",
+  "source": "https://www.huntress.com/blog/three-attacks-zero-exploits-microsoft-365",
+  "kind": "incident-note",
+  "author": "Threat Research analysis (the morning analysis)",
+  "incident": "auto-three-attacks-zero-exploits-in-microsoft-2026-11-25"
+ },
+ {
+  "file": "articles/2027-01-01-detection-5-high-volume-toolshell-pattern-http-requests.kql",
+  "title": "Detection 5: High-Volume ToolShell-Pattern HTTP Requests from Single Source IP Against Web Services",
+  "date": "2027-01-01",
+  "product": "Sentinel",
+  "tables": [
+   "CommonSecurityLog"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Friday, January 1, 2027",
+  "source": "https://devsecopsdadattack.com/2027-01-01-detection-engineering-brief-friday-january-1-2027/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2027-01-01-detection-engineering-brief-friday-january-1-2027/"
+ },
+ {
+  "file": "articles/2027-01-01-detection-4-non-browser-process-connecting-to-known.kql",
+  "title": "Detection 4: Non-Browser Process Connecting to Known LOLC2 Dead Drop Services",
+  "date": "2027-01-01",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Friday, January 1, 2027",
+  "source": "https://devsecopsdadattack.com/2027-01-01-detection-engineering-brief-friday-january-1-2027/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2027-01-01-detection-engineering-brief-friday-january-1-2027/"
+ },
+ {
+  "file": "articles/2027-01-01-detection-3-non-browser-process-connecting-to-blockchain.kql",
+  "title": "Detection 3: Non-Browser Process Connecting to Blockchain RPC Endpoints for C2 Retrieval",
+  "date": "2027-01-01",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Friday, January 1, 2027",
+  "source": "https://devsecopsdadattack.com/2027-01-01-detection-engineering-brief-friday-january-1-2027/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2027-01-01-detection-engineering-brief-friday-january-1-2027/"
+ },
+ {
+  "file": "articles/2027-01-01-detection-2-unauthorized-rmm-tool-execution-outside-managed.kql",
+  "title": "Detection 2: Unauthorized RMM Tool Execution Outside Managed Software Inventory",
+  "date": "2027-01-01",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Friday, January 1, 2027",
+  "source": "https://devsecopsdadattack.com/2027-01-01-detection-engineering-brief-friday-january-1-2027/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2027-01-01-detection-engineering-brief-friday-january-1-2027/"
+ },
+ {
+  "file": "articles/2027-01-01-detection-1-rmm-tool-spawning-suspicious-child-processes.kql",
+  "title": "Detection 1: RMM Tool Spawning Suspicious Child Processes",
+  "date": "2027-01-01",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Friday, January 1, 2027",
+  "source": "https://devsecopsdadattack.com/2027-01-01-detection-engineering-brief-friday-january-1-2027/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2027-01-01-detection-engineering-brief-friday-january-1-2027/"
+ },
+ {
+  "file": "2027-01-01-licence-assignments-made-by-a-service-rather-than.kql",
+  "title": "Licence assignments made by a service rather than an administrator over 14 days, Power Apps and Power Platform plans first",
+  "date": "2027-01-01",
+  "product": "Entra",
+  "tables": [
+   "AuditLogs"
+  ],
+  "purpose": "'Change user license' and 'Update user' audit events that carry a licence change, split by whether a user or an application initiated them, with the target user and the plan names found in the modified properties. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
+  "kind": "brief"
+ },
+ {
+  "file": "2027-01-01-global-secure-access-clients-on-macos-by-client.kql",
+  "title": "Global Secure Access clients on macOS by client version over 14 days, with devices still below 1.1.26090806",
+  "date": "2027-01-01",
+  "product": "Microsoft 365",
+  "tables": [],
+  "purpose": "One row per macOS device seen in Global Secure Access traffic over 14 days, with the newest client version (AgentVersion), operating system version, users and last traffic time, flagged when the version is below 1.1.26090806. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/networkaccesstraffic",
+  "kind": "brief"
+ },
+ {
+  "file": "2027-01-01-classic-desktop-win32-apps-that-read-or-changed.kql",
+  "title": "Classic desktop (Win32) apps that read or changed camera, microphone or location consent in the registry over 14 days, by device and app",
+  "date": "2027-01-01",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceRegistryEvents"
+  ],
+  "purpose": "Registry value changes under CapabilityAccessManager\\ConsentStore for webcam, microphone and location, summarised by device, capability and the process that wrote them; writes by SystemSettings.exe and svchost.exe are separated from everything else. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceregistryevents-table",
+  "kind": "brief"
+ },
+ {
   "file": "incidents/2026-12-31-sign-ins-from-the-five-campaign-datacenter-ips.kql",
   "title": "Sign-ins from the five campaign datacenter IPs, interactive and non-interactive, labelled by named location (Microsoft Sentinel)",
   "date": "2026-12-31",
@@ -128,6 +276,43 @@
   "link": "https://devsecopsdadattack.com/2026-12-31-detection-engineering-brief-thursday-december-31-2026/"
  },
  {
+  "file": "2026-12-31-where-each-workload-identity-signs-in-from-over.kql",
+  "title": "Where each workload identity signs in from over 14 days, and whether Conditional Access for workload identities applied to it",
+  "date": "2026-12-31",
+  "product": "Entra",
+  "tables": [
+   "AADServicePrincipalSignInLogs"
+  ],
+  "purpose": "Per service principal: sign-ins, failures, distinct IP addresses, countries from LocationDetails, the resources reached and the ConditionalAccessStatus values seen; identities with no applied policy first. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-31-service-principals-and-app-registrations-deleted-since-17.kql",
+  "title": "Service principals and app registrations deleted since 17 December - configuration and evidence gone - next to those only disabled, with who did it",
+  "date": "2026-12-31",
+  "product": "Entra",
+  "tables": [
+   "AuditLogs"
+  ],
+  "purpose": "Delete and hard-delete operations on service principals and applications, plus service principal updates that set AccountEnabled to false, since 17 December 2026, one row per object with the operations and actors. A deleted row means the configuration Microsoft asks you to keep is gone. Not run agai",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
+  "kind": "brief"
+ },
+ {
+  "file": "2026-12-31-defender-alerts-on-suspicious-service-principal-sign-ins.kql",
+  "title": "Defender alerts on suspicious service principal sign-ins in the last 30 days, with the IP addresses and applications they name",
+  "date": "2026-12-31",
+  "product": "Defender XDR",
+  "tables": [
+   "AlertEvidence",
+   "AlertInfo"
+  ],
+  "purpose": "AlertInfo rows whose title names a service principal sign-in, joined to the IP addresses, applications and OAuth application ids in AlertEvidence. Microsoft does not print the exact titles, so they are matched on words; confirm the titles in your tenant. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-alertevidence-table",
+  "kind": "brief"
+ },
+ {
   "file": "articles/2026-12-30-detection-5-high-frequency-http-error-responses-from.kql",
   "title": "Detection 5: High-Frequency HTTP Error Responses from Single Source IP Against Internet-Facing Endpoints",
   "date": "2026-12-30",
@@ -210,7 +395,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-disruptionandresponseevents-table",
   "kind": "brief",
   "reused": [
-   "2026-12-31"
+   "2026-12-31",
+   "2027-01-01"
   ]
  },
  {
@@ -226,7 +412,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-disruptionandresponseevents-table",
   "kind": "brief",
   "reused": [
-   "2026-12-31"
+   "2026-12-31",
+   "2027-01-01"
   ]
  },
  {
@@ -241,7 +428,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwareinventory-table",
   "kind": "brief",
   "reused": [
-   "2026-12-31"
+   "2026-12-31",
+   "2027-01-01"
   ]
  },
  {
@@ -328,7 +516,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-30",
-   "2026-12-31"
+   "2026-12-31",
+   "2027-01-01"
   ]
  },
  {
@@ -345,7 +534,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-30",
-   "2026-12-31"
+   "2026-12-31",
+   "2027-01-01"
   ]
  },
  {
@@ -361,7 +551,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-30",
-   "2026-12-31"
+   "2026-12-31",
+   "2027-01-01"
   ]
  },
  {
@@ -376,7 +567,8 @@
   "reused": [
    "2026-12-29",
    "2026-12-30",
-   "2026-12-31"
+   "2026-12-31",
+   "2027-01-01"
   ]
  },
  {
@@ -391,7 +583,8 @@
   "reused": [
    "2026-12-29",
    "2026-12-30",
-   "2026-12-31"
+   "2026-12-31",
+   "2027-01-01"
   ]
  },
  {
@@ -406,7 +599,8 @@
   "reused": [
    "2026-12-29",
    "2026-12-30",
-   "2026-12-31"
+   "2026-12-31",
+   "2027-01-01"
   ]
  },
  {

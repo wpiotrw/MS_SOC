@@ -1,0 +1,22 @@
+// title: Licence assignments made by a service rather than an administrator over 14 days, Power Apps and Power Platform plans first
+// date: 2027-01-01
+// product: Entra
+// tables: AuditLogs
+// purpose: 'Change user license' and 'Update user' audit events that carry a licence change, split by whether a user or an application initiated them, with the target user and the plan names found in the modified properties. Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 1 Jan 2027 - licence assignments initiated by a service (Microsoft Sentinel / Log Analytics)
+// Table: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs
+// MC1598761: Power Apps Premium auto-claim assigns licences to users who launch apps. Not run against a tenant in this pass.
+AuditLogs
+| where TimeGenerated > ago(14d)
+| where OperationName in~ ("Change user license", "Update user")
+| mv-expand Target = TargetResources
+| mv-expand Prop = Target.modifiedProperties
+| where tostring(Prop.displayName) in~ ("AssignedLicense", "AssignedPlan", "LicenseAssignmentDetail")
+| extend InitiatedByApp = tostring(InitiatedBy.app.displayName), InitiatedByUser = tostring(InitiatedBy.user.userPrincipalName)
+| extend Initiator = iff(isnotempty(InitiatedByUser), strcat("user: ", InitiatedByUser), strcat("app: ", InitiatedByApp))
+| extend PowerPlatform = tostring(Prop.newValue) has_any ("POWERAPPS", "POWER_APPS", "FLOW", "DYN365")
+| summarize Changes = count(), LastSeen = max(TimeGenerated), Targets = make_set(tostring(Target.userPrincipalName), 10)
+    by Initiator, PowerPlatform, OperationName
+| order by PowerPlatform desc, Changes desc

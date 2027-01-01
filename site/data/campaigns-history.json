@@ -324,7 +324,6 @@
 "status":"No date",
 "members":[
 "MC1448373",
-"item:MC1448373",
 "MC1469551"
 ],
 "log":[
@@ -3535,6 +3534,14 @@
 "date":"2026-12-02",
 "group":"community",
 "found":"2026-12-02"
+},
+"https://www.microsoft.com/microsoft-365/roadmap?id=582810":{
+"title":"Dynamics 365 Contact Center: Unlock deeper insights with additional metrics and reporting capabilities in real time streaming analytics",
+"link":"https://www.microsoft.com/microsoft-365/roadmap?id=582810",
+"source":"Microsoft 365 Roadmap",
+"date":"2026-12-29",
+"group":"community",
+"found":"2027-01-01"
 }
 },
 "final":"2026-12-15",
@@ -5751,22 +5758,6 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2026-12-30",
-"text":"early February 2026."
-},
-{
-"src":"MC1182696",
-"key":"#0",
-"was":"Jul 2027",
-"now":"Feb 2027",
-"seen":"2026-12-30",
-"text":"February 2027."
-},
-{
-"src":"MC1182696",
-"key":"early#0",
-"was":"early Dec 2026",
-"now":"early Feb 2026",
 "seen":"2026-12-31",
 "text":"early February 2026."
 },
@@ -5872,6 +5863,22 @@
 "was":"Jul 2027",
 "now":"Feb 2027",
 "seen":"2026-12-31",
+"text":"February 2027."
+},
+{
+"src":"MC1182696",
+"key":"early#0",
+"was":"early Dec 2026",
+"now":"early Feb 2026",
+"seen":"2027-01-01",
+"text":"early February 2026."
+},
+{
+"src":"MC1182696",
+"key":"#0",
+"was":"Jul 2027",
+"now":"Feb 2027",
+"seen":"2027-01-01",
 "text":"February 2027."
 },
 {
@@ -7446,85 +7453,6 @@
 "tech":"Copilot",
 "posts":[
 "MC1595002"
-]
-},
-"c-mc1597155":{
-"firstSeen":"2026-12-17",
-"lastSeen":"2027-01-01",
-"name":"Microsoft 365 profile cards lose their LinkedIn sections, including the LinkedIn tab, with effect from 17…",
-"status":"Recently closed",
-"members":[
-"item:MC1597155"
-],
-"log":[
-{
-"date":"2026-12-17",
-"id":"MC1597155",
-"what":"Entered the brief (New)",
-"before":"",
-"after":"Microsoft 365 profile cards lose their LinkedIn sections, including the LinkedIn tab, with effect from 17 December 2026",
-"title":"Microsoft 365 profile cards lose their LinkedIn sections, including the LinkedIn tab, with effect from 17 December 2026",
-"link":"https://deltapulse.app/item/MC1597155"
-}
-],
-"milestones":{
-"MC1597155|no act by date stated by microsoft the retirement completed #0":{
-"date":"2026-12-17",
-"label":"17 Dec 2026",
-"text":"no act-by date stated by Microsoft; the retirement completed on 17 December 2026"
-}
-},
-"moves":[],
-"materials":{
-"https://mc.merill.net/message/MC1597155":{
-"title":"Retiring the LinkedIn sections from the Microsoft 365 profile card",
-"link":"https://mc.merill.net/message/MC1597155",
-"source":"Message Center",
-"id":"MC1597155",
-"date":"2026-12-17",
-"updated":"2026-12-17",
-"group":"microsoft",
-"found":"2026-12-17"
-},
-"https://deltapulse.app/item/MC1597155":{
-"title":"Retiring the LinkedIn sections from the Microsoft 365 profile card",
-"link":"https://deltapulse.app/item/MC1597155",
-"source":"Main list source",
-"id":"MC1597155",
-"date":"2026-12-17",
-"group":"microsoft",
-"found":"2026-12-17"
-},
-"https://mc.merill.net/message/MC1596381":{
-"title":"MC1596381: Microsoft 365: Retirement of Highlights, Messages, and Files in profile cards",
-"link":"https://mc.merill.net/message/MC1596381",
-"source":"MC - Merill",
-"date":"2026-12-16",
-"group":"community",
-"found":"2026-12-18"
-},
-"https://office365itpros.com/2026/12/18/linkedin-info-user-profile/?utm_source=rss&utm_medium=rss&utm_campaign=linkedin-info-user-profile":{
-"title":"LinkedIn Content Removed from Microsoft 365 User Profile Card",
-"link":"https://office365itpros.com/2026/12/18/linkedin-info-user-profile/?utm_source=rss&utm_medium=rss&utm_campaign=linkedin-info-user-profile",
-"source":"Office 365 IT Pros",
-"date":"2026-12-18",
-"group":"community",
-"found":"2026-12-18"
-},
-"https://office365itpros.com/2026/12/18/linkedin-info-user-profile/?utm_medium=rss":{
-"title":"LinkedIn Content Removed from Microsoft 365 User Profile Card",
-"link":"https://office365itpros.com/2026/12/18/linkedin-info-user-profile/?utm_medium=rss",
-"source":"Office 365 IT Pros",
-"date":"2026-12-18",
-"group":"community",
-"found":"2026-12-22"
-}
-},
-"final":"2026-12-17",
-"type":"Retirement",
-"tech":"Microsoft 365",
-"posts":[
-"MC1597155"
 ]
 },
 "c-item-entra-gsa-cloud-firewall-clients-ga-2026-12-18":{
@@ -9770,6 +9698,22 @@
 "date":"2026-12-31",
 "group":"community",
 "found":"2026-12-31"
+},
+"https://dev.to/caleb_dane/how-to-control-claude-code-codex-and-local-ai-agents-from-your-phone-without-tailscale-ssh-or-3ef3":{
+"title":"How to Control Claude Code, Codex, and Local AI Agents From Your Phone Without Tailscale, SSH, or Tmux",
+"link":"https://dev.to/caleb_dane/how-to-control-claude-code-codex-and-local-ai-agents-from-your-phone-without-tailscale-ssh-or-3ef3",
+"source":"NeonTiger12",
+"date":"2027-01-01",
+"group":"community",
+"found":"2027-01-01"
+},
+"https://dev.to/fareshany/who-is-fares-hany-a-software-engineer-building-phone-first-systems-for-egypts-small-shops-45f8":{
+"title":"Who is Fares Hany? A software engineer building phone-first systems for Egypt's small shops",
+"link":"https://dev.to/fareshany/who-is-fares-hany-a-software-engineer-building-phone-first-systems-for-egypts-small-shops-45f8",
+"source":"NeonTiger12",
+"date":"2027-01-01",
+"group":"community",
+"found":"2027-01-01"
 }
 },
 "final":"2027-07-01",
@@ -10618,22 +10562,6 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2026-12-30",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#1",
-"was":"late Jun 2026",
-"now":"late Mar 2026",
-"seen":"2026-12-30",
-"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
-},
-{
-"src":"MC1221452",
-"key":"rollout begins in early and is expected to complete by late#0",
-"was":"early May 2026",
-"now":"early Mar 2026",
 "seen":"2026-12-31",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
@@ -10739,6 +10667,22 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "seen":"2026-12-31",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#0",
+"was":"early May 2026",
+"now":"early Mar 2026",
+"seen":"2027-01-01",
+"text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"src":"MC1221452",
+"key":"rollout begins in early and is expected to complete by late#1",
+"was":"late Jun 2026",
+"now":"late Mar 2026",
+"seen":"2027-01-01",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -23056,6 +23000,36 @@
 "was":"late Jun 2026",
 "now":"late Mar 2026",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
+},
+{
+"day":"2027-01-01",
+"cid":"c-mc1528009",
+"type":"material",
+"name":"Retirement of selected Search Analytics capabilities",
+"group":"community",
+"title":"Dynamics 365 Contact Center: Unlock deeper insights with additional metrics and reporting capabilities in real time streaming analytics",
+"source":"Microsoft 365 Roadmap",
+"link":"https://www.microsoft.com/microsoft-365/roadmap?id=582810"
+},
+{
+"day":"2027-01-01",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"How to Control Claude Code, Codex, and Local AI Agents From Your Phone Without Tailscale, SSH, or Tmux",
+"source":"NeonTiger12",
+"link":"https://dev.to/caleb_dane/how-to-control-claude-code-codex-and-local-ai-agents-from-your-phone-without-tailscale-ssh-or-3ef3"
+},
+{
+"day":"2027-01-01",
+"cid":"c-sms-voice-retirement",
+"type":"material",
+"name":"Microsoft-provided SMS and voice MFA retirement",
+"group":"community",
+"title":"Who is Fares Hany? A software engineer building phone-first systems for Egypt's small shops",
+"source":"NeonTiger12",
+"link":"https://dev.to/fareshany/who-is-fares-hany-a-software-engineer-building-phone-first-systems-for-egypts-small-shops-45f8"
 }
 ],
 "archive":{
@@ -34142,6 +34116,85 @@
 "posts":[
 "MC1293480",
 "MC1574657"
+]
+},
+"c-mc1597155":{
+"firstSeen":"2026-12-17",
+"lastSeen":"2027-01-01",
+"name":"Microsoft 365 profile cards lose their LinkedIn sections, including the LinkedIn tab, with effect from 17…",
+"status":"Archive",
+"members":[
+"item:MC1597155"
+],
+"log":[
+{
+"date":"2026-12-17",
+"id":"MC1597155",
+"what":"Entered the brief (New)",
+"before":"",
+"after":"Microsoft 365 profile cards lose their LinkedIn sections, including the LinkedIn tab, with effect from 17 December 2026",
+"title":"Microsoft 365 profile cards lose their LinkedIn sections, including the LinkedIn tab, with effect from 17 December 2026",
+"link":"https://deltapulse.app/item/MC1597155"
+}
+],
+"milestones":{
+"MC1597155|no act by date stated by microsoft the retirement completed #0":{
+"date":"2026-12-17",
+"label":"17 Dec 2026",
+"text":"no act-by date stated by Microsoft; the retirement completed on 17 December 2026"
+}
+},
+"moves":[],
+"materials":{
+"https://mc.merill.net/message/MC1597155":{
+"title":"Retiring the LinkedIn sections from the Microsoft 365 profile card",
+"link":"https://mc.merill.net/message/MC1597155",
+"source":"Message Center",
+"id":"MC1597155",
+"date":"2026-12-17",
+"updated":"2026-12-17",
+"group":"microsoft",
+"found":"2026-12-17"
+},
+"https://deltapulse.app/item/MC1597155":{
+"title":"Retiring the LinkedIn sections from the Microsoft 365 profile card",
+"link":"https://deltapulse.app/item/MC1597155",
+"source":"Main list source",
+"id":"MC1597155",
+"date":"2026-12-17",
+"group":"microsoft",
+"found":"2026-12-17"
+},
+"https://mc.merill.net/message/MC1596381":{
+"title":"MC1596381: Microsoft 365: Retirement of Highlights, Messages, and Files in profile cards",
+"link":"https://mc.merill.net/message/MC1596381",
+"source":"MC - Merill",
+"date":"2026-12-16",
+"group":"community",
+"found":"2026-12-18"
+},
+"https://office365itpros.com/2026/12/18/linkedin-info-user-profile/?utm_source=rss&utm_medium=rss&utm_campaign=linkedin-info-user-profile":{
+"title":"LinkedIn Content Removed from Microsoft 365 User Profile Card",
+"link":"https://office365itpros.com/2026/12/18/linkedin-info-user-profile/?utm_source=rss&utm_medium=rss&utm_campaign=linkedin-info-user-profile",
+"source":"Office 365 IT Pros",
+"date":"2026-12-18",
+"group":"community",
+"found":"2026-12-18"
+},
+"https://office365itpros.com/2026/12/18/linkedin-info-user-profile/?utm_medium=rss":{
+"title":"LinkedIn Content Removed from Microsoft 365 User Profile Card",
+"link":"https://office365itpros.com/2026/12/18/linkedin-info-user-profile/?utm_medium=rss",
+"source":"Office 365 IT Pros",
+"date":"2026-12-18",
+"group":"community",
+"found":"2026-12-22"
+}
+},
+"final":"2026-12-17",
+"type":"Retirement",
+"tech":"Microsoft 365",
+"posts":[
+"MC1597155"
 ]
 }
 }

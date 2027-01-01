@@ -1,0 +1,52 @@
+// title: Detection 3: Non-Browser Process Connecting to Blockchain RPC Endpoints for C2 Retrieval
+// date: 2027-01-01
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents
+// purpose: From the article: Detection Engineering Brief - Friday, January 1, 2027
+// source: https://devsecopsdadattack.com/2027-01-01-detection-engineering-brief-friday-january-1-2027/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let browser_processes = dynamic([
+    "chrome.exe",
+    "firefox.exe",
+    "msedge.exe",
+    "brave.exe",
+    "opera.exe",
+    "iexplore.exe"
+]);
+let developer_tools = dynamic([
+    "node.exe",
+    "python.exe",
+    "python3",
+    "go.exe"
+]);
+let blockchain_domains = dynamic([
+    "infura.io",
+    "alchemy.com",
+    "moralis.io",
+    "quicknode.pro",
+    "cloudflare-eth.com",
+    "ankr.com",
+    "publicnode.com"
+]);
+DeviceNetworkEvents
+| where Timestamp > ago(7d)
+| where (
+    RemotePort in (8545, 8546)
+    or RemoteUrl has_any (blockchain_domains)
+)
+| where not (InitiatingProcessFileName has_any (browser_processes))
+| where not (InitiatingProcessFileName has_any (developer_tools))
+| project
+    Timestamp,
+    DeviceName,
+    InitiatingProcessAccountName,
+    InitiatingProcessFileName,
+    InitiatingProcessCommandLine,
+    InitiatingProcessSHA256,
+    RemoteUrl,
+    RemotePort,
+    RemoteIP,
+    RemoteIPType
+| order by Timestamp desc

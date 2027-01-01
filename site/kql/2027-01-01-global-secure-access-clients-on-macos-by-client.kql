@@ -1,0 +1,18 @@
+// title: Global Secure Access clients on macOS by client version over 14 days, with devices still below 1.1.26090806
+// date: 2027-01-01
+// product: Microsoft 365
+// tables: 
+// purpose: One row per macOS device seen in Global Secure Access traffic over 14 days, with the newest client version (AgentVersion), operating system version, users and last traffic time, flagged when the version is below 1.1.26090806. Not run against a tenant in this pass.
+// source: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/networkaccesstraffic
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 1 Jan 2027 - Global Secure Access clients on macOS by version (Microsoft Sentinel / Log Analytics)
+// Table: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/networkaccesstraffic
+// Release history: https://learn.microsoft.com/en-us/entra/global-secure-access/reference-macos-client-release-history (1.1.26090806, 29 December 2026). Not run against a tenant in this pass.
+NetworkAccessTraffic
+| where TimeGenerated > ago(14d)
+| where DeviceOperatingSystem has "mac"
+| where isnotempty(AgentVersion)
+| summarize LastSeen = max(TimeGenerated), Versions = make_set(AgentVersion, 5), NewestVersion = max(AgentVersion),
+            OsVersion = take_any(DeviceOperatingSystemVersion), Users = make_set(UserPrincipalName, 5) by DeviceId
+| extend BelowDecemberRelease = parse_version(NewestVersion) < parse_version("1.1.26090806")
+| order by BelowDecemberRelease desc, LastSeen desc

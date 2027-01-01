@@ -1,0 +1,22 @@
+// title: Service principals and app registrations deleted since 17 December - configuration and evidence gone - next to those only disabled, with who did it
+// date: 2026-12-31
+// product: Entra
+// tables: AuditLogs
+// purpose: Delete and hard-delete operations on service principals and applications, plus service principal updates that set AccountEnabled to false, since 17 December 2026, one row per object with the operations and actors. A deleted row means the configuration Microsoft asks you to keep is gone. Not run agai
+// source: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Microsoft SOC Brief 31 Dec 2026 - service principals and app registrations DELETED since 17 December (evidence lost) next to those only disabled (Microsoft Sentinel / Log Analytics)
+// Table: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs
+// Microsoft Security Blog, 30 Dec 2026: disable sign-in for affected service principals rather than deleting them, to preserve configuration and evidence. Not run against a tenant in this pass.
+AuditLogs
+| where TimeGenerated >= datetime(2026-12-17)
+| where OperationName in~ ("Delete service principal", "Hard delete service principal", "Delete application", "Hard Delete application", "Update service principal")
+| mv-expand Target = TargetResources
+| extend ObjectId = tostring(Target.id), Name = tostring(Target.displayName)
+| mv-expand Prop = Target.modifiedProperties
+| extend PropName = tostring(Prop.displayName), NewValue = tostring(Prop.newValue)
+| where OperationName !~ "Update service principal" or (PropName =~ "AccountEnabled" and NewValue has "false")
+| extend Action = iff(OperationName has "delete", "deleted - configuration and evidence gone", "disabled - evidence kept")
+| extend Actor = coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName))
+| summarize When = max(TimeGenerated), Operations = make_set(OperationName, 5), Actors = make_set(Actor, 5) by ObjectId, Name, Action
+| order by Action asc, When desc
