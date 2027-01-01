@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: Programmatically create Azure subscriptions with legacy APIs - Microsoft Cost Management | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/programmatically-create-subscription-preview
-breadcrumb_path: /azure/bread/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/118/azure-cost-management/
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/ebeaa30a-2425-ec11-b6e6-000d3a4f0f84
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure
-ms.suite: office
-adobe-target: true
-learn_banner_products:
-- azure
 description: Learn how to create additional Azure subscriptions programmatically using legacy versions of REST API, Azure CLI, and Azure PowerShell.
-author: mijeffer
-ms.author: mijeffer
-ms.reviewer: mijeffer
-ms.service: cost-management-billing
-ms.subservice: billing
-ms.topic: how-to
-ms.date: 2026-11-24T00:00:00.0000000Z
-ms.custom: devx-track-azurepowershell, devx-track-azurecli
-service.tree.id: b69a7832-2929-4f60-bf9d-c6784a865ed8
-locale: en-us
-document_id: 33d9f022-9527-737e-2743-938eb4c11b55
-document_version_independent_id: 429d5d27-f40f-0143-9a6e-81b7f887000e
-original_content_git_url: https://github.com/MicrosoftDocs/azure-docs-pr/blob/live/articles/cost-management-billing/manage/programmatically-create-subscription-preview.md
-site_name: Docs
-depot_name: Azure.azure-documents
-page_type: conceptual
-interactive_type: azurepowershell,azurecli
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/Azure.azure-documents/{branchName}{pdfName}
-asset_id: cost-management-billing/manage/programmatically-create-subscription-preview
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/cost-management-billing/manage/programmatically-create-subscription-preview.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
+canonicalUrl: https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/programmatically-create-subscription-preview
 platformId: 18d18a14-65da-7b20-0c82-0ef575a13bfa
 ---
 
-# Programmatically create Azure subscriptions with legacy APIs - Microsoft Cost Management | Microsoft Learn
+# Programmatically create Azure subscriptions with legacy APIs - Microsoft Cost Management
 
 This article helps you programmatically create Azure subscriptions using our legacy preview API. In this article, you learn how to create subscriptions programmatically using Azure Resource Manager.
 
@@ -252,13 +206,13 @@ To see a full list of all parameters, see [az account create](/en-us/cli/azure/a
 ### Limitations of Azure Enterprise subscription creation API
 
 - Only Azure Enterprise subscriptions can be created using the API.
-- There's a limit of 5000 subscriptions per enrollment account. After that, more subscriptions for the account can only be created in the Azure portal. If you want to create more subscriptions through the API, create another enrollment account. Canceled and transferred subscriptions count toward the 5000 limit.
+- There's a limit of 5,000 subscriptions per enrollment account. After that, more subscriptions for the account can only be created in the Azure portal. If you want to create more subscriptions through the API, create another enrollment account. Canceled and transferred subscriptions count toward the 5,000 limit.
 - Users who aren't Account Owners, but were added to an enrollment account with Azure RBAC, can't create subscriptions in the Azure portal.
 - You can't select the tenant for the subscription to be created in. The subscription is always created in the home tenant of the Account Owner. To move the subscription to a different tenant, see [change subscription tenant](../../active-directory/fundamentals/active-directory-how-subscriptions-associated-directory).
 
 ## Create subscriptions for an MCA account
 
-Use the information in the following sections to create subscriptions for an MCA account.
+Use the information in the following sections to create subscriptions for an MCA account. There is a limit of 2,000 subscriptions per MCA-E account or 5 per MCA account. Canceled and transferred subscriptions count toward the 2,000 limit.
 
 ### Prerequisites
 

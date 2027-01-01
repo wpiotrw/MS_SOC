@@ -1,57 +1,11 @@
 ---
-layout: Conceptual
 title: View your billing accounts in Azure portal - Microsoft Cost Management | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/view-all-accounts
-breadcrumb_path: /azure/bread/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/118/azure-cost-management/
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/ebeaa30a-2425-ec11-b6e6-000d3a4f0f84
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure
-ms.suite: office
-adobe-target: true
-learn_banner_products:
-- azure
 description: Learn how to view your billing accounts in the Azure portal. See scope information for Enterprise, Microsoft Customer, and Microsoft Partner Agreements.
-author: diberry
-ms.reviewer: jkinma
-ms.service: cost-management-billing
-ms.subservice: billing
-ms.topic: concept-article
-ms.date: 2026-11-18T00:00:00.0000000Z
-ms.author: diberry
-service.tree.id: 95459a4b-434c-4f83-879b-aa5f509fc7fa
-locale: en-us
-document_id: 23040d03-c7f5-1213-6146-8fb6a3d2c8fb
-document_version_independent_id: a55bac65-a49b-eff5-2309-f8a2ae7c094c
-original_content_git_url: https://github.com/MicrosoftDocs/azure-docs-pr/blob/live/articles/cost-management-billing/manage/view-all-accounts.md
-site_name: Docs
-depot_name: Azure.azure-documents
-page_type: conceptual
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/Azure.azure-documents/{branchName}{pdfName}
-asset_id: cost-management-billing/manage/view-all-accounts
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/cost-management-billing/manage/view-all-accounts.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/970f20f1-2f12-4aa9-9c95-c00fe1f5e722
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778
-- https://authoring-docs-microsoft.poolparty.biz/devrel/432c4950-b799-4ed5-93d5-b9b2934edf7d
+canonicalUrl: https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/view-all-accounts
 platformId: 6443b813-fd75-7350-6493-3b6db191d5b6
 ---
 
-# View your billing accounts in Azure portal - Microsoft Cost Management | Microsoft Learn
+# View your billing accounts in Azure portal - Microsoft Cost Management
 
 A billing account is created when you sign up to use Azure. You use your billing account to manage your invoices, payments, and track costs. You can have access to multiple billing accounts. For example, if you signed up for Azure for your personal projects. You could also have access through your organization's Enterprise Agreement or Microsoft Customer Agreement. For each of these scenarios, you would have a separate billing account.
 
@@ -69,7 +23,7 @@ Azure portal supports the following type of billing accounts:
 - **Microsoft Customer Agreement**: A billing account for a Microsoft Customer Agreement is created when your organization works with a Microsoft representative to sign a Microsoft Customer Agreement. Some customers in select regions, who sign up through the Azure website for an [account with pay-as-you-go rates](https://azure.microsoft.com/pricing/offers/ms-azr-0003p?cid=msft_learn) or an [Azure Free Account](https://azure.microsoft.com/pricing/offers/ms-azr-0044p?cid=msft_learn) might have a billing account for a Microsoft Customer Agreement as well.
 
     - You can have a maximum of five subscriptions in a Microsoft Customer Agreement for an individual. The ability to create more subscriptions is determined on an individual basis according to your history with Azure.
-    - A Microsoft Customer Agreement for an enterprise can have up to 5,000 subscriptions under it.
+    - A Microsoft Customer Agreement for an enterprise can have up to 2,000 subscriptions under it.
 - **Microsoft Partner Agreement**: A billing account for a Microsoft Partner Agreement is created for Cloud Solution Provider (CSP) partners to manage their customers in the new commerce experience. Partners need to have at least one customer with an [Azure plan](/en-us/partner-center/purchase-azure-plan) to manage their billing account in the Azure portal. A Partner billing account can have up to 10,000 subscriptions under it. For more information, see [Get started with your billing account for Microsoft Partner Agreement](../understand/mpa-overview).
 
 Regardless of a subscription's state, it gets included in the subscription limit. So, deleted and disabled subscriptions are also included in the subscription limit.

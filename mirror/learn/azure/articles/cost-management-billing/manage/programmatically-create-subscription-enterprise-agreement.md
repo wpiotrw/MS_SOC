@@ -1,59 +1,11 @@
 ---
-layout: Conceptual
 title: Programmatically create Azure Enterprise Agreement subscriptions with the latest APIs - Microsoft Cost Management | Microsoft Learn
-canonicalUrl: https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/programmatically-create-subscription-enterprise-agreement
-breadcrumb_path: /azure/bread/toc.json
-feedback_help_link_url: https://learn.microsoft.com/answers/tags/118/azure-cost-management/
-feedback_help_link_type: get-help-at-qna
-feedback_product_url: https://feedback.azure.com/d365community/forum/ebeaa30a-2425-ec11-b6e6-000d3a4f0f84
-feedback_system: Standard
-permissioned-type: public
-recommendations: true
-recommendation_types:
-- Training
-- Certification
-uhfHeaderId: azure
-ms.suite: office
-adobe-target: true
-learn_banner_products:
-- azure
 description: Learn how to create Azure Enterprise Agreement subscriptions programmatically using the latest versions of REST API, Azure CLI, Azure PowerShell, and Azure Resource Manager templates.
-author: mijeffer
-ms.author: mijeffer
-ms.reviewer: mijeffer
-ms.service: cost-management-billing
-ms.subservice: billing
-ms.topic: how-to
-ms.date: 2026-11-24T00:00:00.0000000Z
-ms.custom: devx-track-azurepowershell, devx-track-azurecli, devx-track-arm-template, devx-track-bicep
-service.tree.id: b69a7832-2929-4f60-bf9d-c6784a865ed8
-locale: en-us
-document_id: 0d73f3e0-d3d3-eca9-483f-4a787fa77bb2
-document_version_independent_id: d4046a56-c05e-e278-382d-2cb26dd5c20f
-original_content_git_url: https://github.com/MicrosoftDocs/azure-docs-pr/blob/live/articles/cost-management-billing/manage/programmatically-create-subscription-enterprise-agreement.md
-site_name: Docs
-depot_name: Azure.azure-documents
-page_type: conceptual
-interactive_type: azurecli,azurepowershell
-toc_rel: ../toc.json
-pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/Azure.azure-documents/{branchName}{pdfName}
-asset_id: cost-management-billing/manage/programmatically-create-subscription-enterprise-agreement
-moniker_range_name: 
-monikers: []
-item_type: Content
-source_path: articles/cost-management-billing/manage/programmatically-create-subscription-enterprise-agreement.md
-cmProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/4e834929-0ce1-4c1d-9c81-fcb14721edfb
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/5cf46315-b33f-4e99-8224-a1592697eff9
-spProducts:
-- https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d
-- https://authoring-docs-microsoft.poolparty.biz/devrel/75670257-a3f0-4627-9981-8046f99219e6
-- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/715d24c3-3683-4219-82c5-1e3c813fb7fc
+canonicalUrl: https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/programmatically-create-subscription-enterprise-agreement
 platformId: 53b6b1c5-2735-5b16-3f6d-d47f3dd50d85
 ---
 
-# Programmatically create Azure Enterprise Agreement subscriptions with the latest APIs - Microsoft Cost Management | Microsoft Learn
+# Programmatically create Azure Enterprise Agreement subscriptions with the latest APIs - Microsoft Cost Management
 
 This article helps you programmatically create Azure Enterprise Agreement (EA) subscriptions for an EA billing account using the most recent API versions. If you're still using the older preview version, see [Programmatically create Azure subscriptions legacy APIs](programmatically-create-subscription-preview).
 
@@ -528,5 +480,5 @@ resource subToMG 'Microsoft.Management/managementGroups/subscriptions@2020-05-01
 ## Limitations of Azure Enterprise subscription creation API
 
 - Only Azure Enterprise subscriptions are created using the API.
-- There's a limit of 5,000 subscriptions per enrollment account. After that, more subscriptions for the account can only be created in the Azure portal. To create more subscriptions through the API, create another enrollment account. Canceled and transferred subscriptions count toward the 5000 limit.
+- There's a limit of 5,000 subscriptions per enrollment account. After that, more subscriptions for the account can only be created in the Azure portal. To create more subscriptions through the API, create another enrollment account. Canceled and transferred subscriptions count toward the 5,000 limit.
 - Users who aren't Account Owners, but were added to an enrollment account via Azure role-based access control, can't create subscriptions in the Azure portal.

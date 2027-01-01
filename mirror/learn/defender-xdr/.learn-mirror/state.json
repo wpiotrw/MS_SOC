@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "cursor": "https://learn.microsoft.com/en-us/defender-xdr/threat-intel-briefing-agent-defender",
+  "cursor": "https://learn.microsoft.com/en-us/defender-xdr/m365d-autoir-actions",
   "pages": {
     "https://learn.microsoft.com/en-us/defender-xdr/": {"etag":"\"xhLaBRhxKZIBkzqOLmjo1AAjixc=\"","path":"defender-xdr/index.md","sourcePath":"defender-xdr/index.md","updatedAt":"2026-12-05T08:32:00.0000000Z"},
     "https://learn.microsoft.com/en-us/defender-xdr/activate-defender-rbac": {"etag":"\"1GUCknEXLuVpQb0Hr1GZnUV00CU=\"","path":"defender-xdr/activate-defender-rbac.md","sourcePath":"defender-xdr/activate-defender-rbac.md","updatedAt":"2026-12-10T18:45:00.0000000Z"},
