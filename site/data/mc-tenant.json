@@ -1,7 +1,7 @@
 {
- "read": "2026-12-31",
+ "read": "2027-01-01",
  "source": "Microsoft Graph /admin/serviceAnnouncement/messages (tenant of the owner)",
- "count": 612,
+ "count": 609,
  "note": null,
  "messages": [
   {
@@ -5246,29 +5246,6 @@
    ]
   },
   {
-   "id": "MC1444064",
-   "title": "Introduction of Macro Region Geography-Based Environment Provisioning",
-   "services": [
-    "Dynamics 365 Apps"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-07-31",
-   "end": "2026-12-31",
-   "modified": "2026-08-13",
-   "tags": [
-    "New feature"
-   ],
-   "summary": "Macro region geography enablement affects environment provisioning and enables customers to select a macro region geography during environment creation. How does this affect me? With this change: Customers will select a macro region geography (e.g., North America, Europe & UK, Asia-Pacific) instead of a specific datacenter region . The platform will automatically assign the optimal datacenter regi…",
-   "when": null,
-   "prepare": null,
-   "dates": [],
-   "bodyHash": "5d3693421ca7a58a",
-   "rm": []
-  },
-  {
    "id": "MC1444160",
    "title": "Updates to the Windows Insider Program web experience",
    "services": [
@@ -10463,29 +10440,6 @@
    "rm": []
   },
   {
-   "id": "MC1526780",
-   "title": "New MSRC blog: Microsoft’s response to compromised eMudhra certificate authority keys",
-   "services": [
-    "Windows"
-   ],
-   "category": "preventOrFixIssue",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-10-27",
-   "end": "2027-01-01",
-   "modified": "2026-10-27",
-   "tags": [
-    "Admin impact"
-   ],
-   "summary": "Microsoft has published a new blog post outlining our response to the compromise of eMudhra intermediate certificate authority keys, including changes to the Windows and Microsoft Edge trust lists. The Windows out-of-band updates are now available in the Microsoft Update Catalog. Administrators managing disconnected devices, or devices that don’t receive automatic certificate trust updates, can fi…",
-   "when": null,
-   "prepare": null,
-   "dates": [],
-   "bodyHash": "42b6975cb65b15bd",
-   "rm": []
-  },
-  {
    "id": "MC1527979",
    "title": "The November and December 2026 security updates require a restart for hotpatch-enabled Windows Server 2022 devices",
    "services": [
@@ -11617,31 +11571,6 @@
    "rm": [
     "574362"
    ]
-  },
-  {
-   "id": "MC1538980",
-   "title": "Dynamics 365 Contact Center - Orchestrate conversation distribution with natural language playbooks",
-   "services": [
-    "Dynamics 365 Apps"
-   ],
-   "category": "stayInformed",
-   "severity": "normal",
-   "major": false,
-   "actionBy": null,
-   "start": "2026-11-04",
-   "end": "2026-12-31",
-   "modified": "2026-11-04",
-   "tags": [
-    "New feature"
-   ],
-   "summary": "We are announcing the ability to orchestrate conversation distribution with natural language playbooks in Dynamics 365 Contact Center. This feature will be generally available by November 30, 2026. How does this affect me? Users will be able to configure natural-language playbooks to automatically manage conversation priority, overflow handling, representative assignment, and routing as conditions…",
-   "when": null,
-   "prepare": null,
-   "dates": [
-    "This feature will be generally available by November 30, 2026."
-   ],
-   "bodyHash": "7516223bac45871d",
-   "rm": []
   },
   {
    "id": "MC1538999",
@@ -17244,200 +17173,6 @@
  ],
  "changes": [
   {
-   "date": "2026-12-01",
-   "id": "MC1486289",
-   "type": "changed",
-   "title": "(Updated) Microsoft Purview |Unified Classification Management Experience",
-   "fields": {
-    "title": [
-     "Microsoft Purview |Unified Classification Management Experience",
-     "(Updated) Microsoft Purview |Unified Classification Management Experience"
-    ],
-    "end": [
-     "2026-12-30",
-     "2027-05-03"
-    ],
-    "tags": [
-     [
-      "Admin impact",
-      "New feature"
-     ],
-     [
-      "Admin impact",
-      "New feature",
-      "Updated message"
-     ]
-    ],
-    "bodyHash": [
-     "f5f26bbdc7b4b8d7",
-     "bd17598896ccd948"
-    ]
-   }
-  },
-  {
-   "date": "2026-12-01",
-   "id": "MC1574655",
-   "type": "new",
-   "title": "Microsoft Purview | Data Lifecycle Management - Support version trimming for retained data in OneDrive and SharePoint",
-   "fields": {}
-  },
-  {
-   "date": "2026-12-01",
-   "id": "MC1574656",
-   "type": "new",
-   "title": "Sign in Improvements for Entra accounts using Authenticator App",
-   "fields": {}
-  },
-  {
-   "date": "2026-12-01",
-   "id": "MC1574657",
-   "type": "new",
-   "title": "Microsoft Entra: Strengthening Seamless SSO security with Kerberos channel binding",
-   "fields": {}
-  },
-  {
-   "date": "2026-12-01",
-   "id": "MC1574658",
-   "type": "new",
-   "title": "Reactions support for 100,000 person Events",
-   "fields": {}
-  },
-  {
-   "date": "2026-12-01",
-   "id": "MC1574661",
-   "type": "new",
-   "title": "Microsoft Viva Engage: Calendar invitations for events and community settings",
-   "fields": {}
-  },
-  {
-   "date": "2026-12-01",
-   "id": "MC1574663",
-   "type": "new",
-   "title": "Facilitator followup mode",
-   "fields": {}
-  },
-  {
-   "date": "2026-12-01",
-   "id": "MC1574664",
-   "type": "new",
-   "title": "eSignature for Microsoft 365 - Recipient groups",
-   "fields": {}
-  },
-  {
-   "date": "2026-12-01",
-   "id": "MC1574667",
-   "type": "new",
-   "title": "Microsoft Word for iPhone and iPad: App update required to access the latest supported Copilot capabilities",
-   "fields": {}
-  },
-  {
-   "date": "2026-12-01",
-   "id": "MC1574670",
-   "type": "new",
-   "title": "Microsoft Viva Glint: Enhanced multi-attribute report exports",
-   "fields": {}
-  },
-  {
-   "date": "2026-12-01",
-   "id": "MC1574673",
-   "type": "new",
-   "title": "Microsoft Viva Engage: New conversation analytics engagement insights",
-   "fields": {}
-  },
-  {
-   "date": "2026-12-01",
-   "id": "MC1574674",
-   "type": "new",
-   "title": "Notice - Availability of Microsoft (no Teams) Suites in the EEA",
-   "fields": {}
-  },
-  {
-   "date": "2026-12-01",
-   "id": "MC999442",
-   "type": "changed",
-   "title": "Microsoft Purview | Data Lifecycle Management: Retention based on “last accessed” for OneDrive and SharePoint files",
-   "fields": {
-    "end": [
-     "2027-05-03",
-     "2027-05-10"
-    ],
-    "bodyHash": [
-     "607aa04fed6a0caa",
-     "29fa6c29e4c2f69c"
-    ]
-   }
-  },
-  {
-   "date": "2026-12-01",
-   "id": "MC1282571",
-   "type": "removed",
-   "title": "Copilot entry point changes in Excel",
-   "fields": {}
-  },
-  {
-   "date": "2026-12-01",
-   "id": "MC1392568",
-   "type": "removed",
-   "title": "Microsoft Defender for Endpoint: Support for Amazon Linux 2 (ARM64) retiring October 31, 2026",
-   "fields": {}
-  },
-  {
-   "date": "2026-12-01",
-   "id": "MC1440980",
-   "type": "removed",
-   "title": "(Updated) Microsoft Teams: Update the Teams mobile app to maintain Calendar functionality",
-   "fields": {}
-  },
-  {
-   "date": "2026-12-01",
-   "id": "MC1447673",
-   "type": "removed",
-   "title": "Microsoft Teams: Users can report security concerns in group calls",
-   "fields": {}
-  },
-  {
-   "date": "2026-12-01",
-   "id": "MC1449170",
-   "type": "removed",
-   "title": "Microsoft Edge: Retirement of default unload event support",
-   "fields": {}
-  },
-  {
-   "date": "2026-12-01",
-   "id": "MC1454352",
-   "type": "removed",
-   "title": "Dynamics 365 Customer Service - Validate knowledge and process adherence with evaluations",
-   "fields": {}
-  },
-  {
-   "date": "2026-12-01",
-   "id": "MC1469565",
-   "type": "removed",
-   "title": "Microsoft Purview | Data Lifecycle Management - Graph API Support for archive mailboxes",
-   "fields": {}
-  },
-  {
-   "date": "2026-12-01",
-   "id": "MC1472598",
-   "type": "removed",
-   "title": "Microsoft 365: Find more actions in the suite header menu",
-   "fields": {}
-  },
-  {
-   "date": "2026-12-01",
-   "id": "MC1485169",
-   "type": "removed",
-   "title": "Dynamics 365 Contact Center - Use role-based enforcement for recording and transcription downloads",
-   "fields": {}
-  },
-  {
-   "date": "2026-12-01",
-   "id": "MC1509800",
-   "type": "removed",
-   "title": "Microsoft Outlook for Android: Multi-select and bulk actions in search results",
-   "fields": {}
-  },
-  {
    "date": "2026-12-02",
    "id": "MC1261587",
    "type": "changed",
@@ -20936,6 +20671,27 @@
    "id": "MC1461529",
    "type": "removed",
    "title": "Release Planner Retirement: D365, Power Platform, and Dataverse Move to AI at Work",
+   "fields": {}
+  },
+  {
+   "date": "2027-01-01",
+   "id": "MC1444064",
+   "type": "removed",
+   "title": "Introduction of Macro Region Geography-Based Environment Provisioning",
+   "fields": {}
+  },
+  {
+   "date": "2027-01-01",
+   "id": "MC1526780",
+   "type": "removed",
+   "title": "New MSRC blog: Microsoft’s response to compromised eMudhra certificate authority keys",
+   "fields": {}
+  },
+  {
+   "date": "2027-01-01",
+   "id": "MC1538980",
+   "type": "removed",
+   "title": "Dynamics 365 Contact Center - Orchestrate conversation distribution with natural language playbooks",
    "fields": {}
   }
  ]
