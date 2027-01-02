@@ -1,6 +1,6 @@
 {
  "about": "Detections (KQL) found on detections.ai for the portal: titles, authors, short descriptions and links only - the query text stays on detections.ai (its licence is not known). Written by the scheduled task \"MS SOC BRIEF - analizy po porannym\" (routines/po-porannym.md, 5ig) through the Detections_AI MCP server (routines/detectionsai.md). CLAUDE.md 5ic, 5id: also cves (KQL by CVE id), iocs (how many of an incident's indicators other intel names - report titles only, intel pages need sign-in), leads (reports about Microsoft not yet in Threat Research), popular (most copied).",
- "read": "2027-01-01T08:45Z",
+ "read": "2027-01-02T08:43Z",
  "by": "morning routine",
  "source": "https://detections.ai",
  "stories": {
@@ -1931,6 +1931,47 @@
  },
  "daily": [
   {
+   "id": "01a2d3cc-5e3a-74f3-90cb-d970bdab6b70",
+   "title": "Email Bombing and Volume Spike Detection",
+   "author": null,
+   "ws": "Community",
+   "created": "2027-01-02",
+   "copies": 2,
+   "platforms": [
+    "office_365",
+    "azure"
+   ],
+   "desc": "Detects potential email bombing attacks or abnormal volume spikes against specific recipient email addresses by comparing current inbound email volume and un...",
+   "url": "https://detections.ai/detections/01a2d3cc-5e3a-74f3-90cb-d970bdab6b70"
+  },
+  {
+   "id": "01a2d3c1-be85-753d-ac25-3c70a521ebd0",
+   "title": "Device Registration Following Device Code Authentication",
+   "author": null,
+   "ws": "Community",
+   "created": "2027-01-02",
+   "copies": 1,
+   "platforms": [
+    "azure"
+   ],
+   "desc": "Detects a successful sign-in via the device code authentication protocol followed closely (within 15 minutes) by the registration of a new device or addition...",
+   "url": "https://detections.ai/detections/01a2d3c1-be85-753d-ac25-3c70a521ebd0"
+  },
+  {
+   "id": "6e1e0138-ea98-5b63-b935-28c9082c1005",
+   "title": "PHP2Shell Exploit Request Hunt",
+   "author": "detections.ai",
+   "ws": "Hunt Packages",
+   "created": "2027-01-01",
+   "copies": 0,
+   "platforms": [
+    "azure",
+    "network_generic"
+   ],
+   "desc": "Hunts for WAF and proxy logs matching PHP2Shell exploit requests involving PHP_SESSION_UPLOAD_PROGRESS and multipart body anomalies or size limit violations.",
+   "url": "https://detections.ai/detections/6e1e0138-ea98-5b63-b935-28c9082c1005"
+  },
+  {
    "id": "0e39c4dc-ae4f-5dfb-96f3-4482a1617359",
    "title": "CVE-2026-21589 Attacker IP Threat Hunt",
    "author": "detections.ai",
@@ -1948,10 +1989,10 @@
   {
    "id": "01a2c6ae-951f-75f9-ad55-bc52a5b184a4",
    "title": "ARTEX - Known Indicators in Web Server and WAF Requests",
-   "author": "",
+   "author": null,
    "ws": "Community",
    "created": "2026-12-30",
-   "copies": 20,
+   "copies": 23,
    "platforms": [
     "azure",
     "windows"
@@ -1962,7 +2003,7 @@
   {
    "id": "01a2c6ae-89d9-77f2-8b48-53887657c8ec",
    "title": "Agentic Intrusion - Fast Web Path Sweep in Web Server and WAF Logs",
-   "author": "",
+   "author": null,
    "ws": "Community",
    "created": "2026-12-30",
    "copies": 6,
@@ -1975,10 +2016,10 @@
   {
    "id": "01a2c69f-2eaa-737a-a673-c890f18134e2",
    "title": "ARTEX and Agentic Attack Framework Detection Rules",
-   "author": "",
+   "author": null,
    "ws": "Community",
    "created": "2026-12-30",
-   "copies": 45,
+   "copies": 51,
    "platforms": [
     "windows",
     "azure",
@@ -1990,10 +2031,10 @@
   {
    "id": "01a2c69f-2411-75ee-93ba-0010c273f014",
    "title": "ARTEX - Known User Agents Across Identity, Cloud and Web Logs",
-   "author": "",
+   "author": null,
    "ws": "Community",
    "created": "2026-12-30",
-   "copies": 7,
+   "copies": 8,
    "platforms": [
     "azure",
     "aws",
@@ -2005,7 +2046,7 @@
   {
    "id": "01a2c69f-0afd-7478-acbf-412c8e58db7b",
    "title": "Agentic Intrusion - Machine-Paced Entra ID Password Spray With Later Success",
-   "author": "",
+   "author": null,
    "ws": "Community",
    "created": "2026-12-30",
    "copies": 3,
@@ -2018,7 +2059,7 @@
   {
    "id": "01a2c69e-e60c-72df-b0b8-8290bc02b888",
    "title": "Agentic Intrusion - One Identity Reading Secrets Across Several Key Vaults",
-   "author": "",
+   "author": null,
    "ws": "Community",
    "created": "2026-12-30",
    "copies": 2,
@@ -2031,7 +2072,7 @@
   {
    "id": "01a2c69d-de82-70fd-9e33-b8ef452af6ab",
    "title": "Agentic Intrusion - Service Principal Adding Credentials to Itself",
-   "author": "",
+   "author": null,
    "ws": "Community",
    "created": "2026-12-30",
    "copies": 4,
@@ -2046,7 +2087,7 @@
  "counts": {
   "stories": 40,
   "storyDetections": 139,
-  "daily": 8,
+  "daily": 11,
   "cves": 6,
   "iocStories": 29,
   "leads": 5,
@@ -2057,10 +2098,10 @@
   {
    "id": "01a2c69f-2eaa-737a-a673-c890f18134e2",
    "title": "ARTEX and Agentic Attack Framework Detection Rules",
-   "author": "",
+   "author": null,
    "ws": "Community",
    "created": "2026-12-30",
-   "copies": 45,
+   "copies": 51,
    "platforms": [
     "windows",
     "azure",
@@ -2123,18 +2164,18 @@
    "url": "https://detections.ai/detections/01a2bc0c-734e-70ed-901a-f04b359972aa"
   },
   {
-   "id": "01a29727-842b-772b-87c2-5b085fc75610",
-   "title": "Quick Assist Execution Following External Teams Lure",
-   "author": "Dylan Evans",
+   "id": "01a2c6ae-951f-75f9-ad55-bc52a5b184a4",
+   "title": "ARTEX - Known Indicators in Web Server and WAF Requests",
+   "author": null,
    "ws": "Community",
-   "created": "2026-12-21",
-   "copies": 21,
+   "created": "2026-12-30",
+   "copies": 23,
    "platforms": [
-    "windows",
-    "office_365"
+    "azure",
+    "windows"
    ],
-   "desc": "Detects the execution of Microsoft Quick Assist on an endpoint shortly after an external Microsoft Teams chat or call from a sender using a helpdesk-style di...",
-   "url": "https://detections.ai/detections/01a29727-842b-772b-87c2-5b085fc75610"
+   "desc": "Finds reported ARTEX file names, user agents, not-found canary paths, unsigned JWTs and callback domains in IIS, Azure Application Gateway, Front Door and Co...",
+   "url": "https://detections.ai/detections/01a2c6ae-951f-75f9-ad55-bc52a5b184a4"
   }
  ],
  "cves": {
@@ -2709,10 +2750,10 @@
   }
  ],
  "coverage": {
-  "stories": 32,
-  "withQueries": 29,
-  "cves": 148,
-  "cvesWithQueries": 5
+  "stories": 30,
+  "withQueries": 26,
+  "cves": 80,
+  "cvesWithQueries": 4
  },
  "intel": {
   "storm-0940-artex-connectwise-2026-10": [
