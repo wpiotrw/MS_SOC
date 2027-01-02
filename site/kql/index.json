@@ -42,6 +42,63 @@
   "incident": "foxit-admin-console-entra-secrets-2026-12"
  },
  {
+  "file": "articles/2027-01-02-detection-4-toolshell-exploit-probe-detected-via-network.kql",
+  "title": "Detection 4: ToolShell Exploit Probe Detected via Network Firewall Logs",
+  "date": "2027-01-02",
+  "product": "Sentinel",
+  "tables": [
+   "CommonSecurityLog"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Saturday, January 2, 2027",
+  "source": "https://devsecopsdadattack.com/2027-01-02-detection-engineering-brief-saturday-january-2-2027/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2027-01-02-detection-engineering-brief-saturday-january-2-2027/"
+ },
+ {
+  "file": "articles/2027-01-02-detection-3-high-frequency-toolshell-exploit-path-requests.kql",
+  "title": "Detection 3: High-Frequency ToolShell Exploit Path Requests from Single Source IP",
+  "date": "2027-01-02",
+  "product": "Sentinel",
+  "tables": [
+   "W3CIISLog"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Saturday, January 2, 2027",
+  "source": "https://devsecopsdadattack.com/2027-01-02-detection-engineering-brief-saturday-january-2-2027/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2027-01-02-detection-engineering-brief-saturday-january-2-2027/"
+ },
+ {
+  "file": "articles/2027-01-02-detection-2-suspicious-child-process-spawned-by-rmm.kql",
+  "title": "Detection 2: Suspicious Child Process Spawned by RMM Agent",
+  "date": "2027-01-02",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceNetworkEvents",
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Saturday, January 2, 2027",
+  "source": "https://devsecopsdadattack.com/2027-01-02-detection-engineering-brief-saturday-january-2-2027/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2027-01-02-detection-engineering-brief-saturday-january-2-2027/"
+ },
+ {
+  "file": "articles/2027-01-02-detection-1-rmm-tool-first-execution-on-endpoint.kql",
+  "title": "Detection 1: RMM Tool First Execution on Endpoint Without Prior RMM History",
+  "date": "2027-01-02",
+  "product": "Defender for Endpoint",
+  "tables": [
+   "DeviceProcessEvents"
+  ],
+  "purpose": "From the article: Detection Engineering Brief - Saturday, January 2, 2027",
+  "source": "https://devsecopsdadattack.com/2027-01-02-detection-engineering-brief-saturday-january-2-2027/",
+  "kind": "article",
+  "author": "DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)",
+  "link": "https://devsecopsdadattack.com/2027-01-02-detection-engineering-brief-saturday-january-2-2027/"
+ },
+ {
   "file": "2027-01-02-ios-27-devices-with-defender-web-protection-exposure.kql",
   "title": "iOS and iPadOS 27 devices onboarded to Defender for Endpoint - the population where Apple Connectivity Assist can move blocked web requests to cellular",
   "date": "2027-01-02",

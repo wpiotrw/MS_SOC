@@ -1,0 +1,61 @@
+// title: Detection 2: Suspicious Child Process Spawned by RMM Agent
+// date: 2027-01-02
+// product: Defender for Endpoint
+// tables: DeviceNetworkEvents, DeviceProcessEvents
+// purpose: From the article: Detection Engineering Brief - Saturday, January 2, 2027
+// source: https://devsecopsdadattack.com/2027-01-02-detection-engineering-brief-saturday-january-2-2027/
+// kind: article
+// author: DevSecOpsDad · DevSecOpsDad (detection engineering briefs, KQL)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+let lookback = 7d;
+let correlation_window = 5m;
+let rmm_binaries = dynamic(["ScreenConnect.ClientService.exe", "ScreenConnect.WindowsClient.exe", "AnyDesk.exe"]);
+let suspicious_children = dynamic(["cmd.exe", "powershell.exe", "wscript.exe", "cscript.exe", "mshta.exe", "rundll32.exe", "certutil.exe", "bitsadmin.exe", "regsvr32.exe"]);
+let rmm_child_procs = DeviceProcessEvents
+    | where Timestamp > ago(lookback)
+    | where InitiatingProcessFileName in~ (rmm_binaries)
+    | where FileName in~ (suspicious_children)
+    | project
+        Timestamp,
+        DeviceName,
+        DeviceId,
+        InitiatingProcessFileName,
+        FileName,
+        ProcessCommandLine,
+        FolderPath,
+        ProcessId,
+        InitiatingProcessId,
+        AccountName,
+        AccountDomain;
+let child_net = DeviceNetworkEvents
+    | where Timestamp > ago(lookback)
+    | where InitiatingProcessFileName in~ (suspicious_children)
+    | project
+        NetTimestamp = Timestamp,
+        DeviceId,
+        NetProcessName = InitiatingProcessFileName,
+        RemoteIP,
+        RemotePort,
+        RemoteUrl;
+rmm_child_procs
+| join kind=leftouter (
+    child_net
+) on DeviceId
+| where isnull(NetTimestamp) or (NetTimestamp >= Timestamp and NetTimestamp <= Timestamp + correlation_window)
+| summarize
+    RemoteIPs = make_set(RemoteIP, 10),
+    RemotePorts = make_set(RemotePort, 10),
+    RemoteUrls = make_set(RemoteUrl, 10)
+    by
+    Timestamp,
+    DeviceName,
+    DeviceId,
+    InitiatingProcessFileName,
+    FileName,
+    ProcessCommandLine,
+    FolderPath,
+    ProcessId,
+    InitiatingProcessId,
+    AccountName,
+    AccountDomain
+| order by Timestamp desc
