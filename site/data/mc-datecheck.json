@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-02T06:08:44Z",
+ "generated": "2027-01-02T06:51:45Z",
  "day": "2027-01-02",
  "spec": "5gf",
  "source": "site/data/campaigns.json (2027-01-02)",
@@ -320,9 +320,7 @@
      "title": "Prepare custom authentication strengths for SMS and voice retirement"
     }
    ],
-   "why": [
-    "Entra keeps switching off SMS first-factor sign-in in tenants that do not use it, now until the end of December 2026 (was end of November)"
-   ],
+   "why": [],
    "campaigns": [
     {
      "id": "c-passkeys-by-default",
@@ -967,16 +965,14 @@
    "verdict": "differs"
   },
   "MC1465763": {
-   "says": [
-    "2026-12-31"
-   ],
+   "says": [],
    "others": [
     {
      "date": "2027-02-01",
      "src": "MC1426371",
      "text": "As part of this transition, SMS and voice will no longer be available as multifactor authentication methods starting February 1, 2027 .",
      "post": "2026-07-13",
-     "later": true,
+     "later": false,
      "link": "https://mc.merill.net/message/MC1426371"
     },
     {
@@ -984,7 +980,7 @@
      "src": "MC1536049",
      "text": "We expect rollout to begin and complete in February 2027.",
      "post": "2026-11-03",
-     "later": true,
+     "later": false,
      "link": "https://mc.merill.net/message/MC1536049"
     },
     {
@@ -992,7 +988,7 @@
      "src": "MC1536049",
      "text": "Message Center action-required date 22 March 2027 (50 days after the 1 February 2027 rollout start)",
      "post": "2026-11-03",
-     "later": true,
+     "later": false,
      "link": "https://deltapulse.app/item/MC1536049"
     },
     {
@@ -1000,7 +996,7 @@
      "src": "MC1536049",
      "text": "Global Administrators and external users follow a separate rollout from 1 July 2027.",
      "post": "2026-11-03",
-     "later": true,
+     "later": false,
      "link": "https://deltapulse.app/item/MC1536049"
     }
    ],
@@ -1029,7 +1025,7 @@
      "name": "Microsoft-provided SMS and voice MFA retirement"
     }
    ],
-   "verdict": "moved"
+   "verdict": "differs"
   },
   "MC1474104": {
    "says": [
@@ -1079,9 +1075,7 @@
      "title": "Prepare custom authentication strengths for SMS and voice retirement"
     }
    ],
-   "why": [
-    "Entra keeps switching off SMS first-factor sign-in in tenants that do not use it, now until the end of December 2026 (was end of November)"
-   ],
+   "why": [],
    "campaigns": [
     {
      "id": "c-sms-voice-retirement",
@@ -1138,9 +1132,7 @@
      "title": "Prepare custom authentication strengths for SMS and voice retirement"
     }
    ],
-   "why": [
-    "Entra keeps switching off SMS first-factor sign-in in tenants that do not use it, now until the end of December 2026 (was end of November)"
-   ],
+   "why": [],
    "campaigns": [
     {
      "id": "c-sms-voice-retirement",
@@ -1197,9 +1189,7 @@
      "title": "Prepare custom authentication strengths for SMS and voice retirement"
     }
    ],
-   "why": [
-    "Entra keeps switching off SMS first-factor sign-in in tenants that do not use it, now until the end of December 2026 (was end of November)"
-   ],
+   "why": [],
    "campaigns": [
     {
      "id": "c-sms-voice-retirement",
@@ -1229,9 +1219,7 @@
      "title": "Prepare custom authentication strengths for SMS and voice retirement"
     }
    ],
-   "why": [
-    "Entra keeps switching off SMS first-factor sign-in in tenants that do not use it, now until the end of December 2026 (was end of November)"
-   ],
+   "why": [],
    "campaigns": [
     {
      "id": "c-sms-voice-retirement",
@@ -1271,9 +1259,7 @@
      "title": "Prepare custom authentication strengths for SMS and voice retirement"
     }
    ],
-   "why": [
-    "Entra keeps switching off SMS first-factor sign-in in tenants that do not use it, now until the end of December 2026 (was end of November)"
-   ],
+   "why": [],
    "campaigns": [
     {
      "id": "c-sms-voice-retirement",
@@ -1307,9 +1293,7 @@
    ],
    "moved": [],
    "newer": [],
-   "why": [
-    "Entra keeps switching off SMS first-factor sign-in in tenants that do not use it, now until the end of December 2026 (was end of November)"
-   ],
+   "why": [],
    "campaigns": [
     {
      "id": "c-sms-voice-retirement",

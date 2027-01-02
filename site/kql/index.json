@@ -1,5 +1,41 @@
 [
  {
+  "file": "2027-01-02-ios-27-devices-with-defender-web-protection-exposure.kql",
+  "title": "iOS and iPadOS 27 devices onboarded to Defender for Endpoint - the population where Apple Connectivity Assist can move blocked web requests to cellular",
+  "date": "2027-01-02",
+  "product": "MDE",
+  "tables": [
+   "DeviceInfo"
+  ],
+  "purpose": "Latest DeviceInfo record per iOS or iPadOS device over 7 days, keeping OS version 27 or later, with device name, model and last seen time. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceinfo-table",
+  "kind": "brief"
+ },
+ {
+  "file": "2027-01-02-front-door-waf-policy-writes-by-caller.kql",
+  "title": "Azure Front Door and CDN WAF policy writes and deletes over 14 days by caller, so a change an agent applied on approval can be told from one made by hand",
+  "date": "2027-01-02",
+  "product": "Defender XDR",
+  "tables": [
+   "AzureActivity"
+  ],
+  "purpose": "Azure Activity write and delete operations on Front Door and CDN web application firewall policies, summarised by policy, caller, caller IP and result. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azureactivity",
+  "kind": "brief"
+ },
+ {
+  "file": "2027-01-02-ediscovery-export-jobs-by-user-and-case.kql",
+  "title": "eDiscovery export jobs submitted over 30 days by user, case and export name, with a flag on exports older than 14 days that can no longer be downloaded",
+  "date": "2027-01-02",
+  "product": "Purview",
+  "tables": [
+   "CloudAppEvents"
+  ],
+  "purpose": "PurviewSearchExportJobSubmitted and ReviewSetExportJobSubmitted audit events (operation names from the Purview audit log activities page) summarised by user, case, search and export name, with the client IP and whether the export is older than 14 days. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table",
+  "kind": "brief"
+ },
+ {
   "file": "incidents/2027-01-01-security-info-registered-from-an-ip-the-user.kql",
   "title": "Security info registered from an IP the user had not signed in from (Microsoft Sentinel)",
   "date": "2027-01-01",
@@ -123,7 +159,10 @@
   ],
   "purpose": "'Change user license' and 'Update user' audit events that carry a licence change, split by whether a user or an application initiated them, with the target user and the plan names found in the modified properties. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2027-01-02"
+  ]
  },
  {
   "file": "2027-01-01-global-secure-access-clients-on-macos-by-client.kql",
@@ -133,7 +172,10 @@
   "tables": [],
   "purpose": "One row per macOS device seen in Global Secure Access traffic over 14 days, with the newest client version (AgentVersion), operating system version, users and last traffic time, flagged when the version is below 1.1.26090806. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/networkaccesstraffic",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2027-01-02"
+  ]
  },
  {
   "file": "2027-01-01-classic-desktop-win32-apps-that-read-or-changed.kql",
@@ -145,7 +187,10 @@
   ],
   "purpose": "Registry value changes under CapabilityAccessManager\\ConsentStore for webcam, microphone and location, summarised by device, capability and the process that wrote them; writes by SystemSettings.exe and svchost.exe are separated from everything else. Not run against a tenant in this pass.",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceregistryevents-table",
-  "kind": "brief"
+  "kind": "brief",
+  "reused": [
+   "2027-01-02"
+  ]
  },
  {
   "file": "incidents/2026-12-31-sign-ins-from-the-five-campaign-datacenter-ips.kql",
@@ -287,7 +332,8 @@
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs",
   "kind": "brief",
   "reused": [
-   "2027-01-01"
+   "2027-01-01",
+   "2027-01-02"
   ]
  },
  {
@@ -302,7 +348,8 @@
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
   "kind": "brief",
   "reused": [
-   "2027-01-01"
+   "2027-01-01",
+   "2027-01-02"
   ]
  },
  {
@@ -318,7 +365,8 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-alertevidence-table",
   "kind": "brief",
   "reused": [
-   "2027-01-01"
+   "2027-01-01",
+   "2027-01-02"
   ]
  },
  {
@@ -405,7 +453,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-31",
-   "2027-01-01"
+   "2027-01-01",
+   "2027-01-02"
   ]
  },
  {
@@ -422,7 +471,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-31",
-   "2027-01-01"
+   "2027-01-01",
+   "2027-01-02"
   ]
  },
  {
@@ -438,7 +488,8 @@
   "kind": "brief",
   "reused": [
    "2026-12-31",
-   "2027-01-01"
+   "2027-01-01",
+   "2027-01-02"
   ]
  },
  {
@@ -526,7 +577,8 @@
   "reused": [
    "2026-12-30",
    "2026-12-31",
-   "2027-01-01"
+   "2027-01-01",
+   "2027-01-02"
   ]
  },
  {
@@ -544,7 +596,8 @@
   "reused": [
    "2026-12-30",
    "2026-12-31",
-   "2027-01-01"
+   "2027-01-01",
+   "2027-01-02"
   ]
  },
  {
@@ -561,7 +614,8 @@
   "reused": [
    "2026-12-30",
    "2026-12-31",
-   "2027-01-01"
+   "2027-01-01",
+   "2027-01-02"
   ]
  },
  {
@@ -46657,41 +46711,5 @@
   "author": "KQL Query (Bert-Jan Pals)",
   "link": "https://kqlquery.com/posts/clickfix-gift-that-keeps-on-giving/",
   "incident": "auto-clickfix-the-gift-that-keeps-on-giving-2026-06-30"
- },
- {
-  "file": "2027-01-02-ediscovery-export-jobs-by-user-and-case.kql",
-  "title": "eDiscovery export jobs submitted over 30 days by user, case and export name, with a flag on exports older than 14 days that can no longer be downloaded",
-  "date": "2027-01-02",
-  "product": "Purview",
-  "tables": [
-   "CloudAppEvents"
-  ],
-  "purpose": "PurviewSearchExportJobSubmitted and ReviewSetExportJobSubmitted audit events (operation names from the Purview audit log activities page) summarised by user, case, search and export name, with the client IP and whether the export is older than 14 days. Not run against a tenant in this pass.",
-  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table",
-  "kind": "brief"
- },
- {
-  "file": "2027-01-02-front-door-waf-policy-writes-by-caller.kql",
-  "title": "Azure Front Door and CDN WAF policy writes and deletes over 14 days by caller, so a change an agent applied on approval can be told from one made by hand",
-  "date": "2027-01-02",
-  "product": "Defender XDR",
-  "tables": [
-   "AzureActivity"
-  ],
-  "purpose": "Azure Activity write and delete operations on Front Door and CDN web application firewall policies, summarised by policy, caller, caller IP and result. Not run against a tenant in this pass.",
-  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azureactivity",
-  "kind": "brief"
- },
- {
-  "file": "2027-01-02-ios-27-devices-with-defender-web-protection-exposure.kql",
-  "title": "iOS and iPadOS 27 devices onboarded to Defender for Endpoint - the population where Apple Connectivity Assist can move blocked web requests to cellular",
-  "date": "2027-01-02",
-  "product": "MDE",
-  "tables": [
-   "DeviceInfo"
-  ],
-  "purpose": "Latest DeviceInfo record per iOS or iPadOS device over 7 days, keeping OS version 27 or later, with device name, model and last seen time. Not run against a tenant in this pass.",
-  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceinfo-table",
-  "kind": "brief"
  }
 ]

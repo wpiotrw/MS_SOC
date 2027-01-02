@@ -14,15 +14,6 @@
 {
 "date":"2026-12-26",
 "id":"MC1605702",
-"what":"Microsoft revised the post",
-"before":"2026-12-25",
-"after":"2026-12-24",
-"title":"SharePoint admin center classic pages in the tenant admin site turn read-only or are retired from late December 2026 to late February 2027",
-"link":"https://deltapulse.app/item/MC1605702"
-},
-{
-"date":"2026-12-26",
-"id":"MC1605702",
 "what":"Act-by date",
 "before":"",
 "after":"2027-02-28",
@@ -35,6 +26,15 @@
 "what":"Microsoft edited the post text",
 "before":"",
 "after":"see the post",
+"title":"SharePoint admin center classic pages in the tenant admin site turn read-only or are retired from late December 2026 to late February 2027",
+"link":"https://deltapulse.app/item/MC1605702"
+},
+{
+"date":"2026-12-26",
+"id":"MC1605702",
+"what":"Microsoft revised the post",
+"before":"2026-12-25",
+"after":"2026-12-24",
 "title":"SharePoint admin center classic pages in the tenant admin site turn read-only or are retired from late December 2026 to late February 2027",
 "link":"https://deltapulse.app/item/MC1605702"
 },
@@ -249,8 +249,7 @@
 "name":"Updates to reading and exporting Researcher reports",
 "status":"No date",
 "members":[
-"MC1584662",
-"item:MC1584662"
+"MC1584662"
 ],
 "log":[
 {
@@ -2396,327 +2395,6 @@
 "MC1575960"
 ]
 },
-"c-mc1481315":{
-"firstSeen":"2026-10-09",
-"lastSeen":"2027-01-02",
-"name":"DSPM-Copilot Readiness and Data Explorer",
-"status":"Active",
-"members":[
-"571157",
-"RM571157",
-"MC1481315",
-"item:MC1481315",
-"MC1545691"
-],
-"log":[
-{
-"date":"2026-12-02",
-"id":"MC1481315",
-"what":"Message Center end date",
-"before":"2027-05-03",
-"after":"2027-03-01",
-"title":"Purview retires the DSPM classic and DSPM for AI classic experiences by end of January 2027 (moved forward again, from late March 2027)",
-"link":"https://deltapulse.app/item/MC1481315"
-},
-{
-"date":"2026-12-01",
-"id":"MC1481315",
-"what":"Microsoft moved the date",
-"before":"Mar 2027",
-"after":"end of Jan 2027",
-"title":"Purview retires the DSPM classic and DSPM for AI classic experiences by end of January 2027 (moved forward again, from late March 2027)",
-"link":"https://deltapulse.app/item/MC1481315"
-},
-{
-"date":"2026-12-01",
-"id":"MC1481315",
-"what":"Deadline",
-"before":"2027-03-31",
-"after":"2027-01-31",
-"title":"Purview retires the DSPM classic and DSPM for AI classic experiences by end of January 2027 (moved forward again, from late March 2027)",
-"link":"https://deltapulse.app/item/MC1481315"
-},
-{
-"date":"2026-12-01",
-"id":"MC1481315",
-"what":"Microsoft revised the post",
-"before":"2026-09-28",
-"after":"2026-12-01",
-"title":"Purview retires the DSPM classic and DSPM for AI classic experiences by end of January 2027 (moved forward again, from late March 2027)",
-"link":"https://deltapulse.app/item/MC1481315"
-},
-{
-"date":"2026-11-30",
-"id":"MC1481315",
-"what":"Microsoft revised the post",
-"before":"2026-10-30",
-"after":"2026-09-28",
-"title":"Purview retires the DSPM classic and DSPM for AI classic experiences by end of January 2027 (moved forward again, from late March 2027)",
-"link":"https://deltapulse.app/item/MC1481315"
-},
-{
-"date":"2026-11-09",
-"id":"MC1545691",
-"what":"Entered the brief (Deadlines)",
-"before":"",
-"after":"Purview DSPM partner integrations for Salesforce, Databricks, Snowflake and GCP retire on 7 December",
-"title":"Purview DSPM partner integrations for Salesforce, Databricks, Snowflake and GCP retire on 7 December",
-"link":"https://deltapulse.app/item/MC1545691"
-},
-{
-"date":"2026-10-30",
-"id":"MC1481315",
-"what":"Message Center end date",
-"before":"2027-03-01",
-"after":"2027-05-03",
-"title":"Purview retires the DSPM classic and DSPM for AI classic experiences in mid to late March 2027 (moved again, from late January 2027)",
-"link":"https://deltapulse.app/item/MC1481315"
-},
-{
-"date":"2026-10-30",
-"id":"MC1481315",
-"what":"Deadline",
-"before":"2027-01-31",
-"after":"2027-03-31",
-"title":"Purview retires the DSPM classic and DSPM for AI classic experiences in mid to late March 2027 (moved again, from late January 2027)",
-"link":"https://deltapulse.app/item/MC1481315"
-},
-{
-"date":"2026-10-30",
-"id":"MC1481315",
-"what":"Microsoft revised the post",
-"before":"2026-10-27",
-"after":"2026-10-30",
-"title":"Purview retires the DSPM classic and DSPM for AI classic experiences in mid to late March 2027 (moved again, from late January 2027)",
-"link":"https://deltapulse.app/item/MC1481315"
-},
-{
-"date":"2026-10-30",
-"id":"MC1481315",
-"what":"Microsoft moved the date",
-"before":"late Jan 2027",
-"after":"mid Mar 2027",
-"title":"Purview retires the DSPM classic and DSPM for AI classic experiences in mid to late March 2027 (moved again, from late January 2027)",
-"link":"https://deltapulse.app/item/MC1481315"
-},
-{
-"date":"2026-10-28",
-"id":"MC1481315",
-"what":"Message Center end date",
-"before":"2027-01-31",
-"after":"2027-03-01",
-"title":"Purview retires the DSPM classic and DSPM for AI classic experiences in mid to late March 2027 (moved again, from late January 2027)",
-"link":"https://deltapulse.app/item/MC1481315"
-},
-{
-"date":"2026-10-28",
-"id":"MC1481315",
-"what":"Microsoft edited the post text",
-"before":"",
-"after":"see the post",
-"title":"Purview retires the DSPM classic and DSPM for AI classic experiences in mid to late March 2027 (moved again, from late January 2027)",
-"link":"https://deltapulse.app/item/MC1481315"
-},
-{
-"date":"2026-10-27",
-"id":"MC1481315",
-"what":"Deadline",
-"before":"2026-12-31",
-"after":"2027-01-31",
-"title":"Purview retires the DSPM classic and DSPM for AI classic experiences in mid to late March 2027 (moved again, from late January 2027)",
-"link":"https://deltapulse.app/item/MC1481315"
-},
-{
-"date":"2026-10-27",
-"id":"MC1481315",
-"what":"Microsoft revised the post",
-"before":"2026-09-28",
-"after":"2026-10-27",
-"title":"Purview retires the DSPM classic and DSPM for AI classic experiences in mid to late March 2027 (moved again, from late January 2027)",
-"link":"https://deltapulse.app/item/MC1481315"
-},
-{
-"date":"2026-10-27",
-"id":"MC1481315",
-"what":"Microsoft's update note",
-"before":"",
-"after":"We have updated the timeline.",
-"title":"Purview retires the DSPM classic and DSPM for AI classic experiences in mid to late March 2027 (moved again, from late January 2027)",
-"link":"https://deltapulse.app/item/MC1481315"
-},
-{
-"date":"2026-10-27",
-"id":"MC1481315",
-"what":"Microsoft moved the date",
-"before":"31 Dec 2026",
-"after":"end of Jan 2027",
-"title":"Purview retires the DSPM classic and DSPM for AI classic experiences in late January 2027 (moved from 30 November - 31 December 2026)",
-"link":"https://deltapulse.app/item/MC1481315"
-},
-{
-"date":"2026-10-27",
-"id":"MC1481315",
-"what":"Microsoft moved the date",
-"before":"late Nov 2026",
-"after":"late Jan 2027",
-"title":"Purview retires the DSPM classic and DSPM for AI classic experiences in late January 2027 (moved from 30 November - 31 December 2026)",
-"link":"https://deltapulse.app/item/MC1481315"
-},
-{
-"date":"2026-10-15",
-"id":"571157",
-"what":"Microsoft revised the post",
-"before":"2026-09-24",
-"after":"2026-09-15",
-"title":"Microsoft Purview: DSPM-Copilot Readiness and Data Explorer",
-"link":"https://deltapulse.app/item/571157"
-},
-{
-"date":"2026-09-29",
-"id":"MC1481315",
-"what":"Entered the brief (Deadlines)",
-"before":"",
-"after":"Purview retires the DSPM classic and DSPM for AI classic experiences between 30 November and 31 December 2026",
-"title":"Purview retires the DSPM classic and DSPM for AI classic experiences between 30 November and 31 December 2026",
-"link":"https://deltapulse.app/item/MC1481315"
-},
-{
-"date":"2026-09-28",
-"id":"571157",
-"what":"Entered the brief (New)",
-"before":"",
-"after":"Microsoft Purview: DSPM-Copilot Readiness and Data Explorer",
-"title":"Microsoft Purview: DSPM-Copilot Readiness and Data Explorer",
-"link":"https://deltapulse.app/item/571157"
-}
-],
-"milestones":{
-"571157|posted":{
-"date":"2026-09-15",
-"label":"15 Sep 2026",
-"text":"Posted: Microsoft Purview: DSPM-Copilot Readiness and Data Explorer"
-},
-"MC1481315|posted":{
-"date":"2026-09-28",
-"label":"28 Sep 2026",
-"text":"Posted: Microsoft Purview: Retirement of Data Security Posture Management (DSPM) classic and DSPM for AI classic experiences"
-},
-"MC1545691|posted":{
-"date":"2026-11-09",
-"label":"9 Nov 2026",
-"text":"Posted: Microsoft Purview: Retirement of select DSPM partner integrations"
-},
-"MC1481315|microsoft updated the post on retirement is expected to comp#1":{
-"date":"2026-12-01",
-"label":"1 Dec 2026",
-"text":"Microsoft updated the post on 1 December 2026: retirement is expected to complete by end of January 2027 (previously March 2027)."
-},
-"MC1545691|effective we will retire the public preview experience for s#0":{
-"date":"2026-12-07",
-"label":"7 Dec 2026",
-"text":"Effective December 7, 2026, we will retire the public preview experience for select non-Microsoft data sources in Microsoft Purview Data Security Posture Manage"
-},
-"MC1481315|microsoft updated the post on retirement is expected to comp#0":{
-"date":"2027-01-31",
-"label":"end of Jan 2027",
-"text":"Retirement is expected to complete by end of January 2027 (previously March 2027)."
-},
-"MC1481315|microsoft updated the post on retirement is expected to comp#2":{
-"date":"2027-03-15",
-"label":"Mar 2027",
-"text":"Retirement is expected to complete by end of January 2027 (previously March 2027)."
-}
-},
-"moves":[],
-"materials":{
-"https://mc.merill.net/message/MC1481315":{
-"title":"Microsoft Purview: Retirement of Data Security Posture Management (DSPM) classic and DSPM for AI classic experiences",
-"link":"https://mc.merill.net/message/MC1481315",
-"source":"Message Center",
-"id":"MC1481315",
-"date":"2026-09-28",
-"updated":"2026-09-28",
-"group":"microsoft",
-"found":"2026-10-09"
-},
-"https://deltapulse.app/item/MC1481315":{
-"title":"Microsoft Purview: Retirement of Data Security Posture Management (DSPM) classic and DSPM for AI classic experiences",
-"link":"https://deltapulse.app/item/MC1481315",
-"source":"Main list source",
-"id":"MC1481315",
-"date":"2026-09-28",
-"group":"microsoft",
-"found":"2026-10-09"
-},
-"https://deltapulse.app/item/571157":{
-"title":"Microsoft Purview: DSPM-Copilot Readiness and Data Explorer",
-"link":"https://deltapulse.app/item/571157",
-"source":"Message Center",
-"id":"571157",
-"date":"2026-09-15",
-"updated":"2026-09-24",
-"group":"microsoft",
-"found":"2026-10-09"
-},
-"https://mc.merill.net/message/RM571157":{
-"title":"Microsoft Purview: DSPM-Copilot Readiness and Data Explorer",
-"link":"https://mc.merill.net/message/RM571157",
-"source":"Roadmap",
-"id":"RM571157",
-"date":"2026-09-15",
-"updated":"2026-09-15",
-"group":"microsoft",
-"found":"2026-10-09"
-},
-"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1545691":{
-"title":"Microsoft Purview: Retirement of select DSPM partner integrations",
-"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1545691",
-"source":"Message Center",
-"id":"MC1545691",
-"date":"2026-11-09",
-"updated":"2026-11-09",
-"group":"microsoft",
-"found":"2026-11-09"
-},
-"https://msmessagecenter.com/MC1545691":{
-"title":"Microsoft Purview: Retirement of select DSPM partner integrations",
-"link":"https://msmessagecenter.com/MC1545691",
-"source":"Message Center",
-"id":"MC1545691",
-"date":"2026-11-09",
-"updated":"2026-11-09",
-"group":"microsoft",
-"found":"2026-11-09"
-},
-"https://deltapulse.app/item/MC1545691":{
-"title":"Microsoft Purview: Retirement of select DSPM partner integrations",
-"link":"https://deltapulse.app/item/MC1545691",
-"source":"Main list source",
-"id":"MC1545691",
-"date":"2026-11-09",
-"group":"microsoft",
-"found":"2026-11-09"
-},
-"https://mc.merill.net/message/MC1545691":{
-"title":"Microsoft Purview: Retirement of select DSPM partner integrations",
-"link":"https://mc.merill.net/message/MC1545691",
-"source":"Message Center",
-"id":"MC1545691",
-"date":"2026-11-09",
-"updated":"2026-11-09",
-"group":"microsoft",
-"found":"2026-11-10"
-}
-},
-"final":"2027-03-15",
-"type":"Retirement",
-"tech":"Purview",
-"posts":[
-"571157",
-"MC1481315",
-"MC1545691"
-]
-},
 "c-mc1567258":{
 "firstSeen":"2026-11-25",
 "lastSeen":"2027-01-02",
@@ -3246,6 +2924,336 @@
 "tech":"Intune",
 "posts":[
 "MC1547994"
+]
+},
+"c-mc1481315":{
+"firstSeen":"2026-10-09",
+"lastSeen":"2027-01-02",
+"name":"DSPM-Copilot Readiness and Data Explorer",
+"status":"Active",
+"members":[
+"571157",
+"RM571157",
+"MC1481315",
+"item:MC1481315",
+"MC1545691"
+],
+"log":[
+{
+"date":"2027-01-02",
+"id":"MC1481315",
+"what":"Microsoft revised the post",
+"before":"2026-12-01",
+"after":"2026-09-28",
+"title":"Purview retires the DSPM classic and DSPM for AI classic experiences by end of January 2027 (moved forward again, from late March 2027)",
+"link":"https://deltapulse.app/item/MC1481315"
+},
+{
+"date":"2026-12-02",
+"id":"MC1481315",
+"what":"Message Center end date",
+"before":"2027-05-03",
+"after":"2027-03-01",
+"title":"Purview retires the DSPM classic and DSPM for AI classic experiences by end of January 2027 (moved forward again, from late March 2027)",
+"link":"https://deltapulse.app/item/MC1481315"
+},
+{
+"date":"2026-12-01",
+"id":"MC1481315",
+"what":"Deadline",
+"before":"2027-03-31",
+"after":"2027-01-31",
+"title":"Purview retires the DSPM classic and DSPM for AI classic experiences by end of January 2027 (moved forward again, from late March 2027)",
+"link":"https://deltapulse.app/item/MC1481315"
+},
+{
+"date":"2026-12-01",
+"id":"MC1481315",
+"what":"Microsoft revised the post",
+"before":"2026-09-28",
+"after":"2026-12-01",
+"title":"Purview retires the DSPM classic and DSPM for AI classic experiences by end of January 2027 (moved forward again, from late March 2027)",
+"link":"https://deltapulse.app/item/MC1481315"
+},
+{
+"date":"2026-11-30",
+"id":"MC1481315",
+"what":"Microsoft revised the post",
+"before":"2026-10-30",
+"after":"2026-09-28",
+"title":"Purview retires the DSPM classic and DSPM for AI classic experiences by end of January 2027 (moved forward again, from late March 2027)",
+"link":"https://deltapulse.app/item/MC1481315"
+},
+{
+"date":"2026-11-09",
+"id":"MC1545691",
+"what":"Entered the brief (Deadlines)",
+"before":"",
+"after":"Purview DSPM partner integrations for Salesforce, Databricks, Snowflake and GCP retire on 7 December",
+"title":"Purview DSPM partner integrations for Salesforce, Databricks, Snowflake and GCP retire on 7 December",
+"link":"https://deltapulse.app/item/MC1545691"
+},
+{
+"date":"2026-10-30",
+"id":"MC1481315",
+"what":"Message Center end date",
+"before":"2027-03-01",
+"after":"2027-05-03",
+"title":"Purview retires the DSPM classic and DSPM for AI classic experiences in mid to late March 2027 (moved again, from late January 2027)",
+"link":"https://deltapulse.app/item/MC1481315"
+},
+{
+"date":"2026-10-30",
+"id":"MC1481315",
+"what":"Deadline",
+"before":"2027-01-31",
+"after":"2027-03-31",
+"title":"Purview retires the DSPM classic and DSPM for AI classic experiences in mid to late March 2027 (moved again, from late January 2027)",
+"link":"https://deltapulse.app/item/MC1481315"
+},
+{
+"date":"2026-10-30",
+"id":"MC1481315",
+"what":"Microsoft revised the post",
+"before":"2026-10-27",
+"after":"2026-10-30",
+"title":"Purview retires the DSPM classic and DSPM for AI classic experiences in mid to late March 2027 (moved again, from late January 2027)",
+"link":"https://deltapulse.app/item/MC1481315"
+},
+{
+"date":"2026-10-30",
+"id":"MC1481315",
+"what":"Microsoft moved the date",
+"before":"late Jan 2027",
+"after":"mid Mar 2027",
+"title":"Purview retires the DSPM classic and DSPM for AI classic experiences in mid to late March 2027 (moved again, from late January 2027)",
+"link":"https://deltapulse.app/item/MC1481315"
+},
+{
+"date":"2026-10-28",
+"id":"MC1481315",
+"what":"Message Center end date",
+"before":"2027-01-31",
+"after":"2027-03-01",
+"title":"Purview retires the DSPM classic and DSPM for AI classic experiences in mid to late March 2027 (moved again, from late January 2027)",
+"link":"https://deltapulse.app/item/MC1481315"
+},
+{
+"date":"2026-10-28",
+"id":"MC1481315",
+"what":"Microsoft edited the post text",
+"before":"",
+"after":"see the post",
+"title":"Purview retires the DSPM classic and DSPM for AI classic experiences in mid to late March 2027 (moved again, from late January 2027)",
+"link":"https://deltapulse.app/item/MC1481315"
+},
+{
+"date":"2026-10-27",
+"id":"MC1481315",
+"what":"Deadline",
+"before":"2026-12-31",
+"after":"2027-01-31",
+"title":"Purview retires the DSPM classic and DSPM for AI classic experiences in mid to late March 2027 (moved again, from late January 2027)",
+"link":"https://deltapulse.app/item/MC1481315"
+},
+{
+"date":"2026-10-27",
+"id":"MC1481315",
+"what":"Microsoft revised the post",
+"before":"2026-09-28",
+"after":"2026-10-27",
+"title":"Purview retires the DSPM classic and DSPM for AI classic experiences in mid to late March 2027 (moved again, from late January 2027)",
+"link":"https://deltapulse.app/item/MC1481315"
+},
+{
+"date":"2026-10-27",
+"id":"MC1481315",
+"what":"Microsoft's update note",
+"before":"",
+"after":"We have updated the timeline.",
+"title":"Purview retires the DSPM classic and DSPM for AI classic experiences in mid to late March 2027 (moved again, from late January 2027)",
+"link":"https://deltapulse.app/item/MC1481315"
+},
+{
+"date":"2026-10-27",
+"id":"MC1481315",
+"what":"Microsoft moved the date",
+"before":"31 Dec 2026",
+"after":"end of Jan 2027",
+"title":"Purview retires the DSPM classic and DSPM for AI classic experiences in late January 2027 (moved from 30 November - 31 December 2026)",
+"link":"https://deltapulse.app/item/MC1481315"
+},
+{
+"date":"2026-10-27",
+"id":"MC1481315",
+"what":"Microsoft moved the date",
+"before":"late Nov 2026",
+"after":"late Jan 2027",
+"title":"Purview retires the DSPM classic and DSPM for AI classic experiences in late January 2027 (moved from 30 November - 31 December 2026)",
+"link":"https://deltapulse.app/item/MC1481315"
+},
+{
+"date":"2026-10-15",
+"id":"571157",
+"what":"Microsoft revised the post",
+"before":"2026-09-24",
+"after":"2026-09-15",
+"title":"Microsoft Purview: DSPM-Copilot Readiness and Data Explorer",
+"link":"https://deltapulse.app/item/571157"
+},
+{
+"date":"2026-09-29",
+"id":"MC1481315",
+"what":"Entered the brief (Deadlines)",
+"before":"",
+"after":"Purview retires the DSPM classic and DSPM for AI classic experiences between 30 November and 31 December 2026",
+"title":"Purview retires the DSPM classic and DSPM for AI classic experiences between 30 November and 31 December 2026",
+"link":"https://deltapulse.app/item/MC1481315"
+},
+{
+"date":"2026-09-28",
+"id":"MC1481315",
+"what":"Microsoft moved the date",
+"before":"Mar 2027",
+"after":"end of Jan 2027",
+"title":"Purview retires the DSPM classic and DSPM for AI classic experiences by end of January 2027 (moved forward again, from late March 2027)",
+"link":"https://deltapulse.app/item/MC1481315"
+},
+{
+"date":"2026-09-28",
+"id":"571157",
+"what":"Entered the brief (New)",
+"before":"",
+"after":"Microsoft Purview: DSPM-Copilot Readiness and Data Explorer",
+"title":"Microsoft Purview: DSPM-Copilot Readiness and Data Explorer",
+"link":"https://deltapulse.app/item/571157"
+}
+],
+"milestones":{
+"571157|posted":{
+"date":"2026-09-15",
+"label":"15 Sep 2026",
+"text":"Posted: Microsoft Purview: DSPM-Copilot Readiness and Data Explorer"
+},
+"MC1481315|posted":{
+"date":"2026-09-28",
+"label":"28 Sep 2026",
+"text":"Posted: Microsoft Purview: Retirement of Data Security Posture Management (DSPM) classic and DSPM for AI classic experiences"
+},
+"MC1545691|posted":{
+"date":"2026-11-09",
+"label":"9 Nov 2026",
+"text":"Posted: Microsoft Purview: Retirement of select DSPM partner integrations"
+},
+"MC1481315|microsoft updated the post on retirement is expected to comp#1":{
+"date":"2026-12-01",
+"label":"1 Dec 2026",
+"text":"Microsoft updated the post on 1 December 2026: retirement is expected to complete by end of January 2027 (previously March 2027)."
+},
+"MC1545691|effective we will retire the public preview experience for s#0":{
+"date":"2026-12-07",
+"label":"7 Dec 2026",
+"text":"Effective December 7, 2026, we will retire the public preview experience for select non-Microsoft data sources in Microsoft Purview Data Security Posture Manage"
+},
+"MC1481315|microsoft updated the post on retirement is expected to comp#0":{
+"date":"2027-01-31",
+"label":"end of Jan 2027",
+"text":"Retirement is expected to complete by end of January 2027 (previously March 2027)."
+},
+"MC1481315|microsoft updated the post on retirement is expected to comp#2":{
+"date":"2027-03-15",
+"label":"Mar 2027",
+"text":"Retirement is expected to complete by end of January 2027 (previously March 2027)."
+}
+},
+"moves":[],
+"materials":{
+"https://mc.merill.net/message/MC1481315":{
+"title":"Microsoft Purview: Retirement of Data Security Posture Management (DSPM) classic and DSPM for AI classic experiences",
+"link":"https://mc.merill.net/message/MC1481315",
+"source":"Message Center",
+"id":"MC1481315",
+"date":"2026-09-28",
+"updated":"2026-09-28",
+"group":"microsoft",
+"found":"2026-10-09"
+},
+"https://deltapulse.app/item/MC1481315":{
+"title":"Microsoft Purview: Retirement of Data Security Posture Management (DSPM) classic and DSPM for AI classic experiences",
+"link":"https://deltapulse.app/item/MC1481315",
+"source":"Main list source",
+"id":"MC1481315",
+"date":"2026-09-28",
+"group":"microsoft",
+"found":"2026-10-09"
+},
+"https://deltapulse.app/item/571157":{
+"title":"Microsoft Purview: DSPM-Copilot Readiness and Data Explorer",
+"link":"https://deltapulse.app/item/571157",
+"source":"Message Center",
+"id":"571157",
+"date":"2026-09-15",
+"updated":"2026-09-24",
+"group":"microsoft",
+"found":"2026-10-09"
+},
+"https://mc.merill.net/message/RM571157":{
+"title":"Microsoft Purview: DSPM-Copilot Readiness and Data Explorer",
+"link":"https://mc.merill.net/message/RM571157",
+"source":"Roadmap",
+"id":"RM571157",
+"date":"2026-09-15",
+"updated":"2026-09-15",
+"group":"microsoft",
+"found":"2026-10-09"
+},
+"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1545691":{
+"title":"Microsoft Purview: Retirement of select DSPM partner integrations",
+"link":"https://admin.microsoft.com/#/MessageCenter/:/messages/MC1545691",
+"source":"Message Center",
+"id":"MC1545691",
+"date":"2026-11-09",
+"updated":"2026-11-09",
+"group":"microsoft",
+"found":"2026-11-09"
+},
+"https://msmessagecenter.com/MC1545691":{
+"title":"Microsoft Purview: Retirement of select DSPM partner integrations",
+"link":"https://msmessagecenter.com/MC1545691",
+"source":"Message Center",
+"id":"MC1545691",
+"date":"2026-11-09",
+"updated":"2026-11-09",
+"group":"microsoft",
+"found":"2026-11-09"
+},
+"https://deltapulse.app/item/MC1545691":{
+"title":"Microsoft Purview: Retirement of select DSPM partner integrations",
+"link":"https://deltapulse.app/item/MC1545691",
+"source":"Main list source",
+"id":"MC1545691",
+"date":"2026-11-09",
+"group":"microsoft",
+"found":"2026-11-09"
+},
+"https://mc.merill.net/message/MC1545691":{
+"title":"Microsoft Purview: Retirement of select DSPM partner integrations",
+"link":"https://mc.merill.net/message/MC1545691",
+"source":"Message Center",
+"id":"MC1545691",
+"date":"2026-11-09",
+"updated":"2026-11-09",
+"group":"microsoft",
+"found":"2026-11-10"
+}
+},
+"final":"2027-03-15",
+"type":"Retirement",
+"tech":"Purview",
+"posts":[
+"571157",
+"MC1481315",
+"MC1545691"
 ]
 },
 "c-mc1488834":{
@@ -5854,7 +5862,7 @@
 "key":"early#0",
 "was":"early Dec 2026",
 "now":"early Feb 2026",
-"seen":"2027-01-01",
+"seen":"2027-01-02",
 "text":"early February 2026."
 },
 {
@@ -5862,7 +5870,7 @@
 "key":"#0",
 "was":"Jul 2027",
 "now":"Feb 2027",
-"seen":"2027-01-01",
+"seen":"2027-01-02",
 "text":"February 2027."
 },
 {
@@ -7750,7 +7758,6 @@
 "item:MC1426371",
 "item:entra-sms-voice-full-retirement",
 "MC1465763",
-"item:MC1465763",
 "MC1474104",
 "item:MC1474104",
 "MC1519855",
@@ -8036,11 +8043,6 @@
 "date":"2026-11-12",
 "label":"12 Nov 2026",
 "text":"Posted: Prepare custom authentication strengths for SMS and voice retirement"
-},
-"MC1465763|no action date microsoft now expects the rollout to complete#0":{
-"date":"2026-12-31",
-"label":"end of Dec 2026",
-"text":"Microsoft now expects the rollout to complete by the end of December 2026 (previously end of November)"
 },
 "MC1426371|as part of this transition sms and voice will no longer be a#0":{
 "date":"2027-02-01",
@@ -10666,7 +10668,7 @@
 "key":"rollout begins in early and is expected to complete by late#0",
 "was":"early May 2026",
 "now":"early Mar 2026",
-"seen":"2027-01-01",
+"seen":"2027-01-02",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
@@ -10674,7 +10676,7 @@
 "key":"rollout begins in early and is expected to complete by late#1",
 "was":"late Jun 2026",
 "now":"late Mar 2026",
-"seen":"2027-01-01",
+"seen":"2027-01-02",
 "text":"Rollout begins in early March 2026 and is expected to complete by late March 2026."
 },
 {
