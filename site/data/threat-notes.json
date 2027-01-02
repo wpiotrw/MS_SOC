@@ -2,6 +2,167 @@
  "about": "Threat Research notes written by the morning routine (CLAUDE.md 5el-b). Same shape as threat_notes.json in the repository root, which a person writes; on a repeated id the person's note wins. tools/threat_todo.py todo lists the stories to analyse, tools/threat_todo.py check validates this file before commit. Every note carries `by` and `updated`; every remediation step says `from: source` (with `src`) or `from: ours` (inferred, labelled on the page).",
  "stories": [
   {
+   "id": "foxit-admin-console-entra-secrets-2026-12",
+   "title": "Foxit Admin Console breach: customers' Entra directory sync secrets stolen through a cross-tenant flaw and used from one address against 100 tenants",
+   "match": [
+    "Foxit"
+   ],
+   "areas": [
+    "Apps & OAuth",
+    "Identity attacks"
+   ],
+   "status": "active",
+   "updated": "2027-01-02",
+   "by": "morning routine",
+   "summary": "Foxit disclosed a coordinated attack on its systems: attackers exploited a cross-tenant authorization vulnerability in Foxit Admin Console and accessed customer integration settings and credentials, among them SAML single sign-on credentials and some Microsoft Entra ID client secrets used for directory synchronization. Huntress reported that on 31 December 2026, between 07:18 and 07:34 UTC, one address (149.88.98[.]71, user agent python-requests/2.34.2) signed in with client secrets to Foxit apps in 100 tenants - 591 sign-ins in 16 minutes, 237 successful logins of 400 attempts across its fleet. The actor first tested each secret with one Microsoft Graph token request per tenant, then requested tokens for Azure Resource Manager, Key Vault, Storage, Cognitive Services, Machine Learning and Exchange Online. Foxit released an emergency hotfix on 30 December, but it does not revoke existing credentials: customers must delete the Foxit sync secret, not create a new one until Foxit says so, and review what the app could reach and what it did. The story is developing; Foxit is still investigating which customers were affected.",
+   "timeline": [
+    {
+     "date": "2026-11-24",
+     "text": "First sign of unauthorized activity Foxit links to the incident (a reconnaissance incident).",
+     "src": "Foxit notice (Business Wire, 31 Dec 2026)"
+    },
+    {
+     "date": "2026-12-29",
+     "text": "14:52 Pacific Time: Foxit detects unusual activity in Foxit Admin Console, later determined to be threat actors.",
+     "src": "Foxit notice (Business Wire, 31 Dec 2026)"
+    },
+    {
+     "date": "2026-12-30",
+     "text": "16:00 Pacific Time: Foxit releases an emergency hotfix for the Admin Console vulnerability; it does not revoke existing credentials.",
+     "src": "Foxit notice (Business Wire, 31 Dec 2026)"
+    },
+    {
+     "date": "2026-12-31",
+     "text": "07:18-07:34 UTC: 149.88.98[.]71 signs in with client secrets to Foxit apps in 100 tenants (591 sign-ins): Graph token tests first, then Azure, Key Vault, Storage, Cognitive Services, Machine Learning and Exchange Online tokens.",
+     "src": "Huntress on Reddit (quoted by The Hacker News)"
+    },
+    {
+     "date": "2026-12-31",
+     "text": "Foxit blocks the known attacker addresses and begins notifying customers.",
+     "src": "The Hacker News (1 Jan 2027)"
+    }
+   ],
+   "rootCause": "A cross-tenant authorization vulnerability in Foxit Admin Console let the attackers read other customers' integration settings and the credentials stored there, including the client secret of the app registration each customer created in Entra ID for Foxit single sign-on and directory synchronization. Whoever holds such a secret can request app-only tokens for every resource the app has permissions or roles on, so the exposure depends on what the customer granted the app.",
+   "attacker": [
+    "Exploited a cross-tenant authorization flaw in Foxit Admin Console to read customer integration settings, SAML SSO credentials and Entra client secrets.",
+    "Signed in as the customers' Foxit applications with their client secrets from one address, 149.88.98[.]71, with the user agent python-requests/2.34.2 (Huntress).",
+    "Tested each secret with a Microsoft Graph token request, then requested tokens for Azure Resource Manager, Key Vault, Storage, Cognitive Services, Machine Learning and Exchange Online where it worked (Huntress)."
+   ],
+   "iocs": [
+    "149[.]88[.]98[.]71 - the known attacker address (Foxit, Huntress); Foxit says not to limit the review to it",
+    "User agent python-requests/2.34.2 (Huntress; common in tooling, not unique to this actor)"
+   ],
+   "apps": [
+    {
+     "name": "Foxit single sign-on (SSO) / directory synchronization app registration in your own tenant",
+     "kind": "App registration",
+     "did": "Its client secret, stored in Foxit Admin Console, was stolen and used to sign in app-only to Microsoft Graph and, where it had access, Azure and Exchange Online.",
+     "roles": [],
+     "permissions": [
+      "User.Read.All",
+      "Group.Read.All",
+      "GroupMember.Read.All"
+     ],
+     "action": "Delete its client secret and every older Foxit secret; do not add a new one until Foxit says so; disable the enterprise app too if you want to stop SAML sign-in",
+     "src": "Foxit notice, Foxit on Reddit (quoted by The Hacker News)",
+     "link": "https://www.businesswire.com/news/home/20261231559500/en/Foxit-Provides-Notice-of-Coordinated-Cyberattack-Affecting-Foxit-Systems"
+    }
+   ],
+   "appsNote": "Each customer registers its own app, so there is no common application ID; Foxit prints none. The permissions listed are the directory read permissions Foxit names as the typical case - check what your copy actually holds, including Entra directory roles, Azure role assignments and mail permissions.",
+   "remediation": [
+    {
+     "text": "Delete the client secret of the Foxit SSO / directory sync app registration, including any older or replacement Foxit secrets, even without suspicious activity. Deleting it stops directory sync.",
+     "from": "source",
+     "src": "Foxit notice (Business Wire, 31 Dec 2026)",
+     "phase": "contain"
+    },
+    {
+     "text": "Pause directory sync and do not create a new secret or resume sync until Foxit confirms it is safe.",
+     "from": "source",
+     "src": "Foxit notice (Business Wire, 31 Dec 2026)",
+     "phase": "contain"
+    },
+    {
+     "text": "SAML SSO keeps working after the secret is deleted: review it with your identity provider administrator and disable the enterprise app if sign-in must stop; Foxit will issue separate guidance.",
+     "from": "source",
+     "src": "Foxit notice (Business Wire, 31 Dec 2026)",
+     "phase": "contain"
+    },
+    {
+     "text": "Export and preserve the Entra audit and sign-in logs before their retention period expires.",
+     "from": "source",
+     "src": "The Hacker News (1 Jan 2027)",
+     "phase": "investigate"
+    },
+    {
+     "text": "Check service principal sign-ins of the Foxit app in the Entra sign-in logs, from 149.88.98[.]71 and any other unexpected address.",
+     "from": "source",
+     "src": "Foxit notice (Business Wire, 31 Dec 2026)",
+     "phase": "investigate"
+    },
+    {
+     "text": "Check what the app could reach: API permissions and admin consent, Entra directory roles and Azure role assignments. Directory read permissions only mean the user and group list is likely exposed; an Azure role or mail permission warrants a full investigation.",
+     "from": "source",
+     "src": "The Hacker News (1 Jan 2027)",
+     "phase": "investigate"
+    },
+    {
+     "text": "Check what the app did on 31 December in the Entra audit log and the Microsoft Graph activity logs, plus the Azure Activity Log if it holds an Azure role: data access, new credentials, permission changes.",
+     "from": "source",
+     "src": "The Hacker News (1 Jan 2027)",
+     "phase": "investigate"
+    },
+    {
+     "text": "For other Foxit integrations: if a credential may be exposed, revoke it in the connected service, pause the integration and contact Foxit Support before reconnecting. MSPs: review the Admin Console integrations of every customer.",
+     "from": "source",
+     "src": "Foxit notice (Business Wire, 31 Dec 2026)",
+     "phase": "eradicate"
+    },
+    {
+     "text": "Run the queries below for the Foxit app, then the workload identity pack's 'Secrets and certificates added to applications and service principals' query from 24 Nov 2026 for every application - an app with Graph write rights could have added credentials to others.",
+     "from": "ours",
+     "phase": "investigate"
+    },
+    {
+     "text": "Remove from the Foxit app every permission directory sync does not need (in particular any Azure role, mail or write permission) before it is reconnected.",
+     "from": "ours",
+     "phase": "harden"
+    },
+    {
+     "text": "Add a Conditional Access policy for workload identities that limits the Foxit app to the addresses Foxit publishes for its service (Workload Identities Premium), or at least alert on its sign-ins from any other address.",
+     "from": "ours",
+     "phase": "harden"
+    }
+   ],
+   "kql": [
+    {
+     "title": "Foxit app sign-ins by origin: IOC address, Foxit ranges, named locations (Sentinel)",
+     "query": "// Foxit Admin Console breach - Foxit SSO / directory sync app secrets used from 149.88.98.71 (31 Dec 2026)\n// Microsoft Sentinel - Entra diagnostic category ServicePrincipalSignInLogs -> AADServicePrincipalSignInLogs (Workload ID logs need Entra ID P1/P2)\n// Sign-ins of the Foxit applications by origin: the IOC address, Foxit's published ranges (if you have them), your named locations, the rest.\n// Foxit: do not limit the review to the one known address. ipv4_is_in_any_range() takes single addresses and CIDR ranges in one list.\nlet lookback = 45d;                                   // the first sign of activity Foxit links to the attack is 24 Nov 2026\nlet iocIPs = dynamic([\"149.88.98.71\"]);                // Foxit notice and Huntress; add new addresses or CIDR ranges here\nlet foxitApps = dynamic([\"<Foxit SSO / directory sync app (client) ID>\"]);   // your own registration - each tenant has its own ID\nlet vendorRanges = dynamic([\"198.51.100.0/24\"]);      // replace with ranges Foxit publishes for its service, if any\nAADServicePrincipalSignInLogs\n| where TimeGenerated > ago(lookback)\n| where AppId in (foxitApps) or ServicePrincipalName has \"Foxit\"\n| extend Own = AppOwnerTenantId == AADTenantId\n| mv-apply N = todynamic(NetworkLocationDetails) on (summarize EntraNetType = make_set(tostring(N.networkType)))\n| extend Origin = case(\n    ipv4_is_in_any_range(IPAddress, iocIPs), \"1 IOC\",\n    ipv4_is_in_any_range(IPAddress, vendorRanges), \"2 Foxit range\",\n    EntraNetType has \"trustedNamedLocation\", \"3 Named location - trusted\",\n    EntraNetType has \"namedNetwork\", \"4 Named location - not trusted\",\n    \"5 Other - review\")\n| summarize SignIns = count(), Succeeded = countif(ResultType == \"0\"), First = min(TimeGenerated), Last = max(TimeGenerated),\n    Resources = make_set(ResourceDisplayName, 15), ASN = make_set(AutonomousSystemNumber, 5), Keys = make_set(ServicePrincipalCredentialKeyId, 5)\n    by Origin, ServicePrincipalName, AppId, IPAddress, ClientCredentialType, Own\n| order by Origin asc, First asc\n// Huntress saw one Graph token request per tenant (07:18-07:26 UTC), then tokens for Azure Resource Manager, Key Vault,\n// Storage, Cognitive Services, Machine Learning and Exchange Online (07:27-07:34 UTC) - Resources shows which ones it got."
+    },
+    {
+     "title": "What the Foxit app did in Microsoft Graph since 24 Nov (Sentinel)",
+     "query": "// Foxit Admin Console breach - what the Foxit application did in Microsoft Graph\n// Microsoft Sentinel - Entra diagnostic category MicrosoftGraphActivityLogs -> MicrosoftGraphActivityLogs\n// Foxit asks to review the app's Graph activity on 31 Dec 2026; this looks from 24 Nov and marks the IOC address and script clients.\nlet start = datetime(2026-11-24);\nlet iocIPs = dynamic([\"149.88.98.71\"]);\nlet foxitApps = dynamic([\"<Foxit SSO / directory sync app (client) ID>\"]);\nMicrosoftGraphActivityLogs\n| where TimeGenerated >= start\n| where AppId in (foxitApps)\n| extend IOC = ipv4_is_in_any_range(IPAddress, iocIPs), Script = UserAgent has \"python-requests\"\n| extend Kind = case(RequestUri has_any (\"/messages\", \"/mailFolders\", \"/search/query\"), \"mail\",\n    RequestUri has_any (\"/applications\", \"/servicePrincipals\", \"addPassword\", \"addKey\", \"/appRoleAssignments\", \"/oauth2PermissionGrants\"), \"apps and permissions\",\n    RequestUri has_any (\"/users\", \"/groups\", \"/directoryRoles\", \"/members\"), \"directory\", \"other\")\n| summarize Calls = count(), Writes = countif(RequestMethod != \"GET\"), Uris = make_set(RequestUri, 20), Agents = make_set(UserAgent, 5),\n    First = min(TimeGenerated), Last = max(TimeGenerated) by AppId, IPAddress, IOC, Script, Kind\n| order by IOC desc, Writes desc, Calls desc\n// A directory-read-only app (User.Read.All, Group.Read.All, GroupMember.Read.All) exposes the user and group list;\n// any \"mail\" or \"apps and permissions\" row, or any write, needs a full investigation (Foxit)."
+    },
+    {
+     "title": "Azure actions by the Foxit app (Sentinel)",
+     "query": "// Foxit Admin Console breach - Azure actions by the Foxit application (only if it holds an Azure role)\n// Microsoft Sentinel - Azure Activity log (subscription diagnostic setting, category Administrative) -> AzureActivity\n// Huntress: where the secret worked, the actor requested Azure Resource Manager, Key Vault, Storage, Cognitive Services and Machine Learning tokens.\nlet start = datetime(2026-11-24);\nlet foxitApps = dynamic([\"<Foxit SSO / directory sync app (client) ID>\"]);\nAzureActivity\n| where TimeGenerated >= start\n| extend C = parse_json(Claims)\n| extend AppId = tostring(C.appid)\n| where AppId in (foxitApps) or Caller in (foxitApps)\n| summarize Actions = count(), Operations = make_set(OperationNameValue, 30), Resources = make_set(_ResourceId, 20),\n    IPs = make_set(CallerIpAddress, 10), First = min(TimeGenerated), Last = max(TimeGenerated) by AppId, ActivityStatusValue\n| order by First asc\n// Any row here means the app reached Azure: Foxit says an Azure role warrants a full investigation."
+    }
+   ],
+   "kqlSearched": "2027-01-02",
+   "links": [
+    {
+     "text": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets (The Hacker News)",
+     "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+     "date": "2027-01-01"
+    },
+    {
+     "text": "Foxit Provides Notice of Coordinated Cyberattack Affecting Foxit Systems (Business Wire)",
+     "url": "https://www.businesswire.com/news/home/20261231559500/en/Foxit-Provides-Notice-of-Coordinated-Cyberattack-Affecting-Foxit-Systems",
+     "date": "2026-12-31"
+    }
+   ]
+  },
+  {
    "id": "auto-when-ai-joins-the-intrusion-chain-from-r-2026-12-22",
    "title": "AI-enabled intrusions turned into hunts: Cairn agents, an AI-assisted IIS toolkit, PHP2Shell and a PyPI startup-hook stealer mapped to ATT&CK and ATLAS (Detect FYI)",
    "match": [
