@@ -1,0 +1,11 @@
+// Microsoft SOC Brief 2 Jan 2027 - iOS/iPadOS 27 devices in Defender for Endpoint (Defender XDR advanced hunting)
+// Table: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceinfo-table
+// Message Center MC1603750 (23 December 2026, act by 31 March 2027): Connectivity Assist on iOS 27 can bypass Web Protection blocks. Not run against a tenant in this pass.
+DeviceInfo
+| where Timestamp > ago(7d)
+| where OSPlatform in~ ("iOS", "iPadOS")
+| summarize arg_max(Timestamp, DeviceName, OSPlatform, OSVersion, Model, OnboardingStatus) by DeviceId
+| extend Major = toint(split(OSVersion, ".")[0])
+| where Major >= 27
+| project DeviceId, DeviceName, OSPlatform, OSVersion, Model, OnboardingStatus, LastSeen = Timestamp
+| order by OSVersion desc, LastSeen desc
