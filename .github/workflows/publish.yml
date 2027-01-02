@@ -55,6 +55,10 @@ jobs:
           # CLAUDE.md 5js (24 XII 2026): "Executive summary by product" is written from the day's state, never copied
           python3 tools/exec_summary.py site || true
           python3 tools/changes_page.py site || true
+          # CLAUDE.md 5ik #14 (2 I 2027): a routine published here adds a new data state; a push made with GITHUB_TOKEN
+          # starts no code-refresh.yml, so three unpacked states (~13 MB, site/ 97 % of the SWA limit) stayed live until
+          # the next workflow_run of code-refresh. Pack at once (same script, same 30 days, §0h rule 3).
+          python3 tools/site_retention.py site --days 30 || true
           git add -A site
           if git diff --cached --quiet; then
             echo "Brak zmian w site/ - nie commituje."

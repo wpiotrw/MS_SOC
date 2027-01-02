@@ -26930,6 +26930,9 @@ bez zmian. Tego dnia #8 (site/ 96 %) ustapilo samo po spakowaniu stanu (239,2 MB
 Drugi przebieg naprawiacza tego dnia dolozyl droge poza harmonogramem: code-refresh.yml (biegnie po wiekszosci nocnych
 workflow) ma krok "Watchdog" - stempel tenant > 5 h, brak przebiegu fpa-tenant od 4 h i zaden nie czeka -> workflow_dispatch
 fpa-tenant.yml (permissions actions: write); bez petli przy nieudanym odczycie (warunek 4 h).
+2 I 2027, #14 - naprawiacz: site/ 97 % limitu SWA o 06:51 UTC, bo poranna publikacja idzie przez publish.yml (push
+GITHUB_TOKEN nie uruchamia code-refresh.yml), wiec trzy niespakowane stany data/ staly do nastepnego workflow_run; po
+spakowaniu 241,3 MB (92 %). publish.yml uruchamia teraz site_retention.py (30 dni) przed commitem - okno znika.
 
 **§5ij (17 XII 2026)** — "GRAPH PERMISSIONS · LAST 7 DAYS" NA GORZE ZAKLADKI GRAPH API. Piotr: "sekcja z uprawnieniami
 nowymi / zaktualizowanymi / usunietymi z ostatnich 7 dni"; po czterech makietach: "duze zielone napisy psuja widok",
