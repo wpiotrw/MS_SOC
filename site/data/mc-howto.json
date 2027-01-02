@@ -3099,6 +3099,50 @@
      "says": "The app opens to a personalized Discover home with site browsing, file previews, refreshed news and search, dark mode; Following becomes Favorites; the app shows SharePoint branding rather than the Microsoft 365 admin centre theme; no admin action needed."
     }
    ]
+  },
+  {
+   "key": "copilot-studio-custom-pronunciation",
+   "ids": [
+    "MC1609301"
+   ],
+   "title": "Copilot Studio: custom pronunciation for deterministic and Cascade voice agents",
+   "scriptable": false,
+   "checked": "2027-01-02",
+   "why": "Custom pronunciations are set per agent in Copilot Studio (Settings > Voice > Custom pronunciation, with a CSV bulk import) by whoever can edit the agent; Learn documents no Microsoft Graph, Exchange Online or Teams PowerShell surface for them, so no script is offered.",
+   "sources": [
+    {
+     "t": "Message Center MC1609301",
+     "u": "https://deltapulse.app/item/MC1609301",
+     "says": "Custom pronunciation for deterministic and Cascade agents in Copilot Studio reaches general availability on 29 January 2027; it helps agents say company names, product names and industry terms correctly."
+    },
+    {
+     "t": "Add custom pronunciations to a voice agent (preview) - Microsoft Learn",
+     "u": "https://learn.microsoft.com/microsoft-copilot-studio/voice-custom-pronunciation",
+     "says": "Pronunciations are defined in the agent's voice settings with IPA or a sounds-like spelling, up to 2,500 items per language, imported from CSV up to 3 MB, and take effect after Train and Publish."
+    }
+   ]
+  },
+  {
+   "key": "powerpoint-export-to-video-clipchamp-copilot",
+   "ids": [
+    "MC1605705"
+   ],
+   "title": "PowerPoint: Export to Video, Enhanced with Copilot (Clipchamp) on Windows and Mac",
+   "scriptable": false,
+   "checked": "2027-01-02",
+   "why": "A new Copilot and Clipchamp experience inside the PowerPoint desktop apps for users; the post names no admin setting and this routine found no documented Graph, Exchange Online or Teams PowerShell control for it (Clipchamp's SharePoint setting EnableSensitivityLabelForVideoFiles governs labels on exported videos, not the feature).",
+   "sources": [
+    {
+     "t": "Message Center MC1605705",
+     "u": "https://deltapulse.app/item/MC1605705",
+     "says": "Users can turn existing PowerPoint presentations into narrated videos with Copilot and Clipchamp from PowerPoint for Windows and Mac; worldwide rollout from late December 2026 to mid-January 2027."
+    },
+    {
+     "t": "Video information protection and risk management - Microsoft Learn (Clipchamp)",
+     "u": "https://learn.microsoft.com/clipchamp/video-purview",
+     "says": "For Clipchamp work or school accounts, the SharePoint Online setting EnableSensitivityLabelForVideoFiles controls sensitivity labels on .clipchamp projects and whether exported MP4 videos inherit the project's label."
+    }
+   ]
   }
  ]
 }
