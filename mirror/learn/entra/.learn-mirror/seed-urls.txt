@@ -159,6 +159,7 @@ https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-manage-users
 https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-network-content-filtering
 https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-transport-layer-security-settings-managed-certificate
 https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-use-gsatracert
+https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-view-model-context-protocol-logging
 https://learn.microsoft.com/en-us/entra/global-secure-access/reference-current-known-limitations
 https://learn.microsoft.com/en-us/entra/global-secure-access/reference-linux-connector-release-history
 https://learn.microsoft.com/en-us/entra/global-secure-access/reference-macos-client-release-history
@@ -507,6 +508,7 @@ https://learn.microsoft.com/en-us/entra/identity/saas-apps/g-suite-provisioning-
 https://learn.microsoft.com/en-us/entra/identity/saas-apps/github-provisioning-tutorial
 https://learn.microsoft.com/en-us/entra/identity/saas-apps/goto-provisioning-tutorial
 https://learn.microsoft.com/en-us/entra/identity/saas-apps/hibob-to-active-directory-user-provisioning-tutorial
+https://learn.microsoft.com/en-us/entra/identity/saas-apps/lexmark-cloud-services-provisioning-oidc-tutorial
 https://learn.microsoft.com/en-us/entra/identity/saas-apps/mysdworxcom-tutorial
 https://learn.microsoft.com/en-us/entra/identity/saas-apps/salesforce-provisioning-tutorial
 https://learn.microsoft.com/en-us/entra/identity/saas-apps/salesforce-sandbox-provisioning-tutorial
