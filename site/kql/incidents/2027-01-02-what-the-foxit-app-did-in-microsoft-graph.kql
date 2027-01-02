@@ -1,0 +1,27 @@
+// title: What the Foxit app did in Microsoft Graph since 24 Nov (Sentinel)
+// date: 2027-01-02
+// product: Entra
+// tables: MicrosoftGraphActivityLogs
+// purpose: Threat Research: Foxit Admin Console breach: customers' Entra directory sync secrets stolen through a cross-tenant flaw and used from one address against 100 tenants
+// source: https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Foxit Admin Console breach - what the Foxit application did in Microsoft Graph
+// Microsoft Sentinel - Entra diagnostic category MicrosoftGraphActivityLogs -> MicrosoftGraphActivityLogs
+// Foxit asks to review the app's Graph activity on 31 Dec 2026; this looks from 24 Nov and marks the IOC address and script clients.
+let start = datetime(2026-11-24);
+let iocIPs = dynamic(["149.88.98.71"]);
+let foxitApps = dynamic(["<Foxit SSO / directory sync app (client) ID>"]);
+MicrosoftGraphActivityLogs
+| where TimeGenerated >= start
+| where AppId in (foxitApps)
+| extend IOC = ipv4_is_in_any_range(IPAddress, iocIPs), Script = UserAgent has "python-requests"
+| extend Kind = case(RequestUri has_any ("/messages", "/mailFolders", "/search/query"), "mail",
+    RequestUri has_any ("/applications", "/servicePrincipals", "addPassword", "addKey", "/appRoleAssignments", "/oauth2PermissionGrants"), "apps and permissions",
+    RequestUri has_any ("/users", "/groups", "/directoryRoles", "/members"), "directory", "other")
+| summarize Calls = count(), Writes = countif(RequestMethod != "GET"), Uris = make_set(RequestUri, 20), Agents = make_set(UserAgent, 5),
+    First = min(TimeGenerated), Last = max(TimeGenerated) by AppId, IPAddress, IOC, Script, Kind
+| order by IOC desc, Writes desc, Calls desc
+// A directory-read-only app (User.Read.All, Group.Read.All, GroupMember.Read.All) exposes the user and group list;
+// any "mail" or "apps and permissions" row, or any write, needs a full investigation (Foxit).

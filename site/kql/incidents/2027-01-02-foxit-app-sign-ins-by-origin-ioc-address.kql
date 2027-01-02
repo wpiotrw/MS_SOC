@@ -1,0 +1,34 @@
+// title: Foxit app sign-ins by origin: IOC address, Foxit ranges, named locations (Sentinel)
+// date: 2027-01-02
+// product: Entra
+// tables: AADServicePrincipalSignInLogs
+// purpose: Threat Research: Foxit Admin Console breach: customers' Entra directory sync secrets stolen through a cross-tenant flaw and used from one address against 100 tenants
+// source: https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html
+// kind: incident-note
+// author: Threat Research analysis (the morning analysis)
+// archived by tools/kql_archive.py (CLAUDE.md 5l, 5eu)
+// Foxit Admin Console breach - Foxit SSO / directory sync app secrets used from 149.88.98.71 (31 Dec 2026)
+// Microsoft Sentinel - Entra diagnostic category ServicePrincipalSignInLogs -> AADServicePrincipalSignInLogs (Workload ID logs need Entra ID P1/P2)
+// Sign-ins of the Foxit applications by origin: the IOC address, Foxit's published ranges (if you have them), your named locations, the rest.
+// Foxit: do not limit the review to the one known address. ipv4_is_in_any_range() takes single addresses and CIDR ranges in one list.
+let lookback = 45d;                                   // the first sign of activity Foxit links to the attack is 24 Nov 2026
+let iocIPs = dynamic(["149.88.98.71"]);                // Foxit notice and Huntress; add new addresses or CIDR ranges here
+let foxitApps = dynamic(["<Foxit SSO / directory sync app (client) ID>"]);   // your own registration - each tenant has its own ID
+let vendorRanges = dynamic(["198.51.100.0/24"]);      // replace with ranges Foxit publishes for its service, if any
+AADServicePrincipalSignInLogs
+| where TimeGenerated > ago(lookback)
+| where AppId in (foxitApps) or ServicePrincipalName has "Foxit"
+| extend Own = AppOwnerTenantId == AADTenantId
+| mv-apply N = todynamic(NetworkLocationDetails) on (summarize EntraNetType = make_set(tostring(N.networkType)))
+| extend Origin = case(
+    ipv4_is_in_any_range(IPAddress, iocIPs), "1 IOC",
+    ipv4_is_in_any_range(IPAddress, vendorRanges), "2 Foxit range",
+    EntraNetType has "trustedNamedLocation", "3 Named location - trusted",
+    EntraNetType has "namedNetwork", "4 Named location - not trusted",
+    "5 Other - review")
+| summarize SignIns = count(), Succeeded = countif(ResultType == "0"), First = min(TimeGenerated), Last = max(TimeGenerated),
+    Resources = make_set(ResourceDisplayName, 15), ASN = make_set(AutonomousSystemNumber, 5), Keys = make_set(ServicePrincipalCredentialKeyId, 5)
+    by Origin, ServicePrincipalName, AppId, IPAddress, ClientCredentialType, Own
+| order by Origin asc, First asc
+// Huntress saw one Graph token request per tenant (07:18-07:26 UTC), then tokens for Azure Resource Manager, Key Vault,
+// Storage, Cognitive Services, Machine Learning and Exchange Online (07:27-07:34 UTC) - Resources shows which ones it got.
