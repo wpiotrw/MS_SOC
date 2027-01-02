@@ -1,0 +1,13 @@
+// Microsoft SOC Brief 2 Jan 2027 - eDiscovery export jobs by user and case (Defender XDR advanced hunting)
+// Table: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table
+// Operations: https://learn.microsoft.com/en-us/purview/audit-log-activities#ediscovery-activities (MC1601732: direct exports expire 14 days after creation). Not run against a tenant in this pass.
+CloudAppEvents
+| where Timestamp > ago(30d)
+| where ActionType in ("PurviewSearchExportJobSubmitted", "ReviewSetExportJobSubmitted")
+| extend CaseName = tostring(RawEventData.CaseName), ExportName = tostring(RawEventData.ExportName),
+         SearchName = tostring(RawEventData.ObjectName), ClientIP = tostring(RawEventData.ClientIP)
+| summarize Exports = count(), FirstExport = min(Timestamp), LastExport = max(Timestamp),
+            ExportNames = make_set(ExportName, 10), Searches = make_set(SearchName, 10), IPs = make_set(ClientIP, 5)
+    by AccountDisplayName, AccountObjectId, CaseName, ActionType
+| extend OldestNoLongerDownloadable = FirstExport < ago(14d)
+| order by LastExport desc

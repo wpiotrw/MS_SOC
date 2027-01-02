@@ -1,10 +1,10 @@
 {
- "sha256": "2a520b116c8209eb43e20150d1268d701403b521eb4a1444844f273b38b5c182",
- "bytes": 709106,
- "capturedOn": "2027-01-01",
- "capturedAt": "2027-01-01T06:47",
+ "sha256": "1a12adae82425b370c9622f6104877ab667eaceb0025a4c907b6b0d7e2af11c8",
+ "bytes": 709401,
+ "capturedOn": "2027-01-02",
+ "capturedAt": "2027-01-02T06:47",
  "source": "mirror_in.html",
- "styles": 8,
+ "styles": 9,
  "behaviourScripts": 16,
  "shellScripts": 3,
  "contract": true

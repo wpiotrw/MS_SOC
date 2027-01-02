@@ -46657,5 +46657,41 @@
   "author": "KQL Query (Bert-Jan Pals)",
   "link": "https://kqlquery.com/posts/clickfix-gift-that-keeps-on-giving/",
   "incident": "auto-clickfix-the-gift-that-keeps-on-giving-2026-06-30"
+ },
+ {
+  "file": "2027-01-02-ediscovery-export-jobs-by-user-and-case.kql",
+  "title": "eDiscovery export jobs submitted over 30 days by user, case and export name, with a flag on exports older than 14 days that can no longer be downloaded",
+  "date": "2027-01-02",
+  "product": "Purview",
+  "tables": [
+   "CloudAppEvents"
+  ],
+  "purpose": "PurviewSearchExportJobSubmitted and ReviewSetExportJobSubmitted audit events (operation names from the Purview audit log activities page) summarised by user, case, search and export name, with the client IP and whether the export is older than 14 days. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table",
+  "kind": "brief"
+ },
+ {
+  "file": "2027-01-02-front-door-waf-policy-writes-by-caller.kql",
+  "title": "Azure Front Door and CDN WAF policy writes and deletes over 14 days by caller, so a change an agent applied on approval can be told from one made by hand",
+  "date": "2027-01-02",
+  "product": "Defender XDR",
+  "tables": [
+   "AzureActivity"
+  ],
+  "purpose": "Azure Activity write and delete operations on Front Door and CDN web application firewall policies, summarised by policy, caller, caller IP and result. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azureactivity",
+  "kind": "brief"
+ },
+ {
+  "file": "2027-01-02-ios-27-devices-with-defender-web-protection-exposure.kql",
+  "title": "iOS and iPadOS 27 devices onboarded to Defender for Endpoint - the population where Apple Connectivity Assist can move blocked web requests to cellular",
+  "date": "2027-01-02",
+  "product": "MDE",
+  "tables": [
+   "DeviceInfo"
+  ],
+  "purpose": "Latest DeviceInfo record per iOS or iPadOS device over 7 days, keeping OS version 27 or later, with device name, model and last seen time. Not run against a tenant in this pass.",
+  "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceinfo-table",
+  "kind": "brief"
  }
 ]

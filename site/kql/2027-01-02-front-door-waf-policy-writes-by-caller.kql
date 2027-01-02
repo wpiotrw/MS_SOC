@@ -1,0 +1,11 @@
+// Microsoft SOC Brief 2 Jan 2027 - Front Door and CDN WAF policy changes by caller (Microsoft Sentinel / Log Analytics)
+// Table: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azureactivity
+// Context: Microsoft Perception 'Protect web app' playbook (preview from 22 December 2026) applies WAF policy changes on approval. Not run against a tenant in this pass.
+AzureActivity
+| where TimeGenerated > ago(14d)
+| where OperationNameValue has_any ("MICROSOFT.NETWORK/FRONTDOORWEBAPPLICATIONFIREWALLPOLICIES/", "MICROSOFT.CDN/CDNWEBAPPLICATIONFIREWALLPOLICIES/")
+| where OperationNameValue endswith "/WRITE" or OperationNameValue endswith "/DELETE"
+| summarize Changes = count(), FirstChange = min(TimeGenerated), LastChange = max(TimeGenerated),
+            Results = make_set(ActivityStatusValue), CallerIPs = make_set(CallerIpAddress, 5)
+    by Policy = tostring(split(_ResourceId, "/")[-1]), OperationNameValue, Caller, SubscriptionId
+| order by LastChange desc
